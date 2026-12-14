@@ -4,8 +4,9 @@
 // years is a run of consecutive seasons: one, or several stacked one after
 // another so the view scrolls through the years to come.
 
-import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView } from "./data.js";
+import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, isDecided } from "./data.js";
 import { renderSchedule } from "./view.js";
+import { stadiumRows, stadiumOf, loadBeen } from "./stadiums.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -255,6 +256,28 @@ async function apply(next) {
   if (token !== renderToken) return; // a newer change won the race
 
   const teamIds = state.teams.size ? state.teams : teamsFor(league, { kind: "all" });
+
+  // Following one team: the stadium tracker looks at every season still to
+  // come, whatever years are on screen.
+  let stadiums = null;
+  if (state.teams.size === 1) {
+    const focus = [...state.teams][0];
+    const ahead = seasonIndex.filter((e) => e.season >= defaultYear());
+    const future = await loadGames(ahead);
+    if (token !== renderToken) return;
+    const been = loadBeen();
+    const home = league.teamById.get(focus).stadium.name;
+    stadiums = {
+      rows: stadiumRows(league, focus, future),
+      lastSeason: seasonIndex.at(-1).season,
+      onChange: () => apply(state).catch(showError),
+      // Timeline dot: an upcoming road game at a stadium not ticked yet.
+      mark: (g) => {
+        const name = stadiumOf(league, g);
+        return !!name && name !== home && !been.has(name) && !isDecided(g.result);
+      },
+    };
+  }
   renderSchedule($("#schedule"), $("#summary"), league, {
     seasons,
     games: gamesInView(league, games, teamIds),
@@ -262,6 +285,7 @@ async function apply(next) {
     focus: state.teams.size === 1 ? [...state.teams][0] : null,
     explain: state.explain,
     mode: state.mode,
+    stadiums,
   });
   document.title = `${titleFor(state)} · NFL Schedule`;
 }
