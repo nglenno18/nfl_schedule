@@ -4,7 +4,7 @@
 // years is a run of consecutive seasons: one, or several stacked one after
 // another so the view scrolls through the years to come.
 
-import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, isDecided } from "./data.js";
+import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, isDecided, loadMap } from "./data.js";
 import { renderSchedule } from "./view.js";
 import { stadiumRows, stadiumOf, loadBeen } from "./stadiums.js";
 
@@ -263,18 +263,22 @@ async function apply(next) {
   if (state.teams.size === 1) {
     const focus = [...state.teams][0];
     const ahead = seasonIndex.filter((e) => e.season >= defaultYear());
-    const future = await loadGames(ahead);
+    const [future, map] = await Promise.all([loadGames(ahead), loadMap().catch(() => null)]);
     if (token !== renderToken) return;
     const been = loadBeen();
     const home = league.teamById.get(focus).stadium.name;
     stadiums = {
       rows: stadiumRows(league, focus, future),
       lastSeason: seasonIndex.at(-1).season,
+      map,
       onChange: () => apply(state).catch(showError),
       // Timeline dot: an upcoming road game at a stadium not ticked yet.
+      // Timeline marks for road games: an orange dot for a stadium not ticked
+      // yet, faded for one already seen.
       mark: (g) => {
         const name = stadiumOf(league, g);
-        return !!name && name !== home && !been.has(name) && !isDecided(g.result);
+        if (!name || name === home || isDecided(g.result)) return null;
+        return been.has(name) ? "seen-stadium" : "unseen";
       },
     };
   }

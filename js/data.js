@@ -20,6 +20,13 @@ export async function loadLeague() {
 }
 
 /** The list of season files that exist: [{ season, status, file }]. */
+let mapPromise = null;
+/** The stadium map's outline and stadium positions (built by scripts/build-map.js). */
+export function loadMap() {
+  mapPromise ??= getJson("us-map.json");
+  return mapPromise;
+}
+
 export async function loadSeasonIndex() {
   return (await getJson("seasons/index.json")).seasons;
 }

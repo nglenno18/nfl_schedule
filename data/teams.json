@@ -110,7 +110,9 @@
       "division": "AFC-E",
       "stadium": {
         "name": "Highmark Stadium",
-        "city": "Orchard Park, NY"
+        "city": "Orchard Park, NY",
+        "lat": 42.7738,
+        "lon": -78.787
       },
       "timezone": "America/New_York"
     },
@@ -122,7 +124,9 @@
       "division": "AFC-E",
       "stadium": {
         "name": "Hard Rock Stadium",
-        "city": "Miami Gardens, FL"
+        "city": "Miami Gardens, FL",
+        "lat": 25.958,
+        "lon": -80.2389
       },
       "timezone": "America/New_York"
     },
@@ -134,7 +138,9 @@
       "division": "AFC-E",
       "stadium": {
         "name": "Gillette Stadium",
-        "city": "Foxborough, MA"
+        "city": "Foxborough, MA",
+        "lat": 42.0909,
+        "lon": -71.2643
       },
       "timezone": "America/New_York"
     },
@@ -146,7 +152,9 @@
       "division": "AFC-E",
       "stadium": {
         "name": "MetLife Stadium",
-        "city": "East Rutherford, NJ"
+        "city": "East Rutherford, NJ",
+        "lat": 40.8135,
+        "lon": -74.0745
       },
       "timezone": "America/New_York"
     },
@@ -158,7 +166,9 @@
       "division": "AFC-N",
       "stadium": {
         "name": "M&T Bank Stadium",
-        "city": "Baltimore, MD"
+        "city": "Baltimore, MD",
+        "lat": 39.278,
+        "lon": -76.6227
       },
       "timezone": "America/New_York"
     },
@@ -170,7 +180,9 @@
       "division": "AFC-N",
       "stadium": {
         "name": "Paycor Stadium",
-        "city": "Cincinnati, OH"
+        "city": "Cincinnati, OH",
+        "lat": 39.0954,
+        "lon": -84.516
       },
       "timezone": "America/New_York"
     },
@@ -182,7 +194,9 @@
       "division": "AFC-N",
       "stadium": {
         "name": "Huntington Bank Field",
-        "city": "Cleveland, OH"
+        "city": "Cleveland, OH",
+        "lat": 41.5061,
+        "lon": -81.6995
       },
       "timezone": "America/New_York"
     },
@@ -194,7 +208,9 @@
       "division": "AFC-N",
       "stadium": {
         "name": "Acrisure Stadium",
-        "city": "Pittsburgh, PA"
+        "city": "Pittsburgh, PA",
+        "lat": 40.4468,
+        "lon": -80.0158
       },
       "timezone": "America/New_York"
     },
@@ -206,7 +222,9 @@
       "division": "AFC-S",
       "stadium": {
         "name": "NRG Stadium",
-        "city": "Houston, TX"
+        "city": "Houston, TX",
+        "lat": 29.6847,
+        "lon": -95.4107
       },
       "timezone": "America/Chicago"
     },
@@ -218,7 +236,9 @@
       "division": "AFC-S",
       "stadium": {
         "name": "Lucas Oil Stadium",
-        "city": "Indianapolis, IN"
+        "city": "Indianapolis, IN",
+        "lat": 39.7601,
+        "lon": -86.1639
       },
       "timezone": "America/Indiana/Indianapolis"
     },
@@ -230,7 +250,9 @@
       "division": "AFC-S",
       "stadium": {
         "name": "EverBank Stadium",
-        "city": "Jacksonville, FL"
+        "city": "Jacksonville, FL",
+        "lat": 30.3239,
+        "lon": -81.6373
       },
       "timezone": "America/New_York"
     },
@@ -242,7 +264,9 @@
       "division": "AFC-S",
       "stadium": {
         "name": "Nissan Stadium",
-        "city": "Nashville, TN"
+        "city": "Nashville, TN",
+        "lat": 36.1665,
+        "lon": -86.7713
       },
       "timezone": "America/Chicago"
     },
@@ -254,7 +278,9 @@
       "division": "AFC-W",
       "stadium": {
         "name": "Empower Field at Mile High",
-        "city": "Denver, CO"
+        "city": "Denver, CO",
+        "lat": 39.7439,
+        "lon": -105.0201
       },
       "timezone": "America/Denver"
     },
@@ -266,7 +292,9 @@
       "division": "AFC-W",
       "stadium": {
         "name": "GEHA Field at Arrowhead Stadium",
-        "city": "Kansas City, MO"
+        "city": "Kansas City, MO",
+        "lat": 39.0489,
+        "lon": -94.4839
       },
       "timezone": "America/Chicago"
     },
@@ -278,7 +306,9 @@
       "division": "AFC-W",
       "stadium": {
         "name": "Allegiant Stadium",
-        "city": "Las Vegas, NV"
+        "city": "Las Vegas, NV",
+        "lat": 36.0909,
+        "lon": -115.1833
       },
       "timezone": "America/Los_Angeles"
     },
@@ -290,7 +320,9 @@
       "division": "AFC-W",
       "stadium": {
         "name": "SoFi Stadium",
-        "city": "Inglewood, CA"
+        "city": "Inglewood, CA",
+        "lat": 33.9535,
+        "lon": -118.3392
       },
       "timezone": "America/Los_Angeles"
     },
@@ -302,7 +334,9 @@
       "division": "NFC-E",
       "stadium": {
         "name": "AT&T Stadium",
-        "city": "Arlington, TX"
+        "city": "Arlington, TX",
+        "lat": 32.7473,
+        "lon": -97.0945
       },
       "timezone": "America/Chicago"
     },
@@ -314,7 +348,9 @@
       "division": "NFC-E",
       "stadium": {
         "name": "MetLife Stadium",
-        "city": "East Rutherford, NJ"
+        "city": "East Rutherford, NJ",
+        "lat": 40.8135,
+        "lon": -74.0745
       },
       "timezone": "America/New_York"
     },
@@ -326,7 +362,9 @@
       "division": "NFC-E",
       "stadium": {
         "name": "Lincoln Financial Field",
-        "city": "Philadelphia, PA"
+        "city": "Philadelphia, PA",
+        "lat": 39.9008,
+        "lon": -75.1675
       },
       "timezone": "America/New_York"
     },
@@ -338,7 +376,9 @@
       "division": "NFC-E",
       "stadium": {
         "name": "Northwest Stadium",
-        "city": "Landover, MD"
+        "city": "Landover, MD",
+        "lat": 38.9077,
+        "lon": -76.8645
       },
       "timezone": "America/New_York"
     },
@@ -350,7 +390,9 @@
       "division": "NFC-N",
       "stadium": {
         "name": "Soldier Field",
-        "city": "Chicago, IL"
+        "city": "Chicago, IL",
+        "lat": 41.8623,
+        "lon": -87.6167
       },
       "timezone": "America/Chicago"
     },
@@ -362,7 +404,9 @@
       "division": "NFC-N",
       "stadium": {
         "name": "Ford Field",
-        "city": "Detroit, MI"
+        "city": "Detroit, MI",
+        "lat": 42.34,
+        "lon": -83.0456
       },
       "timezone": "America/Detroit"
     },
@@ -374,7 +418,9 @@
       "division": "NFC-N",
       "stadium": {
         "name": "Lambeau Field",
-        "city": "Green Bay, WI"
+        "city": "Green Bay, WI",
+        "lat": 44.5013,
+        "lon": -88.0622
       },
       "timezone": "America/Chicago"
     },
@@ -386,7 +432,9 @@
       "division": "NFC-N",
       "stadium": {
         "name": "U.S. Bank Stadium",
-        "city": "Minneapolis, MN"
+        "city": "Minneapolis, MN",
+        "lat": 44.9737,
+        "lon": -93.2577
       },
       "timezone": "America/Chicago"
     },
@@ -398,7 +446,9 @@
       "division": "NFC-S",
       "stadium": {
         "name": "Mercedes-Benz Stadium",
-        "city": "Atlanta, GA"
+        "city": "Atlanta, GA",
+        "lat": 33.7554,
+        "lon": -84.4008
       },
       "timezone": "America/New_York"
     },
@@ -410,7 +460,9 @@
       "division": "NFC-S",
       "stadium": {
         "name": "Bank of America Stadium",
-        "city": "Charlotte, NC"
+        "city": "Charlotte, NC",
+        "lat": 35.2258,
+        "lon": -80.8528
       },
       "timezone": "America/New_York"
     },
@@ -422,7 +474,9 @@
       "division": "NFC-S",
       "stadium": {
         "name": "Caesars Superdome",
-        "city": "New Orleans, LA"
+        "city": "New Orleans, LA",
+        "lat": 29.9511,
+        "lon": -90.0812
       },
       "timezone": "America/Chicago"
     },
@@ -434,7 +488,9 @@
       "division": "NFC-S",
       "stadium": {
         "name": "Raymond James Stadium",
-        "city": "Tampa, FL"
+        "city": "Tampa, FL",
+        "lat": 27.9759,
+        "lon": -82.5033
       },
       "timezone": "America/New_York"
     },
@@ -446,7 +502,9 @@
       "division": "NFC-W",
       "stadium": {
         "name": "State Farm Stadium",
-        "city": "Glendale, AZ"
+        "city": "Glendale, AZ",
+        "lat": 33.5276,
+        "lon": -112.2626
       },
       "timezone": "America/Phoenix"
     },
@@ -458,7 +516,9 @@
       "division": "NFC-W",
       "stadium": {
         "name": "SoFi Stadium",
-        "city": "Inglewood, CA"
+        "city": "Inglewood, CA",
+        "lat": 33.9535,
+        "lon": -118.3392
       },
       "timezone": "America/Los_Angeles"
     },
@@ -470,7 +530,9 @@
       "division": "NFC-W",
       "stadium": {
         "name": "Levi's Stadium",
-        "city": "Santa Clara, CA"
+        "city": "Santa Clara, CA",
+        "lat": 37.403,
+        "lon": -121.97
       },
       "timezone": "America/Los_Angeles"
     },
@@ -482,7 +544,9 @@
       "division": "NFC-W",
       "stadium": {
         "name": "Lumen Field",
-        "city": "Seattle, WA"
+        "city": "Seattle, WA",
+        "lat": 47.5952,
+        "lon": -122.3316
       },
       "timezone": "America/Los_Angeles"
     }

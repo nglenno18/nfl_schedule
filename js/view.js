@@ -220,8 +220,8 @@ export function renderSchedule(root, summary, league, view) {
   root.replaceChildren();
   summary.replaceChildren();
   if (view.stadiums) {
-    const { rows, lastSeason, onChange } = view.stadiums;
-    summary.append(renderStadiums(league, view.focus, rows, lastSeason, onChange));
+    const { rows, lastSeason, onChange, map } = view.stadiums;
+    summary.append(renderStadiums(league, view.focus, rows, lastSeason, onChange, map));
   }
   const multi = view.seasons.length > 1;
 
