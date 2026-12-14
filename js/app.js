@@ -11,7 +11,7 @@ const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
 
 let league, seasonIndex;
-let state = { years: [], kind: "all", id: null, explain: false };
+let state = { years: [], kind: "all", id: null, explain: false, mode: "timeline" };
 let renderToken = 0;
 
 // ---- state <-> URL -----------------------------------------------------------
@@ -20,6 +20,7 @@ function toHash(s) {
   const p = new URLSearchParams();
   p.set("season", s.years.join(","));
   if (s.kind !== "all" && s.id) p.set(s.kind, s.id);
+  if (s.mode === "list") p.set("view", "list");
   if (s.explain) p.set("why", "1");
   return `#${p}`;
 }
@@ -31,6 +32,7 @@ function fromHash(hash) {
   for (const kind of ["team", "division", "conference"]) {
     if (p.has(kind)) Object.assign(s, { kind, id: p.get(kind) });
   }
+  if (p.has("view")) s.mode = p.get("view");
   if (p.has("why")) s.explain = p.get("why") === "1";
   return s;
 }
@@ -44,7 +46,7 @@ function sanitize(s) {
   if (!["all", "conference", "division", "team"].includes(kind)) kind = "all";
   const ids = optionsFor(kind).map((o) => o.id);
   if (kind !== "all" && !ids.includes(id)) id = ids[0] ?? null;
-  return { years, kind, id: kind === "all" ? null : id, explain: !!s.explain };
+  return { years, kind, id: kind === "all" ? null : id, explain: !!s.explain, mode: s.mode === "list" ? "list" : "timeline" };
 }
 
 /** The season under way, else the latest one with real games, else the first. */
@@ -108,6 +110,7 @@ function syncControls() {
     $("#pick").value = state.id;
   }
   $("#explain").checked = state.explain;
+  $(`input[name=mode][value=${state.mode}]`).checked = true;
 }
 
 function readControls() {
@@ -116,7 +119,7 @@ function readControls() {
   let id = state.id;
   if (kind !== state.kind) id = carryOver(state.kind, state.id, kind);
   else if (kind !== "all") id = $("#pick").value;
-  return { years: [Number($("#season").value)], kind, id, explain: $("#explain").checked };
+  return { years: [Number($("#season").value)], kind, id, explain: $("#explain").checked, mode: document.querySelector("input[name=mode]:checked").value };
 }
 
 function carryOver(fromKind, fromId, toKind) {
@@ -154,6 +157,7 @@ async function apply(next, { push = true } = {}) {
     teamIds,
     focus: state.kind === "team" ? state.id : null,
     explain: state.explain,
+    mode: state.mode,
   });
   document.title = `${titleFor(state)} · NFL Schedule`;
 }

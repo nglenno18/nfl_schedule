@@ -5,6 +5,7 @@
 // team or division) only needs app.js to pass more than one season.
 
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
+import { renderTimeline } from "./timeline.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -203,7 +204,7 @@ const STATUS_NOTE = {
 
 /**
  * Render everything into `root`.
- * view = { seasons: [seasonFile], games: [game with .season], teamIds: Set, focus: teamId|null, explain: bool, title }
+ * view = { seasons: [seasonFile], games: [game with .season], teamIds: Set, focus: teamId|null, explain: bool, mode: "timeline"|"list" }
  */
 export function renderSchedule(root, summary, league, view) {
   root.replaceChildren();
@@ -224,7 +225,7 @@ export function renderSchedule(root, summary, league, view) {
     head.append(note);
     if (view.focus && isDecided(season.status) && games.some((g) => isDecided(g.result))) head.append(record(games, view.focus));
     const next = isAnnounced(season.status) ? upNextWeek(season, games) : null;
-    if (next && next > 1) {
+    if (next && next > 1 && view.mode !== "timeline") {
       const a = el("a", "jump", `Jump to week ${next} (up next)`);
       a.href = `#s${season.season}-w${next}`;
       a.addEventListener("click", (e) => {
@@ -237,6 +238,14 @@ export function renderSchedule(root, summary, league, view) {
 
     if (!games.length) {
       root.append(el("p", "muted", "No games in this view."));
+      continue;
+    }
+    if (view.mode === "timeline") {
+      root.append(renderTimeline(league, season, games, {
+        ...opts,
+        nextWeek: next,
+        card: (g, team) => gameCard(league, g, { focus: team, explain: view.explain, showWhen: true }),
+      }));
       continue;
     }
     root.append(isAnnounced(season.status) && games.some((g) => isDecided(g.week))
