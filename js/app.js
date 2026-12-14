@@ -127,7 +127,22 @@ function btn(cls, text, data) {
   return b;
 }
 
+/** Give a team chip its colours as CSS variables (--t1 primary, --t2 secondary, --tfg text on primary). */
+function paintTeam(b, t) {
+  const [a, c] = t.colors ?? [];
+  if (!a) return;
+  const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  b.classList.add("tc");
+  b.style.setProperty("--t1", a);
+  b.style.setProperty("--t2", c);
+  b.style.setProperty("--tfg", lum(a) > 0.35 ? "#111" : "#fff");
+}
+
 function buildPicker() {
+  // Mock-up switch for the picker's look (not for merge).
+  document.body.classList.add(`pick-${localStorage.getItem("nfl-schedule:pickui") ?? "x"}`);
   const root = $("#picker-divs");
   for (const conf of league.conferences) {
     for (const d of league.divisions.filter((x) => x.conference === conf.id)) {
@@ -140,6 +155,7 @@ function buildPicker() {
         const t = league.teamById.get(id);
         const b = btn("pchip team", t.name, { pick: id, search: `${t.id} ${t.location} ${t.name}`.toLowerCase() });
         b.prepend(Object.assign(document.createElement("b"), { textContent: `${id} ` }));
+        paintTeam(b, t);
         teams.append(b);
       }
       row.append(teams);
@@ -232,6 +248,7 @@ function syncControls() {
   chosen.replaceChildren();
   for (const t of tokens) {
     const b = btn("pchip on removable", label(t), { remove: t });
+    if (league.teamById.has(t)) paintTeam(b, league.teamById.get(t));
     b.setAttribute("aria-label", `Remove ${label(t)}`);
     chosen.append(b);
   }

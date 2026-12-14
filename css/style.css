@@ -388,3 +388,17 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .team-colored .dk.t-conference_rotation, .team-colored .dk.t-interconference_rotation { background: var(--t2); box-shadow: inset 0 0 0 1px var(--t-line); }
 .team-colored .dk.t-conference_standings, .team-colored .dk.t-interconference_17th { border-color: var(--t-line); }
 .team-colored .divs-cap { color: var(--t-line); }
+
+/* ---- team picker mock-ups (A stripe, B badge, C filled) ---- */
+/* A: colour stripe on the left; selected fills with the team colour */
+.pick-a .pchip.tc { border-left: 5px solid var(--t1); border-radius: 8px; }
+.pick-a .pchip.tc.on { background: var(--t1); color: var(--tfg); border-color: var(--t1); border-left-color: var(--t2); }
+/* B: abbreviation in a team-colour badge; selected gets a team-colour ring and tint */
+.pick-b .pchip.tc { display: inline-flex; align-items: center; gap: 0.35rem; padding-left: 0.25rem; }
+.pick-b .pchip.tc b { background: var(--t1); color: var(--tfg); border-radius: 999px; padding: 0.15rem 0.4rem; font-size: 0.75rem; box-shadow: inset 0 -2px 0 var(--t2); }
+.pick-b .pchip.tc.on { background: color-mix(in srgb, var(--t1) 14%, var(--card)); color: var(--fg); border: 2px solid var(--t1); }
+.pick-b .pchip.tc.on b { opacity: 1; }
+/* C: every chip tinted in its team colour; selected is solid with a secondary underline */
+.pick-c .pchip.tc { background: color-mix(in srgb, var(--t1) 16%, var(--card)); border-color: color-mix(in srgb, var(--t1) 45%, var(--card)); }
+.pick-c .pchip.tc b { color: inherit; }
+.pick-c .pchip.tc.on { background: var(--t1); color: var(--tfg); border-color: var(--t1); box-shadow: inset 0 -3px 0 var(--t2); }
