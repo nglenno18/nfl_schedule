@@ -4,15 +4,16 @@
 // years is a run of consecutive seasons: one, or several stacked one after
 // another so the view scrolls through the years to come.
 
-import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, isDecided, loadMap } from "./data.js";
+import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, loadMap } from "./data.js";
 import { renderSchedule } from "./view.js";
-import { stadiumRows, stadiumOf, loadBeen } from "./stadiums.js";
+import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
+import { loadVisits, visitSeasons } from "./visits.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
 
 let league, seasonIndex;
-let state = { years: [], teams: new Set(), explain: false, mode: "timeline" };
+let state = { years: [], teams: new Set(), at: new Set(), explain: false, mode: "timeline" };
 let renderToken = 0;
 
 // ---- state <-> URL -----------------------------------------------------------
@@ -22,6 +23,8 @@ function toHash(s) {
   // "all" rather than a range, so a saved link keeps covering every season as new ones are added.
   p.set("season", isAllYears(s.years) && s.years.length > 1 ? "all" : s.years.length > 1 ? `${s.years[0]}-${s.years.at(-1)}` : String(s.years[0]));
   if (s.teams.size) p.set("teams", compress(s.teams).join(","));
+  if (s.at?.size) p.set("at", [...s.at].join(","));
+  if (s.vs?.size) p.set("vs", [...s.vs].join(","));
   if (s.mode === "list") p.set("view", "list");
   if (s.explain) p.set("why", "1");
   return `#${p}`.replace(/%2C/g, ",");
@@ -40,6 +43,8 @@ function fromHash(hash) {
   // team= / division= / conference= links still work.
   const tokens = ["teams", "team", "division", "conference"].flatMap((k) => (p.get(k) ?? "").split(",")).filter(Boolean);
   s.teams = new Set(tokens.flatMap(expand));
+  s.at = new Set((p.get("at") ?? "").split(",").filter(Boolean));
+  s.vs = new Set((p.get("vs") ?? "").split(",").filter(Boolean));
   if (p.has("view")) s.mode = p.get("view");
   if (p.has("why")) s.explain = p.get("why") === "1";
   return s;
@@ -75,7 +80,10 @@ function sanitize(s) {
   if (!years.length) years = [defaultYear()];
   let teams = new Set([...(s.teams ?? [])].filter((id) => league.teamById.has(id)));
   if (teams.size === league.teams.length) teams = new Set(); // everything = all
-  return { years, teams, explain: !!s.explain, mode: s.mode === "list" ? "list" : "timeline" };
+  const stadiums = allStadiums(league);
+  const at = new Set([...(s.at ?? [])].filter((k) => stadiums.has(k)));
+  const vs = new Set([...(s.vs ?? [])].filter((id) => league.teamById.has(id)));
+  return { years, teams, at, vs, explain: !!s.explain, mode: s.mode === "list" ? "list" : "timeline" };
 }
 
 /** The season under way, else the latest one with real games, else the first. */
@@ -156,6 +164,16 @@ function buildPicker() {
   $("#chosen").addEventListener("click", (e) => {
     const b = e.target.closest("[data-remove]");
     if (!b) return;
+    if (b.dataset.remove.startsWith("@")) {
+      const at = new Set(state.at);
+      at.delete(b.dataset.remove.slice(1));
+      return apply({ ...state, at }).catch(showError);
+    }
+    if (b.dataset.remove.startsWith("!")) {
+      const vs = new Set(state.vs);
+      vs.delete(b.dataset.remove.slice(1));
+      return apply({ ...state, vs }).catch(showError);
+    }
     if (b.dataset.remove === "__all") return apply({ ...state, teams: new Set() }).catch(showError);
     const drop = new Set(expand(b.dataset.remove));
     apply({ ...state, teams: new Set([...state.teams].filter((id) => !drop.has(id))) }).catch(showError);
@@ -217,9 +235,21 @@ function syncControls() {
     b.setAttribute("aria-label", `Remove ${label(t)}`);
     chosen.append(b);
   }
+  for (const k of state.at) {
+    const st = allStadiums(league).get(k);
+    const b = btn("pchip on removable st-chip", `at ${st.name}`, { remove: `@${k}` });
+    b.setAttribute("aria-label", `Remove stadium ${st.name}`);
+    chosen.append(b);
+  }
+  for (const id of state.vs) {
+    const t = league.teamById.get(id);
+    const b = btn("pchip on removable vs-chip", `vs ${t.name}`, { remove: `!${id}` });
+    b.setAttribute("aria-label", `Remove opponent ${t.name}`);
+    chosen.append(b);
+  }
   // One tap back to every team.
   if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
-  chosen.hidden = !tokens.length;
+  chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
 
   // Selected state in the picker.
   for (const b of document.querySelectorAll("#picker [data-pick]")) {
@@ -257,41 +287,69 @@ async function apply(next) {
 
   const teamIds = state.teams.size ? state.teams : teamsFor(league, { kind: "all" });
 
-  // Following one team: the stadium tracker looks at every season still to
-  // come, whatever years are on screen.
-  let stadiums = null;
-  if (state.teams.size === 1) {
-    const focus = [...state.teams][0];
-    const ahead = seasonIndex.filter((e) => e.season >= defaultYear());
-    const [future, map] = await Promise.all([loadGames(ahead), loadMap().catch(() => null)]);
-    if (token !== renderToken) return;
-    const been = loadBeen();
-    const home = league.teamById.get(focus).stadium.name;
-    stadiums = {
-      rows: stadiumRows(league, focus, future),
-      lastSeason: seasonIndex.at(-1).season,
-      map,
-      onChange: () => apply(state).catch(showError),
-      // Timeline dot: an upcoming road game at a stadium not ticked yet.
-      // Timeline marks for road games: an orange dot for a stadium not ticked
-      // yet, faded for one already seen.
-      mark: (g) => {
-        const name = stadiumOf(league, g);
-        if (!name || name === home || isDecided(g.result)) return null;
-        return been.has(name) ? "seen-stadium" : "unseen";
-      },
-    };
-  }
+  // Stadium filter: works from every season still to come, for whatever
+  // teams are selected, so the map and list can say where they play next.
+  const ahead = seasonIndex.filter((e) => e.season >= defaultYear());
+  const visits = loadVisits();
+  const visitEntries = seasonIndex.filter((e) => visitSeasons(visits).includes(e.season));
+  const [future, map, visitGames] = await Promise.all([loadGames(ahead), loadMap().catch(() => null), loadGames(visitEntries)]);
+  if (token !== renderToken) return;
+  const focus = state.teams.size === 1 ? [...state.teams][0] : null;
+  const who = focus ? `the ${league.teamById.get(focus).name}` : state.teams.size ? "these teams" : "NFL teams";
+  const stadiumPanel = {
+    rows: stadiumRows(league, gamesInView(league, future, teamIds)),
+    at: state.at,
+    map,
+    who,
+    homeKeys: new Set([...state.teams].map((id) => homeKey(league, id))),
+    lastSeason: seasonIndex.at(-1).season,
+    onToggle: (key) => apply(toggleStadium(key)).catch(showError),
+    onClear: () => apply({ ...state, at: new Set(), vs: new Set() }).catch(showError),
+    vs: state.vs,
+    oppCounts: opponentCounts(league, gamesInView(league, future, teamIds), teamIds),
+    onToggleVs: (id) => apply(toggleOpponent(id)).catch(showError),
+    visits,
+    visitGames,
+    onVisitsChange: () => apply(state).catch(showError),
+  };
+  let shown = gamesInView(league, games, teamIds);
+  if (state.at.size) shown = filterByStadium(league, shown, state.at);
+  if (state.vs.size) shown = filterByOpponent(league, shown, teamIds, state.vs);
+  if (state.at.size || state.vs.size) stadiumPanel.results = shown;
+
   renderSchedule($("#schedule"), $("#summary"), league, {
     seasons,
-    games: gamesInView(league, games, teamIds),
+    games: shown,
+    filtered: state.at.size > 0 || state.vs.size > 0,
     teamIds,
     focus: state.teams.size === 1 ? [...state.teams][0] : null,
     explain: state.explain,
     mode: state.mode,
-    stadiums,
+    stadiumPanel,
   });
   document.title = `${titleFor(state)} · NFL Schedule`;
+}
+
+/**
+ * Add or remove a stadium from the filter. Picking the first stadium also
+ * widens the seasons to everything still to come, since the point is "every
+ * future game there"; the From/To controls show the change.
+ */
+function toggleStadium(key) {
+  const at = new Set(state.at);
+  at.has(key) ? at.delete(key) : at.add(key);
+  let years = state.years;
+  if (!state.at.size && !state.vs.size && at.size) years = seasonIndex.map((e) => e.season).filter((y) => y >= defaultYear());
+  return { ...state, at, years };
+}
+
+/** Add or remove an opponent; like stadiums, the first one widens to every season to come. */
+function toggleOpponent(id) {
+  const vs = new Set(state.vs);
+  vs.has(id) ? vs.delete(id) : vs.add(id);
+  let years = state.years;
+  if (!state.vs.size && !state.at.size && vs.size) years = seasonIndex.map((e) => e.season).filter((y) => y >= defaultYear());
+  return { ...state, vs, years };
 }
 
 function titleFor(s) {

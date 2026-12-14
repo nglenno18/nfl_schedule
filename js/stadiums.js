@@ -1,14 +1,16 @@
-// Stadium tracker: for one team, every NFL stadium and the next time the team
-// plays there, so a fan following the team can plan to see them all.
+// Stadium filter: pick one or more stadiums (on the map or in the list) and
+// the schedule narrows to every future game the selected teams play there.
 //
-// Only decided details count. A dated game gives a date; a projected season
-// gives just the year; a standings game whose opponent isn't known yet only
-// makes a stadium a "maybe". "Been there" ticks are kept in this browser.
+// A stadium's key is its first home team's id (MetLife = "NYG", SoFi = "LAC"),
+// which keeps links short: #...&at=GB,KC.
+//
+// Only decided details count. A projected game is at the home team's stadium
+// (international games are assigned when each schedule comes out). A standings
+// game whose home team isn't known yet only "maybe" happens at a stadium.
 
 import { isDecided } from "./data.js";
-import { showTile } from "./timeline.js";
-
-const STORE = "nfl-schedule:been";
+import { showTile, closeTile } from "./timeline.js";
+import { addVisit, removeVisit } from "./visits.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -17,29 +19,26 @@ function el(tag, cls, ...children) {
   return e;
 }
 
-export function loadBeen() {
-  try { return new Set(JSON.parse(localStorage.getItem(STORE) ?? "[]")); } catch { return new Set(); }
-}
-function saveBeen(set) {
-  try { localStorage.setItem(STORE, JSON.stringify([...set])); } catch { /* private mode */ }
-}
-
-/** Every NFL stadium once, with the team(s) that call it home. */
+/** Every NFL stadium once: { key, name, city, hosts: [team ids] }, by key. */
 export function allStadiums(league) {
   const byName = new Map();
   for (const t of league.teams) {
-    const s = byName.get(t.stadium.name) ?? { name: t.stadium.name, city: t.stadium.city, hosts: [] };
+    const s = byName.get(t.stadium.name) ?? { key: t.id, name: t.stadium.name, city: t.stadium.city, hosts: [] };
     s.hosts.push(t.id);
     byName.set(s.name, s);
   }
-  return byName;
+  return new Map([...byName.values()].map((s) => [s.key, s]));
+}
+
+/** Stadium key for a team's home stadium. */
+export function homeKey(league, teamId) {
+  const name = league.teamById.get(teamId).stadium.name;
+  return league.teams.find((t) => t.stadium.name === name).id;
 }
 
 /**
- * Where a game is played, when that's decided: its own venue, or the home
- * team's stadium once the season's schedule is out. Null for projected games
- * (international games are assigned at the schedule release) and for games
- * whose home team isn't known yet.
+ * Where a game is played, once that's decided: its own venue, or the home
+ * team's stadium once the season's schedule is out. Null otherwise.
  */
 export function stadiumOf(league, g) {
   if (isDecided(g.venue)) return g.venue.name;
@@ -48,11 +47,17 @@ export function stadiumOf(league, g) {
   return league.teamById.get(g.home).stadium.name;
 }
 
-/** Same, but for projected seasons too: the stadium the formula expects. */
-function expectedStadium(league, g) {
-  if (isDecided(g.venue)) return g.venue.name;
-  if (typeof g.home !== "string") return null;
-  return league.teamById.get(g.home).stadium.name;
+/**
+ * Which stadium a game is at, as a key, for filtering: a game with its own
+ * (international / neutral) venue matches no NFL stadium; otherwise the home
+ * team's stadium, projected seasons included. A standings game whose home team
+ * isn't known yet lists the stadiums it might be at as `maybe`.
+ */
+export function stadiumMatch(league, g) {
+  if (isDecided(g.venue)) return { key: null, maybe: [] };
+  if (typeof g.home === "string") return { key: homeKey(league, g.home), maybe: [] };
+  const div = league.divisionById.get(g.home.division);
+  return { key: null, maybe: (div?.teams ?? []).map((id) => homeKey(league, id)) };
 }
 
 const todayISO = () => {
@@ -61,127 +66,71 @@ const todayISO = () => {
 };
 
 /** Games still to come: not played, and not dated in the past. */
-const upcoming = (g, today) => !isDecided(g.result) && !(isDecided(g.date) && g.date < today);
+export function isUpcoming(g) {
+  return !isDecided(g.result) && !(isDecided(g.date) && g.date < todayISO());
+}
+
+/** Keep upcoming games at any of the stadium keys in `at` (maybes included). */
+export function filterByStadium(league, games, at) {
+  return games.filter((g) => {
+    if (!isUpcoming(g)) return false;
+    const m = stadiumMatch(league, g);
+    return (m.key && at.has(m.key)) || m.maybe.some((k) => at.has(k));
+  });
+}
+
+/** Teams a side of a game could be: a team id, or a standings slot's division. */
+const sideTeams = (league, side) => (typeof side === "string" ? [side] : league.divisionById.get(side.division)?.teams ?? []);
 
 /**
- * One row per stadium for `teamId`, from upcoming games in `games`
- * (each tagged with season and seasonStatus), soonest first.
+ * Upcoming games where the selected teams (`teamIds`) play any team in `vs`,
+ * home or away. A standings game counts as a maybe when the opponent's
+ * division includes one of them.
  */
-export function stadiumRows(league, teamId, games) {
-  const today = todayISO();
-  const stadiums = allStadiums(league);
-  const rows = new Map([...stadiums.values()].map((s) => [s.name, { ...s, visits: [], maybe: [] }]));
-  const mine = games.filter((g) => (g.home === teamId || g.away === teamId) && upcoming(g, today));
+export function filterByOpponent(league, games, teamIds, vs) {
+  const sel = (side) => typeof side !== "string" || teamIds.has(side);
+  const opp = (side) => sideTeams(league, side).some((id) => vs.has(id));
+  return games.filter((g) => isUpcoming(g) && ((opp(g.home) && sel(g.away)) || (opp(g.away) && sel(g.home))));
+}
 
-  for (const g of mine) {
-    const name = expectedStadium(league, g);
-    if (name) {
-      if (!rows.has(name)) rows.set(name, { name, city: g.venue?.city ?? "", hosts: [], visits: [], maybe: [], neutral: true });
-      rows.get(name).visits.push(g);
-    } else if (typeof g.home !== "string") {
-      // Standings game at a team from this division, not known yet.
-      for (const id of league.divisionById.get(g.home.division)?.teams ?? []) {
-        rows.get(league.teamById.get(id).stadium.name).maybe.push(g);
-      }
+/** Per opponent team id: how many upcoming games the selected teams play them. */
+export function opponentCounts(league, games, teamIds) {
+  const n = new Map(league.teams.map((t) => [t.id, 0]));
+  for (const g of games.filter(isUpcoming)) {
+    for (const [a, b] of [[g.home, g.away], [g.away, g.home]]) {
+      if (typeof a === "string" && (typeof b !== "string" || teamIds.has(b))) n.set(a, n.get(a) + 1);
     }
   }
-  const order = (g) => `${g.season}-${g.date ?? "99"}-${String(g.week ?? 99).padStart(2, "0")}`;
+  for (const id of teamIds) if (teamIds.size < league.teams.length) n.set(id, 0); // not their own opponent
+  return n;
+}
+
+const order = (g) => `${g.season}-${g.date ?? "99"}-${String(g.week ?? 99).padStart(2, "0")}`;
+
+/** Per stadium: upcoming games (and maybes) among the games given, soonest first. */
+export function stadiumRows(league, games) {
+  const rows = new Map([...allStadiums(league).values()].map((s) => [s.key, { ...s, visits: [], maybe: [] }]));
+  for (const g of games.filter(isUpcoming)) {
+    const m = stadiumMatch(league, g);
+    if (m.key) rows.get(m.key).visits.push(g);
+    for (const k of m.maybe) rows.get(k).maybe.push(g);
+  }
   for (const r of rows.values()) {
     r.visits.sort((a, b) => order(a).localeCompare(order(b)));
-    r.maybe.sort((a, b) => order(a).localeCompare(order(b)));
-    r.home = r.hosts.includes(teamId);
     r.next = r.visits[0] ?? null;
-    r.nextMaybe = !r.next || (r.maybe[0] && r.maybe[0].season < r.next.season) ? r.maybe[0] ?? null : null;
-    r.sortKey = r.next ? order(r.next) : r.nextMaybe ? `${order(r.nextMaybe)}~` : "~";
   }
-  return [...rows.values()].sort((a, b) => a.sortKey.localeCompare(b.sortKey) || a.name.localeCompare(b.name));
+  return [...rows.values()];
 }
 
-const fmtDate = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const fmtDate = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 function nextText(g) {
-  if (isDecided(g.date)) {
-    const d = fmtDate.format(new Date(`${g.date}T12:00:00Z`));
-    return isDecided(g.week) ? `${d} · Week ${g.week}` : d;
-  }
-  if (isDecided(g.week)) return `${g.season} · Week ${g.week}, date TBD`;
-  return `${g.season} season, date TBD`;
+  if (isDecided(g.date)) return fmtDate.format(new Date(`${g.date}T12:00:00Z`));
+  if (isDecided(g.week)) return `${g.season} · Week ${g.week}`;
+  return `${g.season}, date TBD`;
 }
 
-/**
- * The tracker panel. `lastSeason` is the last season in the data, for the
- * "not on the schedule" line. onChange() runs after a "been there" tick.
- */
-export function renderStadiums(league, teamId, rows, lastSeason, onChange, map) {
-  const team = league.teamById.get(teamId);
-  const been = loadBeen();
-  const nflRows = rows.filter((r) => !r.neutral || r.next);
-  const total = nflRows.filter((r) => !r.neutral).length;
-  const seen = nflRows.filter((r) => !r.neutral && been.has(r.name)).length;
-
-  const box = el("details", "stadiums");
-  box.open = sessionStorage.getItem("nfl-schedule:stadiums-closed") !== "1";
-  box.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadiums-closed", box.open ? "0" : "1"));
-  const bar = el("span", "st-bar", el("span", "st-fill"));
-  bar.firstChild.style.width = `${(seen / total) * 100}%`;
-  box.append(el("summary", null,
-    el("span", "st-title", `Stadium tracker: follow the ${team.name}`),
-    el("span", "st-count", `${seen} of ${total} stadiums seen`), bar));
-
-  const hide = el("label", "toggle st-hide", Object.assign(document.createElement("input"), { type: "checkbox", checked: localStorage.getItem("nfl-schedule:hide-seen") !== "0" }), el("span", null, "Hide stadiums I've been to"));
-  const list = el("ol", "st-list");
-  const draw = () => {
-    list.replaceChildren();
-    for (const r of nflRows) {
-      if (hide.firstChild.checked && been.has(r.name)) continue;
-      const tick = Object.assign(document.createElement("input"), { type: "checkbox", checked: been.has(r.name) });
-      tick.setAttribute("aria-label", `I've been to ${r.name}`);
-      tick.addEventListener("change", () => {
-        tick.checked ? been.add(r.name) : been.delete(r.name);
-        saveBeen(been);
-        onChange();
-      });
-      const hosts = r.home ? "Home" : r.neutral ? "Neutral site" : r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
-      const when = r.next
-        ? el("span", "st-next", nextText(r.next), r.visits.length > 1 && !r.home ? el("span", "muted", ` · ${r.visits.length} visits through ${lastSeason}`) : null)
-        : r.nextMaybe
-          ? el("span", "st-next maybe", `Maybe ${r.nextMaybe.season}: depends on ${r.nextMaybe.season - 1} standings`)
-          : el("span", "st-next none", `Not on the schedule through ${lastSeason}`);
-      const li = el("li", `st-row${been.has(r.name) ? " seen" : ""}${r.home ? " home" : ""}`,
-        el("label", "st-check", tick),
-        el("div", "st-body",
-          el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
-          el("div", "st-city muted", r.city),
-          when));
-      const open = el("button", "st-open", "When?");
-      open.type = "button";
-      open.setAttribute("aria-label", `When the ${team.name} play at ${r.name}`);
-      open.addEventListener("click", (e) => { e.stopPropagation(); showTile(open, stadiumCard(league, team, r, been, lastSeason, onChange)); });
-      li.append(open);
-      list.append(li);
-    }
-  };
-  hide.firstChild.addEventListener("change", () => {
-    localStorage.setItem("nfl-schedule:hide-seen", hide.firstChild.checked ? "1" : "0");
-    draw();
-  });
-  draw();
-  if (map) box.append(renderMap(league, team, nflRows, been, lastSeason, map, onChange));
-
-  // The list sits under the map, folded away until wanted.
-  const togo = nflRows.filter((r) => !r.neutral && !been.has(r.name)).length;
-  const listBox = el("details", "st-listbox");
-  listBox.open = sessionStorage.getItem("nfl-schedule:stadium-list-open") === "1";
-  listBox.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadium-list-open", listBox.open ? "1" : "0"));
-  listBox.append(
-    el("summary", null, `Stadium list · ${togo} to go${seen ? `, ${seen} seen` : ""}`),
-    el("p", "muted st-note", `Next time the ${team.name} play at each stadium, soonest first. Projected seasons give the year only; international games are assigned when each schedule comes out. Tick a stadium once you've been: it drops off this list, turns green on the map, and its games fade on the timeline. Ticks are saved in this browser.`),
-    hide, list);
-  box.append(listBox);
-  return box;
-}
-
-// ---- map -------------------------------------------------------------------
+// ---- panel -----------------------------------------------------------------
 
 const SVGNS = "http://www.w3.org/2000/svg";
 function svg(tag, attrs, ...children) {
@@ -191,86 +140,320 @@ function svg(tag, attrs, ...children) {
   return e;
 }
 
-/** A stadium's marker state, for its colour. */
-function status(r, been) {
-  if (r.home) return "home";
-  if (been.has(r.name)) return "seen";
-  if (r.next && (isDecided(r.next.date) || isDecided(r.next.week))) return "dated";
-  if (r.next) return "projected";
-  if (r.nextMaybe) return "maybe";
-  return "none";
+/**
+ * The stadium filter panel.
+ * opts = { rows, at: Set of keys, map, who: "the Chiefs" | "these teams",
+ *          homeKeys: Set (home stadiums of the selected teams, labelled),
+ *          lastSeason, onToggle(key), onClear() }
+ */
+export function renderStadiumPanel(league, opts) {
+  const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], visits = {}, visitGames = [], onVisitsChange = () => {},
+    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {} } = opts;
+  const filtering = at.size > 0 || vs.size > 0;
+  const box = el("details", "stadiums");
+  box.open = filtering || sessionStorage.getItem("nfl-schedule:stadiums-open") !== "0";
+  box.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadiums-open", box.open ? "1" : "0"));
+
+  const names = [...at].map((k) => rows.find((r) => r.key === k)?.name).filter(Boolean);
+  const opps = [...vs].map((id) => league.teamById.get(id).name);
+  const joinUp = (xs, many) => (xs.length <= 2 ? xs.join(" and ") : `${xs.length} ${many}`);
+  box.append(el("summary", null,
+    el("span", "st-title", "Map"),
+    el("span", "st-count", filtering
+      ? `Every future game ${who} play${vs.size ? ` vs ${joinUp(opps, "teams")}` : ""}${at.size ? ` at ${joinUp(names, "stadiums")}` : ""}`
+      : `Tap the map to see every future game ${who} play at a stadium or against a team`)));
+
+  // What a tap on the map does: games at a stadium, or games against its team.
+  let mode = sessionStorage.getItem("nfl-schedule:map-mode") === "vs" ? "vs" : "at";
+  const seg = el("div", "st-mode");
+  seg.setAttribute("role", "radiogroup");
+  seg.setAttribute("aria-label", "Tapping the map shows");
+  seg.append(el("span", "muted", "Tap the map for:"));
+  for (const [m, text] of [["at", "Games at this stadium"], ["vs", "Games vs this team"]]) {
+    const b = el("button", `pchip${mode === m ? " on" : ""}`, text);
+    b.type = "button";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", String(mode === m));
+    b.addEventListener("click", () => {
+      sessionStorage.setItem("nfl-schedule:map-mode", m);
+      mode = m;
+      for (const x of seg.querySelectorAll("button")) {
+        const on = x === b;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-checked", String(on));
+      }
+      mapBox.replaceWith((mapBox = drawMap()));
+    });
+    seg.append(b);
+  }
+  box.append(seg);
+
+  // Opponent dropdown: the same as tapping a team on the map in "vs" mode.
+  const pickVs = el("select", "st-vs-select");
+  pickVs.setAttribute("aria-label", "Add an opponent");
+  pickVs.append(new Option(vs.size ? "Add another opponent…" : "Opponent: any team", ""));
+  for (const d of league.divisions) {
+    const og = document.createElement("optgroup");
+    og.label = d.name;
+    for (const id of d.teams) {
+      const t = league.teamById.get(id);
+      const n = oppCounts.get(id) ?? 0;
+      const o = new Option(`${vs.has(id) ? "✓ " : ""}${t.location} ${t.name}${n ? ` · ${n} upcoming` : ""}`, id);
+      og.append(o);
+    }
+    pickVs.append(og);
+  }
+  pickVs.addEventListener("change", () => { if (pickVs.value) onToggleVs(pickVs.value); });
+  box.append(pickVs);
+
+  // Map first, so it stays put while stadiums are tapped; the matches follow.
+  const drawMap = () => (map ? renderMap(league, rows, at, map, homeKeys, visits, mode === "vs" ? { vs, oppCounts, onToggle: onToggleVs } : null, onToggle) : el("div"));
+  let mapBox = drawMap();
+  box.append(mapBox);
+
+  if (filtering) {
+    const clear = el("button", "pchip ghost st-clear", "Clear map filters");
+    clear.type = "button";
+    clear.addEventListener("click", onClear);
+    // The matches right here, next to the map, so there's no scrolling to see them.
+    const byKey = new Map(rows.map((r) => [r.key, r]));
+    const sortedResults = [...results].sort((a, b) => order(a).localeCompare(order(b)));
+    const ul = el("ul", "st-results");
+    for (const g of sortedResults.slice(0, 25)) {
+      const m = stadiumMatch(league, g);
+      const maybe = m.maybe.filter((k) => !at.size || at.has(k));
+      const where = isDecided(g.venue) ? g.venue.name : m.key ? byKey.get(m.key).name : `maybe ${maybe.map((k) => byKey.get(k).name).join(" / ")}`;
+      const name = (side) => (typeof side === "string" ? league.teamById.get(side).name : `${league.divisionById.get(side.division).name} team`);
+      ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)} · `, el("span", "muted", where)));
+    }
+    if (sortedResults.length > 25) ul.append(el("li", "muted", `+ ${sortedResults.length - 25} more below`));
+    if (!sortedResults.length) ul.append(el("li", "muted", `No upcoming games match through ${lastSeason}.`));
+    box.append(el("p", "st-results-h", `${sortedResults.length} upcoming game${sortedResults.length === 1 ? "" : "s"}`), ul, clear);
+  }
+
+
+  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange));
+
+  // Collapsible list: the same choices as the map, with the next game there.
+  const listBox = el("details", "st-listbox");
+  listBox.open = sessionStorage.getItem("nfl-schedule:stadium-list-open") === "1";
+  listBox.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadium-list-open", listBox.open ? "1" : "0"));
+  const withGames = rows.filter((r) => r.visits.length).length;
+  listBox.append(el("summary", null, `Stadium list · ${withGames} of ${rows.length} on the schedule through ${lastSeason}`));
+  const list = el("ol", "st-list");
+  const sorted = [...rows].sort((a, b) => (a.next ? order(a.next) : "~").localeCompare(b.next ? order(b.next) : "~") || a.name.localeCompare(b.name));
+  for (const r of sorted) {
+    const tick = Object.assign(document.createElement("input"), { type: "checkbox", checked: at.has(r.key) });
+    tick.setAttribute("aria-label", `Filter to ${r.name}`);
+    tick.addEventListener("change", () => onToggle(r.key));
+    const hosts = homeKeys.has(r.key) ? "Home" : r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
+    const when = r.next
+      ? el("span", "st-next", `Next: ${nextText(r.next)}`, r.visits.length > 1 ? el("span", "muted", ` · ${r.visits.length} games through ${lastSeason}`) : null)
+      : r.maybe.length
+        ? el("span", "st-next maybe", `Maybe ${r.maybe[0].season} (depends on standings)`)
+        : el("span", "st-next none", `None through ${lastSeason}`);
+    list.append(el("li", `st-row${at.has(r.key) ? " on" : ""}`,
+      el("label", "st-check", tick),
+      el("div", "st-body",
+        el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
+        el("div", "st-city muted", r.city),
+        when,
+        visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null)));
+  }
+  listBox.append(list);
+  box.append(listBox);
+  return box;
 }
 
-const STATUS_TEXT = {
-  home: "Home stadium",
-  seen: "Been there",
-  dated: "Next visit is dated",
-  projected: "Visit planned, date TBD",
-  maybe: "Maybe (standings)",
-  none: "No visit through",
-};
-
-function renderMap(league, team, rows, been, lastSeason, map, onChange) {
-  const wrap = el("div", "st-map");
-  const root = svg("svg", { viewBox: `0 0 ${map.width} ${map.height}`, role: "img", "aria-label": `Map of NFL stadiums for the ${team.name}` });
-  root.append(svg("path", { d: map.land, class: "land" }), svg("path", { d: map.borders, class: "borders" }));
-  // Draw far-off stadiums first so the soonest ones sit on top.
-  for (const r of [...rows].reverse()) {
-    const xy = map.stadiums[r.name];
-    if (!xy) continue;
-    const st = status(r, been);
-    const label = `${r.name} (${r.hosts.map((id) => league.teamById.get(id).name).join(" & ")})`;
-    const g = svg("g", { class: `pin ${st}`, transform: `translate(${xy[0]} ${xy[1]})`, tabindex: "0", role: "button", "aria-label": label },
-      svg("title", null), svg("circle", { r: 22, class: "hit" }), svg("circle", { r: r.home ? 11 : 9, class: "dot" }));
-    g.querySelector("title").textContent = label;
-    if (r.home || st === "dated") g.append(svg("text", { y: -15, "text-anchor": "middle" }));
-    if (g.querySelector("text")) g.querySelector("text").textContent = r.hosts.join("/");
-    const open = (e) => { e.stopPropagation(); showTile(g, stadiumCard(league, team, r, been, lastSeason, onChange)); };
-    g.addEventListener("click", open);
-    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } });
-    root.append(g);
+/** Spread pins that sit on top of each other (Baltimore and Washington are 9px apart). */
+function declutter(points, minSep) {
+  const pos = points.map((p) => ({ ...p, x: p.x0, y: p.y0 }));
+  for (let it = 0; it < 80; it++) {
+    let moved = false;
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = i + 1; j < pos.length; j++) {
+        const a = pos[i], b = pos[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d = Math.hypot(dx, dy);
+        if (d >= minSep) continue;
+        if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+        const push = (minSep - d) / 2;
+        a.x -= (dx / d) * push; a.y -= (dy / d) * push;
+        b.x += (dx / d) * push; b.y += (dy / d) * push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
   }
+  return pos;
+}
+
+function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
+  const wrap = el("div", "st-map");
+  const root = svg("svg", { viewBox: `0 0 ${map.width} ${map.height}`, role: "group", "aria-label": "Stadium map: tap a stadium to filter" });
+  root.append(svg("path", { d: map.land, class: "land" }), svg("path", { d: map.borders, class: "borders" }));
+  const placed = declutter(rows.filter((r) => map.stadiums[r.name]).map((r) => ({ r, x0: map.stadiums[r.name][0], y0: map.stadiums[r.name][1] })), 34);
+  const leaders = svg("g", { class: "leaders" });
+  root.append(leaders);
+  const pins = [];
+  for (const p of placed) {
+    const { r } = p;
+    let on = at.has(r.key);
+    let st = on ? "on" : r.visits.length ? "has" : r.maybe.length ? "maybe" : "none";
+    if (vsMode) {
+      on = r.hosts.some((id) => vsMode.vs.has(id));
+      st = on ? "on" : r.hosts.some((id) => vsMode.oppCounts.get(id)) ? "has" : "none";
+    }
+    const been = (visits[r.key] ?? []).length > 0;
+    const label = `${r.name} (${r.hosts.map((id) => league.teamById.get(id).name).join(" & ")})`;
+    if (Math.hypot(p.x - p.x0, p.y - p.y0) > 3) {
+      leaders.append(svg("line", { x1: p.x0, y1: p.y0, x2: p.x, y2: p.y }), svg("circle", { cx: p.x0, cy: p.y0, r: 3 }));
+    }
+    const g = svg("g", { class: `pin ${st}${been ? " been" : ""}`, transform: `translate(${p.x} ${p.y})`, tabindex: "0", role: "checkbox", "aria-checked": String(on), "aria-label": label, "data-key": r.key },
+      svg("title", null), svg("circle", { r: 9, class: "dot" }));
+    if (been) g.append(svg("circle", { r: 14, class: "ring" }));
+    g.querySelector("title").textContent = `${label}: ${r.visits.length} upcoming game${r.visits.length === 1 ? "" : "s"}${been ? " · visited" : ""}`;
+    if (on || homeKeys.has(r.key)) {
+      const t = svg("text", { y: -16, "text-anchor": "middle" });
+      const picked = vsMode ? r.hosts.filter((id) => vsMode.vs.has(id)) : [];
+      t.textContent = (picked.length ? picked : r.hosts).join("/");
+      g.append(t);
+    }
+    g.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (!vsMode) onToggle(r.key);
+      else if (r.hosts.length === 1) vsMode.onToggle(r.hosts[0]);
+      else showTile(g, chooser(league, [r], at, visits, vsMode));
+    });
+    root.append(g);
+    pins.push({ r, g, x: p.x, y: p.y });
+  }
+  for (const p of [...root.querySelectorAll(".pin.on")]) root.append(p); // selected on top
+
+  // One tap handler for the whole map: find the pins near the finger. One
+  // clear winner toggles straight away; pins too close to tell apart (the
+  // Northeast on a phone) open a short list to pick from.
+  root.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const ctm = root.getScreenCTM();
+    if (!ctm) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+    const scale = root.getBoundingClientRect().width / map.width; // screen px per map unit
+    const near = pins
+      .map((p) => ({ ...p, d: Math.hypot(p.x - pt.x, p.y - pt.y) * scale }))
+      .filter((p) => p.d <= 28)
+      .sort((a, b) => a.d - b.d);
+    if (!near.length) { closeTile(); return; }
+    const clear = near.length === 1 || near[1].d - near[0].d > 14;
+    if (clear && !vsMode) { closeTile(); onToggle(near[0].r.key); return; }
+    if (clear && near[0].r.hosts.length === 1) { closeTile(); vsMode.onToggle(near[0].r.hosts[0]); return; }
+    // Close together, or a shared stadium (MetLife, SoFi) in "vs" mode: pick from a list.
+    showTile(near[0].g, chooser(league, (clear ? near.slice(0, 1) : near.filter((p) => p.d - near[0].d <= 14).slice(0, 5)).map((p) => p.r), at, visits, vsMode, onToggle));
+  });
   wrap.append(root);
   const legend = el("div", "tl-legend muted st-legend");
-  for (const k of ["home", "dated", "projected", "maybe", "none", "seen"]) {
-    legend.append(el("span", null, el("i", `pin-sw ${k}`), ` ${STATUS_TEXT[k]}${k === "none" ? ` ${lastSeason}` : ""}`));
-  }
-  legend.append(el("span", null, "Tap a stadium"));
+  legend.append(...[
+    el("span", null, el("i", "pin-sw on"), " Selected"),
+    el("span", null, el("i", "pin-sw has"), vsMode ? " Plays them in the future" : " Has upcoming games"),
+    vsMode ? null : el("span", null, el("i", "pin-sw maybe"), " Maybe (standings)"),
+    el("span", null, el("i", "pin-sw none"), " None scheduled"),
+    el("span", null, el("i", "pin-sw been"), " Visited"),
+    el("span", null, vsMode ? "Tap a team to see games against them; tap again to remove" : "Tap stadiums to filter; tap again to remove")].filter(Boolean));
   wrap.append(legend);
   return wrap;
 }
 
-/** Tile content: every upcoming game for this team at this stadium. */
-function stadiumCard(league, team, r, been, lastSeason, onChange) {
-  const card = el("article", "game st-card");
-  const hosts = r.home ? `${team.name} home` : r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
-  card.append(el("div", "matchup", el("span", "team", r.name)), el("div", "meta", el("span", null, r.city), el("span", "chip", hosts)));
-  // Tick it right here, from the map.
-  if (!r.home) {
-    const on = been.has(r.name);
-    const b = el("button", `pchip st-been-btn${on ? " on" : ""}`, on ? "✓ Been here" : "Mark as been here");
+/** Pick one of several close-together stadiums (or, in "vs" mode, their teams). */
+function chooser(league, rows, at, visits, vsMode, onToggle) {
+  const box = el("div", "st-chooser");
+  box.append(el("p", "st-chooser-h", vsMode ? "Games vs which team?" : "Games at which stadium?"));
+  const choice = (on, name, sub, extra, act) => {
+    const b = el("button", `st-choice${on ? " on" : ""}`, el("span", "st-choice-name", name), el("span", "st-choice-sub muted", sub, extra), el("span", "st-choice-act", on ? "Remove" : "Filter"));
     b.type = "button";
     b.setAttribute("aria-pressed", String(on));
-    b.addEventListener("click", () => {
-      on ? been.delete(r.name) : been.add(r.name);
-      saveBeen(been);
-      onChange?.();
-    });
-    card.append(b);
+    b.addEventListener("click", () => { closeTile(); act(); });
+    box.append(b);
+  };
+  for (const r of rows) {
+    const been = (visits[r.key] ?? []).length;
+    const seen = been ? ` · Visited ${been}×` : "";
+    if (vsMode) {
+      for (const id of r.hosts) {
+        const t = league.teamById.get(id);
+        const n = vsMode.oppCounts.get(id) ?? 0;
+        choice(vsMode.vs.has(id), `vs ${t.location} ${t.name}`, `${n} upcoming game${n === 1 ? "" : "s"} · ${r.name}`, seen, () => vsMode.onToggle(id));
+      }
+    } else {
+      const hosts = r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
+      choice(at.has(r.key), `at ${r.name}`, `${hosts} · ${r.next ? `Next: ${nextText(r.next)}` : r.maybe.length ? `Maybe ${r.maybe[0].season}` : "None scheduled"}`, seen, () => onToggle(r.key));
+    }
   }
-  const list = el("ul", "st-visits");
-  const LIMIT = 12;
-  for (const g of r.visits.slice(0, LIMIT)) {
-    const opp = g.home === team.id ? g.away : g.home;
-    const vs = typeof opp === "string" ? `${g.home === team.id ? "vs" : "@"} ${league.teamById.get(opp).name}` : "";
-    list.append(el("li", null, el("b", null, nextText(g)), vs ? ` · ${vs}` : null));
+  return box;
+}
+
+const fmtDay = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const dayText = (date) => fmtDay.format(new Date(`${date}T12:00:00Z`));
+
+/** The game at a stadium on a date, if the data has one. */
+function gameAt(league, games, key, date) {
+  return games.find((g) => g.date === date && stadiumMatch(league, g).key === key) ?? null;
+}
+
+function gameText(league, g) {
+  const t = (id) => league.teamById.get(id).name;
+  const r = g.result;
+  return isDecided(r) ? `${t(g.away)} ${r.away} @ ${t(g.home)} ${r.home}` : `${t(g.away)} @ ${t(g.home)}`;
+}
+
+/** "My visits": add the days you went, see them per stadium. */
+function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
+  const byKey = new Map(rows.map((r) => [r.key, r]));
+  const keys = Object.keys(visits).filter((k) => byKey.has(k) && visits[k].length);
+  const box = el("details", "st-visits");
+  box.open = sessionStorage.getItem("nfl-schedule:visits-open") === "1";
+  box.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:visits-open", box.open ? "1" : "0"));
+  const days = keys.reduce((n, k) => n + visits[k].length, 0);
+  box.append(el("summary", null, `My visits · ${keys.length} of ${rows.length} stadiums${days ? ` · ${days} day${days === 1 ? "" : "s"}` : ""}`));
+
+  // Add a visit
+  const form = el("form", "st-visit-form");
+  const pick = el("select");
+  pick.setAttribute("aria-label", "Stadium you visited");
+  for (const r of [...rows].sort((a, b) => a.name.localeCompare(b.name))) {
+    pick.append(Object.assign(document.createElement("option"), { value: r.key, textContent: `${r.name} (${r.hosts.join("/")})` }));
   }
-  if (r.visits.length > LIMIT) list.append(el("li", "muted", `+ ${r.visits.length - LIMIT} more through ${lastSeason}`));
-  for (const g of r.maybe) {
-    const div = league.divisionById.get(g.home.division).name;
-    list.append(el("li", "maybe", el("b", null, `Maybe ${g.season}`), ` · if ${r.hosts.map((id) => league.teamById.get(id).name).join(" or ")} finish in the same place in the ${div} as the ${team.name} do in theirs in ${g.season - 1}`));
+  const day = Object.assign(document.createElement("input"), { type: "date", required: true });
+  day.setAttribute("aria-label", "Day you visited");
+  const add = el("button", "pchip", "Add visit");
+  add.type = "submit";
+  form.append(pick, day, add);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!day.value) return;
+    addVisit(pick.value, day.value);
+    onVisitsChange();
+  });
+  box.append(form);
+
+  if (!keys.length) {
+    box.append(el("p", "muted st-visit-empty", "Log the days you went to a stadium. They're saved in this browser only."));
+    return box;
   }
-  if (!list.childElementCount) list.append(el("li", "none", `The ${team.name} don't play here through ${lastSeason}.`));
-  card.append(el("p", "st-visits-h muted", r.home ? "Upcoming home games" : `When the ${team.name} play here`), list);
-  return card;
+  const ul = el("ul", "st-visit-list");
+  for (const k of keys.sort((a, b) => byKey.get(a).name.localeCompare(byKey.get(b).name))) {
+    const r = byKey.get(k);
+    const dates = el("ul", "st-visit-days");
+    for (const d of visits[k]) {
+      const g = gameAt(league, visitGames, k, d);
+      const del = el("button", "st-visit-del", "×");
+      del.type = "button";
+      del.setAttribute("aria-label", `Remove visit on ${d}`);
+      del.addEventListener("click", () => { removeVisit(k, d); onVisitsChange(); });
+      dates.append(el("li", null, el("span", "st-visit-text", el("b", null, dayText(d)), g ? el("span", "muted", ` · ${gameText(league, g)}`) : null), del));
+    }
+    ul.append(el("li", null, el("div", "st-name", r.name, el("span", "st-hosts", r.city)), dates));
+  }
+  box.append(ul);
+  return box;
 }
