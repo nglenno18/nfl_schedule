@@ -226,7 +226,7 @@ export function renderSchedule(root, summary, league, view) {
   // With a stadium filter, seasons with no matching games are left out.
   const seasons = view.filtered ? view.seasons.filter((s) => view.games.some((g) => g.season === s.season)) : view.seasons;
   const multi = seasons.length > 1;
-  if (view.filtered && !seasons.length) root.append(el("p", "muted", "No upcoming games match the stadium and opponent filters."));
+  if (view.filtered && !seasons.length) root.append(el("p", "muted", "No games match the stadium and opponent filters."));
   seasons.forEach((season, i) => {
     const games = view.games.filter((g) => g.season === season.season);
     const opts = { focus: view.focus, explain: view.explain, teamIds: view.teamIds, filtered: view.filtered };
@@ -257,7 +257,7 @@ export function renderSchedule(root, summary, league, view) {
     (multi ? root : summary).append(head);
 
     if (!games.length) {
-      root.append(el("p", "muted", view.filtered ? "No upcoming games match the filters this season." : "No games in this view."));
+      root.append(el("p", "muted", view.filtered ? "No games match the filters this season." : "No games in this view."));
       return;
     }
     if (view.mode === "timeline") {

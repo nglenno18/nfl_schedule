@@ -71,10 +71,13 @@ export function isUpcoming(g) {
   return !isDecided(g.result) && !(isDecided(g.date) && g.date < todayISO());
 }
 
-/** Keep upcoming games at any of the stadium keys in `at` (maybes included). */
-export function filterByStadium(league, games, at) {
+/**
+ * Keep games at any of the stadium keys in `at` (maybes included): upcoming
+ * ones, or played ones too with `includePlayed` (a view that starts in a past season).
+ */
+export function filterByStadium(league, games, at, includePlayed = false) {
   return games.filter((g) => {
-    if (!isUpcoming(g)) return false;
+    if (!includePlayed && !isUpcoming(g)) return false;
     const m = stadiumMatch(league, g);
     return (m.key && at.has(m.key)) || m.maybe.some((k) => at.has(k));
   });
@@ -88,10 +91,10 @@ const sideTeams = (league, side) => (typeof side === "string" ? [side] : league.
  * home or away. A standings game counts as a maybe when the opponent's
  * division includes one of them.
  */
-export function filterByOpponent(league, games, teamIds, vs) {
+export function filterByOpponent(league, games, teamIds, vs, includePlayed = false) {
   const sel = (side) => typeof side !== "string" || teamIds.has(side);
   const opp = (side) => sideTeams(league, side).some((id) => vs.has(id));
-  return games.filter((g) => isUpcoming(g) && ((opp(g.home) && sel(g.away)) || (opp(g.away) && sel(g.home))));
+  return games.filter((g) => (includePlayed || isUpcoming(g)) && ((opp(g.home) && sel(g.away)) || (opp(g.away) && sel(g.home))));
 }
 
 /** Per opponent team id: how many upcoming games the selected teams play them. */
@@ -148,7 +151,7 @@ function svg(tag, attrs, ...children) {
  *          lastSeason, onToggle(key), onClear() }
  */
 export function renderStadiumPanel(league, opts) {
-  const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], visits = {}, visitGames = [], onVisitsChange = () => {},
+  const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {},
     vs = new Set(), oppCounts = new Map(), onToggleVs = () => {} } = opts;
   const filtering = at.size > 0 || vs.size > 0;
   const box = el("details", "stadiums");
@@ -230,11 +233,13 @@ export function renderStadiumPanel(league, opts) {
       const maybe = m.maybe.filter((k) => !at.size || at.has(k));
       const where = isDecided(g.venue) ? g.venue.name : m.key ? byKey.get(m.key).name : `maybe ${maybe.map((k) => byKey.get(k).name).join(" / ")}`;
       const name = (side) => (typeof side === "string" ? league.teamById.get(side).name : `${league.divisionById.get(side.division).name} team`);
-      ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)} · `, el("span", "muted", where)));
+      const score = isDecided(g.result) ? ` ${g.result.away}–${g.result.home}` : "";
+      ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)}${score} · `, el("span", "muted", where)));
     }
     if (sortedResults.length > 25) ul.append(el("li", "muted", `+ ${sortedResults.length - 25} more below`));
-    if (!sortedResults.length) ul.append(el("li", "muted", `No upcoming games match through ${lastSeason}.`));
-    box.append(el("p", "st-results-h", `${sortedResults.length} upcoming game${sortedResults.length === 1 ? "" : "s"}`), ul, clear);
+    const kind = includePlayed ? "" : "upcoming ";
+    if (!sortedResults.length) ul.append(el("li", "muted", `No ${kind}games match${includePlayed ? " in these seasons" : ` through ${lastSeason}`}.`));
+    box.append(el("p", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul, clear);
   }
 
 

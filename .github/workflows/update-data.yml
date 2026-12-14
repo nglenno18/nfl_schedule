@@ -59,8 +59,8 @@ jobs:
 
       - name: Rebuild seasons
         if: steps.gate.outputs.run == 'yes'
-        # Projects six years past the current one, so a new season appears each January.
-        run: node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through $(( $(date -u +%Y) + 6 ))
+        # Projects ten years past the current one, so a new season appears each January.
+        run: node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through $(( $(date -u +%Y) + 10 ))
 
       - name: Check the data
         if: steps.gate.outputs.run == 'yes'

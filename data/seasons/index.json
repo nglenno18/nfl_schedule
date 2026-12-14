@@ -50,6 +50,26 @@
       "season": 2032,
       "status": "projected",
       "file": "2032.json"
+    },
+    {
+      "season": 2033,
+      "status": "projected",
+      "file": "2033.json"
+    },
+    {
+      "season": 2034,
+      "status": "projected",
+      "file": "2034.json"
+    },
+    {
+      "season": 2035,
+      "status": "projected",
+      "file": "2035.json"
+    },
+    {
+      "season": 2036,
+      "status": "projected",
+      "file": "2036.json"
     }
   ]
 }

@@ -35,7 +35,7 @@ Standings games are opponent slots until the previous season is `final`; after t
 ```
 curl -L -o /tmp/games.csv     https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
 curl -L -o /tmp/standings.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv
-node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through 2032
+node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through 2036
 node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --check
 node scripts/validate.js
 ```
@@ -50,7 +50,7 @@ Run it weekly during the season for results, after the season for final standing
 - **Everything else, daily.** At 11:07 UTC it always runs in full, for date changes, flexed games, final standings and the May schedule release.
 - **By hand.** The Actions tab → "Update schedule data" → "Run workflow" always runs in full.
 
-It projects six years past the current one, so a new season appears each January. If the backtest or validation fails, nothing is committed. Otherwise any real change (not just the `updated` date) is committed to `main`, and GitHub Pages republishes the site.
+It projects ten years past the current one, so a new season appears each January. If the backtest or validation fails, nothing is committed. Otherwise any real change (not just the `updated` date) is committed to `main`, and GitHub Pages republishes the site.
 
 ## Past games for "My visits"
 
