@@ -435,21 +435,52 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (prefers-color-scheme: dark) { .star.on { background: #3a3110; border-color: #c9a000; color: #ffd84d; } }
 .cell { position: relative; }
 .cell.int::after { content: "★"; position: absolute; top: 0; right: 1px; font-size: 0.6rem; line-height: 1; color: #d4a000; }
-.int-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 0.75rem; margin: 0 0 0.75rem; }
-.int-box > summary { cursor: pointer; font-weight: 600; padding: 0.6rem 0; }
 .int-box > p { margin: 0 0 0.7rem; }
-.int-list { list-style: none; margin: 0 0 0.7rem; padding: 0 0 0 0.9rem; border-left: 2px solid var(--line); }
-.int-season { margin: 0.6rem 0 0.3rem -0.9rem; padding-left: 0.9rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.int-season:first-child { margin-top: 0.2rem; }
-.int-game { position: relative; display: flex; align-items: flex-start; gap: 0.4rem; margin: 0 0 0.45rem; padding: 0.45rem 0.3rem 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-.int-game.tc { border-left: 5px solid var(--t1); }
-@media (prefers-color-scheme: dark) { .int-game.tc { border-left-color: var(--t-bright); } }
-.int-dot { position: absolute; left: calc(-0.9rem - 6px); top: 0.85rem; width: 10px; height: 10px; border-radius: 50%; background: #d4a000; box-shadow: 0 0 0 2px var(--card); }
-.int-game.past { opacity: 0.6; }
-.int-game.past .int-dot { background: var(--muted); }
-.int-text { flex: 1; min-width: 0; }
-.int-when { font-weight: 700; }
-.int-matchup { font-weight: 600; }
-.int-where { font-size: 0.85rem; }
+.int-stats { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+.int-stat { background: var(--chip); border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 0.82rem; font-weight: 600; }
+.int-stat.new { background: #e6f6ec; color: #1d7a43; }
+.int-years { display: flex; gap: 0.35rem; overflow-x: auto; margin: 0.4rem 0 0.5rem; }
+.int-years .pchip { white-space: nowrap; }
+.int-cal { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.4rem; scroll-snap-type: x proximity; }
+.int-track { display: flex; width: max-content; }
+.int-season-block { display: flex; flex-direction: column; border-right: 3px solid var(--line); }
+.int-season-block:last-child { border-right: 0; }
+.int-season-h { padding: 0.35rem 0.6rem; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--chip); white-space: nowrap; }
+.int-cols { display: flex; flex: 1; }
+.int-col { width: 11rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; scroll-snap-align: start; }
+.int-col:last-child { border-right: 0; }
+.int-col-h { display: flex; justify-content: space-between; gap: 0.4rem; padding: 0.3rem 0.55rem; font-weight: 700; font-size: 0.85rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.int-col-h small { color: var(--muted); font-weight: 600; }
+.int-col.now .int-col-h { color: #c0392b; box-shadow: inset 0 -2px 0 #c0392b; }
+.int-col.now .int-col-h small { color: #c0392b; }
+.int-col.tbd { width: auto; min-width: 11rem; background: repeating-linear-gradient(135deg, transparent 0 6px, var(--chip) 6px 7px); }
+.int-col.tbd .int-col-h { font-style: italic; color: var(--muted); }
+.int-slot { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.4rem; min-height: 9rem; }
+.int-slot.row { flex-direction: row; }
+.int-slot.row .int-card { width: 10.2rem; flex: none; }
+.int-card { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); font-size: 0.82rem; }
+.int-band { display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.2rem 0.3rem 0.45rem; background: var(--chip); border-bottom: 3px solid var(--line); line-height: 1.15; }
+.int-card.tc .int-band { background: var(--t1); color: var(--tfg); border-bottom-color: var(--t2); }
+.int-band b { flex: 1; min-width: 0; }
+.int-num { flex: none; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #d4a000; color: #3a2c00; font-weight: 800; font-size: 0.68rem; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+.int-body { padding: 0.35rem 0.5rem 0.45rem; }
+.int-matchup { font-weight: 700; }
+.int-when { font-size: 0.76rem; color: var(--muted); }
+.int-badge { display: inline-block; margin-top: 0.25rem; font-size: 0.66rem; font-weight: 800; padding: 0.1rem 0.45rem; border-radius: 999px; white-space: nowrap; }
+.int-badge.new { background: #e6f6ec; color: #1d7a43; }
+.int-badge.been { background: var(--chip); color: var(--muted); }
+.int-card.past { opacity: 0.6; }
+.int-card.past .int-num { background: #c9ccd2; }
+.int-hint { font-size: 0.8rem; margin: 0 0 0.6rem; }
+.int-band .int-del { width: 1.9rem; height: 1.9rem; font-size: 1.1rem; color: inherit; opacity: 0.85; }
 .int-del { flex: none; font: inherit; font-size: 1.2rem; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
 .int-del:hover { background: var(--chip); }
+@media (prefers-color-scheme: dark) {
+  .int-stat.new, .int-badge.new { background: #173a25; color: #7fd8a0; }
+}
+.int-card[data-key] { cursor: pointer; }
+.int-card.hi { outline: 3px solid #d4a000; outline-offset: -1px; }
+.pin .trip-ring { fill: none; stroke: #d4a000; stroke-width: 5; animation: trip-pulse 1.4s ease-in-out infinite; }
+@keyframes trip-pulse { 50% { stroke-width: 9; stroke-opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .pin .trip-ring { animation: none; } }
+@media (max-width: 700px) { .pin .trip-ring { r: 27px; stroke-width: 7; } }

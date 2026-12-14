@@ -347,7 +347,7 @@ async function apply(next) {
   await showInterested();
 }
 
-/** "Interested games": the starred games, from whichever seasons hold them. */
+/** "Trip ideas": the starred games, from whichever seasons hold them. */
 let interestedToken = 0;
 async function showInterested() {
   const token = ++interestedToken;
@@ -356,7 +356,7 @@ async function showInterested() {
   if (token !== interestedToken) return;
   const d = new Date();
   const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  $("#interested").replaceChildren(renderInterested(league, interestedGames(league, games), { today }));
+  $("#trip-slot")?.replaceChildren(renderInterested(league, interestedGames(league, games), { today, visits: loadVisits(), homeKey }));
 }
 
 // The map filter widens the view to every season to come, but only from the
