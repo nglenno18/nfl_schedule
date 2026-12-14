@@ -295,7 +295,11 @@ async function apply(next) {
 
   // Stadium filter: works from every season still to come, for whatever
   // teams are selected, so the map and list can say where they play next.
-  const ahead = seasonIndex.filter((e) => e.season >= defaultYear());
+  // The map and stadium list cover the seasons picked (only those still to
+  // come). From the default single season they look at every season ahead,
+  // since tapping the map widens the view to those.
+  const lastYear = isDefaultYears() ? seasonIndex.at(-1).season : state.years.at(-1);
+  const ahead = seasonIndex.filter((e) => e.season >= Math.max(defaultYear(), state.years[0]) && e.season <= lastYear);
   const visits = loadVisits();
   const visitEntries = seasonIndex.filter((e) => visitSeasons(visits).includes(e.season));
   // Visits from before the first season file look up older results instead.
@@ -316,7 +320,7 @@ async function apply(next) {
     map,
     who,
     homeKeys: new Set([...state.teams].map((id) => homeKey(league, id))),
-    lastSeason: seasonIndex.at(-1).season,
+    lastSeason: lastYear,
     onToggle: (key) => apply(toggleStadium(key)).catch(showError),
     onClear: () => apply({ ...state, at: new Set(), vs: new Set() }).catch(showError),
     vs: state.vs,
@@ -349,6 +353,7 @@ async function apply(next) {
 
 /** "Game Plan": the starred games, from whichever seasons hold them. */
 let interestedToken = 0;
+let lastPicked = null; // stadium key last added on the map, for Game Plan to jump to
 async function showInterested() {
   const token = ++interestedToken;
   const entries = seasonIndex.filter((e) => interestedSeasons().includes(e.season));
@@ -356,7 +361,8 @@ async function showInterested() {
   if (token !== interestedToken) return;
   const d = new Date();
   const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  $("#trip-slot")?.replaceChildren(renderInterested(league, interestedGames(league, games), { today, visits: loadVisits(), homeKey }));
+  $("#trip-slot")?.replaceChildren(renderInterested(league, interestedGames(league, games), { today, visits: loadVisits(), homeKey, focusKey: lastPicked }));
+  lastPicked = null;
 }
 
 // The map filter widens the view to every season to come, but only from the
@@ -372,6 +378,8 @@ const futureYears = () => seasonIndex.map((e) => e.season).filter((y) => y >= de
 function toggleStadium(key) {
   const at = new Set(state.at);
   at.has(key) ? at.delete(key) : at.add(key);
+  // Game Plan jumps to its first trip at a stadium you just picked.
+  lastPicked = at.has(key) ? key : null;
   let years = state.years;
   if (!state.at.size && !state.vs.size && at.size && isDefaultYears()) years = futureYears();
   return { ...state, at, years };
