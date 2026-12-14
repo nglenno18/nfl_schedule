@@ -245,10 +245,9 @@ export function renderStadiumPanel(league, opts) {
   listBox.open = sessionStorage.getItem("nfl-schedule:stadium-list-open") === "1";
   listBox.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadium-list-open", listBox.open ? "1" : "0"));
   const withGames = rows.filter((r) => r.visits.length).length;
-  listBox.append(el("summary", null, `Stadium list · ${withGames} of ${rows.length} on the schedule through ${lastSeason}`));
-  const list = el("ol", "st-list");
-  const sorted = [...rows].sort((a, b) => (a.next ? order(a.next) : "~").localeCompare(b.next ? order(b.next) : "~") || a.name.localeCompare(b.name));
-  for (const r of sorted) {
+  listBox.append(el("summary", null, `Stadium list · ${withGames} of ${rows.length} on the schedule through ${lastSeason}`,
+    el("span", "st-list-hint", " Show which")));
+  const row = (r) => {
     const tick = Object.assign(document.createElement("input"), { type: "checkbox", checked: at.has(r.key) });
     tick.setAttribute("aria-label", `Filter to ${r.name}`);
     tick.addEventListener("change", () => onToggle(r.key));
@@ -258,15 +257,30 @@ export function renderStadiumPanel(league, opts) {
       : r.maybe.length
         ? el("span", "st-next maybe", `Maybe ${r.maybe[0].season} (depends on standings)`)
         : el("span", "st-next none", `None through ${lastSeason}`);
-    list.append(el("li", `st-row${at.has(r.key) ? " on" : ""}`,
+    const li = el("li", `st-row${at.has(r.key) ? " on" : ""}`,
       el("label", "st-check", tick),
       el("div", "st-body",
         el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
         el("div", "st-city muted", r.city),
         when,
-        visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null)));
+        visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null));
+    paintTeam(li, league.teamById.get(r.hosts[0]));
+    return li;
+  };
+  // Three groups, so the "27 of 30" (and the 3 that aren't) are easy to see.
+  const byNext = (a, b) => (a.next ? order(a.next) : "~").localeCompare(b.next ? order(b.next) : "~") || a.name.localeCompare(b.name);
+  const groups = [
+    [`On the schedule (${withGames})`, "Soonest first", rows.filter((r) => r.visits.length).sort(byNext)],
+    [`Maybe (${rows.filter((r) => !r.visits.length && r.maybe.length).length})`, "Only if the standings line up", rows.filter((r) => !r.visits.length && r.maybe.length).sort((a, b) => a.name.localeCompare(b.name))],
+    [`Not on the schedule through ${lastSeason} (${rows.filter((r) => !r.visits.length && !r.maybe.length).length})`, null, rows.filter((r) => !r.visits.length && !r.maybe.length).sort((a, b) => a.name.localeCompare(b.name))],
+  ];
+  for (const [title, sub, items] of groups) {
+    if (!items.length) continue;
+    listBox.append(el("h4", "st-group", title, sub ? el("span", "muted", ` · ${sub}`) : null));
+    const list = el("ol", "st-list");
+    for (const r of items) list.append(row(r));
+    listBox.append(list);
   }
-  listBox.append(list);
   box.append(listBox);
   return box;
 }
