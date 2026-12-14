@@ -1,0 +1,53 @@
+# Weekly data refresh: pulls the latest nflverse schedule and results,
+# rebuilds data/seasons, checks it, and commits any real change to main.
+# GitHub Pages then republishes the site. Free on a public repository.
+name: Update schedule data
+
+on:
+  schedule:
+    - cron: "0 15 * * 2" # Tuesdays 15:00 UTC (9 or 10 AM Central), after Monday Night Football
+  workflow_dispatch: {} # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Download nflverse data
+        run: |
+          curl -fsSL -o /tmp/games.csv     https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+          curl -fsSL -o /tmp/standings.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv
+
+      - name: Rebuild seasons
+        # Projects six years past the current one, so a new season appears each January.
+        run: node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through $(( $(date -u +%Y) + 6 ))
+
+      - name: Check the data
+        run: |
+          node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --check
+          node scripts/validate.js
+
+      - name: Commit if anything real changed
+        run: |
+          git add -A data
+          # Ignore runs where only the "updated" date moved.
+          if git diff --cached -U0 | grep '^[+-] ' | grep -vq '"updated"'; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update schedule data ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No schedule changes this week."
+          fi

@@ -41,3 +41,7 @@ node scripts/validate.js
 ```
 
 Run it weekly during the season for results, after the season for final standings (which resolves next season's opponents), and after the NFL's schedule release in May, when nflverse adds the new season's dates and times. Raise `--through` to project more years.
+
+### Automatic weekly update
+
+`.github/workflows/update-data.yml` runs the commands above every Tuesday at 15:00 UTC (after Monday Night Football), and can be started by hand from the repository's Actions tab ("Update schedule data" → "Run workflow"). It projects six years past the current one, so a new season appears each January. If the backtest or validation fails, nothing is committed. Otherwise any real change (not just the `updated` date) is committed to `main`, and GitHub Pages republishes the site.
