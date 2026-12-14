@@ -5,6 +5,7 @@
 // Projected seasons have no weeks yet, so their rows list opponents only.
 
 import { isDecided } from "./data.js";
+import { loadInterested } from "./interested.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -40,13 +41,14 @@ function oppCode(side) {
   return side.division.replace("-", " ");
 }
 
-function cellFor(teamId, g) {
+function cellFor(teamId, g, starred) {
   const home = g.home === teamId;
   const opp = home ? g.away : g.home;
   const cell = el("button", `cell ${home ? "home" : "away"}`);
   cell.type = "button";
   cell.dataset.game = g.id;
   cell.dataset.team = teamId;
+  if (starred.has(g.id)) cell.classList.add("int");
   cell.append(el("span", "opp", `${home ? "" : "@"}${oppCode(opp)}`));
   if (isDecided(g.result)) {
     const us = home ? g.result.home : g.result.away;
@@ -139,6 +141,7 @@ export function renderTimeline(league, season, games, opts) {
   // A stadium filter shows only matching games: byes would just be noise.
   const byes = opts.filtered ? {} : season.byes ?? {};
 
+  const starred = new Set(loadInterested().map((e) => e.id));
   const grid = el("div", `tl-grid${hasWeeks ? "" : " by-type"}`);
   grid.style.setProperty("--weeks", cols.length);
 
@@ -162,7 +165,7 @@ export function renderTimeline(league, season, games, opts) {
     const mine = games.filter((g) => g.home === id || g.away === id);
     for (const c of cols) {
       const g = c.pick(mine, id, byes);
-      const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g) : el("div", "cell empty");
+      const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g, starred) : el("div", "cell empty");
       if (c.next) slot.classList.add("next");
       grid.append(slot);
     }

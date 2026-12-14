@@ -8,6 +8,7 @@ import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInVi
 import { renderSchedule } from "./view.js";
 import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
 import { loadVisits, visitSeasons } from "./visits.js";
+import { interestedGames, interestedSeasons, renderInterested } from "./interested.js";
 import { paintTeam } from "./colors.js";
 
 const $ = (sel) => document.querySelector(sel);
@@ -341,6 +342,19 @@ async function apply(next) {
     stadiumPanel,
   });
   document.title = `${titleFor(state)} · NFL Schedule`;
+  await showInterested();
+}
+
+/** "Interested games": the starred games, from whichever seasons hold them. */
+let interestedToken = 0;
+async function showInterested() {
+  const token = ++interestedToken;
+  const entries = seasonIndex.filter((e) => interestedSeasons().includes(e.season));
+  const games = await loadGames(entries);
+  if (token !== interestedToken) return;
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  $("#interested").replaceChildren(renderInterested(league, interestedGames(league, games), { today }));
 }
 
 /**
@@ -407,6 +421,7 @@ async function main() {
     apply(readControls()).catch(showError);
   });
   $("#filters").addEventListener("submit", (e) => e.preventDefault());
+  document.addEventListener("interested-change", () => showInterested().catch(showError));
   window.addEventListener("hashchange", () => apply(fromHash(location.hash)).catch(showError));
 
   let saved = null;

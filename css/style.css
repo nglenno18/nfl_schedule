@@ -427,3 +427,29 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (prefers-color-scheme: dark) { .st-row.tc { border-left-color: var(--t-bright); } }
 .st-list-hint { font-weight: 600; color: var(--accent); font-size: 0.85rem; }
 .st-listbox[open] .st-list-hint { display: none; }
+
+/* "Interested" games: a star on each game card, a corner star on timeline
+   cells, and a date-ordered list of starred games */
+.star { margin-top: 0.45rem; font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.75rem; min-height: 2.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); cursor: pointer; }
+.star.on { background: #fff4cc; border-color: #e0b000; color: #6b5200; }
+@media (prefers-color-scheme: dark) { .star.on { background: #3a3110; border-color: #c9a000; color: #ffd84d; } }
+.cell { position: relative; }
+.cell.int::after { content: "★"; position: absolute; top: 0; right: 1px; font-size: 0.6rem; line-height: 1; color: #d4a000; }
+.int-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 0.75rem; margin: 0 0 0.75rem; }
+.int-box > summary { cursor: pointer; font-weight: 600; padding: 0.6rem 0; }
+.int-box > p { margin: 0 0 0.7rem; }
+.int-list { list-style: none; margin: 0 0 0.7rem; padding: 0 0 0 0.9rem; border-left: 2px solid var(--line); }
+.int-season { margin: 0.6rem 0 0.3rem -0.9rem; padding-left: 0.9rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.int-season:first-child { margin-top: 0.2rem; }
+.int-game { position: relative; display: flex; align-items: flex-start; gap: 0.4rem; margin: 0 0 0.45rem; padding: 0.45rem 0.3rem 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.int-game.tc { border-left: 5px solid var(--t1); }
+@media (prefers-color-scheme: dark) { .int-game.tc { border-left-color: var(--t-bright); } }
+.int-dot { position: absolute; left: calc(-0.9rem - 6px); top: 0.85rem; width: 10px; height: 10px; border-radius: 50%; background: #d4a000; box-shadow: 0 0 0 2px var(--card); }
+.int-game.past { opacity: 0.6; }
+.int-game.past .int-dot { background: var(--muted); }
+.int-text { flex: 1; min-width: 0; }
+.int-when { font-weight: 700; }
+.int-matchup { font-weight: 600; }
+.int-where { font-size: 0.85rem; }
+.int-del { flex: none; font: inherit; font-size: 1.2rem; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.int-del:hover { background: var(--chip); }
