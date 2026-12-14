@@ -6,7 +6,7 @@
 
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile } from "./timeline.js";
-import { renderStadiums, stadiumOf } from "./stadiums.js";
+import { renderStadiumPanel, stadiumOf } from "./stadiums.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -132,7 +132,7 @@ function resultBadge(g, focus) {
 function announcedSeason(league, season, games, opts) {
   const frag = el("div", "weeks");
   const weeks = season.weeks ?? Math.max(0, ...games.map((g) => g.week ?? 0));
-  const byes = season.byes ?? {};
+  const byes = opts.filtered ? {} : season.byes ?? {};
   const nextWeek = upNextWeek(season, games);
 
   for (let w = 1; w <= weeks; w++) {
@@ -219,15 +219,15 @@ export function renderSchedule(root, summary, league, view) {
   closeTile();
   root.replaceChildren();
   summary.replaceChildren();
-  if (view.stadiums) {
-    const { rows, lastSeason, onChange, map } = view.stadiums;
-    summary.append(renderStadiums(league, view.focus, rows, lastSeason, onChange, map));
-  }
-  const multi = view.seasons.length > 1;
+  if (view.stadiumPanel) summary.append(renderStadiumPanel(league, view.stadiumPanel));
 
-  view.seasons.forEach((season, i) => {
+  // With a stadium filter, seasons with no matching games are left out.
+  const seasons = view.filtered ? view.seasons.filter((s) => view.games.some((g) => g.season === s.season)) : view.seasons;
+  const multi = seasons.length > 1;
+  if (view.filtered && !seasons.length) root.append(el("p", "muted", "No upcoming games at the chosen stadiums."));
+  seasons.forEach((season, i) => {
     const games = view.games.filter((g) => g.season === season.season);
-    const opts = { focus: view.focus, explain: view.explain, teamIds: view.teamIds };
+    const opts = { focus: view.focus, explain: view.explain, teamIds: view.teamIds, filtered: view.filtered };
 
     const head = el("div", "season-head");
     if (multi) head.append(el("h2", null, `${season.season} season`));
@@ -251,7 +251,7 @@ export function renderSchedule(root, summary, league, view) {
     (multi ? root : summary).append(head);
 
     if (!games.length) {
-      root.append(el("p", "muted", "No games in this view."));
+      root.append(el("p", "muted", view.filtered ? "No upcoming games at the chosen stadiums this season." : "No games in this view."));
       return;
     }
     if (view.mode === "timeline") {
@@ -259,7 +259,7 @@ export function renderSchedule(root, summary, league, view) {
         ...opts,
         nextWeek: next,
         legend: i === 0,
-        mark: view.stadiums?.mark,
+        filtered: view.filtered,
         // The tile opens with the explanation showing: that's what it's for.
         card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true }),
       }));

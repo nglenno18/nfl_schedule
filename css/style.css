@@ -269,29 +269,22 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .stadiums[open] > summary::before { content: "▾"; }
 .st-title { font-weight: 700; }
 .st-count { color: var(--muted); font-size: 0.9rem; }
-.st-bar { flex: 1 1 8rem; height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; min-width: 6rem; }
-.st-fill { display: block; height: 100%; background: var(--win); }
 .st-note { font-size: 0.82rem; margin: 0 0 0.4rem; }
-.st-hide { font-size: 0.88rem; min-height: 2rem; }
 .st-list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.4rem 0.9rem; }
 .st-row { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.45rem 0; border-top: 1px solid var(--line); }
 .st-check { padding-top: 0.15rem; }
-.st-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--win); }
+.st-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
 .st-name { font-weight: 600; display: flex; flex-wrap: wrap; gap: 0 0.45rem; align-items: baseline; }
 .st-hosts { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
-.st-row.home .st-hosts { color: var(--accent); font-weight: 600; }
 .st-city { font-size: 0.82rem; }
 .st-next { display: block; font-size: 0.88rem; margin-top: 0.1rem; }
 .st-next.maybe { color: var(--muted); font-style: italic; }
 .st-next.none { color: var(--loss); }
-.st-row.seen .st-name { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
 
 /* timeline markers */
 .cell { position: relative; }
 .cell.neutral::after { content: ""; position: absolute; top: 3px; right: 3px; border: 5px solid transparent; border-top-color: var(--accent); border-right-color: var(--accent); }
-.cell.unseen::before { content: ""; position: absolute; top: 4px; left: 4px; width: 7px; height: 7px; border-radius: 50%; background: #e08a00; }
 .sw.neutral { background: linear-gradient(225deg, var(--accent) 0 35%, var(--card) 35%); }
-.sw.unseen { background: #e08a00; border-radius: 50%; }
 
 /* ---- stadium map ---- */
 .st-map { margin: 0.2rem 0 0.6rem; }
@@ -303,38 +296,32 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pin .dot { stroke: var(--card); stroke-width: 3; }
 .pin:hover .dot, .pin:focus-visible .dot { stroke: var(--fg); }
 .pin text { font-size: 17px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--card); stroke-width: 4px; pointer-events: none; }
-.pin.home .dot, .pin-sw.home { fill: var(--accent); background: var(--accent); }
-.pin.dated .dot, .pin-sw.dated { fill: #e08a00; background: #e08a00; }
-.pin.projected .dot, .pin-sw.projected { fill: #7aa6e0; background: #7aa6e0; }
+.pin.on .dot, .pin-sw.on { fill: var(--accent); background: var(--accent); }
+.pin.on .dot { stroke: var(--fg); stroke-width: 4; }
+.pin.has .dot, .pin-sw.has { fill: #7aa6e0; background: #7aa6e0; }
 .pin.maybe .dot, .pin-sw.maybe { fill: var(--card); stroke: #7aa6e0; stroke-dasharray: 4 3; background: var(--card); }
 .pin-sw.maybe { border: 2px dashed #7aa6e0; }
-.pin.none .dot, .pin-sw.none { fill: var(--loss); background: var(--loss); }
-.pin.seen .dot, .pin-sw.seen { fill: var(--win); background: var(--win); }
+.pin.none .dot, .pin-sw.none { fill: var(--line); background: var(--line); }
 .pin-sw { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; vertical-align: -0.1rem; }
 .st-legend { margin-top: 0.3rem; }
-.st-open { margin-left: auto; align-self: center; font: inherit; font-size: 0.82rem; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.65rem; cursor: pointer; white-space: nowrap; }
-.st-card .st-visits-h { margin: 0.5rem 0 0.2rem; font-size: 0.82rem; }
-.st-visits { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; max-height: 40vh; overflow-y: auto; }
-.st-visits li { margin: 0.15rem 0; }
-.st-visits .maybe { color: var(--muted); }
-.st-visits .none { color: var(--loss); list-style: none; margin-left: -1.1rem; }
-.st-been { color: var(--win); font-weight: 600; margin: 0.3rem 0 0; font-size: 0.9rem; }
 .st-map svg { max-width: 760px; margin: 0 auto; }
 .pin .hit { r: 30px; }
 @media (max-width: 520px) {
   /* Bigger pins and tap targets on a phone, where the map is ~400px wide. */
   .pin .dot { r: 15px; stroke-width: 4; }
-  .pin.home .dot { r: 18px; }
+  .pin.on .dot { r: 17px; }
   .pin .hit { r: 40px; }
   .pin text { font-size: 30px; }
 }
-.pin.selected .dot { stroke: var(--fg); stroke-width: 5; }
 
 /* ticks: seen stadiums step back everywhere */
-.cell.seen-stadium { opacity: 0.35; }
-.sw.seen-stadium { background: var(--home); opacity: 0.35; }
-.pin.seen { opacity: 0.6; }
 .st-listbox { margin-top: 0.4rem; border-top: 1px solid var(--line); }
 .st-listbox > summary { cursor: pointer; font-weight: 600; padding: 0.6rem 0 0.3rem; }
-.st-been-btn { margin-top: 0.5rem; }
-.st-been-btn.on { background: var(--win); border-color: var(--win); color: #fff; }
+
+.st-row.on .st-name { color: var(--accent); }
+.st-clear { margin: 0 0 0.4rem; }
+.st-chip::before { content: "📍 "; }
+.st-results-h { font-weight: 600; margin: 0.2rem 0 0.2rem; }
+.st-results { margin: 0 0 0.5rem; padding-left: 1.1rem; font-size: 0.9rem; max-height: 14rem; overflow-y: auto; }
+.st-results li { margin: 0.15rem 0; }
+.st-results li.maybe { color: var(--muted); font-style: italic; }
