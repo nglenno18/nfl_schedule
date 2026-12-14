@@ -120,7 +120,6 @@ function typeColumns() {
  */
 export function renderTimeline(league, season, games, opts) {
   const wrap = el("div", "timeline");
-  const detail = el("div", "tl-detail");
   const byId = new Map(games.map((g) => [g.id, g]));
   const teams = rowTeams(league, opts.teamIds);
   const hasWeeks = games.some((g) => isDecided(g.week));
@@ -173,17 +172,10 @@ export function renderTimeline(league, season, games, opts) {
   wrap.addEventListener("click", (e) => {
     const cell = e.target.closest("[data-game]");
     if (!cell) return;
-    wrap.querySelectorAll(".selected").forEach((c) => c.classList.remove("selected"));
-    cell.classList.add("selected");
-    const g = byId.get(cell.dataset.game);
-    const close = el("button", "tl-close", "Close");
-    close.type = "button";
-    close.addEventListener("click", () => { detail.replaceChildren(); cell.classList.remove("selected"); });
-    detail.replaceChildren(opts.card(g, cell.dataset.team), close);
-    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    e.stopPropagation(); // the document-level listener would close the tile at once
+    showTile(cell, opts.card(byId.get(cell.dataset.game), cell.dataset.team));
   });
 
-  wrap.append(detail);
   return wrap;
 }
 
@@ -191,6 +183,67 @@ function legend(projected) {
   const l = el("div", "tl-legend muted");
   l.append(el("span", null, el("i", "sw home"), " Home"), el("span", null, el("i", "sw away"), " Away (@)"));
   if (!projected) l.append(el("span", null, el("i", "sw r-W"), " Win"), el("span", null, el("i", "sw r-L"), " Loss"), el("span", null, el("i", "sw bye"), " Bye"));
-  l.append(el("span", null, "Tap a game for details"));
+  l.append(el("span", null, "Tap a game to see why they play"));
   return l;
 }
+
+// ---- floating game tile ----------------------------------------------------
+// Tapping a game opens its card in a tile that floats over the page: next to
+// the game on wide screens, as a sheet along the bottom on phones. The page
+// never scrolls. Tap outside, press Esc or tap Close to dismiss it.
+
+let tile = null;
+let tileCell = null;
+
+function closeTile() {
+  if (!tile) return;
+  tile.remove();
+  tile = null;
+  tileCell?.classList.remove("selected");
+  tileCell = null;
+}
+
+function showTile(cell, card) {
+  closeTile();
+  tileCell = cell;
+  cell.classList.add("selected");
+  const close = el("button", "tile-close", "×");
+  close.type = "button";
+  close.setAttribute("aria-label", "Close");
+  close.addEventListener("click", closeTile);
+  tile = el("div", "tile", close, card);
+  tile.setAttribute("role", "dialog");
+  tile.addEventListener("click", (e) => e.stopPropagation());
+  document.body.append(tile);
+  placeTile();
+}
+
+function placeTile() {
+  if (!tile || !tileCell) return;
+  const sheet = window.innerWidth < 600;
+  tile.classList.toggle("sheet", sheet);
+  if (sheet) {
+    tile.style.left = tile.style.top = "";
+    return;
+  }
+  const r = tileCell.getBoundingClientRect();
+  const w = tile.offsetWidth, h = tile.offsetHeight, gap = 8, pad = 12;
+  const below = r.bottom + gap + h <= window.innerHeight - pad;
+  const top = below ? r.bottom + gap : Math.max(pad, r.top - gap - h);
+  const left = Math.min(Math.max(pad, r.left + r.width / 2 - w / 2), window.innerWidth - w - pad);
+  tile.style.top = `${top}px`;
+  tile.style.left = `${left}px`;
+}
+
+document.addEventListener("click", closeTile);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTile(); });
+window.addEventListener("resize", placeTile);
+// Keep a floating tile next to its game while the page or grid scrolls.
+document.addEventListener("scroll", () => {
+  if (!tile || tile.classList.contains("sheet")) return;
+  const r = tileCell.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) closeTile();
+  else placeTile();
+}, { capture: true, passive: true });
+/** Close any open tile, e.g. before the schedule is redrawn. */
+export { closeTile };

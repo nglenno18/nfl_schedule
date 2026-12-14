@@ -5,7 +5,7 @@
 // team or division) only needs app.js to pass more than one season.
 
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
-import { renderTimeline } from "./timeline.js";
+import { renderTimeline, closeTile } from "./timeline.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -211,6 +211,7 @@ const SHORT_NOTE = {
  * view = { seasons: [seasonFile], games: [game with .season], teamIds: Set, focus: teamId|null, explain: bool, mode: "timeline"|"list" }
  */
 export function renderSchedule(root, summary, league, view) {
+  closeTile();
   root.replaceChildren();
   summary.replaceChildren();
   const multi = view.seasons.length > 1;
@@ -249,7 +250,8 @@ export function renderSchedule(root, summary, league, view) {
         ...opts,
         nextWeek: next,
         legend: i === 0,
-        card: (g, team) => gameCard(league, g, { focus: team, explain: view.explain, showWhen: true }),
+        // The tile opens with the explanation showing: that's what it's for.
+        card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true }),
       }));
       return;
     }

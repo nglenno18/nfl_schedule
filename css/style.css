@@ -161,9 +161,30 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sw.r-W { background: var(--win-bg); }
 .sw.r-L { background: var(--loss-bg); }
 .sw.bye { background: repeating-linear-gradient(135deg, transparent 0 3px, var(--muted) 3px 4px); }
-.tl-detail { max-width: 760px; }
-.tl-detail:not(:empty) { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; scroll-margin-bottom: 1rem; }
-.tl-close { align-self: flex-start; font: inherit; font-size: 0.85rem; background: none; border: 0; color: var(--accent); padding: 0.2rem 0; cursor: pointer; }
+/* floating game tile */
+.tile {
+  position: fixed; z-index: 50; width: min(24rem, calc(100vw - 24px));
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 0.22); padding: 0.25rem;
+  animation: tile-in 0.12s ease-out;
+}
+.tile .game { border: 0; padding-right: 2.2rem; }
+.tile-close {
+  position: absolute; top: 0.3rem; right: 0.3rem; width: 2.2rem; height: 2.2rem;
+  font: inherit; font-size: 1.4rem; line-height: 1; color: var(--muted);
+  background: none; border: 0; border-radius: 50%; cursor: pointer;
+}
+.tile-close:hover { background: var(--chip); }
+.tile.sheet {
+  left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 60vh; overflow-y: auto;
+  border-radius: 16px 16px 0 0; border-bottom: 0;
+  padding: 0.6rem 0.25rem calc(0.5rem + env(safe-area-inset-bottom));
+  animation: sheet-in 0.16s ease-out;
+}
+.tile.sheet::before { content: ""; display: block; width: 2.5rem; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto 0.3rem; }
+.tile.sheet .tile-close { top: 0.6rem; }
+@keyframes tile-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes sheet-in { from { transform: translateY(100%); } }
 
 /* projected: one row of opponent chips per team */
 .tl-projected { display: flex; flex-direction: column; gap: 0.35rem; }
