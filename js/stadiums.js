@@ -244,6 +244,8 @@ export function renderStadiumPanel(league, opts) {
 
 
   box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange));
+  // "Trip ideas" (js/interested.js) fills this once its seasons are loaded.
+  box.append(Object.assign(el("div", "st-trips-slot"), { id: "trip-slot" }));
 
   // Collapsible list: the same choices as the map, with the next game there.
   const listBox = el("details", "st-listbox");

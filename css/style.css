@@ -435,23 +435,10 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (prefers-color-scheme: dark) { .star.on { background: #3a3110; border-color: #c9a000; color: #ffd84d; } }
 .cell { position: relative; }
 .cell.int::after { content: "★"; position: absolute; top: 0; right: 1px; font-size: 0.6rem; line-height: 1; color: #d4a000; }
-.int-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 0.75rem; margin: 0 0 0.75rem; }
-.int-box > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 0.65rem 0; }
 .int-box > p { margin: 0 0 0.7rem; }
 .int-stats { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
 .int-stat { background: var(--chip); border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 0.82rem; font-weight: 600; }
 .int-stat.new { background: #e6f6ec; color: #1d7a43; }
-.int-map svg { width: 100%; height: auto; display: block; max-width: 760px; max-height: 50vh; margin: 0 auto; }
-.int-map .land { fill: var(--chip); stroke: var(--muted); stroke-width: 1; }
-.int-map .borders { fill: none; stroke: var(--line); stroke-width: 1; }
-.int-been { fill: #9aa3af; stroke: var(--card); stroke-width: 3; }
-.int-pin circle { fill: #d4a000; stroke: var(--card); stroke-width: 3; }
-.int-pin text { font: 800 21px system-ui, sans-serif; fill: #3a2c00; text-anchor: middle; dominant-baseline: central; }
-.int-pin.past circle { fill: #c9ccd2; }
-.int-legend { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.8rem; margin: 0.2rem 0 0.4rem; }
-.int-legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.3rem; vertical-align: -1px; }
-.int-legend .sw.gold { background: #d4a000; }
-.int-legend .sw.gray { background: #9aa3af; }
 .int-years { display: flex; gap: 0.35rem; overflow-x: auto; margin: 0.4rem 0 0.5rem; }
 .int-years .pchip { white-space: nowrap; }
 .int-cal { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.4rem; scroll-snap-type: x proximity; }
@@ -491,3 +478,9 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 @media (prefers-color-scheme: dark) {
   .int-stat.new, .int-badge.new { background: #173a25; color: #7fd8a0; }
 }
+.int-card[data-key] { cursor: pointer; }
+.int-card.hi { outline: 3px solid #d4a000; outline-offset: -1px; }
+.pin .trip-ring { fill: none; stroke: #d4a000; stroke-width: 5; animation: trip-pulse 1.4s ease-in-out infinite; }
+@keyframes trip-pulse { 50% { stroke-width: 9; stroke-opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .pin .trip-ring { animation: none; } }
+@media (max-width: 700px) { .pin .trip-ring { r: 27px; stroke-width: 7; } }

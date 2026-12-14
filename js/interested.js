@@ -127,11 +127,27 @@ function whenText(g) {
 const shortName = (league, side) => (typeof side === "string" ? league.teamById.get(side)?.name ?? side : sideLabel(league, side));
 
 const SVGNS = "http://www.w3.org/2000/svg";
-function svg(tag, attrs, ...children) {
-  const e = document.createElementNS(SVGNS, tag);
-  for (const [k, v] of Object.entries(attrs ?? {})) e.setAttribute(k, v);
-  for (const c of children) if (c != null) e.append(c);
-  return e;
+
+/** Light up one stadium's pin on the stadium map (null clears it). */
+function highlightPin(key, { reveal = false } = {}) {
+  document.querySelectorAll(".st-map .pin.trip-hi").forEach((p) => {
+    p.classList.remove("trip-hi");
+    p.querySelector(".trip-ring")?.remove();
+  });
+  if (!key) return;
+  const pin = document.querySelector(`.st-map .pin[data-key="${CSS.escape(key)}"]`);
+  if (!pin) return;
+  pin.classList.add("trip-hi");
+  const ring = document.createElementNS(SVGNS, "circle");
+  ring.setAttribute("class", "trip-ring");
+  ring.setAttribute("r", "20");
+  pin.prepend(ring);
+  pin.parentNode.append(pin); // draw it on top of its neighbours
+  if (reveal) {
+    const map = pin.closest(".st-map");
+    const r = map.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) map.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 }
 
 /** Where a game is: { name, city, key } (key = stadium key for one of the 30), or null if not known yet. */
@@ -143,12 +159,12 @@ function placeOf(league, g, homeKey) {
 }
 
 /**
- * "Trip ideas": starred games on a map (numbered gold pins, visited
- * stadiums in gray) and as team-color cards in date order, grouped by season.
- * `games` comes from interestedGames().
+ * "Trip ideas": starred games as team-color cards on a calendar you swipe
+ * sideways, shown under My visits. Tapping a trip, or scrolling it into
+ * view, lights up its stadium on the stadium map. `games` comes from interestedGames().
  */
-export function renderInterested(league, games, { today, map, visits = {}, homeKey }) {
-  const box = el("details", "int-box");
+export function renderInterested(league, games, { today, visits = {}, homeKey }) {
+  const box = el("details", "st-visits int-box");
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
   box.append(el("summary", null, `★ Trip ideas · ${games.length}`));
@@ -170,7 +186,6 @@ export function renderInterested(league, games, { today, map, visits = {}, homeK
   if (fresh) stats.append(el("span", "int-stat new", `${fresh} new to you`));
   box.append(stats);
 
-  if (map) box.append(tripMap(league, items, map, visits));
 
   box.append(tripCalendar(league, items, been, today));
   return box;
@@ -191,6 +206,11 @@ function monthOf(g) {
 function tripCard(league, { g, n, place, past }, been) {
   const card = el("div", `int-card${past ? " past" : ""}`);
   if (place && !isDecided(g.venue)) paintTeam(card, league.teamById.get(g.home));
+  if (place?.key) {
+    card.dataset.key = place.key;
+    card.tabIndex = 0;
+    card.title = "Show on the map";
+  }
   const when = whenText(g) ?? (isDecided(g.week) ? `Week ${g.week} · date TBD` : "Date not set yet");
   const r = g.result;
   const matchup = `${shortName(league, g.away)} @ ${shortName(league, g.home)}`;
@@ -228,6 +248,7 @@ function tripCalendar(league, items, been, today) {
     const undated = its.filter((it) => !monthOf(it.g));
     const projected = its[0].g.seasonStatus === "projected";
     const block = el("div", "int-season-block");
+    block.dataset.season = season;
     block.append(el("div", "int-season-h", `${season} season${projected ? " · projected" : ""}`));
     const cols = el("div", "int-cols");
 
@@ -276,45 +297,38 @@ function tripCalendar(league, items, been, today) {
     jump.querySelectorAll(".pchip")[seasons.indexOf(next.g.season)]?.classList.add("on");
   });
 
+  // Tap or focus a trip: light up its stadium (and bring the map into view
+  // on a tap). Scrolling lights up the first trip in view.
+  let pickedAt = 0;
+  const pick = (card, reveal) => {
+    if (card) pickedAt = Date.now();
+    track.querySelectorAll(".int-card.hi").forEach((c) => c.classList.remove("hi"));
+    if (!card) return highlightPin(null);
+    card.classList.add("hi");
+    highlightPin(card.dataset.key, { reveal });
+    const season = Number(card.closest(".int-season-block")?.dataset.season);
+    jump.querySelectorAll(".pchip").forEach((x, i) => x.classList.toggle("on", seasons[i] === season));
+  };
+  track.addEventListener("click", (e) => {
+    const card = e.target.closest(".int-card[data-key]");
+    if (card && !e.target.closest(".int-del")) pick(card, true);
+  });
+  track.addEventListener("focusin", (e) => {
+    const card = e.target.closest(".int-card[data-key]");
+    if (card) pick(card, false);
+  });
+  let settle = 0;
+  scroller.addEventListener("scroll", () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      if (Date.now() - pickedAt < 800) return; // a tap just chose one: keep it
+      const left = scroller.getBoundingClientRect().left;
+      const cards = [...track.querySelectorAll(".int-card[data-key]")];
+      pick(cards.find((c) => c.getBoundingClientRect().right > left + 24) ?? null, false);
+    }, 120);
+  }, { passive: true });
+
   const wrap = el("div", "int-cal-wrap", jump, scroller);
-  if (seasons.length > 1 || items.length > 2) wrap.append(el("p", "muted int-hint", "Swipe sideways through the seasons, or tap a year to jump."));
-  return wrap;
-}
-
-/** The map: a numbered gold star per stadium with trip ideas, visited stadiums in gray. */
-function tripMap(league, items, map, visits) {
-  const root = svg("svg", { viewBox: `0 0 ${map.width} ${map.height}`, role: "img", "aria-label": "Map of your trip ideas" });
-  root.append(svg("path", { d: map.land, class: "land" }), svg("path", { d: map.borders, class: "borders" }));
-  const at = (name) => map.stadiums[name];
-  const nameOfKey = (key) => league.teamById.get(key).stadium.name;
-
-  // Visited stadiums first, underneath.
-  for (const key of Object.keys(visits)) {
-    if (!(visits[key] ?? []).length || !league.teamById.get(key)) continue;
-    const p = at(nameOfKey(key));
-    if (p) root.append(svg("circle", { class: "int-been", cx: p[0], cy: p[1], r: 11 }));
-  }
-  // One pin per stadium, carrying every trip number there.
-  const byPlace = new Map();
-  for (const it of items) {
-    if (!it.place || !at(it.place.name)) continue;
-    const list = byPlace.get(it.place.name) ?? [];
-    list.push(it);
-    byPlace.set(it.place.name, list);
-  }
-  for (const [name, its] of byPlace) {
-    const [x, y] = at(name);
-    const label = its.length > 2 ? `${its[0].n}+` : its.map((it) => it.n).join(",");
-    const r = 20 + Math.max(0, label.length - 1) * 5;
-    const pin = svg("g", { class: `int-pin${its.every((it) => it.past) ? " past" : ""}`, transform: `translate(${x} ${y})` },
-      svg("title", null, `${name}: ${its.map((it) => `${it.n}. ${shortName(league, it.g.away)} @ ${shortName(league, it.g.home)}`).join("; ")}`),
-      svg("circle", { r }),
-      svg("text", null, label));
-    root.append(pin);
-  }
-  const wrap = el("div", "int-map", root);
-  wrap.append(el("div", "int-legend muted",
-    el("span", null, el("i", "sw gold"), "Trip idea"),
-    el("span", null, el("i", "sw gray"), "Stadium you've visited")));
+  if (seasons.length > 1 || items.length > 2) wrap.append(el("p", "muted int-hint", "Swipe sideways, or tap a year to jump. The trip in view lights up on the map."));
   return wrap;
 }
