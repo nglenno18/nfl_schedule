@@ -347,7 +347,7 @@ async function apply(next) {
   await showInterested();
 }
 
-/** "Trip ideas": the starred games, from whichever seasons hold them. */
+/** "Game Plan": the starred games, from whichever seasons hold them. */
 let interestedToken = 0;
 async function showInterested() {
   const token = ++interestedToken;

@@ -1,5 +1,5 @@
-// "Trip ideas": games you might travel to, marked with a star on any game
-// card and shown on a map and in date order under "Trip ideas".
+// "Game Plan": games you might travel to, marked with a star on any game
+// card and shown on a calendar under "Game Plan", below My visits.
 // Kept in this browser (localStorage), like My visits.
 //
 // Stored as [{ id, season, home, away }]. A projected game's id changes once
@@ -96,7 +96,7 @@ export function starButton(g) {
   const paint = (on) => {
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.textContent = on ? "★ Trip idea" : "☆ Trip idea";
+    b.textContent = on ? "★ In Game Plan" : "☆ Add to Game Plan";
   };
   paint(isInterested(g));
   b.addEventListener("click", (e) => {
@@ -159,7 +159,7 @@ function placeOf(league, g, homeKey) {
 }
 
 /**
- * "Trip ideas": starred games as team-color cards on a calendar you swipe
+ * "Game Plan": starred games as team-color cards on a calendar you swipe
  * sideways, shown under My visits. Tapping a trip, or scrolling it into
  * view, lights up its stadium on the stadium map. `games` comes from interestedGames().
  */
@@ -167,10 +167,10 @@ export function renderInterested(league, games, { today, visits = {}, homeKey })
   const box = el("details", "st-visits int-box");
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
-  box.append(el("summary", null, `★ Trip ideas · ${games.length}`));
+  box.append(el("summary", null, `★ Game Plan · ${games.length}`));
 
   if (!games.length) {
-    box.append(el("p", "muted", "Tap any game, then ☆ Trip idea, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
+    box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
     return box;
   }
 
@@ -213,16 +213,28 @@ function tripCard(league, { g, n, place, past }, been) {
   }
   const when = whenText(g) ?? (isDecided(g.week) ? `Week ${g.week} · date TBD` : "Date not set yet");
   const r = g.result;
-  const matchup = `${shortName(league, g.away)} @ ${shortName(league, g.home)}`;
+  // A standings game's opponent isn't known yet: name the division and who it could be.
+  const slotName = (side) => `${league.divisionById.get(side.division)?.name ?? side.division} team`;
+  const name = (side) => (typeof side === "string" ? shortName(league, side) : slotName(side));
+  const matchup = `${name(g.away)} @ ${name(g.home)}`;
   const score = isDecided(r) ? ` · ${r.away}–${r.home}${r.overtime ? " OT" : ""}` : "";
+  const slot = [g.home, g.away].find((x) => typeof x !== "string");
+  const known = [g.home, g.away].find((x) => typeof x === "string");
+  let maybe = null;
+  if (slot) {
+    const teams = (league.divisionById.get(slot.division)?.teams ?? []).map((id) => league.teamById.get(id).name);
+    const finish = known && slot.finish === "same" ? `same finish as the ${league.teamById.get(known).name}` : "decided by the standings";
+    maybe = el("div", "int-maybe", el("b", null, "Could be: "), `${teams.slice(0, -1).join(", ")} or ${teams.at(-1)}`, el("span", "int-when", ` (${finish})`));
+  }
   const del = el("button", "int-del", "×");
   del.type = "button";
   del.setAttribute("aria-label", `Remove ${matchup}`);
   del.addEventListener("click", () => removeEntry(g.id));
-  const band = el("div", "int-band", el("span", "int-num", String(n)), el("b", null, place ? place.name : "Stadium depends on the standings"), del);
+  const band = el("div", "int-band", el("span", "int-num", String(n)), el("b", null, place ? place.name : slot === g.home ? `${slotName(slot).replace(/ team$/, "")} stadium, TBD` : "Stadium depends on the standings"), del);
   const tag = place?.key ? el("span", `int-badge ${been(place.key) ? "been" : "new"}`, been(place.key) ? "✓ Been here" : "New stadium") : null;
   card.append(band, el("div", "int-body",
     el("div", "int-matchup", matchup + score),
+    maybe,
     el("div", "int-when", when),
     place?.city ? el("div", "int-when", place.city) : null,
     tag));
