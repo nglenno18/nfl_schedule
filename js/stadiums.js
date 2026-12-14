@@ -422,7 +422,7 @@ const dayText = (date) => fmtDay.format(new Date(`${date}T12:00:00Z`));
 
 /** The game at a stadium on a date, if the data has one. */
 function gameAt(league, games, key, date) {
-  return games.find((g) => g.date === date && stadiumMatch(league, g).key === key) ?? null;
+  return games.find((g) => g.date === date && (g.stadiumKey ?? stadiumMatch(league, g).key) === key) ?? null;
 }
 
 function gameText(league, g) {

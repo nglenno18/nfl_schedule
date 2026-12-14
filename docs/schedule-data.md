@@ -51,3 +51,16 @@ Run it weekly during the season for results, after the season for final standing
 - **By hand.** The Actions tab → "Update schedule data" → "Run workflow" always runs in full.
 
 It projects six years past the current one, so a new season appears each January. If the backtest or validation fails, nothing is committed. Otherwise any real change (not just the `updated` date) is committed to `main`, and GitHub Pages republishes the site.
+
+## Past games for "My visits"
+
+`data/past-games.json` holds results of games played at today's 30 stadiums
+from 1999 up to the season before the first file in `data/seasons`. "My visits"
+loads it only when a visit falls before that season, so an older visit can
+still name the game played that day. Games are placed by nflverse's
+`stadium_id`, so moved games and Super Bowls land at the right stadium. Past
+results don't change, so it is rebuilt by hand only when the first season in
+`data/seasons` moves:
+
+    curl -L -o /tmp/games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+    node scripts/build-past-games.js --games /tmp/games.csv
