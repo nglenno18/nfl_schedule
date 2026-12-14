@@ -29,7 +29,7 @@ The UI never fills a gap with a placeholder that looks like a fact. It shows "TB
 |---|---|
 | `conferences[]` | `{ id: "AFC", name }` |
 | `divisions[]` | `{ id: "AFC-E", name: "AFC East", conference, teams: [team ids] }` |
-| `teams[]` | `{ id: "BUF", location: "Buffalo", name: "Bills", conference, division, stadium: { name, city }, timezone }` |
+| `teams[]` | `{ id: "BUF", location: "Buffalo", name: "Bills", conference, division, stadium: { name, city, lat, lon }, timezone, colors: [primary, secondary] }` |
 
 Team ids are the standard abbreviations (`BUF`, `KC`, `SF`, ...). Division ids are `<conference>-<E|N|S|W>`. Every other file refers to teams and divisions by these ids.
 

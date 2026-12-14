@@ -280,14 +280,6 @@ export function renderSchedule(root, summary, league, view) {
  * season (filters don't change it). Standings and 17th-game opponents show
  * the team once it's known: "NFC East (Eagles)".
  */
-const DIV_LABELS = {
-  division: "Division",
-  conference_rotation: "Same conference",
-  interconference_rotation: "Other conference",
-  conference_standings: "Standings",
-  interconference_17th: "17th game",
-};
-
 function divisionsPlayed(league, season, team, groupName = null) {
   const divOf = (id) => league.divisions.find((d) => d.teams.includes(id));
   const groups = new Map(Object.keys(MATCHUP_LABELS).map((k) => [k, new Map()]));
@@ -301,17 +293,64 @@ function divisionsPlayed(league, season, team, groupName = null) {
     if (!m.has(div.id)) m.set(div.id, { div, teams: new Set() });
     if (typeof opp === "string") m.get(div.id).teams.add(opp);
   }
-  const box = el("div", "divs-played");
-  box.append(el("span", "divs-h", `${groupName ?? league.teamById.get(team).name} play:`));
+  const who = groupName ?? league.teamById.get(team).name;
+  const nameOf = (type, { div, teams }) => (type === "division" || type.endsWith("_rotation") || !teams.size || groupName
+    ? div.name : `${div.name} (${[...teams].map((id) => league.teamById.get(id).name).join(", ")})`);
+  const box = divsList(league, who, groups, nameOf);
+  if (!groupName) teamColors(box, league.teamById.get(team));
+  return box;
+}
+
+const DIV_LABELS = {
+  division: "Intra-division ×2",
+  conference_rotation: "Intra-conference",
+  interconference_rotation: "Inter-conference",
+  conference_standings: "Intra-conf. standings",
+  interconference_17th: "Inter-conf. 17th game",
+};
+
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/**
+ * Paint the key in the team's colours: primary for its division, secondary
+ * for the rotations, and outlines in whichever colour shows best on the
+ * page (darker on a light page, lighter on a dark one).
+ */
+function teamColors(box, team) {
+  const [a, b] = team.colors ?? [];
+  if (!a || !b) return;
+  const [dark, light] = luminance(a) <= luminance(b) ? [a, b] : [b, a];
+  box.classList.add("team-colored");
+  box.style.setProperty("--t1", a);
+  box.style.setProperty("--t2", b);
+  box.style.setProperty("--t-dark", dark);
+  box.style.setProperty("--t-light", light);
+}
+
+// A row per matchup type with a colour key, plus a tiny 8-division league grid.
+function divsList(league, who, groups, nameOf) {
+  const dl = el("dl", "divs-list");
+  const typeOf = new Map();
   for (const [type, m] of groups) {
     if (!m.size) continue;
-    const full = type === "division" || type.endsWith("_rotation");
-    const names = [...m.values()].map(({ div, teams }) => full || !teams.size || groupName
-      ? div.name
-      : `${div.name} (${[...teams].map((id) => league.teamById.get(id).name).join(", ")})`);
-    box.append(el("span", `divs-item m-${type}`, el("span", "divs-k", DIV_LABELS[type]), ` ${names.join(", ")}`));
+    for (const id of m.keys()) typeOf.set(id, type);
+    dl.append(el("dt", null, el("i", `dk t-${type}`), DIV_LABELS[type]), el("dd", null, [...m.values()].map((v) => nameOf(type, v)).join(" · ")));
   }
-  return box;
+  const mini = el("div", "divs-mini");
+  mini.setAttribute("aria-hidden", "true");
+  mini.append(el("span"));
+  for (const r of ["E", "N", "S", "W"]) mini.append(el("span", "dm-h", r));
+  for (const conf of league.conferences) {
+    mini.append(el("span", "dm-h", conf.id));
+    for (const r of ["East", "North", "South", "West"]) {
+      const d = league.divisions.find((x) => x.conference === conf.id && x.name.endsWith(r));
+      mini.append(el("span", `dm-c dk${typeOf.has(d.id) ? ` t-${typeOf.get(d.id)}` : ""}`));
+    }
+  }
+  return el("div", "divs-wrap", el("p", "divs-cap", `Who the ${who} play`), el("div", "divs-row", dl, mini));
 }
 
 function record(games, focus) {
