@@ -493,3 +493,8 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pin .trip-ring.maybe { stroke-dasharray: 5 4; animation: none; stroke-width: 4; }
 @media (max-width: 700px) { .pin .trip-ring.maybe { r: 23px; stroke-width: 5; } }
 .int-maybe-note { font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; }
+
+/* easter egg: the Bears are selected */
+.cheesehead { display: inline-flex; vertical-align: -0.2em; margin-right: 0.3rem; }
+.egg { margin: 0.5rem 0 0.2rem; padding: 0 0.25rem 0.2rem 0; white-space: nowrap; overflow: hidden; text-align: center; text-transform: uppercase; font: italic 900 3rem/1 Impact, "Arial Black", "Roboto Black", "Helvetica Neue", sans-serif; letter-spacing: 0.01em; color: #0b162a; -webkit-text-stroke: 1.5px #c83803; text-shadow: 3px 3px 0 #c83803; }
+@media (prefers-color-scheme: dark) { .egg { color: #c83803; -webkit-text-stroke: 2px #fff; text-shadow: 3px 3px 0 #0b162a; } }
