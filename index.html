@@ -3,21 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#013369">
   <title>NFL Schedule</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header>
+  <header class="top">
     <h1>NFL Schedule</h1>
-    <p class="muted">Any team, division or conference, years ahead. Only decided details are shown.</p>
+    <form id="filters" class="filters" aria-label="Filters">
+      <label class="field">
+        <span>Season</span>
+        <select id="season"></select>
+      </label>
+      <fieldset class="field scope">
+        <legend>Show</legend>
+        <div class="segmented" role="radiogroup">
+          <label><input type="radio" name="kind" value="all" checked><span>All</span></label>
+          <label><input type="radio" name="kind" value="conference"><span>Conference</span></label>
+          <label><input type="radio" name="kind" value="division"><span>Division</span></label>
+          <label><input type="radio" name="kind" value="team"><span>Team</span></label>
+        </div>
+      </fieldset>
+      <label class="field" id="pick-wrap" hidden>
+        <span id="pick-label">Team</span>
+        <select id="pick"></select>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="explain">
+        <span>Show why teams play</span>
+      </label>
+    </form>
   </header>
   <main>
     <p id="status" role="status"></p>
-    <h2>Seasons</h2>
-    <p id="seasons" class="muted">Loading…</p>
-    <h2>Teams</h2>
-    <div id="divisions"></div>
+    <div id="summary" class="summary"></div>
+    <div id="schedule"></div>
   </main>
+  <footer class="muted">
+    Data: <a href="https://github.com/nflverse/nfldata">nflverse</a> and the NFL scheduling formula. Only decided details are shown.
+  </footer>
 </body>
 </html>

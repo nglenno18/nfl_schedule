@@ -6,6 +6,12 @@ A free, static website that shows the NFL schedule for any team, division, confe
 - Data lives in JSON files under `data/` (see [docs/data-model.md](docs/data-model.md)).
 - Future seasons are projected from the NFL's scheduling formula: opponents and home/away only. Dates, kickoff times, TV networks and venues appear only once the NFL announces them.
 
+## Using it
+
+- **Season**: one year at a time. Real seasons show weeks, dates, kickoff times (in your time zone) and scores; projected seasons show opponents and home/away only.
+- **Show**: All, Conference, Division or Team. The choice is kept in the URL, so a view can be bookmarked or shared, and the last view is remembered.
+- **Why they play**: every game has a short explanation from the scheduling formula. Tap "Why they play" on a game, or tick "Show why teams play" to open them all.
+
 ## Run it locally
 
 Browsers block `fetch()` from `file://`, so serve the folder:
@@ -31,7 +37,8 @@ node scripts/validate.js
 index.html            page shell
 css/style.css         styles
 js/data.js            loads teams and seasons, filter helpers
-js/app.js             page logic
+js/app.js             filters, state and URL (#season=2026&team=KC)
+js/view.js            renders the week-by-week timeline
 data/teams.json       32 teams, divisions, conferences
 data/seasons/         one JSON file per season, plus index.json
 docs/data-model.md    the data format

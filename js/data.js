@@ -66,3 +66,31 @@ export function sideLabel(league, side) {
   const div = league.divisionById.get(side.division);
   return `${div ? div.name : side.division} (${side.finish}-place finisher)`;
 }
+
+const isSlot = (side) => typeof side !== "string";
+
+/**
+ * Games for a view of several teams, each real game once.
+ * A standings game in a projected season is listed once from each side (see
+ * docs/data-model.md). When the slot's division is also in view, the entry
+ * whose home team is real already stands for it, so the other one is dropped.
+ */
+export function gamesInView(league, games, teamIds) {
+  return gamesFor(games, teamIds).filter((g) => {
+    if (!isSlot(g.home)) return true;
+    const div = league.divisionById.get(g.home.division);
+    return !(div && div.teams.every((id) => teamIds.has(id)));
+  });
+}
+
+/** Short names for the formula's matchup types, in the order they are listed. */
+export const MATCHUP_LABELS = {
+  division: "Division",
+  conference_rotation: "Conference rotation",
+  interconference_rotation: "Other-conference rotation",
+  conference_standings: "Standings",
+  interconference_17th: "17th game",
+};
+
+/** Seasons whose games have weeks and dates. */
+export const isAnnounced = (status) => status !== "projected";
