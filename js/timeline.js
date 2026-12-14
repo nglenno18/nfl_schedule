@@ -112,7 +112,15 @@ function typeColumns() {
         top: i === 0 ? name : null,
         label: homes + aways ? (i < homes ? "Home" : "Away") : "Home/Away",
         sub: null, group: type,
-        pick: (mine, id) => ordered(mine, id)[i] ?? null,
+        pick: (mine, id) => {
+          // Keep home games under "Home" and away games under "Away", even
+          // when a filter leaves only some of them (else an away game slides left).
+          const all = ordered(mine, id);
+          if (!(homes + aways)) return all[i] ?? null;
+          const h = all.filter((g) => g.home === id), a = all.filter((g) => g.home !== id);
+          if (h.length > homes || a.length > aways) return all[i] ?? null;
+          return (i < homes ? h[i] : a[i - homes]) ?? null;
+        },
       });
     }
   }
