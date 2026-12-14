@@ -6,23 +6,24 @@
   <meta name="theme-color" content="#013369">
   <title>NFL Schedule</title>
   <!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->
-  <link rel="stylesheet" href="css/style.css?v=761de4a221">
-  <script type="importmap">{"imports":{"./js/app.js":"./js/app.js?v=c13e62e3b8","./js/data.js":"./js/data.js?v=395902cd53","./js/timeline.js":"./js/timeline.js?v=f9d72e344c","./js/view.js":"./js/view.js?v=a738c0fe6a"}}</script>
-  <script type="module" src="js/app.js?v=c13e62e3b8"></script>
+  <link rel="stylesheet" href="css/style.css?v=f75bce94c6">
+  <script type="importmap">{"imports":{"./js/app.js":"./js/app.js?v=bf8391a5a1","./js/data.js":"./js/data.js?v=395902cd53","./js/timeline.js":"./js/timeline.js?v=f9d72e344c","./js/view.js":"./js/view.js?v=a738c0fe6a"}}</script>
+  <script type="module" src="js/app.js?v=bf8391a5a1"></script>
   <!-- assets:end -->
 </head>
 <body>
   <header class="top">
     <h1>NFL Schedule</h1>
     <form id="filters" class="filters" aria-label="Filters">
-      <label class="field">
-        <span>Season</span>
-        <select id="season"></select>
-      </label>
-      <label class="field">
-        <span>Years</span>
-        <select id="through"></select>
-      </label>
+      <div class="field years">
+        <span id="years-label">Seasons</span>
+        <div class="range" role="group" aria-labelledby="years-label">
+          <select id="season" aria-label="From season"></select>
+          <span class="to">to</span>
+          <select id="through" aria-label="To season"></select>
+          <button type="button" id="all-years" class="pchip ghost">All</button>
+        </div>
+      </div>
       <div class="field picker-field">
         <span id="picker-label">Teams</span>
         <button type="button" id="picker-open" class="picker-open" aria-expanded="false" aria-controls="picker">
