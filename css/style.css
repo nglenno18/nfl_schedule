@@ -402,3 +402,20 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pick-c .pchip.tc { background: color-mix(in srgb, var(--t1) 16%, var(--card)); border-color: color-mix(in srgb, var(--t1) 45%, var(--card)); }
 .pick-c .pchip.tc b { color: inherit; }
 .pick-c .pchip.tc.on { background: var(--t1); color: var(--tfg); border-color: var(--t1); box-shadow: inset 0 -3px 0 var(--t2); }
+/* division header mock-ups */
+/* 1: plain heading with a rule and a "Select all" link */
+.divh-1 .pdiv .pchip.div { display: flex; align-items: center; gap: 0.6rem; width: 100%; background: none; border: 0; border-radius: 0; padding: 0.2rem 0; min-height: 2rem;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.divh-1 .pdiv .pchip.div::before { content: ""; order: 2; flex: 1; height: 1px; background: var(--line); }
+.divh-1 .pdiv .pchip.div::after { content: "Select all"; order: 3; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--accent); }
+.divh-1 .pdiv .pchip.div.on { color: var(--fg); }
+.divh-1 .pdiv .pchip.div.on::after { content: "✓ All selected"; }
+/* 2: each division in its own light card with a header row */
+.divh-2 .pdiv { border: 1px solid var(--line); border-radius: 10px; padding: 0.4rem 0.5rem 0.55rem; background: var(--bg); }
+.divh-2 .pdiv .pchip.div { display: flex; justify-content: space-between; align-items: center; width: 100%; background: none; border: 0; border-radius: 0; padding: 0.1rem 0.15rem 0.35rem; min-height: 2rem; font-weight: 700; color: var(--fg); }
+.divh-2 .pdiv .pchip.div::after { content: "All 4"; font-size: 0.8rem; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.55rem; background: var(--card); }
+.divh-2 .pdiv .pchip.div.on::after { content: "✓ All 4"; background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+/* 3: bold title with a checkbox for the whole division */
+.divh-3 .pdiv .pchip.div { display: flex; align-items: center; gap: 0.5rem; background: none; border: 0; border-radius: 0; padding: 0.1rem 0; min-height: 2rem; font-size: 1rem; font-weight: 700; color: var(--fg); }
+.divh-3 .pdiv .pchip.div::before { content: ""; width: 1.05rem; height: 1.05rem; border: 2px solid var(--muted); border-radius: 4px; box-sizing: border-box; }
+.divh-3 .pdiv .pchip.div.on::before { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--card); }

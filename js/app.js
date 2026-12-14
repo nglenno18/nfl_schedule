@@ -143,6 +143,7 @@ function paintTeam(b, t) {
 function buildPicker() {
   // Mock-up switch for the picker's look (not for merge).
   document.body.classList.add(`pick-${localStorage.getItem("nfl-schedule:pickui") ?? "x"}`);
+  document.body.classList.add(`divh-${localStorage.getItem("nfl-schedule:divh") ?? "x"}`);
   const root = $("#picker-divs");
   for (const conf of league.conferences) {
     for (const d of league.divisions.filter((x) => x.conference === conf.id)) {
