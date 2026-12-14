@@ -138,12 +138,11 @@ function paintTeam(b, t) {
   b.style.setProperty("--t1", a);
   b.style.setProperty("--t2", c);
   b.style.setProperty("--tfg", lum(a) > 0.35 ? "#111" : "#fff");
+  // On a dark page a near-black primary disappears: use the secondary there instead.
+  b.style.setProperty("--t-bright", lum(a) < 0.04 && c ? c : a);
 }
 
 function buildPicker() {
-  // Mock-up switch for the picker's look (not for merge).
-  document.body.classList.add(`pick-${localStorage.getItem("nfl-schedule:pickui") ?? "x"}`);
-  document.body.classList.add(`divh-${localStorage.getItem("nfl-schedule:divh") ?? "x"}`);
   const root = $("#picker-divs");
   for (const conf of league.conferences) {
     for (const d of league.divisions.filter((x) => x.conference === conf.id)) {
