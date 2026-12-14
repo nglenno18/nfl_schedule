@@ -16,19 +16,16 @@
         <span>Season</span>
         <select id="season"></select>
       </label>
-      <fieldset class="field scope">
-        <legend>Show</legend>
-        <div class="segmented" role="radiogroup">
-          <label><input type="radio" name="kind" value="all" checked><span>All</span></label>
-          <label><input type="radio" name="kind" value="conference"><span>Conference</span></label>
-          <label><input type="radio" name="kind" value="division"><span>Division</span></label>
-          <label><input type="radio" name="kind" value="team"><span>Team</span></label>
-        </div>
-      </fieldset>
-      <label class="field" id="pick-wrap" hidden>
-        <span id="pick-label">Team</span>
-        <select id="pick"></select>
+      <label class="field">
+        <span>Years</span>
+        <select id="through"></select>
       </label>
+      <div class="field picker-field">
+        <span id="picker-label">Teams</span>
+        <button type="button" id="picker-open" class="picker-open" aria-expanded="false" aria-controls="picker">
+          <span id="picker-summary">All teams</span>
+        </button>
+      </div>
       <fieldset class="field view-mode">
         <legend>View</legend>
         <div class="segmented" role="radiogroup">
@@ -41,6 +38,20 @@
         <span>Show why teams play</span>
       </label>
     </form>
+    <div id="chosen" class="chosen" aria-label="Selected"></div>
+    <div id="picker" class="picker" hidden>
+      <div class="picker-top">
+        <input type="search" id="team-search" placeholder="Search teams, e.g. Bears or CHI" autocomplete="off" aria-label="Search teams">
+        <button type="button" id="picker-done" class="done">Done</button>
+      </div>
+      <div class="quick">
+        <button type="button" class="pchip" data-pick="all">All teams</button>
+        <button type="button" class="pchip" data-pick="AFC">AFC</button>
+        <button type="button" class="pchip" data-pick="NFC">NFC</button>
+      </div>
+      <p class="muted hint">Tap a division name for the whole division, or teams one by one. Selections combine.</p>
+      <div id="picker-divs" class="picker-divs"></div>
+    </div>
   </header>
   <main>
     <p id="status" role="status"></p>

@@ -60,7 +60,63 @@ function cellFor(teamId, g) {
 }
 
 /**
- * opts: { teamIds, focus, explain, nextWeek, card(game) -> element }
+ * The grid's columns. Announced seasons: one per week. Projected seasons have
+ * no weeks, so the columns are the formula's game types instead (6 division,
+ * 4 conference rotation, 4 other-conference rotation, 2 standings, 1 17th
+ * game), home games first in each group. Every team has exactly that mix, so
+ * the rows line up and nothing pretends to know a week or date.
+ *
+ * Each column: { top, label, sub, next, pick(teamGames, teamId, byes) -> game|"bye"|null }
+ */
+function weekColumns(season, games, nextWeek) {
+  const weeks = season.weeks ?? Math.max(...games.map((g) => g.week ?? 0));
+  const starts = weekStarts(season.games, weeks);
+  const cols = [];
+  let lastMonth = null;
+  for (let w = 1; w <= weeks; w++) {
+    const d = starts[w - 1];
+    const m = d ? fmtMonthUTC.format(d) : null;
+    const top = m && m !== lastMonth ? m : null;
+    if (m) lastMonth = m;
+    cols.push({
+      top, label: String(w), sub: d ? fmtShortUTC.format(d) : "TBD", next: w === nextWeek,
+      pick: (mine, id, byes) => mine.find((g) => g.week === w) ?? (byes[id] === w ? "bye" : null),
+    });
+  }
+  return cols;
+}
+
+const GROUPS = [
+  ["division", "Division", 3, 3],
+  ["conference_rotation", "Conference rotation", 2, 2],
+  ["interconference_rotation", "Other conference", 2, 2],
+  ["conference_standings", "Standings", 1, 1],
+  ["interconference_17th", "17th game", 0, 0],
+];
+const oppKey = (g, id) => { const o = g.home === id ? g.away : g.home; return typeof o === "string" ? o : `~${o.division}`; };
+
+function typeColumns() {
+  const cols = [];
+  for (const [type, name, homes, aways] of GROUPS) {
+    // Each team's games of this type, home first, then by opponent.
+    const ordered = (mine, id) => mine
+      .filter((g) => g.matchup === type)
+      .sort((a, b) => (b.home === id) - (a.home === id) || oppKey(a, id).localeCompare(oppKey(b, id)));
+    const n = homes + aways || 1;
+    for (let i = 0; i < n; i++) {
+      cols.push({
+        top: i === 0 ? name : null,
+        label: homes + aways ? (i < homes ? "Home" : "Away") : "Home/Away",
+        sub: null, group: type,
+        pick: (mine, id) => ordered(mine, id)[i] ?? null,
+      });
+    }
+  }
+  return cols;
+}
+
+/**
+ * opts: { teamIds, focus, explain, nextWeek, card(game, teamId) -> element }
  */
 export function renderTimeline(league, season, games, opts) {
   const wrap = el("div", "timeline");
@@ -68,59 +124,48 @@ export function renderTimeline(league, season, games, opts) {
   const byId = new Map(games.map((g) => [g.id, g]));
   const teams = rowTeams(league, opts.teamIds);
   const hasWeeks = games.some((g) => isDecided(g.week));
+  const cols = hasWeeks ? weekColumns(season, games, opts.nextWeek) : typeColumns();
+  const byes = season.byes ?? {};
 
-  if (!hasWeeks) {
-    wrap.append(projectedRows(league, teams, games));
-  } else {
-    const weeks = season.weeks ?? Math.max(...games.map((g) => g.week ?? 0));
-    const starts = weekStarts(season.games, weeks);
-    const byes = season.byes ?? {};
+  const grid = el("div", `tl-grid${hasWeeks ? "" : " by-type"}`);
+  grid.style.setProperty("--weeks", cols.length);
 
-    const grid = el("div", "tl-grid");
-    grid.style.setProperty("--weeks", weeks);
+  // Header rows: month (or game type), then week number and start date (or home/away).
+  grid.append(el("div", "tl-corner tl-month-row"));
+  for (const c of cols) grid.append(el("div", `tl-month${c.top ? " start" : ""}`, c.top));
+  grid.append(el("div", "tl-corner", hasWeeks ? "Week" : "Game"));
+  for (const c of cols) {
+    grid.append(el("div", `tl-week${c.next ? " next" : ""}`,
+      hasWeeks ? el("span", "n", c.label) : el("span", "d", c.label),
+      c.sub ? el("span", "d", c.sub) : null));
+  }
 
-    // Header rows: months, then week number and start date.
-    grid.append(el("div", "tl-corner tl-month-row"));
-    let lastMonth = null;
-    for (let w = 1; w <= weeks; w++) {
-      const d = starts[w - 1];
-      const m = d ? fmtMonthUTC.format(d) : null;
-      const show = m && m !== lastMonth;
-      if (m) lastMonth = m;
-      grid.append(el("div", `tl-month${show ? " start" : ""}`, show ? m : null));
+  // One row per team.
+  for (const id of teams) {
+    const t = league.teamById.get(id);
+    const label = el("div", "tl-team", el("span", "code", id), el("span", "name", t.name));
+    label.title = `${t.location} ${t.name}`;
+    grid.append(label);
+    const mine = games.filter((g) => g.home === id || g.away === id);
+    for (const c of cols) {
+      const g = c.pick(mine, id, byes);
+      const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g) : el("div", "cell empty");
+      if (c.next) slot.classList.add("next");
+      grid.append(slot);
     }
-    grid.append(el("div", "tl-corner", "Week"));
-    for (let w = 1; w <= weeks; w++) {
-      const d = starts[w - 1];
-      grid.append(el("div", `tl-week${w === opts.nextWeek ? " next" : ""}`,
-        el("span", "n", String(w)),
-        el("span", "d", d ? fmtShortUTC.format(d) : "TBD")));
-    }
-
-    // One row per team.
-    for (const id of teams) {
-      const t = league.teamById.get(id);
-      const label = el("div", "tl-team", el("span", "code", id), el("span", "name", t.name));
-      label.title = `${t.location} ${t.name}`;
-      grid.append(label);
-      const mine = games.filter((g) => g.home === id || g.away === id);
-      for (let w = 1; w <= weeks; w++) {
-        const g = mine.find((x) => x.week === w);
-        const slot = g ? cellFor(id, g) : byes[id] === w ? el("div", "cell bye", "BYE") : el("div", "cell empty");
-        if (w === opts.nextWeek) slot.classList.add("next");
-        grid.append(slot);
-      }
-    }
-    const scroller = el("div", "tl-scroll", grid);
-    wrap.append(scroller, legend());
-    // Start scrolled to the week that is up next, so mid-season opens on "now".
-    if (opts.nextWeek) {
-      requestAnimationFrame(() => {
-        const col = grid.querySelector(".tl-week.next");
-        const first = grid.querySelector(".tl-team");
-        if (col && first) scroller.scrollLeft = Math.max(0, col.offsetLeft - first.offsetWidth - col.offsetWidth * 2);
-      });
-    }
+  }
+  const scroller = el("div", "tl-scroll", grid);
+  wrap.append(scroller);
+  if (opts.legend !== false) wrap.append(legend(!hasWeeks));
+  // Start scrolled to the week that is up next, so mid-season opens on "now".
+  if (opts.nextWeek) {
+    requestAnimationFrame(() => {
+      const col = grid.querySelector(".tl-week.next");
+      const first = grid.querySelector(".tl-team");
+      if (col && first) scroller.scrollLeft = Math.max(0, col.offsetLeft - first.offsetWidth - col.offsetWidth * 2);
+    });
+  }
+  if (hasWeeks) {
     const loose = games.filter((g) => !isDecided(g.week));
     if (loose.length) wrap.append(el("p", "muted", `${loose.length} game(s) have no week yet.`));
   }
@@ -140,29 +185,6 @@ export function renderTimeline(league, season, games, opts) {
 
   wrap.append(detail);
   return wrap;
-}
-
-/** Projected season: no weeks, so each team's row lists its opponents, home then away. */
-function projectedRows(league, teams, games) {
-  const list = el("div", "tl-projected");
-  for (const id of teams) {
-    const t = league.teamById.get(id);
-    const row = el("div", "tl-row");
-    row.dataset.team = id;
-    row.append(el("div", "tl-team", el("span", "code", id), el("span", "name", t.name)));
-    const cells = el("div", "tl-cells");
-    const mine = games.filter((g) => g.home === id || g.away === id);
-    const home = mine.filter((g) => g.home === id);
-    const away = mine.filter((g) => g.away === id);
-    cells.append(el("span", "tl-label", "Home"));
-    for (const g of home) cells.append(cellFor(id, g));
-    cells.append(el("span", "tl-label", "Away"));
-    for (const g of away) cells.append(cellFor(id, g));
-    row.append(cells);
-    list.append(row);
-  }
-  list.append(legend(true));
-  return list;
 }
 
 function legend(projected) {
