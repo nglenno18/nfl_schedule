@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "note": "Current NFL alignment. Stadium is the team's normal home venue; a game's own venue field overrides it.",
+  "conferences": [
+    {
+      "id": "AFC",
+      "name": "American Football Conference"
+    },
+    {
+      "id": "NFC",
+      "name": "National Football Conference"
+    }
+  ],
+  "divisions": [
+    {
+      "id": "AFC-E",
+      "name": "AFC East",
+      "conference": "AFC",
+      "teams": [
+        "BUF",
+        "MIA",
+        "NE",
+        "NYJ"
+      ]
+    },
+    {
+      "id": "AFC-N",
+      "name": "AFC North",
+      "conference": "AFC",
+      "teams": [
+        "BAL",
+        "CIN",
+        "CLE",
+        "PIT"
+      ]
+    },
+    {
+      "id": "AFC-S",
+      "name": "AFC South",
+      "conference": "AFC",
+      "teams": [
+        "HOU",
+        "IND",
+        "JAX",
+        "TEN"
+      ]
+    },
+    {
+      "id": "AFC-W",
+      "name": "AFC West",
+      "conference": "AFC",
+      "teams": [
+        "DEN",
+        "KC",
+        "LV",
+        "LAC"
+      ]
+    },
+    {
+      "id": "NFC-E",
+      "name": "NFC East",
+      "conference": "NFC",
+      "teams": [
+        "DAL",
+        "NYG",
+        "PHI",
+        "WAS"
+      ]
+    },
+    {
+      "id": "NFC-N",
+      "name": "NFC North",
+      "conference": "NFC",
+      "teams": [
+        "CHI",
+        "DET",
+        "GB",
+        "MIN"
+      ]
+    },
+    {
+      "id": "NFC-S",
+      "name": "NFC South",
+      "conference": "NFC",
+      "teams": [
+        "ATL",
+        "CAR",
+        "NO",
+        "TB"
+      ]
+    },
+    {
+      "id": "NFC-W",
+      "name": "NFC West",
+      "conference": "NFC",
+      "teams": [
+        "ARI",
+        "LAR",
+        "SF",
+        "SEA"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "BUF",
+      "location": "Buffalo",
+      "name": "Bills",
+      "conference": "AFC",
+      "division": "AFC-E",
+      "stadium": {
+        "name": "Highmark Stadium",
+        "city": "Orchard Park, NY"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "MIA",
+      "location": "Miami",
+      "name": "Dolphins",
+      "conference": "AFC",
+      "division": "AFC-E",
+      "stadium": {
+        "name": "Hard Rock Stadium",
+        "city": "Miami Gardens, FL"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "NE",
+      "location": "New England",
+      "name": "Patriots",
+      "conference": "AFC",
+      "division": "AFC-E",
+      "stadium": {
+        "name": "Gillette Stadium",
+        "city": "Foxborough, MA"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "NYJ",
+      "location": "New York",
+      "name": "Jets",
+      "conference": "AFC",
+      "division": "AFC-E",
+      "stadium": {
+        "name": "MetLife Stadium",
+        "city": "East Rutherford, NJ"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "BAL",
+      "location": "Baltimore",
+      "name": "Ravens",
+      "conference": "AFC",
+      "division": "AFC-N",
+      "stadium": {
+        "name": "M&T Bank Stadium",
+        "city": "Baltimore, MD"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "CIN",
+      "location": "Cincinnati",
+      "name": "Bengals",
+      "conference": "AFC",
+      "division": "AFC-N",
+      "stadium": {
+        "name": "Paycor Stadium",
+        "city": "Cincinnati, OH"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "CLE",
+      "location": "Cleveland",
+      "name": "Browns",
+      "conference": "AFC",
+      "division": "AFC-N",
+      "stadium": {
+        "name": "Huntington Bank Field",
+        "city": "Cleveland, OH"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "PIT",
+      "location": "Pittsburgh",
+      "name": "Steelers",
+      "conference": "AFC",
+      "division": "AFC-N",
+      "stadium": {
+        "name": "Acrisure Stadium",
+        "city": "Pittsburgh, PA"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "HOU",
+      "location": "Houston",
+      "name": "Texans",
+      "conference": "AFC",
+      "division": "AFC-S",
+      "stadium": {
+        "name": "NRG Stadium",
+        "city": "Houston, TX"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "IND",
+      "location": "Indianapolis",
+      "name": "Colts",
+      "conference": "AFC",
+      "division": "AFC-S",
+      "stadium": {
+        "name": "Lucas Oil Stadium",
+        "city": "Indianapolis, IN"
+      },
+      "timezone": "America/Indiana/Indianapolis"
+    },
+    {
+      "id": "JAX",
+      "location": "Jacksonville",
+      "name": "Jaguars",
+      "conference": "AFC",
+      "division": "AFC-S",
+      "stadium": {
+        "name": "EverBank Stadium",
+        "city": "Jacksonville, FL"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "TEN",
+      "location": "Tennessee",
+      "name": "Titans",
+      "conference": "AFC",
+      "division": "AFC-S",
+      "stadium": {
+        "name": "Nissan Stadium",
+        "city": "Nashville, TN"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "DEN",
+      "location": "Denver",
+      "name": "Broncos",
+      "conference": "AFC",
+      "division": "AFC-W",
+      "stadium": {
+        "name": "Empower Field at Mile High",
+        "city": "Denver, CO"
+      },
+      "timezone": "America/Denver"
+    },
+    {
+      "id": "KC",
+      "location": "Kansas City",
+      "name": "Chiefs",
+      "conference": "AFC",
+      "division": "AFC-W",
+      "stadium": {
+        "name": "GEHA Field at Arrowhead Stadium",
+        "city": "Kansas City, MO"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "LV",
+      "location": "Las Vegas",
+      "name": "Raiders",
+      "conference": "AFC",
+      "division": "AFC-W",
+      "stadium": {
+        "name": "Allegiant Stadium",
+        "city": "Las Vegas, NV"
+      },
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "LAC",
+      "location": "Los Angeles",
+      "name": "Chargers",
+      "conference": "AFC",
+      "division": "AFC-W",
+      "stadium": {
+        "name": "SoFi Stadium",
+        "city": "Inglewood, CA"
+      },
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "DAL",
+      "location": "Dallas",
+      "name": "Cowboys",
+      "conference": "NFC",
+      "division": "NFC-E",
+      "stadium": {
+        "name": "AT&T Stadium",
+        "city": "Arlington, TX"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "NYG",
+      "location": "New York",
+      "name": "Giants",
+      "conference": "NFC",
+      "division": "NFC-E",
+      "stadium": {
+        "name": "MetLife Stadium",
+        "city": "East Rutherford, NJ"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "PHI",
+      "location": "Philadelphia",
+      "name": "Eagles",
+      "conference": "NFC",
+      "division": "NFC-E",
+      "stadium": {
+        "name": "Lincoln Financial Field",
+        "city": "Philadelphia, PA"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "WAS",
+      "location": "Washington",
+      "name": "Commanders",
+      "conference": "NFC",
+      "division": "NFC-E",
+      "stadium": {
+        "name": "Northwest Stadium",
+        "city": "Landover, MD"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "CHI",
+      "location": "Chicago",
+      "name": "Bears",
+      "conference": "NFC",
+      "division": "NFC-N",
+      "stadium": {
+        "name": "Soldier Field",
+        "city": "Chicago, IL"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "DET",
+      "location": "Detroit",
+      "name": "Lions",
+      "conference": "NFC",
+      "division": "NFC-N",
+      "stadium": {
+        "name": "Ford Field",
+        "city": "Detroit, MI"
+      },
+      "timezone": "America/Detroit"
+    },
+    {
+      "id": "GB",
+      "location": "Green Bay",
+      "name": "Packers",
+      "conference": "NFC",
+      "division": "NFC-N",
+      "stadium": {
+        "name": "Lambeau Field",
+        "city": "Green Bay, WI"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "MIN",
+      "location": "Minnesota",
+      "name": "Vikings",
+      "conference": "NFC",
+      "division": "NFC-N",
+      "stadium": {
+        "name": "U.S. Bank Stadium",
+        "city": "Minneapolis, MN"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "ATL",
+      "location": "Atlanta",
+      "name": "Falcons",
+      "conference": "NFC",
+      "division": "NFC-S",
+      "stadium": {
+        "name": "Mercedes-Benz Stadium",
+        "city": "Atlanta, GA"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "CAR",
+      "location": "Carolina",
+      "name": "Panthers",
+      "conference": "NFC",
+      "division": "NFC-S",
+      "stadium": {
+        "name": "Bank of America Stadium",
+        "city": "Charlotte, NC"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "NO",
+      "location": "New Orleans",
+      "name": "Saints",
+      "conference": "NFC",
+      "division": "NFC-S",
+      "stadium": {
+        "name": "Caesars Superdome",
+        "city": "New Orleans, LA"
+      },
+      "timezone": "America/Chicago"
+    },
+    {
+      "id": "TB",
+      "location": "Tampa Bay",
+      "name": "Buccaneers",
+      "conference": "NFC",
+      "division": "NFC-S",
+      "stadium": {
+        "name": "Raymond James Stadium",
+        "city": "Tampa, FL"
+      },
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "ARI",
+      "location": "Arizona",
+      "name": "Cardinals",
+      "conference": "NFC",
+      "division": "NFC-W",
+      "stadium": {
+        "name": "State Farm Stadium",
+        "city": "Glendale, AZ"
+      },
+      "timezone": "America/Phoenix"
+    },
+    {
+      "id": "LAR",
+      "location": "Los Angeles",
+      "name": "Rams",
+      "conference": "NFC",
+      "division": "NFC-W",
+      "stadium": {
+        "name": "SoFi Stadium",
+        "city": "Inglewood, CA"
+      },
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "SF",
+      "location": "San Francisco",
+      "name": "49ers",
+      "conference": "NFC",
+      "division": "NFC-W",
+      "stadium": {
+        "name": "Levi's Stadium",
+        "city": "Santa Clara, CA"
+      },
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "SEA",
+      "location": "Seattle",
+      "name": "Seahawks",
+      "conference": "NFC",
+      "division": "NFC-W",
+      "stadium": {
+        "name": "Lumen Field",
+        "city": "Seattle, WA"
+      },
+      "timezone": "America/Los_Angeles"
+    }
+  ]
+}

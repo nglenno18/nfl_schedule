@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "season": 2099,
+  "status": "announced",
+  "updated": "2026-12-14",
+  "sources": [
+    { "name": "Sample data for the format docs, not real games", "url": null }
+  ],
+  "weeks": 18,
+  "byes": { "KC": 10 },
+  "games": [
+    {
+      "id": "2099-REG-KC-BUF",
+      "type": "REG",
+      "away": "KC",
+      "home": "BUF",
+      "matchup": "conference_rotation",
+      "week": 1,
+      "date": "2099-09-13",
+      "kickoff": "2099-09-13T20:20:00-04:00",
+      "network": "NBC"
+    },
+    {
+      "id": "2099-REG-DAL-KC",
+      "type": "REG",
+      "away": "DAL",
+      "home": "KC",
+      "matchup": "interconference_rotation",
+      "week": 3,
+      "date": "2099-09-27",
+      "kickoff": null,
+      "network": null,
+      "venue": { "name": "Wembley Stadium", "city": "London", "country": "GB", "timezone": "Europe/London", "neutral": true }
+    },
+    {
+      "id": "2099-REG-LV-KC",
+      "type": "REG",
+      "away": "LV",
+      "home": "KC",
+      "matchup": "division"
+    },
+    {
+      "id": "2099-REG-KC-AFC-N-same",
+      "type": "REG",
+      "away": "KC",
+      "home": { "division": "AFC-N", "finish": "same" },
+      "matchup": "conference_standings"
+    }
+  ]
+}
