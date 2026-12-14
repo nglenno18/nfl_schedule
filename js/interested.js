@@ -143,7 +143,7 @@ function placeOf(league, g, homeKey) {
 }
 
 /**
- * "Trip ideas": starred games on a map (numbered gold stars, visited
+ * "Trip ideas": starred games on a map (numbered gold pins, visited
  * stadiums in gray) and as team-color cards in date order, grouped by season.
  * `games` comes from interestedGames().
  */
@@ -172,38 +172,113 @@ export function renderInterested(league, games, { today, map, visits = {}, homeK
 
   if (map) box.append(tripMap(league, items, map, visits));
 
-  const list = el("ol", "int-list");
-  let season = null;
-  for (const { g, n, place, past } of items) {
-    if (g.season !== season) {
-      season = g.season;
-      list.append(el("li", "int-season", `${season}${g.seasonStatus === "projected" ? " · projected" : ""}`));
-    }
-    const card = el("li", `int-card${past ? " past" : ""}`);
-    if (place && !isDecided(g.venue)) paintTeam(card, league.teamById.get(g.home));
-
-    const when = whenText(g) ?? (isDecided(g.week) ? `${g.season} · Week ${g.week}, date TBD` : `${g.season} · date not set yet`);
-    const r = g.result;
-    const matchup = `${shortName(league, g.away)} @ ${shortName(league, g.home)}`;
-    const score = isDecided(r) ? ` · ${r.away}–${r.home}${r.overtime ? " OT" : ""}` : "";
-
-    const band = el("div", "int-band",
-      el("span", "int-num", String(n)),
-      el("b", null, place ? place.name : "Stadium depends on the standings"),
-      place?.city ? el("span", "int-city", place.city) : null);
-    const del = el("button", "int-del", "×");
-    del.type = "button";
-    del.setAttribute("aria-label", `Remove ${matchup}`);
-    del.addEventListener("click", () => removeEntry(g.id));
-    const tag = place?.key ? el("span", `int-badge ${been(place.key) ? "been" : "new"}`, been(place.key) ? "✓ Been here" : "New stadium") : null;
-    const body = el("div", "int-body",
-      el("div", "int-text", el("div", "int-matchup", matchup + score), el("div", "int-when", when)),
-      tag, del);
-    card.append(band, body);
-    list.append(card);
-  }
-  box.append(list);
+  box.append(tripCalendar(league, items, been, today));
   return box;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "YYYY-MM" a game falls in, in the viewer's time zone when the kickoff is known. */
+function monthOf(g) {
+  if (isDecided(g.kickoff)) {
+    const d = new Date(g.kickoff);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  }
+  return isDecided(g.date) ? g.date.slice(0, 7) : null;
+}
+
+/** One trip card, sized for a calendar column. */
+function tripCard(league, { g, n, place, past }, been) {
+  const card = el("div", `int-card${past ? " past" : ""}`);
+  if (place && !isDecided(g.venue)) paintTeam(card, league.teamById.get(g.home));
+  const when = whenText(g) ?? (isDecided(g.week) ? `Week ${g.week} · date TBD` : "Date not set yet");
+  const r = g.result;
+  const matchup = `${shortName(league, g.away)} @ ${shortName(league, g.home)}`;
+  const score = isDecided(r) ? ` · ${r.away}–${r.home}${r.overtime ? " OT" : ""}` : "";
+  const del = el("button", "int-del", "×");
+  del.type = "button";
+  del.setAttribute("aria-label", `Remove ${matchup}`);
+  del.addEventListener("click", () => removeEntry(g.id));
+  const band = el("div", "int-band", el("span", "int-num", String(n)), el("b", null, place ? place.name : "Stadium depends on the standings"), del);
+  const tag = place?.key ? el("span", `int-badge ${been(place.key) ? "been" : "new"}`, been(place.key) ? "✓ Been here" : "New stadium") : null;
+  card.append(band, el("div", "int-body",
+    el("div", "int-matchup", matchup + score),
+    el("div", "int-when", when),
+    place?.city ? el("div", "int-when", place.city) : null,
+    tag));
+  return card;
+}
+
+/**
+ * The calendar: seasons side by side, swiped sideways. A season with dates
+ * gets a column for each month that holds a trip; a projected season has no dates yet, so its trips share one
+ * "date not set yet" column until the NFL releases the schedule.
+ */
+function tripCalendar(league, items, been, today) {
+  const seasons = [...new Set(items.map((it) => it.g.season))];
+  const nowMonth = today.slice(0, 7);
+  const jump = el("div", "int-years");
+  const track = el("div", "int-track");
+  const scroller = el("div", "int-cal", track);
+  const blocks = new Map();
+
+  for (const season of seasons) {
+    const its = items.filter((it) => it.g.season === season);
+    const dated = its.filter((it) => monthOf(it.g));
+    const undated = its.filter((it) => !monthOf(it.g));
+    const projected = its[0].g.seasonStatus === "projected";
+    const block = el("div", "int-season-block");
+    block.append(el("div", "int-season-h", `${season} season${projected ? " · projected" : ""}`));
+    const cols = el("div", "int-cols");
+
+    if (dated.length) {
+      // Only the months that hold a trip.
+      const months = [...new Set(dated.map((it) => monthOf(it.g)))].sort();
+      for (const m of months) {
+        const col = el("div", `int-col${m === nowMonth ? " now" : ""}`);
+        col.dataset.month = m;
+        col.append(el("div", "int-col-h", MONTHS[Number(m.slice(5)) - 1], el("small", null, m === nowMonth ? "Now" : m.slice(0, 4))));
+        const slot = el("div", "int-slot");
+        for (const it of dated.filter((it) => monthOf(it.g) === m)) slot.append(tripCard(league, it, been));
+        col.append(slot);
+        cols.append(col);
+      }
+    }
+    if (undated.length) {
+      const col = el("div", "int-col tbd");
+      col.append(el("div", "int-col-h", dated.length ? "Date TBD" : `Sep ${season} – Jan ${season + 1}`, el("small", null, dated.length ? "" : "Dates out ~May")));
+      const slot = el("div", "int-slot row");
+      for (const it of undated) slot.append(tripCard(league, it, been));
+      col.append(slot);
+      cols.append(col);
+    }
+    block.append(cols);
+    track.append(block);
+    blocks.set(season, block);
+
+    const b = el("button", "pchip", `${season} · ${its.length}`);
+    b.type = "button";
+    b.addEventListener("click", () => {
+      scroller.scrollTo({ left: block.offsetLeft - track.offsetLeft, behavior: "smooth" });
+      jump.querySelectorAll(".pchip").forEach((x) => x.classList.toggle("on", x === b));
+    });
+    jump.append(b);
+  }
+
+  // Start at the first trip still to come (or the current month), not at the oldest one.
+  requestAnimationFrame(() => {
+    const next = items.find((it) => !it.past);
+    const block = next ? blocks.get(next.g.season) : null;
+    if (!block) return;
+    const m = monthOf(next.g);
+    const target = (m && block.querySelector(`[data-month="${m}"]`)) || block;
+    scroller.scrollLeft = Math.max(0, target.offsetLeft - track.offsetLeft - 8);
+    jump.querySelectorAll(".pchip")[seasons.indexOf(next.g.season)]?.classList.add("on");
+  });
+
+  const wrap = el("div", "int-cal-wrap", jump, scroller);
+  if (seasons.length > 1 || items.length > 2) wrap.append(el("p", "muted int-hint", "Swipe sideways through the seasons, or tap a year to jump."));
+  return wrap;
 }
 
 /** The map: a numbered gold star per stadium with trip ideas, visited stadiums in gray. */
@@ -219,9 +294,6 @@ function tripMap(league, items, map, visits) {
     const p = at(nameOfKey(key));
     if (p) root.append(svg("circle", { class: "int-been", cx: p[0], cy: p[1], r: 11 }));
   }
-  // The trips still to come, joined in date order.
-  const route = items.filter((it) => !it.past && it.place && at(it.place.name)).map((it) => at(it.place.name));
-  if (route.length > 1) root.append(svg("path", { class: "int-route", d: `M${route.map((p) => p.join(",")).join("L")}` }));
   // One pin per stadium, carrying every trip number there.
   const byPlace = new Map();
   for (const it of items) {
