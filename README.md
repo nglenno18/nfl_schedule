@@ -15,6 +15,10 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Update the data
+
+Season files are built by `scripts/build-seasons.js` from free nflverse data plus the NFL's rotation formula. See [docs/schedule-data.md](docs/schedule-data.md) for sources and the update commands.
+
 ## Check the data
 
 ```
@@ -32,6 +36,7 @@ data/teams.json       32 teams, divisions, conferences
 data/seasons/         one JSON file per season, plus index.json
 docs/data-model.md    the data format
 scripts/validate.js   data checker (Node, no dependencies)
+scripts/build-seasons.js  builds data/seasons/ (Node, no dependencies)
 ```
 
 ## Hosting

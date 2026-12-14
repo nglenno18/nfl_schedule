@@ -1,0 +1,4470 @@
+{
+  "version": 1,
+  "season": 2024,
+  "status": "final",
+  "updated": "2026-12-14",
+  "sources": [
+    {
+      "name": "nflverse open NFL schedule data",
+      "url": "https://github.com/nflverse/nfldata"
+    }
+  ],
+  "weeks": 18,
+  "byes": {
+    "ARI": 11,
+    "ATL": 12,
+    "BAL": 14,
+    "BUF": 12,
+    "CAR": 11,
+    "CHI": 7,
+    "CIN": 12,
+    "CLE": 10,
+    "DAL": 7,
+    "DEN": 14,
+    "DET": 5,
+    "GB": 10,
+    "HOU": 14,
+    "IND": 14,
+    "JAX": 12,
+    "KC": 6,
+    "LAC": 5,
+    "LAR": 6,
+    "LV": 10,
+    "MIA": 6,
+    "MIN": 6,
+    "NE": 14,
+    "NO": 12,
+    "NYG": 11,
+    "NYJ": 12,
+    "PHI": 5,
+    "PIT": 9,
+    "SEA": 10,
+    "SF": 9,
+    "TB": 11,
+    "TEN": 5,
+    "WAS": 14
+  },
+  "divisionFinish": {
+    "ARI": 3,
+    "ATL": 2,
+    "BAL": 1,
+    "BUF": 1,
+    "CAR": 3,
+    "CHI": 4,
+    "CIN": 3,
+    "CLE": 4,
+    "DAL": 3,
+    "DEN": 3,
+    "DET": 1,
+    "GB": 3,
+    "HOU": 1,
+    "IND": 2,
+    "JAX": 3,
+    "KC": 1,
+    "LAC": 2,
+    "LAR": 1,
+    "LV": 4,
+    "MIA": 2,
+    "MIN": 2,
+    "NE": 4,
+    "NO": 4,
+    "NYG": 4,
+    "NYJ": 3,
+    "PHI": 1,
+    "PIT": 2,
+    "SEA": 2,
+    "SF": 4,
+    "TB": 1,
+    "TEN": 4,
+    "WAS": 2
+  },
+  "games": [
+    {
+      "id": "2024-REG-BAL-KC",
+      "type": "REG",
+      "away": "BAL",
+      "home": "KC",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 1,
+      "date": "2024-09-05",
+      "kickoff": "2024-09-05T19:20:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-PHI",
+      "type": "REG",
+      "away": "GB",
+      "home": "PHI",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC North and NFC East teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 1,
+      "date": "2024-09-06",
+      "kickoff": "2024-09-06T21:15:00-03:00",
+      "venue": {
+        "name": "Arena Corinthians",
+        "city": "São Paulo",
+        "country": "BR",
+        "timezone": "America/Sao_Paulo",
+        "neutral": true
+      },
+      "result": {
+        "home": 34,
+        "away": 29,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-NO",
+      "type": "REG",
+      "away": "CAR",
+      "home": "NO",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T12:00:00-05:00",
+      "result": {
+        "home": 47,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-CHI",
+      "type": "REG",
+      "away": "TEN",
+      "home": "CHI",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T12:00:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ARI-BUF",
+      "type": "REG",
+      "away": "ARI",
+      "home": "BUF",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:00:00-04:00",
+      "result": {
+        "home": 34,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-IND",
+      "type": "REG",
+      "away": "HOU",
+      "home": "IND",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:00:00-04:00",
+      "result": {
+        "home": 27,
+        "away": 29,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-MIA",
+      "type": "REG",
+      "away": "JAX",
+      "home": "MIA",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:00:00-04:00",
+      "result": {
+        "home": 20,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-NYG",
+      "type": "REG",
+      "away": "MIN",
+      "home": "NYG",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC North and NFC East teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:00:00-04:00",
+      "result": {
+        "home": 6,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-CIN",
+      "type": "REG",
+      "away": "NE",
+      "home": "CIN",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC East and AFC North teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:00:00-04:00",
+      "result": {
+        "home": 10,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-ATL",
+      "type": "REG",
+      "away": "PIT",
+      "home": "ATL",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC North and NFC South teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:00:00-04:00",
+      "result": {
+        "home": 10,
+        "away": 18,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-SEA",
+      "type": "REG",
+      "away": "DEN",
+      "home": "SEA",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC West and NFC West teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:05:00-07:00",
+      "result": {
+        "home": 26,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-LAC",
+      "type": "REG",
+      "away": "LV",
+      "home": "LAC",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T13:05:00-07:00",
+      "result": {
+        "home": 22,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DAL-CLE",
+      "type": "REG",
+      "away": "DAL",
+      "home": "CLE",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T16:25:00-04:00",
+      "result": {
+        "home": 17,
+        "away": 33,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-TB",
+      "type": "REG",
+      "away": "WAS",
+      "home": "TB",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T16:25:00-04:00",
+      "result": {
+        "home": 37,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-DET",
+      "type": "REG",
+      "away": "LAR",
+      "home": "DET",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 1,
+      "date": "2024-09-08",
+      "kickoff": "2024-09-08T20:20:00-04:00",
+      "result": {
+        "home": 26,
+        "away": 20,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-SF",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "SF",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 1,
+      "date": "2024-09-09",
+      "kickoff": "2024-09-09T17:15:00-07:00",
+      "result": {
+        "home": 32,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BUF-MIA",
+      "type": "REG",
+      "away": "BUF",
+      "home": "MIA",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 2,
+      "date": "2024-09-12",
+      "kickoff": "2024-09-12T20:15:00-04:00",
+      "result": {
+        "home": 10,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-GB",
+      "type": "REG",
+      "away": "IND",
+      "home": "GB",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T12:00:00-05:00",
+      "result": {
+        "home": 16,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NO-DAL",
+      "type": "REG",
+      "away": "NO",
+      "home": "DAL",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T12:00:00-05:00",
+      "result": {
+        "home": 19,
+        "away": 44,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-TEN",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "TEN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T12:00:00-05:00",
+      "result": {
+        "home": 17,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-MIN",
+      "type": "REG",
+      "away": "SF",
+      "home": "MIN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T12:00:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CLE-JAX",
+      "type": "REG",
+      "away": "CLE",
+      "home": "JAX",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC North and AFC South teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T13:00:00-04:00",
+      "result": {
+        "home": 13,
+        "away": 18,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-CAR",
+      "type": "REG",
+      "away": "LAC",
+      "home": "CAR",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T13:00:00-04:00",
+      "result": {
+        "home": 3,
+        "away": 26,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-BAL",
+      "type": "REG",
+      "away": "LV",
+      "home": "BAL",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T13:00:00-04:00",
+      "result": {
+        "home": 23,
+        "away": 26,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-WAS",
+      "type": "REG",
+      "away": "NYG",
+      "home": "WAS",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T13:00:00-04:00",
+      "result": {
+        "home": 21,
+        "away": 18,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-NE",
+      "type": "REG",
+      "away": "SEA",
+      "home": "NE",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T13:00:00-04:00",
+      "result": {
+        "home": 20,
+        "away": 23,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-TB-DET",
+      "type": "REG",
+      "away": "TB",
+      "home": "DET",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC South and NFC North teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T13:00:00-04:00",
+      "result": {
+        "home": 16,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-ARI",
+      "type": "REG",
+      "away": "LAR",
+      "home": "ARI",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T13:05:00-07:00",
+      "result": {
+        "home": 41,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-DEN",
+      "type": "REG",
+      "away": "PIT",
+      "home": "DEN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T14:25:00-06:00",
+      "result": {
+        "home": 6,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-KC",
+      "type": "REG",
+      "away": "CIN",
+      "home": "KC",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T15:25:00-05:00",
+      "result": {
+        "home": 26,
+        "away": 25,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CHI-HOU",
+      "type": "REG",
+      "away": "CHI",
+      "home": "HOU",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 2,
+      "date": "2024-09-15",
+      "kickoff": "2024-09-15T19:20:00-05:00",
+      "result": {
+        "home": 19,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-PHI",
+      "type": "REG",
+      "away": "ATL",
+      "home": "PHI",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 2,
+      "date": "2024-09-16",
+      "kickoff": "2024-09-16T20:15:00-04:00",
+      "result": {
+        "home": 21,
+        "away": 22,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-NYJ",
+      "type": "REG",
+      "away": "NE",
+      "home": "NYJ",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 3,
+      "date": "2024-09-19",
+      "kickoff": "2024-09-19T20:15:00-04:00",
+      "result": {
+        "home": 24,
+        "away": 3,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-TEN",
+      "type": "REG",
+      "away": "GB",
+      "home": "TEN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T12:00:00-05:00",
+      "result": {
+        "home": 14,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-MIN",
+      "type": "REG",
+      "away": "HOU",
+      "home": "MIN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T12:00:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 7,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PHI-NO",
+      "type": "REG",
+      "away": "PHI",
+      "home": "NO",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T12:00:00-05:00",
+      "result": {
+        "home": 12,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CHI-IND",
+      "type": "REG",
+      "away": "CHI",
+      "home": "IND",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:00:00-04:00",
+      "result": {
+        "home": 21,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-TB",
+      "type": "REG",
+      "away": "DEN",
+      "home": "TB",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:00:00-04:00",
+      "result": {
+        "home": 7,
+        "away": 26,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-PIT",
+      "type": "REG",
+      "away": "LAC",
+      "home": "PIT",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:00:00-04:00",
+      "result": {
+        "home": 20,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-CLE",
+      "type": "REG",
+      "away": "NYG",
+      "home": "CLE",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:00:00-04:00",
+      "result": {
+        "home": 15,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-LV",
+      "type": "REG",
+      "away": "CAR",
+      "home": "LV",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:05:00-07:00",
+      "result": {
+        "home": 22,
+        "away": 36,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-SEA",
+      "type": "REG",
+      "away": "MIA",
+      "home": "SEA",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:05:00-07:00",
+      "result": {
+        "home": 24,
+        "away": 3,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DET-ARI",
+      "type": "REG",
+      "away": "DET",
+      "home": "ARI",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:25:00-07:00",
+      "result": {
+        "home": 13,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-LAR",
+      "type": "REG",
+      "away": "SF",
+      "home": "LAR",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T13:25:00-07:00",
+      "result": {
+        "home": 27,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-DAL",
+      "type": "REG",
+      "away": "BAL",
+      "home": "DAL",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T15:25:00-05:00",
+      "result": {
+        "home": 25,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-ATL",
+      "type": "REG",
+      "away": "KC",
+      "home": "ATL",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-22",
+      "kickoff": "2024-09-22T20:20:00-04:00",
+      "result": {
+        "home": 17,
+        "away": 22,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-BUF",
+      "type": "REG",
+      "away": "JAX",
+      "home": "BUF",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 3,
+      "date": "2024-09-23",
+      "kickoff": "2024-09-23T19:30:00-04:00",
+      "result": {
+        "home": 47,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-CIN",
+      "type": "REG",
+      "away": "WAS",
+      "home": "CIN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 3,
+      "date": "2024-09-23",
+      "kickoff": "2024-09-23T20:15:00-04:00",
+      "result": {
+        "home": 33,
+        "away": 38,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DAL-NYG",
+      "type": "REG",
+      "away": "DAL",
+      "home": "NYG",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 4,
+      "date": "2024-09-26",
+      "kickoff": "2024-09-26T20:15:00-04:00",
+      "result": {
+        "home": 15,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-HOU",
+      "type": "REG",
+      "away": "JAX",
+      "home": "HOU",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T12:00:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-CHI",
+      "type": "REG",
+      "away": "LAR",
+      "home": "CHI",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T12:00:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 18,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-GB",
+      "type": "REG",
+      "away": "MIN",
+      "home": "GB",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T12:00:00-05:00",
+      "result": {
+        "home": 29,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-CAR",
+      "type": "REG",
+      "away": "CIN",
+      "home": "CAR",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC North and NFC South teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:00:00-04:00",
+      "result": {
+        "home": 24,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-NYJ",
+      "type": "REG",
+      "away": "DEN",
+      "home": "NYJ",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC West and AFC East teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:00:00-04:00",
+      "result": {
+        "home": 9,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NO-ATL",
+      "type": "REG",
+      "away": "NO",
+      "home": "ATL",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:00:00-04:00",
+      "result": {
+        "home": 26,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PHI-TB",
+      "type": "REG",
+      "away": "PHI",
+      "home": "TB",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:00:00-04:00",
+      "result": {
+        "home": 33,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-IND",
+      "type": "REG",
+      "away": "PIT",
+      "home": "IND",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC North and AFC South teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:00:00-04:00",
+      "result": {
+        "home": 27,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-SF",
+      "type": "REG",
+      "away": "NE",
+      "home": "SF",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:05:00-07:00",
+      "result": {
+        "home": 30,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-ARI",
+      "type": "REG",
+      "away": "WAS",
+      "home": "ARI",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC East and NFC West teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:05:00-07:00",
+      "result": {
+        "home": 14,
+        "away": 42,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CLE-LV",
+      "type": "REG",
+      "away": "CLE",
+      "home": "LV",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:25:00-07:00",
+      "result": {
+        "home": 20,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-LAC",
+      "type": "REG",
+      "away": "KC",
+      "home": "LAC",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T13:25:00-07:00",
+      "result": {
+        "home": 10,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BUF-BAL",
+      "type": "REG",
+      "away": "BUF",
+      "home": "BAL",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC East and AFC North teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 4,
+      "date": "2024-09-29",
+      "kickoff": "2024-09-29T20:20:00-04:00",
+      "result": {
+        "home": 35,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-MIA",
+      "type": "REG",
+      "away": "TEN",
+      "home": "MIA",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 4,
+      "date": "2024-09-30",
+      "kickoff": "2024-09-30T19:30:00-04:00",
+      "result": {
+        "home": 12,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-DET",
+      "type": "REG",
+      "away": "SEA",
+      "home": "DET",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 4,
+      "date": "2024-09-30",
+      "kickoff": "2024-09-30T20:15:00-04:00",
+      "result": {
+        "home": 42,
+        "away": 29,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TB-ATL",
+      "type": "REG",
+      "away": "TB",
+      "home": "ATL",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 5,
+      "date": "2024-10-03",
+      "kickoff": "2024-10-03T20:15:00-04:00",
+      "result": {
+        "home": 36,
+        "away": 30,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-BUF-HOU",
+      "type": "REG",
+      "away": "BUF",
+      "home": "HOU",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T12:00:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-CHI",
+      "type": "REG",
+      "away": "CAR",
+      "home": "CHI",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC South and NFC North teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T12:00:00-05:00",
+      "result": {
+        "home": 36,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-CIN",
+      "type": "REG",
+      "away": "BAL",
+      "home": "CIN",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T13:00:00-04:00",
+      "result": {
+        "home": 38,
+        "away": 41,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-CLE-WAS",
+      "type": "REG",
+      "away": "CLE",
+      "home": "WAS",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T13:00:00-04:00",
+      "result": {
+        "home": 34,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-JAX",
+      "type": "REG",
+      "away": "IND",
+      "home": "JAX",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T13:00:00-04:00",
+      "result": {
+        "home": 37,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-NE",
+      "type": "REG",
+      "away": "MIA",
+      "home": "NE",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T13:00:00-04:00",
+      "result": {
+        "home": 10,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ARI-SF",
+      "type": "REG",
+      "away": "ARI",
+      "home": "SF",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T13:05:00-07:00",
+      "result": {
+        "home": 23,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-LAR",
+      "type": "REG",
+      "away": "GB",
+      "home": "LAR",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T13:25:00-07:00",
+      "result": {
+        "home": 19,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-SEA",
+      "type": "REG",
+      "away": "NYG",
+      "home": "SEA",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC East and NFC West teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T13:25:00-07:00",
+      "result": {
+        "home": 20,
+        "away": 29,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-DEN",
+      "type": "REG",
+      "away": "LV",
+      "home": "DEN",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T14:05:00-06:00",
+      "result": {
+        "home": 34,
+        "away": 18,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-MIN",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "MIN",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC East and NFC North teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T14:30:00+01:00",
+      "venue": {
+        "name": "Tottenham Hotspur Stadium",
+        "city": "London",
+        "country": "GB",
+        "timezone": "Europe/London",
+        "neutral": true
+      },
+      "result": {
+        "home": 23,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DAL-PIT",
+      "type": "REG",
+      "away": "DAL",
+      "home": "PIT",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 5,
+      "date": "2024-10-06",
+      "kickoff": "2024-10-06T20:20:00-04:00",
+      "result": {
+        "home": 17,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NO-KC",
+      "type": "REG",
+      "away": "NO",
+      "home": "KC",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 5,
+      "date": "2024-10-07",
+      "kickoff": "2024-10-07T19:15:00-05:00",
+      "result": {
+        "home": 26,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-SEA",
+      "type": "REG",
+      "away": "SF",
+      "home": "SEA",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 6,
+      "date": "2024-10-10",
+      "kickoff": "2024-10-10T17:15:00-07:00",
+      "result": {
+        "home": 24,
+        "away": 36,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ARI-GB",
+      "type": "REG",
+      "away": "ARI",
+      "home": "GB",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T12:00:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-TEN",
+      "type": "REG",
+      "away": "IND",
+      "home": "TEN",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T12:00:00-05:00",
+      "result": {
+        "home": 17,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TB-NO",
+      "type": "REG",
+      "away": "TB",
+      "home": "NO",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T12:00:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 51,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CLE-PHI",
+      "type": "REG",
+      "away": "CLE",
+      "home": "PHI",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T13:00:00-04:00",
+      "result": {
+        "home": 20,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-NE",
+      "type": "REG",
+      "away": "HOU",
+      "home": "NE",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T13:00:00-04:00",
+      "result": {
+        "home": 21,
+        "away": 41,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-BAL",
+      "type": "REG",
+      "away": "WAS",
+      "home": "BAL",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T13:00:00-04:00",
+      "result": {
+        "home": 30,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-LV",
+      "type": "REG",
+      "away": "PIT",
+      "home": "LV",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T13:05:00-07:00",
+      "result": {
+        "home": 13,
+        "away": 32,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-DEN",
+      "type": "REG",
+      "away": "LAC",
+      "home": "DEN",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T14:05:00-06:00",
+      "result": {
+        "home": 16,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-CHI",
+      "type": "REG",
+      "away": "JAX",
+      "home": "CHI",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T14:30:00+01:00",
+      "venue": {
+        "name": "Tottenham Hotspur Stadium",
+        "city": "London",
+        "country": "GB",
+        "timezone": "Europe/London",
+        "neutral": true
+      },
+      "result": {
+        "home": 35,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DET-DAL",
+      "type": "REG",
+      "away": "DET",
+      "home": "DAL",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC North and NFC East teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T15:25:00-05:00",
+      "result": {
+        "home": 9,
+        "away": 47,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-CAR",
+      "type": "REG",
+      "away": "ATL",
+      "home": "CAR",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T16:25:00-04:00",
+      "result": {
+        "home": 20,
+        "away": 38,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-NYG",
+      "type": "REG",
+      "away": "CIN",
+      "home": "NYG",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 6,
+      "date": "2024-10-13",
+      "kickoff": "2024-10-13T20:20:00-04:00",
+      "result": {
+        "home": 7,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BUF-NYJ",
+      "type": "REG",
+      "away": "BUF",
+      "home": "NYJ",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 6,
+      "date": "2024-10-14",
+      "kickoff": "2024-10-14T20:15:00-04:00",
+      "result": {
+        "home": 20,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-NO",
+      "type": "REG",
+      "away": "DEN",
+      "home": "NO",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 7,
+      "date": "2024-10-17",
+      "kickoff": "2024-10-17T19:15:00-05:00",
+      "result": {
+        "home": 10,
+        "away": 33,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DET-MIN",
+      "type": "REG",
+      "away": "DET",
+      "home": "MIN",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T12:00:00-05:00",
+      "result": {
+        "home": 29,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-GB",
+      "type": "REG",
+      "away": "HOU",
+      "home": "GB",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T12:00:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 22,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-CLE",
+      "type": "REG",
+      "away": "CIN",
+      "home": "CLE",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T13:00:00-04:00",
+      "result": {
+        "home": 14,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-IND",
+      "type": "REG",
+      "away": "MIA",
+      "home": "IND",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T13:00:00-04:00",
+      "result": {
+        "home": 16,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PHI-NYG",
+      "type": "REG",
+      "away": "PHI",
+      "home": "NYG",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T13:00:00-04:00",
+      "result": {
+        "home": 3,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-ATL",
+      "type": "REG",
+      "away": "SEA",
+      "home": "ATL",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC West and NFC South teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T13:00:00-04:00",
+      "result": {
+        "home": 14,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-BUF",
+      "type": "REG",
+      "away": "TEN",
+      "home": "BUF",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T13:00:00-04:00",
+      "result": {
+        "home": 34,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-LAR",
+      "type": "REG",
+      "away": "LV",
+      "home": "LAR",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC West and NFC West teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T13:05:00-07:00",
+      "result": {
+        "home": 20,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-SF",
+      "type": "REG",
+      "away": "KC",
+      "home": "SF",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC West and NFC West teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T13:25:00-07:00",
+      "result": {
+        "home": 18,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-JAX",
+      "type": "REG",
+      "away": "NE",
+      "home": "JAX",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T14:30:00+01:00",
+      "venue": {
+        "name": "Wembley Stadium",
+        "city": "London",
+        "country": "GB",
+        "timezone": "Europe/London",
+        "neutral": true
+      },
+      "result": {
+        "home": 32,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-WAS",
+      "type": "REG",
+      "away": "CAR",
+      "home": "WAS",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T16:05:00-04:00",
+      "result": {
+        "home": 40,
+        "away": 7,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-PIT",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "PIT",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC East and AFC North teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 7,
+      "date": "2024-10-20",
+      "kickoff": "2024-10-20T20:20:00-04:00",
+      "result": {
+        "home": 37,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-ARI",
+      "type": "REG",
+      "away": "LAC",
+      "home": "ARI",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC West and NFC West teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 7,
+      "date": "2024-10-21",
+      "kickoff": "2024-10-21T18:00:00-07:00",
+      "result": {
+        "home": 17,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-TB",
+      "type": "REG",
+      "away": "BAL",
+      "home": "TB",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC North and NFC South teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 7,
+      "date": "2024-10-21",
+      "kickoff": "2024-10-21T20:15:00-04:00",
+      "result": {
+        "home": 31,
+        "away": 41,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-LAR",
+      "type": "REG",
+      "away": "MIN",
+      "home": "LAR",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 8,
+      "date": "2024-10-24",
+      "kickoff": "2024-10-24T17:15:00-07:00",
+      "result": {
+        "home": 30,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-HOU",
+      "type": "REG",
+      "away": "IND",
+      "home": "HOU",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T12:00:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ARI-MIA",
+      "type": "REG",
+      "away": "ARI",
+      "home": "MIA",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:00:00-04:00",
+      "result": {
+        "home": 27,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-TB",
+      "type": "REG",
+      "away": "ATL",
+      "home": "TB",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:00:00-04:00",
+      "result": {
+        "home": 26,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-CLE",
+      "type": "REG",
+      "away": "BAL",
+      "home": "CLE",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:00:00-04:00",
+      "result": {
+        "home": 29,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-JAX",
+      "type": "REG",
+      "away": "GB",
+      "home": "JAX",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:00:00-04:00",
+      "result": {
+        "home": 27,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-NE",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "NE",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:00:00-04:00",
+      "result": {
+        "home": 25,
+        "away": 22,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PHI-CIN",
+      "type": "REG",
+      "away": "PHI",
+      "home": "CIN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:00:00-04:00",
+      "result": {
+        "home": 17,
+        "away": 37,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-DET",
+      "type": "REG",
+      "away": "TEN",
+      "home": "DET",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:00:00-04:00",
+      "result": {
+        "home": 52,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BUF-SEA",
+      "type": "REG",
+      "away": "BUF",
+      "home": "SEA",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:05:00-07:00",
+      "result": {
+        "home": 10,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NO-LAC",
+      "type": "REG",
+      "away": "NO",
+      "home": "LAC",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:05:00-07:00",
+      "result": {
+        "home": 26,
+        "away": 8,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-LV",
+      "type": "REG",
+      "away": "KC",
+      "home": "LV",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T13:25:00-07:00",
+      "result": {
+        "home": 20,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-DEN",
+      "type": "REG",
+      "away": "CAR",
+      "home": "DEN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T14:25:00-06:00",
+      "result": {
+        "home": 28,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CHI-WAS",
+      "type": "REG",
+      "away": "CHI",
+      "home": "WAS",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC North and NFC East teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T16:25:00-04:00",
+      "result": {
+        "home": 18,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DAL-SF",
+      "type": "REG",
+      "away": "DAL",
+      "home": "SF",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC East and NFC West teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 8,
+      "date": "2024-10-27",
+      "kickoff": "2024-10-27T17:20:00-07:00",
+      "result": {
+        "home": 30,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-PIT",
+      "type": "REG",
+      "away": "NYG",
+      "home": "PIT",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 8,
+      "date": "2024-10-28",
+      "kickoff": "2024-10-28T20:15:00-04:00",
+      "result": {
+        "home": 26,
+        "away": 18,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-NYJ",
+      "type": "REG",
+      "away": "HOU",
+      "home": "NYJ",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 9,
+      "date": "2024-10-31",
+      "kickoff": "2024-10-31T20:15:00-04:00",
+      "result": {
+        "home": 21,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-TEN",
+      "type": "REG",
+      "away": "NE",
+      "home": "TEN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T12:00:00-06:00",
+      "result": {
+        "home": 20,
+        "away": 17,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-DAL-ATL",
+      "type": "REG",
+      "away": "DAL",
+      "home": "ATL",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:00:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-BAL",
+      "type": "REG",
+      "away": "DEN",
+      "home": "BAL",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:00:00-05:00",
+      "result": {
+        "home": 41,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-CLE",
+      "type": "REG",
+      "away": "LAC",
+      "home": "CLE",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:00:00-05:00",
+      "result": {
+        "home": 10,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-CIN",
+      "type": "REG",
+      "away": "LV",
+      "home": "CIN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:00:00-05:00",
+      "result": {
+        "home": 41,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-BUF",
+      "type": "REG",
+      "away": "MIA",
+      "home": "BUF",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:00:00-05:00",
+      "result": {
+        "home": 30,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NO-CAR",
+      "type": "REG",
+      "away": "NO",
+      "home": "CAR",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:00:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 22,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-NYG",
+      "type": "REG",
+      "away": "WAS",
+      "home": "NYG",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:00:00-05:00",
+      "result": {
+        "home": 22,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-SEA",
+      "type": "REG",
+      "away": "LAR",
+      "home": "SEA",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T13:25:00-08:00",
+      "result": {
+        "home": 20,
+        "away": 26,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-CHI-ARI",
+      "type": "REG",
+      "away": "CHI",
+      "home": "ARI",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T14:05:00-07:00",
+      "result": {
+        "home": 29,
+        "away": 9,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DET-GB",
+      "type": "REG",
+      "away": "DET",
+      "home": "GB",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T15:25:00-06:00",
+      "result": {
+        "home": 14,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-PHI",
+      "type": "REG",
+      "away": "JAX",
+      "home": "PHI",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC South and NFC East teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T16:05:00-05:00",
+      "result": {
+        "home": 28,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-MIN",
+      "type": "REG",
+      "away": "IND",
+      "home": "MIN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 9,
+      "date": "2024-11-03",
+      "kickoff": "2024-11-03T19:20:00-06:00",
+      "result": {
+        "home": 21,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TB-KC",
+      "type": "REG",
+      "away": "TB",
+      "home": "KC",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 9,
+      "date": "2024-11-04",
+      "kickoff": "2024-11-04T19:15:00-06:00",
+      "result": {
+        "home": 30,
+        "away": 24,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-CIN-BAL",
+      "type": "REG",
+      "away": "CIN",
+      "home": "BAL",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 10,
+      "date": "2024-11-07",
+      "kickoff": "2024-11-07T20:15:00-05:00",
+      "result": {
+        "home": 35,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-NO",
+      "type": "REG",
+      "away": "ATL",
+      "home": "NO",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T12:00:00-06:00",
+      "result": {
+        "home": 20,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-KC",
+      "type": "REG",
+      "away": "DEN",
+      "home": "KC",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T12:00:00-06:00",
+      "result": {
+        "home": 16,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-CHI",
+      "type": "REG",
+      "away": "NE",
+      "home": "CHI",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC East and NFC North teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T12:00:00-06:00",
+      "result": {
+        "home": 3,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BUF-IND",
+      "type": "REG",
+      "away": "BUF",
+      "home": "IND",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T13:00:00-05:00",
+      "result": {
+        "home": 20,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-JAX",
+      "type": "REG",
+      "away": "MIN",
+      "home": "JAX",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T13:00:00-05:00",
+      "result": {
+        "home": 7,
+        "away": 12,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-WAS",
+      "type": "REG",
+      "away": "PIT",
+      "home": "WAS",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T13:00:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-TB",
+      "type": "REG",
+      "away": "SF",
+      "home": "TB",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC West and NFC South teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T13:00:00-05:00",
+      "result": {
+        "home": 20,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-LAC",
+      "type": "REG",
+      "away": "TEN",
+      "home": "LAC",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC South and AFC West teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T13:05:00-08:00",
+      "result": {
+        "home": 27,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-ARI",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "ARI",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T14:25:00-07:00",
+      "result": {
+        "home": 31,
+        "away": 6,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PHI-DAL",
+      "type": "REG",
+      "away": "PHI",
+      "home": "DAL",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T15:25:00-06:00",
+      "result": {
+        "home": 6,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-CAR",
+      "type": "REG",
+      "away": "NYG",
+      "home": "CAR",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T15:30:00+01:00",
+      "venue": {
+        "name": "Allianz Arena",
+        "city": "Munich",
+        "country": "DE",
+        "timezone": "Europe/Berlin",
+        "neutral": true
+      },
+      "result": {
+        "home": 20,
+        "away": 17,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-DET-HOU",
+      "type": "REG",
+      "away": "DET",
+      "home": "HOU",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 10,
+      "date": "2024-11-10",
+      "kickoff": "2024-11-10T19:20:00-06:00",
+      "result": {
+        "home": 23,
+        "away": 26,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-LAR",
+      "type": "REG",
+      "away": "MIA",
+      "home": "LAR",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 10,
+      "date": "2024-11-11",
+      "kickoff": "2024-11-11T17:15:00-08:00",
+      "result": {
+        "home": 15,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-PHI",
+      "type": "REG",
+      "away": "WAS",
+      "home": "PHI",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 11,
+      "date": "2024-11-14",
+      "kickoff": "2024-11-14T20:15:00-05:00",
+      "result": {
+        "home": 26,
+        "away": 18,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CLE-NO",
+      "type": "REG",
+      "away": "CLE",
+      "home": "NO",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC North and NFC South teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T12:00:00-06:00",
+      "result": {
+        "home": 35,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-CHI",
+      "type": "REG",
+      "away": "GB",
+      "home": "CHI",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T12:00:00-06:00",
+      "result": {
+        "home": 19,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-TEN",
+      "type": "REG",
+      "away": "MIN",
+      "home": "TEN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T12:00:00-06:00",
+      "result": {
+        "home": 13,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-PIT",
+      "type": "REG",
+      "away": "BAL",
+      "home": "PIT",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T13:00:00-05:00",
+      "result": {
+        "home": 18,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-NYJ",
+      "type": "REG",
+      "away": "IND",
+      "home": "NYJ",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T13:00:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-DET",
+      "type": "REG",
+      "away": "JAX",
+      "home": "DET",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T13:00:00-05:00",
+      "result": {
+        "home": 52,
+        "away": 6,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-NE",
+      "type": "REG",
+      "away": "LAR",
+      "home": "NE",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T13:00:00-05:00",
+      "result": {
+        "home": 22,
+        "away": 28,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-MIA",
+      "type": "REG",
+      "away": "LV",
+      "home": "MIA",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC West and AFC East teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T13:00:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-SF",
+      "type": "REG",
+      "away": "SEA",
+      "home": "SF",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T13:05:00-08:00",
+      "result": {
+        "home": 17,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-DEN",
+      "type": "REG",
+      "away": "ATL",
+      "home": "DEN",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T14:05:00-07:00",
+      "result": {
+        "home": 38,
+        "away": 6,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-BUF",
+      "type": "REG",
+      "away": "KC",
+      "home": "BUF",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC West and AFC East teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T16:25:00-05:00",
+      "result": {
+        "home": 30,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-LAC",
+      "type": "REG",
+      "away": "CIN",
+      "home": "LAC",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 11,
+      "date": "2024-11-17",
+      "kickoff": "2024-11-17T17:20:00-08:00",
+      "result": {
+        "home": 34,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-DAL",
+      "type": "REG",
+      "away": "HOU",
+      "home": "DAL",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC South and NFC East teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 11,
+      "date": "2024-11-18",
+      "kickoff": "2024-11-18T19:15:00-06:00",
+      "result": {
+        "home": 10,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-CLE",
+      "type": "REG",
+      "away": "PIT",
+      "home": "CLE",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 12,
+      "date": "2024-11-21",
+      "kickoff": "2024-11-21T20:15:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-CHI",
+      "type": "REG",
+      "away": "MIN",
+      "home": "CHI",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T12:00:00-06:00",
+      "result": {
+        "home": 27,
+        "away": 30,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-TEN-HOU",
+      "type": "REG",
+      "away": "TEN",
+      "home": "HOU",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T12:00:00-06:00",
+      "result": {
+        "home": 27,
+        "away": 32,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DAL-WAS",
+      "type": "REG",
+      "away": "DAL",
+      "home": "WAS",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T13:00:00-05:00",
+      "result": {
+        "home": 26,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DET-IND",
+      "type": "REG",
+      "away": "DET",
+      "home": "IND",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T13:00:00-05:00",
+      "result": {
+        "home": 6,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-CAR",
+      "type": "REG",
+      "away": "KC",
+      "home": "CAR",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T13:00:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-MIA",
+      "type": "REG",
+      "away": "NE",
+      "home": "MIA",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T13:00:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TB-NYG",
+      "type": "REG",
+      "away": "TB",
+      "home": "NYG",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T13:00:00-05:00",
+      "result": {
+        "home": 7,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-LV",
+      "type": "REG",
+      "away": "DEN",
+      "home": "LV",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T13:05:00-08:00",
+      "result": {
+        "home": 19,
+        "away": 29,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ARI-SEA",
+      "type": "REG",
+      "away": "ARI",
+      "home": "SEA",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T13:25:00-08:00",
+      "result": {
+        "home": 16,
+        "away": 6,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-GB",
+      "type": "REG",
+      "away": "SF",
+      "home": "GB",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T15:25:00-06:00",
+      "result": {
+        "home": 38,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PHI-LAR",
+      "type": "REG",
+      "away": "PHI",
+      "home": "LAR",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC East and NFC West teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 12,
+      "date": "2024-11-24",
+      "kickoff": "2024-11-24T17:20:00-08:00",
+      "result": {
+        "home": 20,
+        "away": 37,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-LAC",
+      "type": "REG",
+      "away": "BAL",
+      "home": "LAC",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 12,
+      "date": "2024-11-25",
+      "kickoff": "2024-11-25T17:15:00-08:00",
+      "result": {
+        "home": 23,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CHI-DET",
+      "type": "REG",
+      "away": "CHI",
+      "home": "DET",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 13,
+      "date": "2024-11-28",
+      "kickoff": "2024-11-28T12:30:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-DAL",
+      "type": "REG",
+      "away": "NYG",
+      "home": "DAL",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 13,
+      "date": "2024-11-28",
+      "kickoff": "2024-11-28T15:30:00-06:00",
+      "result": {
+        "home": 27,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-GB",
+      "type": "REG",
+      "away": "MIA",
+      "home": "GB",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC East and NFC North teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 13,
+      "date": "2024-11-28",
+      "kickoff": "2024-11-28T19:20:00-06:00",
+      "result": {
+        "home": 30,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-KC",
+      "type": "REG",
+      "away": "LV",
+      "home": "KC",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 13,
+      "date": "2024-11-29",
+      "kickoff": "2024-11-29T14:00:00-06:00",
+      "result": {
+        "home": 19,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ARI-MIN",
+      "type": "REG",
+      "away": "ARI",
+      "home": "MIN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T12:00:00-06:00",
+      "result": {
+        "home": 23,
+        "away": 22,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-JAX",
+      "type": "REG",
+      "away": "HOU",
+      "home": "JAX",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T13:00:00-05:00",
+      "result": {
+        "home": 20,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-NE",
+      "type": "REG",
+      "away": "IND",
+      "home": "NE",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T13:00:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 25,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-ATL",
+      "type": "REG",
+      "away": "LAC",
+      "home": "ATL",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T13:00:00-05:00",
+      "result": {
+        "home": 13,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-CIN",
+      "type": "REG",
+      "away": "PIT",
+      "home": "CIN",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T13:00:00-05:00",
+      "result": {
+        "home": 38,
+        "away": 44,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-NYJ",
+      "type": "REG",
+      "away": "SEA",
+      "home": "NYJ",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T13:00:00-05:00",
+      "result": {
+        "home": 21,
+        "away": 26,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-WAS",
+      "type": "REG",
+      "away": "TEN",
+      "home": "WAS",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC South and NFC East teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T13:00:00-05:00",
+      "result": {
+        "home": 42,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-NO",
+      "type": "REG",
+      "away": "LAR",
+      "home": "NO",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC West and NFC South teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T15:05:00-06:00",
+      "result": {
+        "home": 14,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TB-CAR",
+      "type": "REG",
+      "away": "TB",
+      "home": "CAR",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T16:05:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 26,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-PHI-BAL",
+      "type": "REG",
+      "away": "PHI",
+      "home": "BAL",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T16:25:00-05:00",
+      "result": {
+        "home": 19,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-BUF",
+      "type": "REG",
+      "away": "SF",
+      "home": "BUF",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 13,
+      "date": "2024-12-01",
+      "kickoff": "2024-12-01T20:20:00-05:00",
+      "result": {
+        "home": 35,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CLE-DEN",
+      "type": "REG",
+      "away": "CLE",
+      "home": "DEN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 13,
+      "date": "2024-12-02",
+      "kickoff": "2024-12-02T18:15:00-07:00",
+      "result": {
+        "home": 41,
+        "away": 32,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-DET",
+      "type": "REG",
+      "away": "GB",
+      "home": "DET",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 14,
+      "date": "2024-12-05",
+      "kickoff": "2024-12-05T20:15:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-MIN",
+      "type": "REG",
+      "away": "ATL",
+      "home": "MIN",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC South and NFC North teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T12:00:00-06:00",
+      "result": {
+        "home": 42,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-TEN",
+      "type": "REG",
+      "away": "JAX",
+      "home": "TEN",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T12:00:00-06:00",
+      "result": {
+        "home": 6,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-PHI",
+      "type": "REG",
+      "away": "CAR",
+      "home": "PHI",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T13:00:00-05:00",
+      "result": {
+        "home": 22,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CLE-PIT",
+      "type": "REG",
+      "away": "CLE",
+      "home": "PIT",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T13:00:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-TB",
+      "type": "REG",
+      "away": "LV",
+      "home": "TB",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T13:00:00-05:00",
+      "result": {
+        "home": 28,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NO-NYG",
+      "type": "REG",
+      "away": "NO",
+      "home": "NYG",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T13:00:00-05:00",
+      "result": {
+        "home": 11,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-MIA",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "MIA",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T13:00:00-05:00",
+      "result": {
+        "home": 32,
+        "away": 26,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-BUF-LAR",
+      "type": "REG",
+      "away": "BUF",
+      "home": "LAR",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T13:25:00-08:00",
+      "result": {
+        "home": 44,
+        "away": 42,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CHI-SF",
+      "type": "REG",
+      "away": "CHI",
+      "home": "SF",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T13:25:00-08:00",
+      "result": {
+        "home": 38,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-ARI",
+      "type": "REG",
+      "away": "SEA",
+      "home": "ARI",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T14:05:00-07:00",
+      "result": {
+        "home": 18,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-KC",
+      "type": "REG",
+      "away": "LAC",
+      "home": "KC",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 14,
+      "date": "2024-12-08",
+      "kickoff": "2024-12-08T19:20:00-06:00",
+      "result": {
+        "home": 19,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-DAL",
+      "type": "REG",
+      "away": "CIN",
+      "home": "DAL",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 14,
+      "date": "2024-12-09",
+      "kickoff": "2024-12-09T19:15:00-06:00",
+      "result": {
+        "home": 20,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-SF",
+      "type": "REG",
+      "away": "LAR",
+      "home": "SF",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 15,
+      "date": "2024-12-12",
+      "kickoff": "2024-12-12T17:15:00-08:00",
+      "result": {
+        "home": 6,
+        "away": 12,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-TEN",
+      "type": "REG",
+      "away": "CIN",
+      "home": "TEN",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC North and AFC South teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T12:00:00-06:00",
+      "result": {
+        "home": 27,
+        "away": 37,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-HOU",
+      "type": "REG",
+      "away": "MIA",
+      "home": "HOU",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T12:00:00-06:00",
+      "result": {
+        "home": 20,
+        "away": 12,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-NO",
+      "type": "REG",
+      "away": "WAS",
+      "home": "NO",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T12:00:00-06:00",
+      "result": {
+        "home": 19,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-NYG",
+      "type": "REG",
+      "away": "BAL",
+      "home": "NYG",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T13:00:00-05:00",
+      "result": {
+        "home": 14,
+        "away": 35,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DAL-CAR",
+      "type": "REG",
+      "away": "DAL",
+      "home": "CAR",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T13:00:00-05:00",
+      "result": {
+        "home": 14,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-CLE",
+      "type": "REG",
+      "away": "KC",
+      "home": "CLE",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T13:00:00-05:00",
+      "result": {
+        "home": 7,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-JAX",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "JAX",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T13:00:00-05:00",
+      "result": {
+        "home": 25,
+        "away": 32,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TB-LAC",
+      "type": "REG",
+      "away": "TB",
+      "home": "LAC",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T13:25:00-08:00",
+      "result": {
+        "home": 17,
+        "away": 40,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-DEN",
+      "type": "REG",
+      "away": "IND",
+      "home": "DEN",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC South and AFC West teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T14:25:00-07:00",
+      "result": {
+        "home": 31,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-ARI",
+      "type": "REG",
+      "away": "NE",
+      "home": "ARI",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T14:25:00-07:00",
+      "result": {
+        "home": 30,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BUF-DET",
+      "type": "REG",
+      "away": "BUF",
+      "home": "DET",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC East and NFC North teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T16:25:00-05:00",
+      "result": {
+        "home": 42,
+        "away": 48,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-PHI",
+      "type": "REG",
+      "away": "PIT",
+      "home": "PHI",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T16:25:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-SEA",
+      "type": "REG",
+      "away": "GB",
+      "home": "SEA",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 15,
+      "date": "2024-12-15",
+      "kickoff": "2024-12-15T17:20:00-08:00",
+      "result": {
+        "home": 13,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-LV",
+      "type": "REG",
+      "away": "ATL",
+      "home": "LV",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 15,
+      "date": "2024-12-16",
+      "kickoff": "2024-12-16T17:30:00-08:00",
+      "result": {
+        "home": 9,
+        "away": 15,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CHI-MIN",
+      "type": "REG",
+      "away": "CHI",
+      "home": "MIN",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 15,
+      "date": "2024-12-16",
+      "kickoff": "2024-12-16T19:00:00-06:00",
+      "result": {
+        "home": 30,
+        "away": 12,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-LAC",
+      "type": "REG",
+      "away": "DEN",
+      "home": "LAC",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 16,
+      "date": "2024-12-19",
+      "kickoff": "2024-12-19T17:15:00-08:00",
+      "result": {
+        "home": 34,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-KC",
+      "type": "REG",
+      "away": "HOU",
+      "home": "KC",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC South and AFC West teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 16,
+      "date": "2024-12-21",
+      "kickoff": "2024-12-21T12:00:00-06:00",
+      "result": {
+        "home": 27,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PIT-BAL",
+      "type": "REG",
+      "away": "PIT",
+      "home": "BAL",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 16,
+      "date": "2024-12-21",
+      "kickoff": "2024-12-21T16:30:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DET-CHI",
+      "type": "REG",
+      "away": "DET",
+      "home": "CHI",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T12:00:00-06:00",
+      "result": {
+        "home": 17,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ARI-CAR",
+      "type": "REG",
+      "away": "ARI",
+      "home": "CAR",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC West and NFC South teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:00:00-05:00",
+      "result": {
+        "home": 36,
+        "away": 30,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-CLE-CIN",
+      "type": "REG",
+      "away": "CLE",
+      "home": "CIN",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:00:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 6,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAR-NYJ",
+      "type": "REG",
+      "away": "LAR",
+      "home": "NYJ",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:00:00-05:00",
+      "result": {
+        "home": 9,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-ATL",
+      "type": "REG",
+      "away": "NYG",
+      "home": "ATL",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:00:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 7,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-PHI-WAS",
+      "type": "REG",
+      "away": "PHI",
+      "home": "WAS",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:00:00-05:00",
+      "result": {
+        "home": 36,
+        "away": 33,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-IND",
+      "type": "REG",
+      "away": "TEN",
+      "home": "IND",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:00:00-05:00",
+      "result": {
+        "home": 38,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-SEA",
+      "type": "REG",
+      "away": "MIN",
+      "home": "SEA",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:05:00-08:00",
+      "result": {
+        "home": 24,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-JAX-LV",
+      "type": "REG",
+      "away": "JAX",
+      "home": "LV",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC South and AFC West teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T13:25:00-08:00",
+      "result": {
+        "home": 19,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NE-BUF",
+      "type": "REG",
+      "away": "NE",
+      "home": "BUF",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T16:25:00-05:00",
+      "result": {
+        "home": 24,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-MIA",
+      "type": "REG",
+      "away": "SF",
+      "home": "MIA",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T16:25:00-05:00",
+      "result": {
+        "home": 29,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TB-DAL",
+      "type": "REG",
+      "away": "TB",
+      "home": "DAL",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 16,
+      "date": "2024-12-22",
+      "kickoff": "2024-12-22T19:20:00-06:00",
+      "result": {
+        "home": 26,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NO-GB",
+      "type": "REG",
+      "away": "NO",
+      "home": "GB",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC South and NFC North teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 16,
+      "date": "2024-12-23",
+      "kickoff": "2024-12-23T19:15:00-06:00",
+      "result": {
+        "home": 34,
+        "away": 0,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-PIT",
+      "type": "REG",
+      "away": "KC",
+      "home": "PIT",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 17,
+      "date": "2024-12-25",
+      "kickoff": "2024-12-25T13:00:00-05:00",
+      "result": {
+        "home": 10,
+        "away": 29,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BAL-HOU",
+      "type": "REG",
+      "away": "BAL",
+      "home": "HOU",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC North and AFC South teams that finished in the same place the season before: both finished 1st in 2023.",
+      "week": 17,
+      "date": "2024-12-25",
+      "kickoff": "2024-12-25T15:30:00-06:00",
+      "result": {
+        "home": 2,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-CHI",
+      "type": "REG",
+      "away": "SEA",
+      "home": "CHI",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 17,
+      "date": "2024-12-26",
+      "kickoff": "2024-12-26T19:15:00-06:00",
+      "result": {
+        "home": 3,
+        "away": 6,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-NE",
+      "type": "REG",
+      "away": "LAC",
+      "home": "NE",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC West and AFC East teams that finished in the same place the season before: both finished 4th in 2023.",
+      "week": 17,
+      "date": "2024-12-28",
+      "kickoff": "2024-12-28T13:00:00-05:00",
+      "result": {
+        "home": 7,
+        "away": 40,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DEN-CIN",
+      "type": "REG",
+      "away": "DEN",
+      "home": "CIN",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 17,
+      "date": "2024-12-28",
+      "kickoff": "2024-12-28T16:30:00-05:00",
+      "result": {
+        "home": 30,
+        "away": 24,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-ARI-LAR",
+      "type": "REG",
+      "away": "ARI",
+      "home": "LAR",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 17,
+      "date": "2024-12-28",
+      "kickoff": "2024-12-28T17:15:00-08:00",
+      "result": {
+        "home": 13,
+        "away": 9,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LV-NO",
+      "type": "REG",
+      "away": "LV",
+      "home": "NO",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T12:00:00-06:00",
+      "result": {
+        "home": 10,
+        "away": 25,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-TB",
+      "type": "REG",
+      "away": "CAR",
+      "home": "TB",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T13:00:00-05:00",
+      "result": {
+        "home": 48,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-DAL-PHI",
+      "type": "REG",
+      "away": "DAL",
+      "home": "PHI",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T13:00:00-05:00",
+      "result": {
+        "home": 41,
+        "away": 7,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-IND-NYG",
+      "type": "REG",
+      "away": "IND",
+      "home": "NYG",
+      "matchup": "interconference_17th",
+      "explanation": "17th game: AFC South and NFC East teams that finished in the same place the season before: both finished 3rd in 2023.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T13:00:00-05:00",
+      "result": {
+        "home": 45,
+        "away": 33,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYJ-BUF",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "BUF",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T13:00:00-05:00",
+      "result": {
+        "home": 40,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-TEN-JAX",
+      "type": "REG",
+      "away": "TEN",
+      "home": "JAX",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T13:00:00-05:00",
+      "result": {
+        "home": 20,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-GB-MIN",
+      "type": "REG",
+      "away": "GB",
+      "home": "MIN",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T15:25:00-06:00",
+      "result": {
+        "home": 27,
+        "away": 25,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-CLE",
+      "type": "REG",
+      "away": "MIA",
+      "home": "CLE",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: AFC East and AFC North teams that finished in the same place the season before: both finished 2nd in 2023.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T16:05:00-05:00",
+      "result": {
+        "home": 3,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-ATL-WAS",
+      "type": "REG",
+      "away": "ATL",
+      "home": "WAS",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 17,
+      "date": "2024-12-29",
+      "kickoff": "2024-12-29T20:20:00-05:00",
+      "result": {
+        "home": 30,
+        "away": 24,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-DET-SF",
+      "type": "REG",
+      "away": "DET",
+      "home": "SF",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 17,
+      "date": "2024-12-30",
+      "kickoff": "2024-12-30T17:15:00-08:00",
+      "result": {
+        "home": 34,
+        "away": 40,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CLE-BAL",
+      "type": "REG",
+      "away": "CLE",
+      "home": "BAL",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-04",
+      "kickoff": "2025-01-04T16:30:00-05:00",
+      "result": {
+        "home": 35,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CIN-PIT",
+      "type": "REG",
+      "away": "CIN",
+      "home": "PIT",
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-04",
+      "kickoff": "2025-01-04T20:00:00-05:00",
+      "result": {
+        "home": 17,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CHI-GB",
+      "type": "REG",
+      "away": "CHI",
+      "home": "GB",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T12:00:00-06:00",
+      "result": {
+        "home": 22,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-HOU-TEN",
+      "type": "REG",
+      "away": "HOU",
+      "home": "TEN",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T12:00:00-06:00",
+      "result": {
+        "home": 14,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-WAS-DAL",
+      "type": "REG",
+      "away": "WAS",
+      "home": "DAL",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T12:00:00-06:00",
+      "result": {
+        "home": 19,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-BUF-NE",
+      "type": "REG",
+      "away": "BUF",
+      "home": "NE",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T13:00:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-CAR-ATL",
+      "type": "REG",
+      "away": "CAR",
+      "home": "ATL",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T13:00:00-05:00",
+      "result": {
+        "home": 38,
+        "away": 44,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-JAX-IND",
+      "type": "REG",
+      "away": "JAX",
+      "home": "IND",
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T13:00:00-05:00",
+      "result": {
+        "home": 26,
+        "away": 23,
+        "overtime": true
+      }
+    },
+    {
+      "id": "2024-REG-NO-TB",
+      "type": "REG",
+      "away": "NO",
+      "home": "TB",
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T13:00:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 19,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-NYG-PHI",
+      "type": "REG",
+      "away": "NYG",
+      "home": "PHI",
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T13:00:00-05:00",
+      "result": {
+        "home": 20,
+        "away": 13,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-LAC-LV",
+      "type": "REG",
+      "away": "LAC",
+      "home": "LV",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T13:25:00-08:00",
+      "result": {
+        "home": 20,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SEA-LAR",
+      "type": "REG",
+      "away": "SEA",
+      "home": "LAR",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T13:25:00-08:00",
+      "result": {
+        "home": 25,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-KC-DEN",
+      "type": "REG",
+      "away": "KC",
+      "home": "DEN",
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T14:25:00-07:00",
+      "result": {
+        "home": 38,
+        "away": 0,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-SF-ARI",
+      "type": "REG",
+      "away": "SF",
+      "home": "ARI",
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T14:25:00-07:00",
+      "result": {
+        "home": 47,
+        "away": 24,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIA-NYJ",
+      "type": "REG",
+      "away": "MIA",
+      "home": "NYJ",
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T16:25:00-05:00",
+      "result": {
+        "home": 32,
+        "away": 20,
+        "overtime": false
+      }
+    },
+    {
+      "id": "2024-REG-MIN-DET",
+      "type": "REG",
+      "away": "MIN",
+      "home": "DET",
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
+      "week": 18,
+      "date": "2025-01-05",
+      "kickoff": "2025-01-05T20:20:00-05:00",
+      "result": {
+        "home": 31,
+        "away": 9,
+        "overtime": false
+      }
+    }
+  ]
+}

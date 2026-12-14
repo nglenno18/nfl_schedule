@@ -7,9 +7,9 @@ data/
   teams.json            32 teams, 8 divisions, 2 conferences
   seasons/
     index.json          which season files exist, and how settled each one is
-    2027.json           one file per season (added in step 2)
-    2028.json
-    ...
+    2026.json           one file per season: real seasons from nflverse,
+    2027.json           future seasons projected from the rotation formula
+    ...                 (built by scripts/build-seasons.js, see docs/schedule-data.md)
 ```
 
 One file per season keeps the "one year at a time" view cheap (one fetch), and a multi-year view for a team or division is just several fetches filtered the same way.
@@ -62,6 +62,7 @@ The year is the season's start year: the 2027 season starts in September 2027 an
 | `sources` | no | `[{ name, url }]` where the data came from |
 | `weeks` | no | Number of regular-season weeks, once known |
 | `byes` | no | `{ teamId: week }`, once announced |
+| `divisionFinish` | no | `{ teamId: 1-4 }`, each team's place in its division, once the season is `final`. Next season's standings games are resolved from it |
 | `games` | yes | List of games (below) |
 
 **Season status**
@@ -78,6 +79,7 @@ The year is the season's start year: the 2027 season starts in September 2027 an
 | `type` | `REG` now; `PRE` and `POST` are reserved for later | always |
 | `away`, `home` | Team id, **or an opponent slot** (below) | always |
 | `matchup` | Why these teams meet (below) | when known |
+| `explanation` | Plain-English reason the teams meet, from the formula, e.g. "Standings game: AFC East and AFC South teams that finished in the same place the season before: both finished 2nd in 2025." Optional; the UI can show it on demand | when known |
 | `week` | Regular-season week number | announced |
 | `date` | Local date at the venue, `YYYY-MM-DD` | announced |
 | `kickoff` | ISO 8601 with UTC offset, e.g. `2027-09-12T13:00:00-04:00` | when the time is set |
@@ -93,7 +95,11 @@ A date can be known while the kickoff time is not (late-season flex games), whic
 { "division": "AFC-N", "finish": "same" }
 ```
 
-meaning "the team from AFC North that finishes in the same place in its division as the other team in this game". The UI shows this as "AFC North (same-place finisher)". Step 2 swaps it for a real team id once standings are final.
+meaning "the team from AFC North that finishes in the same place in its division as the other team in this game". The UI shows this as "AFC North (same-place finisher)". `scripts/build-seasons.js` swaps it for a real team id once the previous season is `final`.
+
+Because the matching team is unknown, a standings game is listed **once from each side**: if the Chiefs host an AFC North team, the file has `AFC-N slot @ KC` (and one like it for each AFC West team) plus `BAL @ AFC-W slot` (and one for each AFC North team). A single-team or single-division view needs nothing special. A league-wide or conference-wide view should skip entries whose `home` or `away` is a slot when the other side's division is also in view, or it will count those games twice (a projected season has 272 real games but 320 entries).
+
+**Game ids** are `<season>-REG-<away>-<home>`, with a slot written as `<division>-same`. Two teams meet at most once with the same home team in a season, so the id is unique, and a projected game keeps its id when the real schedule replaces it.
 
 **Matchup types** (the NFL's scheduling formula):
 

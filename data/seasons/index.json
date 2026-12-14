@@ -1,4 +1,55 @@
 {
   "version": 1,
-  "seasons": []
+  "seasons": [
+    {
+      "season": 2023,
+      "status": "final",
+      "file": "2023.json"
+    },
+    {
+      "season": 2024,
+      "status": "final",
+      "file": "2024.json"
+    },
+    {
+      "season": 2025,
+      "status": "final",
+      "file": "2025.json"
+    },
+    {
+      "season": 2026,
+      "status": "in_progress",
+      "file": "2026.json"
+    },
+    {
+      "season": 2027,
+      "status": "projected",
+      "file": "2027.json"
+    },
+    {
+      "season": 2028,
+      "status": "projected",
+      "file": "2028.json"
+    },
+    {
+      "season": 2029,
+      "status": "projected",
+      "file": "2029.json"
+    },
+    {
+      "season": 2030,
+      "status": "projected",
+      "file": "2030.json"
+    },
+    {
+      "season": 2031,
+      "status": "projected",
+      "file": "2031.json"
+    },
+    {
+      "season": 2032,
+      "status": "projected",
+      "file": "2032.json"
+    }
+  ]
 }
