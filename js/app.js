@@ -4,7 +4,7 @@
 // years is a run of consecutive seasons: one, or several stacked one after
 // another so the view scrolls through the years to come.
 
-import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, loadMap } from "./data.js";
+import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, loadMap, loadPastGames } from "./data.js";
 import { renderSchedule } from "./view.js";
 import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
 import { loadVisits, visitSeasons } from "./visits.js";
@@ -297,7 +297,15 @@ async function apply(next) {
   const ahead = seasonIndex.filter((e) => e.season >= defaultYear());
   const visits = loadVisits();
   const visitEntries = seasonIndex.filter((e) => visitSeasons(visits).includes(e.season));
-  const [future, map, visitGames] = await Promise.all([loadGames(ahead), loadMap().catch(() => null), loadGames(visitEntries)]);
+  // Visits from before the first season file look up older results instead.
+  const needPast = visitSeasons(visits).some((y) => y < seasonIndex[0].season);
+  const [future, map, recentVisitGames, pastGames] = await Promise.all([
+    loadGames(ahead),
+    loadMap().catch(() => null),
+    loadGames(visitEntries),
+    needPast ? loadPastGames().catch(() => []) : [],
+  ]);
+  const visitGames = [...recentVisitGames, ...pastGames];
   if (token !== renderToken) return;
   const focus = state.teams.size === 1 ? [...state.teams][0] : null;
   const who = focus ? `the ${league.teamById.get(focus).name}` : state.teams.size ? "these teams" : "NFL teams";

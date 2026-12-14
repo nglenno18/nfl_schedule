@@ -27,6 +27,21 @@ export function loadMap() {
   return mapPromise;
 }
 
+let pastPromise = null;
+/**
+ * Results of games at today's stadiums from before the first season file
+ * (built by scripts/build-past-games.js), as game objects that carry the
+ * stadium they were played at. Only fetched when a visit needs them.
+ */
+export function loadPastGames() {
+  pastPromise ??= getJson("past-games.json").then((d) =>
+    Object.entries(d.games).flatMap(([key, list]) =>
+      list.map(([date, away, as, home, hs]) => ({ date, away, home, result: { away: as, home: hs }, stadiumKey: key, season: Number(date.slice(0, 4)) - (Number(date.slice(5, 7)) <= 2 ? 1 : 0) })),
+    ),
+  );
+  return pastPromise;
+}
+
 export async function loadSeasonIndex() {
   return (await getJson("seasons/index.json")).seasons;
 }
