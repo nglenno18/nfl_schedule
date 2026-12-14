@@ -326,10 +326,12 @@ async function apply(next) {
     visitGames,
     onVisitsChange: () => apply(state).catch(showError),
   };
+  // A view that starts in a past season shows those seasons' played games too.
+  const includePlayed = state.years[0] < defaultYear();
   let shown = gamesInView(league, games, teamIds);
-  if (state.at.size) shown = filterByStadium(league, shown, state.at);
-  if (state.vs.size) shown = filterByOpponent(league, shown, teamIds, state.vs);
-  if (state.at.size || state.vs.size) stadiumPanel.results = shown;
+  if (state.at.size) shown = filterByStadium(league, shown, state.at, includePlayed);
+  if (state.vs.size) shown = filterByOpponent(league, shown, teamIds, state.vs, includePlayed);
+  if (state.at.size || state.vs.size) Object.assign(stadiumPanel, { results: shown, includePlayed });
 
   renderSchedule($("#schedule"), $("#summary"), league, {
     seasons,
@@ -357,16 +359,21 @@ async function showInterested() {
   $("#interested").replaceChildren(renderInterested(league, interestedGames(league, games), { today }));
 }
 
+// The map filter widens the view to every season to come, but only from the
+// default single-season view: a range you picked yourself stays as it is.
+const isDefaultYears = () => state.years.length === 1 && state.years[0] === defaultYear();
+const futureYears = () => seasonIndex.map((e) => e.season).filter((y) => y >= defaultYear());
+
 /**
  * Add or remove a stadium from the filter. Picking the first stadium also
- * widens the seasons to everything still to come, since the point is "every
- * future game there"; the From/To controls show the change.
+ * widens the default season to everything still to come, since the point is
+ * "every future game there"; the From/To controls show the change.
  */
 function toggleStadium(key) {
   const at = new Set(state.at);
   at.has(key) ? at.delete(key) : at.add(key);
   let years = state.years;
-  if (!state.at.size && !state.vs.size && at.size) years = seasonIndex.map((e) => e.season).filter((y) => y >= defaultYear());
+  if (!state.at.size && !state.vs.size && at.size && isDefaultYears()) years = futureYears();
   return { ...state, at, years };
 }
 
@@ -375,7 +382,7 @@ function toggleOpponent(id) {
   const vs = new Set(state.vs);
   vs.has(id) ? vs.delete(id) : vs.add(id);
   let years = state.years;
-  if (!state.vs.size && !state.at.size && vs.size) years = seasonIndex.map((e) => e.season).filter((y) => y >= defaultYear());
+  if (!state.vs.size && !state.at.size && vs.size && isDefaultYears()) years = futureYears();
   return { ...state, vs, years };
 }
 
