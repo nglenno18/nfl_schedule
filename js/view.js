@@ -238,6 +238,10 @@ export function renderSchedule(root, summary, league, view) {
     }
     head.append(note);
     if (view.focus && isDecided(season.status) && games.some((g) => isDecided(g.result))) head.append(record(games, view.focus));
+    // One team, or one whole division (its teams share the same rotation).
+    const oneDiv = !view.focus && view.teamIds.size > 1 && league.divisions.find((d) => [...view.teamIds].every((id) => d.teams.includes(id)));
+    if (view.focus) head.append(divisionsPlayed(league, season, view.focus));
+    else if (oneDiv) head.append(divisionsPlayed(league, season, [...view.teamIds][0], oneDiv.name));
     const next = isAnnounced(season.status) ? upNextWeek(season, games) : null;
     if (next && next > 1 && view.mode !== "timeline") {
       const a = el("a", "jump", `Jump to week ${next} (up next)`);
@@ -269,6 +273,45 @@ export function renderSchedule(root, summary, league, view) {
       ? announcedSeason(league, season, games, opts)
       : projectedSeason(league, season, games, opts));
   });
+}
+
+/**
+ * Which divisions a team plays this season, by matchup type, from the whole
+ * season (filters don't change it). Standings and 17th-game opponents show
+ * the team once it's known: "NFC East (Eagles)".
+ */
+const DIV_LABELS = {
+  division: "Division",
+  conference_rotation: "Same conference",
+  interconference_rotation: "Other conference",
+  conference_standings: "Standings",
+  interconference_17th: "17th game",
+};
+
+function divisionsPlayed(league, season, team, groupName = null) {
+  const divOf = (id) => league.divisions.find((d) => d.teams.includes(id));
+  const groups = new Map(Object.keys(MATCHUP_LABELS).map((k) => [k, new Map()]));
+  for (const g of season.games) {
+    if (g.type && g.type !== "REG") continue;
+    if (g.home !== team && g.away !== team) continue;
+    const opp = g.home === team ? g.away : g.home;
+    const div = typeof opp === "string" ? divOf(opp) : league.divisionById.get(opp.division);
+    const m = groups.get(g.matchup);
+    if (!m || !div) continue;
+    if (!m.has(div.id)) m.set(div.id, { div, teams: new Set() });
+    if (typeof opp === "string") m.get(div.id).teams.add(opp);
+  }
+  const box = el("div", "divs-played");
+  box.append(el("span", "divs-h", `${groupName ?? league.teamById.get(team).name} play:`));
+  for (const [type, m] of groups) {
+    if (!m.size) continue;
+    const full = type === "division" || type.endsWith("_rotation");
+    const names = [...m.values()].map(({ div, teams }) => full || !teams.size || groupName
+      ? div.name
+      : `${div.name} (${[...teams].map((id) => league.teamById.get(id).name).join(", ")})`);
+    box.append(el("span", `divs-item m-${type}`, el("span", "divs-k", DIV_LABELS[type]), ` ${names.join(", ")}`));
+  }
+  return box;
 }
 
 function record(games, focus) {
