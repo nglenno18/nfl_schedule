@@ -3413,7 +3413,12 @@
       "explanation": "Cross-conference rotation: every NFC North team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
       "week": 14,
       "date": "2026-12-13",
-      "kickoff": "2026-12-13T19:20:00-06:00"
+      "kickoff": "2026-12-13T19:20:00-06:00",
+      "result": {
+        "home": 37,
+        "away": 40,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-PIT-JAX",
