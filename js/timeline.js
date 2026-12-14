@@ -112,7 +112,15 @@ function typeColumns() {
         top: i === 0 ? name : null,
         label: homes + aways ? (i < homes ? "Home" : "Away") : "Home/Away",
         sub: null, group: type,
-        pick: (mine, id) => ordered(mine, id)[i] ?? null,
+        pick: (mine, id) => {
+          // Keep home games under "Home" and away games under "Away", even
+          // when a filter leaves only some of them (else an away game slides left).
+          const all = ordered(mine, id);
+          if (!(homes + aways)) return all[i] ?? null;
+          const h = all.filter((g) => g.home === id), a = all.filter((g) => g.home !== id);
+          if (h.length > homes || a.length > aways) return all[i] ?? null;
+          return (i < homes ? h[i] : a[i - homes]) ?? null;
+        },
       });
     }
   }
@@ -162,8 +170,19 @@ export function renderTimeline(league, season, games, opts) {
   const scroller = el("div", "tl-scroll", grid);
   wrap.append(scroller);
   if (opts.legend !== false) wrap.append(legend(!hasWeeks));
-  // Start scrolled to the week that is up next, so mid-season opens on "now".
-  if (opts.nextWeek) {
+  // With a map filter on, start at the first matching game in this grid
+  // (games before it in the season don't match); otherwise at the week up next.
+  if (opts.filtered) {
+    requestAnimationFrame(() => {
+      const cells = [...grid.querySelectorAll(".cell[data-game]")];
+      const first = grid.querySelector(".tl-team");
+      if (!cells.length || !first) return;
+      const base = scroller.getBoundingClientRect().left - scroller.scrollLeft;
+      const left = Math.min(...cells.map((c) => c.getBoundingClientRect().left - base));
+      const colW = cells[0].offsetWidth;
+      scroller.scrollLeft = Math.max(0, left - first.offsetWidth - colW / 2);
+    });
+  } else if (opts.nextWeek) {
     requestAnimationFrame(() => {
       const col = grid.querySelector(".tl-week.next");
       const first = grid.querySelector(".tl-team");
