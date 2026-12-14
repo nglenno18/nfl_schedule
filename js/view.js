@@ -1,0 +1,257 @@
+// Renders the schedule for a set of games. No state lives here: app.js
+// decides what is in view and calls renderSchedule() again on every change.
+//
+// The view is built per season, so a multi-year view (several seasons for one
+// team or division) only needs app.js to pass more than one season.
+
+import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
+
+function el(tag, cls, ...children) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  for (const c of children) if (c != null && c !== false) e.append(c);
+  return e;
+}
+
+// ---- dates -----------------------------------------------------------------
+
+const fmtDay = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
+const fmtDayUTC = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+const fmtShort = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
+const fmtShortUTC = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+const fmtTime = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+
+/** A Date for sorting, or null. Kickoff when set, otherwise the date (noon UTC). */
+function when(g) {
+  if (isDecided(g.kickoff)) return new Date(g.kickoff);
+  if (isDecided(g.date)) return new Date(`${g.date}T12:00:00Z`);
+  return null;
+}
+
+/** "Sun, Sep 13 · 1:00 PM EDT" in the viewer's time zone, only the parts that are decided. */
+function whenText(g) {
+  if (isDecided(g.kickoff)) {
+    const d = new Date(g.kickoff);
+    return `${fmtDay.format(d)} · ${fmtTime.format(d)}`;
+  }
+  if (isDecided(g.date)) return fmtDayUTC.format(new Date(`${g.date}T12:00:00Z`));
+  return null;
+}
+
+const byWhen = (a, b) => (when(a)?.getTime() ?? Infinity) - (when(b)?.getTime() ?? Infinity) || a.id.localeCompare(b.id);
+
+function dayRange(games) {
+  const days = games
+    .filter((g) => when(g))
+    .sort(byWhen)
+    .map((g) => (isDecided(g.kickoff) ? fmtShort.format(new Date(g.kickoff)) : fmtShortUTC.format(new Date(`${g.date}T12:00:00Z`))));
+  if (!days.length) return null;
+  return days[0] === days.at(-1) ? days[0] : `${days[0]} – ${days.at(-1)}`;
+}
+
+// ---- names -----------------------------------------------------------------
+
+function teamName(league, side, short) {
+  if (typeof side !== "string") return sideLabel(league, side);
+  const t = league.teamById.get(side);
+  if (!t) return side;
+  return short ? t.name : `${t.location} ${t.name}`;
+}
+
+// ---- one game --------------------------------------------------------------
+
+/**
+ * One game card.
+ * focus: the team id the view is about (team scope), so the card reads
+ *        "@ Texans  W 36–31"; null in multi-team views ("Bills @ Texans").
+ */
+function gameCard(league, g, { focus, explain, showWhen, hideChip }) {
+  const card = el("article", "game");
+  card.dataset.id = g.id;
+
+  const line = el("div", "matchup");
+  if (focus) {
+    const home = g.home === focus;
+    const opp = home ? g.away : g.home;
+    line.append(el("span", "at", home ? "vs" : "@"), " ", el("span", "team", teamName(league, opp)));
+  } else {
+    // Once a game is played, the loser's name is dimmed so the score reads at a glance.
+    const r = g.result;
+    const lost = (side) => isDecided(r) && (side === "home" ? r.home < r.away : r.away < r.home);
+    line.append(
+      el("span", lost("away") ? "team lost" : "team", teamName(league, g.away)),
+      el("span", "at", " @ "),
+      el("span", lost("home") ? "team lost" : "team", teamName(league, g.home)),
+    );
+  }
+  if (isDecided(g.result)) line.append(resultBadge(g, focus));
+  card.append(line);
+
+  const meta = el("div", "meta");
+  const w = showWhen ? whenText(g) : null;
+  if (w) meta.append(el("span", "when", w));
+  else if (showWhen && isDecided(g.week)) meta.append(el("span", "when tbd", "Date TBD"));
+  if (isDecided(g.network)) meta.append(el("span", null, g.network));
+  if (isDecided(g.venue)) {
+    const v = g.venue;
+    meta.append(el("span", "venue", [v.name, v.city].filter(Boolean).join(", ")));
+  }
+  if (isDecided(g.matchup) && !hideChip) meta.append(el("span", `chip m-${g.matchup}`, MATCHUP_LABELS[g.matchup] ?? g.matchup));
+  card.append(meta);
+
+  if (isDecided(g.explanation)) {
+    const d = el("details", "why");
+    d.open = explain;
+    d.append(el("summary", null, "Why they play"), el("p", null, g.explanation));
+    card.append(d);
+  }
+  return card;
+}
+
+function resultBadge(g, focus) {
+  const { home, away, overtime } = g.result;
+  const ot = overtime ? " OT" : "";
+  if (focus) {
+    const us = g.home === focus ? home : away;
+    const them = g.home === focus ? away : home;
+    const r = us > them ? "W" : us < them ? "L" : "T";
+    return el("span", `result r-${r}`, `${r} ${us}–${them}${ot}`);
+  }
+  return el("span", "result", `${away}–${home}${ot}`);
+}
+
+// ---- a season --------------------------------------------------------------
+
+/** Week-by-week timeline for an announced season. */
+function announcedSeason(league, season, games, opts) {
+  const frag = el("div", "weeks");
+  const weeks = season.weeks ?? Math.max(0, ...games.map((g) => g.week ?? 0));
+  const byes = season.byes ?? {};
+  const nextWeek = upNextWeek(season, games);
+
+  for (let w = 1; w <= weeks; w++) {
+    const wk = games.filter((g) => g.week === w).sort(byWhen);
+    const bye = [...opts.teamIds].filter((id) => byes[id] === w);
+    if (!wk.length && !bye.length) continue;
+
+    const sec = el("section", "week");
+    sec.id = `s${season.season}-w${w}`;
+    if (w === nextWeek) sec.classList.add("next");
+    const range = dayRange(wk);
+    sec.append(
+      el("h3", null, `Week ${w}`, range ? el("span", "range", range) : null, w === nextWeek ? el("span", "badge", "Up next") : null),
+    );
+    const list = el("div", "games");
+    for (const g of wk) list.append(gameCard(league, g, { ...opts, showWhen: true }));
+    if (bye.length) {
+      const names = bye.map((id) => teamName(league, id, true)).join(", ");
+      list.append(el("div", "bye", opts.focus ? "Bye week" : `Bye: ${names}`));
+    }
+    sec.append(list);
+    frag.append(sec);
+  }
+  // Games without a week (none today, but the format allows it).
+  const loose = games.filter((g) => !isDecided(g.week));
+  if (loose.length) frag.append(groupSection(league, "Week TBD", loose, opts));
+  return frag;
+}
+
+/** First week with an unplayed game, while the season is under way. */
+function upNextWeek(season, games) {
+  if (season.status !== "in_progress") return null;
+  const open = games.filter((g) => !isDecided(g.result) && isDecided(g.week));
+  return open.length ? Math.min(...open.map((g) => g.week)) : null;
+}
+
+const MATCHUP_ORDER = Object.keys(MATCHUP_LABELS);
+const byMatchup = (a, b) => MATCHUP_ORDER.indexOf(a.matchup) - MATCHUP_ORDER.indexOf(b.matchup) || a.id.localeCompare(b.id);
+
+/** A projected season has no weeks: list opponents, grouped. */
+function projectedSeason(league, season, games, opts) {
+  const frag = el("div", "weeks projected");
+  if (opts.focus) {
+    const home = games.filter((g) => g.home === opts.focus).sort(byMatchup);
+    const away = games.filter((g) => g.away === opts.focus).sort(byMatchup);
+    frag.append(groupSection(league, `Home (${home.length})`, home, opts));
+    frag.append(groupSection(league, `Away (${away.length})`, away, opts));
+  } else {
+    for (const m of MATCHUP_ORDER) {
+      const list = games.filter((g) => g.matchup === m);
+      if (list.length) frag.append(groupSection(league, `${MATCHUP_LABELS[m]} games (${list.length})`, list, { ...opts, hideChip: true }));
+    }
+    const other = games.filter((g) => !MATCHUP_ORDER.includes(g.matchup));
+    if (other.length) frag.append(groupSection(league, "Other games", other, opts));
+  }
+  return frag;
+}
+
+function groupSection(league, title, games, opts) {
+  const sec = el("section", "week");
+  sec.append(el("h3", null, title));
+  const list = el("div", "games");
+  for (const g of games) list.append(gameCard(league, g, { ...opts, showWhen: false }));
+  sec.append(list);
+  return sec;
+}
+
+const STATUS_NOTE = {
+  projected: "Projected from the NFL's scheduling formula: opponents and home/away only. Dates and times arrive when the NFL releases the schedule, usually in May.",
+  announced: "Official schedule.",
+  in_progress: "Official schedule, with scores so far.",
+  final: "Final scores.",
+};
+
+/**
+ * Render everything into `root`.
+ * view = { seasons: [seasonFile], games: [game with .season], teamIds: Set, focus: teamId|null, explain: bool, title }
+ */
+export function renderSchedule(root, summary, league, view) {
+  root.replaceChildren();
+  summary.replaceChildren();
+  const multi = view.seasons.length > 1;
+
+  for (const season of view.seasons) {
+    const games = view.games.filter((g) => g.season === season.season);
+    const opts = { focus: view.focus, explain: view.explain, teamIds: view.teamIds };
+
+    const head = el("div", "season-head");
+    if (multi) head.append(el("h2", null, `${season.season} season`));
+    const note = el("p", "muted note", STATUS_NOTE[season.status] ?? "");
+    if (isAnnounced(season.status) && games.some((g) => isDecided(g.kickoff))) {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      note.append(` Times are in your time zone (${tz.replace(/_/g, " ")}).`);
+    }
+    head.append(note);
+    if (view.focus && isDecided(season.status) && games.some((g) => isDecided(g.result))) head.append(record(games, view.focus));
+    const next = isAnnounced(season.status) ? upNextWeek(season, games) : null;
+    if (next && next > 1) {
+      const a = el("a", "jump", `Jump to week ${next} (up next)`);
+      a.href = `#s${season.season}-w${next}`;
+      a.addEventListener("click", (e) => {
+        e.preventDefault(); // the URL hash holds the filters, so scroll without touching it
+        document.getElementById(`s${season.season}-w${next}`)?.scrollIntoView({ behavior: "smooth" });
+      });
+      head.append(a);
+    }
+    (multi ? root : summary).append(head);
+
+    if (!games.length) {
+      root.append(el("p", "muted", "No games in this view."));
+      continue;
+    }
+    root.append(isAnnounced(season.status) && games.some((g) => isDecided(g.week))
+      ? announcedSeason(league, season, games, opts)
+      : projectedSeason(league, season, games, opts));
+  }
+}
+
+function record(games, focus) {
+  let w = 0, l = 0, t = 0;
+  for (const g of games) {
+    if (!isDecided(g.result)) continue;
+    const us = g.home === focus ? g.result.home : g.result.away;
+    const them = g.home === focus ? g.result.away : g.result.home;
+    if (us > them) w++; else if (us < them) l++; else t++;
+  }
+  return el("p", "record", `Record: ${w}–${l}${t ? `–${t}` : ""}`);
+}
