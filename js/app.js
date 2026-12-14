@@ -349,6 +349,7 @@ async function apply(next) {
 
 /** "Game Plan": the starred games, from whichever seasons hold them. */
 let interestedToken = 0;
+let lastPicked = null; // stadium key last added on the map, for Game Plan to jump to
 async function showInterested() {
   const token = ++interestedToken;
   const entries = seasonIndex.filter((e) => interestedSeasons().includes(e.season));
@@ -356,7 +357,8 @@ async function showInterested() {
   if (token !== interestedToken) return;
   const d = new Date();
   const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  $("#trip-slot")?.replaceChildren(renderInterested(league, interestedGames(league, games), { today, visits: loadVisits(), homeKey }));
+  $("#trip-slot")?.replaceChildren(renderInterested(league, interestedGames(league, games), { today, visits: loadVisits(), homeKey, focusKey: lastPicked }));
+  lastPicked = null;
 }
 
 // The map filter widens the view to every season to come, but only from the
@@ -372,6 +374,8 @@ const futureYears = () => seasonIndex.map((e) => e.season).filter((y) => y >= de
 function toggleStadium(key) {
   const at = new Set(state.at);
   at.has(key) ? at.delete(key) : at.add(key);
+  // Game Plan jumps to its first trip at a stadium you just picked.
+  lastPicked = at.has(key) ? key : null;
   let years = state.years;
   if (!state.at.size && !state.vs.size && at.size && isDefaultYears()) years = futureYears();
   return { ...state, at, years };

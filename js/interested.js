@@ -208,7 +208,7 @@ function placeOf(league, g, homeKey) {
  * sideways, shown under My visits. Tapping a trip, or scrolling it into
  * view, lights up its stadium on the stadium map. `games` comes from interestedGames().
  */
-export function renderInterested(league, games, { today, visits = {}, homeKey }) {
+export function renderInterested(league, games, { today, visits = {}, homeKey, focusKey = null }) {
   const box = el("details", "st-visits int-box");
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
@@ -232,7 +232,7 @@ export function renderInterested(league, games, { today, visits = {}, homeKey })
   box.append(stats);
 
 
-  box.append(tripCalendar(league, items, been, today, homeKey));
+  box.append(tripCalendar(league, items, been, today, homeKey, focusKey));
   return box;
 }
 
@@ -301,7 +301,7 @@ function tripCard(league, { g, n, place, past }, been, homeKey) {
  * gets a column for each month that holds a trip; a projected season has no dates yet, so its trips share one
  * "date not set yet" column until the NFL releases the schedule.
  */
-function tripCalendar(league, items, been, today, homeKey) {
+function tripCalendar(league, items, been, today, homeKey, focusKey) {
   const seasons = [...new Set(items.map((it) => it.g.season))];
   const nowMonth = today.slice(0, 7);
   const jump = el("div", "int-years");
@@ -353,8 +353,22 @@ function tripCalendar(league, items, been, today, homeKey) {
     jump.append(b);
   }
 
-  // Start at the first trip still to come (or the current month), not at the oldest one.
+  // A stadium just tapped on the map: jump to its first trip still to come
+  // (or its first trip at all), and light it up. Otherwise start at the first
+  // trip still to come, not at the oldest one.
   requestAnimationFrame(() => {
+    if (focusKey) {
+      const cards = [...track.querySelectorAll(".int-card[data-pin]")];
+      const at = (c) => c.dataset.key === focusKey;
+      const could = (c) => (c.dataset.region ?? "").split(",").includes(focusKey);
+      const live = (c) => !c.classList.contains("past");
+      const card = cards.find((c) => at(c) && live(c)) ?? cards.find(at) ?? cards.find((c) => could(c) && live(c)) ?? cards.find(could);
+      if (card) {
+        scroller.scrollLeft += card.getBoundingClientRect().left - scroller.getBoundingClientRect().left - 8;
+        pick(card, false);
+        return;
+      }
+    }
     const next = items.find((it) => !it.past);
     const block = next ? blocks.get(next.g.season) : null;
     if (!block) return;
