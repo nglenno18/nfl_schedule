@@ -86,22 +86,20 @@ function defaultYear() {
 
 // ---- season select ---------------------------------------------------------
 
-const STATUS_LABEL = { projected: "projected", announced: "official", in_progress: "in progress", final: "final" };
 
 function buildSeasonSelect() {
   const sel = $("#season");
-  for (const e of seasonIndex) sel.append(new Option(`${e.season} · ${STATUS_LABEL[e.status] ?? e.status}`, e.season));
+  for (const e of seasonIndex) sel.append(new Option(String(e.season), e.season));
 }
 
-/** "Through" lists the start year (just that season) and every later one. */
+/** "To" lists the start season and every later one; nothing else depends on it. */
 function fillThrough() {
   const sel = $("#through");
   const from = state.years[0];
-  sel.replaceChildren(new Option("Just this season", from));
-  for (const e of seasonIndex) if (e.season > from) sel.append(new Option(`Through ${e.season}`, e.season));
-  const all = seasonIndex.map((e) => e.season);
-  sel.append(new Option(`All years (${all[0]}–${all.at(-1)})`, "all"));
-  sel.value = isAllYears(state.years) ? "all" : String(state.years.at(-1));
+  sel.replaceChildren();
+  for (const e of seasonIndex) if (e.season >= from) sel.append(new Option(String(e.season), e.season));
+  sel.value = String(state.years.at(-1));
+  $("#all-years").classList.toggle("on", isAllYears(state.years));
 }
 
 const isAllYears = (years) => years.length === seasonIndex.length;
@@ -232,16 +230,10 @@ function syncControls() {
 }
 
 function readControls() {
+  // From and To are a plain range. Moving From past To pulls To along;
+  // otherwise neither control changes the other.
   const from = Number($("#season").value);
-  // Keep the range's length when the start year moves, within the seasons there are.
-  const span = state.years.length - 1;
-  const last = seasonIndex.at(-1).season;
-  const changedStart = from !== state.years[0];
-  const through = $("#through").value;
-  if (!changedStart && through === "all") {
-    return { ...state, years: seasonIndex.map((e) => e.season), explain: $("#explain").checked, mode: document.querySelector("input[name=mode]:checked").value };
-  }
-  const to = changedStart ? Math.min(from + span, last) : Math.max(from, Number(through));
+  const to = Math.max(from, Number($("#through").value));
   const years = seasonIndex.map((e) => e.season).filter((y) => y >= from && y <= to);
   return { ...state, years, explain: $("#explain").checked, mode: document.querySelector("input[name=mode]:checked").value };
 }
@@ -302,6 +294,7 @@ async function main() {
   }
   buildSeasonSelect();
   buildPicker();
+  $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season) }).catch(showError));
 
   $("#filters").addEventListener("change", (e) => {
     // The explanation toggle opens or closes every card without a re-render.
