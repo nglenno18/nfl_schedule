@@ -210,6 +210,7 @@ function closeTile() {
   tileCell = null;
 }
 
+/** Open `card` in the floating tile next to `cell` (any element). */
 function showTile(cell, card) {
   closeTile();
   tileCell = cell;
@@ -253,4 +254,4 @@ document.addEventListener("scroll", () => {
   else placeTile();
 }, { capture: true, passive: true });
 /** Close any open tile, e.g. before the schedule is redrawn. */
-export { closeTile };
+export { closeTile, showTile };

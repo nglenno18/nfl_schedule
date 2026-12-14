@@ -6,6 +6,7 @@
 // makes a stadium a "maybe". "Been there" ticks are kept in this browser.
 
 import { isDecided } from "./data.js";
+import { showTile } from "./timeline.js";
 
 const STORE = "nfl-schedule:been";
 
@@ -111,7 +112,7 @@ function nextText(g) {
  * The tracker panel. `lastSeason` is the last season in the data, for the
  * "not on the schedule" line. onChange() runs after a "been there" tick.
  */
-export function renderStadiums(league, teamId, rows, lastSeason, onChange) {
+export function renderStadiums(league, teamId, rows, lastSeason, onChange, map) {
   const team = league.teamById.get(teamId);
   const been = loadBeen();
   const nflRows = rows.filter((r) => !r.neutral || r.next);
@@ -152,6 +153,11 @@ export function renderStadiums(league, teamId, rows, lastSeason, onChange) {
           el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
           el("div", "st-city muted", r.city),
           when));
+      const open = el("button", "st-open", "When?");
+      open.type = "button";
+      open.setAttribute("aria-label", `When the ${team.name} play at ${r.name}`);
+      open.addEventListener("click", (e) => { e.stopPropagation(); showTile(open, stadiumCard(league, team, r, been, lastSeason)); });
+      li.append(open);
       list.append(li);
     }
   };
@@ -160,6 +166,89 @@ export function renderStadiums(league, teamId, rows, lastSeason, onChange) {
     draw();
   });
   draw();
+  if (map) box.append(renderMap(league, team, nflRows, been, lastSeason, map));
   box.append(el("p", "muted st-note", `Next time the ${team.name} play at each stadium, soonest first. Projected seasons give the year only; international games are assigned when each schedule comes out. Ticks are saved in this browser.`), hide, list);
   return box;
+}
+
+// ---- map -------------------------------------------------------------------
+
+const SVGNS = "http://www.w3.org/2000/svg";
+function svg(tag, attrs, ...children) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) e.setAttribute(k, v);
+  for (const c of children) if (c) e.append(c);
+  return e;
+}
+
+/** A stadium's marker state, for its colour. */
+function status(r, been) {
+  if (r.home) return "home";
+  if (been.has(r.name)) return "seen";
+  if (r.next && (isDecided(r.next.date) || isDecided(r.next.week))) return "dated";
+  if (r.next) return "projected";
+  if (r.nextMaybe) return "maybe";
+  return "none";
+}
+
+const STATUS_TEXT = {
+  home: "Home stadium",
+  seen: "Been there",
+  dated: "Next visit is dated",
+  projected: "Visit planned, date TBD",
+  maybe: "Maybe (standings)",
+  none: "No visit through",
+};
+
+function renderMap(league, team, rows, been, lastSeason, map) {
+  const wrap = el("div", "st-map");
+  const root = svg("svg", { viewBox: `0 0 ${map.width} ${map.height}`, role: "img", "aria-label": `Map of NFL stadiums for the ${team.name}` });
+  root.append(svg("path", { d: map.land, class: "land" }), svg("path", { d: map.borders, class: "borders" }));
+  // Draw far-off stadiums first so the soonest ones sit on top.
+  for (const r of [...rows].reverse()) {
+    const xy = map.stadiums[r.name];
+    if (!xy) continue;
+    const st = status(r, been);
+    const label = `${r.name} (${r.hosts.map((id) => league.teamById.get(id).name).join(" & ")})`;
+    const g = svg("g", { class: `pin ${st}`, transform: `translate(${xy[0]} ${xy[1]})`, tabindex: "0", role: "button", "aria-label": label },
+      svg("title", null), svg("circle", { r: 22, class: "hit" }), svg("circle", { r: r.home ? 11 : 9, class: "dot" }));
+    g.querySelector("title").textContent = label;
+    if (r.home || st === "dated") g.append(svg("text", { y: -15, "text-anchor": "middle" }));
+    if (g.querySelector("text")) g.querySelector("text").textContent = r.hosts.join("/");
+    const open = (e) => { e.stopPropagation(); showTile(g, stadiumCard(league, team, r, been, lastSeason)); };
+    g.addEventListener("click", open);
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(e); } });
+    root.append(g);
+  }
+  wrap.append(root);
+  const legend = el("div", "tl-legend muted st-legend");
+  for (const k of ["home", "dated", "projected", "maybe", "none", "seen"]) {
+    legend.append(el("span", null, el("i", `pin-sw ${k}`), ` ${STATUS_TEXT[k]}${k === "none" ? ` ${lastSeason}` : ""}`));
+  }
+  legend.append(el("span", null, "Tap a stadium"));
+  wrap.append(legend);
+  return wrap;
+}
+
+/** Tile content: every upcoming game for this team at this stadium. */
+function stadiumCard(league, team, r, been, lastSeason) {
+  const card = el("article", "game st-card");
+  const hosts = r.home ? `${team.name} home` : r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
+  card.append(el("div", "matchup", el("span", "team", r.name)), el("div", "meta", el("span", null, r.city), el("span", "chip", hosts)));
+  if (been.has(r.name)) card.append(el("p", "st-been", "✓ You've been here"));
+  const list = el("ul", "st-visits");
+  const LIMIT = 12;
+  for (const g of r.visits.slice(0, LIMIT)) {
+    const opp = g.home === team.id ? g.away : g.home;
+    const vs = typeof opp === "string" ? `${g.home === team.id ? "vs" : "@"} ${league.teamById.get(opp).name}` : "";
+    list.append(el("li", null, el("b", null, nextText(g)), vs ? ` · ${vs}` : null));
+  }
+  if (r.visits.length > LIMIT) list.append(el("li", "muted", `+ ${r.visits.length - LIMIT} more through ${lastSeason}`));
+  for (const g of r.maybe) {
+    const div = league.divisionById.get(g.home.division).name;
+    list.append(el("li", "maybe", el("b", null, `Maybe ${g.season}`), ` · if ${r.hosts.map((id) => league.teamById.get(id).name).join(" or ")} finish in the same place in the ${div} as the ${team.name} do in theirs in ${g.season - 1}`));
+  }
+  if (!list.childElementCount) list.append(el("li", "none", `The ${team.name} don't play here through ${lastSeason}.`));
+  card.append(el("p", "st-visits-h muted", r.home ? "Upcoming home games" : `When the ${team.name} play here`), list);
+  return card;
 }

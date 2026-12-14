@@ -292,3 +292,40 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .cell.unseen::before { content: ""; position: absolute; top: 4px; left: 4px; width: 7px; height: 7px; border-radius: 50%; background: #e08a00; }
 .sw.neutral { background: linear-gradient(225deg, var(--accent) 0 35%, var(--card) 35%); }
 .sw.unseen { background: #e08a00; border-radius: 50%; }
+
+/* ---- stadium map ---- */
+.st-map { margin: 0.2rem 0 0.6rem; }
+.st-map svg { width: 100%; height: auto; display: block; max-height: 60vh; }
+.st-map .land { fill: var(--chip); stroke: var(--muted); stroke-width: 1; }
+.st-map .borders { fill: none; stroke: var(--line); stroke-width: 1; }
+.pin { cursor: pointer; outline: none; }
+.pin .hit { fill: transparent; }
+.pin .dot { stroke: var(--card); stroke-width: 3; }
+.pin:hover .dot, .pin:focus-visible .dot { stroke: var(--fg); }
+.pin text { font-size: 17px; font-weight: 700; fill: var(--fg); paint-order: stroke; stroke: var(--card); stroke-width: 4px; pointer-events: none; }
+.pin.home .dot, .pin-sw.home { fill: var(--accent); background: var(--accent); }
+.pin.dated .dot, .pin-sw.dated { fill: #e08a00; background: #e08a00; }
+.pin.projected .dot, .pin-sw.projected { fill: #7aa6e0; background: #7aa6e0; }
+.pin.maybe .dot, .pin-sw.maybe { fill: var(--card); stroke: #7aa6e0; stroke-dasharray: 4 3; background: var(--card); }
+.pin-sw.maybe { border: 2px dashed #7aa6e0; }
+.pin.none .dot, .pin-sw.none { fill: var(--loss); background: var(--loss); }
+.pin.seen .dot, .pin-sw.seen { fill: var(--win); background: var(--win); }
+.pin-sw { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; vertical-align: -0.1rem; }
+.st-legend { margin-top: 0.3rem; }
+.st-open { margin-left: auto; align-self: center; font: inherit; font-size: 0.82rem; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.65rem; cursor: pointer; white-space: nowrap; }
+.st-card .st-visits-h { margin: 0.5rem 0 0.2rem; font-size: 0.82rem; }
+.st-visits { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; max-height: 40vh; overflow-y: auto; }
+.st-visits li { margin: 0.15rem 0; }
+.st-visits .maybe { color: var(--muted); }
+.st-visits .none { color: var(--loss); list-style: none; margin-left: -1.1rem; }
+.st-been { color: var(--win); font-weight: 600; margin: 0.3rem 0 0; font-size: 0.9rem; }
+.st-map svg { max-width: 760px; margin: 0 auto; }
+.pin .hit { r: 30px; }
+@media (max-width: 520px) {
+  /* Bigger pins and tap targets on a phone, where the map is ~400px wide. */
+  .pin .dot { r: 15px; stroke-width: 4; }
+  .pin.home .dot { r: 18px; }
+  .pin .hit { r: 40px; }
+  .pin text { font-size: 30px; }
+}
+.pin.selected .dot { stroke: var(--fg); stroke-width: 5; }

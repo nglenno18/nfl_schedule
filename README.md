@@ -11,7 +11,7 @@ A free, static website that shows the NFL schedule for any team, division, confe
 - **Seasons**: a From–To range. Pick the same season twice for one year, or a later "To" season to stack the seasons one after another and scroll through them. "All" picks every season.
 - **Teams**: open the picker to choose any mix of teams, divisions and conferences (search by name or abbreviation; tap a division for all four teams). Selected items show as chips you can remove, plus an "All teams" chip to go back to every team in one tap. Nothing selected means all 32 teams. The choice is kept in the URL (`#season=2026-2030&teams=AFC-W,CHI`), so a view can be bookmarked or shared, and the last view is remembered.
 - **View**: Timeline (default) is a grid with one row per team. Official seasons have one column per week: home games shaded, away games marked @, wins and losses colored, byes hatched, and the upcoming week highlighted. Projected seasons use the same grid, but because weeks aren't set yet the columns are the formula's game types (division, conference rotation, other conference, standings, 17th game), home games first. Tap a game for its details. List shows the same games as cards.
-- **Stadium tracker** (when exactly one team is picked): every NFL stadium with the next time that team plays there, soonest first, from all seasons still to come. Dated games show the date; projected seasons show the year; a standings game whose opponent isn't known yet makes a stadium a "maybe"; stadiums the team doesn't visit through the last season in the data are flagged. Tick the stadiums you've been to (saved in your browser) and the timeline marks road games at stadiums you haven't seen with an orange dot. International and neutral-site games get a corner marker.
+- **Stadium tracker** (when exactly one team is picked): every NFL stadium with the next time that team plays there, soonest first, from all seasons still to come. Dated games show the date; projected seasons show the year; a standings game whose opponent isn't known yet makes a stadium a "maybe"; stadiums the team doesn't visit through the last season in the data are flagged. Tick the stadiums you've been to (saved in your browser) and the timeline marks road games at stadiums you haven't seen with an orange dot. International and neutral-site games get a corner marker. A US map above the list shows every stadium, colored by status (home, next visit dated, planned with date TBD, maybe, none, been there); tap a stadium, or "When?" in the list, to see every upcoming game the team plays there.
 - **Why they play**: every game has a short explanation from the scheduling formula. Tap "Why they play" on a game, or tick "Show why teams play" to open them all.
 
 ## Run it locally
@@ -48,6 +48,7 @@ data/seasons/         one JSON file per season, plus index.json
 docs/data-model.md    the data format
 scripts/validate.js   data checker (Node, no dependencies)
 scripts/build-seasons.js  builds data/seasons/ (Node, no dependencies)
+scripts/build-map.js      builds data/us-map.json (map outline + stadium positions)
 scripts/stamp-assets.js   versions the CSS/JS links in index.html
 ```
 
