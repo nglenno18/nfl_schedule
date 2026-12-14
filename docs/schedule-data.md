@@ -44,6 +44,10 @@ Run it weekly during the season for results, after the season for final standing
 
 ### Automatic updates
 
-`.github/workflows/update-data.yml` runs the commands above every 30 minutes from 14:07 to 06:37 UTC (9 AM to 1:37 AM Eastern in the fall), every day, plus once at 11:07 UTC. That covers every game window (Thursday, Sunday and Monday nights, international morning games, Saturdays, holidays) without tracking kickoffs. nflverse refreshes its data every 10-30 minutes, so a final score usually shows on the site within about an hour of the game ending; GitHub can delay scheduled runs at busy times. It can also be started by hand from the repository's Actions tab ("Update schedule data" → "Run workflow").
+`.github/workflows/update-data.yml` keeps the data current on its own:
+
+- **Scores, on game days only.** Every 30 minutes from 14:07 to 06:37 UTC (9 AM to 1:37 AM Eastern in the fall) it runs `scripts/games-pending.js`, which says whether any game in the site's data kicked off in the last 8 hours and still has no score. If none did, the run stops in seconds without downloading anything. Because it follows the real schedule, Thursday, Sunday and Monday nights, Saturdays, holidays and international morning games are all covered. nflverse refreshes every 10-30 minutes, so a final score usually shows on the site within about an hour of the game ending; GitHub can delay scheduled runs at busy times.
+- **Everything else, daily.** At 11:07 UTC it always runs in full, for date changes, flexed games, final standings and the May schedule release.
+- **By hand.** The Actions tab → "Update schedule data" → "Run workflow" always runs in full.
 
 It projects six years past the current one, so a new season appears each January. If the backtest or validation fails, nothing is committed. Otherwise any real change (not just the `updated` date) is committed to `main`, and GitHub Pages republishes the site.

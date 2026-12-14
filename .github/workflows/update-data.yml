@@ -2,23 +2,28 @@
 # data/seasons, checks it, and commits any real change to main. GitHub Pages
 # then republishes the site. Free on a public repository.
 #
-# nflverse updates games.csv every 10-30 minutes, so a final score is there
-# soon after a game ends. Rather than track every kickoff (Thursday, Sunday
-# and Monday nights, London/Germany mornings, Saturdays late in the season,
-# Thanksgiving, Black Friday, Christmas), this runs every 30 minutes through
-# every game window, every day, plus once overnight. A run with no real
-# change commits nothing, so off days and the off-season cost nothing.
+# Game days only: every 30 minutes it first asks scripts/games-pending.js
+# whether any game in the site's own data kicked off in the last 8 hours and
+# still has no score. If not (a Tuesday, the off-season, the hours before
+# kickoff), it stops right there without downloading anything. That follows
+# the real schedule, so Thursday/Sunday/Monday nights, Saturdays, Black Friday,
+# Christmas and international morning games are all covered with no list to
+# keep. nflverse updates every 10-30 minutes, so a final score usually shows
+# within about an hour of the game ending.
+#
+# Once a day it runs in full anyway, for date changes, flexed games, final
+# standings and the May schedule release.
 name: Update schedule data
 
 on:
   schedule:
-    # Every 30 minutes, 14:07-06:37 UTC (9 AM-1:37 AM Eastern in the fall).
+    # Score checks: every 30 minutes, 14:07-06:37 UTC (9 AM-1:37 AM Eastern in the fall).
     # Odd minutes avoid GitHub's busiest top-of-the-hour queue.
     - cron: "7,37 14-23 * * *"
     - cron: "7,37 0-6 * * *"
-    # Once overnight, for corrections and the May schedule release.
+    # Daily full refresh.
     - cron: "7 11 * * *"
-  workflow_dispatch: {} # "Run workflow" button on the Actions tab
+  workflow_dispatch: {} # "Run workflow" button on the Actions tab: always a full refresh
 
 permissions:
   contents: write
@@ -37,21 +42,34 @@ jobs:
         with:
           node-version: 20
 
+      - name: Any game waiting on a score?
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "${{ github.event.schedule }}" = "7 11 * * *" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"   # manual or daily run: always refresh
+          else
+            echo "run=$(node scripts/games-pending.js)" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Download nflverse data
+        if: steps.gate.outputs.run == 'yes'
         run: |
           curl -fsSL -o /tmp/games.csv     https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
           curl -fsSL -o /tmp/standings.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv
 
       - name: Rebuild seasons
+        if: steps.gate.outputs.run == 'yes'
         # Projects six years past the current one, so a new season appears each January.
         run: node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through $(( $(date -u +%Y) + 6 ))
 
       - name: Check the data
+        if: steps.gate.outputs.run == 'yes'
         run: |
           node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --check
           node scripts/validate.js
 
       - name: Commit if anything real changed
+        if: steps.gate.outputs.run == 'yes'
         run: |
           git add -A data
           # Ignore runs where only the "updated" date moved.
