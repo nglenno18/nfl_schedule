@@ -183,6 +183,7 @@ export function renderStadiumPanel(league, opts) {
         x.setAttribute("aria-checked", String(on));
       }
       mapBox.replaceWith((mapBox = drawMap()));
+      pickVs.hidden = mode !== "vs";
     });
     seg.append(b);
   }
@@ -204,6 +205,8 @@ export function renderStadiumPanel(league, opts) {
     pickVs.append(og);
   }
   pickVs.addEventListener("change", () => { if (pickVs.value) onToggleVs(pickVs.value); });
+  // Only offered in "Games vs this team" mode; picking stadiums doesn't need it.
+  pickVs.hidden = mode !== "vs";
   box.append(pickVs);
 
   // Map first, so it stays put while stadiums are tapped; the matches follow.
