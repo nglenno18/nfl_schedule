@@ -235,11 +235,13 @@ function readControls() {
 
 // ---- render ----------------------------------------------------------------
 
-async function apply(next, { push = true } = {}) {
+async function apply(next) {
   state = sanitize(next);
   syncControls();
   const hash = toHash(state);
-  if (push && location.hash !== hash) history.replaceState(null, "", hash);
+  // Always write back the cleaned-up view, so the address bar (and the next
+  // refresh) never holds a link the page had to correct.
+  if (location.hash !== hash) history.replaceState(null, "", hash);
   try { localStorage.setItem(STORE, hash); } catch { /* private mode */ }
 
   const token = ++renderToken;
@@ -273,6 +275,12 @@ function titleFor(s) {
 // ---- start -----------------------------------------------------------------
 
 async function main() {
+  // If the browser paired this script with an older cached page, the controls
+  // it needs are missing. Say so instead of failing silently.
+  if (!$("#picker-open") || !$("#through")) {
+    $("#status").textContent = "The site was just updated. Please reload the page.";
+    return;
+  }
   try {
     [league, seasonIndex] = await Promise.all([loadLeague(), loadSeasonIndex()]);
   } catch (err) {
@@ -294,7 +302,7 @@ async function main() {
     apply(readControls()).catch(showError);
   });
   $("#filters").addEventListener("submit", (e) => e.preventDefault());
-  window.addEventListener("hashchange", () => apply(fromHash(location.hash), { push: false }).catch(showError));
+  window.addEventListener("hashchange", () => apply(fromHash(location.hash)).catch(showError));
 
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch { /* private mode */ }
