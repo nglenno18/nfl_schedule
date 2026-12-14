@@ -362,35 +362,14 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.4rem 0; }
 .st-vs-select { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; min-height: 2.5rem; max-width: 100%; margin-bottom: 0.3rem; }
 
-/* which divisions the team plays this season */
-.divs-played { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; align-items: center; margin: 0.35rem 0 0.5rem; font-size: 0.88rem; }
-.divs-h { font-weight: 700; margin-right: 0.1rem; }
-.divs-item { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.6rem; }
-.divs-k { color: var(--muted); font-weight: 600; }
-
-/* divisions played: option A (table) */
-.divs-wrap { margin: 0.4rem 0 0.6rem; }
+/* which divisions the team plays this season: a row per matchup type with a
+   colour key, plus a tiny league grid of the 8 divisions */
+.divs-wrap { margin: 0.4rem 0 0.6rem; position: relative; }
 .divs-cap { margin: 0 0 0.25rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.divs-table { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.9rem; margin: 0; font-size: 0.9rem; }
-.divs-table dt { color: var(--muted); }
-.divs-table dd { margin: 0; font-weight: 600; }
-/* option B (sentence) */
-.divs-sentence { margin: 0.3rem 0 0.6rem; font-size: 0.92rem; line-height: 1.45; }
-/* option C (mini grid) */
-.divs-grid-wrap { margin: 0.4rem 0 0.6rem; max-width: 30rem; }
-.divs-grid { display: grid; grid-template-columns: 2.6rem repeat(4, 1fr); gap: 3px; font-size: 0.78rem; }
-.dg-col { text-align: center; color: var(--muted); font-weight: 600; }
-.dg-row { align-self: center; font-weight: 700; color: var(--muted); }
-.dg-cell { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 2.6rem; padding: 0.2rem; border-radius: 6px; background: var(--card); border: 1px dashed var(--line); color: var(--muted); text-align: center; line-height: 1.15; }
-.dg-k { font-weight: 700; }
-.dg-x { font-size: 0.72rem; }
-.dg-cell.t-division { background: var(--accent); color: var(--accent-fg); border: 0; }
-.dg-cell.t-conference_rotation, .dg-cell.t-interconference_rotation { background: #7aa6e0; color: #0b1a33; border: 0; }
-.dg-cell.t-conference_standings, .dg-cell.t-interconference_17th { background: var(--chip); color: var(--fg); border: 1px solid #7aa6e0; }
-/* refined A */
 .divs-row { display: flex; gap: 1rem; align-items: flex-start; }
-.divs-list2 { flex: 1; grid-template-columns: max-content 1fr; }
-.divs-list2 dt { display: flex; align-items: center; gap: 0.4rem; }
+.divs-list { flex: 1; display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 0.9rem; margin: 0; font-size: 0.9rem; }
+.divs-list dt { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); }
+.divs-list dd { margin: 0; font-weight: 600; }
 .dk { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 3px; flex: none; background: var(--card); border: 1px dashed var(--line); }
 .dk.t-division { background: var(--accent); border: 0; }
 .dk.t-conference_rotation, .dk.t-interconference_rotation { background: #7aa6e0; border: 0; }
@@ -398,8 +377,14 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .divs-mini { display: grid; grid-template-columns: auto repeat(4, 0.85rem); gap: 2px; font-size: 0.6rem; color: var(--muted); align-items: center; justify-items: center; flex: none; }
 .dm-c.dk { width: 0.85rem; height: 0.85rem; }
 @media (max-width: 520px) {
-  .divs-list2 { font-size: 0.84rem; gap: 0.2rem 0.6rem; }
+  .divs-list { font-size: 0.84rem; gap: 0.2rem 0.6rem; }
   .divs-mini { position: absolute; right: 0; top: -0.2rem; }
   .divs-cap { min-height: 2.1rem; }
-  .divs-wrap { position: relative; }
 }
+/* in the selected team's colours */
+.team-colored { --t-line: var(--t-dark); }
+@media (prefers-color-scheme: dark) { .team-colored { --t-line: var(--t-light); } }
+.team-colored .dk.t-division { background: var(--t1); box-shadow: inset 0 0 0 1px var(--t-line); }
+.team-colored .dk.t-conference_rotation, .team-colored .dk.t-interconference_rotation { background: var(--t2); box-shadow: inset 0 0 0 1px var(--t-line); }
+.team-colored .dk.t-conference_standings, .team-colored .dk.t-interconference_17th { border-color: var(--t-line); }
+.team-colored .divs-cap { color: var(--t-line); }

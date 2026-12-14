@@ -280,14 +280,6 @@ export function renderSchedule(root, summary, league, view) {
  * season (filters don't change it). Standings and 17th-game opponents show
  * the team once it's known: "NFC East (Eagles)".
  */
-const DIV_LABELS = {
-  division: "Division",
-  conference_rotation: "Same conference",
-  interconference_rotation: "Other conference",
-  conference_standings: "Standings",
-  interconference_17th: "17th game",
-};
-
 function divisionsPlayed(league, season, team, groupName = null) {
   const divOf = (id) => league.divisions.find((d) => d.teams.includes(id));
   const groups = new Map(Object.keys(MATCHUP_LABELS).map((k) => [k, new Map()]));
@@ -304,26 +296,12 @@ function divisionsPlayed(league, season, team, groupName = null) {
   const who = groupName ?? league.teamById.get(team).name;
   const nameOf = (type, { div, teams }) => (type === "division" || type.endsWith("_rotation") || !teams.size || groupName
     ? div.name : `${div.name} (${[...teams].map((id) => league.teamById.get(id).name).join(", ")})`);
-  const ui = localStorage.getItem("nfl-schedule:divui");
-  if (ui === "list2") return divsList2(league, who, groups, divOf(team), nameOf);
-  if (ui === "sentence2") return divsSentence2(who, groups, nameOf);
-  if (ui === "table") return divsTable(who, groups, nameOf);
-  if (ui === "sentence") return divsSentence(who, groups, nameOf, league.divisionById.get(divOf(team).id));
-  if (ui === "grid") return divsGrid(league, who, groups, divOf(team), nameOf);
-  const box = el("div", "divs-played");
-  box.append(el("span", "divs-h", `${who} play:`));
-  for (const [type, m] of groups) {
-    if (!m.size) continue;
-    const full = type === "division" || type.endsWith("_rotation");
-    const names = [...m.values()].map(({ div, teams }) => full || !teams.size || groupName
-      ? div.name
-      : `${div.name} (${[...teams].map((id) => league.teamById.get(id).name).join(", ")})`);
-    box.append(el("span", `divs-item m-${type}`, el("span", "divs-k", DIV_LABELS[type]), ` ${names.join(", ")}`));
-  }
+  const box = divsList(league, who, groups, nameOf);
+  if (!groupName) teamColors(box, league.teamById.get(team));
   return box;
 }
 
-const LABELS2 = {
+const DIV_LABELS = {
   division: "Intra-division ×2",
   conference_rotation: "Intra-conference",
   interconference_rotation: "Inter-conference",
@@ -331,14 +309,35 @@ const LABELS2 = {
   interconference_17th: "Inter-conf. 17th game",
 };
 
-// Refined A: list with intra/inter wording, a colour key per row, and a tiny league grid.
-function divsList2(league, who, groups, own, nameOf) {
-  const dl = el("dl", "divs-table divs-list2");
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/**
+ * Paint the key in the team's colours: primary for its division, secondary
+ * for the rotations, and outlines in whichever colour shows best on the
+ * page (darker on a light page, lighter on a dark one).
+ */
+function teamColors(box, team) {
+  const [a, b] = team.colors ?? [];
+  if (!a || !b) return;
+  const [dark, light] = luminance(a) <= luminance(b) ? [a, b] : [b, a];
+  box.classList.add("team-colored");
+  box.style.setProperty("--t1", a);
+  box.style.setProperty("--t2", b);
+  box.style.setProperty("--t-dark", dark);
+  box.style.setProperty("--t-light", light);
+}
+
+// A row per matchup type with a colour key, plus a tiny 8-division league grid.
+function divsList(league, who, groups, nameOf) {
+  const dl = el("dl", "divs-list");
   const typeOf = new Map();
   for (const [type, m] of groups) {
     if (!m.size) continue;
     for (const id of m.keys()) typeOf.set(id, type);
-    dl.append(el("dt", null, el("i", `dk t-${type}`), LABELS2[type]), el("dd", null, [...m.values()].map((v) => nameOf(type, v)).join(" · ")));
+    dl.append(el("dt", null, el("i", `dk t-${type}`), DIV_LABELS[type]), el("dd", null, [...m.values()].map((v) => nameOf(type, v)).join(" · ")));
   }
   const mini = el("div", "divs-mini");
   mini.setAttribute("aria-hidden", "true");
@@ -353,68 +352,6 @@ function divsList2(league, who, groups, own, nameOf) {
   }
   return el("div", "divs-wrap", el("p", "divs-cap", `Who the ${who} play`), el("div", "divs-row", dl, mini));
 }
-
-// Refined B: the sentence with the same wording.
-function divsSentence2(who, groups, nameOf) {
-  const get = (t) => [...groups.get(t).values()].map((v) => nameOf(t, v));
-  const and = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
-  const b = (t) => el("b", null, t);
-  const p = el("p", "divs-sentence");
-  p.append(`The ${who} play their division, the `, b(and(get("division"))), ", twice. Intra-conference: all of the ", b(and(get("conference_rotation"))),
-    ". Inter-conference: all of the ", b(and(get("interconference_rotation"))), ".");
-  if (get("conference_standings").length) p.append(" By standings: ", b(and(get("conference_standings"))), ".");
-  if (get("interconference_17th").length) p.append(" 17th game: ", b(and(get("interconference_17th"))), ".");
-  return p;
-}
-
-// Option A: a compact two-column list.
-function divsTable(who, groups, nameOf) {
-  const dl = el("dl", "divs-table");
-  for (const [type, m] of groups) {
-    if (!m.size) continue;
-    dl.append(el("dt", null, DIV_LABELS[type]), el("dd", null, [...m.values()].map((v) => nameOf(type, v)).join(" · ")));
-  }
-  return el("div", "divs-wrap", el("p", "divs-cap", `Who the ${who} play`), dl);
-}
-
-// Option B: one plain sentence.
-function divsSentence(who, groups, nameOf) {
-  const get = (t) => [...groups.get(t).values()].map((v) => nameOf(t, v));
-  const and = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
-  const p = el("p", "divs-sentence");
-  const b = (t) => el("b", null, t);
-  const parts = [`The ${who} play the `, b(and(get("division"))), " twice, every team in the ", b(and(get("conference_rotation"))), " and ", b(and(get("interconference_rotation")))];
-  if (get("conference_standings").length) parts.push(", the same-place finishers in the ", b(and(get("conference_standings"))));
-  if (get("interconference_17th").length) parts.push(", and one ", b(and(get("interconference_17th"))), " team (17th game)");
-  parts.push(".");
-  p.append(...parts);
-  return p;
-}
-
-// Option C: all 8 divisions as a mini grid, shaded by how they're played.
-function divsGrid(league, who, groups, own, nameOf) {
-  const typeOf = new Map();
-  const detail = new Map();
-  for (const [type, m] of groups) for (const [id, v] of m) { typeOf.set(id, type); detail.set(id, nameOf(type, v)); }
-  const box = el("div", "divs-grid-wrap");
-  const grid = el("div", "divs-grid");
-  grid.append(el("span", "dg-corner"));
-  for (const r of ["East", "North", "South", "West"]) grid.append(el("span", "dg-col", r));
-  for (const conf of league.conferences) {
-    grid.append(el("span", "dg-row", conf.id));
-    for (const r of ["East", "North", "South", "West"]) {
-      const d = league.divisions.find((x) => x.conference === conf.id && x.name.endsWith(r));
-      const t = typeOf.get(d.id);
-      const extra = detail.get(d.id)?.match(/\((.*)\)/)?.[1];
-      const cell = el("span", `dg-cell${t ? ` t-${t}` : ""}`, el("span", "dg-k", t ? SHORT[t] : "—"), extra ? el("span", "dg-x", extra) : null);
-      cell.title = t ? `${d.name}: ${DIV_LABELS[t]}` : `${d.name}: not played`;
-      grid.append(cell);
-    }
-  }
-  box.append(el("p", "divs-cap", `Who the ${who} play`), grid);
-  return box;
-}
-const SHORT = { division: "Division ×2", conference_rotation: "All 4", interconference_rotation: "All 4", conference_standings: "1 team", interconference_17th: "17th game" };
 
 function record(games, focus) {
   let w = 0, l = 0, t = 0;

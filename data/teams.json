@@ -114,7 +114,11 @@
         "lat": 42.7738,
         "lon": -78.787
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#00338D",
+        "#C60C30"
+      ]
     },
     {
       "id": "MIA",
@@ -128,7 +132,11 @@
         "lat": 25.958,
         "lon": -80.2389
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#008E97",
+        "#FC4C02"
+      ]
     },
     {
       "id": "NE",
@@ -142,7 +150,11 @@
         "lat": 42.0909,
         "lon": -71.2643
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#002244",
+        "#C60C30"
+      ]
     },
     {
       "id": "NYJ",
@@ -156,7 +168,11 @@
         "lat": 40.8135,
         "lon": -74.0745
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#125740",
+        "#000000"
+      ]
     },
     {
       "id": "BAL",
@@ -170,7 +186,11 @@
         "lat": 39.278,
         "lon": -76.6227
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#241773",
+        "#9E7C0C"
+      ]
     },
     {
       "id": "CIN",
@@ -184,7 +204,11 @@
         "lat": 39.0954,
         "lon": -84.516
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#FB4F14",
+        "#000000"
+      ]
     },
     {
       "id": "CLE",
@@ -198,7 +222,11 @@
         "lat": 41.5061,
         "lon": -81.6995
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#311D00",
+        "#FF3C00"
+      ]
     },
     {
       "id": "PIT",
@@ -212,7 +240,11 @@
         "lat": 40.4468,
         "lon": -80.0158
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#FFB612",
+        "#101820"
+      ]
     },
     {
       "id": "HOU",
@@ -226,7 +258,11 @@
         "lat": 29.6847,
         "lon": -95.4107
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#03202F",
+        "#A71930"
+      ]
     },
     {
       "id": "IND",
@@ -240,7 +276,11 @@
         "lat": 39.7601,
         "lon": -86.1639
       },
-      "timezone": "America/Indiana/Indianapolis"
+      "timezone": "America/Indiana/Indianapolis",
+      "colors": [
+        "#002C5F",
+        "#A2AAAD"
+      ]
     },
     {
       "id": "JAX",
@@ -254,7 +294,11 @@
         "lat": 30.3239,
         "lon": -81.6373
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#006778",
+        "#D7A22A"
+      ]
     },
     {
       "id": "TEN",
@@ -268,7 +312,11 @@
         "lat": 36.1665,
         "lon": -86.7713
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#0C2340",
+        "#4B92DB"
+      ]
     },
     {
       "id": "DEN",
@@ -282,7 +330,11 @@
         "lat": 39.7439,
         "lon": -105.0201
       },
-      "timezone": "America/Denver"
+      "timezone": "America/Denver",
+      "colors": [
+        "#FB4F14",
+        "#002244"
+      ]
     },
     {
       "id": "KC",
@@ -296,7 +348,11 @@
         "lat": 39.0489,
         "lon": -94.4839
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#E31837",
+        "#FFB81C"
+      ]
     },
     {
       "id": "LV",
@@ -310,7 +366,11 @@
         "lat": 36.0909,
         "lon": -115.1833
       },
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "colors": [
+        "#000000",
+        "#A5ACAF"
+      ]
     },
     {
       "id": "LAC",
@@ -324,7 +384,11 @@
         "lat": 33.9535,
         "lon": -118.3392
       },
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "colors": [
+        "#0080C6",
+        "#FFC20E"
+      ]
     },
     {
       "id": "DAL",
@@ -338,7 +402,11 @@
         "lat": 32.7473,
         "lon": -97.0945
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#003594",
+        "#869397"
+      ]
     },
     {
       "id": "NYG",
@@ -352,7 +420,11 @@
         "lat": 40.8135,
         "lon": -74.0745
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#0B2265",
+        "#A71930"
+      ]
     },
     {
       "id": "PHI",
@@ -366,7 +438,11 @@
         "lat": 39.9008,
         "lon": -75.1675
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#004C54",
+        "#A5ACAF"
+      ]
     },
     {
       "id": "WAS",
@@ -380,7 +456,11 @@
         "lat": 38.9077,
         "lon": -76.8645
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#5A1414",
+        "#FFB612"
+      ]
     },
     {
       "id": "CHI",
@@ -394,7 +474,11 @@
         "lat": 41.8623,
         "lon": -87.6167
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#0B162A",
+        "#C83803"
+      ]
     },
     {
       "id": "DET",
@@ -408,7 +492,11 @@
         "lat": 42.34,
         "lon": -83.0456
       },
-      "timezone": "America/Detroit"
+      "timezone": "America/Detroit",
+      "colors": [
+        "#0076B6",
+        "#B0B7BC"
+      ]
     },
     {
       "id": "GB",
@@ -422,7 +510,11 @@
         "lat": 44.5013,
         "lon": -88.0622
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#203731",
+        "#FFB612"
+      ]
     },
     {
       "id": "MIN",
@@ -436,7 +528,11 @@
         "lat": 44.9737,
         "lon": -93.2577
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#4F2683",
+        "#FFC62F"
+      ]
     },
     {
       "id": "ATL",
@@ -450,7 +546,11 @@
         "lat": 33.7554,
         "lon": -84.4008
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#A71930",
+        "#000000"
+      ]
     },
     {
       "id": "CAR",
@@ -464,7 +564,11 @@
         "lat": 35.2258,
         "lon": -80.8528
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#0085CA",
+        "#101820"
+      ]
     },
     {
       "id": "NO",
@@ -478,7 +582,11 @@
         "lat": 29.9511,
         "lon": -90.0812
       },
-      "timezone": "America/Chicago"
+      "timezone": "America/Chicago",
+      "colors": [
+        "#D3BC8D",
+        "#101820"
+      ]
     },
     {
       "id": "TB",
@@ -492,7 +600,11 @@
         "lat": 27.9759,
         "lon": -82.5033
       },
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "colors": [
+        "#D50A0A",
+        "#34302B"
+      ]
     },
     {
       "id": "ARI",
@@ -506,7 +618,11 @@
         "lat": 33.5276,
         "lon": -112.2626
       },
-      "timezone": "America/Phoenix"
+      "timezone": "America/Phoenix",
+      "colors": [
+        "#97233F",
+        "#FFB612"
+      ]
     },
     {
       "id": "LAR",
@@ -520,7 +636,11 @@
         "lat": 33.9535,
         "lon": -118.3392
       },
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "colors": [
+        "#003594",
+        "#FFA300"
+      ]
     },
     {
       "id": "SF",
@@ -534,7 +654,11 @@
         "lat": 37.403,
         "lon": -121.97
       },
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "colors": [
+        "#AA0000",
+        "#B3995D"
+      ]
     },
     {
       "id": "SEA",
@@ -548,7 +672,11 @@
         "lat": 47.5952,
         "lon": -122.3316
       },
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "colors": [
+        "#002244",
+        "#69BE28"
+      ]
     }
   ]
 }
