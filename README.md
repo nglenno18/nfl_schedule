@@ -46,7 +46,16 @@ data/seasons/         one JSON file per season, plus index.json
 docs/data-model.md    the data format
 scripts/validate.js   data checker (Node, no dependencies)
 scripts/build-seasons.js  builds data/seasons/ (Node, no dependencies)
+scripts/stamp-assets.js   versions the CSS/JS links in index.html
 ```
+
+## After changing CSS or JS
+
+```
+node scripts/stamp-assets.js
+```
+
+This writes a short content hash for every file in `css/` and `js/` into `index.html` (and an import map for the JS modules), so browsers always load a matching set of files after an update instead of mixing cached old ones with new ones. `--check` reports whether the stamps are current.
 
 ## Hosting
 

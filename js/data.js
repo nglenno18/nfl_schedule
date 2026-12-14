@@ -4,7 +4,9 @@
 const DATA = new URL("../data/", import.meta.url);
 
 async function getJson(rel) {
-  const res = await fetch(new URL(rel, DATA));
+  // "no-cache" still uses the browser cache, but checks with the server first,
+  // so a schedule update shows up on the next load instead of up to 10 minutes later.
+  const res = await fetch(new URL(rel, DATA), { cache: "no-cache" });
   if (!res.ok) throw new Error(`Could not load ${rel} (${res.status})`);
   return res.json();
 }
