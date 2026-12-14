@@ -91,7 +91,7 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip }) {
   const meta = el("div", "meta");
   const w = showWhen ? whenText(g) : null;
   if (w) meta.append(el("span", "when", w));
-  else if (showWhen && isDecided(g.week)) meta.append(el("span", "when tbd", "Date TBD"));
+  else if (showWhen) meta.append(el("span", "when tbd", isDecided(g.week) ? "Date TBD" : "Week and date TBD"));
   if (isDecided(g.network)) meta.append(el("span", null, g.network));
   if (isDecided(g.venue)) {
     const v = g.venue;
@@ -167,22 +167,19 @@ function upNextWeek(season, games) {
 const MATCHUP_ORDER = Object.keys(MATCHUP_LABELS);
 const byMatchup = (a, b) => MATCHUP_ORDER.indexOf(a.matchup) - MATCHUP_ORDER.indexOf(b.matchup) || a.id.localeCompare(b.id);
 
-/** A projected season has no weeks: list opponents, grouped. */
+/**
+ * A projected season has no weeks, so its list is grouped by the formula's
+ * game types (the same groups as the timeline's columns), home games first.
+ */
 function projectedSeason(league, season, games, opts) {
   const frag = el("div", "weeks projected");
-  if (opts.focus) {
-    const home = games.filter((g) => g.home === opts.focus).sort(byMatchup);
-    const away = games.filter((g) => g.away === opts.focus).sort(byMatchup);
-    frag.append(groupSection(league, `Home (${home.length})`, home, opts));
-    frag.append(groupSection(league, `Away (${away.length})`, away, opts));
-  } else {
-    for (const m of MATCHUP_ORDER) {
-      const list = games.filter((g) => g.matchup === m);
-      if (list.length) frag.append(groupSection(league, `${MATCHUP_LABELS[m]} games (${list.length})`, list, { ...opts, hideChip: true }));
-    }
-    const other = games.filter((g) => !MATCHUP_ORDER.includes(g.matchup));
-    if (other.length) frag.append(groupSection(league, "Other games", other, opts));
+  const homeFirst = (a, b) => (opts.focus ? (b.home === opts.focus) - (a.home === opts.focus) : 0) || byMatchup(a, b);
+  for (const m of MATCHUP_ORDER) {
+    const list = games.filter((g) => g.matchup === m).sort(homeFirst);
+    if (list.length) frag.append(groupSection(league, `${MATCHUP_LABELS[m]} (${list.length})`, list, { ...opts, hideChip: true }));
   }
+  const other = games.filter((g) => !MATCHUP_ORDER.includes(g.matchup));
+  if (other.length) frag.append(groupSection(league, "Other games", other, opts));
   return frag;
 }
 
@@ -190,13 +187,20 @@ function groupSection(league, title, games, opts) {
   const sec = el("section", "week");
   sec.append(el("h3", null, title));
   const list = el("div", "games");
-  for (const g of games) list.append(gameCard(league, g, { ...opts, showWhen: false }));
+  for (const g of games) list.append(gameCard(league, g, { ...opts, showWhen: true }));
   sec.append(list);
   return sec;
 }
 
 const STATUS_NOTE = {
   projected: "Projected from the NFL's scheduling formula: opponents and home/away only. Dates and times arrive when the NFL releases the schedule, usually in May.",
+  announced: "Official schedule.",
+  in_progress: "Official schedule, with scores so far.",
+  final: "Final scores.",
+};
+
+const SHORT_NOTE = {
+  projected: "Projected: opponents and home/away only.",
   announced: "Official schedule.",
   in_progress: "Official schedule, with scores so far.",
   final: "Final scores.",
@@ -211,13 +215,13 @@ export function renderSchedule(root, summary, league, view) {
   summary.replaceChildren();
   const multi = view.seasons.length > 1;
 
-  for (const season of view.seasons) {
+  view.seasons.forEach((season, i) => {
     const games = view.games.filter((g) => g.season === season.season);
     const opts = { focus: view.focus, explain: view.explain, teamIds: view.teamIds };
 
     const head = el("div", "season-head");
     if (multi) head.append(el("h2", null, `${season.season} season`));
-    const note = el("p", "muted note", STATUS_NOTE[season.status] ?? "");
+    const note = el("p", "muted note", (multi && i > 0 ? SHORT_NOTE : STATUS_NOTE)[season.status] ?? "");
     if (isAnnounced(season.status) && games.some((g) => isDecided(g.kickoff))) {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       note.append(` Times are in your time zone (${tz.replace(/_/g, " ")}).`);
@@ -238,20 +242,21 @@ export function renderSchedule(root, summary, league, view) {
 
     if (!games.length) {
       root.append(el("p", "muted", "No games in this view."));
-      continue;
+      return;
     }
     if (view.mode === "timeline") {
       root.append(renderTimeline(league, season, games, {
         ...opts,
         nextWeek: next,
+        legend: i === 0,
         card: (g, team) => gameCard(league, g, { focus: team, explain: view.explain, showWhen: true }),
       }));
-      continue;
+      return;
     }
     root.append(isAnnounced(season.status) && games.some((g) => isDecided(g.week))
       ? announcedSeason(league, season, games, opts)
       : projectedSeason(league, season, games, opts));
-  }
+  });
 }
 
 function record(games, focus) {

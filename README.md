@@ -8,9 +8,9 @@ A free, static website that shows the NFL schedule for any team, division, confe
 
 ## Using it
 
-- **Season**: one year at a time. Real seasons show weeks, dates, kickoff times (in your time zone) and scores; projected seasons show opponents and home/away only.
-- **Show**: All, Conference, Division or Team. The choice is kept in the URL, so a view can be bookmarked or shared, and the last view is remembered.
-- **View**: Timeline (default) is a grid with one row per team and one column per week: home games shaded, away games marked @, wins and losses colored, byes hatched, and the upcoming week highlighted. Tap a game for its details. List shows the same games week by week as cards. Projected seasons have no weeks yet, so their timeline lists each team's home and away opponents.
+- **Season** and **Years**: pick a starting season, then "Just this season" or "Through 20xx" to stack the following seasons one after another and scroll through them.
+- **Teams**: open the picker to choose any mix of teams, divisions and conferences (search by name or abbreviation; tap a division for all four teams). Selected items show as chips you can remove. Nothing selected means all 32 teams. The choice is kept in the URL (`#season=2026-2030&teams=AFC-W,CHI`), so a view can be bookmarked or shared, and the last view is remembered.
+- **View**: Timeline (default) is a grid with one row per team. Official seasons have one column per week: home games shaded, away games marked @, wins and losses colored, byes hatched, and the upcoming week highlighted. Projected seasons use the same grid, but because weeks aren't set yet the columns are the formula's game types (division, conference rotation, other conference, standings, 17th game), home games first. Tap a game for its details. List shows the same games as cards.
 - **Why they play**: every game has a short explanation from the scheduling formula. Tap "Why they play" on a game, or tick "Show why teams play" to open them all.
 
 ## Run it locally
@@ -40,7 +40,7 @@ css/style.css         styles
 js/data.js            loads teams and seasons, filter helpers
 js/app.js             filters, state and URL (#season=2026&team=KC)
 js/view.js            renders the season (list view, game cards)
-js/timeline.js        timeline grid: teams x weeks
+js/timeline.js        timeline grid: teams x weeks (or x game type for projected seasons)
 data/teams.json       32 teams, divisions, conferences
 data/seasons/         one JSON file per season, plus index.json
 docs/data-model.md    the data format
