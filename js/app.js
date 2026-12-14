@@ -70,6 +70,7 @@ function fitEgg() {
   egg.style.fontSize = `${Math.min(88, Math.floor((100 * room) / egg.scrollWidth))}px`;
 }
 addEventListener("resize", () => fitEgg());
+document.fonts?.load('3rem "Anton Bears"', "BEARS STILL SUCK").then(() => fitEgg()).catch(() => {});
 
 /** A little cheesehead wedge, drawn here (no logos). */
 function cheesehead() {
