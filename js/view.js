@@ -305,6 +305,8 @@ function divisionsPlayed(league, season, team, groupName = null) {
   const nameOf = (type, { div, teams }) => (type === "division" || type.endsWith("_rotation") || !teams.size || groupName
     ? div.name : `${div.name} (${[...teams].map((id) => league.teamById.get(id).name).join(", ")})`);
   const ui = localStorage.getItem("nfl-schedule:divui");
+  if (ui === "list2") return divsList2(league, who, groups, divOf(team), nameOf);
+  if (ui === "sentence2") return divsSentence2(who, groups, nameOf);
   if (ui === "table") return divsTable(who, groups, nameOf);
   if (ui === "sentence") return divsSentence(who, groups, nameOf, league.divisionById.get(divOf(team).id));
   if (ui === "grid") return divsGrid(league, who, groups, divOf(team), nameOf);
@@ -319,6 +321,50 @@ function divisionsPlayed(league, season, team, groupName = null) {
     box.append(el("span", `divs-item m-${type}`, el("span", "divs-k", DIV_LABELS[type]), ` ${names.join(", ")}`));
   }
   return box;
+}
+
+const LABELS2 = {
+  division: "Intra-division ×2",
+  conference_rotation: "Intra-conference",
+  interconference_rotation: "Inter-conference",
+  conference_standings: "Intra-conf. standings",
+  interconference_17th: "Inter-conf. 17th game",
+};
+
+// Refined A: list with intra/inter wording, a colour key per row, and a tiny league grid.
+function divsList2(league, who, groups, own, nameOf) {
+  const dl = el("dl", "divs-table divs-list2");
+  const typeOf = new Map();
+  for (const [type, m] of groups) {
+    if (!m.size) continue;
+    for (const id of m.keys()) typeOf.set(id, type);
+    dl.append(el("dt", null, el("i", `dk t-${type}`), LABELS2[type]), el("dd", null, [...m.values()].map((v) => nameOf(type, v)).join(" · ")));
+  }
+  const mini = el("div", "divs-mini");
+  mini.setAttribute("aria-hidden", "true");
+  mini.append(el("span"));
+  for (const r of ["E", "N", "S", "W"]) mini.append(el("span", "dm-h", r));
+  for (const conf of league.conferences) {
+    mini.append(el("span", "dm-h", conf.id));
+    for (const r of ["East", "North", "South", "West"]) {
+      const d = league.divisions.find((x) => x.conference === conf.id && x.name.endsWith(r));
+      mini.append(el("span", `dm-c dk${typeOf.has(d.id) ? ` t-${typeOf.get(d.id)}` : ""}`));
+    }
+  }
+  return el("div", "divs-wrap", el("p", "divs-cap", `Who the ${who} play`), el("div", "divs-row", dl, mini));
+}
+
+// Refined B: the sentence with the same wording.
+function divsSentence2(who, groups, nameOf) {
+  const get = (t) => [...groups.get(t).values()].map((v) => nameOf(t, v));
+  const and = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}` : xs[0] ?? "");
+  const b = (t) => el("b", null, t);
+  const p = el("p", "divs-sentence");
+  p.append(`The ${who} play their division, the `, b(and(get("division"))), ", twice. Intra-conference: all of the ", b(and(get("conference_rotation"))),
+    ". Inter-conference: all of the ", b(and(get("interconference_rotation"))), ".");
+  if (get("conference_standings").length) p.append(" By standings: ", b(and(get("conference_standings"))), ".");
+  if (get("interconference_17th").length) p.append(" 17th game: ", b(and(get("interconference_17th"))), ".");
+  return p;
 }
 
 // Option A: a compact two-column list.
