@@ -146,6 +146,38 @@ const VENUES = {
   "2026-MIN-SF": ["Estadio Banorte", "Mexico City", "MX", "America/Mexico_City"],
 };
 
+// ---------- plain-English reason for each game ----------
+
+const divName = (d) => league.divisions.find((x) => x.id === d).name;
+const sideDiv = (side) => (typeof side === "string" ? divOf(side) : side.division);
+const ORDINAL = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th" };
+
+/** Why these two teams meet this season, from the scheduling formula. prevFinishes: last season's places, if known. */
+function explain(g, season, prevFinishes) {
+  const a = sideDiv(g.away), h = sideDiv(g.home);
+  const place = [g.away, g.home].map((t) => typeof t === "string" && prevFinishes && prevFinishes[t]).find(Boolean);
+  const known = typeof g.away === "string" ? g.away : g.home;
+  const slotSide = typeof g.away === "string" ? g.home : g.away;
+  const pending = typeof slotSide !== "string" &&
+    `the ${teamById.get(known).name} play whichever ${divName(slotSide.division)} team finishes in the same place in its division as they do in ${season - 1}.`;
+  const resolved = place &&
+    `${divName(a)} and ${divName(h)} teams that finished in the same place the season before: both finished ${ORDINAL[place]} in ${season - 1}.`;
+  switch (g.matchup) {
+    case "division":
+      return `Division game: ${divName(h)} rivals play each other twice every season, once at each stadium.`;
+    case "conference_rotation":
+      return `Conference rotation: every ${divName(h)} team plays every ${divName(a)} team this season. Same-conference divisions meet this way once every 3 years.`;
+    case "interconference_rotation":
+      return `Cross-conference rotation: every ${divName(h)} team plays every ${divName(a)} team this season. Each AFC division meets each NFC division this way once every 4 years.`;
+    case "conference_standings":
+      return `Standings game: ${pending || resolved || `${divName(a)} and ${divName(h)} teams that finished in the same place the season before.`}`;
+    case "interconference_17th":
+      return `17th game: ${pending || resolved || `${divName(a)} and ${divName(h)} teams that finished in the same place the season before.`}`;
+    default:
+      return undefined;
+  }
+}
+
 // ---------- real seasons from nflverse ----------
 
 function classify(games) {
@@ -164,7 +196,7 @@ function classify(games) {
   }
 }
 
-function importSeason(season, rows, finishes, updated, needVenues) {
+function importSeason(season, rows, finishes, updated, needVenues, prevFinishes) {
   const reg = rows.filter((r) => +r.season === season && r.game_type === "REG");
   if (!reg.length) return null;
   const played = (r) => r.home_score !== "" && r.away_score !== "";
@@ -193,9 +225,10 @@ function importSeason(season, rows, finishes, updated, needVenues) {
     return g;
   });
   classify(games);
-  // Key order: id, type, away, home, matchup, week, date, kickoff, venue, result
-  const ordered = games.map(({ id, type, away, home, matchup, week, date, kickoff, venue, result }) =>
-    JSON.parse(JSON.stringify({ id, type, away, home, matchup, week, date, kickoff, venue, result })));
+  for (const g of games) g.explanation = explain(g, season, prevFinishes);
+  // Key order: id, type, away, home, matchup, explanation, week, date, kickoff, venue, result
+  const ordered = games.map(({ id, type, away, home, matchup, explanation, week, date, kickoff, venue, result }) =>
+    JSON.parse(JSON.stringify({ id, type, away, home, matchup, explanation, week, date, kickoff, venue, result })));
   ordered.sort((a, b) => a.week - b.week || (a.kickoff || "~").localeCompare(b.kickoff || "~") || a.id.localeCompare(b.id));
 
   const weeks = Math.max(...ordered.map((g) => g.week));
@@ -340,6 +373,7 @@ function project(year, real, finishes, updated) {
   const homeConf = seventeenthHomeConf(year);
   for (const d of divisions.filter((x) => divConf(x) === homeConf)) standingsGame(d, f17.inter.get(d), "interconference_17th");
 
+  for (const g of games) g.explanation = explain(g, year, finishes);
   games.sort((a, b) => a.id.localeCompare(b.id));
   const sources = [FORMULA, { ...NFLVERSE, name: `${NFLVERSE.name} (seed seasons ${[...new Set([y3, y4, y17])].sort().join(", ")})` }];
   if (year >= 2029) sources.push(FLIP_17TH);
@@ -364,7 +398,7 @@ function main() {
   if (rows) {
     const years = [...new Set(rows.filter((r) => r.game_type === "REG").map((r) => +r.season))].filter((y) => y >= (o.check ? 2018 : from));
     for (const y of years) {
-      const s = importSeason(y, rows, readFinishes(standRows, y), updated, y >= from);
+      const s = importSeason(y, rows, readFinishes(standRows, y), updated, y >= from, readFinishes(standRows, y - 1));
       if (s) real.set(y, s);
     }
   } else {

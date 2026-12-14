@@ -79,6 +79,7 @@ The year is the season's start year: the 2027 season starts in September 2027 an
 | `type` | `REG` now; `PRE` and `POST` are reserved for later | always |
 | `away`, `home` | Team id, **or an opponent slot** (below) | always |
 | `matchup` | Why these teams meet (below) | when known |
+| `explanation` | Plain-English reason the teams meet, from the formula, e.g. "Standings game: AFC East and AFC South teams that finished in the same place the season before: both finished 2nd in 2025." Optional; the UI can show it on demand | when known |
 | `week` | Regular-season week number | announced |
 | `date` | Local date at the venue, `YYYY-MM-DD` | announced |
 | `kickoff` | ISO 8601 with UTC offset, e.g. `2027-09-12T13:00:00-04:00` | when the time is set |

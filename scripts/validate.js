@@ -102,6 +102,7 @@ function checkSeason(file, isSample = false) {
     if (home && away && home === away) fail(where, "team plays itself");
     if (!home && !away) fail(where, "at least one side must be a known team");
     if (g.matchup != null && !MATCHUPS.includes(g.matchup)) fail(where, `unknown matchup ${g.matchup}`);
+    if (g.explanation != null && typeof g.explanation !== "string") fail(where, "explanation must be text");
     if (g.week != null && !(Number.isInteger(g.week) && g.week > 0)) fail(where, "week must be a positive number");
     if (g.date != null && !isDate(g.date)) fail(where, "date must be YYYY-MM-DD");
     if (g.kickoff != null && !isKickoff(g.kickoff)) fail(where, "kickoff must be ISO 8601 with an offset");

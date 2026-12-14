@@ -22,7 +22,8 @@
         "finish": "same"
       },
       "home": "DEN",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Broncos play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-E-same-KC",
@@ -32,7 +33,8 @@
         "finish": "same"
       },
       "home": "KC",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Chiefs play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-E-same-LAC",
@@ -42,7 +44,8 @@
         "finish": "same"
       },
       "home": "LAC",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Chargers play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-E-same-LV",
@@ -52,7 +55,8 @@
         "finish": "same"
       },
       "home": "LV",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Raiders play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-N-same-BUF",
@@ -62,7 +66,8 @@
         "finish": "same"
       },
       "home": "BUF",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Bills play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-N-same-MIA",
@@ -72,7 +77,8 @@
         "finish": "same"
       },
       "home": "MIA",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Dolphins play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-N-same-NE",
@@ -82,7 +88,8 @@
         "finish": "same"
       },
       "home": "NE",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Patriots play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-N-same-NYJ",
@@ -92,7 +99,8 @@
         "finish": "same"
       },
       "home": "NYJ",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Jets play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-S-same-BAL",
@@ -102,7 +110,8 @@
         "finish": "same"
       },
       "home": "BAL",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Ravens play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-S-same-CIN",
@@ -112,7 +121,8 @@
         "finish": "same"
       },
       "home": "CIN",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Bengals play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-S-same-CLE",
@@ -122,7 +132,8 @@
         "finish": "same"
       },
       "home": "CLE",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Browns play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-S-same-PIT",
@@ -132,7 +143,8 @@
         "finish": "same"
       },
       "home": "PIT",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Steelers play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-W-same-HOU",
@@ -142,7 +154,8 @@
         "finish": "same"
       },
       "home": "HOU",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Texans play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-W-same-IND",
@@ -152,7 +165,8 @@
         "finish": "same"
       },
       "home": "IND",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Colts play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-W-same-JAX",
@@ -162,7 +176,8 @@
         "finish": "same"
       },
       "home": "JAX",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Jaguars play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-AFC-W-same-TEN",
@@ -172,7 +187,8 @@
         "finish": "same"
       },
       "home": "TEN",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Titans play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-ARI-AFC-S-same",
@@ -182,42 +198,48 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Cardinals play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-ARI-BAL",
       "type": "REG",
       "away": "ARI",
       "home": "BAL",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-ARI-CHI",
       "type": "REG",
       "away": "ARI",
       "home": "CHI",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-ARI-CIN",
       "type": "REG",
       "away": "ARI",
       "home": "CIN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-ARI-DET",
       "type": "REG",
       "away": "ARI",
       "home": "DET",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-ARI-LAR",
       "type": "REG",
       "away": "ARI",
       "home": "LAR",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-ARI-NFC-E-same",
@@ -227,21 +249,24 @@
         "division": "NFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Cardinals play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-ARI-SEA",
       "type": "REG",
       "away": "ARI",
       "home": "SEA",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-ARI-SF",
       "type": "REG",
       "away": "ARI",
       "home": "SF",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-ATL-AFC-E-same",
@@ -251,35 +276,40 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Falcons play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-ATL-CAR",
       "type": "REG",
       "away": "ATL",
       "home": "CAR",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-ATL-DAL",
       "type": "REG",
       "away": "ATL",
       "home": "DAL",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-ATL-HOU",
       "type": "REG",
       "away": "ATL",
       "home": "HOU",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-ATL-IND",
       "type": "REG",
       "away": "ATL",
       "home": "IND",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-ATL-NFC-W-same",
@@ -289,28 +319,32 @@
         "division": "NFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Falcons play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-ATL-NO",
       "type": "REG",
       "away": "ATL",
       "home": "NO",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-ATL-NYG",
       "type": "REG",
       "away": "ATL",
       "home": "NYG",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-ATL-TB",
       "type": "REG",
       "away": "ATL",
       "home": "TB",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-BAL-AFC-E-same",
@@ -320,56 +354,64 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Ravens play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-BAL-CIN",
       "type": "REG",
       "away": "BAL",
       "home": "CIN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-BAL-CLE",
       "type": "REG",
       "away": "BAL",
       "home": "CLE",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-BAL-DEN",
       "type": "REG",
       "away": "BAL",
       "home": "DEN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-BAL-LAR",
       "type": "REG",
       "away": "BAL",
       "home": "LAR",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-BAL-LV",
       "type": "REG",
       "away": "BAL",
       "home": "LV",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-BAL-PIT",
       "type": "REG",
       "away": "BAL",
       "home": "PIT",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-BAL-SEA",
       "type": "REG",
       "away": "BAL",
       "home": "SEA",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-BUF-AFC-W-same",
@@ -379,56 +421,64 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Bills play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-BUF-DAL",
       "type": "REG",
       "away": "BUF",
       "home": "DAL",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-BUF-JAX",
       "type": "REG",
       "away": "BUF",
       "home": "JAX",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-BUF-MIA",
       "type": "REG",
       "away": "BUF",
       "home": "MIA",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-BUF-NE",
       "type": "REG",
       "away": "BUF",
       "home": "NE",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-BUF-NYG",
       "type": "REG",
       "away": "BUF",
       "home": "NYG",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-BUF-NYJ",
       "type": "REG",
       "away": "BUF",
       "home": "NYJ",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-BUF-TEN",
       "type": "REG",
       "away": "BUF",
       "home": "TEN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CAR-AFC-E-same",
@@ -438,35 +488,40 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Panthers play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-CAR-ATL",
       "type": "REG",
       "away": "CAR",
       "home": "ATL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CAR-DAL",
       "type": "REG",
       "away": "CAR",
       "home": "DAL",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CAR-HOU",
       "type": "REG",
       "away": "CAR",
       "home": "HOU",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-CAR-IND",
       "type": "REG",
       "away": "CAR",
       "home": "IND",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-CAR-NFC-W-same",
@@ -476,28 +531,32 @@
         "division": "NFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Panthers play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-CAR-NO",
       "type": "REG",
       "away": "CAR",
       "home": "NO",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CAR-NYG",
       "type": "REG",
       "away": "CAR",
       "home": "NYG",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CAR-TB",
       "type": "REG",
       "away": "CAR",
       "home": "TB",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CHI-AFC-N-same",
@@ -507,49 +566,56 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Bears play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-CHI-DEN",
       "type": "REG",
       "away": "CHI",
       "home": "DEN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-CHI-DET",
       "type": "REG",
       "away": "CHI",
       "home": "DET",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CHI-GB",
       "type": "REG",
       "away": "CHI",
       "home": "GB",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CHI-LAR",
       "type": "REG",
       "away": "CHI",
       "home": "LAR",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CHI-LV",
       "type": "REG",
       "away": "CHI",
       "home": "LV",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-CHI-MIN",
       "type": "REG",
       "away": "CHI",
       "home": "MIN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CHI-NFC-S-same",
@@ -559,14 +625,16 @@
         "division": "NFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Bears play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-CHI-SEA",
       "type": "REG",
       "away": "CHI",
       "home": "SEA",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CIN-AFC-E-same",
@@ -576,56 +644,64 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Bengals play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-CIN-BAL",
       "type": "REG",
       "away": "CIN",
       "home": "BAL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CIN-CLE",
       "type": "REG",
       "away": "CIN",
       "home": "CLE",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CIN-DEN",
       "type": "REG",
       "away": "CIN",
       "home": "DEN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CIN-LAR",
       "type": "REG",
       "away": "CIN",
       "home": "LAR",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-CIN-LV",
       "type": "REG",
       "away": "CIN",
       "home": "LV",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CIN-PIT",
       "type": "REG",
       "away": "CIN",
       "home": "PIT",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CIN-SEA",
       "type": "REG",
       "away": "CIN",
       "home": "SEA",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-CLE-AFC-E-same",
@@ -635,56 +711,64 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Browns play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-CLE-ARI",
       "type": "REG",
       "away": "CLE",
       "home": "ARI",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-CLE-BAL",
       "type": "REG",
       "away": "CLE",
       "home": "BAL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CLE-CIN",
       "type": "REG",
       "away": "CLE",
       "home": "CIN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CLE-KC",
       "type": "REG",
       "away": "CLE",
       "home": "KC",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CLE-LAC",
       "type": "REG",
       "away": "CLE",
       "home": "LAC",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-CLE-PIT",
       "type": "REG",
       "away": "CLE",
       "home": "PIT",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-CLE-SF",
       "type": "REG",
       "away": "CLE",
       "home": "SF",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-DAL-AFC-W-same",
@@ -694,14 +778,16 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Cowboys play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-DAL-NE",
       "type": "REG",
       "away": "DAL",
       "home": "NE",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-DAL-NFC-N-same",
@@ -711,49 +797,56 @@
         "division": "NFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Cowboys play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-DAL-NO",
       "type": "REG",
       "away": "DAL",
       "home": "NO",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-DAL-NYG",
       "type": "REG",
       "away": "DAL",
       "home": "NYG",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DAL-NYJ",
       "type": "REG",
       "away": "DAL",
       "home": "NYJ",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-DAL-PHI",
       "type": "REG",
       "away": "DAL",
       "home": "PHI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DAL-TB",
       "type": "REG",
       "away": "DAL",
       "home": "TB",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-DAL-WAS",
       "type": "REG",
       "away": "DAL",
       "home": "WAS",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DEN-AFC-S-same",
@@ -763,56 +856,64 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Broncos play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-DEN-CLE",
       "type": "REG",
       "away": "DEN",
       "home": "CLE",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-DEN-GB",
       "type": "REG",
       "away": "DEN",
       "home": "GB",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-DEN-KC",
       "type": "REG",
       "away": "DEN",
       "home": "KC",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DEN-LAC",
       "type": "REG",
       "away": "DEN",
       "home": "LAC",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DEN-LV",
       "type": "REG",
       "away": "DEN",
       "home": "LV",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DEN-MIN",
       "type": "REG",
       "away": "DEN",
       "home": "MIN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-DEN-PIT",
       "type": "REG",
       "away": "DEN",
       "home": "PIT",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-DET-AFC-N-same",
@@ -822,49 +923,56 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Lions play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-DET-CHI",
       "type": "REG",
       "away": "DET",
       "home": "CHI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DET-DEN",
       "type": "REG",
       "away": "DET",
       "home": "DEN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-DET-GB",
       "type": "REG",
       "away": "DET",
       "home": "GB",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DET-LAR",
       "type": "REG",
       "away": "DET",
       "home": "LAR",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-DET-LV",
       "type": "REG",
       "away": "DET",
       "home": "LV",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-DET-MIN",
       "type": "REG",
       "away": "DET",
       "home": "MIN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-DET-NFC-S-same",
@@ -874,14 +982,16 @@
         "division": "NFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Lions play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-DET-SEA",
       "type": "REG",
       "away": "DET",
       "home": "SEA",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-GB-AFC-N-same",
@@ -891,49 +1001,56 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Packers play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-GB-ARI",
       "type": "REG",
       "away": "GB",
       "home": "ARI",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-GB-CHI",
       "type": "REG",
       "away": "GB",
       "home": "CHI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-GB-DET",
       "type": "REG",
       "away": "GB",
       "home": "DET",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-GB-KC",
       "type": "REG",
       "away": "GB",
       "home": "KC",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-GB-LAC",
       "type": "REG",
       "away": "GB",
       "home": "LAC",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-GB-MIN",
       "type": "REG",
       "away": "GB",
       "home": "MIN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-GB-NFC-S-same",
@@ -943,14 +1060,16 @@
         "division": "NFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Packers play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-GB-SF",
       "type": "REG",
       "away": "GB",
       "home": "SF",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-HOU-AFC-N-same",
@@ -960,56 +1079,64 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Texans play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-HOU-BUF",
       "type": "REG",
       "away": "HOU",
       "home": "BUF",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-HOU-IND",
       "type": "REG",
       "away": "HOU",
       "home": "IND",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-HOU-JAX",
       "type": "REG",
       "away": "HOU",
       "home": "JAX",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-HOU-MIA",
       "type": "REG",
       "away": "HOU",
       "home": "MIA",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-HOU-NO",
       "type": "REG",
       "away": "HOU",
       "home": "NO",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-HOU-TB",
       "type": "REG",
       "away": "HOU",
       "home": "TB",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-HOU-TEN",
       "type": "REG",
       "away": "HOU",
       "home": "TEN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-IND-AFC-N-same",
@@ -1019,56 +1146,64 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Colts play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-IND-BUF",
       "type": "REG",
       "away": "IND",
       "home": "BUF",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-IND-HOU",
       "type": "REG",
       "away": "IND",
       "home": "HOU",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-IND-JAX",
       "type": "REG",
       "away": "IND",
       "home": "JAX",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-IND-MIA",
       "type": "REG",
       "away": "IND",
       "home": "MIA",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-IND-NO",
       "type": "REG",
       "away": "IND",
       "home": "NO",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-IND-TB",
       "type": "REG",
       "away": "IND",
       "home": "TB",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-IND-TEN",
       "type": "REG",
       "away": "IND",
       "home": "TEN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-JAX-AFC-N-same",
@@ -1078,56 +1213,64 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Jaguars play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-JAX-ATL",
       "type": "REG",
       "away": "JAX",
       "home": "ATL",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-JAX-CAR",
       "type": "REG",
       "away": "JAX",
       "home": "CAR",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-JAX-HOU",
       "type": "REG",
       "away": "JAX",
       "home": "HOU",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-JAX-IND",
       "type": "REG",
       "away": "JAX",
       "home": "IND",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-JAX-NE",
       "type": "REG",
       "away": "JAX",
       "home": "NE",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-JAX-NYJ",
       "type": "REG",
       "away": "JAX",
       "home": "NYJ",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-JAX-TEN",
       "type": "REG",
       "away": "JAX",
       "home": "TEN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-KC-AFC-S-same",
@@ -1137,56 +1280,64 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Chiefs play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-KC-BAL",
       "type": "REG",
       "away": "KC",
       "home": "BAL",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-KC-CHI",
       "type": "REG",
       "away": "KC",
       "home": "CHI",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-KC-CIN",
       "type": "REG",
       "away": "KC",
       "home": "CIN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-KC-DEN",
       "type": "REG",
       "away": "KC",
       "home": "DEN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-KC-DET",
       "type": "REG",
       "away": "KC",
       "home": "DET",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-KC-LAC",
       "type": "REG",
       "away": "KC",
       "home": "LAC",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-KC-LV",
       "type": "REG",
       "away": "KC",
       "home": "LV",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LAC-AFC-S-same",
@@ -1196,56 +1347,64 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Chargers play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-LAC-BAL",
       "type": "REG",
       "away": "LAC",
       "home": "BAL",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-LAC-CHI",
       "type": "REG",
       "away": "LAC",
       "home": "CHI",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-LAC-CIN",
       "type": "REG",
       "away": "LAC",
       "home": "CIN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-LAC-DEN",
       "type": "REG",
       "away": "LAC",
       "home": "DEN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LAC-DET",
       "type": "REG",
       "away": "LAC",
       "home": "DET",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-LAC-KC",
       "type": "REG",
       "away": "LAC",
       "home": "KC",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LAC-LV",
       "type": "REG",
       "away": "LAC",
       "home": "LV",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LAR-AFC-S-same",
@@ -1255,35 +1414,40 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Rams play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-LAR-ARI",
       "type": "REG",
       "away": "LAR",
       "home": "ARI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LAR-CLE",
       "type": "REG",
       "away": "LAR",
       "home": "CLE",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-LAR-GB",
       "type": "REG",
       "away": "LAR",
       "home": "GB",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-LAR-MIN",
       "type": "REG",
       "away": "LAR",
       "home": "MIN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-LAR-NFC-E-same",
@@ -1293,28 +1457,32 @@
         "division": "NFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Rams play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-LAR-PIT",
       "type": "REG",
       "away": "LAR",
       "home": "PIT",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-LAR-SEA",
       "type": "REG",
       "away": "LAR",
       "home": "SEA",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LAR-SF",
       "type": "REG",
       "away": "LAR",
       "home": "SF",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LV-AFC-S-same",
@@ -1324,56 +1492,64 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Raiders play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-LV-CLE",
       "type": "REG",
       "away": "LV",
       "home": "CLE",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-LV-DEN",
       "type": "REG",
       "away": "LV",
       "home": "DEN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LV-GB",
       "type": "REG",
       "away": "LV",
       "home": "GB",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-LV-KC",
       "type": "REG",
       "away": "LV",
       "home": "KC",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LV-LAC",
       "type": "REG",
       "away": "LV",
       "home": "LAC",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-LV-MIN",
       "type": "REG",
       "away": "LV",
       "home": "MIN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC North team plays every AFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-LV-PIT",
       "type": "REG",
       "away": "LV",
       "home": "PIT",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC North team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-MIA-AFC-W-same",
@@ -1383,56 +1559,64 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Dolphins play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-MIA-BUF",
       "type": "REG",
       "away": "MIA",
       "home": "BUF",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-MIA-DAL",
       "type": "REG",
       "away": "MIA",
       "home": "DAL",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-MIA-JAX",
       "type": "REG",
       "away": "MIA",
       "home": "JAX",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-MIA-NE",
       "type": "REG",
       "away": "MIA",
       "home": "NE",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-MIA-NYG",
       "type": "REG",
       "away": "MIA",
       "home": "NYG",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-MIA-NYJ",
       "type": "REG",
       "away": "MIA",
       "home": "NYJ",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-MIA-TEN",
       "type": "REG",
       "away": "MIA",
       "home": "TEN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-MIN-AFC-N-same",
@@ -1442,49 +1626,56 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Vikings play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-MIN-ARI",
       "type": "REG",
       "away": "MIN",
       "home": "ARI",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-MIN-CHI",
       "type": "REG",
       "away": "MIN",
       "home": "CHI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-MIN-DET",
       "type": "REG",
       "away": "MIN",
       "home": "DET",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-MIN-GB",
       "type": "REG",
       "away": "MIN",
       "home": "GB",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-MIN-KC",
       "type": "REG",
       "away": "MIN",
       "home": "KC",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-MIN-LAC",
       "type": "REG",
       "away": "MIN",
       "home": "LAC",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC West team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-MIN-NFC-S-same",
@@ -1494,14 +1685,16 @@
         "division": "NFC-S",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Vikings play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-MIN-SF",
       "type": "REG",
       "away": "MIN",
       "home": "SF",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NE-AFC-W-same",
@@ -1511,56 +1704,64 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Patriots play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NE-BUF",
       "type": "REG",
       "away": "NE",
       "home": "BUF",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NE-HOU",
       "type": "REG",
       "away": "NE",
       "home": "HOU",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NE-IND",
       "type": "REG",
       "away": "NE",
       "home": "IND",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NE-MIA",
       "type": "REG",
       "away": "NE",
       "home": "MIA",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NE-NYJ",
       "type": "REG",
       "away": "NE",
       "home": "NYJ",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NE-PHI",
       "type": "REG",
       "away": "NE",
       "home": "PHI",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-NE-WAS",
       "type": "REG",
       "away": "NE",
       "home": "WAS",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-NFC-E-same-CHI",
@@ -1570,7 +1771,8 @@
         "finish": "same"
       },
       "home": "CHI",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Bears play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-E-same-DEN",
@@ -1580,7 +1782,8 @@
         "finish": "same"
       },
       "home": "DEN",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Broncos play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-E-same-DET",
@@ -1590,7 +1793,8 @@
         "finish": "same"
       },
       "home": "DET",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Lions play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-E-same-GB",
@@ -1600,7 +1804,8 @@
         "finish": "same"
       },
       "home": "GB",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Packers play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-E-same-KC",
@@ -1610,7 +1815,8 @@
         "finish": "same"
       },
       "home": "KC",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Chiefs play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-E-same-LAC",
@@ -1620,7 +1826,8 @@
         "finish": "same"
       },
       "home": "LAC",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Chargers play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-E-same-LV",
@@ -1630,7 +1837,8 @@
         "finish": "same"
       },
       "home": "LV",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Raiders play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-E-same-MIN",
@@ -1640,7 +1848,8 @@
         "finish": "same"
       },
       "home": "MIN",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Vikings play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-ATL",
@@ -1650,7 +1859,8 @@
         "finish": "same"
       },
       "home": "ATL",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Falcons play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-BAL",
@@ -1660,7 +1870,8 @@
         "finish": "same"
       },
       "home": "BAL",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Ravens play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-CAR",
@@ -1670,7 +1881,8 @@
         "finish": "same"
       },
       "home": "CAR",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Panthers play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-CIN",
@@ -1680,7 +1892,8 @@
         "finish": "same"
       },
       "home": "CIN",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Bengals play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-CLE",
@@ -1690,7 +1903,8 @@
         "finish": "same"
       },
       "home": "CLE",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Browns play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-NO",
@@ -1700,7 +1914,8 @@
         "finish": "same"
       },
       "home": "NO",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Saints play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-PIT",
@@ -1710,7 +1925,8 @@
         "finish": "same"
       },
       "home": "PIT",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Steelers play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-N-same-TB",
@@ -1720,7 +1936,8 @@
         "finish": "same"
       },
       "home": "TB",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Buccaneers play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-ARI",
@@ -1730,7 +1947,8 @@
         "finish": "same"
       },
       "home": "ARI",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Cardinals play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-BUF",
@@ -1740,7 +1958,8 @@
         "finish": "same"
       },
       "home": "BUF",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Bills play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-LAR",
@@ -1750,7 +1969,8 @@
         "finish": "same"
       },
       "home": "LAR",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Rams play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-MIA",
@@ -1760,7 +1980,8 @@
         "finish": "same"
       },
       "home": "MIA",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Dolphins play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-NE",
@@ -1770,7 +1991,8 @@
         "finish": "same"
       },
       "home": "NE",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Patriots play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-NYJ",
@@ -1780,7 +2002,8 @@
         "finish": "same"
       },
       "home": "NYJ",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Jets play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-SEA",
@@ -1790,7 +2013,8 @@
         "finish": "same"
       },
       "home": "SEA",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Seahawks play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-S-same-SF",
@@ -1800,7 +2024,8 @@
         "finish": "same"
       },
       "home": "SF",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the 49ers play whichever NFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-DAL",
@@ -1810,7 +2035,8 @@
         "finish": "same"
       },
       "home": "DAL",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Cowboys play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-HOU",
@@ -1820,7 +2046,8 @@
         "finish": "same"
       },
       "home": "HOU",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Texans play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-IND",
@@ -1830,7 +2057,8 @@
         "finish": "same"
       },
       "home": "IND",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Colts play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-JAX",
@@ -1840,7 +2068,8 @@
         "finish": "same"
       },
       "home": "JAX",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Jaguars play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-NYG",
@@ -1850,7 +2079,8 @@
         "finish": "same"
       },
       "home": "NYG",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Giants play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-PHI",
@@ -1860,7 +2090,8 @@
         "finish": "same"
       },
       "home": "PHI",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Eagles play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-TEN",
@@ -1870,7 +2101,8 @@
         "finish": "same"
       },
       "home": "TEN",
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Titans play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NFC-W-same-WAS",
@@ -1880,7 +2112,8 @@
         "finish": "same"
       },
       "home": "WAS",
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Commanders play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NO-AFC-E-same",
@@ -1890,28 +2123,32 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Saints play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NO-ATL",
       "type": "REG",
       "away": "NO",
       "home": "ATL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NO-CAR",
       "type": "REG",
       "away": "NO",
       "home": "CAR",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NO-JAX",
       "type": "REG",
       "away": "NO",
       "home": "JAX",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-NO-NFC-W-same",
@@ -1921,35 +2158,40 @@
         "division": "NFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Saints play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NO-PHI",
       "type": "REG",
       "away": "NO",
       "home": "PHI",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NO-TB",
       "type": "REG",
       "away": "NO",
       "home": "TB",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NO-TEN",
       "type": "REG",
       "away": "NO",
       "home": "TEN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-NO-WAS",
       "type": "REG",
       "away": "NO",
       "home": "WAS",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NYG-AFC-W-same",
@@ -1959,21 +2201,24 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Giants play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NYG-DAL",
       "type": "REG",
       "away": "NYG",
       "home": "DAL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NYG-NE",
       "type": "REG",
       "away": "NYG",
       "home": "NE",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-NYG-NFC-N-same",
@@ -1983,42 +2228,48 @@
         "division": "NFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Giants play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NYG-NO",
       "type": "REG",
       "away": "NYG",
       "home": "NO",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NYG-NYJ",
       "type": "REG",
       "away": "NYG",
       "home": "NYJ",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-NYG-PHI",
       "type": "REG",
       "away": "NYG",
       "home": "PHI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NYG-TB",
       "type": "REG",
       "away": "NYG",
       "home": "TB",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NYG-WAS",
       "type": "REG",
       "away": "NYG",
       "home": "WAS",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NYJ-AFC-W-same",
@@ -2028,56 +2279,64 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Jets play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-NYJ-BUF",
       "type": "REG",
       "away": "NYJ",
       "home": "BUF",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NYJ-HOU",
       "type": "REG",
       "away": "NYJ",
       "home": "HOU",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NYJ-IND",
       "type": "REG",
       "away": "NYJ",
       "home": "IND",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-NYJ-MIA",
       "type": "REG",
       "away": "NYJ",
       "home": "MIA",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NYJ-NE",
       "type": "REG",
       "away": "NYJ",
       "home": "NE",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-NYJ-PHI",
       "type": "REG",
       "away": "NYJ",
       "home": "PHI",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-NYJ-WAS",
       "type": "REG",
       "away": "NYJ",
       "home": "WAS",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC East team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-PHI-AFC-W-same",
@@ -2087,42 +2346,48 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Eagles play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-PHI-ATL",
       "type": "REG",
       "away": "PHI",
       "home": "ATL",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-PHI-BUF",
       "type": "REG",
       "away": "PHI",
       "home": "BUF",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-PHI-CAR",
       "type": "REG",
       "away": "PHI",
       "home": "CAR",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-PHI-DAL",
       "type": "REG",
       "away": "PHI",
       "home": "DAL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-PHI-MIA",
       "type": "REG",
       "away": "PHI",
       "home": "MIA",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-PHI-NFC-N-same",
@@ -2132,21 +2397,24 @@
         "division": "NFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Eagles play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-PHI-NYG",
       "type": "REG",
       "away": "PHI",
       "home": "NYG",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-PHI-WAS",
       "type": "REG",
       "away": "PHI",
       "home": "WAS",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-PIT-AFC-E-same",
@@ -2156,56 +2424,64 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Steelers play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-PIT-ARI",
       "type": "REG",
       "away": "PIT",
       "home": "ARI",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-PIT-BAL",
       "type": "REG",
       "away": "PIT",
       "home": "BAL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-PIT-CIN",
       "type": "REG",
       "away": "PIT",
       "home": "CIN",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-PIT-CLE",
       "type": "REG",
       "away": "PIT",
       "home": "CLE",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-PIT-KC",
       "type": "REG",
       "away": "PIT",
       "home": "KC",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-PIT-LAC",
       "type": "REG",
       "away": "PIT",
       "home": "LAC",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC West team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-PIT-SF",
       "type": "REG",
       "away": "PIT",
       "home": "SF",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC West team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-SEA-AFC-S-same",
@@ -2215,42 +2491,48 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Seahawks play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-SEA-ARI",
       "type": "REG",
       "away": "SEA",
       "home": "ARI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-SEA-CLE",
       "type": "REG",
       "away": "SEA",
       "home": "CLE",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-SEA-GB",
       "type": "REG",
       "away": "SEA",
       "home": "GB",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-SEA-LAR",
       "type": "REG",
       "away": "SEA",
       "home": "LAR",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-SEA-MIN",
       "type": "REG",
       "away": "SEA",
       "home": "MIN",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-SEA-NFC-E-same",
@@ -2260,21 +2542,24 @@
         "division": "NFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Seahawks play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-SEA-PIT",
       "type": "REG",
       "away": "SEA",
       "home": "PIT",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-SEA-SF",
       "type": "REG",
       "away": "SEA",
       "home": "SF",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-SF-AFC-S-same",
@@ -2284,49 +2569,56 @@
         "division": "AFC-S",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the 49ers play whichever AFC South team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-SF-ARI",
       "type": "REG",
       "away": "SF",
       "home": "ARI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-SF-BAL",
       "type": "REG",
       "away": "SF",
       "home": "BAL",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-SF-CHI",
       "type": "REG",
       "away": "SF",
       "home": "CHI",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-SF-CIN",
       "type": "REG",
       "away": "SF",
       "home": "CIN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC North team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-SF-DET",
       "type": "REG",
       "away": "SF",
       "home": "DET",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC North team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-SF-LAR",
       "type": "REG",
       "away": "SF",
       "home": "LAR",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-SF-NFC-E-same",
@@ -2336,14 +2628,16 @@
         "division": "NFC-E",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the 49ers play whichever NFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-SF-SEA",
       "type": "REG",
       "away": "SF",
       "home": "SEA",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-TB-AFC-E-same",
@@ -2353,28 +2647,32 @@
         "division": "AFC-E",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Buccaneers play whichever AFC East team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-TB-ATL",
       "type": "REG",
       "away": "TB",
       "home": "ATL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-TB-CAR",
       "type": "REG",
       "away": "TB",
       "home": "CAR",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-TB-JAX",
       "type": "REG",
       "away": "TB",
       "home": "JAX",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-TB-NFC-W-same",
@@ -2384,35 +2682,40 @@
         "division": "NFC-W",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Buccaneers play whichever NFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-TB-NO",
       "type": "REG",
       "away": "TB",
       "home": "NO",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-TB-PHI",
       "type": "REG",
       "away": "TB",
       "home": "PHI",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-TB-TEN",
       "type": "REG",
       "away": "TB",
       "home": "TEN",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-TB-WAS",
       "type": "REG",
       "away": "TB",
       "home": "WAS",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC East team plays every NFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-TEN-AFC-N-same",
@@ -2422,56 +2725,64 @@
         "division": "AFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Titans play whichever AFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-TEN-ATL",
       "type": "REG",
       "away": "TEN",
       "home": "ATL",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-TEN-CAR",
       "type": "REG",
       "away": "TEN",
       "home": "CAR",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every NFC South team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-TEN-HOU",
       "type": "REG",
       "away": "TEN",
       "home": "HOU",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-TEN-IND",
       "type": "REG",
       "away": "TEN",
       "home": "IND",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-TEN-JAX",
       "type": "REG",
       "away": "TEN",
       "home": "JAX",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-TEN-NE",
       "type": "REG",
       "away": "TEN",
       "home": "NE",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-TEN-NYJ",
       "type": "REG",
       "away": "TEN",
       "home": "NYJ",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC East team plays every AFC South team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-WAS-AFC-W-same",
@@ -2481,42 +2792,48 @@
         "division": "AFC-W",
         "finish": "same"
       },
-      "matchup": "interconference_17th"
+      "matchup": "interconference_17th",
+      "explanation": "17th game: the Commanders play whichever AFC West team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-WAS-ATL",
       "type": "REG",
       "away": "WAS",
       "home": "ATL",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-WAS-BUF",
       "type": "REG",
       "away": "WAS",
       "home": "BUF",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-WAS-CAR",
       "type": "REG",
       "away": "WAS",
       "home": "CAR",
-      "matchup": "conference_rotation"
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC South team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years."
     },
     {
       "id": "2027-REG-WAS-DAL",
       "type": "REG",
       "away": "WAS",
       "home": "DAL",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-WAS-MIA",
       "type": "REG",
       "away": "WAS",
       "home": "MIA",
-      "matchup": "interconference_rotation"
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC East team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years."
     },
     {
       "id": "2027-REG-WAS-NFC-N-same",
@@ -2526,21 +2843,24 @@
         "division": "NFC-N",
         "finish": "same"
       },
-      "matchup": "conference_standings"
+      "matchup": "conference_standings",
+      "explanation": "Standings game: the Commanders play whichever NFC North team finishes in the same place in its division as they do in 2026."
     },
     {
       "id": "2027-REG-WAS-NYG",
       "type": "REG",
       "away": "WAS",
       "home": "NYG",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     },
     {
       "id": "2027-REG-WAS-PHI",
       "type": "REG",
       "away": "WAS",
       "home": "PHI",
-      "matchup": "division"
+      "matchup": "division",
+      "explanation": "Division game: NFC East rivals play each other twice every season, once at each stadium."
     }
   ]
 }
