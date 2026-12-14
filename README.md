@@ -10,6 +10,7 @@ A free, static website that shows the NFL schedule for any team, division, confe
 
 - **Season**: one year at a time. Real seasons show weeks, dates, kickoff times (in your time zone) and scores; projected seasons show opponents and home/away only.
 - **Show**: All, Conference, Division or Team. The choice is kept in the URL, so a view can be bookmarked or shared, and the last view is remembered.
+- **View**: Timeline (default) is a grid with one row per team and one column per week: home games shaded, away games marked @, wins and losses colored, byes hatched, and the upcoming week highlighted. Tap a game for its details. List shows the same games week by week as cards. Projected seasons have no weeks yet, so their timeline lists each team's home and away opponents.
 - **Why they play**: every game has a short explanation from the scheduling formula. Tap "Why they play" on a game, or tick "Show why teams play" to open them all.
 
 ## Run it locally
@@ -38,7 +39,8 @@ index.html            page shell
 css/style.css         styles
 js/data.js            loads teams and seasons, filter helpers
 js/app.js             filters, state and URL (#season=2026&team=KC)
-js/view.js            renders the week-by-week timeline
+js/view.js            renders the season (list view, game cards)
+js/timeline.js        timeline grid: teams x weeks
 data/teams.json       32 teams, divisions, conferences
 data/seasons/         one JSON file per season, plus index.json
 docs/data-model.md    the data format
