@@ -260,3 +260,35 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
   .field.years { flex: 1 1 100%; }
   .range select { flex: 1; }
 }
+
+/* ---- stadium tracker ---- */
+.stadiums { margin: 0.9rem 0 0.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0.2rem 0.85rem 0.5rem; }
+.stadiums > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.8rem; padding: 0.55rem 0; list-style: none; }
+.stadiums > summary::-webkit-details-marker { display: none; }
+.stadiums > summary::before { content: "▸"; color: var(--muted); }
+.stadiums[open] > summary::before { content: "▾"; }
+.st-title { font-weight: 700; }
+.st-count { color: var(--muted); font-size: 0.9rem; }
+.st-bar { flex: 1 1 8rem; height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; min-width: 6rem; }
+.st-fill { display: block; height: 100%; background: var(--win); }
+.st-note { font-size: 0.82rem; margin: 0 0 0.4rem; }
+.st-hide { font-size: 0.88rem; min-height: 2rem; }
+.st-list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0.4rem 0.9rem; }
+.st-row { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.45rem 0; border-top: 1px solid var(--line); }
+.st-check { padding-top: 0.15rem; }
+.st-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--win); }
+.st-name { font-weight: 600; display: flex; flex-wrap: wrap; gap: 0 0.45rem; align-items: baseline; }
+.st-hosts { font-weight: 400; font-size: 0.8rem; color: var(--muted); }
+.st-row.home .st-hosts { color: var(--accent); font-weight: 600; }
+.st-city { font-size: 0.82rem; }
+.st-next { display: block; font-size: 0.88rem; margin-top: 0.1rem; }
+.st-next.maybe { color: var(--muted); font-style: italic; }
+.st-next.none { color: var(--loss); }
+.st-row.seen .st-name { text-decoration: line-through; text-decoration-color: var(--muted); color: var(--muted); }
+
+/* timeline markers */
+.cell { position: relative; }
+.cell.neutral::after { content: ""; position: absolute; top: 3px; right: 3px; border: 5px solid transparent; border-top-color: var(--accent); border-right-color: var(--accent); }
+.cell.unseen::before { content: ""; position: absolute; top: 4px; left: 4px; width: 7px; height: 7px; border-radius: 50%; background: #e08a00; }
+.sw.neutral { background: linear-gradient(225deg, var(--accent) 0 35%, var(--card) 35%); }
+.sw.unseen { background: #e08a00; border-radius: 50%; }

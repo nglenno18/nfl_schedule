@@ -6,6 +6,7 @@
 
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile } from "./timeline.js";
+import { renderStadiums, stadiumOf } from "./stadiums.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -96,6 +97,10 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip }) {
   if (isDecided(g.venue)) {
     const v = g.venue;
     meta.append(el("span", "venue", [v.name, v.city].filter(Boolean).join(", ")));
+  } else if (focus && stadiumOf(league, g)) {
+    // Following one team: say where the game is, once that's decided.
+    const t = league.teamById.get(g.home);
+    meta.append(el("span", "venue", `${t.stadium.name}, ${t.stadium.city}`));
   }
   if (isDecided(g.matchup) && !hideChip) meta.append(el("span", `chip m-${g.matchup}`, MATCHUP_LABELS[g.matchup] ?? g.matchup));
   card.append(meta);
@@ -214,6 +219,10 @@ export function renderSchedule(root, summary, league, view) {
   closeTile();
   root.replaceChildren();
   summary.replaceChildren();
+  if (view.stadiums) {
+    const { rows, lastSeason, onChange } = view.stadiums;
+    summary.append(renderStadiums(league, view.focus, rows, lastSeason, onChange));
+  }
   const multi = view.seasons.length > 1;
 
   view.seasons.forEach((season, i) => {
@@ -250,6 +259,7 @@ export function renderSchedule(root, summary, league, view) {
         ...opts,
         nextWeek: next,
         legend: i === 0,
+        mark: view.stadiums?.mark,
         // The tile opens with the explanation showing: that's what it's for.
         card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true }),
       }));

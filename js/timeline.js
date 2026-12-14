@@ -40,7 +40,7 @@ function oppCode(side) {
   return side.division.replace("-", " ");
 }
 
-function cellFor(teamId, g) {
+function cellFor(teamId, g, mark) {
   const home = g.home === teamId;
   const opp = home ? g.away : g.home;
   const cell = el("button", `cell ${home ? "home" : "away"}`);
@@ -56,6 +56,11 @@ function cellFor(teamId, g) {
     cell.append(el("span", "res", r));
   }
   if (typeof opp !== "string") cell.title = "Opponent depends on next season's standings";
+  if (isDecided(g.venue)) {
+    cell.classList.add("neutral");
+    cell.title = `${g.venue.name}, ${g.venue.city}`;
+  }
+  if (mark?.(g)) cell.classList.add("unseen");
   return cell;
 }
 
@@ -148,14 +153,14 @@ export function renderTimeline(league, season, games, opts) {
     const mine = games.filter((g) => g.home === id || g.away === id);
     for (const c of cols) {
       const g = c.pick(mine, id, byes);
-      const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g) : el("div", "cell empty");
+      const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g, opts.mark) : el("div", "cell empty");
       if (c.next) slot.classList.add("next");
       grid.append(slot);
     }
   }
   const scroller = el("div", "tl-scroll", grid);
   wrap.append(scroller);
-  if (opts.legend !== false) wrap.append(legend(!hasWeeks));
+  if (opts.legend !== false) wrap.append(legend(!hasWeeks, !!opts.mark));
   // Start scrolled to the week that is up next, so mid-season opens on "now".
   if (opts.nextWeek) {
     requestAnimationFrame(() => {
@@ -179,10 +184,12 @@ export function renderTimeline(league, season, games, opts) {
   return wrap;
 }
 
-function legend(projected) {
+function legend(projected, marking) {
   const l = el("div", "tl-legend muted");
   l.append(el("span", null, el("i", "sw home"), " Home"), el("span", null, el("i", "sw away"), " Away (@)"));
   if (!projected) l.append(el("span", null, el("i", "sw r-W"), " Win"), el("span", null, el("i", "sw r-L"), " Loss"), el("span", null, el("i", "sw bye"), " Bye"));
+  l.append(el("span", null, el("i", "sw neutral"), " International / neutral site"));
+  if (marking) l.append(el("span", null, el("i", "sw unseen"), " A stadium you haven't been to"));
   l.append(el("span", null, "Tap a game to see why they play"));
   return l;
 }
