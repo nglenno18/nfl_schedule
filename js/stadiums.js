@@ -451,20 +451,31 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
     box.append(el("p", "muted st-visit-empty", "Log the days you went to a stadium. They're saved in this browser only."));
     return box;
   }
-  const ul = el("ul", "st-visit-list");
-  for (const k of keys.sort((a, b) => byKey.get(a).name.localeCompare(byKey.get(b).name))) {
+  // Every visit in the order it happened, with the game played there that day.
+  const all = keys.flatMap((k) => visits[k].map((d) => ({ k, d }))).sort((a, b) => a.d.localeCompare(b.d) || a.k.localeCompare(b.k));
+  const listBox = el("details", "st-visit-box");
+  listBox.open = sessionStorage.getItem("nfl-schedule:visit-list-open") !== "0";
+  listBox.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:visit-list-open", listBox.open ? "1" : "0"));
+  listBox.append(el("summary", null, `Stadiums visited, in order (${all.length})`));
+  const ol = el("ol", "st-visit-list");
+  for (const { k, d } of all) {
     const r = byKey.get(k);
-    const dates = el("ul", "st-visit-days");
-    for (const d of visits[k]) {
-      const g = gameAt(league, visitGames, k, d);
-      const del = el("button", "st-visit-del", "×");
-      del.type = "button";
-      del.setAttribute("aria-label", `Remove visit on ${d}`);
-      del.addEventListener("click", () => { removeVisit(k, d); onVisitsChange(); });
-      dates.append(el("li", null, el("span", "st-visit-text", el("b", null, dayText(d)), g ? el("span", "muted", ` · ${gameText(league, g)}`) : null), del));
-    }
-    ul.append(el("li", null, el("div", "st-name", r.name, el("span", "st-hosts", r.city)), dates));
+    const g = gameAt(league, visitGames, k, d);
+    const del = el("button", "st-visit-del", "×");
+    del.type = "button";
+    del.setAttribute("aria-label", `Remove visit to ${r.name} on ${d}`);
+    del.addEventListener("click", () => { removeVisit(k, d); onVisitsChange(); });
+    const host = r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
+    const li = el("li", "st-visit",
+      el("div", "st-visit-text",
+        el("div", "st-visit-when", dayText(d)),
+        el("div", "st-name", r.name, el("span", "st-hosts", `${host} · ${r.city}`)),
+        el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day")),
+      del);
+    paintTeam(li, league.teamById.get(r.hosts[0]));
+    ol.append(li);
   }
-  box.append(ul);
+  listBox.append(ol);
+  box.append(listBox);
   return box;
 }
