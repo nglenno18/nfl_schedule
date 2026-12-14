@@ -201,6 +201,7 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pchip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .pchip.on b { color: inherit; opacity: 0.8; }
 .pchip.div { font-weight: 600; }
+.pchip.ghost { color: var(--accent); border-style: dashed; }
 .pchip.removable::after { content: " ×"; font-weight: 700; }
 .picker {
   margin-top: 0.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
