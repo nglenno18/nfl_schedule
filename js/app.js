@@ -295,7 +295,11 @@ async function apply(next) {
 
   // Stadium filter: works from every season still to come, for whatever
   // teams are selected, so the map and list can say where they play next.
-  const ahead = seasonIndex.filter((e) => e.season >= defaultYear());
+  // The map and stadium list cover the seasons picked (only those still to
+  // come). From the default single season they look at every season ahead,
+  // since tapping the map widens the view to those.
+  const lastYear = isDefaultYears() ? seasonIndex.at(-1).season : state.years.at(-1);
+  const ahead = seasonIndex.filter((e) => e.season >= Math.max(defaultYear(), state.years[0]) && e.season <= lastYear);
   const visits = loadVisits();
   const visitEntries = seasonIndex.filter((e) => visitSeasons(visits).includes(e.season));
   // Visits from before the first season file look up older results instead.
@@ -316,7 +320,7 @@ async function apply(next) {
     map,
     who,
     homeKeys: new Set([...state.teams].map((id) => homeKey(league, id))),
-    lastSeason: seasonIndex.at(-1).season,
+    lastSeason: lastYear,
     onToggle: (key) => apply(toggleStadium(key)).catch(showError),
     onClear: () => apply({ ...state, at: new Set(), vs: new Set() }).catch(showError),
     vs: state.vs,
