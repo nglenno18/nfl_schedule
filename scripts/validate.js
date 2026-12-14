@@ -71,7 +71,7 @@ function checkSide(where, side) {
   return null;
 }
 
-function checkSeason(file) {
+function checkSeason(file, isSample = false) {
   const name = path.relative(root, file);
   let s;
   try {
@@ -110,6 +110,19 @@ function checkSeason(file) {
     if (g.result != null && !(Number.isInteger(g.result.home) && Number.isInteger(g.result.away)))
       fail(where, "result needs home and away scores");
   }
+  if (s.divisionFinish) {
+    for (const [team, place] of Object.entries(s.divisionFinish)) {
+      if (!teamIds.has(team)) fail(name, `divisionFinish for unknown team ${team}`);
+      if (![1, 2, 3, 4].includes(place)) fail(name, `divisionFinish for ${team} must be 1-4`);
+    }
+  }
+  // Since 2021 every team plays 17 regular-season games (opponent-slot entries count for their team).
+  if (s.season >= 2021 && !isSample) {
+    const count = new Map(league.teams.map((t) => [t.id, 0]));
+    for (const g of s.games)
+      if (g.type === "REG") for (const side of [g.home, g.away]) if (count.has(side)) count.set(side, count.get(side) + 1);
+    for (const [team, n] of count) if (n !== 17) fail(name, `${team} has ${n} regular-season games, expected 17`);
+  }
   return s;
 }
 
@@ -132,7 +145,7 @@ for (const f of fs.readdirSync(seasonsDir)) {
   if (f.endsWith(".json") && f !== "index.json" && !files.has(full))
     fail("seasons/index.json", `${f} is not listed`);
 }
-checkSeason(path.join(root, "docs/examples/season-sample.json"));
+checkSeason(path.join(root, "docs/examples/season-sample.json"), true);
 for (const extra of process.argv.slice(2)) checkSeason(path.resolve(extra));
 
 if (errors) {

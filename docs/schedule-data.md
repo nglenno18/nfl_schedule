@@ -1,0 +1,43 @@
+# Where the schedule data comes from
+
+`scripts/build-seasons.js` writes every file in `data/seasons/`. It uses only Node's standard library and free data.
+
+## Real seasons (2023 to the current season)
+
+From [nflverse/nfldata](https://github.com/nflverse/nfldata) `games.csv` and `standings.csv`, an open, community-maintained dataset that is updated during the season.
+
+- **Week, date and kickoff** come from the CSV. nflverse lists times in US Eastern; the file stores the venue's local date and time with its UTC offset.
+- **Week 18** dates and times are set by the NFL after week 17. Until then nflverse shows every week-18 game on one placeholder date and time, so the script leaves `date` and `kickoff` out for those games.
+- **International and neutral-site venues** are a small table in the script (`VENUES`), checked against NFL.com's announcements, because some nflverse stadium ids for those games are wrong.
+- **Results** are filled in for games that have been played. A season is `final` once every regular-season game has a result, and then gets `divisionFinish` from `standings.csv`.
+- **TV networks** are not in the nflverse data, so `network` is left out for now.
+
+## Projected seasons (after the current season)
+
+Each team's 17 opponents come from the NFL's scheduling formula:
+
+| Games | Opponents | Cycle |
+|---|---|---|
+| 6 | Division rivals, home and away | every year |
+| 4 | A whole division in the same conference | 3 years |
+| 4 | A whole division in the other conference | 4 years |
+| 2 | Same-place finishers in the other two same-conference divisions | 3 years |
+| 1 | Same-place finisher in the other-conference division it plays in the rotation two years later | 4 years |
+
+The script copies each pairing from the nearest real season at the same point in the cycle, and swaps home and away once for every turn of the cycle in between (a pairing that met three years ago, or four for the other conference, meets again with home and away swapped). The 17th game's host conference alternates each year (AFC in odd years through 2028); the NFL has said this flips after the 2028 season, so from 2029 the NFC hosts in odd years.
+
+Standings games are opponent slots until the previous season is `final`; after that, a rerun replaces them with real teams.
+
+**Checks.** `--check` projects each real season from 2021 to now from the other real seasons and compares: all 272 matchups match every year (2022's cancelled Bills–Bengals game aside). The 2027–2030 projections were also compared with the Seahawks' and Titans' published future opponents, and match exactly. This holds as long as the NFL keeps a 17-game season and its current formula.
+
+## Updating
+
+```
+curl -L -o /tmp/games.csv     https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+curl -L -o /tmp/standings.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv
+node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through 2032
+node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --check
+node scripts/validate.js
+```
+
+Run it weekly during the season for results, after the season for final standings (which resolves next season's opponents), and after the NFL's schedule release in May, when nflverse adds the new season's dates and times. Raise `--through` to project more years.

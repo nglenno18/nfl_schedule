@@ -1,0 +1,2550 @@
+{
+  "version": 1,
+  "season": 2031,
+  "status": "projected",
+  "updated": "2026-12-14",
+  "sources": [
+    {
+      "name": "NFL scheduling formula",
+      "url": "https://operations.nfl.com/gameday/nfl-schedule/creating-the-nfl-schedule/"
+    },
+    {
+      "name": "nflverse open NFL schedule data (seed seasons 2023, 2025)",
+      "url": "https://github.com/nflverse/nfldata"
+    },
+    {
+      "name": "17th-game home conference flips after the 2028 season (reported NFL plan)",
+      "url": "https://www.cbssports.com/nfl/news/nfl-tweak-scheduling-formula-if-regular-season-stays-at-17-games/"
+    }
+  ],
+  "games": [
+    {
+      "id": "2031-REG-AFC-E-same-ATL",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "ATL",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-E-same-CAR",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "CAR",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-E-same-HOU",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "HOU",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-E-same-IND",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "IND",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-E-same-JAX",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "JAX",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-E-same-NO",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "NO",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-E-same-TB",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "TB",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-E-same-TEN",
+      "type": "REG",
+      "away": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "home": "TEN",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-CHI",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "CHI",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-DEN",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "DEN",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-DET",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "DET",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-GB",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "GB",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-KC",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "KC",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-LAC",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "LAC",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-LV",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "LV",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-N-same-MIN",
+      "type": "REG",
+      "away": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "home": "MIN",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-ARI",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "ARI",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-BAL",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "BAL",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-CIN",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "CIN",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-CLE",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "CLE",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-LAR",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "LAR",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-PIT",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "PIT",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-SEA",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "SEA",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-S-same-SF",
+      "type": "REG",
+      "away": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "home": "SF",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-BUF",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "BUF",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-DAL",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "DAL",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-MIA",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "MIA",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-NE",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "NE",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-NYG",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "NYG",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-NYJ",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "NYJ",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-PHI",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "PHI",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-AFC-W-same-WAS",
+      "type": "REG",
+      "away": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "home": "WAS",
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-ARI-CLE",
+      "type": "REG",
+      "away": "ARI",
+      "home": "CLE",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-ARI-LAR",
+      "type": "REG",
+      "away": "ARI",
+      "home": "LAR",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-ARI-NFC-E-same",
+      "type": "REG",
+      "away": "ARI",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-ARI-NO",
+      "type": "REG",
+      "away": "ARI",
+      "home": "NO",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-ARI-PIT",
+      "type": "REG",
+      "away": "ARI",
+      "home": "PIT",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-ARI-SEA",
+      "type": "REG",
+      "away": "ARI",
+      "home": "SEA",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-ARI-SF",
+      "type": "REG",
+      "away": "ARI",
+      "home": "SF",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-ARI-TB",
+      "type": "REG",
+      "away": "ARI",
+      "home": "TB",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-ATL-ARI",
+      "type": "REG",
+      "away": "ATL",
+      "home": "ARI",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-ATL-CAR",
+      "type": "REG",
+      "away": "ATL",
+      "home": "CAR",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-ATL-JAX",
+      "type": "REG",
+      "away": "ATL",
+      "home": "JAX",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-ATL-NFC-N-same",
+      "type": "REG",
+      "away": "ATL",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-ATL-NO",
+      "type": "REG",
+      "away": "ATL",
+      "home": "NO",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-ATL-SF",
+      "type": "REG",
+      "away": "ATL",
+      "home": "SF",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-ATL-TB",
+      "type": "REG",
+      "away": "ATL",
+      "home": "TB",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-ATL-TEN",
+      "type": "REG",
+      "away": "ATL",
+      "home": "TEN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-BAL-AFC-W-same",
+      "type": "REG",
+      "away": "BAL",
+      "home": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-BAL-ARI",
+      "type": "REG",
+      "away": "BAL",
+      "home": "ARI",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-BAL-BUF",
+      "type": "REG",
+      "away": "BAL",
+      "home": "BUF",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-BAL-CIN",
+      "type": "REG",
+      "away": "BAL",
+      "home": "CIN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-BAL-CLE",
+      "type": "REG",
+      "away": "BAL",
+      "home": "CLE",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-BAL-MIA",
+      "type": "REG",
+      "away": "BAL",
+      "home": "MIA",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-BAL-NFC-N-same",
+      "type": "REG",
+      "away": "BAL",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-BAL-PIT",
+      "type": "REG",
+      "away": "BAL",
+      "home": "PIT",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-BAL-SF",
+      "type": "REG",
+      "away": "BAL",
+      "home": "SF",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-BUF-AFC-S-same",
+      "type": "REG",
+      "away": "BUF",
+      "home": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-BUF-CLE",
+      "type": "REG",
+      "away": "BUF",
+      "home": "CLE",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-BUF-MIA",
+      "type": "REG",
+      "away": "BUF",
+      "home": "MIA",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-BUF-NE",
+      "type": "REG",
+      "away": "BUF",
+      "home": "NE",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-BUF-NFC-S-same",
+      "type": "REG",
+      "away": "BUF",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-BUF-NYJ",
+      "type": "REG",
+      "away": "BUF",
+      "home": "NYJ",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-BUF-PHI",
+      "type": "REG",
+      "away": "BUF",
+      "home": "PHI",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-BUF-PIT",
+      "type": "REG",
+      "away": "BUF",
+      "home": "PIT",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-BUF-WAS",
+      "type": "REG",
+      "away": "BUF",
+      "home": "WAS",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CAR-ARI",
+      "type": "REG",
+      "away": "CAR",
+      "home": "ARI",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CAR-ATL",
+      "type": "REG",
+      "away": "CAR",
+      "home": "ATL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CAR-JAX",
+      "type": "REG",
+      "away": "CAR",
+      "home": "JAX",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CAR-NFC-N-same",
+      "type": "REG",
+      "away": "CAR",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-CAR-NO",
+      "type": "REG",
+      "away": "CAR",
+      "home": "NO",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CAR-SF",
+      "type": "REG",
+      "away": "CAR",
+      "home": "SF",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CAR-TB",
+      "type": "REG",
+      "away": "CAR",
+      "home": "TB",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CAR-TEN",
+      "type": "REG",
+      "away": "CAR",
+      "home": "TEN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CHI-DET",
+      "type": "REG",
+      "away": "CHI",
+      "home": "DET",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CHI-GB",
+      "type": "REG",
+      "away": "CHI",
+      "home": "GB",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CHI-KC",
+      "type": "REG",
+      "away": "CHI",
+      "home": "KC",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CHI-LAC",
+      "type": "REG",
+      "away": "CHI",
+      "home": "LAC",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CHI-MIN",
+      "type": "REG",
+      "away": "CHI",
+      "home": "MIN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CHI-NFC-W-same",
+      "type": "REG",
+      "away": "CHI",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-CHI-PHI",
+      "type": "REG",
+      "away": "CHI",
+      "home": "PHI",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CHI-WAS",
+      "type": "REG",
+      "away": "CHI",
+      "home": "WAS",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CIN-AFC-W-same",
+      "type": "REG",
+      "away": "CIN",
+      "home": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-CIN-ARI",
+      "type": "REG",
+      "away": "CIN",
+      "home": "ARI",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CIN-BAL",
+      "type": "REG",
+      "away": "CIN",
+      "home": "BAL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CIN-BUF",
+      "type": "REG",
+      "away": "CIN",
+      "home": "BUF",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CIN-CLE",
+      "type": "REG",
+      "away": "CIN",
+      "home": "CLE",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CIN-MIA",
+      "type": "REG",
+      "away": "CIN",
+      "home": "MIA",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CIN-NFC-N-same",
+      "type": "REG",
+      "away": "CIN",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-CIN-PIT",
+      "type": "REG",
+      "away": "CIN",
+      "home": "PIT",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CIN-SF",
+      "type": "REG",
+      "away": "CIN",
+      "home": "SF",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CLE-AFC-W-same",
+      "type": "REG",
+      "away": "CLE",
+      "home": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-CLE-BAL",
+      "type": "REG",
+      "away": "CLE",
+      "home": "BAL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CLE-CIN",
+      "type": "REG",
+      "away": "CLE",
+      "home": "CIN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CLE-LAR",
+      "type": "REG",
+      "away": "CLE",
+      "home": "LAR",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-CLE-NE",
+      "type": "REG",
+      "away": "CLE",
+      "home": "NE",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CLE-NFC-N-same",
+      "type": "REG",
+      "away": "CLE",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-CLE-NYJ",
+      "type": "REG",
+      "away": "CLE",
+      "home": "NYJ",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-CLE-PIT",
+      "type": "REG",
+      "away": "CLE",
+      "home": "PIT",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-CLE-SEA",
+      "type": "REG",
+      "away": "CLE",
+      "home": "SEA",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-DAL-BUF",
+      "type": "REG",
+      "away": "DAL",
+      "home": "BUF",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-DAL-CHI",
+      "type": "REG",
+      "away": "DAL",
+      "home": "CHI",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-DAL-DET",
+      "type": "REG",
+      "away": "DAL",
+      "home": "DET",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-DAL-MIA",
+      "type": "REG",
+      "away": "DAL",
+      "home": "MIA",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-DAL-NFC-S-same",
+      "type": "REG",
+      "away": "DAL",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-DAL-NYG",
+      "type": "REG",
+      "away": "DAL",
+      "home": "NYG",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DAL-PHI",
+      "type": "REG",
+      "away": "DAL",
+      "home": "PHI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DAL-WAS",
+      "type": "REG",
+      "away": "DAL",
+      "home": "WAS",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DEN-AFC-E-same",
+      "type": "REG",
+      "away": "DEN",
+      "home": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-DEN-CHI",
+      "type": "REG",
+      "away": "DEN",
+      "home": "CHI",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-DEN-DET",
+      "type": "REG",
+      "away": "DEN",
+      "home": "DET",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-DEN-HOU",
+      "type": "REG",
+      "away": "DEN",
+      "home": "HOU",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-DEN-IND",
+      "type": "REG",
+      "away": "DEN",
+      "home": "IND",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-DEN-KC",
+      "type": "REG",
+      "away": "DEN",
+      "home": "KC",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DEN-LAC",
+      "type": "REG",
+      "away": "DEN",
+      "home": "LAC",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DEN-LV",
+      "type": "REG",
+      "away": "DEN",
+      "home": "LV",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DEN-NFC-E-same",
+      "type": "REG",
+      "away": "DEN",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-DET-CHI",
+      "type": "REG",
+      "away": "DET",
+      "home": "CHI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DET-GB",
+      "type": "REG",
+      "away": "DET",
+      "home": "GB",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DET-KC",
+      "type": "REG",
+      "away": "DET",
+      "home": "KC",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-DET-LAC",
+      "type": "REG",
+      "away": "DET",
+      "home": "LAC",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-DET-MIN",
+      "type": "REG",
+      "away": "DET",
+      "home": "MIN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-DET-NFC-W-same",
+      "type": "REG",
+      "away": "DET",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-DET-PHI",
+      "type": "REG",
+      "away": "DET",
+      "home": "PHI",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-DET-WAS",
+      "type": "REG",
+      "away": "DET",
+      "home": "WAS",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-GB-CHI",
+      "type": "REG",
+      "away": "GB",
+      "home": "CHI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-GB-DAL",
+      "type": "REG",
+      "away": "GB",
+      "home": "DAL",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-GB-DEN",
+      "type": "REG",
+      "away": "GB",
+      "home": "DEN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-GB-DET",
+      "type": "REG",
+      "away": "GB",
+      "home": "DET",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-GB-LV",
+      "type": "REG",
+      "away": "GB",
+      "home": "LV",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-GB-MIN",
+      "type": "REG",
+      "away": "GB",
+      "home": "MIN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-GB-NFC-W-same",
+      "type": "REG",
+      "away": "GB",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-GB-NYG",
+      "type": "REG",
+      "away": "GB",
+      "home": "NYG",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-HOU-AFC-N-same",
+      "type": "REG",
+      "away": "HOU",
+      "home": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-HOU-ATL",
+      "type": "REG",
+      "away": "HOU",
+      "home": "ATL",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-HOU-CAR",
+      "type": "REG",
+      "away": "HOU",
+      "home": "CAR",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-HOU-IND",
+      "type": "REG",
+      "away": "HOU",
+      "home": "IND",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-HOU-JAX",
+      "type": "REG",
+      "away": "HOU",
+      "home": "JAX",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-HOU-KC",
+      "type": "REG",
+      "away": "HOU",
+      "home": "KC",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-HOU-LAC",
+      "type": "REG",
+      "away": "HOU",
+      "home": "LAC",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-HOU-NFC-W-same",
+      "type": "REG",
+      "away": "HOU",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-HOU-TEN",
+      "type": "REG",
+      "away": "HOU",
+      "home": "TEN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-IND-AFC-N-same",
+      "type": "REG",
+      "away": "IND",
+      "home": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-IND-ATL",
+      "type": "REG",
+      "away": "IND",
+      "home": "ATL",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-IND-CAR",
+      "type": "REG",
+      "away": "IND",
+      "home": "CAR",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-IND-HOU",
+      "type": "REG",
+      "away": "IND",
+      "home": "HOU",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-IND-JAX",
+      "type": "REG",
+      "away": "IND",
+      "home": "JAX",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-IND-KC",
+      "type": "REG",
+      "away": "IND",
+      "home": "KC",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-IND-LAC",
+      "type": "REG",
+      "away": "IND",
+      "home": "LAC",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-IND-NFC-W-same",
+      "type": "REG",
+      "away": "IND",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-IND-TEN",
+      "type": "REG",
+      "away": "IND",
+      "home": "TEN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-JAX-AFC-N-same",
+      "type": "REG",
+      "away": "JAX",
+      "home": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-JAX-DEN",
+      "type": "REG",
+      "away": "JAX",
+      "home": "DEN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-JAX-HOU",
+      "type": "REG",
+      "away": "JAX",
+      "home": "HOU",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-JAX-IND",
+      "type": "REG",
+      "away": "JAX",
+      "home": "IND",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-JAX-LV",
+      "type": "REG",
+      "away": "JAX",
+      "home": "LV",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-JAX-NFC-W-same",
+      "type": "REG",
+      "away": "JAX",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-JAX-NO",
+      "type": "REG",
+      "away": "JAX",
+      "home": "NO",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-JAX-TB",
+      "type": "REG",
+      "away": "JAX",
+      "home": "TB",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-JAX-TEN",
+      "type": "REG",
+      "away": "JAX",
+      "home": "TEN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-KC-AFC-E-same",
+      "type": "REG",
+      "away": "KC",
+      "home": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-KC-DEN",
+      "type": "REG",
+      "away": "KC",
+      "home": "DEN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-KC-GB",
+      "type": "REG",
+      "away": "KC",
+      "home": "GB",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-KC-JAX",
+      "type": "REG",
+      "away": "KC",
+      "home": "JAX",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-KC-LAC",
+      "type": "REG",
+      "away": "KC",
+      "home": "LAC",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-KC-LV",
+      "type": "REG",
+      "away": "KC",
+      "home": "LV",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-KC-MIN",
+      "type": "REG",
+      "away": "KC",
+      "home": "MIN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-KC-NFC-E-same",
+      "type": "REG",
+      "away": "KC",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-KC-TEN",
+      "type": "REG",
+      "away": "KC",
+      "home": "TEN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-LAC-AFC-E-same",
+      "type": "REG",
+      "away": "LAC",
+      "home": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-LAC-DEN",
+      "type": "REG",
+      "away": "LAC",
+      "home": "DEN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LAC-GB",
+      "type": "REG",
+      "away": "LAC",
+      "home": "GB",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-LAC-JAX",
+      "type": "REG",
+      "away": "LAC",
+      "home": "JAX",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-LAC-KC",
+      "type": "REG",
+      "away": "LAC",
+      "home": "KC",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LAC-LV",
+      "type": "REG",
+      "away": "LAC",
+      "home": "LV",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LAC-MIN",
+      "type": "REG",
+      "away": "LAC",
+      "home": "MIN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-LAC-NFC-E-same",
+      "type": "REG",
+      "away": "LAC",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-LAC-TEN",
+      "type": "REG",
+      "away": "LAC",
+      "home": "TEN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-LAR-ARI",
+      "type": "REG",
+      "away": "LAR",
+      "home": "ARI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LAR-ATL",
+      "type": "REG",
+      "away": "LAR",
+      "home": "ATL",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-LAR-BAL",
+      "type": "REG",
+      "away": "LAR",
+      "home": "BAL",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-LAR-CAR",
+      "type": "REG",
+      "away": "LAR",
+      "home": "CAR",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-LAR-CIN",
+      "type": "REG",
+      "away": "LAR",
+      "home": "CIN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-LAR-NFC-E-same",
+      "type": "REG",
+      "away": "LAR",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-LAR-SEA",
+      "type": "REG",
+      "away": "LAR",
+      "home": "SEA",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LAR-SF",
+      "type": "REG",
+      "away": "LAR",
+      "home": "SF",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LV-AFC-E-same",
+      "type": "REG",
+      "away": "LV",
+      "home": {
+        "division": "AFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-LV-CHI",
+      "type": "REG",
+      "away": "LV",
+      "home": "CHI",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-LV-DEN",
+      "type": "REG",
+      "away": "LV",
+      "home": "DEN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LV-DET",
+      "type": "REG",
+      "away": "LV",
+      "home": "DET",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-LV-HOU",
+      "type": "REG",
+      "away": "LV",
+      "home": "HOU",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-LV-IND",
+      "type": "REG",
+      "away": "LV",
+      "home": "IND",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-LV-KC",
+      "type": "REG",
+      "away": "LV",
+      "home": "KC",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LV-LAC",
+      "type": "REG",
+      "away": "LV",
+      "home": "LAC",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-LV-NFC-E-same",
+      "type": "REG",
+      "away": "LV",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-MIA-AFC-S-same",
+      "type": "REG",
+      "away": "MIA",
+      "home": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-MIA-BUF",
+      "type": "REG",
+      "away": "MIA",
+      "home": "BUF",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-MIA-CLE",
+      "type": "REG",
+      "away": "MIA",
+      "home": "CLE",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-MIA-NE",
+      "type": "REG",
+      "away": "MIA",
+      "home": "NE",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-MIA-NFC-S-same",
+      "type": "REG",
+      "away": "MIA",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-MIA-NYJ",
+      "type": "REG",
+      "away": "MIA",
+      "home": "NYJ",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-MIA-PHI",
+      "type": "REG",
+      "away": "MIA",
+      "home": "PHI",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-MIA-PIT",
+      "type": "REG",
+      "away": "MIA",
+      "home": "PIT",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-MIA-WAS",
+      "type": "REG",
+      "away": "MIA",
+      "home": "WAS",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-MIN-CHI",
+      "type": "REG",
+      "away": "MIN",
+      "home": "CHI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-MIN-DAL",
+      "type": "REG",
+      "away": "MIN",
+      "home": "DAL",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-MIN-DEN",
+      "type": "REG",
+      "away": "MIN",
+      "home": "DEN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-MIN-DET",
+      "type": "REG",
+      "away": "MIN",
+      "home": "DET",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-MIN-GB",
+      "type": "REG",
+      "away": "MIN",
+      "home": "GB",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-MIN-LV",
+      "type": "REG",
+      "away": "MIN",
+      "home": "LV",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-MIN-NFC-W-same",
+      "type": "REG",
+      "away": "MIN",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-MIN-NYG",
+      "type": "REG",
+      "away": "MIN",
+      "home": "NYG",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NE-AFC-S-same",
+      "type": "REG",
+      "away": "NE",
+      "home": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NE-BAL",
+      "type": "REG",
+      "away": "NE",
+      "home": "BAL",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NE-BUF",
+      "type": "REG",
+      "away": "NE",
+      "home": "BUF",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NE-CIN",
+      "type": "REG",
+      "away": "NE",
+      "home": "CIN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NE-DAL",
+      "type": "REG",
+      "away": "NE",
+      "home": "DAL",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-NE-MIA",
+      "type": "REG",
+      "away": "NE",
+      "home": "MIA",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NE-NFC-S-same",
+      "type": "REG",
+      "away": "NE",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-NE-NYG",
+      "type": "REG",
+      "away": "NE",
+      "home": "NYG",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-NE-NYJ",
+      "type": "REG",
+      "away": "NE",
+      "home": "NYJ",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NFC-E-same-ATL",
+      "type": "REG",
+      "away": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "home": "ATL",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-E-same-CAR",
+      "type": "REG",
+      "away": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "home": "CAR",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-E-same-NO",
+      "type": "REG",
+      "away": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "home": "NO",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-E-same-TB",
+      "type": "REG",
+      "away": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "home": "TB",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-N-same-ARI",
+      "type": "REG",
+      "away": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "home": "ARI",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-N-same-LAR",
+      "type": "REG",
+      "away": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "home": "LAR",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-N-same-SEA",
+      "type": "REG",
+      "away": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "home": "SEA",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-N-same-SF",
+      "type": "REG",
+      "away": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "home": "SF",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-S-same-CHI",
+      "type": "REG",
+      "away": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "home": "CHI",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-S-same-DET",
+      "type": "REG",
+      "away": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "home": "DET",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-S-same-GB",
+      "type": "REG",
+      "away": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "home": "GB",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-S-same-MIN",
+      "type": "REG",
+      "away": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "home": "MIN",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-W-same-DAL",
+      "type": "REG",
+      "away": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "home": "DAL",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-W-same-NYG",
+      "type": "REG",
+      "away": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "home": "NYG",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-W-same-PHI",
+      "type": "REG",
+      "away": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "home": "PHI",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NFC-W-same-WAS",
+      "type": "REG",
+      "away": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "home": "WAS",
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NO-ATL",
+      "type": "REG",
+      "away": "NO",
+      "home": "ATL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NO-CAR",
+      "type": "REG",
+      "away": "NO",
+      "home": "CAR",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NO-HOU",
+      "type": "REG",
+      "away": "NO",
+      "home": "HOU",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-NO-IND",
+      "type": "REG",
+      "away": "NO",
+      "home": "IND",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-NO-LAR",
+      "type": "REG",
+      "away": "NO",
+      "home": "LAR",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NO-NFC-N-same",
+      "type": "REG",
+      "away": "NO",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NO-SEA",
+      "type": "REG",
+      "away": "NO",
+      "home": "SEA",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NO-TB",
+      "type": "REG",
+      "away": "NO",
+      "home": "TB",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NYG-BUF",
+      "type": "REG",
+      "away": "NYG",
+      "home": "BUF",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-NYG-CHI",
+      "type": "REG",
+      "away": "NYG",
+      "home": "CHI",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NYG-DAL",
+      "type": "REG",
+      "away": "NYG",
+      "home": "DAL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NYG-DET",
+      "type": "REG",
+      "away": "NYG",
+      "home": "DET",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NYG-MIA",
+      "type": "REG",
+      "away": "NYG",
+      "home": "MIA",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-NYG-NFC-S-same",
+      "type": "REG",
+      "away": "NYG",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NYG-PHI",
+      "type": "REG",
+      "away": "NYG",
+      "home": "PHI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NYG-WAS",
+      "type": "REG",
+      "away": "NYG",
+      "home": "WAS",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NYJ-AFC-S-same",
+      "type": "REG",
+      "away": "NYJ",
+      "home": {
+        "division": "AFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-NYJ-BAL",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "BAL",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NYJ-BUF",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "BUF",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NYJ-CIN",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "CIN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-NYJ-DAL",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "DAL",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-NYJ-MIA",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "MIA",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NYJ-NE",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "NE",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-NYJ-NFC-S-same",
+      "type": "REG",
+      "away": "NYJ",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-NYJ-NYG",
+      "type": "REG",
+      "away": "NYJ",
+      "home": "NYG",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-PHI-DAL",
+      "type": "REG",
+      "away": "PHI",
+      "home": "DAL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-PHI-GB",
+      "type": "REG",
+      "away": "PHI",
+      "home": "GB",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-PHI-MIN",
+      "type": "REG",
+      "away": "PHI",
+      "home": "MIN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-PHI-NE",
+      "type": "REG",
+      "away": "PHI",
+      "home": "NE",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-PHI-NFC-S-same",
+      "type": "REG",
+      "away": "PHI",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-PHI-NYG",
+      "type": "REG",
+      "away": "PHI",
+      "home": "NYG",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-PHI-NYJ",
+      "type": "REG",
+      "away": "PHI",
+      "home": "NYJ",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-PHI-WAS",
+      "type": "REG",
+      "away": "PHI",
+      "home": "WAS",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-PIT-AFC-W-same",
+      "type": "REG",
+      "away": "PIT",
+      "home": {
+        "division": "AFC-W",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-PIT-BAL",
+      "type": "REG",
+      "away": "PIT",
+      "home": "BAL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-PIT-CIN",
+      "type": "REG",
+      "away": "PIT",
+      "home": "CIN",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-PIT-CLE",
+      "type": "REG",
+      "away": "PIT",
+      "home": "CLE",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-PIT-LAR",
+      "type": "REG",
+      "away": "PIT",
+      "home": "LAR",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-PIT-NE",
+      "type": "REG",
+      "away": "PIT",
+      "home": "NE",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-PIT-NFC-N-same",
+      "type": "REG",
+      "away": "PIT",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-PIT-NYJ",
+      "type": "REG",
+      "away": "PIT",
+      "home": "NYJ",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-PIT-SEA",
+      "type": "REG",
+      "away": "PIT",
+      "home": "SEA",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-SEA-ARI",
+      "type": "REG",
+      "away": "SEA",
+      "home": "ARI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-SEA-ATL",
+      "type": "REG",
+      "away": "SEA",
+      "home": "ATL",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-SEA-BAL",
+      "type": "REG",
+      "away": "SEA",
+      "home": "BAL",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-SEA-CAR",
+      "type": "REG",
+      "away": "SEA",
+      "home": "CAR",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-SEA-CIN",
+      "type": "REG",
+      "away": "SEA",
+      "home": "CIN",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-SEA-LAR",
+      "type": "REG",
+      "away": "SEA",
+      "home": "LAR",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-SEA-NFC-E-same",
+      "type": "REG",
+      "away": "SEA",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-SEA-SF",
+      "type": "REG",
+      "away": "SEA",
+      "home": "SF",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-SF-ARI",
+      "type": "REG",
+      "away": "SF",
+      "home": "ARI",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-SF-CLE",
+      "type": "REG",
+      "away": "SF",
+      "home": "CLE",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-SF-LAR",
+      "type": "REG",
+      "away": "SF",
+      "home": "LAR",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-SF-NFC-E-same",
+      "type": "REG",
+      "away": "SF",
+      "home": {
+        "division": "NFC-E",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-SF-NO",
+      "type": "REG",
+      "away": "SF",
+      "home": "NO",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-SF-PIT",
+      "type": "REG",
+      "away": "SF",
+      "home": "PIT",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-SF-SEA",
+      "type": "REG",
+      "away": "SF",
+      "home": "SEA",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-SF-TB",
+      "type": "REG",
+      "away": "SF",
+      "home": "TB",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-TB-ATL",
+      "type": "REG",
+      "away": "TB",
+      "home": "ATL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-TB-CAR",
+      "type": "REG",
+      "away": "TB",
+      "home": "CAR",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-TB-HOU",
+      "type": "REG",
+      "away": "TB",
+      "home": "HOU",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-TB-IND",
+      "type": "REG",
+      "away": "TB",
+      "home": "IND",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-TB-LAR",
+      "type": "REG",
+      "away": "TB",
+      "home": "LAR",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-TB-NFC-N-same",
+      "type": "REG",
+      "away": "TB",
+      "home": {
+        "division": "NFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-TB-NO",
+      "type": "REG",
+      "away": "TB",
+      "home": "NO",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-TB-SEA",
+      "type": "REG",
+      "away": "TB",
+      "home": "SEA",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-TEN-AFC-N-same",
+      "type": "REG",
+      "away": "TEN",
+      "home": {
+        "division": "AFC-N",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-TEN-DEN",
+      "type": "REG",
+      "away": "TEN",
+      "home": "DEN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-TEN-HOU",
+      "type": "REG",
+      "away": "TEN",
+      "home": "HOU",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-TEN-IND",
+      "type": "REG",
+      "away": "TEN",
+      "home": "IND",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-TEN-JAX",
+      "type": "REG",
+      "away": "TEN",
+      "home": "JAX",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-TEN-LV",
+      "type": "REG",
+      "away": "TEN",
+      "home": "LV",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-TEN-NFC-W-same",
+      "type": "REG",
+      "away": "TEN",
+      "home": {
+        "division": "NFC-W",
+        "finish": "same"
+      },
+      "matchup": "interconference_17th"
+    },
+    {
+      "id": "2031-REG-TEN-NO",
+      "type": "REG",
+      "away": "TEN",
+      "home": "NO",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-TEN-TB",
+      "type": "REG",
+      "away": "TEN",
+      "home": "TB",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-WAS-DAL",
+      "type": "REG",
+      "away": "WAS",
+      "home": "DAL",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-WAS-GB",
+      "type": "REG",
+      "away": "WAS",
+      "home": "GB",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-WAS-MIN",
+      "type": "REG",
+      "away": "WAS",
+      "home": "MIN",
+      "matchup": "conference_rotation"
+    },
+    {
+      "id": "2031-REG-WAS-NE",
+      "type": "REG",
+      "away": "WAS",
+      "home": "NE",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-WAS-NFC-S-same",
+      "type": "REG",
+      "away": "WAS",
+      "home": {
+        "division": "NFC-S",
+        "finish": "same"
+      },
+      "matchup": "conference_standings"
+    },
+    {
+      "id": "2031-REG-WAS-NYG",
+      "type": "REG",
+      "away": "WAS",
+      "home": "NYG",
+      "matchup": "division"
+    },
+    {
+      "id": "2031-REG-WAS-NYJ",
+      "type": "REG",
+      "away": "WAS",
+      "home": "NYJ",
+      "matchup": "interconference_rotation"
+    },
+    {
+      "id": "2031-REG-WAS-PHI",
+      "type": "REG",
+      "away": "WAS",
+      "home": "PHI",
+      "matchup": "division"
+    }
+  ]
+}
