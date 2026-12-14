@@ -1,11 +1,23 @@
-# Weekly data refresh: pulls the latest nflverse schedule and results,
-# rebuilds data/seasons, checks it, and commits any real change to main.
-# GitHub Pages then republishes the site. Free on a public repository.
+# Data refresh: pulls the latest nflverse schedule and results, rebuilds
+# data/seasons, checks it, and commits any real change to main. GitHub Pages
+# then republishes the site. Free on a public repository.
+#
+# nflverse updates games.csv every 10-30 minutes, so a final score is there
+# soon after a game ends. Rather than track every kickoff (Thursday, Sunday
+# and Monday nights, London/Germany mornings, Saturdays late in the season,
+# Thanksgiving, Black Friday, Christmas), this runs every 30 minutes through
+# every game window, every day, plus once overnight. A run with no real
+# change commits nothing, so off days and the off-season cost nothing.
 name: Update schedule data
 
 on:
   schedule:
-    - cron: "0 15 * * 2" # Tuesdays 15:00 UTC (9 or 10 AM Central), after Monday Night Football
+    # Every 30 minutes, 14:07-06:37 UTC (9 AM-1:37 AM Eastern in the fall).
+    # Odd minutes avoid GitHub's busiest top-of-the-hour queue.
+    - cron: "7,37 14-23 * * *"
+    - cron: "7,37 0-6 * * *"
+    # Once overnight, for corrections and the May schedule release.
+    - cron: "7 11 * * *"
   workflow_dispatch: {} # "Run workflow" button on the Actions tab
 
 permissions:
@@ -46,7 +58,9 @@ jobs:
           if git diff --cached -U0 | grep '^[+-] ' | grep -vq '"updated"'; then
             git config user.name  "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Update schedule data ($(date -u +%Y-%m-%d))"
+            git commit -m "Update schedule data ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+            # Someone may have merged to main since checkout.
+            git pull --rebase --quiet
             git push
           else
             echo "No schedule changes this week."
