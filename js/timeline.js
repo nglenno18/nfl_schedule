@@ -60,7 +60,8 @@ function cellFor(teamId, g, mark) {
     cell.classList.add("neutral");
     cell.title = `${g.venue.name}, ${g.venue.city}`;
   }
-  if (mark?.(g)) cell.classList.add("unseen");
+  const m = mark?.(g);
+  if (m) cell.classList.add(m);
   return cell;
 }
 
@@ -189,7 +190,7 @@ function legend(projected, marking) {
   l.append(el("span", null, el("i", "sw home"), " Home"), el("span", null, el("i", "sw away"), " Away (@)"));
   if (!projected) l.append(el("span", null, el("i", "sw r-W"), " Win"), el("span", null, el("i", "sw r-L"), " Loss"), el("span", null, el("i", "sw bye"), " Bye"));
   l.append(el("span", null, el("i", "sw neutral"), " International / neutral site"));
-  if (marking) l.append(el("span", null, el("i", "sw unseen"), " A stadium you haven't been to"));
+  if (marking) l.append(el("span", null, el("i", "sw unseen"), " A stadium you haven't been to"), el("span", null, el("i", "sw seen-stadium"), " Faded: a stadium you've seen"));
   l.append(el("span", null, "Tap a game to see why they play"));
   return l;
 }

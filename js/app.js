@@ -273,9 +273,12 @@ async function apply(next) {
       map,
       onChange: () => apply(state).catch(showError),
       // Timeline dot: an upcoming road game at a stadium not ticked yet.
+      // Timeline marks for road games: an orange dot for a stadium not ticked
+      // yet, faded for one already seen.
       mark: (g) => {
         const name = stadiumOf(league, g);
-        return !!name && name !== home && !been.has(name) && !isDecided(g.result);
+        if (!name || name === home || isDecided(g.result)) return null;
+        return been.has(name) ? "seen-stadium" : "unseen";
       },
     };
   }
