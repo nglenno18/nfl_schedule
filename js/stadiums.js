@@ -11,6 +11,7 @@
 import { isDecided } from "./data.js";
 import { showTile, closeTile } from "./timeline.js";
 import { addVisit, removeVisit } from "./visits.js";
+import { paintTeam } from "./colors.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -154,7 +155,9 @@ export function renderStadiumPanel(league, opts) {
   box.open = filtering || sessionStorage.getItem("nfl-schedule:stadiums-open") !== "0";
   box.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadiums-open", box.open ? "1" : "0"));
 
-  const names = [...at].map((k) => rows.find((r) => r.key === k)?.name).filter(Boolean);
+  // "Huntington Bank Field (Browns)": the home team makes the stadium obvious.
+  const names = [...at].map((k) => rows.find((r) => r.key === k)).filter(Boolean)
+    .map((r) => `${r.name} (${r.hosts.map((id) => league.teamById.get(id).name).join(" & ")})`);
   const opps = [...vs].map((id) => league.teamById.get(id).name);
   const joinUp = (xs, many) => (xs.length <= 2 ? xs.join(" and ") : `${xs.length} ${many}`);
   box.append(el("summary", null,
@@ -319,9 +322,12 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
     if (on || homeKeys.has(r.key)) {
       const t = svg("text", { y: -16, "text-anchor": "middle" });
       const picked = vsMode ? r.hosts.filter((id) => vsMode.vs.has(id)) : [];
-      t.textContent = (picked.length ? picked : r.hosts).join("/");
+      const show = picked.length ? picked : r.hosts;
+      // A selected stadium is labelled with its team's name, not just the code.
+      t.textContent = on ? show.map((id) => league.teamById.get(id).name).join(" & ") : show.join("/");
       g.append(t);
     }
+    if (on) paintTeam(g, league.teamById.get((vsMode ? r.hosts.filter((id) => vsMode.vs.has(id)) : r.hosts)[0]));
     g.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
       e.preventDefault();
@@ -377,6 +383,7 @@ function chooser(league, rows, at, visits, vsMode, onToggle) {
     b.setAttribute("aria-pressed", String(on));
     b.addEventListener("click", () => { closeTile(); act(); });
     box.append(b);
+    return b;
   };
   for (const r of rows) {
     const been = (visits[r.key] ?? []).length;
@@ -385,11 +392,12 @@ function chooser(league, rows, at, visits, vsMode, onToggle) {
       for (const id of r.hosts) {
         const t = league.teamById.get(id);
         const n = vsMode.oppCounts.get(id) ?? 0;
-        choice(vsMode.vs.has(id), `vs ${t.location} ${t.name}`, `${n} upcoming game${n === 1 ? "" : "s"} · ${r.name}`, seen, () => vsMode.onToggle(id));
+        paintTeam(choice(vsMode.vs.has(id), `vs ${t.location} ${t.name}`, `${n} upcoming game${n === 1 ? "" : "s"} · ${r.name}`, seen, () => vsMode.onToggle(id)), t);
       }
     } else {
       const hosts = r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
-      choice(at.has(r.key), `at ${r.name}`, `${hosts} · ${r.next ? `Next: ${nextText(r.next)}` : r.maybe.length ? `Maybe ${r.maybe[0].season}` : "None scheduled"}`, seen, () => onToggle(r.key));
+      const b = choice(at.has(r.key), r.name, `Home of the ${hosts} · ${r.next ? `Next: ${nextText(r.next)}` : r.maybe.length ? `Maybe ${r.maybe[0].season}` : "None scheduled"}`, seen, () => onToggle(r.key));
+      paintTeam(b, league.teamById.get(r.hosts[0]));
     }
   }
   return box;

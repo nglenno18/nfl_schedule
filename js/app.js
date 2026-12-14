@@ -8,6 +8,7 @@ import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInVi
 import { renderSchedule } from "./view.js";
 import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
 import { loadVisits, visitSeasons } from "./visits.js";
+import { paintTeam } from "./colors.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -127,21 +128,6 @@ function btn(cls, text, data) {
   return b;
 }
 
-/** Give a team chip its colours as CSS variables (--t1 primary, --t2 secondary, --tfg text on primary). */
-function paintTeam(b, t) {
-  const [a, c] = t.colors ?? [];
-  if (!a) return;
-  const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
-  b.classList.add("tc");
-  b.style.setProperty("--t1", a);
-  b.style.setProperty("--t2", c);
-  b.style.setProperty("--tfg", lum(a) > 0.35 ? "#111" : "#fff");
-  // On a dark page a near-black primary disappears: use the secondary there instead.
-  b.style.setProperty("--t-bright", lum(a) < 0.04 && c ? c : a);
-}
-
 function buildPicker() {
   const root = $("#picker-divs");
   for (const conf of league.conferences) {
@@ -254,7 +240,9 @@ function syncControls() {
   }
   for (const k of state.at) {
     const st = allStadiums(league).get(k);
-    const b = btn("pchip on removable st-chip", `at ${st.name}`, { remove: `@${k}` });
+    const hosts = st.hosts.map((id) => league.teamById.get(id).name).join(" & ");
+    const b = btn("pchip on removable st-chip", `${hosts} · ${st.name}`, { remove: `@${k}` });
+    paintTeam(b, league.teamById.get(st.hosts[0]));
     b.setAttribute("aria-label", `Remove stadium ${st.name}`);
     chosen.append(b);
   }
