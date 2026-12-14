@@ -61,6 +61,15 @@ function expand(token) {
 }
 
 /** The shortest list of ids for a set of teams: whole conferences, then whole divisions, then teams. */
+/** A little cheesehead wedge, drawn here (no logos). */
+function cheesehead() {
+  const s = document.createElement("span");
+  s.className = "cheesehead";
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = '<svg viewBox="0 0 32 22" width="1.5em" height="1.05em"><path d="M2 19 L16 3 L30 14 L30 19 Z" fill="#ffc72c" stroke="#b8860b" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 19 L30 14" stroke="#e0a800" stroke-width="1.2"/><circle cx="11" cy="15" r="1.8" fill="#d99a00"/><circle cx="18" cy="11.5" r="1.4" fill="#d99a00"/><circle cx="23" cy="16.5" r="1.6" fill="#d99a00"/><circle cx="15" cy="17.5" r="1" fill="#d99a00"/></svg>';
+  return s;
+}
+
 function compress(teams) {
   const left = new Set(teams);
   const out = [];
@@ -236,6 +245,7 @@ function syncControls() {
   for (const t of tokens) {
     const b = btn("pchip on removable", label(t), { remove: t });
     if (league.teamById.has(t)) paintTeam(b, league.teamById.get(t));
+    if (t === "CHI") b.prepend(cheesehead());
     b.setAttribute("aria-label", `Remove ${label(t)}`);
     chosen.append(b);
   }
@@ -256,6 +266,8 @@ function syncControls() {
   // One tap back to every team.
   if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
+  // A Packers fan's site.
+  $("#egg").hidden = !state.teams.has("CHI");
 
   // Selected state in the picker.
   for (const b of document.querySelectorAll("#picker [data-pick]")) {
