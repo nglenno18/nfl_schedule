@@ -61,6 +61,16 @@ function expand(token) {
 }
 
 /** The shortest list of ids for a set of teams: whole conferences, then whole divisions, then teams. */
+/** Size the Bears banner to fill one line, whatever font the phone has. */
+function fitEgg() {
+  const egg = $("#egg");
+  if (egg.hidden) return;
+  egg.style.fontSize = "100px";
+  const room = egg.clientWidth - 8;
+  egg.style.fontSize = `${Math.min(88, Math.floor((100 * room) / egg.scrollWidth))}px`;
+}
+addEventListener("resize", () => fitEgg());
+
 /** A little cheesehead wedge, drawn here (no logos). */
 function cheesehead() {
   const s = document.createElement("span");
@@ -268,6 +278,7 @@ function syncControls() {
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
   // A Packers fan's site.
   $("#egg").hidden = !state.teams.has("CHI");
+  fitEgg();
 
   // Selected state in the picker.
   for (const b of document.querySelectorAll("#picker [data-pick]")) {
