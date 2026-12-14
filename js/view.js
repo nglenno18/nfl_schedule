@@ -7,6 +7,7 @@
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile } from "./timeline.js";
 import { renderStadiumPanel, stadiumOf } from "./stadiums.js";
+import { starButton } from "./interested.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -104,6 +105,7 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip }) {
   }
   if (isDecided(g.matchup) && !hideChip) meta.append(el("span", `chip m-${g.matchup}`, MATCHUP_LABELS[g.matchup] ?? g.matchup));
   card.append(meta);
+  card.append(starButton(g));
 
   if (isDecided(g.explanation)) {
     const d = el("details", "why");
