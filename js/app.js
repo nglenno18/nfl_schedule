@@ -18,7 +18,8 @@ let renderToken = 0;
 
 function toHash(s) {
   const p = new URLSearchParams();
-  p.set("season", s.years.length > 1 ? `${s.years[0]}-${s.years.at(-1)}` : String(s.years[0]));
+  // "all" rather than a range, so a saved link keeps covering every season as new ones are added.
+  p.set("season", isAllYears(s.years) && s.years.length > 1 ? "all" : s.years.length > 1 ? `${s.years[0]}-${s.years.at(-1)}` : String(s.years[0]));
   if (s.teams.size) p.set("teams", compress(s.teams).join(","));
   if (s.mode === "list") p.set("view", "list");
   if (s.explain) p.set("why", "1");
@@ -28,7 +29,8 @@ function toHash(s) {
 function fromHash(hash) {
   const p = new URLSearchParams(hash.replace(/^#/, ""));
   const s = {};
-  if (p.has("season")) {
+  if (p.get("season") === "all") s.years = seasonIndex.map((e) => e.season);
+  else if (p.has("season")) {
     // "2026" or a range "2026-2030" (a multi-year view, seasons stacked in order).
     const [a, b = a] = p.get("season").split("-").map(Number);
     if (a && b >= a) s.years = Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -97,8 +99,12 @@ function fillThrough() {
   const from = state.years[0];
   sel.replaceChildren(new Option("Just this season", from));
   for (const e of seasonIndex) if (e.season > from) sel.append(new Option(`Through ${e.season}`, e.season));
-  sel.value = String(state.years.at(-1));
+  const all = seasonIndex.map((e) => e.season);
+  sel.append(new Option(`All years (${all[0]}–${all.at(-1)})`, "all"));
+  sel.value = isAllYears(state.years) ? "all" : String(state.years.at(-1));
 }
+
+const isAllYears = (years) => years.length === seasonIndex.length;
 
 // ---- team picker -----------------------------------------------------------
 // One panel with search, quick picks (All, AFC, NFC), and every division with
@@ -151,6 +157,7 @@ function buildPicker() {
   $("#chosen").addEventListener("click", (e) => {
     const b = e.target.closest("[data-remove]");
     if (!b) return;
+    if (b.dataset.remove === "__all") return apply({ ...state, teams: new Set() }).catch(showError);
     const drop = new Set(expand(b.dataset.remove));
     apply({ ...state, teams: new Set([...state.teams].filter((id) => !drop.has(id))) }).catch(showError);
   });
@@ -211,6 +218,8 @@ function syncControls() {
     b.setAttribute("aria-label", `Remove ${label(t)}`);
     chosen.append(b);
   }
+  // One tap back to every team.
+  if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
   chosen.hidden = !tokens.length;
 
   // Selected state in the picker.
@@ -228,7 +237,11 @@ function readControls() {
   const span = state.years.length - 1;
   const last = seasonIndex.at(-1).season;
   const changedStart = from !== state.years[0];
-  const to = changedStart ? Math.min(from + span, last) : Math.max(from, Number($("#through").value));
+  const through = $("#through").value;
+  if (!changedStart && through === "all") {
+    return { ...state, years: seasonIndex.map((e) => e.season), explain: $("#explain").checked, mode: document.querySelector("input[name=mode]:checked").value };
+  }
+  const to = changedStart ? Math.min(from + span, last) : Math.max(from, Number(through));
   const years = seasonIndex.map((e) => e.season).filter((y) => y >= from && y <= to);
   return { ...state, years, explain: $("#explain").checked, mode: document.querySelector("input[name=mode]:checked").value };
 }
@@ -262,7 +275,7 @@ async function apply(next) {
 }
 
 function titleFor(s) {
-  const year = s.years.length > 1 ? `${s.years[0]}–${s.years.at(-1)}` : String(s.years[0]);
+  const year = isAllYears(s.years) && s.years.length > 1 ? "All years" : s.years.length > 1 ? `${s.years[0]}–${s.years.at(-1)}` : String(s.years[0]);
   if (!s.teams.size) return year;
   const tokens = compress(s.teams);
   if (s.teams.size === 1) {
