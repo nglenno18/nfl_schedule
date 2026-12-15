@@ -540,8 +540,26 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
     box.append(listTools());
     return box;
   }
+  // Oldest or newest first; each visit keeps its number in the order it happened.
+  const newest = localStorage.getItem("nfl-schedule:visits-order") === "desc";
+  const sortBar = el("div", "st-mode st-visit-order", el("span", "muted", "Order:"));
+  sortBar.setAttribute("role", "radiogroup");
+  sortBar.setAttribute("aria-label", "Order visits");
+  for (const [v, text] of [["asc", "Oldest first"], ["desc", "Newest first"]]) {
+    const on = (v === "desc") === newest;
+    const b = el("button", `pchip${on ? " on" : ""}`, text);
+    b.type = "button";
+    b.setAttribute("role", "radio");
+    b.setAttribute("aria-checked", String(on));
+    b.addEventListener("click", () => {
+      try { localStorage.setItem("nfl-schedule:visits-order", v); } catch { /* private mode */ }
+      onVisitsChange();
+    });
+    sortBar.append(b);
+  }
   const ol = el("ol", "st-visit-list");
-  for (const { k, d } of all) {
+  const numbered = all.map((v, i) => ({ ...v, n: i + 1 }));
+  for (const { k, d, n } of newest ? numbered.reverse() : numbered) {
     const r = byKey.get(k);
     const g = gameAt(league, visitGames, k, d);
     const del = el("button", "st-visit-del", "×");
@@ -556,9 +574,10 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
         el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day"),
         factToggle(league, facts, r, { storeKey: `visit-${k}-${d}`, showTag: true })),
       del);
+    li.dataset.n = n;
     paintTeam(li, league.teamById.get(r.hosts[0]));
     ol.append(li);
   }
-  box.append(el("h4", "st-group", `Stadiums visited, in order (${all.length})`), ol, listTools());
+  box.append(el("h4", "st-group", `Stadiums visited (${all.length})`), sortBar, ol, listTools());
   return box;
 }
