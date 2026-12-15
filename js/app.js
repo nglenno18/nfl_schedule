@@ -290,7 +290,7 @@ function syncControls() {
     b.setAttribute("aria-label", `Remove ${team.name}`);
     teamChips.append(b);
   }
-  teamChips.hidden = !state.teams.size;
+  teamChips.hidden = state.teams.size < 2;
 
   // Stadium and opponent chips.
   const chosen = $("#chosen");
