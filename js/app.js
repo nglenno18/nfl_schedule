@@ -62,7 +62,7 @@ function expand(token) {
 /** The shortest list of ids for a set of teams: whole conferences, then whole divisions, then teams. */
 /**
  * A Packers fan's site: "GO PACK GO!" flashes for 5 seconds when the picker
- * is closed (Done) with the Bears picked, or when the page opens on them.
+ * is closed (Done) with the Packers picked, or when the page opens on them.
  */
 let eggTimer = 0;
 function hideEgg() {
@@ -70,8 +70,8 @@ function hideEgg() {
   $("#egg").classList.remove("fading");
   $("#egg").hidden = true;
 }
-// The banner shows whenever the Bears or the Packers are among the picked teams.
-const eggTeams = () => state.teams.has("CHI") || state.teams.has("GB");
+// The banner shows whenever the Packers are among the picked teams.
+const eggTeams = () => state.teams.has("GB");
 
 function flashEgg() {
   hideEgg();
@@ -95,6 +95,15 @@ function fitEgg() {
 }
 addEventListener("resize", () => fitEgg());
 document.fonts?.load('3rem "Anton Packers"', "GO PACK GO!").then(() => fitEgg()).catch(() => {});
+
+/** A little box cheese grater, for the Bears chip (drawn here, no logos). */
+function cheeseGrater() {
+  const s = document.createElement("span");
+  s.className = "cheesehead";
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = '<svg viewBox="0 0 22 26" width="0.95em" height="1.15em"><path d="M8 1.5h6v3H8z" fill="#8a9099"/><path d="M5 5h12l3 19.5H2z" fill="#d7dbe0" stroke="#6b7280" stroke-width="1.3" stroke-linejoin="round"/><g fill="#5b6470"><circle cx="8.5" cy="10" r="1.1"/><circle cx="13.5" cy="10" r="1.1"/><circle cx="7.5" cy="15" r="1.1"/><circle cx="11" cy="15" r="1.1"/><circle cx="14.5" cy="15" r="1.1"/><circle cx="7" cy="20" r="1.1"/><circle cx="11" cy="20" r="1.1"/><circle cx="15" cy="20" r="1.1"/></g></svg>';
+  return s;
+}
 
 /** A little cheesehead wedge, drawn here (no logos). */
 function cheesehead() {
@@ -286,7 +295,8 @@ function syncControls() {
     const team = league.teamById.get(id);
     const b = btn("pchip on removable", team.name, { remove: id });
     paintTeam(b, team);
-    if (id === "CHI") b.prepend(cheesehead());
+    if (id === "GB") b.prepend(cheesehead());
+    if (id === "CHI") b.prepend(cheeseGrater());
     b.setAttribute("aria-label", `Remove ${team.name}`);
     teamChips.append(b);
   }
