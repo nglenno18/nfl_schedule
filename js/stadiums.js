@@ -13,6 +13,7 @@ import { showTile, closeTile } from "./timeline.js";
 import { addVisit, removeVisit } from "./visits.js";
 import { paintTeam } from "./colors.js";
 import { factToggle, futureTag, changing } from "./facts.js";
+import { listTools, listText } from "./backup.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -250,7 +251,7 @@ export function renderStadiumPanel(league, opts) {
   }
 
 
-  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange));
+  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange, facts));
   // "Game Plan" (js/interested.js) fills this once its seasons are loaded.
   box.append(Object.assign(el("div", "st-trips-slot"), { id: "trip-slot" }));
 
@@ -498,7 +499,7 @@ function gameText(league, g) {
 }
 
 /** "My visits": add the days you went, see them per stadium. */
-function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
+function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = null) {
   const byKey = new Map(rows.map((r) => [r.key, r]));
   const keys = Object.keys(visits).filter((k) => byKey.has(k) && visits[k].length);
   const box = el("details", "st-visits");
@@ -526,16 +527,19 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
   });
   box.append(form);
 
-  if (!keys.length) {
-    box.append(el("p", "muted st-visit-empty", "Log the days you went to a stadium. They're saved in this browser only."));
-    return box;
-  }
   // Every visit in the order it happened, with the game played there that day.
   const all = keys.flatMap((k) => visits[k].map((d) => ({ k, d }))).sort((a, b) => a.d.localeCompare(b.d) || a.k.localeCompare(b.k));
-  const listBox = el("details", "st-visit-box");
-  listBox.open = sessionStorage.getItem("nfl-schedule:visit-list-open") !== "0";
-  listBox.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:visit-list-open", listBox.open ? "1" : "0"));
-  listBox.append(el("summary", null, `Stadiums visited, in order (${all.length})`));
+  // For "Copy list" (js/backup.js): one line per visit.
+  listText.visits = () => all.map(({ k, d }) => {
+    const r = byKey.get(k);
+    const g = gameAt(league, visitGames, k, d);
+    return `${dayText(d)} · ${r.name}, ${r.city}${g ? ` · ${gameText(league, g)}` : ""}`;
+  });
+  if (!keys.length) {
+    box.append(el("p", "muted st-visit-empty", "Log the days you went to a stadium. They're saved in this browser only."));
+    box.append(listTools());
+    return box;
+  }
   const ol = el("ol", "st-visit-list");
   for (const { k, d } of all) {
     const r = byKey.get(k);
@@ -549,12 +553,12 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
       el("div", "st-visit-text",
         el("div", "st-visit-when", dayText(d)),
         el("div", "st-name", r.name, el("span", "st-hosts", `${host} · ${r.city}`)),
-        el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day")),
+        el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day"),
+        factToggle(league, facts, r, { storeKey: `visit-${k}-${d}` })),
       del);
     paintTeam(li, league.teamById.get(r.hosts[0]));
     ol.append(li);
   }
-  listBox.append(ol);
-  box.append(listBox);
+  box.append(el("h4", "st-group", `Stadiums visited, in order (${all.length})`), ol, listTools());
   return box;
 }
