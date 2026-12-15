@@ -343,7 +343,7 @@ async function apply(next) {
     at: state.at,
     map,
     who,
-    homeKeys: new Set([...state.teams].map((id) => homeKey(league, id))),
+    homeKeys: new Map([...state.teams].map((id) => [homeKey(league, id), id])),
     lastSeason: lastYear,
     onToggle: (key) => apply(toggleStadium(key)).catch(showError),
     onClear: () => apply({ ...state, at: new Set(), vs: new Set() }).catch(showError),

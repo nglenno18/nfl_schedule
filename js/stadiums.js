@@ -147,7 +147,7 @@ function svg(tag, attrs, ...children) {
 /**
  * The stadium filter panel.
  * opts = { rows, at: Set of keys, map, who: "the Chiefs" | "these teams",
- *          homeKeys: Set (home stadiums of the selected teams, labelled),
+ *          homeKeys: Map stadium key -> selected team id (its home, starred on the map),
  *          lastSeason, onToggle(key), onClear() }
  */
 export function renderStadiumPanel(league, opts) {
@@ -315,6 +315,17 @@ function declutter(points, minSep) {
   return pos;
 }
 
+// A five-point star, outer radius 15, centred on 0,0.
+const STAR = (() => {
+  const pts = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 6.5 : 15;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    pts.push(`${(r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${pts.join("L")}Z`;
+})();
+
 function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
   const wrap = el("div", "st-map");
   const root = svg("svg", { viewBox: `0 0 ${map.width} ${map.height}`, role: "group", "aria-label": "Stadium map: tap a stadium to filter" });
@@ -339,6 +350,15 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
     const g = svg("g", { class: `pin ${st}${been ? " been" : ""}`, transform: `translate(${p.x} ${p.y})`, tabindex: "0", role: "checkbox", "aria-checked": String(on), "aria-label": label, "data-key": r.key },
       svg("title", null), svg("circle", { r: 9, class: "dot" }));
     if (been) g.append(svg("circle", { r: 14, class: "ring" }));
+    // A selected team's home: a big star in its colours, unlike every other pin.
+    if (homeKeys.has(r.key)) {
+      g.classList.add("home");
+      const star = svg("path", { class: "home-star", d: STAR });
+      const t = league.teamById.get(homeKeys.get(r.key));
+      star.style.fill = t.colors[0];
+      star.style.stroke = t.colors[1] ?? "#fff";
+      g.append(svg("g", { class: "home-star-wrap" }, star));
+    }
     g.querySelector("title").textContent = `${label}: ${r.visits.length} upcoming game${r.visits.length === 1 ? "" : "s"}${been ? " · visited" : ""}`;
     if (on || homeKeys.has(r.key)) {
       const t = svg("text", { y: -16, "text-anchor": "middle" });
@@ -384,6 +404,7 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
   wrap.append(root);
   const legend = el("div", "tl-legend muted st-legend");
   legend.append(...[
+    homeKeys.size ? el("span", null, el("b", "home-sw", "★"), homeKeys.size === 1 ? " Your team's home" : " Your teams' homes") : null,
     el("span", null, el("i", "pin-sw on"), " Selected"),
     el("span", null, el("i", "pin-sw has"), vsMode ? " Plays them in the future" : " Has upcoming games"),
     vsMode ? null : el("span", null, el("i", "pin-sw maybe"), " Maybe (standings)"),
