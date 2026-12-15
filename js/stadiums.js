@@ -12,7 +12,7 @@ import { isDecided } from "./data.js";
 import { showTile, closeTile } from "./timeline.js";
 import { addVisit, removeVisit } from "./visits.js";
 import { paintTeam } from "./colors.js";
-import { factToggle, futureTag, changing } from "./facts.js";
+import { factToggle, futureTag, futureRoofChip, changing } from "./facts.js";
 import { listTools, listText } from "./backup.js";
 import { sectionSummary } from "./section.js";
 
@@ -277,7 +277,8 @@ export function renderStadiumPanel(league, opts) {
       el("label", "st-check", tick),
       el("div", "st-body",
         el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
-        el("div", "st-city muted", r.city, futureTag(facts?.stadiums[r.name]) ? el("span", `sf-tag sf-${facts.stadiums[r.name].future.status}`, futureTag(facts.stadiums[r.name])) : null),
+        el("div", "st-city muted", r.city, futureTag(facts?.stadiums[r.name]) ? el("span", `sf-tag sf-${facts.stadiums[r.name].future.status}`, futureTag(facts.stadiums[r.name])) : null,
+          futureRoofChip(facts?.stadiums[r.name])),
         when,
         visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null,
         factToggle(league, facts, r, { storeKey: `list-${r.key}` })));
