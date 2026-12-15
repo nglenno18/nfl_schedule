@@ -554,7 +554,7 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
         el("div", "st-visit-when", dayText(d)),
         el("div", "st-name", r.name, el("span", "st-hosts", `${host} · ${r.city}`)),
         el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day"),
-        factToggle(league, facts, r, { storeKey: `visit-${k}-${d}` })),
+        factToggle(league, facts, r, { storeKey: `visit-${k}-${d}`, showTag: true })),
       del);
     paintTeam(li, league.teamById.get(r.hosts[0]));
     ol.append(li);
