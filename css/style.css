@@ -510,9 +510,9 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .egg.fading { opacity: 0; }
 /* a focused Game Plan trip: its gold number, as on the card, sits on the stadium */
 .pin .trip-badge { pointer-events: none; animation: trip-pop 0.25s ease-out; transform-origin: 0 0; }
-.pin .trip-badge circle { fill: #d4a000; stroke: #fff; stroke-width: 3; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.pin .trip-badge circle { fill: #fff; stroke: #d4a000; stroke-width: 3.5; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
 .pin .trip-badge text { font: 800 15px system-ui, sans-serif; fill: #3a2c00; text-anchor: middle; dominant-baseline: central; stroke: none; paint-order: normal; transform: none; }
-.pin .trip-badge.maybe circle { stroke: #d4a000; stroke-dasharray: 4 3; fill: #fff4cc; }
+.pin .trip-badge.maybe circle { stroke: #d4a000; stroke-dasharray: 4 3; fill: #fff; }
 @keyframes trip-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
 @media (max-width: 520px) { .pin .trip-badge { transform: scale(1.7); animation: none; } }
 @media (prefers-reduced-motion: reduce) { .pin .trip-badge { animation: none; } }
