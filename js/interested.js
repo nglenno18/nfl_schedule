@@ -234,7 +234,7 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   });
 
   if (!games.length) {
-    box.append(el("p", "muted", "No games yet. Projected games work too: they keep their place once the NFL sets the date."));
+    box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
     box.append(toolbar(league, [], homeKey));
     return box;
   }
