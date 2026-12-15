@@ -155,7 +155,7 @@ function svg(tag, attrs, ...children) {
  */
 export function renderStadiumPanel(league, opts) {
   const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {},
-    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null } = opts;
+    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null, teamPicked = true } = opts;
   const filtering = at.size > 0 || vs.size > 0;
   const box = el("details", "stadiums");
   box.open = filtering || sessionStorage.getItem("nfl-schedule:stadiums-open") !== "0";
@@ -248,7 +248,9 @@ export function renderStadiumPanel(league, opts) {
       for (const k of at) { const r = byKey.get(k); const c = r && factToggle(league, facts, r, { title: true, storeKey: `map-${k}` }); if (c) cards.append(c); }
       if (cards.childElementCount) box.append(cards);
     }
-    box.append(el("p", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul, clear);
+    // The list of matching games only once a team is picked: for all 32 teams it's just noise.
+    if (teamPicked) box.append(el("p", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul);
+    box.append(clear);
   }
 
 

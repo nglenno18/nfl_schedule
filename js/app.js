@@ -381,6 +381,7 @@ async function apply(next) {
     visits,
     visitGames,
     onVisitsChange: () => apply(state).catch(showError),
+    teamPicked: state.teams.size > 0,
   };
   // A view that starts in a past season shows those seasons' played games too.
   const includePlayed = state.years[0] < defaultYear();
