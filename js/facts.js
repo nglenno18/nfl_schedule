@@ -14,7 +14,7 @@ function el(tag, cls, ...children) {
   return e;
 }
 
-const ROOF = { open: "Open air", retractable: "Retractable roof", dome: "Dome", canopy: "Fixed roof, open sides" };
+const ROOF = { open: "Open air", retractable: "Retractable roof", dome: "Dome", canopy: "Fixed roof, open sides", tbd: "Not decided yet" };
 const SURFACE = { grass: "Grass", turf: "Turf", hybrid: "Hybrid grass" };
 const FUTURE = {
   new: "New stadium",
@@ -63,7 +63,9 @@ export function factCard(league, facts, r) {
   if (tag) {
     // The badge already shows above the card, so the note starts with the details.
     card.append(el("div", "sf-future",
-      el("b", "sf-future-h", f.future.status === "new" ? "New: " : "Plans: "), f.future.text, " ", sourceLinks(facts, f.future.sources)));
+      el("b", "sf-future-h", f.future.status === "new" ? "New: " : "Plans: "), f.future.text, " ", sourceLinks(facts, f.future.sources),
+      el("div", "sf-future-roof", el("b", null, `${f.future.status === "replacing" ? "New stadium's roof" : "Roof after"}: `), ROOF[f.future.roof],
+        f.future.roofNote ? el("span", "muted", ` · ${f.future.roofNote}`) : null)));
   }
 
   const stat = (k, v) => el("div", "sf-stat", el("dt", null, k), el("dd", null, v));
@@ -112,6 +114,7 @@ export function factToggle(league, facts, r, { title = false, open = false, stor
   d.append(el("summary", null,
     title ? el("span", "sf-toggle-name", r.name, el("span", "st-hosts", r.hosts.map((id) => league.teamById.get(id).name).join(" & "))) : el("span", "sf-toggle-name", "Stadium facts"),
     tag && showTag ? el("span", `sf-tag sf-${f.future.status}`, tag) : null,
+    tag && showTag ? futureRoofChip(f) : null,
     el("span", "sf-toggle-sub muted", `${nf.format(f.capacity)} seats · ${f.opened} · ${ROOF[f.roof]} · ${SURFACE[f.surface]}`),
     // Says plainly that it opens: "Show details ▾" / "Hide details ▴" (text set in CSS).
     el("span", "sf-more")));
@@ -122,4 +125,11 @@ export function factToggle(league, facts, r, { title = false, open = false, stor
   d.addEventListener("toggle", () => { fill(); if (key) sessionStorage.setItem(key, d.open ? "1" : "0"); });
   if (title) paintTeam(d, league.teamById.get(r.hosts[0]));
   return d;
+}
+
+/** "→ Dome": what roof a stadium will have after its change, for badges. Null when nothing is changing. */
+export function futureRoofChip(f) {
+  if (!f || ["none", "new"].includes(f.future.status)) return null;
+  const short = { open: "Open air", retractable: "Retractable", dome: "Dome", canopy: "Open sides", tbd: "Roof TBD" };
+  return el("span", `sf-tag sf-roof sf-roof-${f.future.roof}`, `→ ${short[f.future.roof]}`);
 }

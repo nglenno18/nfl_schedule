@@ -131,12 +131,12 @@ Hand-kept facts per stadium, keyed by the stadium name in `teams.json`. Checked 
 |---|---|
 | `sources` | `{ id: { name, url } }`, cited by id below |
 | `stadiums[name].opened`, `capacity` | Year opened; usual NFL seating |
-| `roof` | `open`, `retractable`, `dome` or `canopy` (fixed roof, open sides) |
+| `roof` | **Required.** `open`, `retractable`, `dome` or `canopy` (fixed roof, open sides) |
 | `surface`, `surfaceDetail` | `grass`, `turf` or `hybrid`, plus the exact kind |
 | `downtown`, `miles` | City centre named, and straight-line miles to it |
 | `rank` | `{ usaToday, fanVote }`: USA TODAY 2024 rank and RotoWire 2026 fan vote (1 = best); `usaToday` null for a stadium too new |
 | `reputation` | One sentence |
-| `future` | `{ status, year, text, sources }`; status `none`, `new`, `replacing`, `renovating`, `exploring` or `upgrades` |
+| `future` | `{ status, year, text, sources, roof, roofNote? }`; status `none`, `new`, `replacing`, `renovating`, `exploring` or `upgrades`. `roof` is **required** whenever status isn't `none`: the roof after the change (`open`, `retractable`, `dome`, `canopy`, or `tbd` when not announced) |
 | `souvenirs` | `{ tickets, ticketNote, ticketSources, pins, pinNote, pinSources }`; `tickets` and `pins` are `yes`, `seen` (resale listings only) or `unknown` (not confirmed either way) |
 | `unsure` | Fields to flag as unsure on the card |
 

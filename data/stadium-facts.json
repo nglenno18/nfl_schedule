@@ -129,7 +129,8 @@
     "text": "Opened in 2026 across the street from the 1973 stadium it replaced. About $2.1 billion; a canopy covers about 60% of seats.",
     "sources": [
      "ap-2031"
-    ]
+    ],
+    "roof": "open"
    },
    "souvenirs": {
     "tickets": "yes",
@@ -303,7 +304,8 @@
     "sources": [
      "bengals",
      "ap-2031"
-    ]
+    ],
+    "roof": "open"
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -339,7 +341,9 @@
     "sources": [
      "browns",
      "ap-2031"
-    ]
+    ],
+    "roof": "dome",
+    "roofNote": "Domed."
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -413,7 +417,8 @@
     "text": "Texans say they'll stay at NRG Park and favor renovating the stadium rather than building new. No design or timeline yet; leases run through 2032.",
     "sources": [
      "texans"
-    ]
+    ],
+    "roof": "retractable"
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -482,7 +487,9 @@
     "sources": [
      "jaguars",
      "ap-2031"
-    ]
+    ],
+    "roof": "open",
+    "roofNote": "Stays open air, with a new shade canopy over the seats."
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -518,7 +525,9 @@
     "sources": [
      "titans",
      "ap-2031"
-    ]
+    ],
+    "roof": "dome",
+    "roofNote": "Fully enclosed, with a translucent roof."
    },
    "souvenirs": {
     "tickets": "yes",
@@ -555,7 +564,8 @@
     "text": "Broncos plan a privately funded retractable-roof stadium at Burnham Yard near downtown, targeting the 2031 season.",
     "sources": [
      "broncos"
-    ]
+    ],
+    "roof": "retractable"
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -591,7 +601,9 @@
     "sources": [
      "chiefs",
      "ap-2031"
-    ]
+    ],
+    "roof": "dome",
+    "roofNote": "Fully enclosed, with a translucent roof."
    },
    "souvenirs": {
     "tickets": "yes",
@@ -727,7 +739,9 @@
     "text": "Owner Jeffrey Lurie is exploring a new stadium, possibly domed. The lease ends in 2032; the governor says the team will stay in Philadelphia. Nothing decided.",
     "sources": [
      "eagles"
-    ]
+    ],
+    "roof": "tbd",
+    "roofNote": "Not decided; a domed stadium has been floated."
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -765,7 +779,9 @@
     "sources": [
      "commanders",
      "ap-2031"
-    ]
+    ],
+    "roof": "dome",
+    "roofNote": "Fixed translucent roof."
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -801,7 +817,9 @@
     "sources": [
      "bears",
      "ap-2031"
-    ]
+    ],
+    "roof": "tbd",
+    "roofNote": "Not announced for Arlington Heights; the Indiana option was pitched as a dome."
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -871,7 +889,8 @@
     "text": "No replacement planned. Packers want about $1.5 billion of upgrades over the coming decades; the lease runs through 2032 and talks with the city have been tense.",
     "sources": [
      "packers"
-    ]
+    ],
+    "roof": "open"
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -978,7 +997,8 @@
     "text": "$800 million renovation in stages, including an open-air social patio with a shade overhang, expected to finish by the 2030 season.",
     "sources": [
      "ap-2031"
-    ]
+    ],
+    "roof": "open"
    },
    "souvenirs": {
     "tickets": "unknown",
@@ -1047,7 +1067,9 @@
     "sources": [
      "bucs",
      "ap-2031"
-    ]
+    ],
+    "roof": "open",
+    "roofNote": "Stays open air; the proposed canopy would shade seats, not close the roof."
    },
    "souvenirs": {
     "tickets": "unknown",
