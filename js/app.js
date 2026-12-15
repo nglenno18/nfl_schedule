@@ -273,10 +273,6 @@ function syncControls() {
   // No team yet: the picker asks for one, since everything follows it.
   $("#picker-label").textContent = tokens.length ? "Your teams" : "Start with your teams";
   $("#picker-open").classList.toggle("empty", !tokens.length);
-  // One team: outline the picker in its secondary colour.
-  const one = state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null;
-  $("#picker-open").classList.toggle("one", !!one);
-  $("#picker-open").style.setProperty("--pick-ring", one ? one.colors[1] ?? one.colors[0] : "");
   $("#picker-summary").textContent = !tokens.length ? "🏈 Pick one or more teams"
     : tokens.length <= 3 ? tokens.map(label).join(", ")
     : `${state.teams.size} teams`;
