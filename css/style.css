@@ -514,3 +514,9 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 @keyframes trip-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
 @media (max-width: 520px) { .pin .trip-badge { transform: scale(1.7); animation: none; } }
 @media (prefers-reduced-motion: reduce) { .pin .trip-badge { animation: none; } }
+/* GO PACK GO! bounces word by word to the chant: GO · PACK · GO!, rest, again */
+.egg span { display: inline-block; animation: chant 1.8s cubic-bezier(.3,1.6,.5,1) infinite; transform-origin: 50% 100%; }
+.egg span:nth-child(2) { animation-delay: 0.45s; }
+.egg span:nth-child(3) { animation-delay: 0.9s; }
+@keyframes chant { 0% { transform: translateY(0) scale(1); } 8% { transform: translateY(-0.14em) scale(1.12); } 20%, 100% { transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .egg span { animation: none; } }
