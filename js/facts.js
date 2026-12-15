@@ -61,9 +61,9 @@ export function factCard(league, facts, r) {
 
   const tag = futureTag(f);
   if (tag) {
+    // The badge already shows above the card, so the note starts with the details.
     card.append(el("div", "sf-future",
-      el("b", "sf-tag", tag),
-      " ", f.future.text, " ", sourceLinks(facts, f.future.sources)));
+      el("b", "sf-future-h", f.future.status === "new" ? "New: " : "Plans: "), f.future.text, " ", sourceLinks(facts, f.future.sources)));
   }
 
   const stat = (k, v) => el("div", "sf-stat", el("dt", null, k), el("dd", null, v));
@@ -99,15 +99,17 @@ export function changing(facts, rows) {
  * tap to expand. `title` shows the stadium name in the summary (on the map);
  * the Stadium List already names it.
  */
-export function factToggle(league, facts, r, { title = false, open = false, storeKey = null } = {}) {
+export function factToggle(league, facts, r, { title = false, open = false, storeKey = null, showTag = title } = {}) {
   const f = facts?.stadiums[r.name];
   if (!f) return null;
   const d = el("details", `sf-toggle${title ? " titled" : ""}`);
   const tag = futureTag(f);
   d.append(el("summary", null,
     title ? el("span", "sf-toggle-name", r.name, el("span", "st-hosts", r.hosts.map((id) => league.teamById.get(id).name).join(" & "))) : el("span", "sf-toggle-name", "Stadium facts"),
-    tag && title ? el("span", `sf-tag sf-${f.future.status}`, tag) : null,
-    el("span", "sf-toggle-sub muted", `${nf.format(f.capacity)} seats · ${f.opened} · ${ROOF[f.roof]} · ${SURFACE[f.surface]}`)));
+    tag && showTag ? el("span", `sf-tag sf-${f.future.status}`, tag) : null,
+    el("span", "sf-toggle-sub muted", `${nf.format(f.capacity)} seats · ${f.opened} · ${ROOF[f.roof]} · ${SURFACE[f.surface]}`),
+    // Says plainly that it opens: "Show details ▾" / "Hide details ▴" (text set in CSS).
+    el("span", "sf-more")));
   const key = storeKey && `nfl-schedule:facts-open:${storeKey}`;
   d.open = open || (key && sessionStorage.getItem(key) === "1");
   const fill = () => { if (d.open && !d.querySelector(".sf-card")) d.append(factCard(league, facts, r)); };
