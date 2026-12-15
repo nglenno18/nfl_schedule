@@ -166,6 +166,8 @@ for (const extra of process.argv.slice(2)) checkSeason(path.resolve(extra));
     if (!ROOFS.includes(f.roof)) fail(w, `bad roof ${f.roof}`);
     if (!SURFACES.includes(f.surface)) fail(w, `bad surface ${f.surface}`);
     if (!FUTURES.includes(f.future?.status)) fail(w, `bad future status ${f.future?.status}`);
+    // Roof type is required for every stadium, and for every change coming (new, renovated or planned).
+    if (f.future?.status !== "none" && ![...ROOFS, "tbd"].includes(f.future?.roof)) fail(w, `future.roof is required (open, retractable, dome, canopy or tbd), found ${f.future?.roof}`);
     if (!PINS.includes(f.souvenirs?.pins)) fail(w, `bad souvenirs.pins ${f.souvenirs?.pins}`);
     if (!PINS.includes(f.souvenirs?.tickets)) fail(w, `bad souvenirs.tickets ${f.souvenirs?.tickets}`);
     for (const id of [...(f.sources ?? []), ...(f.future?.sources ?? []), ...(f.souvenirs?.ticketSources ?? []), ...(f.souvenirs?.pinSources ?? [])]) {

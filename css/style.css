@@ -613,3 +613,6 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .filters .picker-open { width: 100%; max-width: 32rem; min-height: 3.3rem; font-size: 1.1rem; font-weight: 700; border-radius: 12px; background: var(--fg); color: var(--bg); border-color: var(--fg); padding-left: 0.9rem; }
 .filters .picker-open::after { color: var(--bg); font-size: 1.1rem; }
 .filters .picker-open.empty { font-size: 1.2rem; font-weight: 800; }
+
+.sf-future-roof { margin-top: 0.3rem; }
+.sf-tag.sf-roof { background: var(--card); border: 1px solid var(--line); color: var(--fg); margin-left: 0.25rem; }
