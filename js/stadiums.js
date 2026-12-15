@@ -12,6 +12,7 @@ import { isDecided } from "./data.js";
 import { showTile, closeTile } from "./timeline.js";
 import { addVisit, removeVisit } from "./visits.js";
 import { paintTeam } from "./colors.js";
+import { factCard, renderFacts, futureTag } from "./facts.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -152,7 +153,7 @@ function svg(tag, attrs, ...children) {
  */
 export function renderStadiumPanel(league, opts) {
   const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {},
-    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {} } = opts;
+    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null } = opts;
   const filtering = at.size > 0 || vs.size > 0;
   const box = el("details", "stadiums");
   box.open = filtering || sessionStorage.getItem("nfl-schedule:stadiums-open") !== "0";
@@ -239,11 +240,18 @@ export function renderStadiumPanel(league, opts) {
     if (sortedResults.length > 25) ul.append(el("li", "muted", `+ ${sortedResults.length - 25} more below`));
     const kind = includePlayed ? "" : "upcoming ";
     if (!sortedResults.length) ul.append(el("li", "muted", `No ${kind}games match${includePlayed ? " in these seasons" : ` through ${lastSeason}`}.`));
+    // A facts card for each stadium picked on the map.
+    if (facts && at.size) {
+      const cards = el("div", "sf-picked");
+      for (const k of at) { const r = byKey.get(k); const c = r && factCard(league, facts, r); if (c) cards.append(c); }
+      if (cards.childElementCount) box.append(cards);
+    }
     box.append(el("p", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul, clear);
   }
 
 
   box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange));
+  if (facts) box.append(renderFacts(league, rows, facts));
   // "Game Plan" (js/interested.js) fills this once its seasons are loaded.
   box.append(Object.assign(el("div", "st-trips-slot"), { id: "trip-slot" }));
 
@@ -268,7 +276,7 @@ export function renderStadiumPanel(league, opts) {
       el("label", "st-check", tick),
       el("div", "st-body",
         el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
-        el("div", "st-city muted", r.city),
+        el("div", "st-city muted", r.city, futureTag(facts?.stadiums[r.name]) ? el("span", `sf-tag sf-${facts.stadiums[r.name].future.status}`, futureTag(facts.stadiums[r.name])) : null),
         when,
         visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null));
     paintTeam(li, league.teamById.get(r.hosts[0]));
