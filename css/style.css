@@ -480,17 +480,13 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 }
 .int-card[data-pin] { cursor: pointer; }
 .int-card.hi { outline: 3px solid #d4a000; outline-offset: -1px; }
-.pin .trip-ring { fill: none; stroke: #d4a000; stroke-width: 5; animation: trip-pulse 1.4s ease-in-out infinite; }
-@keyframes trip-pulse { 50% { stroke-width: 9; stroke-opacity: 0.55; } }
-@media (prefers-reduced-motion: reduce) { .pin .trip-ring { animation: none; } }
-@media (max-width: 700px) { .pin .trip-ring { r: 27px; stroke-width: 7; } }
 .int-maybe { margin: 0.3rem 0 0.25rem; padding: 0.35rem 0.4rem 0.4rem; border-radius: 8px; background: color-mix(in srgb, #d4a000 12%, var(--card)); border: 1px dashed #d4a000; }
 .int-maybe-h { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.25rem; }
 .int-opps { display: flex; flex-wrap: wrap; gap: 0.2rem; }
 .int-opp { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: 999px; background: var(--chip); }
 .int-opp.tc { background: var(--t1); color: var(--tfg); box-shadow: inset -3px 0 0 var(--t2); }
 .st-map .trip-region { fill: #d4a000; stroke: #d4a000; opacity: 0.25; stroke-width: 70; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
-.pin .trip-ring.maybe { stroke-dasharray: 5 4; animation: none; stroke-width: 4; }
+.pin .trip-ring.maybe { fill: none; stroke: #d4a000; stroke-dasharray: 5 4; stroke-width: 4; }
 @media (max-width: 700px) { .pin .trip-ring.maybe { r: 23px; stroke-width: 5; } }
 .int-maybe-note { font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; }
 
@@ -510,3 +506,11 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 }
 .home-sw { color: var(--fg); font-size: 1.05rem; line-height: 1; }
 .egg.fading { opacity: 0; }
+/* a focused Game Plan trip: its gold number, as on the card, sits on the stadium */
+.pin .trip-badge { pointer-events: none; animation: trip-pop 0.25s ease-out; transform-origin: 0 0; }
+.pin .trip-badge circle { fill: #d4a000; stroke: #fff; stroke-width: 3; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.pin .trip-badge text { font: 800 15px system-ui, sans-serif; fill: #3a2c00; text-anchor: middle; dominant-baseline: central; stroke: none; paint-order: normal; transform: none; }
+.pin .trip-badge.maybe circle { stroke: #d4a000; stroke-dasharray: 4 3; fill: #fff4cc; }
+@keyframes trip-pop { from { transform: scale(0.4); } to { transform: scale(1); } }
+@media (max-width: 520px) { .pin .trip-badge { transform: scale(1.7); animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pin .trip-badge { animation: none; } }
