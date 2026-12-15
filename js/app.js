@@ -208,7 +208,7 @@ function buildPicker() {
     const hits = [...document.querySelectorAll(".pchip.team:not([hidden])")];
     if (hits.length === 1) { hits[0].click(); e.target.value = ""; filterPicker(); }
   });
-  $("#chosen").addEventListener("click", (e) => {
+  const onChipRemove = (e) => {
     const b = e.target.closest("[data-remove]");
     if (!b) return;
     if (b.dataset.remove.startsWith("@")) {
@@ -224,7 +224,9 @@ function buildPicker() {
     if (b.dataset.remove === "__all") return apply({ ...state, teams: new Set() }).catch(showError);
     const drop = new Set(expand(b.dataset.remove));
     apply({ ...state, teams: new Set([...state.teams].filter((id) => !drop.has(id))) }).catch(showError);
-  });
+  };
+  $("#chosen").addEventListener("click", onChipRemove);
+  $("#chosen-teams").addEventListener("click", onChipRemove);
 }
 
 function setPickerOpen(open) {
@@ -273,22 +275,26 @@ function syncControls() {
   // No team yet: the picker asks for one, since everything follows it.
   $("#picker-label").textContent = tokens.length ? "Your teams" : "Start with your teams";
   $("#picker-open").classList.toggle("empty", !tokens.length);
-  $("#picker-summary").textContent = !tokens.length ? "🏈 Pick one or more teams"
-    : tokens.length <= 3 ? tokens.map(label).join(", ")
-    : `${state.teams.size} teams`;
+  // Whole divisions and conferences by name, plus any loose teams.
+  $("#picker-summary").textContent = !tokens.length ? "🏈 Pick one or more teams" : tokens.map(label).join(", ");
 
-  // Removable chips for what is selected.
+  // One removable chip per team, in team colors, right under the picker.
+  const teamChips = $("#chosen-teams");
+  teamChips.replaceChildren();
+  for (const d of league.divisions) for (const id of d.teams) {
+    if (!state.teams.has(id)) continue;
+    const team = league.teamById.get(id);
+    const b = btn("pchip on removable", team.name, { remove: id });
+    paintTeam(b, team);
+    if (id === "CHI") b.prepend(cheesehead());
+    b.setAttribute("aria-label", `Remove ${team.name}`);
+    teamChips.append(b);
+  }
+  teamChips.hidden = !state.teams.size;
+
+  // Stadium and opponent chips.
   const chosen = $("#chosen");
   chosen.replaceChildren();
-  for (const t of tokens) {
-    const b = btn("pchip on removable", label(t), { remove: t });
-    if (league.teamById.has(t)) paintTeam(b, league.teamById.get(t));
-    if (t === "CHI") b.prepend(cheesehead());
-    b.setAttribute("aria-label", `Remove ${label(t)}`);
-    chosen.append(b);
-  }
-  // One tap back to every team, right after the teams.
-  if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
   for (const k of state.at) {
     const st = allStadiums(league).get(k);
     const hosts = st.hosts.map((id) => league.teamById.get(id).name).join(" & ");
@@ -300,10 +306,11 @@ function syncControls() {
   for (const id of state.vs) {
     const t = league.teamById.get(id);
     const b = btn("pchip on removable vs-chip", `vs ${t.name}`, { remove: `!${id}` });
+    paintTeam(b, t);
     b.setAttribute("aria-label", `Remove opponent ${t.name}`);
     chosen.append(b);
   }
-  chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
+  chosen.hidden = !state.at.size && !state.vs.size;
   if (!eggTeams()) hideEgg();
   paintSections(state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null);
 
