@@ -198,7 +198,6 @@ function buildPicker() {
     apply({ ...state, teams: toggle(state.teams, b.dataset.pick) }).catch(showError);
   });
   $("#picker-open").addEventListener("click", () => setPickerOpen($("#picker").hidden));
-  $("#start-pick").addEventListener("click", () => setPickerOpen(true));
   $("#picker-done").addEventListener("click", () => setPickerOpen(false));
   $("#team-search").addEventListener("input", filterPicker);
   $("#team-search").addEventListener("keydown", (e) => {
@@ -228,7 +227,6 @@ function buildPicker() {
 
 function setPickerOpen(open) {
   $("#picker").hidden = !open;
-  showStart();
   $("#picker-open").setAttribute("aria-expanded", String(open));
   if (open) hideEgg();
   else flashEgg();
@@ -271,7 +269,10 @@ function syncControls() {
   $(`input[name=mode][value=${state.mode}]`).checked = true;
 
   const tokens = compress(state.teams);
-  $("#picker-summary").textContent = !tokens.length ? "All teams"
+  // No team yet: the picker asks for one, since everything follows it.
+  $("#picker-label").textContent = tokens.length ? "Your teams" : "Start with your team";
+  $("#picker-open").classList.toggle("empty", !tokens.length);
+  $("#picker-summary").textContent = !tokens.length ? "🏈 Pick your team"
     : tokens.length <= 3 ? tokens.map(label).join(", ")
     : `${state.teams.size} teams`;
 
@@ -303,7 +304,6 @@ function syncControls() {
   }
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
   if (!state.teams.has("CHI")) hideEgg();
-  showStart();
   paintSections(state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null);
 
   // Selected state in the picker.
@@ -516,12 +516,6 @@ function paintSections(team) {
   };
   setDark("--sp-d", c, a);
   setDark("--sv-d", a, c);
-}
-
-/** "Start with your team": shown while no team is picked and the picker is closed. */
-function showStart() {
-  const card = $("#start");
-  if (card) card.hidden = state.teams.size > 0 || !$("#picker").hidden;
 }
 
 /** Say what a backup link brought back, for a few seconds. */
