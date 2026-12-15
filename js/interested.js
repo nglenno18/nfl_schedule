@@ -147,17 +147,30 @@ function hull(pts) {
 const pinAt = (pin) => (pin.getAttribute("transform").match(/translate\(([-\d.]+)[ ,]([-\d.]+)\)/) ?? []).slice(1).map(Number);
 
 /**
- * Light up a trip on the stadium map: a pulsing ring on its stadium, and for
- * a standings game, a shaded region around the stadiums of the division the
- * opponent comes from (`region`: their stadium keys). Nothing given clears it.
+ * Light up a trip on the stadium map: its gold number (as on the card) on its
+ * stadium, and for a standings game, a shaded region around the stadiums of
+ * the division the opponent comes from (`region`: their stadium keys). When
+ * that opponent hosts, each of those stadiums gets the number, dashed.
+ * Nothing given clears it.
  */
-function highlightPin(key, { region = [], reveal = false } = {}) {
+function highlightPin(key, { region = [], num = "", reveal = false } = {}) {
   document.querySelectorAll(".st-map .pin.trip-hi, .st-map .pin.trip-maybe").forEach((p) => {
     p.classList.remove("trip-hi", "trip-maybe");
-    p.querySelector(".trip-ring")?.remove();
+    p.querySelectorAll(".trip-ring, .trip-badge").forEach((x) => x.remove());
   });
   document.querySelectorAll(".st-map .trip-region").forEach((r) => r.remove());
   const pinOf = (k) => document.querySelector(`.st-map .pin[data-key="${CSS.escape(k)}"]`);
+  const badge = (pin, maybe) => {
+    const g = document.createElementNS(SVGNS, "g");
+    g.setAttribute("class", `trip-badge${maybe ? " maybe" : ""}`);
+    const c = document.createElementNS(SVGNS, "circle");
+    c.setAttribute("r", "13");
+    const t = document.createElementNS(SVGNS, "text");
+    t.textContent = num;
+    g.append(c, t);
+    pin.append(g);
+    pin.parentNode.append(pin); // draw it on top of its neighbours
+  };
   const shown = [];
 
   const area = region.map(pinOf).filter(Boolean);
@@ -170,22 +183,20 @@ function highlightPin(key, { region = [], reveal = false } = {}) {
     root.querySelector(".borders").after(shape);
     for (const p of area) {
       p.classList.add("trip-maybe");
-      const ring = document.createElementNS(SVGNS, "circle");
-      ring.setAttribute("class", "trip-ring maybe");
-      ring.setAttribute("r", "17");
-      p.prepend(ring);
-      p.parentNode.append(p);
+      if (!key) badge(p, true); // the game could be at any of these
+      else {
+        const ring = document.createElementNS(SVGNS, "circle");
+        ring.setAttribute("class", "trip-ring maybe");
+        ring.setAttribute("r", "17");
+        p.prepend(ring);
+      }
       shown.push(p);
     }
   }
   const pin = key ? pinOf(key) : null;
   if (pin) {
     pin.classList.add("trip-hi");
-    const ring = document.createElementNS(SVGNS, "circle");
-    ring.setAttribute("class", "trip-ring");
-    ring.setAttribute("r", "20");
-    pin.prepend(ring);
-    pin.parentNode.append(pin); // draw it on top of its neighbours
+    badge(pin, false);
     shown.push(pin);
   }
   if (reveal && shown.length) {
@@ -253,6 +264,7 @@ function tripCard(league, { g, n, place, past }, been, homeKey) {
   if (place && !isDecided(g.venue)) paintTeam(card, league.teamById.get(g.home));
   const slotSide = [g.home, g.away].find((x) => typeof x !== "string");
   const region = slotSide ? [...new Set((league.divisionById.get(slotSide.division)?.teams ?? []).map((id) => homeKey(league, id)))] : [];
+  card.dataset.num = n;
   if (place?.key) card.dataset.key = place.key;
   if (region.length) card.dataset.region = region.join(",");
   if (place?.key || region.length) {
@@ -386,7 +398,7 @@ function tripCalendar(league, items, been, today, homeKey, focusKey) {
     track.querySelectorAll(".int-card.hi").forEach((c) => c.classList.remove("hi"));
     if (!card) return highlightPin(null);
     card.classList.add("hi");
-    highlightPin(card.dataset.key, { region: card.dataset.region?.split(",") ?? [], reveal });
+    highlightPin(card.dataset.key, { region: card.dataset.region?.split(",") ?? [], num: card.dataset.num, reveal });
     const season = Number(card.closest(".int-season-block")?.dataset.season);
     jump.querySelectorAll(".pchip").forEach((x, i) => x.classList.toggle("on", seasons[i] === season));
   };
