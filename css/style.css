@@ -89,7 +89,7 @@ footer { padding: 2rem 1rem 3rem; font-size: 0.85rem; }
 .meta .tbd { font-style: italic; }
 .chip { font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--chip); }
 .why { margin-top: 0.35rem; font-size: 0.88rem; }
-.why summary { cursor: pointer; color: var(--muted); width: fit-content; padding: 0.15rem 0; }
+.why-h { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding-top: 0.15rem; }
 .why p { margin: 0.25rem 0 0.1rem; }
 .bye { font-size: 0.88rem; color: var(--muted); padding: 0.35rem 0.75rem; border: 1px dashed var(--line); border-radius: 10px; }
 
@@ -605,5 +605,15 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
   .sec-visits .sec-icon { color: var(--sv-d-fg, #fff); box-shadow: inset 0 0 0 2px var(--sv-d-ring, transparent); }
   .sec-list { --sec: #6b7688; }
 }
+
+
+/* The team picker comes first and stands out: everything follows it. */
+.filters .picker-field { order: -1; flex: 1 1 100%; }
+#picker-label { font-size: 0.95rem; font-weight: 800; color: var(--fg); }
+.filters .picker-open { width: 100%; max-width: 32rem; min-height: 3.3rem; font-size: 1.1rem; font-weight: 700; border-radius: 12px; border-width: 2px; padding-left: 0.9rem; }
+.filters .picker-open::after { color: var(--fg); font-size: 1.1rem; }
+.filters .picker-open.empty { font-size: 1.2rem; font-weight: 800; }
+
 .sf-future-roof { margin-top: 0.3rem; }
 .sf-tag.sf-roof { background: var(--card); border: 1px solid var(--line); color: var(--fg); margin-left: 0.25rem; }
+@media (prefers-color-scheme: dark) { .filters .picker-open { border-color: var(--accent); } }

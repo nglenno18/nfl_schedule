@@ -167,7 +167,7 @@ export function renderStadiumPanel(league, opts) {
   const opps = [...vs].map((id) => league.teamById.get(id).name);
   const joinUp = (xs, many) => (xs.length <= 2 ? xs.join(" and ") : `${xs.length} ${many}`);
   box.append(el("summary", null,
-    el("span", "st-title", "Map"),
+    el("span", "st-title", "Stadium Map"),
     el("span", "st-count", filtering
       ? `Every future game ${who} play${vs.size ? ` vs ${joinUp(opps, "teams")}` : ""}${at.size ? ` at ${joinUp(names, "stadiums")}` : ""}`
       : `Tap the map to see every future game ${who} play at a stadium or against a team`)));

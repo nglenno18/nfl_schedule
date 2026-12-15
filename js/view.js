@@ -108,10 +108,7 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip }) {
   card.append(starButton(g));
 
   if (isDecided(g.explanation)) {
-    const d = el("details", "why");
-    d.open = explain;
-    d.append(el("summary", null, "Why they play"), el("p", null, g.explanation));
-    card.append(d);
+    card.append(el("div", "why", el("span", "why-h", "Why they play"), el("p", null, g.explanation)));
   }
   return card;
 }
