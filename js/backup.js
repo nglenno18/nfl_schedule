@@ -87,9 +87,9 @@ export function allListsText() {
   const visits = listText.visits();
   const plan = listText.plan();
   return [
-    `My Visits (${visits.length})`, ...(visits.length ? visits : ["None yet"]),
-    "",
     `Game Plan (${plan.length})`, ...(plan.length ? plan : ["None yet"]),
+    "",
+    `My Visits (${visits.length})`, ...(visits.length ? visits : ["None yet"]),
   ].join("\n");
 }
 
@@ -118,6 +118,6 @@ export function listTools() {
   const bar = el("div", "int-tools");
   bar.append(copyButton("📋 Copy list", "copy-list", allListsText));
   bar.append(copyButton("🔗 Copy backup link", "copy-backup", backupLink));
-  bar.append(el("p", "int-tools-note", "Both buttons cover My Visits and Game Plan. Text the backup link to yourself or bookmark it, then open it on any device to bring your lists back."));
+  bar.append(el("p", "int-tools-note", "Both buttons cover Game Plan and My Visits. Text the backup link to yourself or bookmark it, then open it on any device to bring your lists back."));
   return bar;
 }
