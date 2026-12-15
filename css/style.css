@@ -583,9 +583,10 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 /* Sections under the map (Game Plan, My Visits, Stadium List): each its own
    card with its own icon color, so they read as three separate things. */
 .sec { --sec: var(--accent); margin-top: 0.75rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 0 0.8rem; overflow: hidden; }
-.sec-plan { --sec: #013369; }
-.sec-visits { --sec: #d50a0a; }
-.sec-list { --sec: #4a5568; }
+.sec-plan { --sec: #ffb612; }
+.sec-plan .sec-icon { color: #203731; }
+.sec-visits { --sec: #203731; }
+.sec-list { --sec: #5b6770; }
 .sec[open] { padding-bottom: 0.8rem; }
 .sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.7rem; margin: 0 -0.8rem; padding: 0.65rem 0.8rem; background: var(--chip); }
 .sec[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 0.7rem; }
@@ -597,7 +598,6 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sec-chev { margin-left: auto; color: var(--muted); font-size: 1.1rem; transition: transform 0.15s; }
 .sec[open] .sec-chev { transform: rotate(180deg); }
 @media (prefers-color-scheme: dark) {
-  .sec-plan { --sec: #3d6fb8; }
-  .sec-visits { --sec: #e0453f; }
+  .sec-visits { --sec: #2f6b4f; }
   .sec-list { --sec: #6b7688; }
 }
