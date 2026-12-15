@@ -225,10 +225,10 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   const box = el("details", "int-box sec sec-plan");
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
-  box.append(sectionSummary("★", "Game Plan", `${games.length} game${games.length === 1 ? "" : "s"} you might travel to`));
+  box.append(sectionSummary("★", "Game Plan", "Tap a game in the timeline, then ☆ Add to Game Plan"));
 
   if (!games.length) {
-    box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
+    box.append(el("p", "muted", "No games yet. Projected games work too: they keep their place once the NFL sets the date."));
     box.append(toolbar(league, [], homeKey));
     return box;
   }
