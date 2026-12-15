@@ -29,7 +29,6 @@ function toHash(s) {
   if (s.at?.size) p.set("at", [...s.at].join(","));
   if (s.vs?.size) p.set("vs", [...s.vs].join(","));
   if (s.mode === "list") p.set("view", "list");
-  if (s.explain) p.set("why", "1");
   return `#${p}`.replace(/%2C/g, ",");
 }
 
@@ -199,6 +198,7 @@ function buildPicker() {
     apply({ ...state, teams: toggle(state.teams, b.dataset.pick) }).catch(showError);
   });
   $("#picker-open").addEventListener("click", () => setPickerOpen($("#picker").hidden));
+  $("#start-pick").addEventListener("click", () => setPickerOpen(true));
   $("#picker-done").addEventListener("click", () => setPickerOpen(false));
   $("#team-search").addEventListener("input", filterPicker);
   $("#team-search").addEventListener("keydown", (e) => {
@@ -228,6 +228,7 @@ function buildPicker() {
 
 function setPickerOpen(open) {
   $("#picker").hidden = !open;
+  showStart();
   $("#picker-open").setAttribute("aria-expanded", String(open));
   if (open) hideEgg();
   else flashEgg();
@@ -268,7 +269,6 @@ function syncControls() {
   $("#season").value = String(state.years[0]);
   fillThrough();
   $(`input[name=mode][value=${state.mode}]`).checked = true;
-  $("#explain").checked = state.explain;
 
   const tokens = compress(state.teams);
   $("#picker-summary").textContent = !tokens.length ? "All teams"
@@ -303,6 +303,7 @@ function syncControls() {
   }
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
   if (!state.teams.has("CHI")) hideEgg();
+  showStart();
   paintSections(state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null);
 
   // Selected state in the picker.
@@ -320,7 +321,7 @@ function readControls() {
   const from = Number($("#season").value);
   const to = Math.max(from, Number($("#through").value));
   const years = seasonIndex.map((e) => e.season).filter((y) => y >= from && y <= to);
-  return { ...state, years, explain: $("#explain").checked, mode: document.querySelector("input[name=mode]:checked").value };
+  return { ...state, years, mode: document.querySelector("input[name=mode]:checked").value };
 }
 
 // ---- render ----------------------------------------------------------------
@@ -475,14 +476,6 @@ async function main() {
   $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season) }).catch(showError));
 
   $("#filters").addEventListener("change", (e) => {
-    // The explanation toggle opens or closes every card without a re-render.
-    if (e.target.id === "explain") {
-      state.explain = e.target.checked;
-      for (const d of document.querySelectorAll("details.why")) d.open = state.explain;
-      history.replaceState(null, "", toHash(state));
-      try { localStorage.setItem(STORE, toHash(state)); } catch { /* private mode */ }
-      return;
-    }
     apply(readControls()).catch(showError);
   });
   $("#filters").addEventListener("submit", (e) => e.preventDefault());
@@ -523,6 +516,12 @@ function paintSections(team) {
   };
   setDark("--sp-d", c, a);
   setDark("--sv-d", a, c);
+}
+
+/** "Start with your team": shown while no team is picked and the picker is closed. */
+function showStart() {
+  const card = $("#start");
+  if (card) card.hidden = state.teams.size > 0 || !$("#picker").hidden;
 }
 
 /** Say what a backup link brought back, for a few seconds. */

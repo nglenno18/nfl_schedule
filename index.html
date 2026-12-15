@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#013369">
   <title>NFL Schedule</title>
   <!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->
-  <link rel="stylesheet" href="css/style.css?v=7bc83efebe">
-  <script type="importmap">{"imports":{"./js/app.js":"./js/app.js?v=db80efa9a8","./js/backup.js":"./js/backup.js?v=7bdf652d04","./js/colors.js":"./js/colors.js?v=399f0d9cbc","./js/data.js":"./js/data.js?v=67a69f7832","./js/facts.js":"./js/facts.js?v=f14bd9fb48","./js/interested.js":"./js/interested.js?v=72e6f46aeb","./js/section.js":"./js/section.js?v=ec9e1e9ee9","./js/stadiums.js":"./js/stadiums.js?v=7f1adb6445","./js/timeline.js":"./js/timeline.js?v=cb17a19709","./js/view.js":"./js/view.js?v=364519e6f3","./js/visits.js":"./js/visits.js?v=da6da61991"}}</script>
-  <script type="module" src="js/app.js?v=db80efa9a8"></script>
+  <link rel="stylesheet" href="css/style.css?v=913c05f346">
+  <script type="importmap">{"imports":{"./js/app.js":"./js/app.js?v=3a5ebecbd3","./js/backup.js":"./js/backup.js?v=7bdf652d04","./js/colors.js":"./js/colors.js?v=399f0d9cbc","./js/data.js":"./js/data.js?v=67a69f7832","./js/facts.js":"./js/facts.js?v=f14bd9fb48","./js/interested.js":"./js/interested.js?v=72e6f46aeb","./js/section.js":"./js/section.js?v=ec9e1e9ee9","./js/stadiums.js":"./js/stadiums.js?v=a2dbb64d6e","./js/timeline.js":"./js/timeline.js?v=cb17a19709","./js/view.js":"./js/view.js?v=c26b178c70","./js/visits.js":"./js/visits.js?v=da6da61991"}}</script>
+  <script type="module" src="js/app.js?v=3a5ebecbd3"></script>
   <!-- assets:end -->
 </head>
 <body>
@@ -37,10 +37,6 @@
           <label><input type="radio" name="mode" value="list"><span>List</span></label>
         </div>
       </fieldset>
-      <label class="toggle">
-        <input type="checkbox" id="explain">
-        <span>Show why teams play</span>
-      </label>
     </form>
     <div id="chosen" class="chosen" aria-label="Selected"></div>
     <p id="egg" class="egg" hidden><span>Go</span> <span>Pack</span> <span>Go!</span></p>
@@ -56,6 +52,12 @@
       </div>
       <p class="muted hint">Tap teams one by one, or Select all for a whole division. Selections combine.</p>
       <div id="picker-divs" class="picker-divs"></div>
+    </div>
+    <div id="start" class="start-card" hidden>
+      <h2>Start with your team</h2>
+      <p>The Stadium Map, Game Plan and schedule all follow the teams you pick.</p>
+      <button type="button" id="start-pick" class="start-pick">🏈 Pick your team</button>
+      <span class="start-or">or explore all 32 teams below</span>
     </div>
   </header>
   <main>
