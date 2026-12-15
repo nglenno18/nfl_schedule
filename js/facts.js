@@ -127,9 +127,10 @@ export function factToggle(league, facts, r, { title = false, open = false, stor
   return d;
 }
 
-/** "→ Dome": what roof a stadium will have after its change, for badges. Null when nothing is changing. */
+/** "→ Dome": the new roof, only when a change will actually change the roof (not when it stays the same or isn't announced). */
 export function futureRoofChip(f) {
   if (!f || ["none", "new"].includes(f.future.status)) return null;
+  if (f.future.roof === f.roof || f.future.roof === "tbd") return null;
   const short = { open: "Open air", retractable: "Retractable", dome: "Dome", canopy: "Open sides", tbd: "Roof TBD" };
   return el("span", `sf-tag sf-roof sf-roof-${f.future.roof}`, `→ ${short[f.future.roof]}`);
 }
