@@ -230,7 +230,9 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   const box = el("details", "int-box sec sec-plan");
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
-  box.append(sectionSummary("★", "Game Plan", "Add a game to your Game Plan from the Timeline"));
+  box.append(sectionSummary("★", "Game Plan", games.length
+    ? `${games.length} game${games.length === 1 ? "" : "s"} · Add more from the Timeline`
+    : "Add a game to your Game Plan from the Timeline"));
   // Opening it folds up what sits between the map and the plan, then brings
   // the map to the top so both fit on one phone screen.
   box.querySelector("summary").addEventListener("click", () => {
