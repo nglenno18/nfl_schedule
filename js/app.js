@@ -382,6 +382,7 @@ async function apply(next) {
     visitGames,
     onVisitsChange: () => apply(state).catch(showError),
     teamPicked: state.teams.size > 0,
+    onModeSwitch: (m) => apply(switchMapMode(m)).catch(showError),
   };
   // A view that starts in a past season shows those seasons' played games too.
   const includePlayed = state.years[0] < defaultYear();
@@ -436,6 +437,22 @@ function toggleStadium(key) {
   let years = state.years;
   if (!state.at.size && !state.vs.size && at.size && isDefaultYears()) years = futureYears();
   return { ...state, at, years };
+}
+
+/**
+ * The map's two modes keep separate picks. Switching to one sets the other's
+ * picks aside (for this tab) and brings back what this one had before.
+ */
+const PARKED = "nfl-schedule:map-parked";
+function switchMapMode(m) {
+  let parked = {};
+  try { parked = JSON.parse(sessionStorage.getItem(PARKED) ?? "{}"); } catch { /* ignore */ }
+  const [leaving, coming] = m === "vs" ? ["at", "vs"] : ["vs", "at"];
+  parked[leaving] = [...(state[leaving] ?? [])];
+  const back = new Set(parked[coming] ?? []);
+  delete parked[coming];
+  try { sessionStorage.setItem(PARKED, JSON.stringify(parked)); } catch { /* private mode */ }
+  return { ...state, [leaving]: new Set(), [coming]: new Set([...(state[coming] ?? []), ...back]) };
 }
 
 /** Add or remove an opponent; like stadiums, the first one widens to every season to come. */

@@ -155,7 +155,7 @@ function svg(tag, attrs, ...children) {
  */
 export function renderStadiumPanel(league, opts) {
   const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {},
-    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null, teamPicked = true } = opts;
+    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null, teamPicked = true, onModeSwitch = null } = opts;
   const filtering = at.size > 0 || vs.size > 0;
   const box = el("details", "stadiums");
   box.open = filtering || sessionStorage.getItem("nfl-schedule:stadiums-open") !== "0";
@@ -184,8 +184,11 @@ export function renderStadiumPanel(league, opts) {
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", String(mode === m));
     b.addEventListener("click", () => {
+      if (m === mode) return;
       sessionStorage.setItem("nfl-schedule:map-mode", m);
       mode = m;
+      // Each mode keeps its own picks: switching sets the other mode's aside.
+      if (onModeSwitch) return onModeSwitch(m);
       for (const x of seg.querySelectorAll("button")) {
         const on = x === b;
         x.classList.toggle("on", on);
