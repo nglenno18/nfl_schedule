@@ -23,7 +23,7 @@
       },
       "home": "CHI",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Bears play whichever AFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Bears play whichever AFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-E-same-DEN",
@@ -45,7 +45,7 @@
       },
       "home": "DET",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Lions play whichever AFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Lions play whichever AFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-E-same-GB",
@@ -56,7 +56,7 @@
       },
       "home": "GB",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Packers play whichever AFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Packers play whichever AFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-E-same-KC",
@@ -100,7 +100,7 @@
       },
       "home": "MIN",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Vikings play whichever AFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Vikings play whichever AFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-N-same-ATL",
@@ -111,7 +111,7 @@
       },
       "home": "ATL",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Falcons play whichever AFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Falcons play whichever AFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-N-same-CAR",
@@ -122,7 +122,7 @@
       },
       "home": "CAR",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Panthers play whichever AFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Panthers play whichever AFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-N-same-HOU",
@@ -166,7 +166,7 @@
       },
       "home": "NO",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Saints play whichever AFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Saints play whichever AFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-N-same-TB",
@@ -177,7 +177,7 @@
       },
       "home": "TB",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Buccaneers play whichever AFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Buccaneers play whichever AFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-N-same-TEN",
@@ -210,7 +210,7 @@
       },
       "home": "DAL",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Cowboys play whichever AFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Cowboys play whichever AFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-S-same-MIA",
@@ -243,7 +243,7 @@
       },
       "home": "NYG",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Giants play whichever AFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Giants play whichever AFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-S-same-NYJ",
@@ -265,7 +265,7 @@
       },
       "home": "PHI",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Eagles play whichever AFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Eagles play whichever AFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-S-same-WAS",
@@ -276,7 +276,7 @@
       },
       "home": "WAS",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Commanders play whichever AFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Commanders play whichever AFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-W-same-ARI",
@@ -287,7 +287,7 @@
       },
       "home": "ARI",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Cardinals play whichever AFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Cardinals play whichever AFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-W-same-BAL",
@@ -331,7 +331,7 @@
       },
       "home": "LAR",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Rams play whichever AFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Rams play whichever AFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-W-same-PIT",
@@ -353,7 +353,7 @@
       },
       "home": "SEA",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Seahawks play whichever AFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Seahawks play whichever AFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-AFC-W-same-SF",
@@ -364,7 +364,7 @@
       },
       "home": "SF",
       "matchup": "interconference_17th",
-      "explanation": "17th game: the 49ers play whichever AFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the 49ers play whichever AFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-ARI-ATL",
@@ -544,7 +544,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Ravens play whichever NFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Ravens play whichever NFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-BAL-NYJ",
@@ -638,7 +638,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Bills play whichever NFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Bills play whichever NFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-BUF-NYJ",
@@ -834,7 +834,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Bengals play whichever NFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Bengals play whichever NFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-CIN-NYJ",
@@ -928,7 +928,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Browns play whichever NFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Browns play whichever NFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-CLE-NYG",
@@ -1081,7 +1081,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Broncos play whichever NFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Broncos play whichever NFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-DEN-TEN",
@@ -1293,7 +1293,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Texans play whichever NFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Texans play whichever NFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-HOU-TEN",
@@ -1371,7 +1371,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Colts play whichever NFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Colts play whichever NFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-IND-TEN",
@@ -1449,7 +1449,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Jaguars play whichever NFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Jaguars play whichever NFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-JAX-TEN",
@@ -1519,7 +1519,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Chiefs play whichever NFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Chiefs play whichever NFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-KC-NO",
@@ -1597,7 +1597,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Chargers play whichever NFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Chargers play whichever NFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-LAC-NO",
@@ -1750,7 +1750,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Raiders play whichever NFC West team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Raiders play whichever NFC West team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-LV-TEN",
@@ -1820,7 +1820,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Dolphins play whichever NFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Dolphins play whichever NFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-MIA-NYJ",
@@ -1957,7 +1957,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Patriots play whichever NFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Patriots play whichever NFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-NE-NYJ",
@@ -2353,7 +2353,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Jets play whichever NFC North team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Jets play whichever NFC North team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-NYJ-PIT",
@@ -2506,7 +2506,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Steelers play whichever NFC South team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Steelers play whichever NFC South team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-PIT-NYG",
@@ -2793,7 +2793,7 @@
         "finish": "same"
       },
       "matchup": "interconference_17th",
-      "explanation": "17th game: the Titans play whichever NFC East team finishes in the same place in its division as they do in 2027."
+      "explanation": "17th game: the Titans play whichever NFC East team finishes in the same place in its division as they do in 2027. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years."
     },
     {
       "id": "2028-REG-WAS-CHI",
