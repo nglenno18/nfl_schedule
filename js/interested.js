@@ -9,6 +9,7 @@
 import { isDecided, sideLabel } from "./data.js";
 import { paintTeam } from "./colors.js";
 import { listTools, listText } from "./backup.js";
+import { sectionSummary } from "./section.js";
 
 const KEY = "nfl-schedule:interested";
 const OPEN = "nfl-schedule:interested-open";
@@ -221,10 +222,10 @@ function placeOf(league, g, homeKey) {
  * view, lights up its stadium on the stadium map. `games` comes from interestedGames().
  */
 export function renderInterested(league, games, { today, visits = {}, homeKey, focusKey = null }) {
-  const box = el("details", "st-visits int-box");
+  const box = el("details", "int-box sec sec-plan");
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
-  box.append(el("summary", null, `★ Game Plan · ${games.length}`));
+  box.append(sectionSummary("★", "Game Plan", `${games.length} game${games.length === 1 ? "" : "s"} you might travel to`));
 
   if (!games.length) {
     box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
