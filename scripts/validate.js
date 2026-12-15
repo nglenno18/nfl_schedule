@@ -149,9 +149,34 @@ for (const f of fs.readdirSync(seasonsDir)) {
 checkSeason(path.join(root, "docs/examples/season-sample.json"), true);
 for (const extra of process.argv.slice(2)) checkSeason(path.resolve(extra));
 
+// ---- stadium-facts.json ----
+{
+  const facts = readJson(path.join(root, "data/stadium-facts.json"));
+  const names = new Set(league.teams.map((t) => t.stadium.name));
+  const ROOFS = ["open", "retractable", "dome", "canopy"];
+  const SURFACES = ["grass", "turf", "hybrid"];
+  const FUTURES = ["none", "new", "replacing", "renovating", "exploring", "upgrades"];
+  const PINS = ["yes", "seen", "unknown"];
+  for (const n of names) if (!facts.stadiums[n]) fail("stadium-facts.json", `no facts for ${n}`);
+  for (const [n, f] of Object.entries(facts.stadiums)) {
+    const w = `stadium-facts.json ${n}`;
+    if (!names.has(n)) fail(w, "not a current stadium in teams.json");
+    if (!Number.isInteger(f.capacity) || f.capacity < 40000) fail(w, "bad capacity");
+    if (!Number.isInteger(f.opened)) fail(w, "bad opened year");
+    if (!ROOFS.includes(f.roof)) fail(w, `bad roof ${f.roof}`);
+    if (!SURFACES.includes(f.surface)) fail(w, `bad surface ${f.surface}`);
+    if (!FUTURES.includes(f.future?.status)) fail(w, `bad future status ${f.future?.status}`);
+    if (!PINS.includes(f.souvenirs?.pins)) fail(w, `bad souvenirs.pins ${f.souvenirs?.pins}`);
+    for (const id of [...(f.sources ?? []), ...(f.future?.sources ?? []), ...(f.souvenirs?.sources ?? [])]) {
+      if (!facts.sources[id]) fail(w, `unknown source ${id}`);
+    }
+  }
+}
+
 if (errors) {
   console.error(`\n${errors} problem(s) found.`);
   process.exit(1);
 }
 console.log(`✓ teams.json: ${league.teams.length} teams, ${league.divisions.length} divisions`);
 console.log(`✓ ${files.size} season file(s) plus the sample are valid`);
+console.log("✓ stadium-facts.json covers every stadium");

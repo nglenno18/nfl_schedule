@@ -122,3 +122,22 @@ node scripts/validate.js
 ```
 
 checks every season file in `data/seasons/` (and the sample in `docs/examples/`) against `teams.json`: known team and division ids, unique game ids, valid dates and statuses. It uses only Node's standard library.
+
+## `stadium-facts.json`
+
+Hand-kept facts per stadium, keyed by the stadium name in `teams.json`. Checked by `scripts/validate.js`.
+
+| Field | Meaning |
+|---|---|
+| `sources` | `{ id: { name, url } }`, cited by id below |
+| `stadiums[name].opened`, `capacity` | Year opened; usual NFL seating |
+| `roof` | `open`, `retractable`, `dome` or `canopy` (fixed roof, open sides) |
+| `surface`, `surfaceDetail` | `grass`, `turf` or `hybrid`, plus the exact kind |
+| `downtown`, `miles` | City centre named, and straight-line miles to it |
+| `rank` | `{ usaToday, fanVote }`: USA TODAY 2024 rank and RotoWire 2026 fan vote (1 = best); `usaToday` null for a stadium too new |
+| `reputation` | One sentence |
+| `future` | `{ status, year, text, sources }`; status `none`, `new`, `replacing`, `renovating`, `exploring` or `upgrades` |
+| `souvenirs` | `{ pins: "yes" \| "seen" \| "unknown", note, sources? }`; `seen` means resale listings only |
+| `unsure` | Fields to flag as unsure on the card |
+
+Future plans change often: update `future` and `updated` when news breaks.
