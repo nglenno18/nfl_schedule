@@ -226,6 +226,12 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
   box.append(sectionSummary("★", "Game Plan", "Add a game to your Game Plan from the Timeline"));
+  // Opening it on the map hides what sits between the map and the plan (CSS),
+  // then brings the map to the top so both fit on one phone screen.
+  box.querySelector("summary").addEventListener("click", () => {
+    if (box.open) return; // it is closing
+    requestAnimationFrame(() => box.closest(".stadiums")?.querySelector(".st-map")?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  });
 
   if (!games.length) {
     box.append(el("p", "muted", "No games yet. Projected games work too: they keep their place once the NFL sets the date."));
