@@ -12,7 +12,7 @@ import { isDecided } from "./data.js";
 import { showTile, closeTile } from "./timeline.js";
 import { addVisit, removeVisit } from "./visits.js";
 import { paintTeam } from "./colors.js";
-import { factCard, renderFacts, futureTag } from "./facts.js";
+import { factToggle, futureTag, changing } from "./facts.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -243,7 +243,7 @@ export function renderStadiumPanel(league, opts) {
     // A facts card for each stadium picked on the map.
     if (facts && at.size) {
       const cards = el("div", "sf-picked");
-      for (const k of at) { const r = byKey.get(k); const c = r && factCard(league, facts, r); if (c) cards.append(c); }
+      for (const k of at) { const r = byKey.get(k); const c = r && factToggle(league, facts, r, { title: true, storeKey: `map-${k}` }); if (c) cards.append(c); }
       if (cards.childElementCount) box.append(cards);
     }
     box.append(el("p", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul, clear);
@@ -251,7 +251,6 @@ export function renderStadiumPanel(league, opts) {
 
 
   box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange));
-  if (facts) box.append(renderFacts(league, rows, facts));
   // "Game Plan" (js/interested.js) fills this once its seasons are loaded.
   box.append(Object.assign(el("div", "st-trips-slot"), { id: "trip-slot" }));
 
@@ -278,10 +277,36 @@ export function renderStadiumPanel(league, opts) {
         el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
         el("div", "st-city muted", r.city, futureTag(facts?.stadiums[r.name]) ? el("span", `sf-tag sf-${facts.stadiums[r.name].future.status}`, futureTag(facts.stadiums[r.name])) : null),
         when,
-        visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null));
+        visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null,
+        factToggle(league, facts, r, { storeKey: `list-${r.key}` })));
     paintTeam(li, league.teamById.get(r.hosts[0]));
     return li;
   };
+  // Show: every stadium, or only those with a new stadium or big renovation coming.
+  const changes = changing(facts, rows);
+  let show = changes.length && sessionStorage.getItem("nfl-schedule:stadium-list-show") === "changes" ? "changes" : "all";
+  if (changes.length) {
+    const seg = el("div", "st-mode st-list-show");
+    seg.setAttribute("role", "radiogroup");
+    seg.setAttribute("aria-label", "Stadiums to list");
+    seg.append(el("span", "muted", "Show:"));
+    for (const [m, text] of [["all", "All stadiums"], ["changes", `Stadium changes (${changes.length})`]]) {
+      const b = el("button", `pchip${show === m ? " on" : ""}`, text);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(show === m));
+      b.addEventListener("click", () => {
+        sessionStorage.setItem("nfl-schedule:stadium-list-show", m);
+        show = m;
+        for (const x of seg.querySelectorAll("button")) { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); }
+        drawGroups();
+      });
+      seg.append(b);
+    }
+    listBox.append(seg);
+  }
+  const groupsBox = el("div", "st-groups");
+  listBox.append(groupsBox);
   // Three groups, so the "27 of 30" (and the 3 that aren't) are easy to see.
   const byNext = (a, b) => (a.next ? order(a.next) : "~").localeCompare(b.next ? order(b.next) : "~") || a.name.localeCompare(b.name);
   const groups = [
@@ -289,13 +314,18 @@ export function renderStadiumPanel(league, opts) {
     [`Maybe (${rows.filter((r) => !r.visits.length && r.maybe.length).length})`, "Only if the standings line up", rows.filter((r) => !r.visits.length && r.maybe.length).sort((a, b) => a.name.localeCompare(b.name))],
     [`Not on the schedule through ${lastSeason} (${rows.filter((r) => !r.visits.length && !r.maybe.length).length})`, null, rows.filter((r) => !r.visits.length && !r.maybe.length).sort((a, b) => a.name.localeCompare(b.name))],
   ];
-  for (const [title, sub, items] of groups) {
-    if (!items.length) continue;
-    listBox.append(el("h4", "st-group", title, sub ? el("span", "muted", ` · ${sub}`) : null));
-    const list = el("ol", "st-list");
-    for (const r of items) list.append(row(r));
-    listBox.append(list);
+  const changeGroups = [[`Stadium changes (${changes.length})`, "New stadiums and big renovations, soonest first", changes]];
+  function drawGroups() {
+    groupsBox.replaceChildren();
+    for (const [title, sub, items] of show === "changes" ? changeGroups : groups) {
+      if (!items.length) continue;
+      groupsBox.append(el("h4", "st-group", title, sub ? el("span", "muted", ` · ${sub}`) : null));
+      const list = el("ol", "st-list");
+      for (const r of items) list.append(row(r));
+      groupsBox.append(list);
+    }
   }
+  drawGroups();
   box.append(listBox);
   return box;
 }
