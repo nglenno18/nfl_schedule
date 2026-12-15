@@ -61,16 +61,38 @@ function expand(token) {
 }
 
 /** The shortest list of ids for a set of teams: whole conferences, then whole divisions, then teams. */
-/** Size the Bears banner to fill one line, whatever font the phone has. */
+/**
+ * A Packers fan's site: "GO PACK GO!" flashes for 5 seconds when the picker
+ * is closed (Done) with the Bears picked, or when the page opens on them.
+ */
+let eggTimer = 0;
+function hideEgg() {
+  clearTimeout(eggTimer);
+  $("#egg").classList.remove("fading");
+  $("#egg").hidden = true;
+}
+function flashEgg() {
+  hideEgg();
+  if (!state.teams.has("CHI") || !$("#picker").hidden) return;
+  const egg = $("#egg");
+  egg.hidden = false;
+  fitEgg();
+  eggTimer = setTimeout(() => {
+    egg.classList.add("fading");
+    eggTimer = setTimeout(hideEgg, 600);
+  }, 5000);
+}
+
+/** Size the banner to fill one line, whatever font the phone has. */
 function fitEgg() {
   const egg = $("#egg");
   if (egg.hidden) return;
   egg.style.fontSize = "100px";
   const room = egg.clientWidth - 8;
-  egg.style.fontSize = `${Math.min(88, Math.floor((100 * room) / egg.scrollWidth))}px`;
+  egg.style.fontSize = `${Math.min(72, Math.floor((100 * room) / egg.scrollWidth))}px`;
 }
 addEventListener("resize", () => fitEgg());
-document.fonts?.load('3rem "Anton Bears"', "BEARS STILL SUCK").then(() => fitEgg()).catch(() => {});
+document.fonts?.load('3rem "Anton Packers"', "GO PACK GO!").then(() => fitEgg()).catch(() => {});
 
 /** A little cheesehead wedge, drawn here (no logos). */
 function cheesehead() {
@@ -206,6 +228,8 @@ function buildPicker() {
 function setPickerOpen(open) {
   $("#picker").hidden = !open;
   $("#picker-open").setAttribute("aria-expanded", String(open));
+  if (open) hideEgg();
+  else flashEgg();
   if (open && matchMedia("(min-width: 700px)").matches) $("#team-search").focus();
 }
 
@@ -277,9 +301,7 @@ function syncControls() {
   // One tap back to every team.
   if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
-  // A Packers fan's site.
-  $("#egg").hidden = !state.teams.has("CHI");
-  fitEgg();
+  if (!state.teams.has("CHI")) hideEgg();
 
   // Selected state in the picker.
   for (const b of document.querySelectorAll("#picker [data-pick]")) {
@@ -467,6 +489,7 @@ async function main() {
   try { saved = localStorage.getItem(STORE); } catch { /* private mode */ }
   const start = location.hash.length > 1 ? location.hash : saved ?? "";
   await apply(fromHash(start)).catch(showError);
+  flashEgg();
 }
 
 function showError(err) {
