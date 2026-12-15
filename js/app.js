@@ -61,16 +61,22 @@ function expand(token) {
 }
 
 /** The shortest list of ids for a set of teams: whole conferences, then whole divisions, then teams. */
-/** Size the Bears banner to fill one line, whatever font the phone has. */
+/** A Packers fan's site: "GO PACK GO!" once the Bears are picked and the picker is closed (Done). */
+function showEgg() {
+  $("#egg").hidden = !(state.teams.has("CHI") && $("#picker").hidden);
+  fitEgg();
+}
+
+/** Size the banner to fill one line, whatever font the phone has. */
 function fitEgg() {
   const egg = $("#egg");
   if (egg.hidden) return;
   egg.style.fontSize = "100px";
   const room = egg.clientWidth - 8;
-  egg.style.fontSize = `${Math.min(88, Math.floor((100 * room) / egg.scrollWidth))}px`;
+  egg.style.fontSize = `${Math.min(72, Math.floor((100 * room) / egg.scrollWidth))}px`;
 }
 addEventListener("resize", () => fitEgg());
-document.fonts?.load('3rem "Anton Bears"', "BEARS STILL SUCK").then(() => fitEgg()).catch(() => {});
+document.fonts?.load('3rem "Anton Packers"', "GO PACK GO!").then(() => fitEgg()).catch(() => {});
 
 /** A little cheesehead wedge, drawn here (no logos). */
 function cheesehead() {
@@ -206,6 +212,7 @@ function buildPicker() {
 function setPickerOpen(open) {
   $("#picker").hidden = !open;
   $("#picker-open").setAttribute("aria-expanded", String(open));
+  showEgg();
   if (open && matchMedia("(min-width: 700px)").matches) $("#team-search").focus();
 }
 
@@ -277,9 +284,7 @@ function syncControls() {
   // One tap back to every team.
   if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
-  // A Packers fan's site.
-  $("#egg").hidden = !state.teams.has("CHI");
-  fitEgg();
+  showEgg();
 
   // Selected state in the picker.
   for (const b of document.querySelectorAll("#picker [data-pick]")) {
