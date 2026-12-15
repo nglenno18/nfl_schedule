@@ -12,6 +12,8 @@ import { isDecided } from "./data.js";
 import { showTile, closeTile } from "./timeline.js";
 import { addVisit, removeVisit } from "./visits.js";
 import { paintTeam } from "./colors.js";
+import { factToggle, futureTag, changing } from "./facts.js";
+import { listTools, listText } from "./backup.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -152,7 +154,7 @@ function svg(tag, attrs, ...children) {
  */
 export function renderStadiumPanel(league, opts) {
   const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {},
-    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {} } = opts;
+    vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null } = opts;
   const filtering = at.size > 0 || vs.size > 0;
   const box = el("details", "stadiums");
   box.open = filtering || sessionStorage.getItem("nfl-schedule:stadiums-open") !== "0";
@@ -239,13 +241,19 @@ export function renderStadiumPanel(league, opts) {
     if (sortedResults.length > 25) ul.append(el("li", "muted", `+ ${sortedResults.length - 25} more below`));
     const kind = includePlayed ? "" : "upcoming ";
     if (!sortedResults.length) ul.append(el("li", "muted", `No ${kind}games match${includePlayed ? " in these seasons" : ` through ${lastSeason}`}.`));
+    // A facts card for each stadium picked on the map.
+    if (facts && at.size) {
+      const cards = el("div", "sf-picked");
+      for (const k of at) { const r = byKey.get(k); const c = r && factToggle(league, facts, r, { title: true, storeKey: `map-${k}` }); if (c) cards.append(c); }
+      if (cards.childElementCount) box.append(cards);
+    }
     box.append(el("p", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul, clear);
   }
 
 
-  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange));
   // "Game Plan" (js/interested.js) fills this once its seasons are loaded.
   box.append(Object.assign(el("div", "st-trips-slot"), { id: "trip-slot" }));
+  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange, facts));
 
   // Collapsible list: the same choices as the map, with the next game there.
   const listBox = el("details", "st-listbox");
@@ -268,12 +276,38 @@ export function renderStadiumPanel(league, opts) {
       el("label", "st-check", tick),
       el("div", "st-body",
         el("div", "st-name", r.name, el("span", "st-hosts", hosts)),
-        el("div", "st-city muted", r.city),
+        el("div", "st-city muted", r.city, futureTag(facts?.stadiums[r.name]) ? el("span", `sf-tag sf-${facts.stadiums[r.name].future.status}`, futureTag(facts.stadiums[r.name])) : null),
         when,
-        visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null));
+        visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null,
+        factToggle(league, facts, r, { storeKey: `list-${r.key}` })));
     paintTeam(li, league.teamById.get(r.hosts[0]));
     return li;
   };
+  // Show: every stadium, or only those with a new stadium or big renovation coming.
+  const changes = changing(facts, rows);
+  let show = changes.length && sessionStorage.getItem("nfl-schedule:stadium-list-show") === "changes" ? "changes" : "all";
+  if (changes.length) {
+    const seg = el("div", "st-mode st-list-show");
+    seg.setAttribute("role", "radiogroup");
+    seg.setAttribute("aria-label", "Stadiums to list");
+    seg.append(el("span", "muted", "Show:"));
+    for (const [m, text] of [["all", "All stadiums"], ["changes", `Stadium changes (${changes.length})`]]) {
+      const b = el("button", `pchip${show === m ? " on" : ""}`, text);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(show === m));
+      b.addEventListener("click", () => {
+        sessionStorage.setItem("nfl-schedule:stadium-list-show", m);
+        show = m;
+        for (const x of seg.querySelectorAll("button")) { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", String(x === b)); }
+        drawGroups();
+      });
+      seg.append(b);
+    }
+    listBox.append(seg);
+  }
+  const groupsBox = el("div", "st-groups");
+  listBox.append(groupsBox);
   // Three groups, so the "27 of 30" (and the 3 that aren't) are easy to see.
   const byNext = (a, b) => (a.next ? order(a.next) : "~").localeCompare(b.next ? order(b.next) : "~") || a.name.localeCompare(b.name);
   const groups = [
@@ -281,13 +315,18 @@ export function renderStadiumPanel(league, opts) {
     [`Maybe (${rows.filter((r) => !r.visits.length && r.maybe.length).length})`, "Only if the standings line up", rows.filter((r) => !r.visits.length && r.maybe.length).sort((a, b) => a.name.localeCompare(b.name))],
     [`Not on the schedule through ${lastSeason} (${rows.filter((r) => !r.visits.length && !r.maybe.length).length})`, null, rows.filter((r) => !r.visits.length && !r.maybe.length).sort((a, b) => a.name.localeCompare(b.name))],
   ];
-  for (const [title, sub, items] of groups) {
-    if (!items.length) continue;
-    listBox.append(el("h4", "st-group", title, sub ? el("span", "muted", ` · ${sub}`) : null));
-    const list = el("ol", "st-list");
-    for (const r of items) list.append(row(r));
-    listBox.append(list);
+  const changeGroups = [[`Stadium changes (${changes.length})`, "New stadiums and big renovations, soonest first", changes]];
+  function drawGroups() {
+    groupsBox.replaceChildren();
+    for (const [title, sub, items] of show === "changes" ? changeGroups : groups) {
+      if (!items.length) continue;
+      groupsBox.append(el("h4", "st-group", title, sub ? el("span", "muted", ` · ${sub}`) : null));
+      const list = el("ol", "st-list");
+      for (const r of items) list.append(row(r));
+      groupsBox.append(list);
+    }
   }
+  drawGroups();
   box.append(listBox);
   return box;
 }
@@ -460,7 +499,7 @@ function gameText(league, g) {
 }
 
 /** "My visits": add the days you went, see them per stadium. */
-function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
+function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = null) {
   const byKey = new Map(rows.map((r) => [r.key, r]));
   const keys = Object.keys(visits).filter((k) => byKey.has(k) && visits[k].length);
   const box = el("details", "st-visits");
@@ -488,16 +527,19 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
   });
   box.append(form);
 
-  if (!keys.length) {
-    box.append(el("p", "muted st-visit-empty", "Log the days you went to a stadium. They're saved in this browser only."));
-    return box;
-  }
   // Every visit in the order it happened, with the game played there that day.
   const all = keys.flatMap((k) => visits[k].map((d) => ({ k, d }))).sort((a, b) => a.d.localeCompare(b.d) || a.k.localeCompare(b.k));
-  const listBox = el("details", "st-visit-box");
-  listBox.open = sessionStorage.getItem("nfl-schedule:visit-list-open") !== "0";
-  listBox.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:visit-list-open", listBox.open ? "1" : "0"));
-  listBox.append(el("summary", null, `Stadiums visited, in order (${all.length})`));
+  // For "Copy list" (js/backup.js): one line per visit.
+  listText.visits = () => all.map(({ k, d }) => {
+    const r = byKey.get(k);
+    const g = gameAt(league, visitGames, k, d);
+    return `${dayText(d)} · ${r.name}, ${r.city}${g ? ` · ${gameText(league, g)}` : ""}`;
+  });
+  if (!keys.length) {
+    box.append(el("p", "muted st-visit-empty", "Log the days you went to a stadium. They're saved in this browser only."));
+    box.append(listTools());
+    return box;
+  }
   const ol = el("ol", "st-visit-list");
   for (const { k, d } of all) {
     const r = byKey.get(k);
@@ -511,12 +553,12 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange) {
       el("div", "st-visit-text",
         el("div", "st-visit-when", dayText(d)),
         el("div", "st-name", r.name, el("span", "st-hosts", `${host} · ${r.city}`)),
-        el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day")),
+        el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day"),
+        factToggle(league, facts, r, { storeKey: `visit-${k}-${d}` })),
       del);
     paintTeam(li, league.teamById.get(r.hosts[0]));
     ol.append(li);
   }
-  listBox.append(ol);
-  box.append(listBox);
+  box.append(el("h4", "st-group", `Stadiums visited, in order (${all.length})`), ol, listTools());
   return box;
 }

@@ -75,3 +75,49 @@ export async function copyText(text) {
     return ok;
   }
 }
+
+/**
+ * Plain-text lines for each list, filled in by whoever draws it (My Visits in
+ * stadiums.js, Game Plan in interested.js), so "Copy list" can hold both.
+ */
+export const listText = { visits: () => [], plan: () => [] };
+
+/** Both lists as text, each under its own heading. */
+export function allListsText() {
+  const visits = listText.visits();
+  const plan = listText.plan();
+  return [
+    `Game Plan (${plan.length})`, ...(plan.length ? plan : ["None yet"]),
+    "",
+    `My Visits (${visits.length})`, ...(visits.length ? visits : ["None yet"]),
+  ].join("\n");
+}
+
+function el(tag, cls, ...children) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  for (const c of children) if (c != null && c !== false) e.append(c);
+  return e;
+}
+
+/** A button that copies, then says so for a moment. */
+function copyButton(label, cls, getText) {
+  const b = el("button", `int-tool ${cls}`, label);
+  b.type = "button";
+  b.addEventListener("click", async () => {
+    const ok = await copyText(getText());
+    b.textContent = ok ? "✓ Copied" : "Couldn't copy";
+    b.classList.toggle("done", ok);
+    setTimeout(() => { b.textContent = label; b.classList.remove("done"); }, 2000);
+  });
+  return b;
+}
+
+/** The copy buttons, the same in My Visits and Game Plan: both cover both lists. */
+export function listTools() {
+  const bar = el("div", "int-tools");
+  bar.append(copyButton("📋 Copy list", "copy-list", allListsText));
+  bar.append(copyButton("🔗 Copy backup link", "copy-backup", backupLink));
+  bar.append(el("p", "int-tools-note", "Both buttons cover Game Plan and My Visits. Text the backup link to yourself or bookmark it, then open it on any device to bring your lists back."));
+  return bar;
+}

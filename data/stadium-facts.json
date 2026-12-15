@@ -1,0 +1,1002 @@
+{
+ "version": 1,
+ "updated": "2026-12-15",
+ "note": "Stadium facts for the site's stadium cards. Capacities are the usual NFL configuration; sources disagree by a few thousand seats. Distances are straight-line miles from the stadium to the city centre named. Ratings: USA TODAY's 2024 critic ranking (1 = best) and RotoWire's 2026 fan vote. Future plans change: check the sources.",
+ "souvenirNote": "NFL tickets are mobile-only now, so there's no paper stub by default. The league's own keepsake tickets have been digital collectibles (2021 on). Some teams' pro shops sell a game day pin with the matchup and date; where it's marked 'seen', the evidence is resale listings, not the team.",
+ "sources": {
+  "wiki-list": {
+   "name": "Wikipedia: List of current NFL stadiums (Dec 2026)",
+   "url": "https://en.wikipedia.org/wiki/List_of_current_National_Football_League_stadiums"
+  },
+  "usat": {
+   "name": "USA TODAY: Ranking NFL stadiums 1 to 30 (Oct 2024)",
+   "url": "https://www.aol.com/sports/ranking-nfls-stadiums-1-30-110951821.html"
+  },
+  "roto": {
+   "name": "RotoWire fan survey: all 30 venues ranked (Mar 2026, 215 fans)",
+   "url": "https://www.rotowire.com/football/article/nfl-stadium-bucket-list-all-30-venues-ranked-by-fans-109156"
+  },
+  "ap-2031": {
+   "name": "AP: NFL teams have new or revamped stadiums planned for every year through 2031 (Aug 2026)",
+   "url": "https://www.kctv5.com/2026/08/11/nfl-teams-have-new-or-revamped-stadiums-planned-every-year-between-now-2031/"
+  },
+  "steelers-pins": {
+   "name": "Steelers Pro Shop: 2022 complete game day pin set",
+   "url": "https://shop.steelers.com/pittsburgh-steelers-2022-complete-game-day-pin-set"
+  },
+  "ebay-pins": {
+   "name": "Resale listings of stadium pro shop game day pins (eBay)",
+   "url": "https://www.ebay.com/itm/267109765114"
+  },
+  "nfl-nft": {
+   "name": "NFL/Ticketmaster commemorative digital ticket program (2021)",
+   "url": "https://www.ticketnews.com/2021/11/nfl-to-offer-commemorative-ticket-nfts-to-fans/"
+  },
+  "browns": {
+   "name": "NFL.com: Browns break ground on domed Brook Park stadium, 2029 (Apr 2026)",
+   "url": "https://www.nfl.com/news/browns-break-ground-2-billion-domed-stadium-brook-park-2029"
+  },
+  "chiefs": {
+   "name": "NFL.com: Chiefs unveil renderings for new Kansas stadium, 2031",
+   "url": "https://www.nfl.com/news/chiefs-renderings-new-kansas-stadium-open-2031"
+  },
+  "broncos": {
+   "name": "CBS Sports: Broncos plan retractable-roof stadium at Burnham Yard by 2031",
+   "url": "https://www.cbssports.com/nfl/news/denver-broncos-stadium-franchise-announces-plan-for-new-retractable-roof-home-that-will-open-by-2031"
+  },
+  "commanders": {
+   "name": "Wikipedia: New Commanders Stadium (RFK site)",
+   "url": "https://en.wikipedia.org/wiki/New_Commanders_Stadium"
+  },
+  "bears": {
+   "name": "Chicago Sun-Times: Illinois lawmakers approve stadium bill (Dec 3, 2026)",
+   "url": "https://chicago.suntimes.com/bears-stadium/2026/12/03/bears-stadium-bill-illinois-general-assembly-arlington-heights-chicago-hammond-indiana"
+  },
+  "titans": {
+   "name": "NFL.com: Titans' new enclosed stadium on track for February 2027",
+   "url": "https://www.nfl.com/news/titans-new-enclosed-stadium-on-track-february-2027-completion"
+  },
+  "jaguars": {
+   "name": "CBS Sports: Jaguars to play 2027 home games in Orlando during renovation",
+   "url": "https://cbssports.com/nfl/news/jaguars-orlando-2027-temporary-stadium/"
+  },
+  "bengals": {
+   "name": "NFL.com: Bengals and Hamilton County finalize Paycor lease through 2036",
+   "url": "https://www.nfl.com/news/bengals-hamilton-county-finalize-paycor-stadium-lease-through-2036"
+  },
+  "bucs": {
+   "name": "FOX 13: Bucs push for $1B in Raymond James upgrades ahead of 2027 lease decision",
+   "url": "https://fox13news.com/news/tampa-bay-buccaneers-raymond-james-stadium-upgrades-2027-lease-decision"
+  },
+  "eagles": {
+   "name": "SI: Governor says Eagles will stay in Philadelphia (Apr 2026)",
+   "url": "https://www.si.com/nfl/eagles/onsi/pennsylvania-governor-josh-shapiro-confirms-eagles-future-location-01kpdwrwmy2t"
+  },
+  "texans": {
+   "name": "The Real Deal: Texans commit to staying at NRG Park (May 2026)",
+   "url": "https://therealdeal.com/texas/2026/05/05/houston-texans-commit-to-staying-at-nrg-park/"
+  },
+  "packers": {
+   "name": "Front Office Sports: Packers and Green Bay at odds over Lambeau lease (Oct 2024)",
+   "url": "https://frontofficesports.com/article/green-bay-packers-city-lambeau-dispute/"
+  },
+  "arrowhead": {
+   "name": "Wikipedia: Arrowhead Stadium",
+   "url": "https://en.wikipedia.org/wiki/Arrowhead_Stadium"
+  }
+ },
+ "stadiums": {
+  "Highmark Stadium": {
+   "opened": 2026,
+   "capacity": 60108,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Kentucky bluegrass",
+   "downtown": "downtown Buffalo",
+   "miles": 9,
+   "rank": {
+    "usaToday": null,
+    "fanVote": 8
+   },
+   "reputation": "Brand new in 2026. The old stadium across the street was known for Bills Mafia tailgating more than the building.",
+   "future": {
+    "status": "new",
+    "year": 2026,
+    "text": "Opened in 2026 across the street from the 1973 stadium it replaced. About $2.1 billion; a canopy covers about 60% of seats.",
+    "sources": [
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "seen",
+    "note": "Game day pins for the old stadium's farewell season show up in resale listings."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Hard Rock Stadium": {
+   "opened": 1987,
+   "capacity": 65326,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "downtown Miami",
+   "miles": 13,
+   "rank": {
+    "usaToday": 11,
+    "fanVote": 7
+   },
+   "reputation": "A shade canopy over the seats, but still known for afternoon sun. Super Bowl and Formula 1 host.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Gillette Stadium": {
+   "opened": 2002,
+   "capacity": 66829,
+   "roof": "open",
+   "surface": "turf",
+   "surfaceDetail": "FieldTurf",
+   "downtown": "downtown Boston",
+   "miles": 21,
+   "rank": {
+    "usaToday": 19,
+    "fanVote": 18
+   },
+   "reputation": "Lighthouse and a huge video board; the Patriots' dynasty home. Traffic in and out is a common complaint.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "MetLife Stadium": {
+   "opened": 2010,
+   "capacity": 82500,
+   "roof": "open",
+   "surface": "turf",
+   "surfaceDetail": "FieldTurf",
+   "downtown": "Midtown Manhattan",
+   "miles": 6,
+   "rank": {
+    "usaToday": 29,
+    "fanVote": 13
+   },
+   "reputation": "The NFL's biggest by seats. Critics call it plain; it hosted the 2026 World Cup final.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "seen",
+    "note": "Pro shop game day pins (e.g. Falcons at Jets) show up in resale listings."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "M&T Bank Stadium": {
+   "opened": 1998,
+   "capacity": 71008,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda and ryegrass",
+   "downtown": "downtown Baltimore",
+   "miles": 1,
+   "rank": {
+    "usaToday": 14,
+    "fanVote": 27
+   },
+   "reputation": "Good sightlines next to Camden Yards, walkable from downtown. Upper deck is steep.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Paycor Stadium": {
+   "opened": 2000,
+   "capacity": 65515,
+   "roof": "open",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "downtown Cincinnati",
+   "miles": 1,
+   "rank": {
+    "usaToday": 28,
+    "fanVote": 30
+   },
+   "reputation": "On the riverfront by downtown; usually ranked near the bottom. Cold upper deck in winter.",
+   "future": {
+    "status": "renovating",
+    "year": 2027,
+    "text": "$470 million renovation under a lease that runs through 2036. Phase 1 is done; phase 2 starts in 2027.",
+    "sources": [
+     "bengals",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Huntington Bank Field": {
+   "opened": 1999,
+   "capacity": 67895,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Kentucky bluegrass",
+   "downtown": "downtown Cleveland",
+   "miles": 1,
+   "rank": {
+    "usaToday": 23,
+    "fanVote": 26
+   },
+   "reputation": "Lakefront and the Dawg Pound; brutal wind off Lake Erie late in the season.",
+   "future": {
+    "status": "replacing",
+    "year": 2029,
+    "text": "Browns are moving to a new domed stadium in Brook Park, about 12 miles south, for the 2029 season. Ground broken April 2026; about $2.4 to $2.6 billion, 67,500 seats.",
+    "sources": [
+     "browns",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Acrisure Stadium": {
+   "opened": 2001,
+   "capacity": 68984,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "downtown Pittsburgh",
+   "miles": 1,
+   "rank": {
+    "usaToday": 10,
+    "fanVote": 22
+   },
+   "reputation": "Where the rivers meet, with skyline views; a short walk across the bridges from downtown.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "yes",
+    "note": "The Steelers Pro Shop makes a pin for each home game (team logos, date and location), also sold as a season set.",
+    "sources": [
+     "steelers-pins"
+    ]
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "NRG Stadium": {
+   "opened": 2002,
+   "capacity": 72220,
+   "roof": "retractable",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "downtown Houston",
+   "miles": 6,
+   "rank": {
+    "usaToday": 21,
+    "fanVote": 21
+   },
+   "reputation": "The first NFL stadium with a retractable roof; looks like a hangar.",
+   "future": {
+    "status": "exploring",
+    "year": null,
+    "text": "Texans say they'll stay at NRG Park and favor renovating the stadium rather than building new. No design or timeline yet; leases run through 2032.",
+    "sources": [
+     "texans"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Lucas Oil Stadium": {
+   "opened": 2008,
+   "capacity": 67000,
+   "roof": "retractable",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "downtown Indianapolis",
+   "miles": 1,
+   "rank": {
+    "usaToday": 12,
+    "fanVote": 25
+   },
+   "reputation": "Downtown and easy to walk to, with a big window wall. Fieldhouse look.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "EverBank Stadium": {
+   "opened": 1995,
+   "capacity": 69132,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "downtown Jacksonville",
+   "miles": 1,
+   "rank": {
+    "usaToday": 27,
+    "fanVote": 23
+   },
+   "reputation": "Feels like a college stadium, with poolside cabanas. Being rebuilt now.",
+   "future": {
+    "status": "renovating",
+    "year": 2028,
+    "text": "$1.4 billion rebuild with a shade canopy. About 43,500 seats during 2026; the Jaguars play 2027 home games at Camping World Stadium in Orlando; reopens for 2028 with about 63,000 seats.",
+    "sources": [
+     "jaguars",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Nissan Stadium": {
+   "opened": 1999,
+   "capacity": 69143,
+   "roof": "open",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "downtown Nashville",
+   "miles": 1,
+   "rank": {
+    "usaToday": 25,
+    "fanVote": 29
+   },
+   "reputation": "Across the river from Broadway. Home of the Music City Miracle; Wi-Fi and scoreboard complaints.",
+   "future": {
+    "status": "replacing",
+    "year": 2027,
+    "text": "A new enclosed Nissan Stadium is being built next door, due to be finished in February 2027 for the 2027 season. About $2.1 billion, 60,000 seats.",
+    "sources": [
+     "titans",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Empower Field at Mile High": {
+   "opened": 2001,
+   "capacity": 76125,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Kentucky bluegrass",
+   "downtown": "downtown Denver",
+   "miles": 2,
+   "rank": {
+    "usaToday": 18,
+    "fanVote": 14
+   },
+   "reputation": "Loud, and the altitude is part of the home-field edge. Mountain views from the upper deck.",
+   "future": {
+    "status": "replacing",
+    "year": 2031,
+    "text": "Broncos plan a privately funded retractable-roof stadium at Burnham Yard near downtown, targeting the 2031 season.",
+    "sources": [
+     "broncos"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "GEHA Field at Arrowhead Stadium": {
+   "opened": 1972,
+   "capacity": 76416,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "downtown Kansas City",
+   "miles": 6,
+   "rank": {
+    "usaToday": 8,
+    "fanVote": 9
+   },
+   "reputation": "Holds the Guinness crowd-noise record; famous tailgating.",
+   "future": {
+    "status": "replacing",
+    "year": 2031,
+    "text": "Chiefs are leaving Arrowhead for a new domed stadium on the Kansas side, about $3 billion and about 70,000 seats, opening in 2031.",
+    "sources": [
+     "chiefs",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "arrowhead",
+    "usat",
+    "roto"
+   ]
+  },
+  "Allegiant Stadium": {
+   "opened": 2020,
+   "capacity": 66000,
+   "roof": "dome",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass on a roll-in tray",
+   "downtown": "the Las Vegas Strip",
+   "miles": 2,
+   "rank": {
+    "usaToday": 6,
+    "fanVote": 3
+   },
+   "reputation": "The \"Death Star\": sleek and just off the Strip. Pricey.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "SoFi Stadium": {
+   "opened": 2020,
+   "capacity": 70000,
+   "roof": "canopy",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "downtown Los Angeles",
+   "miles": 9,
+   "rank": {
+    "usaToday": 4,
+    "fanVote": 2
+   },
+   "reputation": "The most expensive stadium ever built, with a translucent roof and a ring-shaped video board.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "AT&T Stadium": {
+   "opened": 2009,
+   "capacity": 80000,
+   "roof": "retractable",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "downtown Dallas",
+   "miles": 17,
+   "rank": {
+    "usaToday": 5,
+    "fanVote": 4
+   },
+   "reputation": "Huge video board, art collection and spectacle. Far from downtown Dallas.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Lincoln Financial Field": {
+   "opened": 2003,
+   "capacity": 69596,
+   "roof": "open",
+   "surface": "hybrid",
+   "surfaceDetail": "GrassMaster hybrid grass",
+   "downtown": "Center City Philadelphia",
+   "miles": 4,
+   "rank": {
+    "usaToday": 13,
+    "fanVote": 28
+   },
+   "reputation": "Loud and hostile for visitors; easy by subway from Center City.",
+   "future": {
+    "status": "exploring",
+    "year": null,
+    "text": "Owner Jeffrey Lurie is exploring a new stadium, possibly domed. The lease ends in 2032; the governor says the team will stay in Philadelphia. Nothing decided.",
+    "sources": [
+     "eagles"
+    ]
+   },
+   "souvenirs": {
+    "pins": "seen",
+    "note": "Eagles game day pins show up in resale listings."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Northwest Stadium": {
+   "opened": 1997,
+   "capacity": 64000,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "downtown Washington, D.C.",
+   "miles": 9,
+   "rank": {
+    "usaToday": 30,
+    "fanVote": 20
+   },
+   "reputation": "Usually ranked last: aging, hard to reach, far from D.C.",
+   "future": {
+    "status": "replacing",
+    "year": 2030,
+    "text": "Commanders are building a new roofed stadium at the old RFK Stadium site in D.C. About $3.8 billion, 65,000 seats, planned for 2030.",
+    "sources": [
+     "commanders",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Soldier Field": {
+   "opened": 1924,
+   "capacity": 62500,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "the Loop",
+   "miles": 1,
+   "rank": {
+    "usaToday": 22,
+    "fanVote": 5
+   },
+   "reputation": "Historic lakefront colonnade with a modern bowl inside; smallest capacity in the NFL.",
+   "future": {
+    "status": "replacing",
+    "year": null,
+    "text": "Bears plan a new stadium; site not decided. Illinois passed a stadium bill on Dec 3, 2026 that favors Arlington Heights, where the team owns land; Hammond, Indiana is also in play. 2031 at the earliest.",
+    "sources": [
+     "bears",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "seen",
+    "note": "Bears game day pins show up in resale listings."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Ford Field": {
+   "opened": 2002,
+   "capacity": 65000,
+   "roof": "dome",
+   "surface": "turf",
+   "surfaceDetail": "FieldTurf",
+   "downtown": "downtown Detroit",
+   "miles": 1,
+   "rank": {
+    "usaToday": 16,
+    "fanVote": 17
+   },
+   "reputation": "Downtown, with an old brick warehouse built into one side. Very loud lately.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Lambeau Field": {
+   "opened": 1957,
+   "capacity": 81441,
+   "roof": "open",
+   "surface": "hybrid",
+   "surfaceDetail": "Hybrid grass",
+   "downtown": "downtown Green Bay",
+   "miles": 3,
+   "rank": {
+    "usaToday": 2,
+    "fanVote": 1
+   },
+   "reputation": "The fan favorite: history, frozen tundra, neighborhood tailgates.",
+   "future": {
+    "status": "upgrades",
+    "year": null,
+    "text": "No replacement planned. Packers want about $1.5 billion of upgrades over the coming decades; the lease runs through 2032 and talks with the city have been tense.",
+    "sources": [
+     "packers"
+    ]
+   },
+   "souvenirs": {
+    "pins": "seen",
+    "note": "Game day pins sold at Lambeau show up in resale listings."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "U.S. Bank Stadium": {
+   "opened": 2016,
+   "capacity": 66655,
+   "roof": "dome",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "downtown Minneapolis",
+   "miles": 0,
+   "rank": {
+    "usaToday": 3,
+    "fanVote": 12
+   },
+   "reputation": "Glass roof and walls, Norse ship look; warm inside all winter.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "seen",
+    "note": "Game day pins sold at U.S. Bank Stadium show up in resale listings."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Mercedes-Benz Stadium": {
+   "opened": 2017,
+   "capacity": 71000,
+   "roof": "retractable",
+   "surface": "turf",
+   "surfaceDetail": "FieldTurf",
+   "downtown": "downtown Atlanta",
+   "miles": 1,
+   "rank": {
+    "usaToday": 7,
+    "fanVote": 10
+   },
+   "reputation": "Famous for cheap concessions (\"fan-first\" pricing) and the camera-shutter roof.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Bank of America Stadium": {
+   "opened": 1996,
+   "capacity": 75037,
+   "roof": "open",
+   "surface": "turf",
+   "surfaceDetail": "FieldTurf",
+   "downtown": "uptown Charlotte",
+   "miles": 1,
+   "rank": {
+    "usaToday": 24,
+    "fanVote": 24
+   },
+   "reputation": "Uptown and walkable; panther statues, not much else that stands out.",
+   "future": {
+    "status": "renovating",
+    "year": 2030,
+    "text": "$800 million renovation in stages, including an open-air social patio with a shade overhang, expected to finish by the 2030 season.",
+    "sources": [
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Caesars Superdome": {
+   "opened": 1975,
+   "capacity": 73208,
+   "roof": "dome",
+   "surface": "turf",
+   "surfaceDetail": "Artificial turf",
+   "downtown": "the French Quarter",
+   "miles": 1,
+   "rank": {
+    "usaToday": 9,
+    "fanVote": 15
+   },
+   "reputation": "Loud, downtown and walkable from the French Quarter. Seven-time Super Bowl host.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Raymond James Stadium": {
+   "opened": 1998,
+   "capacity": 65890,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "downtown Tampa",
+   "miles": 3,
+   "rank": {
+    "usaToday": 17,
+    "fanVote": 16
+   },
+   "reputation": "The pirate ship and cannons; otherwise plain, and hot early in the season.",
+   "future": {
+    "status": "exploring",
+    "year": null,
+    "text": "Bucs want about $1 billion of upgrades, including a big shade canopy. They must decide by January 2027 whether to extend the lease; who pays isn't settled.",
+    "sources": [
+     "bucs",
+     "ap-2031"
+    ]
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "State Farm Stadium": {
+   "opened": 2006,
+   "capacity": 63400,
+   "roof": "retractable",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass on a roll-out tray",
+   "downtown": "downtown Phoenix",
+   "miles": 12,
+   "rank": {
+    "usaToday": 15,
+    "fanVote": 19
+   },
+   "reputation": "Sleek, with a grass field that rolls outside to get sun. Far from Phoenix.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ],
+   "unsure": [
+    "usatRank"
+   ]
+  },
+  "Levi's Stadium": {
+   "opened": 2014,
+   "capacity": 68500,
+   "roof": "open",
+   "surface": "grass",
+   "surfaceDetail": "Bermuda grass",
+   "downtown": "downtown San Francisco",
+   "miles": 36,
+   "rank": {
+    "usaToday": 20,
+    "fanVote": 6
+   },
+   "reputation": "High-tech, but the sunny side is brutal and it's far from San Francisco (about 9 miles from downtown San Jose).",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "unknown",
+    "note": "No game day pin or souvenir ticket found."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  },
+  "Lumen Field": {
+   "opened": 2002,
+   "capacity": 69000,
+   "roof": "open",
+   "surface": "turf",
+   "surfaceDetail": "FieldTurf",
+   "downtown": "downtown Seattle",
+   "miles": 1,
+   "rank": {
+    "usaToday": 1,
+    "fanVote": 11
+   },
+   "reputation": "One of the loudest in the league; roofs over most seats and skyline views. Walkable from downtown.",
+   "future": {
+    "status": "none",
+    "year": null,
+    "text": "No replacement or major renovation announced.",
+    "sources": []
+   },
+   "souvenirs": {
+    "pins": "seen",
+    "note": "Seahawks game day pins sold at Lumen Field show up in resale listings."
+   },
+   "sources": [
+    "wiki-list",
+    "usat",
+    "roto"
+   ]
+  }
+ }
+}

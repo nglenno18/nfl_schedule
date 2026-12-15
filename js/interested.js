@@ -8,7 +8,7 @@
 
 import { isDecided, sideLabel } from "./data.js";
 import { paintTeam } from "./colors.js";
-import { backupLink, copyText } from "./backup.js";
+import { listTools, listText } from "./backup.js";
 
 const KEY = "nfl-schedule:interested";
 const OPEN = "nfl-schedule:interested-open";
@@ -250,19 +250,6 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   return box;
 }
 
-/** A button that copies, then says so for a moment. */
-function copyButton(label, cls, getText) {
-  const b = el("button", `int-tool ${cls}`, label);
-  b.type = "button";
-  b.addEventListener("click", async () => {
-    const ok = await copyText(getText());
-    b.textContent = ok ? "✓ Copied" : "Couldn't copy";
-    b.classList.toggle("done", ok);
-    setTimeout(() => { b.textContent = label; b.classList.remove("done"); }, 2000);
-  });
-  return b;
-}
-
 /** One game as a plain line of text: when · matchup · where. */
 function gameLine(league, { g, place }) {
   const slotName = (side) => `${league.divisionById.get(side.division)?.name ?? side.division} team`;
@@ -274,13 +261,10 @@ function gameLine(league, { g, place }) {
   return `${when} · ${name(g.away)} @ ${name(g.home)}${score} · ${where}`;
 }
 
-/** Copy the list as text, and the backup link for both lists. */
-function toolbar(league, items, homeKey) {
-  const bar = el("div", "int-tools");
-  if (items.length) bar.append(copyButton("📋 Copy list", "copy-list", () => items.map((it) => gameLine(league, it)).join("\n")));
-  bar.append(copyButton("🔗 Copy backup link", "copy-backup", backupLink));
-  bar.append(el("p", "int-tools-note", "The backup link holds My Visits and Game Plan. Text it to yourself or bookmark it, then open it on any device to bring your lists back."));
-  return bar;
+/** The copy buttons (js/backup.js); Copy list includes this list's games. */
+function toolbar(league, items) {
+  listText.plan = () => items.map((it) => gameLine(league, it));
+  return listTools();
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

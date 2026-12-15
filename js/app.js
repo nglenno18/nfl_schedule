@@ -4,7 +4,7 @@
 // years is a run of consecutive seasons: one, or several stacked one after
 // another so the view scrolls through the years to come.
 
-import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, loadMap, loadPastGames } from "./data.js";
+import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, loadMap, loadPastGames, loadFacts } from "./data.js";
 import { renderSchedule } from "./view.js";
 import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
 import { loadVisits, visitSeasons } from "./visits.js";
@@ -351,11 +351,12 @@ async function apply(next) {
   const visitEntries = seasonIndex.filter((e) => visitSeasons(visits).includes(e.season));
   // Visits from before the first season file look up older results instead.
   const needPast = visitSeasons(visits).some((y) => y < seasonIndex[0].season);
-  const [future, map, recentVisitGames, pastGames] = await Promise.all([
+  const [future, map, recentVisitGames, pastGames, facts] = await Promise.all([
     loadGames(ahead),
     loadMap().catch(() => null),
     loadGames(visitEntries),
     needPast ? loadPastGames().catch(() => []) : [],
+    loadFacts().catch(() => null),
   ]);
   const visitGames = [...recentVisitGames, ...pastGames];
   if (token !== renderToken) return;
@@ -365,6 +366,7 @@ async function apply(next) {
     rows: stadiumRows(league, gamesInView(league, future, teamIds)),
     at: state.at,
     map,
+    facts,
     who,
     homeKeys: new Map([...state.teams].map((id) => [homeKey(league, id), id])),
     lastSeason: lastYear,

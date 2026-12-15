@@ -27,6 +27,13 @@ export function loadMap() {
   return mapPromise;
 }
 
+let factsPromise = null;
+/** Stadium facts by stadium name (data/stadium-facts.json). */
+export function loadFacts() {
+  factsPromise ??= getJson("stadium-facts.json");
+  return factsPromise;
+}
+
 let pastPromise = null;
 /**
  * Results of games at today's stadiums from before the first season file

@@ -1,0 +1,118 @@
+// Stadium facts (data/stadium-facts.json): capacity, roof, surface, age,
+// distance from downtown, ratings, future plans and game day souvenirs.
+//
+// Shown inside the Map panel: a collapsed card for each stadium picked on the
+// map, and in the Stadium List a badge (e.g. "Moving out 2031") plus a
+// "Stadium facts" toggle on every row that opens the same card.
+
+import { paintTeam } from "./colors.js";
+
+function el(tag, cls, ...children) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  for (const c of children) if (c != null && c !== false) e.append(c);
+  return e;
+}
+
+const ROOF = { open: "Open air", retractable: "Retractable roof", dome: "Dome", canopy: "Fixed roof, open sides" };
+const SURFACE = { grass: "Grass", turf: "Turf", hybrid: "Hybrid grass" };
+const FUTURE = {
+  new: "New stadium",
+  replacing: "Being replaced",
+  renovating: "Renovating",
+  exploring: "Plans in talks",
+  upgrades: "Upgrades planned",
+};
+const nf = new Intl.NumberFormat();
+const miles = (n) => (n < 1 ? "under 1 mi" : `${n} mi`);
+
+/** Short tag for a stadium's future, e.g. "New stadium 2031", or null when nothing is planned. */
+export function futureTag(f) {
+  if (!f || f.future.status === "none") return null;
+  const { status, year } = f.future;
+  if (status === "replacing") return year ? `Moving out ${year}` : "Moving out, year TBD";
+  if (status === "new") return `Opened ${year}`;
+  return `${FUTURE[status]}${year ? ` ${year}` : ""}`;
+}
+
+function sourceLinks(facts, ids) {
+  const span = el("span", "sf-src");
+  ids.forEach((id, i) => {
+    const s = facts.sources[id];
+    if (!s) return;
+    const a = el("a", null, String(i + 1));
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.title = s.name;
+    span.append(i ? " " : "", a);
+  });
+  return span;
+}
+
+/** One stadium's facts as a card. r = stadium row { name, city, hosts }. */
+export function factCard(league, facts, r) {
+  const f = facts?.stadiums[r.name];
+  if (!f) return null;
+  const card = el("article", `sf-card sf-${f.future.status}`);
+  const hosts = r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
+  const unsure = (k) => (f.unsure?.includes(k) ? el("span", "sf-unsure", " (unsure)") : null);
+  card.append(el("h4", "sf-name", r.name, el("span", "st-hosts", `${hosts} · ${r.city}`)));
+
+  const tag = futureTag(f);
+  if (tag) {
+    card.append(el("div", "sf-future",
+      el("b", "sf-tag", tag),
+      " ", f.future.text, " ", sourceLinks(facts, f.future.sources)));
+  }
+
+  const stat = (k, v) => el("div", "sf-stat", el("dt", null, k), el("dd", null, v));
+  card.append(el("dl", "sf-stats",
+    stat("Seats", nf.format(f.capacity)),
+    stat("Opened", `${f.opened}${f.opened < 2026 ? ` (${2026 - f.opened} yrs)` : ""}`),
+    stat("Roof", ROOF[f.roof]),
+    stat("Field", el("span", null, SURFACE[f.surface], f.surfaceDetail !== SURFACE[f.surface] ? el("span", "muted", ` · ${f.surfaceDetail}`) : null)),
+    stat("Downtown", `${miles(f.miles)} to ${f.downtown}`),
+    stat("Rated", el("span", null,
+      f.rank.usaToday ? `#${f.rank.usaToday} of 30 by USA TODAY` : "Too new for USA TODAY's list",
+      unsure("usatRank"),
+      el("span", "muted", ` · #${f.rank.fanVote} in a fan vote`)))));
+  card.append(el("p", "sf-rep", f.reputation, " ", sourceLinks(facts, f.sources)));
+
+  const pin = f.souvenirs;
+  const pinText = { yes: "Game day pin sold", seen: "Game day pins seen", unknown: "No souvenir found" }[pin.pins];
+  card.append(el("p", `sf-souv sf-souv-${pin.pins}`, el("b", null, `🎟 ${pinText}: `), pin.note, pin.sources ? " " : null, pin.sources ? sourceLinks(facts, pin.sources) : null));
+  paintTeam(card, league.teamById.get(r.hosts[0]));
+  return card;
+}
+
+/** Stadiums with a change coming (not "none", not already open), soonest first; undated last. */
+export function changing(facts, rows) {
+  const f = (r) => facts?.stadiums[r.name];
+  const yr = (r) => f(r).future.year ?? 9999;
+  return rows.filter((r) => f(r) && !["none", "new"].includes(f(r).future.status))
+    .sort((a, b) => yr(a) - yr(b) || a.name.localeCompare(b.name));
+}
+
+/**
+ * The card behind a one-line summary (seats, opened, roof, field, plans):
+ * tap to expand. `title` shows the stadium name in the summary (on the map);
+ * the Stadium List already names it.
+ */
+export function factToggle(league, facts, r, { title = false, open = false, storeKey = null } = {}) {
+  const f = facts?.stadiums[r.name];
+  if (!f) return null;
+  const d = el("details", `sf-toggle${title ? " titled" : ""}`);
+  const tag = futureTag(f);
+  d.append(el("summary", null,
+    title ? el("span", "sf-toggle-name", r.name, el("span", "st-hosts", r.hosts.map((id) => league.teamById.get(id).name).join(" & "))) : el("span", "sf-toggle-name", "Stadium facts"),
+    tag && title ? el("span", `sf-tag sf-${f.future.status}`, tag) : null,
+    el("span", "sf-toggle-sub muted", `${nf.format(f.capacity)} seats · ${f.opened} · ${ROOF[f.roof]} · ${SURFACE[f.surface]}`)));
+  const key = storeKey && `nfl-schedule:facts-open:${storeKey}`;
+  d.open = open || (key && sessionStorage.getItem(key) === "1");
+  const fill = () => { if (d.open && !d.querySelector(".sf-card")) d.append(factCard(league, facts, r)); };
+  fill();
+  d.addEventListener("toggle", () => { fill(); if (key) sessionStorage.setItem(key, d.open ? "1" : "0"); });
+  if (title) paintTeam(d, league.teamById.get(r.hosts[0]));
+  return d;
+}

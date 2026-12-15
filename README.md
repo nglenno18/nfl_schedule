@@ -14,6 +14,7 @@ A free, static website that shows the NFL schedule for any team, division, confe
 - **Stadiums**: a US map with every NFL stadium (and a collapsible list). Tap one or more stadiums to filter: the timeline and list narrow to every future game the selected teams play there (any team selection), and the seasons widen to everything still to come. The matches also show right under the map. Projected seasons count the home team's stadium; standings games whose home team isn't known yet show as "maybe". Links keep the filter (`at=GB,KC`, keyed by home team; MetLife = NYJ, SoFi = LAC). International and neutral-site games get a corner marker on the timeline.
 - **Map taps on a phone**: pins that sit close together (Baltimore and Washington, the Northeast, Ohio) are spread apart with a short line to the real spot. A tap picks the nearest pin; when two or three are too close to tell apart, a short "which one?" list opens.
 - **Opponents**: switch the map to "Games vs this team" (or use the Opponent dropdown) to narrow to every future game the selected teams play against those opponents, home or away. Works together with the stadium filter. Links keep it (`vs=GB,DEN`).
+- **Stadium facts**: every stadium has a card with seats, year opened, roof, grass or turf, miles to downtown, ratings, reputation, game day souvenirs and future plans (new stadiums and big renovations), each with sources. Tap a stadium on the map for a short card that opens to the full one; the Stadium List and My Visits have a "Stadium facts" line on every row, and the Stadium List can show only stadiums with changes coming. Data in `data/stadium-facts.json`, kept by hand.
 - **My visits**: log the days you went to each stadium. Visits are saved in this browser only (localStorage), get a green ring on the map, and show the game played that day when the data has it.
 - **Why they play**: every game has a short explanation from the scheduling formula. Tap "Why they play" on a game, or tick "Show why teams play" to open them all.
 
@@ -47,6 +48,8 @@ js/view.js            renders the season (list view, game cards)
 js/stadiums.js        stadium map and filter
 js/timeline.js        timeline grid: teams x weeks (or x game type for projected seasons)
 data/teams.json       32 teams, divisions, conferences
+data/stadium-facts.json  facts and future plans per stadium, with sources
+js/facts.js           stadium fact cards
 data/seasons/         one JSON file per season, plus index.json
 docs/data-model.md    the data format
 scripts/validate.js   data checker (Node, no dependencies)
