@@ -155,6 +155,11 @@ const pinAt = (pin) => (pin.getAttribute("transform").match(/translate\(([-\d.]+
  * that opponent hosts, each of those stadiums gets the number, dashed.
  * Nothing given clears it.
  */
+/** Fold up the stadium card and games list under the map (they stay expandable). */
+function collapseMapPicks() {
+  document.querySelectorAll(".sf-picked details[open], .st-results-box[open]").forEach((d) => { d.open = false; });
+}
+
 function highlightPin(key, { region = [], num = "", reveal = false } = {}) {
   document.querySelectorAll(".st-map .pin.trip-hi, .st-map .pin.trip-maybe").forEach((p) => {
     p.classList.remove("trip-hi", "trip-maybe");
@@ -226,15 +231,16 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
   box.append(sectionSummary("★", "Game Plan", "Add a game to your Game Plan from the Timeline"));
-  // Opening it on the map hides what sits between the map and the plan (CSS),
-  // then brings the map to the top so both fit on one phone screen.
+  // Opening it folds up what sits between the map and the plan, then brings
+  // the map to the top so both fit on one phone screen.
   box.querySelector("summary").addEventListener("click", () => {
     if (box.open) return; // it is closing
+    collapseMapPicks();
     requestAnimationFrame(() => box.closest(".stadiums")?.querySelector(".st-map")?.scrollIntoView({ block: "start", behavior: "smooth" }));
   });
 
   if (!games.length) {
-    box.append(el("p", "muted", "No games yet. Projected games work too: they keep their place once the NFL sets the date."));
+    box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
     box.append(toolbar(league, [], homeKey));
     return box;
   }
@@ -432,7 +438,7 @@ function tripCalendar(league, items, been, today, homeKey, focusKey) {
   };
   track.addEventListener("click", (e) => {
     const card = e.target.closest(".int-card[data-pin]");
-    if (card && !e.target.closest(".int-del")) pick(card, true);
+    if (card && !e.target.closest(".int-del")) { collapseMapPicks(); pick(card, true); }
   });
   track.addEventListener("focusin", (e) => {
     const card = e.target.closest(".int-card[data-pin]");
