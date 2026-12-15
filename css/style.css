@@ -313,8 +313,6 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 }
 
 /* ticks: seen stadiums step back everywhere */
-.st-listbox { margin-top: 0.4rem; border-top: 1px solid var(--line); }
-.st-listbox > summary { cursor: pointer; font-weight: 600; padding: 0.6rem 0 0.3rem; }
 
 .st-row.on .st-name { color: var(--accent); }
 .st-clear { margin: 0 0 0.4rem; }
@@ -346,8 +344,6 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-choice-sub { font-size: 0.85em; }
 .st-choice-act { grid-column: 2; grid-row: 1 / span 3; font-weight: 700; color: var(--accent); }
 .st-choice.on { border-color: var(--accent); }
-.st-visits { margin-top: 0.4rem; border-top: 1px solid var(--line); }
-.st-visits > summary { cursor: pointer; font-weight: 600; padding: 0.6rem 0 0.3rem; }
 .st-visit-form { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.3rem 0 0.5rem; }
 .st-visit-form select, .st-visit-form input { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; min-height: 2.5rem; }
 .st-visit-form select { flex: 1 1 14rem; min-width: 0; }
@@ -583,3 +579,25 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sf-toggle > summary:hover .sf-more { border-color: var(--accent); }
 .sf-future-h { font-weight: 700; }
 .sf-souv p { margin: 0.25rem 0 0; }
+
+/* Sections under the map (Game Plan, My Visits, Stadium List): each its own
+   card with a color, so they read as three separate things. */
+.sec { --sec: var(--accent); --sec-bg: #e8eef7; margin-top: 0.75rem; border: 1px solid var(--line); border-left: 5px solid var(--sec); border-radius: 12px; background: var(--card); padding: 0 0.8rem; }
+.sec-plan { --sec: #c99700; --sec-bg: #fff6d6; }
+.sec-visits { --sec: #1d8a4b; --sec-bg: #e6f6ec; }
+.sec-list { --sec: #2f5fa7; --sec-bg: #e8eef7; }
+.sec[open] { padding-bottom: 0.8rem; }
+.sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.7rem; margin: 0 -0.8rem; padding: 0.65rem 0.8rem; background: var(--sec-bg); border-radius: 0 11px 11px 0; }
+.sec[open] > summary { border-radius: 0 11px 0 0; border-bottom: 1px solid var(--line); margin-bottom: 0.7rem; }
+.sec > summary::-webkit-details-marker { display: none; }
+.sec-icon { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; background: var(--sec); color: #fff; font-size: 1.05rem; line-height: 1; }
+.sec-text { display: flex; flex-direction: column; min-width: 0; }
+.sec-title { font-weight: 800; font-size: 1.05rem; color: var(--fg); }
+.sec-sub { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+.sec-chev { margin-left: auto; color: var(--sec); font-size: 1.1rem; transition: transform 0.15s; }
+.sec[open] .sec-chev { transform: rotate(180deg); }
+@media (prefers-color-scheme: dark) {
+  .sec-plan { --sec: #d9a800; --sec-bg: #2e2812; }
+  .sec-visits { --sec: #3fae6c; --sec-bg: #15291d; }
+  .sec-list { --sec: #5b8fe0; --sec-bg: #18233a; }
+}

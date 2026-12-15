@@ -14,6 +14,7 @@ import { addVisit, removeVisit } from "./visits.js";
 import { paintTeam } from "./colors.js";
 import { factToggle, futureTag, changing } from "./facts.js";
 import { listTools, listText } from "./backup.js";
+import { sectionSummary } from "./section.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -256,12 +257,12 @@ export function renderStadiumPanel(league, opts) {
   box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange, facts));
 
   // Collapsible list: the same choices as the map, with the next game there.
-  const listBox = el("details", "st-listbox");
+  const listBox = el("details", "st-listbox sec sec-list");
   listBox.open = sessionStorage.getItem("nfl-schedule:stadium-list-open") === "1";
   listBox.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadium-list-open", listBox.open ? "1" : "0"));
   const withGames = rows.filter((r) => r.visits.length).length;
-  listBox.append(el("summary", null, `☰ Stadium List · ${withGames} of ${rows.length} on the schedule through ${lastSeason}`,
-    el("span", "st-list-hint", " Show which")));
+  listBox.append(sectionSummary("☰", "Stadium List", `${withGames} of ${rows.length} on the schedule through ${lastSeason}`,
+    el("span", "st-list-hint", " · Show which")));
   const row = (r) => {
     const tick = Object.assign(document.createElement("input"), { type: "checkbox", checked: at.has(r.key) });
     tick.setAttribute("aria-label", `Filter to ${r.name}`);
@@ -502,10 +503,10 @@ function gameText(league, g) {
 function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = null) {
   const byKey = new Map(rows.map((r) => [r.key, r]));
   const keys = Object.keys(visits).filter((k) => byKey.has(k) && visits[k].length);
-  const box = el("details", "st-visits");
+  const box = el("details", "st-visits sec sec-visits");
   box.open = sessionStorage.getItem("nfl-schedule:visits-open") === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:visits-open", box.open ? "1" : "0"));
-  box.append(el("summary", null, `⚑ My Visits · ${keys.length} of ${rows.length} stadiums`));
+  box.append(sectionSummary("⚑", "My Visits", `${keys.length} of ${rows.length} stadiums`));
 
   // Add a visit
   const form = el("form", "st-visit-form");
