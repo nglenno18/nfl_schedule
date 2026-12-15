@@ -624,3 +624,7 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .picker-field .team-chips { margin-top: 0.45rem; }
 /* Team chips under the picker: softer team color, a little smaller. */
 #chosen-teams .pchip.tc.on { background: color-mix(in srgb, var(--t1) 78%, #fff); border-color: transparent; border-left: 5px solid var(--t2); font-weight: 500; font-size: 0.82rem; min-height: 1.9rem; padding: 0.2rem 0.6rem; }
+
+/* Game Plan open on the map: hide what sits between the map and the plan, so both fit on one screen. */
+.stadiums:has(.int-box[open]) .st-map .st-legend,
+.stadiums:has(.int-box[open]) .st-map ~ *:has(~ .st-trips-slot) { display: none; }
