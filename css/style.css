@@ -321,6 +321,7 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-results { margin: 0 0 0.5rem; padding-left: 1.1rem; font-size: 0.9rem; max-height: 14rem; overflow-y: auto; }
 .st-results li { margin: 0.15rem 0; }
 .st-results li.maybe { color: var(--muted); font-style: italic; }
+.st-at-note { font-size: 0.85rem; margin: 0 0 0.5rem; }
 
 /* ---- map leaders, tap chooser, visits ---- */
 .st-map .leaders line { stroke: var(--muted); stroke-width: 1.5; }

@@ -307,8 +307,8 @@ function syncControls() {
   chosen.replaceChildren();
   for (const k of state.at) {
     const st = allStadiums(league).get(k);
-    const hosts = st.hosts.map((id) => league.teamById.get(id).name).join(" & ");
-    const b = btn("pchip on removable st-chip", `${hosts} · ${st.name}`, { remove: `@${k}` });
+    // "At <stadium>", never the team first: this is games played there, not games vs them.
+    const b = btn("pchip on removable st-chip", `📍 At ${st.name}`, { remove: `@${k}` });
     paintTeam(b, league.teamById.get(st.hosts[0]));
     b.setAttribute("aria-label", `Remove stadium ${st.name}`);
     chosen.append(b);
