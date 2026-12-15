@@ -8,6 +8,7 @@
 
 import { isDecided, sideLabel } from "./data.js";
 import { paintTeam } from "./colors.js";
+import { backupLink, copyText } from "./backup.js";
 
 const KEY = "nfl-schedule:interested";
 const OPEN = "nfl-schedule:interested-open";
@@ -28,7 +29,7 @@ export function loadInterested() {
   }
 }
 
-function save(list) {
+export function saveInterested(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* private mode */ }
 }
 
@@ -38,13 +39,13 @@ export const isInterested = (g) => loadInterested().some((e) => e.id === g.id);
 export function toggleInterested(g) {
   const list = loadInterested();
   const on = !list.some((e) => e.id === g.id);
-  save(on ? [...list, { id: g.id, season: g.season ?? Number(g.id.slice(0, 4)), home: g.home, away: g.away }] : list.filter((e) => e.id !== g.id));
+  saveInterested(on ? [...list, { id: g.id, season: g.season ?? Number(g.id.slice(0, 4)), home: g.home, away: g.away }] : list.filter((e) => e.id !== g.id));
   document.dispatchEvent(new CustomEvent("interested-change"));
   return on;
 }
 
 function removeEntry(id) {
-  save(loadInterested().filter((e) => e.id !== id));
+  saveInterested(loadInterested().filter((e) => e.id !== id));
   document.dispatchEvent(new CustomEvent("interested-change"));
 }
 
@@ -79,7 +80,7 @@ export function interestedGames(league, games) {
     }
     if (g && !found.includes(g)) found.push(g);
   }
-  if (changed) save(list);
+  if (changed) saveInterested(list);
   return found.sort((a, b) => a.season - b.season || stamp(a) - stamp(b) || a.id.localeCompare(b.id));
 }
 
@@ -227,6 +228,7 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
 
   if (!games.length) {
     box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
+    box.append(toolbar(league, [], homeKey));
     return box;
   }
 
@@ -244,7 +246,41 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
 
 
   box.append(tripCalendar(league, items, been, today, homeKey, focusKey));
+  box.append(toolbar(league, items, homeKey));
   return box;
+}
+
+/** A button that copies, then says so for a moment. */
+function copyButton(label, cls, getText) {
+  const b = el("button", `int-tool ${cls}`, label);
+  b.type = "button";
+  b.addEventListener("click", async () => {
+    const ok = await copyText(getText());
+    b.textContent = ok ? "✓ Copied" : "Couldn't copy";
+    b.classList.toggle("done", ok);
+    setTimeout(() => { b.textContent = label; b.classList.remove("done"); }, 2000);
+  });
+  return b;
+}
+
+/** One game as a plain line of text: when · matchup · where. */
+function gameLine(league, { g, place }) {
+  const slotName = (side) => `${league.divisionById.get(side.division)?.name ?? side.division} team`;
+  const name = (side) => (typeof side === "string" ? shortName(league, side) : slotName(side));
+  const when = whenText(g) ?? (isDecided(g.week) ? `${g.season} Week ${g.week}, date TBD` : `${g.season} season, date not set yet`);
+  const where = place ? [place.name, place.city].filter(Boolean).join(", ") : typeof g.home !== "string" ? `${slotName(g.home).replace(/ team$/, "")} stadium, TBD` : "Stadium TBD";
+  const r = g.result;
+  const score = isDecided(r) ? ` (${r.away}–${r.home}${r.overtime ? " OT" : ""})` : "";
+  return `${when} · ${name(g.away)} @ ${name(g.home)}${score} · ${where}`;
+}
+
+/** Copy the list as text, and the backup link for both lists. */
+function toolbar(league, items, homeKey) {
+  const bar = el("div", "int-tools");
+  if (items.length) bar.append(copyButton("📋 Copy list", "copy-list", () => items.map((it) => gameLine(league, it)).join("\n")));
+  bar.append(copyButton("🔗 Copy backup link", "copy-backup", backupLink));
+  bar.append(el("p", "int-tools-note", "The backup link holds My Visits and Game Plan. Text it to yourself or bookmark it, then open it on any device to bring your lists back."));
+  return bar;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

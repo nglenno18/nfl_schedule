@@ -10,6 +10,7 @@ import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStad
 import { loadVisits, visitSeasons } from "./visits.js";
 import { interestedGames, interestedSeasons, renderInterested } from "./interested.js";
 import { paintTeam } from "./colors.js";
+import { restoreFromUrl } from "./backup.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -485,11 +486,26 @@ async function main() {
   document.addEventListener("interested-change", () => showInterested().catch(showError));
   window.addEventListener("hashchange", () => apply(fromHash(location.hash)).catch(showError));
 
+  const restored = restoreFromUrl();
+  if (restored) showRestored(restored);
+
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch { /* private mode */ }
   const start = location.hash.length > 1 ? location.hash : saved ?? "";
   await apply(fromHash(start)).catch(showError);
   flashEgg();
+}
+
+/** Say what a backup link brought back, for a few seconds. */
+function showRestored({ error, visitsAdded = 0, gamesAdded = 0 }) {
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const msg = error ? "That backup link looks damaged, so nothing was restored."
+    : visitsAdded || gamesAdded ? `Restored from your backup link: ${plural(visitsAdded, "visit")} and ${plural(gamesAdded, "Game Plan game")} added.`
+    : "Backup link opened: your lists already had everything in it.";
+  const note = $("#restored");
+  note.textContent = msg;
+  note.hidden = false;
+  setTimeout(() => { note.hidden = true; }, 8000);
 }
 
 function showError(err) {
