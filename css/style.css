@@ -582,3 +582,4 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sf-toggle[open] > summary .sf-more::after { content: "Hide details ▴"; }
 .sf-toggle > summary:hover .sf-more { border-color: var(--accent); }
 .sf-future-h { font-weight: 700; }
+.sf-souv p { margin: 0.25rem 0 0; }

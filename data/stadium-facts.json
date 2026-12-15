@@ -2,7 +2,7 @@
  "version": 1,
  "updated": "2026-12-15",
  "note": "Stadium facts for the site's stadium cards. Capacities are the usual NFL configuration; sources disagree by a few thousand seats. Distances are straight-line miles from the stadium to the city centre named. Ratings: USA TODAY's 2024 critic ranking (1 = best) and RotoWire's 2026 fan vote. Future plans change: check the sources.",
- "souvenirNote": "NFL tickets are mobile-only now, so there's no paper stub by default. The league's own keepsake tickets have been digital collectibles (2021 on). Some teams' pro shops sell a game day pin with the matchup and date; where it's marked 'seen', the evidence is resale listings, not the team.",
+ "souvenirNote": "Souvenir tickets: game tickets are mobile-only, but many teams sell a printed keepsake ticket for each home game (often through WWL Direct Souvenir, mailed after the game). Only the teams marked 'Sold' were confirmed; 'Couldn't confirm' means I didn't find it, not that it doesn't exist. Pins marked 'seen' are from resale listings, not the team.",
  "sources": {
   "wiki-list": {
    "name": "Wikipedia: List of current NFL stadiums (Dec 2026)",
@@ -27,10 +27,6 @@
   "ebay-pins": {
    "name": "Resale listings of stadium pro shop game day pins (eBay)",
    "url": "https://www.ebay.com/itm/267109765114"
-  },
-  "nfl-nft": {
-   "name": "NFL/Ticketmaster commemorative digital ticket program (2021)",
-   "url": "https://www.ticketnews.com/2021/11/nfl-to-offer-commemorative-ticket-nfts-to-fans/"
   },
   "browns": {
    "name": "NFL.com: Browns break ground on domed Brook Park stadium, 2029 (Apr 2026)",
@@ -83,6 +79,34 @@
   "arrowhead": {
    "name": "Wikipedia: Arrowhead Stadium",
    "url": "https://en.wikipedia.org/wiki/Arrowhead_Stadium"
+  },
+  "wwl-bills": {
+   "name": "Bills souvenir ticket store (WWL Direct Souvenir)",
+   "url": "https://directsouvenir.wwlinc.com/BuffaloBills/Orders/New"
+  },
+  "wwl-chiefs": {
+   "name": "Chiefs 2026 souvenir ticket store (WWL Direct Souvenir)",
+   "url": "https://directsouvenir.wwlinc.com/Universal/Orders/New?Company=KansasCityChiefs"
+  },
+  "wwl-titans": {
+   "name": "Titans 2026 souvenir ticket store (WWL Direct Souvenir)",
+   "url": "https://directsouvenir.wwlinc.com/TennesseeTitans/Orders/New"
+  },
+  "wwl-steelers": {
+   "name": "Steelers commemorative ticket store (WWL Direct Souvenir)",
+   "url": "https://directsouvenir.wwlinc.com/Universal/Orders/New?Company=PittsburghSteelers"
+  },
+  "steelers-2026": {
+   "name": "Steelers offer commemorative tickets for 2026 home slate (Oct 2026)",
+   "url": "https://wire.report/article/steelers-offer-commemorative-tickets-for-2026-home-slate-2026-10-30"
+  },
+  "steelers-totg": {
+   "name": "Steelers Pro Shop: Ticket of the Game acrylic display",
+   "url": "https://shop.steelers.com/pittsburgh-steelers-vs-baltimore-ravens-11-17-24-ticket-of-the-game"
+  },
+  "vikings-stub": {
+   "name": "Resale listing: Vikings 2024 official commemorative ticket stub",
+   "url": "https://www.ebay.de/itm/357451446372"
   }
  },
  "stadiums": {
@@ -108,8 +132,16 @@
     ]
    },
    "souvenirs": {
+    "tickets": "yes",
+    "ticketNote": "The Bills sell printed souvenir tickets for each home game: $20, or $35 to $45 with a folder or display holder. Not valid for entry; mailed after the game.",
     "pins": "seen",
-    "note": "Game day pins for the old stadium's farewell season show up in resale listings."
+    "pinNote": "Game day pins for the old stadium's farewell season show up in resale listings.",
+    "ticketSources": [
+     "wwl-bills"
+    ],
+    "pinSources": [
+     "ebay-pins"
+    ]
    },
    "sources": [
     "wiki-list",
@@ -137,8 +169,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -166,8 +202,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -195,8 +235,14 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "seen",
-    "note": "Pro shop game day pins (e.g. Falcons at Jets) show up in resale listings."
+    "pinNote": "Pro shop game day pins (e.g. Falcons at Jets) show up in resale listings.",
+    "ticketSources": [],
+    "pinSources": [
+     "ebay-pins"
+    ]
    },
    "sources": [
     "wiki-list",
@@ -224,8 +270,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -256,8 +306,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -288,8 +342,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -317,9 +375,16 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "yes",
+    "ticketNote": "The Steelers offer a commemorative ticket for every 2026 home game, and the Pro Shop sells \"Ticket of the Game\" acrylic displays.",
     "pins": "yes",
-    "note": "The Steelers Pro Shop makes a pin for each home game (team logos, date and location), also sold as a season set.",
-    "sources": [
+    "pinNote": "The Steelers Pro Shop makes a pin for each home game (team logos, date and location), also sold as a season set.",
+    "ticketSources": [
+     "steelers-2026",
+     "wwl-steelers",
+     "steelers-totg"
+    ],
+    "pinSources": [
      "steelers-pins"
     ]
    },
@@ -351,8 +416,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -380,8 +449,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -412,8 +485,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -444,8 +521,14 @@
     ]
    },
    "souvenirs": {
+    "tickets": "yes",
+    "ticketNote": "The Titans sell printed souvenir tickets for each 2026 home game ($20, $60 with a holder) and a farewell-season bundle ($120).",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [
+     "wwl-titans"
+    ],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -475,8 +558,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -507,8 +594,14 @@
     ]
    },
    "souvenirs": {
+    "tickets": "yes",
+    "ticketNote": "The Chiefs sell printed souvenir tickets for 2026 home games: $25, or $45 with a clear display holder.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [
+     "wwl-chiefs"
+    ],
+    "pinSources": []
    },
    "sources": [
     "arrowhead",
@@ -536,8 +629,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -565,8 +662,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -594,8 +695,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -625,8 +730,14 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "seen",
-    "note": "Eagles game day pins show up in resale listings."
+    "pinNote": "Eagles game day pins show up in resale listings.",
+    "ticketSources": [],
+    "pinSources": [
+     "ebay-pins"
+    ]
    },
    "sources": [
     "wiki-list",
@@ -657,8 +768,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -689,8 +804,14 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "seen",
-    "note": "Bears game day pins show up in resale listings."
+    "pinNote": "Bears game day pins show up in resale listings.",
+    "ticketSources": [],
+    "pinSources": [
+     "ebay-pins"
+    ]
    },
    "sources": [
     "wiki-list",
@@ -718,8 +839,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -749,8 +874,14 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "seen",
-    "note": "Game day pins sold at Lambeau show up in resale listings."
+    "pinNote": "Game day pins sold at Lambeau show up in resale listings.",
+    "ticketSources": [],
+    "pinSources": [
+     "ebay-pins"
+    ]
    },
    "sources": [
     "wiki-list",
@@ -778,8 +909,16 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "seen",
+    "ticketNote": "Vikings official commemorative ticket stubs show up in resale listings.",
     "pins": "seen",
-    "note": "Game day pins sold at U.S. Bank Stadium show up in resale listings."
+    "pinNote": "Game day pins sold at U.S. Bank Stadium show up in resale listings.",
+    "ticketSources": [
+     "vikings-stub"
+    ],
+    "pinSources": [
+     "ebay-pins"
+    ]
    },
    "sources": [
     "wiki-list",
@@ -807,8 +946,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -838,8 +981,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -867,8 +1014,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -899,8 +1050,12 @@
     ]
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -928,8 +1083,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -960,8 +1119,12 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "unknown",
-    "note": "No game day pin or souvenir ticket found."
+    "pinNote": "Check the stadium pro shop on game day.",
+    "ticketSources": [],
+    "pinSources": []
    },
    "sources": [
     "wiki-list",
@@ -989,8 +1152,14 @@
     "sources": []
    },
    "souvenirs": {
+    "tickets": "unknown",
+    "ticketNote": "Many teams sell printed keepsake tickets; ask the team's ticket office.",
     "pins": "seen",
-    "note": "Seahawks game day pins sold at Lumen Field show up in resale listings."
+    "pinNote": "Seahawks game day pins sold at Lumen Field show up in resale listings.",
+    "ticketSources": [],
+    "pinSources": [
+     "ebay-pins"
+    ]
    },
    "sources": [
     "wiki-list",

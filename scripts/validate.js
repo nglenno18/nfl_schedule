@@ -167,7 +167,8 @@ for (const extra of process.argv.slice(2)) checkSeason(path.resolve(extra));
     if (!SURFACES.includes(f.surface)) fail(w, `bad surface ${f.surface}`);
     if (!FUTURES.includes(f.future?.status)) fail(w, `bad future status ${f.future?.status}`);
     if (!PINS.includes(f.souvenirs?.pins)) fail(w, `bad souvenirs.pins ${f.souvenirs?.pins}`);
-    for (const id of [...(f.sources ?? []), ...(f.future?.sources ?? []), ...(f.souvenirs?.sources ?? [])]) {
+    if (!PINS.includes(f.souvenirs?.tickets)) fail(w, `bad souvenirs.tickets ${f.souvenirs?.tickets}`);
+    for (const id of [...(f.sources ?? []), ...(f.future?.sources ?? []), ...(f.souvenirs?.ticketSources ?? []), ...(f.souvenirs?.pinSources ?? [])]) {
       if (!facts.sources[id]) fail(w, `unknown source ${id}`);
     }
   }
