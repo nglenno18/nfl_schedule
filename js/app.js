@@ -70,9 +70,12 @@ function hideEgg() {
   $("#egg").classList.remove("fading");
   $("#egg").hidden = true;
 }
+const onlyBears = () => state.teams.size === 1 && state.teams.has("CHI");
+
 function flashEgg() {
   hideEgg();
-  if (!state.teams.has("CHI") || !$("#picker").hidden) return;
+  // Only for the Bears on their own, not as one of several teams.
+  if (!onlyBears() || !$("#picker").hidden) return;
   const egg = $("#egg");
   egg.hidden = false;
   fitEgg();
@@ -301,7 +304,7 @@ function syncControls() {
     chosen.append(b);
   }
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
-  if (!state.teams.has("CHI")) hideEgg();
+  if (!onlyBears()) hideEgg();
   paintSections(state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null);
 
   // Selected state in the picker.
