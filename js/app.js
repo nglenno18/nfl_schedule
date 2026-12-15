@@ -28,7 +28,6 @@ function toHash(s) {
   if (s.teams.size) p.set("teams", compress(s.teams).join(","));
   if (s.at?.size) p.set("at", [...s.at].join(","));
   if (s.vs?.size) p.set("vs", [...s.vs].join(","));
-  if (s.mode === "list") p.set("view", "list");
   return `#${p}`.replace(/%2C/g, ",");
 }
 
@@ -127,7 +126,7 @@ function sanitize(s) {
   const stadiums = allStadiums(league);
   const at = new Set([...(s.at ?? [])].filter((k) => stadiums.has(k)));
   const vs = new Set([...(s.vs ?? [])].filter((id) => league.teamById.has(id)));
-  return { years, teams, at, vs, explain: !!s.explain, mode: s.mode === "list" ? "list" : "timeline" };
+  return { years, teams, at, vs, explain: !!s.explain, mode: "timeline" };
 }
 
 /** The season under way, else the latest one with real games, else the first. */
@@ -266,13 +265,12 @@ function label(token) {
 function syncControls() {
   $("#season").value = String(state.years[0]);
   fillThrough();
-  $(`input[name=mode][value=${state.mode}]`).checked = true;
 
   const tokens = compress(state.teams);
   // No team yet: the picker asks for one, since everything follows it.
-  $("#picker-label").textContent = tokens.length ? "Your teams" : "Start with your team";
+  $("#picker-label").textContent = tokens.length ? "Your teams" : "Start with your teams";
   $("#picker-open").classList.toggle("empty", !tokens.length);
-  $("#picker-summary").textContent = !tokens.length ? "🏈 Pick your team"
+  $("#picker-summary").textContent = !tokens.length ? "🏈 Pick one or more teams"
     : tokens.length <= 3 ? tokens.map(label).join(", ")
     : `${state.teams.size} teams`;
 
@@ -321,7 +319,7 @@ function readControls() {
   const from = Number($("#season").value);
   const to = Math.max(from, Number($("#through").value));
   const years = seasonIndex.map((e) => e.season).filter((y) => y >= from && y <= to);
-  return { ...state, years, mode: document.querySelector("input[name=mode]:checked").value };
+  return { ...state, years };
 }
 
 // ---- render ----------------------------------------------------------------

@@ -616,3 +616,4 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .sf-future-roof { margin-top: 0.3rem; }
 .sf-tag.sf-roof { background: var(--card); border: 1px solid var(--line); color: var(--fg); margin-left: 0.25rem; }
+@media (prefers-color-scheme: dark) { .filters .picker-open { border-color: var(--accent); } }
