@@ -397,7 +397,7 @@ function tripCalendar(league, items, been, today, homeKey, focusKey) {
       const card = cards.find((c) => at(c) && live(c)) ?? cards.find(at) ?? cards.find((c) => could(c) && live(c)) ?? cards.find(could);
       if (card) {
         scroller.scrollLeft += card.getBoundingClientRect().left - scroller.getBoundingClientRect().left - 8;
-        pick(card, false);
+        pick(card, false, false); // a stadium pick: mark the card, keep the map as picked
         return;
       }
     }
@@ -413,12 +413,13 @@ function tripCalendar(league, items, been, today, homeKey, focusKey) {
   // Tap or focus a trip: light up its stadium (and bring the map into view
   // on a tap). Scrolling lights up the first trip in view.
   let pickedAt = 0;
-  const pick = (card, reveal) => {
+  const pick = (card, reveal, onMap = true) => {
     if (card) pickedAt = Date.now();
     track.querySelectorAll(".int-card.hi").forEach((c) => c.classList.remove("hi"));
     if (!card) return highlightPin(null);
     card.classList.add("hi");
-    highlightPin(card.dataset.key, { region: card.dataset.region?.split(",") ?? [], num: card.dataset.num, reveal });
+    if (onMap) highlightPin(card.dataset.key, { region: card.dataset.region?.split(",") ?? [], num: card.dataset.num, reveal });
+    else highlightPin(null);
     const season = Number(card.closest(".int-season-block")?.dataset.season);
     jump.querySelectorAll(".pchip").forEach((x, i) => x.classList.toggle("on", seasons[i] === season));
   };
