@@ -9,7 +9,7 @@ import { renderSchedule } from "./view.js";
 import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
 import { loadVisits, visitSeasons } from "./visits.js";
 import { interestedGames, interestedSeasons, renderInterested } from "./interested.js";
-import { paintTeam } from "./colors.js";
+import { paintTeam, luminance } from "./colors.js";
 import { restoreFromUrl } from "./backup.js";
 
 const $ = (sel) => document.querySelector(sel);
@@ -303,6 +303,7 @@ function syncControls() {
   }
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
   if (!state.teams.has("CHI")) hideEgg();
+  paintSections(state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null);
 
   // Selected state in the picker.
   for (const b of document.querySelectorAll("#picker [data-pick]")) {
@@ -496,6 +497,32 @@ async function main() {
   const start = location.hash.length > 1 ? location.hash : saved ?? "";
   await apply(fromHash(start)).catch(showError);
   flashEgg();
+}
+
+/**
+ * With one team picked, the Game Plan and My Visits icons take its colors
+ * (Game Plan: secondary, My Visits: primary). Otherwise the CSS defaults stay.
+ */
+function paintSections(team) {
+  const root = document.documentElement.style;
+  const names = ["--sp", "--sp-fg", "--sv", "--sv-fg", "--sp-d", "--sp-d-fg", "--sp-d-ring", "--sv-d", "--sv-d-fg", "--sv-d-ring"];
+  if (!team?.colors?.length) { names.forEach((n) => root.removeProperty(n)); return; }
+  const [a, c = a] = team.colors;
+  // Text on a colour: the other team colour when it is dark enough to read, else black or white.
+  const fg = (bg, other) => (luminance(bg) > 0.35 ? (luminance(other) < 0.12 ? other : "#111") : "#fff");
+  const set = (name, bg, other) => { root.setProperty(name, bg); root.setProperty(`${name}-fg`, fg(bg, other)); };
+  set("--sp", c, a);
+  set("--sv", a, c);
+  // On a dark page a near-black circle disappears: outline it, and draw the
+  // icon, in the other colour, so the two sections still look different.
+  const setDark = (name, bg, other) => {
+    const black = luminance(bg) < 0.02 && luminance(other) >= 0.02;
+    set(name, bg, other);
+    if (black) root.setProperty(`${name}-fg`, other);
+    if (black) root.setProperty(`${name}-ring`, other); else root.removeProperty(`${name}-ring`);
+  };
+  setDark("--sp-d", c, a);
+  setDark("--sv-d", a, c);
 }
 
 /** Say what a backup link brought back, for a few seconds. */
