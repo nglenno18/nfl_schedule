@@ -137,7 +137,7 @@ Hand-kept facts per stadium, keyed by the stadium name in `teams.json`. Checked 
 | `rank` | `{ usaToday, fanVote }`: USA TODAY 2024 rank and RotoWire 2026 fan vote (1 = best); `usaToday` null for a stadium too new |
 | `reputation` | One sentence |
 | `future` | `{ status, year, text, sources }`; status `none`, `new`, `replacing`, `renovating`, `exploring` or `upgrades` |
-| `souvenirs` | `{ pins: "yes" \| "seen" \| "unknown", note, sources? }`; `seen` means resale listings only |
+| `souvenirs` | `{ tickets, ticketNote, ticketSources, pins, pinNote, pinSources }`; `tickets` and `pins` are `yes`, `seen` (resale listings only) or `unknown` (not confirmed either way) |
 | `unsure` | Fields to flag as unsure on the card |
 
 Future plans change often: update `future` and `updated` when news breaks.

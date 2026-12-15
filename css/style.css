@@ -355,7 +355,7 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-visit-list { list-style: none; padding: 0; margin: 0; counter-reset: visit; display: flex; flex-direction: column; gap: 0.4rem; }
 .st-visit { counter-increment: visit; display: flex; align-items: flex-start; gap: 0.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.3rem 0.45rem 0.6rem; }
 .st-visit.tc { border-left: 5px solid var(--t1); }
-.st-visit::before { content: counter(visit); font-weight: 700; color: var(--muted); min-width: 1.2rem; padding-top: 0.05rem; }
+.st-visit::before { content: attr(data-n); font-weight: 700; color: var(--muted); min-width: 1.2rem; padding-top: 0.05rem; }
 .st-visit-when { font-weight: 700; }
 .st-visit-game { font-size: 0.9rem; }
 @media (prefers-color-scheme: dark) { .st-visit.tc { border-left-color: var(--t-bright); } }
@@ -573,8 +573,8 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sf-toggle > summary::-webkit-details-marker { display: none; }
 .sf-toggle > summary .sf-toggle-name::before { content: "▸"; color: var(--muted); font-weight: 400; }
 .sf-toggle[open] > summary .sf-toggle-name::before { content: "▾"; }
-/* In My Visits the visit is already the card: show the facts flat inside it. */
-.st-visit .sf-toggle > .sf-card, .st-visit .sf-toggle > .sf-card.tc { border: 0; border-radius: 0; padding: 0.4rem 0 0; }
+/* In My Visits and the Stadium List the row is already the card: show the facts flat inside it. */
+.st-visit .sf-toggle > .sf-card, .st-visit .sf-toggle > .sf-card.tc, .st-row .sf-toggle > .sf-card, .st-row .sf-toggle > .sf-card.tc { border: 0; border-radius: 0; padding: 0.4rem 0 0; }
 /* Make the fact toggle look tappable: a "Show details" pill on the right. */
 .sf-toggle > summary .sf-toggle-name::before, .sf-toggle[open] > summary .sf-toggle-name::before { content: none; }
 .sf-more { margin-top: 0.25rem; font-size: 0.8rem; font-weight: 700; color: var(--accent); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.65rem; white-space: nowrap; }
@@ -582,3 +582,4 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .sf-toggle[open] > summary .sf-more::after { content: "Hide details ▴"; }
 .sf-toggle > summary:hover .sf-more { border-color: var(--accent); }
 .sf-future-h { font-weight: 700; }
+.sf-souv p { margin: 0.25rem 0 0; }

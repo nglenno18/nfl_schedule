@@ -79,9 +79,14 @@ export function factCard(league, facts, r) {
       el("span", "muted", ` · #${f.rank.fanVote} in a fan vote`)))));
   card.append(el("p", "sf-rep", f.reputation, " ", sourceLinks(facts, f.sources)));
 
-  const pin = f.souvenirs;
-  const pinText = { yes: "Game day pin sold", seen: "Game day pins seen", unknown: "No souvenir found" }[pin.pins];
-  card.append(el("p", `sf-souv sf-souv-${pin.pins}`, el("b", null, `🎟 ${pinText}: `), pin.note, pin.sources ? " " : null, pin.sources ? sourceLinks(facts, pin.sources) : null));
+  // Souvenirs: a printed keepsake ticket, and a game day pin.
+  const sv = f.souvenirs;
+  const word = { yes: "Sold", seen: "Seen in resale listings", unknown: "Couldn't confirm" };
+  card.append(el("div", "sf-souv",
+    el("p", `sf-souv-${sv.tickets}`, el("b", null, `🎟 Souvenir ticket: ${word[sv.tickets]}. `), sv.ticketNote,
+      sv.ticketSources?.length ? " " : null, sv.ticketSources?.length ? sourceLinks(facts, sv.ticketSources) : null),
+    el("p", `sf-souv-${sv.pins}`, el("b", null, `📌 Game day pin: ${word[sv.pins]}. `), sv.pinNote,
+      sv.pinSources?.length ? " " : null, sv.pinSources?.length ? sourceLinks(facts, sv.pinSources) : null)));
   paintTeam(card, league.teamById.get(r.hosts[0]));
   return card;
 }
