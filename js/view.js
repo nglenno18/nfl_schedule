@@ -232,7 +232,9 @@ export function renderSchedule(root, summary, league, view) {
     const opts = { focus: view.focus, explain: view.explain, teamIds: view.teamIds, filtered: view.filtered };
 
     const head = el("div", "season-head");
-    if (multi) head.append(el("h2", null, `${season.season} season`));
+    // Name the season whenever the view spans several, even if a filter
+    // leaves games in only one of them.
+    if (multi || view.seasons.length > 1) head.append(el("h2", null, `${season.season} season`));
     const note = el("p", "muted note", (multi && i > 0 ? SHORT_NOTE : STATUS_NOTE)[season.status] ?? "");
     if (isAnnounced(season.status) && games.some((g) => isDecided(g.kickoff))) {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
