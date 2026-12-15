@@ -152,6 +152,17 @@ const divName = (d) => league.divisions.find((x) => x.id === d).name;
 const sideDiv = (side) => (typeof side === "string" ? divOf(side) : side.division);
 const ORDINAL = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th" };
 
+/**
+ * Which conference hosts the 17th game, said plainly: AFC in odd years through 2028,
+ * then (the NFL's reported plan) NFC in odd years, flipping every 8 seasons.
+ */
+function hostRule(season) {
+  const start = 2021 + 8 * Math.floor((season - 2021) / 8);
+  const odd = seventeenthHomeConf(start), even = odd === "AFC" ? "NFC" : "AFC";
+  const rule = `the ${odd} hosts the 17th game in odd years and the ${even} in even years`;
+  return start === 2021 ? ` Through 2028, ${rule}.` : ` From ${start}, ${rule}.`;
+}
+
 /** Why these two teams meet this season, from the scheduling formula. prevFinishes: last season's places, if known. */
 function explain(g, season, prevFinishes) {
   const a = sideDiv(g.away), h = sideDiv(g.home);
@@ -172,7 +183,7 @@ function explain(g, season, prevFinishes) {
     case "conference_standings":
       return `Standings game: ${pending || resolved || `${divName(a)} and ${divName(h)} teams that finished in the same place the season before.`}`;
     case "interconference_17th":
-      return `17th game: ${pending || resolved || `${divName(a)} and ${divName(h)} teams that finished in the same place the season before.`}`;
+      return `17th game: ${pending || resolved || `${divName(a)} and ${divName(h)} teams that finished in the same place the season before.`}${hostRule(season)}`;
     default:
       return undefined;
   }
@@ -464,4 +475,5 @@ function backtest(real) {
   process.exit(bad ? 1 : 0);
 }
 
-main();
+if (require.main === module) main();
+else module.exports = { hostRule };

@@ -257,7 +257,14 @@ export function renderStadiumPanel(league, opts) {
       const res = el("details", "st-results-box");
       res.open = sessionStorage.getItem("nfl-schedule:results-open") !== "0";
       res.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:results-open", res.open ? "1" : "0"));
-      res.append(el("summary", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul);
+      const where = at.size ? ` at ${joinUp([...at].map((k) => byKey.get(k)?.name).filter(Boolean), "stadiums")}` : "";
+      const against = vs.size ? ` vs ${joinUp(opps, "teams")}` : "";
+      res.append(el("summary", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${against}${where}${includePlayed ? " in these seasons" : ""}`), ul);
+      // A stadium pick is only games played there. Say so, and where to look for games against its team.
+      if (at.size && !vs.size) {
+        const hostNames = [...new Set([...at].flatMap((k) => byKey.get(k)?.hosts ?? []))].map((id) => league.teamById.get(id).name);
+        res.append(el("p", "st-at-note muted", `Only games played at this stadium. For every game against the ${joinUp(hostNames, "teams")}, wherever it's played, tap the map for Games vs this team.`));
+      }
       box.append(res);
     }
     box.append(clear);
@@ -417,8 +424,10 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
       const t = svg("text", { y: -16, "text-anchor": "middle" });
       const picked = vsMode ? r.hosts.filter((id) => vsMode.vs.has(id)) : [];
       const show = picked.length ? picked : r.hosts;
-      // A selected stadium is labelled with its team's name, not just the code.
-      t.textContent = on ? show.map((id) => league.teamById.get(id).name).join(" & ") : show.join("/");
+      // A selected pin says what it filters: "vs Broncos" (the team) or
+      // "@ Broncos stadium" (games played there, whoever is playing).
+      const teams = show.map((id) => league.teamById.get(id).name).join(" & ");
+      t.textContent = on ? (vsMode ? `vs ${teams}` : `@ ${teams} stadium`) : show.join("/");
       g.append(t);
     }
     if (on) paintTeam(g, league.teamById.get((vsMode ? r.hosts.filter((id) => vsMode.vs.has(id)) : r.hosts)[0]));

@@ -24,7 +24,7 @@ Each team's 17 opponents come from the NFL's scheduling formula:
 | 2 | Same-place finishers in the other two same-conference divisions | 3 years |
 | 1 | Same-place finisher in the other-conference division it plays in the rotation two years later | 4 years |
 
-The script copies each pairing from the nearest real season at the same point in the cycle, and swaps home and away once for every turn of the cycle in between (a pairing that met three years ago, or four for the other conference, meets again with home and away swapped). The 17th game's host conference alternates each year (AFC in odd years through 2028); the NFL has said this flips after the 2028 season, so from 2029 the NFC hosts in odd years.
+The script copies each pairing from the nearest real season at the same point in the cycle, and swaps home and away once for every turn of the cycle in between (a pairing that met three years ago, or four for the other conference, meets again with home and away swapped). The 17th game's host conference alternates each year (AFC in odd years through 2028); the NFL has said this flips after the 2028 season, so from 2029 the NFC hosts in odd years and the AFC in even years. Each 17th game's explanation says which conference hosts that year.
 
 Standings games are opponent slots until the previous season is `final`; after that, a rerun replaces them with real teams.
 
