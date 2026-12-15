@@ -252,7 +252,14 @@ export function renderStadiumPanel(league, opts) {
       if (cards.childElementCount) box.append(cards);
     }
     // The list of matching games only once a team is picked: for all 32 teams it's just noise.
-    if (teamPicked) box.append(el("p", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul);
+    // Collapsible, and it stays the way you left it.
+    if (teamPicked) {
+      const res = el("details", "st-results-box");
+      res.open = sessionStorage.getItem("nfl-schedule:results-open") !== "0";
+      res.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:results-open", res.open ? "1" : "0"));
+      res.append(el("summary", "st-results-h", `${sortedResults.length} ${kind}game${sortedResults.length === 1 ? "" : "s"}${includePlayed ? " in these seasons" : ""}`), ul);
+      box.append(res);
+    }
     box.append(clear);
   }
 
