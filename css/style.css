@@ -439,6 +439,11 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .int-stats { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
 .int-stat { background: var(--chip); border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 0.82rem; font-weight: 600; }
 .int-stat.new { background: #e6f6ec; color: #1d7a43; }
+.int-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.6rem 0 0.4rem; }
+.int-tool { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: inherit; cursor: pointer; }
+.int-tool.done { background: #e6f6ec; color: #1d7a43; border-color: #b9e3c8; }
+.int-tools-note { flex-basis: 100%; margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--muted); }
+.restored { margin: 0.5rem 0; padding: 0.55rem 0.8rem; border-radius: 8px; background: #e6f6ec; color: #1d7a43; font-weight: 600; }
 .int-years { display: flex; gap: 0.35rem; overflow-x: auto; margin: 0.4rem 0 0.5rem; }
 .int-years .pchip { white-space: nowrap; }
 .int-cal { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 0.4rem; scroll-snap-type: x proximity; }
@@ -477,6 +482,7 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .int-del:hover { background: var(--chip); }
 @media (prefers-color-scheme: dark) {
   .int-stat.new, .int-badge.new { background: #173a25; color: #7fd8a0; }
+  .int-tool.done, .restored { background: #173a25; color: #7fd8a0; border-color: #2c5a3c; }
 }
 .int-card[data-pin] { cursor: pointer; }
 .int-card.hi { outline: 3px solid #d4a000; outline-offset: -1px; }
