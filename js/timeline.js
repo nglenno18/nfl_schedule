@@ -134,9 +134,17 @@ function typeColumns() {
  */
 export function renderTimeline(league, season, games, opts) {
   const wrap = el("div", "timeline");
-  const byId = new Map(games.map((g) => [g.id, g]));
   const teams = rowTeams(league, opts.teamIds);
   const hasWeeks = games.some((g) => isDecided(g.week));
+  // A view of several teams lists each projected standings game once, from
+  // the side whose home team is known. Each row here is one team's season,
+  // so bring back the other side ("@AFC W") for the team playing away.
+  if (!hasWeeks && !opts.filtered) {
+    const have = new Set(games.map((g) => g.id));
+    const back = (season.games ?? []).filter((g) => !have.has(g.id) && (opts.teamIds.has(g.home) || opts.teamIds.has(g.away)));
+    games = [...games, ...back.map((g) => ({ ...g, season: season.season, seasonStatus: season.status }))];
+  }
+  const byId = new Map(games.map((g) => [g.id, g]));
   const cols = hasWeeks ? weekColumns(season, games, opts.nextWeek) : typeColumns();
   // A stadium filter shows only matching games: byes would just be noise.
   const byes = opts.filtered ? {} : season.byes ?? {};
