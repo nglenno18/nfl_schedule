@@ -285,6 +285,8 @@ function syncControls() {
     b.setAttribute("aria-label", `Remove ${label(t)}`);
     chosen.append(b);
   }
+  // One tap back to every team, right after the teams.
+  if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
   for (const k of state.at) {
     const st = allStadiums(league).get(k);
     const hosts = st.hosts.map((id) => league.teamById.get(id).name).join(" & ");
@@ -299,8 +301,6 @@ function syncControls() {
     b.setAttribute("aria-label", `Remove opponent ${t.name}`);
     chosen.append(b);
   }
-  // One tap back to every team.
-  if (tokens.length) chosen.append(btn("pchip ghost", "All teams", { remove: "__all" }));
   chosen.hidden = !tokens.length && !state.at.size && !state.vs.size;
   if (!state.teams.has("CHI")) hideEgg();
 
