@@ -14,7 +14,7 @@ export function loadVisits() {
   }
 }
 
-function save(v) {
+export function saveVisits(v) {
   try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ }
 }
 
@@ -22,14 +22,14 @@ export function addVisit(key, date) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
   const v = loadVisits();
   v[key] = [...new Set([...(v[key] ?? []), date])].sort();
-  save(v);
+  saveVisits(v);
 }
 
 export function removeVisit(key, date) {
   const v = loadVisits();
   v[key] = (v[key] ?? []).filter((d) => d !== date);
   if (!v[key].length) delete v[key];
-  save(v);
+  saveVisits(v);
 }
 
 /** The NFL season a date falls in: January and February belong to the season before. */
