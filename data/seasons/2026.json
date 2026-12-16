@@ -2,7 +2,7 @@
   "version": 1,
   "season": 2026,
   "status": "in_progress",
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "sources": [
     {
       "name": "nflverse open NFL schedule data",
@@ -3429,7 +3429,12 @@
       "explanation": "Conference rotation: every AFC South team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
       "week": 14,
       "date": "2026-12-14",
-      "kickoff": "2026-12-14T20:15:00-05:00"
+      "kickoff": "2026-12-14T20:15:00-05:00",
+      "result": {
+        "home": 27,
+        "away": 9,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-SF-LAC",
@@ -3652,6 +3657,28 @@
       "kickoff": "2026-12-25T17:15:00-08:00"
     },
     {
+      "id": "2026-REG-CIN-IND",
+      "type": "REG",
+      "away": "CIN",
+      "home": "IND",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every AFC South team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
+      "week": 16,
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T16:30:00-05:00"
+    },
+    {
+      "id": "2026-REG-WAS-MIN",
+      "type": "REG",
+      "away": "WAS",
+      "home": "MIN",
+      "matchup": "conference_standings",
+      "explanation": "Standings game: NFC East and NFC North teams that finished in the same place the season before: both finished 3rd in 2025.",
+      "week": 16,
+      "date": "2026-12-26",
+      "kickoff": "2026-12-26T19:00:00-06:00"
+    },
+    {
       "id": "2026-REG-ARI-NO",
       "type": "REG",
       "away": "ARI",
@@ -3663,34 +3690,12 @@
       "kickoff": "2026-12-27T12:00:00-06:00"
     },
     {
-      "id": "2026-REG-WAS-MIN",
-      "type": "REG",
-      "away": "WAS",
-      "home": "MIN",
-      "matchup": "conference_standings",
-      "explanation": "Standings game: NFC East and NFC North teams that finished in the same place the season before: both finished 3rd in 2025.",
-      "week": 16,
-      "date": "2026-12-27",
-      "kickoff": "2026-12-27T12:00:00-06:00"
-    },
-    {
       "id": "2026-REG-CAR-PIT",
       "type": "REG",
       "away": "CAR",
       "home": "PIT",
       "matchup": "interconference_rotation",
       "explanation": "Cross-conference rotation: every AFC North team plays every NFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
-      "week": 16,
-      "date": "2026-12-27",
-      "kickoff": "2026-12-27T13:00:00-05:00"
-    },
-    {
-      "id": "2026-REG-CIN-IND",
-      "type": "REG",
-      "away": "CIN",
-      "home": "IND",
-      "matchup": "conference_rotation",
-      "explanation": "Conference rotation: every AFC South team plays every AFC North team this season. Same-conference divisions meet this way once every 3 years.",
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T13:00:00-05:00"
