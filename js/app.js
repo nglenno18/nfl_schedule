@@ -285,7 +285,7 @@ function syncControls() {
 
   const tokens = compress(state.teams);
   // No team yet: the picker asks for one, since everything follows it.
-  $("#picker-label").textContent = tokens.length ? "Your teams" : "Start with your teams";
+  $("#picker-label").textContent = tokens.length ? "Your Teams" : "Start with Your Teams";
   $("#picker-open").classList.toggle("empty", !tokens.length);
   // Whole divisions and conferences by name, plus any loose teams.
   $("#picker-summary").textContent = !tokens.length ? "🏈 Pick one or more teams" : tokens.map(label).join(", ");
@@ -373,13 +373,13 @@ function allTeamsNote() {
   const p = document.createElement("p");
   p.className = "fb-note";
   const where = state.at.size === 1 ? "this stadium" : state.at.size ? "these stadiums" : "these opponents";
-  p.append(`These are every team's games ${state.at.size ? "at" : "vs"} ${where}. To see when your team plays ${state.at.size ? "here" : "them"}, `);
-  const pick = btn("fb-pick", "pick it under Your teams", {});
+  p.append(`Showing every team's games ${state.at.size ? "at" : "vs"} ${where}. `);
+  const pick = btn("fb-pick", "Choose Your Teams", {});
   pick.addEventListener("click", () => {
     scrollTo({ top: 0, behavior: "smooth" });
     setPickerOpen(true);
   });
-  p.append(pick, ".");
+  p.append(pick, ` to see when your team plays ${state.at.size ? "here" : "them"}.`);
   return p;
 }
 
