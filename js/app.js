@@ -472,7 +472,7 @@ async function apply(next) {
     stadiumPanel,
   });
   if (state.at.size || state.vs.size) $("#schedule").prepend(filterBar(), ...(state.teams.size ? [] : [allTeamsNote()]));
-  document.title = `${titleFor(state)} · NFL Stadium Schedules`;
+  document.title = `${titleFor(state)} · Stadium Season`;
   await showInterested();
 }
 
