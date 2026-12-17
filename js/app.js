@@ -285,7 +285,9 @@ function syncControls() {
 
   const tokens = compress(state.teams);
   // No team yet: the picker asks for one, since everything follows it.
-  $("#picker-label").textContent = tokens.length ? "Your Teams" : "Start with Your Teams";
+  // The label shows only once teams are picked: before that the button itself says "Choose Your Teams".
+  $("#picker-label").textContent = "Your Teams";
+  $("#picker-label").hidden = !tokens.length;
   $("#picker-open").classList.toggle("empty", !tokens.length);
   // Whole divisions and conferences by name, plus any loose teams.
   $("#picker-summary").textContent = !tokens.length ? "🏈 Choose Your Teams" : tokens.map(label).join(", ");
