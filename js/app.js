@@ -288,7 +288,7 @@ function syncControls() {
   $("#picker-label").textContent = tokens.length ? "Your Teams" : "Start with Your Teams";
   $("#picker-open").classList.toggle("empty", !tokens.length);
   // Whole divisions and conferences by name, plus any loose teams.
-  $("#picker-summary").textContent = !tokens.length ? "🏈 Pick one or more teams" : tokens.map(label).join(", ");
+  $("#picker-summary").textContent = !tokens.length ? "🏈 Choose Your Teams" : tokens.map(label).join(", ");
 
   // One removable chip per team, in team colors, right under the picker.
   const teamChips = $("#chosen-teams");
