@@ -10,6 +10,7 @@ import { isDecided, sideLabel } from "./data.js";
 import { paintTeam } from "./colors.js";
 import { listTools, listText } from "./backup.js";
 import { sectionSummary } from "./section.js";
+import { sharedView } from "./shared.js";
 
 const KEY = "nfl-schedule:interested";
 const OPEN = "nfl-schedule:interested-open";
@@ -21,7 +22,20 @@ function el(tag, cls, ...children) {
   return e;
 }
 
+/** The Game Plan on show: a shared view's while one is open (js/shared.js), else yours. */
 export function loadInterested() {
+  const s = sharedView();
+  return s ? structuredClone(s.plan) : loadOwnInterested();
+}
+
+export function saveInterested(list) {
+  const s = sharedView();
+  if (s) { s.plan = list; return; } // a shared view is never saved
+  saveOwnInterested(list);
+}
+
+/** Your own Game Plan, kept in this browser, whatever is on show. */
+export function loadOwnInterested() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "[]");
     return Array.isArray(v) ? v.filter((e) => e && typeof e.id === "string") : [];
@@ -30,7 +44,7 @@ export function loadInterested() {
   }
 }
 
-export function saveInterested(list) {
+export function saveOwnInterested(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* private mode */ }
   document.dispatchEvent(new CustomEvent("lists-saved")); // account.js syncs it when signed in
 }

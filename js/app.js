@@ -10,7 +10,8 @@ import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStad
 import { loadVisits, visitSeasons } from "./visits.js";
 import { interestedGames, interestedSeasons, renderInterested } from "./interested.js";
 import { paintTeam, luminance } from "./colors.js";
-import { restoreFromUrl } from "./backup.js";
+import { openFromUrl, closeSharedView, addSharedToMine } from "./backup.js";
+import { sharedView } from "./shared.js";
 import { initAccount } from "./account.js";
 
 const $ = (sel) => document.querySelector(sel);
@@ -574,8 +575,9 @@ async function main() {
   document.addEventListener("lists-synced", () => apply(state).catch(showError));
   window.addEventListener("hashchange", () => apply(fromHash(location.hash)).catch(showError));
 
-  const restored = restoreFromUrl();
-  if (restored) showRestored(restored);
+  const shared = openFromUrl();
+  if (shared?.error) flashNote("That share link looks damaged, so there's nothing to show.");
+  drawSharedBar();
 
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch { /* private mode */ }
@@ -611,16 +613,54 @@ function paintSections(team) {
   setDark("--sv-d", a, c);
 }
 
-/** Say what a backup link brought back, for a few seconds. */
-function showRestored({ error, visitsAdded = 0, gamesAdded = 0 }) {
-  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-  const msg = error ? "That backup link looks damaged, so nothing was restored."
-    : visitsAdded || gamesAdded ? `Restored from your backup link: ${plural(visitsAdded, "visit")} and ${plural(gamesAdded, "Game Plan game")} added.`
-    : "Backup link opened: your lists already had everything in it.";
+/** A note under the header for a few seconds. */
+function flashNote(msg) {
   const note = $("#restored");
   note.textContent = msg;
   note.hidden = false;
-  setTimeout(() => { note.hidden = true; }, 8000);
+  clearTimeout(flashNote.t);
+  flashNote.t = setTimeout(() => { note.hidden = true; }, 8000);
+}
+
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+/**
+ * While a share link is open, a bar says whose lists are on show and offers to
+ * add their games to your Game Plan or go back to your own lists. Whoever is
+ * signed in here, nothing of theirs changes until they pick Add.
+ */
+function drawSharedBar() {
+  const bar = $("#shared-bar");
+  const view = sharedView();
+  document.body.classList.toggle("viewing-shared", !!view);
+  if (!view) { bar.hidden = true; bar.replaceChildren(); return; }
+  const games = view.plan.length;
+  const stadiums = Object.keys(view.visits).length;
+  const whose = view.backup ? "a backup link's" : view.from ? `${view.from}'s` : "a shared";
+  const what = [games ? `Game Plan (${plural(games, "game")})` : null, stadiums ? `visits (${plural(stadiums, "stadium")})` : null].filter(Boolean).join(" and ") || "Game Plan and visits (empty)";
+  const text = document.createElement("p");
+  text.className = "shared-text";
+  text.append("You're looking at ", Object.assign(document.createElement("b"), { textContent: `${whose} ${what}` }), ". Your own lists aren't changed.");
+  const btn = (label, cls, onClick) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", className: `int-tool ${cls}`, textContent: label });
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const leave = () => { drawSharedBar(); apply(state).catch(showError); };
+  const actions = document.createElement("div");
+  actions.className = "shared-actions";
+  const addLabel = view.backup ? "Add all to my lists" : "Add to my Game Plan";
+  if (games || (view.backup && stadiums)) {
+    actions.append(btn(addLabel, "shared-add", () => {
+      const { visitsAdded, gamesAdded } = addSharedToMine();
+      const added = [gamesAdded ? plural(gamesAdded, "Game Plan game") : null, visitsAdded ? plural(visitsAdded, "visit") : null].filter(Boolean);
+      flashNote(added.length ? `Added ${added.join(" and ")} to your lists.` : "Your lists already had everything in it.");
+      leave();
+    }));
+  }
+  actions.append(btn("Back to my lists", "shared-close", () => { closeSharedView(); leave(); }));
+  bar.replaceChildren(text, actions);
+  bar.hidden = false;
 }
 
 function showError(err) {

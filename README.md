@@ -16,6 +16,7 @@ A free, static website that shows the NFL schedule for any team, division, confe
 - **Opponents**: switch the map to "Games vs this team" (or use the Opponent dropdown) to narrow to every future game the selected teams play against those opponents, home or away. Works together with the stadium filter. Links keep it (`vs=GB,DEN`).
 - **Stadium facts**: every stadium has a card with seats, year opened, roof, grass or turf, miles to downtown, ratings, reputation, game day souvenirs and future plans (new stadiums and big renovations), each with sources. Tap a stadium on the map for a short card that opens to the full one; the Stadium List and My Visits have a "Stadium facts" line on every row, and the Stadium List can show only stadiums with changes coming. Data in `data/stadium-facts.json`, kept by hand.
 - **My visits**: log the days you went to each stadium. Visits are saved in this browser only (localStorage), get a green ring on the map, and show the game played that day when the data has it.
+- **Share link**: "Copy share link" (in Game Plan and My Visits) makes a link to send a friend. Opening it shows the sender's Game Plan and visits with a bar pinned to the bottom ("You're looking at Nolan's Game Plan..."): nothing in the opener's own lists or signed-in account changes unless they tap "Add to my Game Plan" (games only; visits are the sender's own). "Back to my lists" closes it. The sender's first name comes from their Google sign-in. Old backup links (`?b=`) open the same way, with "Add all to my lists" instead.
 - **Google sign-in** (optional, free): sign in to keep Game Plan and My Visits in sync on every device. Off until `js/firebase-config.js` is filled in; setup in [docs/sign-in.md](docs/sign-in.md).
 - **Why they play**: every game has a short explanation from the scheduling formula. Tap "Why they play" on a game, or tick "Show why teams play" to open them all.
 
@@ -51,6 +52,8 @@ js/timeline.js        timeline grid: teams x weeks (or x game type for projected
 data/teams.json       32 teams, divisions, conferences
 data/stadium-facts.json  facts and future plans per stadium, with sources
 js/facts.js           stadium fact cards
+js/backup.js          share links, Copy list
+js/shared.js          the shared view (someone else's lists, in memory only)
 js/account.js         Google sign-in and syncing the lists (Firebase, free plan)
 js/firebase-config.js the Firebase project's public settings (null = no sign-in)
 data/seasons/         one JSON file per season, plus index.json
