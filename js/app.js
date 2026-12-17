@@ -471,7 +471,13 @@ async function apply(next) {
     mode: state.mode,
     stadiumPanel,
   });
-  if (state.at.size || state.vs.size) $("#schedule").prepend(filterBar(), ...(state.teams.size ? [] : [allTeamsNote()]));
+  if (state.at.size || state.vs.size) {
+    // The bar and its All teams note stay pinned together while the schedule scrolls.
+    const stick = document.createElement("div");
+    stick.className = "filter-stick";
+    stick.append(filterBar(), ...(state.teams.size ? [] : [allTeamsNote()]));
+    $("#schedule").prepend(stick);
+  }
   document.title = `${titleFor(state)} · Stadium Season`;
   await showInterested();
 }
