@@ -30,6 +30,21 @@ no server of our own, and GitHub Pages stays the host.
 The config values (including `apiKey`) are meant to be public; they only name
 the project. What keeps each person's lists private is this rule.
 
+## Using a Firebase project you already have
+
+This works in an existing project (for example one another app already uses):
+
+- In step 1, skip creating a project and open the existing one. Google sign-in
+  (step 2) may already be on.
+- In step 4, **don't replace the existing rules**: that would lock the other
+  app out. Paste only the `match /nflScheduleLists/{uid} { ... }` block inside
+  the existing `match /databases/{database}/documents { ... }` block.
+- The lists live in their own collection, `nflScheduleLists`, so they never
+  touch the other app's data. The same Google account gets the same user id in
+  both apps.
+- The Google sign-in window names the project's domain
+  (`<project>.firebaseapp.com`), and the free limits are shared by both apps.
+
 ## Firestore rules
 
 ```
@@ -37,7 +52,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Each signed-in person can read and write only their own lists.
-    match /users/{uid} {
+    match /nflScheduleLists/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
   }
@@ -46,7 +61,7 @@ service cloud.firestore {
 
 ## How sync works
 
-- One document per person: `users/<uid>` holding `visits`, `plan` and
+- One document per person: `nflScheduleLists/<uid>` holding `visits`, `plan` and
   `updated`, the same shapes kept in localStorage (see `js/visits.js` and
   `js/interested.js`).
 - **Signing in** merges this browser's lists with the saved ones, so nothing

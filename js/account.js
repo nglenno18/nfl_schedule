@@ -5,7 +5,8 @@
 // Google's CDN only when js/firebase-config.js is filled in, so the site
 // stays as light as before for anyone who never signs in.
 //
-// Each person's lists live in one Firestore document, users/<their id>:
+// Each person's lists live in one Firestore document, nflScheduleLists/<their id>
+// (its own collection, so it can share a Firebase project with another app):
 //   { visits: { "<stadium key>": ["2024-09-15", ...] }, plan: [{ id, season, home, away }], updated }
 // the same shapes visits.js and interested.js keep in localStorage.
 //
@@ -22,6 +23,8 @@ import { loadVisits, saveVisits } from "./visits.js";
 import { loadInterested, saveInterested } from "./interested.js";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.5.1";
+
+const COLLECTION = "nflScheduleLists";
 
 let fb = null;       // { auth, db, fns }
 let user = null;
@@ -84,7 +87,7 @@ async function push() {
   const { doc, setDoc, serverTimestamp } = fb.fns;
   setStatus("syncing");
   try {
-    await setDoc(doc(fb.db, "users", user.uid), { ...localLists(), updated: serverTimestamp() });
+    await setDoc(doc(fb.db, COLLECTION, user.uid), { ...localLists(), updated: serverTimestamp() });
     setStatus(navigator.onLine === false ? "offline" : "synced");
   } catch (err) {
     console.warn("Sync failed", err);
@@ -100,7 +103,7 @@ function schedulePush() {
 
 async function startSync() {
   const { doc, getDoc, onSnapshot } = fb.fns;
-  const ref = doc(fb.db, "users", user.uid);
+  const ref = doc(fb.db, COLLECTION, user.uid);
   setStatus("syncing");
   try {
     const snap = await getDoc(ref);
