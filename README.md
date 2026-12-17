@@ -1,4 +1,4 @@
-# NFL Schedule
+# Stadium Season
 
 A free, static website that shows the NFL schedule for any team, division, conference or the whole league, for the current season and years into the future.
 

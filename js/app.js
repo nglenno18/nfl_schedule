@@ -285,10 +285,12 @@ function syncControls() {
 
   const tokens = compress(state.teams);
   // No team yet: the picker asks for one, since everything follows it.
-  $("#picker-label").textContent = tokens.length ? "Your Teams" : "Start with Your Teams";
+  // The label shows only once teams are picked: before that the button itself says "Choose Your Teams".
+  $("#picker-label").textContent = "Your Teams";
+  $("#picker-label").hidden = !tokens.length;
   $("#picker-open").classList.toggle("empty", !tokens.length);
   // Whole divisions and conferences by name, plus any loose teams.
-  $("#picker-summary").textContent = !tokens.length ? "🏈 Pick one or more teams" : tokens.map(label).join(", ");
+  $("#picker-summary").textContent = !tokens.length ? "🏈 Choose Your Teams" : tokens.map(label).join(", ");
 
   // One removable chip per team, in team colors, right under the picker.
   const teamChips = $("#chosen-teams");
@@ -470,7 +472,7 @@ async function apply(next) {
     stadiumPanel,
   });
   if (state.at.size || state.vs.size) $("#schedule").prepend(filterBar(), ...(state.teams.size ? [] : [allTeamsNote()]));
-  document.title = `${titleFor(state)} · NFL Schedule`;
+  document.title = `${titleFor(state)} · Stadium Season`;
   await showInterested();
 }
 
