@@ -3,9 +3,24 @@
 //
 // Stored as { "<stadium key>": ["2024-09-15", ...] }, dates sorted.
 
+import { sharedView } from "./shared.js";
+
 const KEY = "nfl-schedule:visits";
 
+/** The visits on show: a shared view's while one is open (js/shared.js), else yours. */
 export function loadVisits() {
+  const s = sharedView();
+  return s ? structuredClone(s.visits) : loadOwnVisits();
+}
+
+export function saveVisits(v) {
+  const s = sharedView();
+  if (s) { s.visits = v; return; } // a shared view is never saved
+  saveOwnVisits(v);
+}
+
+/** Your own visits, kept in this browser, whatever is on show. */
+export function loadOwnVisits() {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? "{}");
     return v && typeof v === "object" ? v : {};
@@ -14,7 +29,7 @@ export function loadVisits() {
   }
 }
 
-export function saveVisits(v) {
+export function saveOwnVisits(v) {
   try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ }
   document.dispatchEvent(new CustomEvent("lists-saved")); // account.js syncs it when signed in
 }

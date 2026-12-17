@@ -19,8 +19,9 @@
 //  - Signing out keeps the lists in this browser; they just stop syncing.
 
 import { firebaseConfig } from "./firebase-config.js";
-import { loadVisits, saveVisits } from "./visits.js";
-import { loadInterested, saveInterested } from "./interested.js";
+// Always your own lists (the *Own* loaders), even while a shared view is open.
+import { loadOwnVisits as loadVisits, saveOwnVisits as saveVisits } from "./visits.js";
+import { loadOwnInterested as loadInterested, saveOwnInterested as saveInterested } from "./interested.js";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.5.1";
 
@@ -222,6 +223,11 @@ function alertNote(text) {
   note.hidden = false;
   clearTimeout(alertNote.t);
   alertNote.t = setTimeout(() => { note.hidden = true; }, 6000);
+}
+
+/** The signed-in person's first name, for a share link, or "" when signed out. */
+export function firstName() {
+  return (user?.displayName ?? "").trim().split(/\s+/)[0] ?? "";
 }
 
 /** Start sign-in if the site has a Firebase project. Safe to call once at startup. */

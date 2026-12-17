@@ -1,12 +1,13 @@
-// Backup link: My Visits and Game Plan packed into a link you can keep
-// (text it to yourself, bookmark it). Opening the link on any browser adds
-// its lists to the ones already saved there; nothing is removed.
+// Share link: your Game Plan and My Visits packed into a link you can send to
+// someone else. Opening it shows those lists as a shared view (js/shared.js)
+// without touching the lists of whoever opens it, signed in or not; they can
+// then add the games to their own Game Plan, or go back to their lists.
 //
 // The lists ride in the query, apart from the "#..." part that holds the
-// schedule filters. The short form, "?b=", is plain text that only uses
-// characters a link never escapes:
+// schedule filters. The short form, "?s=", is plain text that only uses
+// characters a link never escapes, with the sender's first name in "by=":
 //
-//   ?b=GB240915230101_TB220925-26GB.TB_27GB.afcn
+//   ?s=GB240915230101_TB220925-26GB.TB_27GB.afcn&by=Nolan
 //      └ visits ──────────────┘ └ Game Plan ─────┘
 //
 // Visits: a stadium key, then each visit day as YYMMDD; stadiums joined by "_".
@@ -14,13 +15,20 @@
 // "_". A side is a team id (GB) or, for a standings game, its division in
 // lower case (afcn = AFC North, same finish). Game ids follow from these
 // ("2027-REG-GB-AFC-N-same"), so they aren't stored.
-// Older links ("?backup=", base64 JSON) still restore.
+// Lists that don't fit the short form go as "?share=" (base64 JSON).
+// Backup links from before sign-in ("?b=", "?backup=") still open, the same
+// way, but offer to add everything back, visits included, since they were
+// your own.
 
-import { loadVisits, saveVisits } from "./visits.js";
-import { loadInterested, saveInterested } from "./interested.js";
+import { loadVisits, loadOwnVisits, saveOwnVisits } from "./visits.js";
+import { loadInterested, loadOwnInterested, saveOwnInterested } from "./interested.js";
+import { firstName } from "./account.js";
+import { sharedView, openShared, closeShared } from "./shared.js";
 
-const PARAM = "b";
-const OLD_PARAM = "backup";
+const PARAM = "s";
+const LONG_PARAM = "share";
+const BY = "by";
+const BACKUP_PARAMS = ["b", "backup"]; // before sign-in: short, long
 
 const sideId = (x) => (typeof x === "string" ? x : `${x.division}-${x.finish}`);
 
@@ -77,53 +85,103 @@ function unpack(raw) {
 const encodeOld = (obj) => btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const decodeOld = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
 
-/** A link that holds both lists: the short form when it fits, else the old one. */
-export function backupLink() {
+/** A link to the lists on show, for sending to someone: the short form when it fits. */
+export function shareLink() {
   const visits = loadVisits();
   const plan = loadInterested().map(({ id, season, home, away }) => ({ id, season, home, away }));
-  const base = `${location.origin}${location.pathname}`;
+  const params = new URLSearchParams();
   const short = pack(visits, plan);
-  return short != null ? `${base}?${PARAM}=${short}` : `${base}?${OLD_PARAM}=${encodeOld({ v: 1, visits, plan })}`;
+  if (short != null) params.set(PARAM, short); else params.set(LONG_PARAM, encodeOld({ v: 1, visits, plan }));
+  // Re-sharing a shared view keeps its sender's name; your own lists carry yours.
+  const by = sharedView() ? sharedView().from : firstName();
+  if (by) params.set(BY, by);
+  // URLSearchParams writes "_" and "." as they are, so the short form stays readable.
+  return `${location.origin}${location.pathname}?${params}`;
+}
+
+const LINK_PARAMS = [PARAM, LONG_PARAM, BY, ...BACKUP_PARAMS];
+
+/** Lists in a link, cleaned to the stored shapes. */
+function clean(data) {
+  if (!data || typeof data !== "object") throw new Error("bad link");
+  const visits = {};
+  for (const [key, dates] of Object.entries(data.visits ?? {})) {
+    if (!Array.isArray(dates)) continue;
+    const days = [...new Set(dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+    if (days.length) visits[key] = days;
+  }
+  const plan = [];
+  const ids = new Set();
+  for (const e of Array.isArray(data.plan) ? data.plan : []) {
+    if (!e || typeof e.id !== "string" || ids.has(e.id)) continue;
+    ids.add(e.id);
+    plan.push({ id: e.id, season: Number(e.season) || Number(e.id.slice(0, 4)), home: e.home, away: e.away });
+  }
+  return { visits, plan };
 }
 
 /**
- * If the page was opened from a backup link, add its lists to this browser's
- * and take the backup out of the address bar. Returns what was added, or null.
+ * If the page was opened from a share (or old backup) link, open it as a
+ * shared view. The link stays in the address bar, so a refresh keeps it,
+ * until the view is closed. Returns the view, { error: true } for a link
+ * that can't be read, or null.
  */
-export function restoreFromUrl() {
+export function openFromUrl() {
   const params = new URLSearchParams(location.search);
-  const raw = params.get(PARAM);
-  const old = params.get(OLD_PARAM);
-  if (raw == null && old == null) return null;
-  params.delete(PARAM);
-  params.delete(OLD_PARAM);
+  const [short, long, oldShort, oldLong] = [PARAM, LONG_PARAM, ...BACKUP_PARAMS].map((k) => params.get(k));
+  if ([short, long, oldShort, oldLong].every((x) => x == null)) return null;
+  try {
+    const data = clean(short != null ? unpack(short) : oldShort != null ? unpack(oldShort) : decodeOld(long ?? oldLong));
+    const view = { ...data, from: (params.get(BY) ?? "").trim().slice(0, 40), backup: short == null && long == null };
+    openShared(view);
+    return view;
+  } catch {
+    clearLinkFromUrl();
+    return { error: true };
+  }
+}
+
+function clearLinkFromUrl() {
+  const params = new URLSearchParams(location.search);
+  for (const k of LINK_PARAMS) params.delete(k);
   const rest = params.toString();
   history.replaceState(null, "", `${location.pathname}${rest ? `?${rest}` : ""}${location.hash}`);
+}
 
-  let data;
-  try { data = raw != null ? unpack(raw) : decodeOld(old); } catch { return { error: true }; }
-  if (!data || typeof data !== "object") return { error: true };
+/** Close the shared view and go back to your own lists. */
+export function closeSharedView() {
+  closeShared();
+  clearLinkFromUrl();
+}
 
+/**
+ * Add the shared view's Game Plan games (and, for an old backup link of your
+ * own, its visits too) to your own lists, then close it. Returns what was added.
+ */
+export function addSharedToMine() {
+  const view = sharedView();
+  if (!view) return { visitsAdded: 0, gamesAdded: 0 };
   let visitsAdded = 0;
-  const visits = loadVisits();
-  for (const [key, dates] of Object.entries(data.visits ?? {})) {
-    if (!Array.isArray(dates)) continue;
-    const have = new Set(visits[key] ?? []);
-    for (const d of dates) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !have.has(d)) { have.add(d); visitsAdded++; }
-    if (have.size) visits[key] = [...have].sort();
+  if (view.backup) {
+    const visits = loadOwnVisits();
+    for (const [key, dates] of Object.entries(view.visits)) {
+      const have = new Set(visits[key] ?? []);
+      for (const d of dates) if (!have.has(d)) { have.add(d); visitsAdded++; }
+      if (have.size) visits[key] = [...have].sort();
+    }
+    saveOwnVisits(visits);
   }
-  saveVisits(visits);
-
   let gamesAdded = 0;
-  const plan = loadInterested();
+  const plan = loadOwnInterested();
   const ids = new Set(plan.map((e) => e.id));
-  for (const e of Array.isArray(data.plan) ? data.plan : []) {
-    if (!e || typeof e.id !== "string" || ids.has(e.id)) continue;
-    plan.push({ id: e.id, season: Number(e.season) || Number(e.id.slice(0, 4)), home: e.home, away: e.away });
+  for (const e of view.plan) {
+    if (ids.has(e.id)) continue;
+    plan.push(e);
     ids.add(e.id);
     gamesAdded++;
   }
-  saveInterested(plan);
+  saveOwnInterested(plan);
+  closeSharedView();
   return { visitsAdded, gamesAdded };
 }
 
@@ -186,7 +244,9 @@ function copyButton(label, cls, getText) {
 export function listTools() {
   const bar = el("div", "int-tools");
   bar.append(copyButton("📋 Copy list", "copy-list", allListsText));
-  bar.append(copyButton("🔗 Copy backup link", "copy-backup", backupLink));
-  bar.append(el("p", "int-tools-note", "Both buttons cover Game Plan and My Visits. Text the backup link to yourself or bookmark it, then open it on any device to bring your lists back."));
+  bar.append(copyButton("🔗 Copy share link", "copy-share", shareLink));
+  bar.append(el("p", "int-tools-note", sharedView()
+    ? "Both buttons cover the Game Plan and visits you're looking at. The share link passes them on as they are."
+    : "Both buttons cover Game Plan and My Visits. Send the share link to friends: it shows them your Game Plan and visits without changing their own lists."));
   return bar;
 }
