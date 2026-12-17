@@ -11,6 +11,7 @@ import { loadVisits, visitSeasons } from "./visits.js";
 import { interestedGames, interestedSeasons, renderInterested } from "./interested.js";
 import { paintTeam, luminance } from "./colors.js";
 import { restoreFromUrl } from "./backup.js";
+import { initAccount } from "./account.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -516,6 +517,8 @@ async function main() {
   });
   $("#filters").addEventListener("submit", (e) => e.preventDefault());
   document.addEventListener("interested-change", () => showInterested().catch(showError));
+  // Lists changed on another device (or merged in at sign-in): redraw.
+  document.addEventListener("lists-synced", () => apply(state).catch(showError));
   window.addEventListener("hashchange", () => apply(fromHash(location.hash)).catch(showError));
 
   const restored = restoreFromUrl();
@@ -526,6 +529,7 @@ async function main() {
   const start = location.hash.length > 1 ? location.hash : saved ?? "";
   await apply(fromHash(start)).catch(showError);
   flashEgg();
+  initAccount($("#account")).catch(() => { /* lists stay in this browser */ });
 }
 
 /**

@@ -16,6 +16,7 @@ export function loadVisits() {
 
 export function saveVisits(v) {
   try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ }
+  document.dispatchEvent(new CustomEvent("lists-saved")); // account.js syncs it when signed in
 }
 
 export function addVisit(key, date) {
