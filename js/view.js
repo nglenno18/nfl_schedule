@@ -265,6 +265,7 @@ export function renderSchedule(root, summary, league, view) {
         nextWeek: next,
         legend: i === 0,
         filtered: view.filtered,
+        at: view.at,
         // The tile opens with the explanation showing: that's what it's for.
         card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true }),
       }));

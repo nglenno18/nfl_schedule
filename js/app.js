@@ -218,25 +218,27 @@ function buildPicker() {
     const hits = [...document.querySelectorAll(".pchip.team:not([hidden])")];
     if (hits.length === 1) { hits[0].click(); e.target.value = ""; filterPicker(); }
   });
-  const onChipRemove = (e) => {
-    const b = e.target.closest("[data-remove]");
-    if (!b) return;
-    if (b.dataset.remove.startsWith("@")) {
-      const at = new Set(state.at);
-      at.delete(b.dataset.remove.slice(1));
-      return apply({ ...state, at }).catch(showError);
-    }
-    if (b.dataset.remove.startsWith("!")) {
-      const vs = new Set(state.vs);
-      vs.delete(b.dataset.remove.slice(1));
-      return apply({ ...state, vs }).catch(showError);
-    }
-    if (b.dataset.remove === "__all") return apply({ ...state, teams: new Set() }).catch(showError);
-    const drop = new Set(expand(b.dataset.remove));
-    apply({ ...state, teams: new Set([...state.teams].filter((id) => !drop.has(id))) }).catch(showError);
-  };
   $("#chosen").addEventListener("click", onChipRemove);
   $("#chosen-teams").addEventListener("click", onChipRemove);
+}
+
+/** Remove a team, stadium (@key) or opponent (!id) chip, wherever it was tapped. */
+function onChipRemove(e) {
+  const b = e.target.closest("[data-remove]");
+  if (!b) return;
+  if (b.dataset.remove.startsWith("@")) {
+    const at = new Set(state.at);
+    at.delete(b.dataset.remove.slice(1));
+    return apply({ ...state, at }).catch(showError);
+  }
+  if (b.dataset.remove.startsWith("!")) {
+    const vs = new Set(state.vs);
+    vs.delete(b.dataset.remove.slice(1));
+    return apply({ ...state, vs }).catch(showError);
+  }
+  if (b.dataset.remove === "__all") return apply({ ...state, teams: new Set() }).catch(showError);
+  const drop = new Set(expand(b.dataset.remove));
+  apply({ ...state, teams: new Set([...state.teams].filter((id) => !drop.has(id))) }).catch(showError);
 }
 
 function setPickerOpen(open) {
@@ -305,22 +307,7 @@ function syncControls() {
 
   // Stadium and opponent chips.
   const chosen = $("#chosen");
-  chosen.replaceChildren();
-  for (const k of state.at) {
-    const st = allStadiums(league).get(k);
-    // "At <stadium>", never the team first: this is games played there, not games vs them.
-    const b = btn("pchip on removable st-chip", `📍 At ${st.name}`, { remove: `@${k}` });
-    paintTeam(b, league.teamById.get(st.hosts[0]));
-    b.setAttribute("aria-label", `Remove stadium ${st.name}`);
-    chosen.append(b);
-  }
-  for (const id of state.vs) {
-    const t = league.teamById.get(id);
-    const b = btn("pchip on removable vs-chip", `vs ${t.name}`, { remove: `!${id}` });
-    paintTeam(b, t);
-    b.setAttribute("aria-label", `Remove opponent ${t.name}`);
-    chosen.append(b);
-  }
+  chosen.replaceChildren(...filterChips());
   chosen.hidden = !state.at.size && !state.vs.size;
   if (!eggTeams()) hideEgg();
   paintSections(state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null);
@@ -332,6 +319,68 @@ function syncControls() {
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", String(on));
   }
+}
+
+/** One removable chip per picked stadium ("At Lambeau Field") and opponent ("vs Bears"). */
+function filterChips() {
+  const chips = [];
+  for (const k of state.at) {
+    const st = allStadiums(league).get(k);
+    // "At <stadium>", never the team first: this is games played there, not games vs them.
+    const b = btn("pchip on removable st-chip", `📍 At ${st.name}`, { remove: `@${k}` });
+    paintTeam(b, league.teamById.get(st.hosts[0]));
+    b.setAttribute("aria-label", `Remove stadium ${st.name}`);
+    chips.push(b);
+  }
+  for (const id of state.vs) {
+    const t = league.teamById.get(id);
+    const b = btn("pchip on removable vs-chip", `vs ${t.name}`, { remove: `!${id}` });
+    paintTeam(b, t);
+    b.setAttribute("aria-label", `Remove opponent ${t.name}`);
+    chips.push(b);
+  }
+  return chips;
+}
+
+/**
+ * The stadium and opponent picks again, pinned to the top of the screen while
+ * the schedule scrolls by, so a long timeline never hides what it's narrowed to.
+ */
+function filterBar() {
+  const bar = document.createElement("div");
+  bar.className = "filter-bar";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Schedule narrowed to");
+  const label = document.createElement("span");
+  label.className = "fb-label";
+  label.textContent = state.at.size && state.vs.size ? "Only games" : state.at.size ? "Only games at" : "Only games vs";
+  const chips = document.createElement("div");
+  chips.className = "fb-chips";
+  chips.append(...filterChips());
+  const clear = btn("fb-clear", "Clear", {});
+  clear.setAttribute("aria-label", "Clear stadium and opponent filters");
+  clear.addEventListener("click", () => apply({ ...state, at: new Set(), vs: new Set() }).catch(showError));
+  bar.append(label, chips, clear);
+  bar.addEventListener("click", onChipRemove);
+  return bar;
+}
+
+/**
+ * With All teams, a stadium pick shows every team's games there. Say so, and
+ * offer the team picker for "when does my team play here".
+ */
+function allTeamsNote() {
+  const p = document.createElement("p");
+  p.className = "fb-note";
+  const where = state.at.size === 1 ? "this stadium" : state.at.size ? "these stadiums" : "these opponents";
+  p.append(`These are every team's games ${state.at.size ? "at" : "vs"} ${where}. To see when your team plays ${state.at.size ? "here" : "them"}, `);
+  const pick = btn("fb-pick", "pick it under Your teams", {});
+  pick.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: "smooth" });
+    setPickerOpen(true);
+  });
+  p.append(pick, ".");
+  return p;
 }
 
 function readControls() {
@@ -413,12 +462,14 @@ async function apply(next) {
     seasons,
     games: shown,
     filtered: state.at.size > 0 || state.vs.size > 0,
+    at: state.at,
     teamIds,
     focus: state.teams.size === 1 ? [...state.teams][0] : null,
     explain: state.explain,
     mode: state.mode,
     stadiumPanel,
   });
+  if (state.at.size || state.vs.size) $("#schedule").prepend(filterBar(), ...(state.teams.size ? [] : [allTeamsNote()]));
   document.title = `${titleFor(state)} · NFL Schedule`;
   await showInterested();
 }
