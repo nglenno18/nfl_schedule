@@ -6,20 +6,32 @@
   <meta name="theme-color" content="#013369">
   <title>Stadium Season</title>
   <!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->
-  <link rel="stylesheet" href="css/style.css?v=2e0b63f293">
+  <link rel="stylesheet" href="css/style.css?v=8728c290d6">
   <script type="importmap">{"imports":{"./js/account.js":"./js/account.js?v=c02c1306ba","./js/app.js":"./js/app.js?v=bdda7c94e5","./js/backup.js":"./js/backup.js?v=7bdf652d04","./js/colors.js":"./js/colors.js?v=399f0d9cbc","./js/data.js":"./js/data.js?v=67a69f7832","./js/facts.js":"./js/facts.js?v=f5e99555b9","./js/firebase-config.js":"./js/firebase-config.js?v=29aab9f16f","./js/interested.js":"./js/interested.js?v=7cbcb60ad8","./js/section.js":"./js/section.js?v=ec9e1e9ee9","./js/stadiums.js":"./js/stadiums.js?v=6cab649367","./js/timeline.js":"./js/timeline.js?v=9baf505b33","./js/view.js":"./js/view.js?v=d7e8479f07","./js/visits.js":"./js/visits.js?v=93a07c432d"}}</script>
   <script type="module" src="js/app.js?v=bdda7c94e5"></script>
   <!-- assets:end -->
 </head>
 <body>
-  <header class="top">
-    <div class="top-row">
+  <header class="masthead">
+    <div class="mast-in">
       <div class="brand">
-        <h1>Stadium Season</h1>
-        <p class="byline">Every stadium, every season</p>
+        <svg class="mark" viewBox="0 0 48 40" aria-hidden="true">
+          <path d="M3 20c0-6 9.4-10 21-10s21 4 21 10v9c0 5.5-9.4 9-21 9S3 34.5 3 29z" fill="#0b2a55" stroke="#ffffff" stroke-width="2.2"/>
+          <ellipse cx="24" cy="20" rx="14.5" ry="5.8" fill="#3f9b4f" stroke="#ffffff" stroke-width="1.6"/>
+          <path d="M14 20h20M24 14.5v11" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+          <path d="M8 27.5c4 2.6 9.6 4 16 4s12-1.4 16-4" fill="none" stroke="#ffb612" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M24 1.5c-3.6 0-6.4 2.7-6.4 6.2 0 4.4 6.4 10.3 6.4 10.3s6.4-5.9 6.4-10.3c0-3.5-2.8-6.2-6.4-6.2z" fill="#d50a0a" stroke="#ffffff" stroke-width="1.6"/>
+          <circle cx="24" cy="7.6" r="2.1" fill="#ffffff"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Stadium <span>Season</span></h1>
+          <p class="byline">Every stadium, every season</p>
+        </div>
       </div>
       <div id="account" class="account" hidden></div>
     </div>
+  </header>
+  <header class="top">
     <form id="filters" class="filters" aria-label="Filters">
       <div class="field years">
         <span id="years-label">Seasons</span>
