@@ -31,8 +31,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
   padding: 0.6rem max(1rem, calc((100% - 760px) / 2 + 1rem)) 0.75rem;
 }
-/* Keep the filters in reach on big screens; on a phone they would eat the screen. */
-@media (min-width: 700px) and (min-height: 600px) { .top { position: sticky; top: 0; z-index: 5; } }
+/* The header scrolls away with the page on every screen: pinned, it grows with the team chips and covers the map. */
 .top h1 { margin: 0 0 0.5rem; font-size: 1.2rem; }
 .top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
 
@@ -103,7 +102,7 @@ footer { padding: 2rem 1rem 3rem; font-size: 0.85rem; }
 .matchup .team { font-weight: 600; }
 .matchup .team.lost { font-weight: 400; color: var(--muted); }
 .jump { display: inline-block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--accent); }
-.week { scroll-margin-top: 9rem; }
+.week { scroll-margin-top: 1rem; }
 .matchup .at { color: var(--muted); }
 .result { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; padding-left: 0.5rem; }
 .r-W { color: var(--win); }
