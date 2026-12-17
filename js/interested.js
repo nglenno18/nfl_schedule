@@ -32,6 +32,7 @@ export function loadInterested() {
 
 export function saveInterested(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* private mode */ }
+  document.dispatchEvent(new CustomEvent("lists-saved")); // account.js syncs it when signed in
 }
 
 export const isInterested = (g) => loadInterested().some((e) => e.id === g.id);

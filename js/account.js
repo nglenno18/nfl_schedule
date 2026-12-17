@@ -1,0 +1,260 @@
+// Google sign-in, so Game Plan and My Visits follow you to every device.
+//
+// Free: Firebase Authentication (Google sign-in) and Cloud Firestore on the
+// no-cost Spark plan, which needs no card. The Firebase code loads from
+// Google's CDN only when js/firebase-config.js is filled in, so the site
+// stays as light as before for anyone who never signs in.
+//
+// Each person's lists live in one Firestore document, nflScheduleLists/<their id>
+// (its own collection, so it can share a Firebase project with another app):
+//   { visits: { "<stadium key>": ["2024-09-15", ...] }, plan: [{ id, season, home, away }], updated }
+// the same shapes visits.js and interested.js keep in localStorage.
+//
+// Sync:
+//  - Signing in merges this browser's lists with the saved ones (nothing is
+//    lost), then saves the result.
+//  - After that the saved copy leads: a change here is saved right away, and
+//    a change on another device shows up here within a second or two,
+//    removals included.
+//  - Signing out keeps the lists in this browser; they just stop syncing.
+
+import { firebaseConfig } from "./firebase-config.js";
+import { loadVisits, saveVisits } from "./visits.js";
+import { loadInterested, saveInterested } from "./interested.js";
+
+const SDK = "https://www.gstatic.com/firebasejs/13.5.1";
+
+const COLLECTION = "nflScheduleLists";
+
+let fb = null;       // { auth, db, fns }
+let user = null;
+let unsubscribe = null;
+let applyingRemote = false;
+let pushTimer = 0;
+let status = "";     // "", "syncing", "synced", "offline", "error"
+
+function el(tag, cls, ...children) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  for (const c of children) if (c != null && c !== false) e.append(c);
+  return e;
+}
+
+const localLists = () => ({
+  visits: loadVisits(),
+  plan: loadInterested().map(({ id, season, home, away }) => ({ id, season, home, away })),
+});
+
+// Firestore hands keys back in its own order, so compare sorted.
+const canon = (x) => JSON.stringify(x, (_, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v));
+const same = (a, b) => canon(a) === canon(b);
+
+/** Both lists together, nothing dropped: the same rule a backup link uses. */
+export function mergeLists(a, b) {
+  const visits = {};
+  for (const src of [a.visits ?? {}, b.visits ?? {}]) {
+    for (const [key, dates] of Object.entries(src)) {
+      if (!Array.isArray(dates)) continue;
+      visits[key] = [...new Set([...(visits[key] ?? []), ...dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))])].sort();
+      if (!visits[key].length) delete visits[key];
+    }
+  }
+  const plan = [];
+  const ids = new Set();
+  for (const e of [...(a.plan ?? []), ...(b.plan ?? [])]) {
+    if (!e || typeof e.id !== "string" || ids.has(e.id)) continue;
+    ids.add(e.id);
+    plan.push({ id: e.id, season: Number(e.season) || Number(e.id.slice(0, 4)), home: e.home, away: e.away });
+  }
+  return { visits, plan };
+}
+
+/** Write lists into this browser without sending them straight back. */
+function applyLocal(lists) {
+  if (same(lists, localLists())) return;
+  applyingRemote = true;
+  try {
+    saveVisits(lists.visits ?? {});
+    saveInterested(Array.isArray(lists.plan) ? lists.plan : []);
+  } finally {
+    applyingRemote = false;
+  }
+  document.dispatchEvent(new CustomEvent("lists-synced"));
+}
+
+async function push() {
+  if (!fb || !user) return;
+  const { doc, setDoc, serverTimestamp } = fb.fns;
+  setStatus("syncing");
+  try {
+    await setDoc(doc(fb.db, COLLECTION, user.uid), { ...localLists(), updated: serverTimestamp() });
+    setStatus(navigator.onLine === false ? "offline" : "synced");
+  } catch (err) {
+    console.warn("Sync failed", err);
+    setStatus("error");
+  }
+}
+
+function schedulePush() {
+  if (applyingRemote || !user) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(push, 300);
+}
+
+async function startSync() {
+  const { doc, getDoc, onSnapshot } = fb.fns;
+  const ref = doc(fb.db, COLLECTION, user.uid);
+  setStatus("syncing");
+  try {
+    const snap = await getDoc(ref);
+    const merged = mergeLists(localLists(), snap.exists() ? snap.data() : {});
+    applyLocal(merged);
+    if (!snap.exists() || !same(merged, { visits: snap.data().visits ?? {}, plan: snap.data().plan ?? [] })) await push();
+    else setStatus("synced");
+  } catch (err) {
+    console.warn("Sync failed", err);
+    setStatus("error");
+    return;
+  }
+  unsubscribe = onSnapshot(ref, (s) => {
+    // Our own write echoes back first with pending writes; skip those.
+    if (!s.exists() || s.metadata.hasPendingWrites) return;
+    const d = s.data();
+    applyLocal({ visits: d.visits ?? {}, plan: Array.isArray(d.plan) ? d.plan : [] });
+    setStatus("synced");
+  }, (err) => { console.warn("Sync stopped", err); setStatus("error"); });
+}
+
+function stopSync() {
+  unsubscribe?.();
+  unsubscribe = null;
+  clearTimeout(pushTimer);
+}
+
+// ---- the header button --------------------------------------------------------
+
+let box = null;
+
+const STATUS_TEXT = {
+  syncing: "Syncing…",
+  synced: "Game Plan and My Visits are synced",
+  offline: "Offline: changes will sync when you're back online",
+  error: "Couldn't sync just now. Your lists are still saved here.",
+};
+
+function setStatus(s) {
+  status = s;
+  draw();
+}
+
+const googleMark = () => {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 48 48");
+  s.setAttribute("aria-hidden", "true");
+  s.classList.add("g-mark");
+  s.innerHTML = '<path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.5 5.8c4.4-4 6.8-10 6.8-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/>';
+  return s;
+};
+
+function draw() {
+  if (!box) return;
+  box.hidden = false;
+  if (!user) {
+    const b = el("button", "acct-signin", googleMark(), "Sign in");
+    b.type = "button";
+    b.title = "Sign in with Google to keep Game Plan and My Visits on every device";
+    b.addEventListener("click", signIn);
+    box.replaceChildren(b);
+    return;
+  }
+  const name = user.displayName || user.email || "Signed in";
+  const face = user.photoURL
+    ? Object.assign(el("img", "acct-photo"), { src: user.photoURL, alt: "", referrerPolicy: "no-referrer" })
+    : el("span", "acct-photo acct-initial", name.trim()[0]?.toUpperCase() ?? "?");
+  const dot = el("span", `acct-dot ${status}`);
+  const toggle = el("button", "acct-open", face, dot);
+  toggle.type = "button";
+  toggle.setAttribute("aria-haspopup", "true");
+  toggle.setAttribute("aria-label", `Account: ${name}`);
+  const out = el("button", "acct-signout", "Sign out");
+  out.type = "button";
+  out.addEventListener("click", signOut);
+  const menu = el("div", "acct-menu",
+    el("p", "acct-name", name),
+    user.email && user.email !== name ? el("p", "acct-email muted", user.email) : null,
+    el("p", `acct-status ${status}`, STATUS_TEXT[status] ?? ""),
+    out);
+  const wasOpen = box.querySelector(".acct-menu:not([hidden])") != null;
+  menu.hidden = !wasOpen;
+  toggle.setAttribute("aria-expanded", String(wasOpen));
+  toggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    menu.hidden = !menu.hidden;
+    toggle.setAttribute("aria-expanded", String(!menu.hidden));
+  });
+  box.replaceChildren(toggle, menu);
+}
+
+async function signIn() {
+  const { GoogleAuthProvider, signInWithPopup, signInWithRedirect } = fb.fns;
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+  try {
+    await signInWithPopup(fb.auth, provider);
+  } catch (err) {
+    if (err?.code === "auth/popup-blocked") return signInWithRedirect(fb.auth, provider);
+    if (err?.code === "auth/popup-closed-by-user" || err?.code === "auth/cancelled-popup-request") return;
+    console.warn("Sign-in failed", err);
+    alertNote("Couldn't sign in with Google just now. Please try again.");
+  }
+}
+
+async function signOut() {
+  stopSync();
+  await fb.fns.signOut(fb.auth);
+  alertNote("Signed out. Your lists stay in this browser but no longer sync.");
+}
+
+function alertNote(text) {
+  const note = document.querySelector("#restored");
+  if (!note) return;
+  note.textContent = text;
+  note.hidden = false;
+  clearTimeout(alertNote.t);
+  alertNote.t = setTimeout(() => { note.hidden = true; }, 6000);
+}
+
+/** Start sign-in if the site has a Firebase project. Safe to call once at startup. */
+export async function initAccount(container) {
+  if (!firebaseConfig || !container) return;
+  box = container;
+  document.addEventListener("click", (e) => {
+    const menu = box.querySelector(".acct-menu");
+    if (menu && !menu.hidden && !box.contains(e.target)) { menu.hidden = true; draw(); }
+  });
+  document.addEventListener("lists-saved", schedulePush);
+  addEventListener("online", () => { if (user && status === "offline") push(); });
+  try {
+    const [app, auth, store] = await Promise.all([
+      import(`${SDK}/firebase-app.js`),
+      import(`${SDK}/firebase-auth.js`),
+      import(`${SDK}/firebase-firestore.js`),
+    ]);
+    const fbApp = app.initializeApp(firebaseConfig);
+    const authInst = auth.getAuth(fbApp);
+    // Keeps working offline and queues writes until the connection is back.
+    const db = store.initializeFirestore(fbApp, { localCache: store.persistentLocalCache() });
+    fb = { auth: authInst, db, fns: { ...auth, ...store } };
+  } catch (err) {
+    console.warn("Sign-in is unavailable", err);
+    return; // blocked by an extension or offline on first load: no button, lists stay local
+  }
+  fb.fns.onAuthStateChanged(fb.auth, (u) => {
+    const was = user?.uid;
+    user = u;
+    if (u && u.uid !== was) { stopSync(); startSync(); }
+    if (!u) { stopSync(); status = ""; }
+    draw();
+  });
+  draw();
+}
