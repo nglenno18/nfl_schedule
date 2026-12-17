@@ -726,7 +726,7 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
   .byline { font-size: 0.56rem; letter-spacing: 0.1em; }
 }
 
-/* Desktop: the team picker and the season range share one line, and the site name sits in the middle of the band. */
+/* Desktop: the team picker and the season range share one line, and the site name sits at the far left of the band. */
 @media (min-width: 700px) {
   .filters { flex-wrap: nowrap; align-items: flex-start; }
   .filters .picker-field { flex: 1 1 auto; }
@@ -734,6 +734,5 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
   .field.years { flex: none; flex-direction: row; align-items: center; gap: 0.5rem; min-height: 3.3rem; }
   /* Once "Your Teams" shows above the picker, drop the range to line up with the button. */
   .filters:has(#picker-label:not([hidden])) .field.years { margin-top: calc(0.95rem * 1.4 + 0.2rem); }
-  .mast-in { position: relative; justify-content: center; }
-  .mast-in .account { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }
+  .masthead { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
