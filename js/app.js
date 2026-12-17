@@ -365,6 +365,24 @@ function filterBar() {
   return bar;
 }
 
+/**
+ * With All teams, a stadium pick shows every team's games there. Say so, and
+ * offer the team picker for "when does my team play here".
+ */
+function allTeamsNote() {
+  const p = document.createElement("p");
+  p.className = "fb-note";
+  const where = state.at.size === 1 ? "this stadium" : state.at.size ? "these stadiums" : "these opponents";
+  p.append(`These are every team's games ${state.at.size ? "at" : "vs"} ${where}. To see when your team plays ${state.at.size ? "here" : "them"}, `);
+  const pick = btn("fb-pick", "pick it under Your teams", {});
+  pick.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: "smooth" });
+    setPickerOpen(true);
+  });
+  p.append(pick, ".");
+  return p;
+}
+
 function readControls() {
   // From and To are a plain range. Moving From past To pulls To along;
   // otherwise neither control changes the other.
@@ -444,13 +462,14 @@ async function apply(next) {
     seasons,
     games: shown,
     filtered: state.at.size > 0 || state.vs.size > 0,
+    at: state.at,
     teamIds,
     focus: state.teams.size === 1 ? [...state.teams][0] : null,
     explain: state.explain,
     mode: state.mode,
     stadiumPanel,
   });
-  if (state.at.size || state.vs.size) $("#schedule").prepend(filterBar());
+  if (state.at.size || state.vs.size) $("#schedule").prepend(filterBar(), ...(state.teams.size ? [] : [allTeamsNote()]));
   document.title = `${titleFor(state)} · NFL Schedule`;
   await showInterested();
 }

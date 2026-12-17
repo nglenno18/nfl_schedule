@@ -6,6 +6,7 @@
 
 import { isDecided } from "./data.js";
 import { loadInterested } from "./interested.js";
+import { allStadiums, homeKey, stadiumMatch } from "./stadiums.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -28,6 +29,33 @@ function weekStarts(allGames, weeks) {
   const out = [];
   for (let w = 1; w <= weeks; w++) out.push(starts.has(w) ? new Date(`${starts.get(w)}T12:00:00Z`) : null);
   return out;
+}
+
+/**
+ * With stadiums picked, rows come in one group per stadium, in the order they
+ * were picked: the home team first, then the teams that visit it. Each row in
+ * a group shows only that stadium's games, so a team that visits two picked
+ * stadiums has a row under each. Standings games that only might be at a
+ * picked stadium follow in their own group. Returns [{ label, teams, games }].
+ */
+function stadiumGroups(league, teamIds, games, at) {
+  const stadiums = allStadiums(league);
+  const order = rowTeams(league, teamIds);
+  const used = new Set();
+  const groups = [];
+  const playIn = (list) => (id) => list.some((g) => g.home === id || g.away === id);
+  for (const key of at) {
+    const st = stadiums.get(key);
+    if (!st) continue;
+    const here = games.filter((g) => stadiumMatch(league, g).key === key);
+    here.forEach((g) => used.add(g.id));
+    const hosts = order.filter((id) => homeKey(league, id) === key && playIn(here)(id));
+    const visitors = order.filter((id) => !hosts.includes(id) && playIn(here)(id));
+    if (here.length) groups.push({ label: `📍 At ${st.name}`, teams: [...hosts, ...visitors], games: here });
+  }
+  const rest = games.filter((g) => !used.has(g.id));
+  if (rest.length) groups.push({ label: "Maybe at these stadiums (depends on standings)", teams: order.filter(playIn(rest)), games: rest });
+  return groups;
 }
 
 /** Teams in view, in division order, so a division's rows sit together. */
@@ -163,19 +191,23 @@ export function renderTimeline(league, season, games, opts) {
       c.sub ? el("span", "d", c.sub) : null));
   }
 
-  // One row per team.
-  for (const id of teams) {
-    if (opts.filtered && !games.some((g) => g.home === id || g.away === id)) continue;
-    const t = league.teamById.get(id);
-    const label = el("div", "tl-team", el("span", "code", id), el("span", "name", t.name));
-    label.title = `${t.location} ${t.name}`;
-    grid.append(label);
-    const mine = games.filter((g) => g.home === id || g.away === id);
-    for (const c of cols) {
-      const g = c.pick(mine, id, byes);
-      const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g, starred) : el("div", "cell empty");
-      if (c.next) slot.classList.add("next");
-      grid.append(slot);
+  // One row per team. Picked stadiums group the rows under each stadium.
+  const groups = opts.at?.size ? stadiumGroups(league, opts.teamIds, games, opts.at) : [{ label: null, teams, games }];
+  for (const { label: groupLabel, teams: groupTeams, games: groupGames } of groups) {
+    if (groupLabel) grid.append(el("div", "tl-group", el("span", null, groupLabel)));
+    for (const id of groupTeams) {
+      if (opts.filtered && !groupGames.some((g) => g.home === id || g.away === id)) continue;
+      const t = league.teamById.get(id);
+      const label = el("div", "tl-team", el("span", "code", id), el("span", "name", t.name));
+      label.title = `${t.location} ${t.name}`;
+      grid.append(label);
+      const mine = groupGames.filter((g) => g.home === id || g.away === id);
+      for (const c of cols) {
+        const g = c.pick(mine, id, byes);
+        const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g, starred) : el("div", "cell empty");
+        if (c.next) slot.classList.add("next");
+        grid.append(slot);
+      }
     }
   }
   const scroller = el("div", "tl-scroll", grid);
