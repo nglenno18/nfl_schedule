@@ -587,6 +587,8 @@ async function main() {
   document.addEventListener("interested-change", () => showInterested().catch(showError));
   // Lists changed on another device (or merged in at sign-in): redraw.
   document.addEventListener("lists-synced", () => apply(state).catch(showError));
+  document.addEventListener("account-change", () => apply(state).catch(showError));
+  document.addEventListener("shared-locked", nudgeSharedBar);
   window.addEventListener("hashchange", () => apply(fromHash(location.hash)).catch(showError));
 
   const shared = openFromUrl();
@@ -643,8 +645,31 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
  * add their games to your Game Plan or go back to your own lists. Whoever is
  * signed in here, nothing of theirs changes until they pick Add.
  */
-function drawSharedBar() {
+/** Someone tried to change a shared view's lists: the bar says why nothing changed, for a few seconds. */
+function nudgeSharedBar() {
   const bar = $("#shared-bar");
+  const view = sharedView();
+  const text = bar.querySelector(".shared-text");
+  if (!view || !text) return;
+  const whose = view.backup ? "a backup link's" : view.from ? `${view.from}'s` : "someone else's";
+  if (!nudgeSharedBar.was) nudgeSharedBar.was = [...text.childNodes];
+  text.replaceChildren(`These are ${whose} lists, so they can't be changed here. Tap Back to my lists to change your own.`);
+  bar.classList.remove("nudge");
+  void bar.offsetWidth; // restart the flash
+  bar.classList.add("nudge");
+  clearTimeout(nudgeSharedBar.t);
+  nudgeSharedBar.t = setTimeout(() => {
+    if (nudgeSharedBar.was && text.isConnected) text.replaceChildren(...nudgeSharedBar.was);
+    nudgeSharedBar.was = null;
+    bar.classList.remove("nudge");
+  }, 5000);
+}
+
+function drawSharedBar() {
+  clearTimeout(nudgeSharedBar.t);
+  nudgeSharedBar.was = null;
+  const bar = $("#shared-bar");
+  bar.classList.remove("nudge");
   const view = sharedView();
   document.body.classList.toggle("viewing-shared", !!view);
   if (!view) { bar.hidden = true; bar.replaceChildren(); return; }

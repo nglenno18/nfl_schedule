@@ -31,10 +31,18 @@ export function loadOwnVisits() {
 
 export function saveOwnVisits(v) {
   try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ }
-  document.dispatchEvent(new CustomEvent("lists-saved")); // account.js syncs it when signed in
+  document.dispatchEvent(new CustomEvent("lists-saved", { detail: { kind: "visits" } })); // account.js syncs it when signed in
+}
+
+/** A shared view's lists can't be changed: say so (js/app.js shows it) and change nothing. */
+function locked() {
+  if (!sharedView()) return false;
+  document.dispatchEvent(new CustomEvent("shared-locked"));
+  return true;
 }
 
 export function addVisit(key, date) {
+  if (locked()) return;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
   const v = loadVisits();
   v[key] = [...new Set([...(v[key] ?? []), date])].sort();
@@ -42,6 +50,7 @@ export function addVisit(key, date) {
 }
 
 export function removeVisit(key, date) {
+  if (locked()) return;
   const v = loadVisits();
   v[key] = (v[key] ?? []).filter((d) => d !== date);
   if (!v[key].length) delete v[key];

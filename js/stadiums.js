@@ -15,6 +15,7 @@ import { paintTeam } from "./colors.js";
 import { factToggle, futureTag, futureRoofChip, changing } from "./facts.js";
 import { listTools, listText } from "./backup.js";
 import { sectionSummary } from "./section.js";
+import { signInNote } from "./account.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -529,6 +530,7 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
   box.open = sessionStorage.getItem("nfl-schedule:visits-open") === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:visits-open", box.open ? "1" : "0"));
   box.append(sectionSummary("⚑", "My Visits", `${keys.length} of ${rows.length} stadiums`));
+  if (keys.length) box.append(signInNote() ?? "");
 
   // Add a visit
   const form = el("form", "st-visit-form");

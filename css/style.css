@@ -464,6 +464,24 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .int-tool.done { background: #e6f6ec; color: #1d7a43; border-color: #b9e3c8; }
 .int-tools-note { flex-basis: 100%; margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--muted); }
 .restored { margin: 0.5rem 0; padding: 0.55rem 0.8rem; border-radius: 8px; background: #e6f6ec; color: #1d7a43; font-weight: 600; }
+/* Signed out: a note at the top of Game Plan and My Visits, and a one-time pop-up after the first save (js/account.js). */
+.signin-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin: 0.2rem 0 0.7rem; padding: 0.6rem 0.75rem; border: 1px dashed #e0b000; border-radius: 10px; background: #fffbe8; color: #4d3b00; font-size: 0.88rem; }
+.signin-note p { flex: 1 1 12rem; margin: 0; }
+.signin-note-btn, .signin-toast-btn { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-size: 0.85rem; font-weight: 700; color: #1b2330; background: #fff; border: 1px solid #ccd; border-radius: 999px; padding: 0.4rem 0.8rem 0.4rem 0.6rem; cursor: pointer; }
+.signin-toast { position: fixed; left: 0.6rem; right: 0.6rem; bottom: calc(0.8rem + env(safe-area-inset-bottom)); z-index: 40; max-width: 32rem; margin: 0 auto; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.6rem 0.7rem 0.85rem; border-radius: 12px; background: #1b2330; color: #fff; box-shadow: 0 6px 24px rgb(0 0 0 / 0.3); font-size: 0.88rem; }
+.signin-toast p { flex: 1; margin: 0; }
+.signin-toast b { display: block; }
+.signin-toast-btn { flex: none; border: 0; }
+.signin-toast-x { flex: none; font: inherit; font-size: 1.3rem; line-height: 1; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: none; color: #aab; cursor: pointer; }
+@media (prefers-color-scheme: dark) {
+  .signin-note { background: #2a2410; color: #ffe9a0; border-color: #c9a000; }
+  .signin-toast { background: #e9edf3; color: #111; }
+  .signin-toast-x { color: #556; }
+  .signin-toast-btn { border: 1px solid #ccd; }
+}
+.shared-bar.nudge { animation: shared-nudge 0.5s ease 2; }
+@keyframes shared-nudge { 50% { background: #ffe680; } }
+
 /* Shared view (a share link is open): pinned to the bottom so it stays in sight while you scroll to Game Plan and My Visits. */
 .shared-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 0.8rem; padding: 0.6rem 0.9rem calc(0.6rem + env(safe-area-inset-bottom)); background: #fff4cc; color: #4d3b00; border-top: 2px solid #e0b000; box-shadow: 0 -2px 10px rgb(0 0 0 / 0.12); }
 .shared-bar[hidden] { display: none; }
