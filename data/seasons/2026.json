@@ -2,7 +2,7 @@
   "version": 1,
   "season": 2026,
   "status": "in_progress",
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "sources": [
     {
       "name": "nflverse open NFL schedule data",
@@ -3445,7 +3445,12 @@
       "explanation": "Cross-conference rotation: every AFC West team plays every NFC West team this season. Each AFC division meets each NFC division this way once every 4 years.",
       "week": 15,
       "date": "2026-12-17",
-      "kickoff": "2026-12-17T17:15:00-08:00"
+      "kickoff": "2026-12-17T17:15:00-08:00",
+      "result": {
+        "home": 21,
+        "away": 31,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-SEA-PHI",
