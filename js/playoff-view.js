@@ -6,7 +6,6 @@ import { prepare, analyze, tree, verdict, today, gameSwing, GOALS } from "./play
 import { sectionSummary } from "./section.js";
 import { luminance } from "./colors.js";
 
-const TEAM_KEY = "nfl-schedule:pp-team";
 const GOAL_KEY = "nfl-schedule:pp-goal";
 const OPEN_KEY = "nfl-schedule:pp-open";
 const PICKS_KEY = "nfl-schedule:pp-picks";
@@ -47,10 +46,14 @@ let ctx = null; // { root, league, season, P, team, goal, picks: Map gameId -> w
 /**
  * Draw (or refresh) the Playoff Picture section into `root`.
  * season: the in-progress season file, or null to hide the section.
- * focus: the one team picked in the main team picker, if any.
+ * focus: the one team picked in the main team picker. The section shows only
+ * with one team picked, from the halfway point of the season to its last week.
  */
 export function renderPlayoffs(root, league, season, focus) {
-  if (!season || !season.games.some((g) => !g.result && typeof g.home === "string" && (!g.type || g.type === "REG"))) {
+  // Only for one team, and only in the second half of a season still being played.
+  const reg = season ? season.games.filter((g) => (!g.type || g.type === "REG") && typeof g.home === "string") : [];
+  const played = reg.filter((g) => g.result).length;
+  if (!focus || !reg.length || played === reg.length || played < reg.length / 2) {
     root.replaceChildren();
     ctx = null;
     return;
@@ -62,18 +65,15 @@ export function renderPlayoffs(root, league, season, focus) {
     const P = prepare(league, season);
     // Drop picks for games that have since been played.
     for (const id of picks.keys()) if (!P.remaining.some((g) => g.id === id)) picks.delete(id);
-    ctx = { root, league, season, P, team: store.get(TEAM_KEY), goal: store.get(GOAL_KEY, "playoffs"), picks, cache: new Map() };
+    ctx = { root, league, season, P, goal: store.get(GOAL_KEY, "playoffs"), picks, cache: new Map() };
   }
   ctx.root = root;
-  // Picking one team in the main picker shows that team here too.
-  if (focus && focus !== ctx.lastFocus) ctx.team = focus;
-  ctx.lastFocus = focus;
+  ctx.team = focus; // the one team picked in the main team picker
   if (!GOALS[ctx.goal]) ctx.goal = "playoffs";
   draw();
 }
 
 function saveState() {
-  if (ctx.team) store.set(TEAM_KEY, ctx.team);
   store.set(GOAL_KEY, ctx.goal);
   store.sset(PICKS_KEY, JSON.stringify([...ctx.picks]));
 }
@@ -144,27 +144,7 @@ async function fill(box, token) {
 }
 
 function controls() {
-  const { league } = ctx;
   const wrap = el("div", "pp-top");
-  const sel = el("select", "pp-team");
-  sel.setAttribute("aria-label", "Team");
-  if (!ctx.team) sel.append(Object.assign(el("option", null, "Pick a team…"), { value: "", selected: true, disabled: true }));
-  const S = today(ctx.P, "AFC").concat(today(ctx.P, "NFC"));
-  const recOf = new Map(S.map((r) => [r.team, rec(r.w, r.l, r.t)]));
-  for (const conf of league.conferences) {
-    const og = el("optgroup");
-    og.label = conf.id;
-    for (const d of league.divisions.filter((x) => x.conference === conf.id)) {
-      for (const id of d.teams) {
-        const tm = league.teamById.get(id);
-        og.append(Object.assign(el("option", null, `${tm.location} ${tm.name} (${recOf.get(id)})`), { value: id, selected: id === ctx.team }));
-      }
-    }
-    sel.append(og);
-  }
-  sel.addEventListener("change", () => { ctx.team = sel.value; saveState(); draw(); });
-  wrap.append(sel);
-
   if (ctx.team) {
     const seg = el("div", "pp-seg");
     seg.setAttribute("role", "radiogroup");
