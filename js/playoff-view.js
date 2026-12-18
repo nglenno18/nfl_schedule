@@ -10,7 +10,13 @@ const TEAM_KEY = "nfl-schedule:pp-team";
 const GOAL_KEY = "nfl-schedule:pp-goal";
 const OPEN_KEY = "nfl-schedule:pp-open";
 const PICKS_KEY = "nfl-schedule:pp-picks";
+const CLOSED_KEY = "nfl-schedule:pp-closed";
 const PER_BUCKET = 5000;
+
+/** Titles of the "Win out" / "Go 3–1" paths you folded up. */
+function closedPaths() {
+  try { return new Set(JSON.parse(store.sget(CLOSED_KEY, "[]"))); } catch { return new Set(); }
+}
 
 function el(tag, cls, ...children) {
   const n = document.createElement(tag);
@@ -251,7 +257,15 @@ function needs(A) {
       else title = `Go ${ownW}–${ownL} or worse`;
     }
     const v = verdict(s.rate);
-    const box = el("div", `pp-path ${v}`, el("div", "pp-hd", el("span", null, title), badge(s.rate)));
+    // Each path folds up; open unless you closed it (remembered for this tab).
+    const box = el("details", `pp-path ${v}`, el("summary", "pp-hd", el("span", "pp-hd-t", title), badge(s.rate)));
+    const shut = closedPaths();
+    box.open = !shut.has(title);
+    box.addEventListener("toggle", () => {
+      const now = closedPaths();
+      box.open ? now.delete(title) : now.add(title);
+      store.sset(CLOSED_KEY, JSON.stringify([...now]));
+    });
     if (s.to) box.append(el("p", "pp-line", s.rate <= 0 ? "Out in every simulated finish." : "In, whatever else happens."));
     else box.append(treeList(A, b));
     card.append(box);
