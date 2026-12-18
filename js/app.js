@@ -13,6 +13,7 @@ import { paintTeam, luminance } from "./colors.js";
 import { openFromUrl, closeSharedView, addSharedToMine } from "./backup.js";
 import { sharedView } from "./shared.js";
 import { initAccount } from "./account.js";
+import { renderPlayoffs } from "./playoff-view.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -480,7 +481,14 @@ async function apply(next) {
     $("#schedule").prepend(stick);
   }
   document.title = `${titleFor(state)} · Stadium Season`;
-  await showInterested();
+  await Promise.all([showInterested(), showPlayoffs(focus)]);
+}
+
+/** "Playoff Picture": only while a season is being played. */
+async function showPlayoffs(focus) {
+  const entry = seasonIndex.find((e) => e.status === "in_progress");
+  const season = entry ? await loadSeason(entry).catch(() => null) : null;
+  renderPlayoffs($("#playoffs"), league, season, focus);
 }
 
 /** "Game Plan": the starred games, from whichever seasons hold them. */
