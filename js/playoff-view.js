@@ -154,6 +154,18 @@ async function fill(box, token) {
   ctx = c; // another team's section may have drawn meanwhile
   if (token !== c.token) return;
   wait.remove();
+  // A division title or #1 seed that's out of reach drops its tab instead of showing an
+  // empty one (the headline says it's out of reach). Make playoffs always stays.
+  const dead = (g) => g !== "playoffs" && A.odds[g] <= 0;
+  if (dead(c.goal)) c.goal = "playoffs";
+  for (const b of body.querySelectorAll(".pp-seg button")) {
+    const g = b.dataset.goal;
+    b.classList.toggle("on", g === c.goal);
+    b.setAttribute("aria-checked", String(g === c.goal));
+    b.hidden = dead(g);
+  }
+  const seg = body.querySelector(".pp-seg");
+  if (seg && ![...seg.children].some((b) => !b.hidden && b.dataset.goal !== "playoffs")) seg.hidden = true;
   body.append(...results(A));
 }
 
@@ -167,6 +179,7 @@ function controls() {
     for (const g of Object.keys(GOALS)) {
       const b = el("button", g === ctx.goal ? "on" : null, labels[g]);
       b.type = "button";
+      b.dataset.goal = g;
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", String(g === ctx.goal));
       b.addEventListener("click", () => { ctx.goal = g; saveState(); draw(); });
@@ -197,7 +210,7 @@ function results(A) {
       el("div", "pp-meta", [
         status,
         mine.seed > 7 ? (gap > 0 ? `${gap === 1 ? "1 game" : `${gap} games`} behind the ${teamName(seventh.team)} for the last spot` : `tied with the ${teamName(seventh.team)} for the last spot, losing the tiebreaker`) : null,
-        ...Object.keys(GOALS).filter((g) => g !== goal).map((g) => `${{ playoffs: "Playoffs", division: "Division", top: "#1 seed" }[g]}: ${pctText(A.odds[g])}`),
+        ...Object.keys(GOALS).filter((g) => g !== goal).map((g) => `${{ playoffs: "Playoffs", division: "Division", top: "#1 seed" }[g]}: ${A.odds[g] <= 0 ? "out of reach" : pctText(A.odds[g])}`),
       ].filter(Boolean).join(" · "))));
 
   const out = [hero];

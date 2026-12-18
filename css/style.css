@@ -819,3 +819,4 @@ body.viewing-shared { padding-bottom: 7rem; }
   .pp-seeds tr.me td { background: #3a3317; }
 }
 .pp-root li[hidden] { display: none; }
+.pp-seg[hidden], .pp-seg button[hidden] { display: none; }
