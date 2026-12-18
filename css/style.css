@@ -778,7 +778,10 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pp-path.in { border-color: #2e8b57; }
 .pp-path.maybe { border-color: #d9a400; }
 .pp-path.out { border-color: #c0392b; }
-.pp-hd { display: flex; justify-content: space-between; gap: 0.5rem; font-weight: 800; font-size: 0.92rem; }
+.pp-hd { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.92rem; list-style: none; cursor: pointer; }
+.pp-hd::-webkit-details-marker { display: none; }
+.pp-hd-t::before { content: "▾"; display: inline-block; width: 1em; margin-right: 0.15em; line-height: 1; text-align: center; vertical-align: 0.05em; color: var(--muted); transition: transform 0.15s; }
+.pp-path:not([open]) .pp-hd-t::before { transform: rotate(-90deg); }
 .pp-badge { font-size: 0.75rem; font-weight: 800; padding: 0.1rem 0.5rem; border-radius: 999px; color: #fff; white-space: nowrap; align-self: center; }
 .b-in { background: #2e8b57; }
 .b-maybe { background: #b07f00; }
