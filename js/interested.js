@@ -11,6 +11,7 @@ import { paintTeam } from "./colors.js";
 import { listTools, listText } from "./backup.js";
 import { sectionSummary } from "./section.js";
 import { sharedView } from "./shared.js";
+import { signInNote } from "./account.js";
 
 const KEY = "nfl-schedule:interested";
 const OPEN = "nfl-schedule:interested-open";
@@ -46,13 +47,15 @@ export function loadOwnInterested() {
 
 export function saveOwnInterested(list) {
   try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* private mode */ }
-  document.dispatchEvent(new CustomEvent("lists-saved")); // account.js syncs it when signed in
+  document.dispatchEvent(new CustomEvent("lists-saved", { detail: { kind: "plan" } })); // account.js syncs it when signed in
 }
 
 export const isInterested = (g) => loadInterested().some((e) => e.id === g.id);
 
 /** Star or unstar a game. Returns true when it is now starred. */
 export function toggleInterested(g) {
+  // A shared view's Game Plan can't be changed: say so (js/app.js) and keep the star as it was.
+  if (sharedView()) { document.dispatchEvent(new CustomEvent("shared-locked")); return isInterested(g); }
   const list = loadInterested();
   const on = !list.some((e) => e.id === g.id);
   saveInterested(on ? [...list, { id: g.id, season: g.season ?? Number(g.id.slice(0, 4)), home: g.home, away: g.away }] : list.filter((e) => e.id !== g.id));
@@ -61,6 +64,7 @@ export function toggleInterested(g) {
 }
 
 function removeEntry(id) {
+  if (sharedView()) { document.dispatchEvent(new CustomEvent("shared-locked")); return; }
   saveInterested(loadInterested().filter((e) => e.id !== id));
   document.dispatchEvent(new CustomEvent("interested-change"));
 }
@@ -256,6 +260,7 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
     requestAnimationFrame(() => box.closest(".stadiums")?.querySelector(".st-map")?.scrollIntoView({ block: "start", behavior: "smooth" }));
   });
 
+  if (games.length) box.append(signInNote() ?? "");
   if (!games.length) {
     box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
     box.append(toolbar(league, [], homeKey));

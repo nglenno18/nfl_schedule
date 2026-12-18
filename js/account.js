@@ -19,6 +19,7 @@
 //  - Signing out keeps the lists in this browser; they just stop syncing.
 
 import { firebaseConfig } from "./firebase-config.js";
+import { sharedView } from "./shared.js";
 // Always your own lists (the *Own* loaders), even while a shared view is open.
 import { loadOwnVisits as loadVisits, saveOwnVisits as saveVisits } from "./visits.js";
 import { loadOwnInterested as loadInterested, saveOwnInterested as saveInterested } from "./interested.js";
@@ -225,6 +226,77 @@ function alertNote(text) {
   alertNote.t = setTimeout(() => { note.hidden = true; }, 6000);
 }
 
+// ---- asking a signed-out visitor to sign in -----------------------------------
+
+const TIP_SEEN = "nfl-schedule:signin-tip-seen";
+
+/** Sign-in is on offer: the Firebase code loaded, nobody is signed in, and the lists on show are your own. */
+const offerSignIn = () => !!fb && !user && !sharedView();
+
+function signInButton(label, cls) {
+  const b = el("button", cls, googleMark(), label);
+  b.type = "button";
+  b.addEventListener("click", signIn);
+  return b;
+}
+
+/**
+ * The note at the top of Game Plan and My Visits while signed out: the lists
+ * live in this browser only. Null when signed in (or sign-in isn't available).
+ */
+export function signInNote() {
+  if (!offerSignIn()) return null;
+  // "Saved on this browser only" opens a short explanation of what that means.
+  const why = el("p", "signin-why",
+    "Your Game Plan and visits are kept in this browser's own storage. They won't show up in another browser, on another device, or in a private window, and clearing this browser's data erases them. Signing in with Google saves them to your account, so they're on every device where you sign in.");
+  why.id = `signin-why-${++signInNote.n}`;
+  why.hidden = true;
+  const toggle = el("button", "signin-why-toggle", "Saved on this browser only", el("span", "signin-why-i", "ⓘ"));
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", why.id);
+  toggle.addEventListener("click", () => {
+    why.hidden = !why.hidden;
+    toggle.setAttribute("aria-expanded", String(!why.hidden));
+  });
+  return el("div", "signin-note",
+    el("p", null, toggle, " Sign in to keep your Game Plan and visits on every device."),
+    why,
+    signInButton("Sign in with Google", "signin-note-btn"));
+}
+
+signInNote.n = 0;
+
+let toast = null;
+
+function hideToast() {
+  toast?.remove();
+  toast = null;
+}
+
+/** Once per browser, right after the first game or visit saved while signed out. */
+function maybeToast(e) {
+  if (!offerSignIn()) return;
+  try { if (localStorage.getItem(TIP_SEEN)) return; } catch { return; }
+  const lists = localLists();
+  if (!lists.plan.length && !Object.keys(lists.visits).length) return; // only removals so far
+  try { localStorage.setItem(TIP_SEEN, "1"); } catch { /* private mode */ }
+  hideToast();
+  const head = e.detail?.kind === "visits" ? "⚑ Visit saved" : "★ Saved to your Game Plan";
+  const close = el("button", "signin-toast-x", "×");
+  close.type = "button";
+  close.setAttribute("aria-label", "Dismiss");
+  close.addEventListener("click", hideToast);
+  const btn = signInButton("Sign in", "signin-toast-btn");
+  btn.addEventListener("click", hideToast);
+  toast = el("div", "signin-toast",
+    el("p", null, el("b", null, head), "Saved on this browser only. Sign in to keep it on every device."),
+    btn, close);
+  toast.setAttribute("role", "status");
+  document.body.append(toast);
+  setTimeout(hideToast, 12000);
+}
+
 /** The signed-in person's first name, for a share link, or "" when signed out. */
 export function firstName() {
   return (user?.displayName ?? "").trim().split(/\s+/)[0] ?? "";
@@ -239,6 +311,7 @@ export async function initAccount(container) {
     if (menu && !menu.hidden && !box.contains(e.target)) { menu.hidden = true; draw(); }
   });
   document.addEventListener("lists-saved", schedulePush);
+  document.addEventListener("lists-saved", maybeToast);
   addEventListener("online", () => { if (user && status === "offline") push(); });
   try {
     const [app, auth, store] = await Promise.all([
@@ -260,7 +333,10 @@ export async function initAccount(container) {
     user = u;
     if (u && u.uid !== was) { stopSync(); startSync(); }
     if (!u) { stopSync(); status = ""; }
+    if (u) hideToast();
     draw();
+    // Game Plan and My Visits show or drop their sign-in note.
+    document.dispatchEvent(new CustomEvent("account-change"));
   });
   draw();
 }
