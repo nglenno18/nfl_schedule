@@ -18,6 +18,7 @@ A free, static website that shows the NFL schedule for any team, division, confe
 - **My visits**: log the days you went to each stadium. Visits are saved in this browser only (localStorage), get a green ring on the map, and show the game played that day when the data has it.
 - **Share link**: "Copy share link" (in Game Plan and My Visits) makes a link to send a friend. Opening it shows the sender's Game Plan and visits with a bar pinned to the bottom ("You're looking at Nolan's Game Plan..."): nothing in the opener's own lists or signed-in account changes unless they tap "Add to my Game Plan" (games only; visits are the sender's own). "Back to my lists" closes it. The sender's first name comes from their Google sign-in. Old backup links (`?b=`) open the same way, with "Add all to my lists" instead.
 - **Google sign-in** (optional, free): sign in to keep Game Plan and My Visits in sync on every device. Off until `js/firebase-config.js` is filled in; setup in [docs/sign-in.md](docs/sign-in.md).
+- **Playoff Picture** (while a season is being played): pick a team and a goal (make the playoffs, win the division, #1 seed). It shows the odds, the seed if the season ended today, and what the team needs, grouped by how its own last games go ("Win out: in if the Rams lose at least once..."). A Root for list ranks every other game by how much it moves the odds; tap a team to pick it to win and everything recalculates (picks are kept for the browser tab). The numbers come from playing out the rest of the season 5,000 times per own-record path, every game a coin flip, seeded with the NFL's tiebreakers down to strength of schedule. Engine in `js/playoffs.js`, checked by `node scripts/test-playoffs.mjs` against the real 2023-2025 seeds.
 - **Why they play**: every game has a short explanation from the scheduling formula. Tap "Why they play" on a game, or tick "Show why teams play" to open them all.
 
 ## Run it locally
@@ -52,6 +53,8 @@ js/timeline.js        timeline grid: teams x weeks (or x game type for projected
 data/teams.json       32 teams, divisions, conferences
 data/stadium-facts.json  facts and future plans per stadium, with sources
 js/facts.js           stadium fact cards
+js/playoffs.js        Playoff Picture engine: standings, tiebreakers, simulations
+js/playoff-view.js    Playoff Picture section
 js/backup.js          share links, Copy list
 js/shared.js          the shared view (someone else's lists, in memory only)
 js/account.js         Google sign-in and syncing the lists (Firebase, free plan)
