@@ -481,14 +481,14 @@ async function apply(next) {
     $("#schedule").prepend(stick);
   }
   document.title = `${titleFor(state)} · Stadium Season`;
-  await Promise.all([showInterested(), showPlayoffs(focus)]);
+  await Promise.all([showInterested(), showPlayoffs()]);
 }
 
-/** "Playoff Picture": only while a season is being played. */
-async function showPlayoffs(focus) {
+/** "Playoff Picture": one section per picked team (up to 4), in the second half of a season. */
+async function showPlayoffs() {
   const entry = seasonIndex.find((e) => e.status === "in_progress");
   const season = entry ? await loadSeason(entry).catch(() => null) : null;
-  renderPlayoffs($("#playoffs"), league, season, focus);
+  renderPlayoffs($("#playoffs"), league, season, [...state.teams]);
 }
 
 /** "Game Plan": the starred games, from whichever seasons hold them. */
