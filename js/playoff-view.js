@@ -6,7 +6,6 @@ import { prepare, analyze, tree, verdict, today, gameSwing, GOALS } from "./play
 import { sectionSummary } from "./section.js";
 import { luminance } from "./colors.js";
 
-const TEAM_KEY = "nfl-schedule:pp-team";
 const GOAL_KEY = "nfl-schedule:pp-goal";
 const OPEN_KEY = "nfl-schedule:pp-open";
 const PICKS_KEY = "nfl-schedule:pp-picks";
@@ -42,38 +41,51 @@ const pctText = (p) => {
 const ord = (n) => `${n}${["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
 const rec = (w, l, t) => `${w}–${l}${t ? `–${t}` : ""}`;
 
-let ctx = null; // { root, league, season, P, team, goal, picks: Map gameId -> winner id, cache }
+const MAX_TEAMS = 4; // a whole division
+
+let ctx = null; // the team being drawn: { root, league, season, P, team, goal, picks, cache, token }
+let ctxs = []; // one per team shown
+let shared = null; // { league, season, P, picks: Map gameId -> winner id, cache } for all of them
 
 /**
- * Draw (or refresh) the Playoff Picture section into `root`.
- * season: the in-progress season file, or null to hide the section.
- * focus: the one team picked in the main team picker, if any.
+ * Draw (or refresh) the Playoff Picture into `root`: one collapsible section
+ * per picked team, for 1 to 4 teams, from the halfway point of a season still
+ * being played. season: the in-progress season file, or null to hide it.
  */
-export function renderPlayoffs(root, league, season, focus) {
-  if (!season || !season.games.some((g) => !g.result && typeof g.home === "string" && (!g.type || g.type === "REG"))) {
+export function renderPlayoffs(root, league, season, teams) {
+  const reg = season ? season.games.filter((g) => (!g.type || g.type === "REG") && typeof g.home === "string") : [];
+  const played = reg.filter((g) => g.result).length;
+  if (!teams.length || teams.length > MAX_TEAMS || !reg.length || played === reg.length || played < reg.length / 2) {
     root.replaceChildren();
-    ctx = null;
+    ctxs = [];
     return;
   }
-  const fresh = !ctx || ctx.season !== season;
-  if (fresh) {
+  if (!shared || shared.season !== season) {
     let picks = new Map();
     try { picks = new Map(JSON.parse(store.sget(PICKS_KEY, "[]"))); } catch { /* ignore */ }
     const P = prepare(league, season);
     // Drop picks for games that have since been played.
     for (const id of picks.keys()) if (!P.remaining.some((g) => g.id === id)) picks.delete(id);
-    ctx = { root, league, season, P, team: store.get(TEAM_KEY), goal: store.get(GOAL_KEY, "playoffs"), picks, cache: new Map() };
+    shared = { league, season, P, picks, cache: new Map() };
   }
-  ctx.root = root;
-  // Picking one team in the main picker shows that team here too.
-  if (focus && focus !== ctx.lastFocus) ctx.team = focus;
-  ctx.lastFocus = focus;
-  if (!GOALS[ctx.goal]) ctx.goal = "playoffs";
-  draw();
+  let goal = store.get(GOAL_KEY, "playoffs");
+  if (!GOALS[goal]) goal = "playoffs";
+  ctxs = teams.map((team) => {
+    const slot = el("div", "pp-slot");
+    const c = { ...shared, team, goal, root: slot, token: 0 };
+    // Whatever is tapped inside a team's section works on that team.
+    for (const type of ["click", "change", "toggle"]) slot.addEventListener(type, () => { ctx = c; }, true);
+    return c;
+  });
+  root.replaceChildren(...ctxs.map((c) => c.root));
+  drawAll();
+}
+
+function drawAll() {
+  for (const c of ctxs) { ctx = c; draw(); }
 }
 
 function saveState() {
-  if (ctx.team) store.set(TEAM_KEY, ctx.team);
   store.set(GOAL_KEY, ctx.goal);
   store.sset(PICKS_KEY, JSON.stringify([...ctx.picks]));
 }
@@ -98,19 +110,19 @@ async function analysis() {
 function teamName(id) { return ctx.league.teamById.get(id).name; }
 function divName(id) { return ctx.league.divisionById.get(ctx.league.teamById.get(id).division).name; }
 
-let drawToken = 0;
 function draw() {
   const { root, league } = ctx;
-  const token = ++drawToken;
+  const token = ++ctx.token;
+  const openKey = `${OPEN_KEY}:${ctx.team}`;
   const box = el("details", "sec sec-playoffs");
-  box.open = store.sget(OPEN_KEY) === "1";
+  box.open = store.sget(openKey) === "1";
   const t = ctx.team ? league.teamById.get(ctx.team) : null;
   const left = t ? ctx.P.remaining.filter((g) => g.home === t.id || g.away === t.id).length : 0;
   const sub = el("span", "pp-sub", t ? `${t.name}: ${left} game${left === 1 ? "" : "s"} left · what they need to get in` : "Pick a team to see everything it needs to make the playoffs");
   box.append(sectionSummary("🏆", "Playoff Picture", "", sub));
   paint(box, t);
   box.addEventListener("toggle", () => {
-    store.sset(OPEN_KEY, box.open ? "1" : "0");
+    store.sset(openKey, box.open ? "1" : "0");
     if (box.open && !box.dataset.filled) fill(box, token);
   });
   root.replaceChildren(box);
@@ -127,6 +139,7 @@ function paint(box, t) {
 }
 
 async function fill(box, token) {
+  const c = ctx;
   box.dataset.filled = "1";
   const body = el("div", "pp-body");
   box.append(body);
@@ -138,33 +151,14 @@ async function fill(box, token) {
   const wait = el("p", "pp-wait muted", "Playing out the rest of the season thousands of times…");
   body.append(wait);
   const A = await analysis();
-  if (token !== drawToken) return;
+  ctx = c; // another team's section may have drawn meanwhile
+  if (token !== c.token) return;
   wait.remove();
   body.append(...results(A));
 }
 
 function controls() {
-  const { league } = ctx;
   const wrap = el("div", "pp-top");
-  const sel = el("select", "pp-team");
-  sel.setAttribute("aria-label", "Team");
-  if (!ctx.team) sel.append(Object.assign(el("option", null, "Pick a team…"), { value: "", selected: true, disabled: true }));
-  const S = today(ctx.P, "AFC").concat(today(ctx.P, "NFC"));
-  const recOf = new Map(S.map((r) => [r.team, rec(r.w, r.l, r.t)]));
-  for (const conf of league.conferences) {
-    const og = el("optgroup");
-    og.label = conf.id;
-    for (const d of league.divisions.filter((x) => x.conference === conf.id)) {
-      for (const id of d.teams) {
-        const tm = league.teamById.get(id);
-        og.append(Object.assign(el("option", null, `${tm.location} ${tm.name} (${recOf.get(id)})`), { value: id, selected: id === ctx.team }));
-      }
-    }
-    sel.append(og);
-  }
-  sel.addEventListener("change", () => { ctx.team = sel.value; saveState(); draw(); });
-  wrap.append(sel);
-
   if (ctx.team) {
     const seg = el("div", "pp-seg");
     seg.setAttribute("role", "radiogroup");
@@ -395,7 +389,7 @@ function rowFor({ g, s, d }) {
     const b = el("button", null, id);
     b.type = "button";
     b.title = `Pick the ${teamName(id)} to win`;
-    b.addEventListener("click", () => { ctx.picks.set(g.id, id); saveState(); draw(); });
+    b.addEventListener("click", () => { ctx.picks.set(g.id, id); saveState(); drawAll(); });
     pick.append(b);
   }
   return el("li", null, el("span", "pp-wk", g.week ? `WK ${g.week}` : ""), what, pick);
@@ -411,12 +405,12 @@ function picksBar() {
     const b = el("button", "pp-chip", `${teamName(win)} beat ${teamName(lose)}${g.week ? ` wk ${g.week}` : ""} ✕`);
     b.type = "button";
     b.title = "Remove this pick";
-    b.addEventListener("click", () => { ctx.picks.delete(gid); saveState(); draw(); });
+    b.addEventListener("click", () => { ctx.picks.delete(gid); saveState(); drawAll(); });
     bar.append(b);
   }
   const clear = el("button", "pp-clear", "Clear");
   clear.type = "button";
-  clear.addEventListener("click", () => { ctx.picks.clear(); saveState(); draw(); });
+  clear.addEventListener("click", () => { ctx.picks.clear(); saveState(); drawAll(); });
   bar.append(clear);
   return bar;
 }
