@@ -246,10 +246,26 @@ function signInButton(label, cls) {
  */
 export function signInNote() {
   if (!offerSignIn()) return null;
+  // "Saved on this browser only" opens a short explanation of what that means.
+  const why = el("p", "signin-why",
+    "Your Game Plan and visits are kept in this browser's own storage. They won't show up in another browser, on another device, or in a private window, and clearing this browser's data erases them. Signing in with Google saves them to your account, so they're on every device where you sign in.");
+  why.id = `signin-why-${++signInNote.n}`;
+  why.hidden = true;
+  const toggle = el("button", "signin-why-toggle", "Saved on this browser only", el("span", "signin-why-i", "ⓘ"));
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", why.id);
+  toggle.addEventListener("click", () => {
+    why.hidden = !why.hidden;
+    toggle.setAttribute("aria-expanded", String(!why.hidden));
+  });
   return el("div", "signin-note",
-    el("p", null, el("b", null, "Saved on this device only."), " Sign in to keep your Game Plan and visits on every device."),
+    el("p", null, toggle, " Sign in to keep your Game Plan and visits on every device."),
+    why,
     signInButton("Sign in with Google", "signin-note-btn"));
 }
+
+signInNote.n = 0;
 
 let toast = null;
 
@@ -274,7 +290,7 @@ function maybeToast(e) {
   const btn = signInButton("Sign in", "signin-toast-btn");
   btn.addEventListener("click", hideToast);
   toast = el("div", "signin-toast",
-    el("p", null, el("b", null, head), "Saved on this device only. Sign in to keep it on every device."),
+    el("p", null, el("b", null, head), "Saved on this browser only. Sign in to keep it on every device."),
     btn, close);
   toast.setAttribute("role", "status");
   document.body.append(toast);
