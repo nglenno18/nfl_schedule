@@ -8,6 +8,7 @@ import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile } from "./timeline.js";
 import { renderStadiumPanel, stadiumOf } from "./stadiums.js";
 import { starButton } from "./interested.js";
+import { rotationLink } from "./rotation.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -244,8 +245,7 @@ export function renderSchedule(root, summary, league, view) {
     if (view.focus) head.append(divisionsPlayed(league, season, view.focus));
     else if (oneDiv) head.append(divisionsPlayed(league, season, [...view.teamIds][0], oneDiv.name));
     const myDiv = view.focus ? league.divisions.find((d) => d.teams.includes(view.focus)) : oneDiv;
-    const pairs = divisionPairings(league, season, myDiv?.id);
-    if (pairs) (head.querySelector(".divs-wrap") ?? head).append(pairs);
+    head.append(rotationLink(league, season.season, myDiv?.id));
     const next = isAnnounced(season.status) ? upNextWeek(season, games) : null;
     if (next && next > 1 && view.mode !== "timeline") {
       const a = el("a", "jump", `Jump to week ${next} (up next)`);
@@ -356,56 +356,6 @@ function divsList(league, who, groups, nameOf) {
     }
   }
   return el("div", "divs-wrap", el("p", "divs-cap", `Who the ${who} play`), el("div", "divs-row", dl, mini));
-}
-
-/**
- * Every division pairing in a season, folded behind one line: which divisions
- * meet in the conference rotation, the cross-conference rotation and the 17th
- * game. Read from the season's own games, so it matches what's scheduled.
- */
-function divisionPairings(league, season, mine) {
-  const divOf = (side) => (typeof side === "string"
-    ? league.divisions.find((d) => d.teams.includes(side))
-    : league.divisionById.get(side?.division)) ?? null;
-  const kinds = {
-    conference_rotation: { title: "In conference", note: "Each team plays all 4 teams of the paired division. Pairs repeat every 3 years.", pairs: new Map() },
-    interconference_rotation: { title: "Cross conference", note: "Each team plays all 4 teams of an AFC–NFC pair. Pairs repeat every 4 years.", pairs: new Map() },
-    interconference_17th: { title: "17th game", note: "One game against the team that finished in the same place last season.", pairs: new Map() },
-  };
-  for (const g of season.games) {
-    const k = kinds[g.matchup];
-    if (!k || (g.type && g.type !== "REG")) continue;
-    const a = divOf(g.away), h = divOf(g.home);
-    if (!a || !h) continue;
-    const key = [a.id, h.id].sort().join();
-    if (!k.pairs.has(key)) k.pairs.set(key, { away: a, home: h });
-  }
-  if (!Object.values(kinds).some((k) => k.pairs.size)) return null;
-
-  const order = (d) => league.divisions.indexOf(d);
-  const chip = (d) => {
-    const [conf, part] = d.name.split(" ");
-    return el("span", `dv dv-${part[0]}`, el("span", "dv-c", conf), ` ${part}`);
-  };
-  const host = [...kinds.interconference_17th.pairs.values()][0]?.home.conference;
-  const box = el("details", "pairings");
-  box.append(el("summary", null, `All division pairings in ${season.season}`));
-  for (const k of Object.values(kinds)) {
-    if (!k.pairs.size) continue;
-    const is17 = k === kinds.interconference_17th;
-    const list = el("div", "pr-list");
-    const rows = [...k.pairs.values()].map((p) => {
-      // Rotations list the earlier division first; the 17th game reads "away at home".
-      const [x, y] = is17 ? [p.away, p.home] : [p.away, p.home].sort((m, n) => order(m) - order(n));
-      return { x, y };
-    }).sort((m, n) => order(is17 ? m.y : m.x) - order(is17 ? n.y : n.x));
-    for (const { x, y } of rows) {
-      list.append(el("div", `pr${x.id === mine || y.id === mine ? " me" : ""}`, chip(x), el("span", "pr-v", is17 ? "at" : "and"), chip(y)));
-    }
-    const note = is17 && host ? `${k.note} The ${host} hosts in ${season.season}.` : k.note;
-    box.append(el("div", "pr-group", el("h4", null, k.title), el("p", "muted", note), list));
-  }
-  return box;
 }
 
 function record(games, focus) {
