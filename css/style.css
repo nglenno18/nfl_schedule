@@ -1034,4 +1034,3 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pl-bg > div.beat { background: color-mix(in srgb, #c0392b 16%, transparent); border-radius: 5px; }
 .pl-row.beat { border-color: #c0392b; border-style: dashed; background: color-mix(in srgb, #c0392b 6%, var(--card)); }
 .pl-row.beat .pl-note { color: #c0392b; font-weight: 700; }
-.pl-fav { color: #e0a800; }

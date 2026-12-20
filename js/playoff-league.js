@@ -8,7 +8,6 @@ import { prepare, today, leagueOdds } from "./playoffs.js";
 import { renderPlayoffs, breakdownReady, pctText } from "./playoff-view.js";
 import { paintTeam } from "./colors.js";
 import { loadSeason } from "./data.js";
-import { isFavorite } from "./favorites.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -58,7 +57,7 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
     paintTeam(ab, t);
     const b = el("button", `pl-row${mine.has(t.id) && !final ? " me" : ""}`,
       el("span", "pl-sn", String(r.seed)), ab,
-      el("span", "pl-name", el("b", null, t.name, isFavorite(t.id) ? el("span", "pl-fav", " ★") : null), el("span", "pl-note muted", note)),
+      el("span", "pl-name", el("b", null, t.name), el("span", "pl-note muted", note)),
       el("span", "pl-rec", rec(r.w, r.l, r.t)),
       final ? finishBadge(t.id, r.seed, post) : oddsBadge(odds?.get(t.id)));
     if (final) { b.dataset.team = t.id; return b; }
