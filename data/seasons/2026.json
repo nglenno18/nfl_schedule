@@ -3493,7 +3493,12 @@
       "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T12:00:00-06:00"
+      "kickoff": "2026-12-20T12:00:00-06:00",
+      "result": {
+        "home": 20,
+        "away": 14,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-JAX-HOU",
@@ -3504,7 +3509,12 @@
       "explanation": "Division game: AFC South rivals play each other twice every season, once at each stadium.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T12:00:00-06:00"
+      "kickoff": "2026-12-20T12:00:00-06:00",
+      "result": {
+        "home": 10,
+        "away": 16,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-MIA-GB",
@@ -3515,7 +3525,12 @@
       "explanation": "Cross-conference rotation: every NFC North team plays every AFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T12:00:00-06:00"
+      "kickoff": "2026-12-20T12:00:00-06:00",
+      "result": {
+        "home": 28,
+        "away": 7,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-ATL-WAS",
@@ -3526,7 +3541,12 @@
       "explanation": "Standings game: NFC South and NFC East teams that finished in the same place the season before: both finished 3rd in 2025.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T13:00:00-05:00"
+      "kickoff": "2026-12-20T13:00:00-05:00",
+      "result": {
+        "home": 21,
+        "away": 22,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-BAL-PIT",
@@ -3537,7 +3557,12 @@
       "explanation": "Division game: AFC North rivals play each other twice every season, once at each stadium.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T13:00:00-05:00"
+      "kickoff": "2026-12-20T13:00:00-05:00",
+      "result": {
+        "home": 13,
+        "away": 13,
+        "overtime": true
+      }
     },
     {
       "id": "2026-REG-CIN-CAR",
@@ -3548,7 +3573,12 @@
       "explanation": "Cross-conference rotation: every NFC South team plays every AFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T13:00:00-05:00"
+      "kickoff": "2026-12-20T13:00:00-05:00",
+      "result": {
+        "home": 45,
+        "away": 20,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-CLE-NYG",
@@ -3559,7 +3589,12 @@
       "explanation": "17th game: AFC North and NFC East teams that finished in the same place the season before: both finished 4th in 2025. Through 2028, the AFC hosts the 17th game in odd years and the NFC in even years.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T13:00:00-05:00"
+      "kickoff": "2026-12-20T13:00:00-05:00",
+      "result": {
+        "home": 21,
+        "away": 13,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-NO-TB",
@@ -3570,7 +3605,12 @@
       "explanation": "Division game: NFC South rivals play each other twice every season, once at each stadium.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T13:00:00-05:00"
+      "kickoff": "2026-12-20T13:00:00-05:00",
+      "result": {
+        "home": 20,
+        "away": 32,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-DAL-LAR",
