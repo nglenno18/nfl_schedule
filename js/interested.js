@@ -1,4 +1,4 @@
-// "Game Plan": games you might travel to, marked with a star on any game
+// "Game Plan": games you might travel to, marked with a ticket on any game
 // card and shown on a calendar under "Game Plan", below My visits.
 // Kept in this browser (localStorage), like My visits.
 //
@@ -9,7 +9,7 @@
 import { isDecided, sideLabel } from "./data.js";
 import { paintTeam } from "./colors.js";
 import { listTools, listText } from "./backup.js";
-import { sectionSummary } from "./section.js";
+import { sectionSummary, ticketIcon } from "./section.js";
 import { sharedView } from "./shared.js";
 import { signInNote } from "./account.js";
 
@@ -110,14 +110,14 @@ function stamp(g) {
   return Infinity; // no date yet: after the dated games of its season
 }
 
-/** The star button that goes on a game card. */
+/** The Game Plan button that goes on a game card (class "star" from when it was a star). */
 export function starButton(g) {
   const b = el("button", "star");
   b.type = "button";
   const paint = (on) => {
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.textContent = on ? "★ In Game Plan" : "☆ Add to Game Plan";
+    b.replaceChildren(ticketIcon(), on ? " In Game Plan" : " Add to Game Plan");
   };
   paint(isInterested(g));
   b.addEventListener("click", (e) => {
@@ -249,7 +249,7 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   const box = el("details", "int-box sec sec-plan");
   box.open = sessionStorage.getItem(OPEN) === "1";
   box.addEventListener("toggle", () => sessionStorage.setItem(OPEN, box.open ? "1" : "0"));
-  box.append(sectionSummary("★", "Game Plan", games.length
+  box.append(sectionSummary(ticketIcon(), "Game Plan", games.length
     ? `${games.length} game${games.length === 1 ? "" : "s"} · Add more from the Timeline`
     : "Add a game to your Game Plan from the Timeline"));
   // Opening it folds up what sits between the map and the plan, then brings
@@ -262,7 +262,7 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
 
   if (games.length) box.append(signInNote() ?? "");
   if (!games.length) {
-    box.append(el("p", "muted", "Tap any game, then ☆ Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
+    box.append(el("p", "muted", "Tap any game, then Add to Game Plan, to keep it here. Projected games work too: they keep their place once the NFL sets the date."));
     box.append(toolbar(league, [], homeKey));
     return box;
   }
@@ -274,7 +274,7 @@ export function renderInterested(league, games, { today, visits = {}, homeKey, f
   const keys = new Set(items.map((it) => it.place?.key).filter(Boolean));
   const fresh = [...keys].filter((k) => !been(k)).length;
   const stats = el("div", "int-stats",
-    el("span", "int-stat", `★ ${games.length} game${games.length === 1 ? "" : "s"}`),
+    el("span", "int-stat", ticketIcon(), ` ${games.length} game${games.length === 1 ? "" : "s"}`),
     el("span", "int-stat", `${keys.size} stadium${keys.size === 1 ? "" : "s"}`));
   if (fresh) stats.append(el("span", "int-stat new", `${fresh} new to you`));
   box.append(stats);
