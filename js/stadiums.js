@@ -155,7 +155,7 @@ function svg(tag, attrs, ...children) {
  *          lastSeason, onToggle(key), onClear() }
  */
 export function renderStadiumPanel(league, opts) {
-  const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {},
+  const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {}, findVisitGames = null,
     vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null, teamPicked = true, onModeSwitch = null } = opts;
   const filtering = at.size > 0 || vs.size > 0;
   const box = el("details", "stadiums");
@@ -274,7 +274,7 @@ export function renderStadiumPanel(league, opts) {
 
   // "Game Plan" (js/interested.js) fills this once its seasons are loaded.
   box.append(Object.assign(el("div", "st-trips-slot"), { id: "trip-slot" }));
-  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange, facts));
+  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange, facts, findVisitGames));
 
   // Collapsible list: the same choices as the map, with the next game there.
   const listBox = el("details", "st-listbox sec sec-list");
@@ -523,7 +523,7 @@ function gameText(league, g) {
 }
 
 /** "My visits": add the days you went, see them per stadium. */
-function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = null) {
+function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = null, findVisitGames = null) {
   const byKey = new Map(rows.map((r) => [r.key, r]));
   const keys = Object.keys(visits).filter((k) => byKey.has(k) && visits[k].length);
   const box = el("details", "st-visits sec sec-visits");
@@ -532,8 +532,11 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
   box.append(sectionSummary("⚑", "My Visits", `${keys.length} of ${rows.length} stadiums`));
   if (keys.length) box.append(signInNote() ?? "");
 
-  // Add a visit: a button first; the stadium and day fields show only after
-  // it is tapped, and start empty so nothing is picked for you.
+  // Add a visit: a button first; the fields show only after it is tapped, and
+  // start empty so nothing is picked for you. Pick a stadium or a team, and the
+  // day you went. A stadium with a game that day, or with no game near it,
+  // saves right away. Otherwise the game closest to that day is shown to
+  // confirm: a team needs one, a stadium offers it in place of the day typed.
   const adding = el("div", "st-visit-add");
   const open = el("button", "pchip ghost st-visit-open", "+ Add a visit");
   open.type = "button";
@@ -542,41 +545,97 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
   form.hidden = true;
   const pick = el("select");
   pick.required = true;
-  pick.setAttribute("aria-label", "Stadium you visited");
-  pick.append(Object.assign(document.createElement("option"), { value: "", textContent: "Choose a stadium…", disabled: true, selected: true }));
+  pick.append(Object.assign(document.createElement("option"), { value: "", textContent: "Choose a stadium or team…", disabled: true, selected: true }));
+  const stGroup = Object.assign(document.createElement("optgroup"), { label: "Stadiums" });
   for (const r of [...rows].sort((a, b) => a.name.localeCompare(b.name))) {
-    pick.append(Object.assign(document.createElement("option"), { value: r.key, textContent: `${r.name} (${r.hosts.join("/")})` }));
+    stGroup.append(Object.assign(document.createElement("option"), { value: `s:${r.key}`, textContent: `${r.name} (${r.hosts.join("/")})` }));
   }
+  const tmGroup = Object.assign(document.createElement("optgroup"), { label: "Teams (the game you saw)" });
+  for (const t of [...league.teams].sort((a, b) => `${a.location} ${a.name}`.localeCompare(`${b.location} ${b.name}`))) {
+    tmGroup.append(Object.assign(document.createElement("option"), { value: `t:${t.id}`, textContent: `${t.location} ${t.name}` }));
+  }
+  pick.append(stGroup, tmGroup);
   const day = Object.assign(document.createElement("input"), { type: "date", required: true });
-  day.setAttribute("aria-label", "Day you visited");
   const add = el("button", "pchip on", "Add visit");
   add.type = "submit";
   const cancel = el("button", "pchip", "Cancel");
   cancel.type = "button";
-  const show = (on) => {
-    form.hidden = !on;
-    open.hidden = on;
-    open.setAttribute("aria-expanded", String(on));
-    if (on) pick.focus();
-    else { form.reset(); open.focus(); }
-  };
-  open.addEventListener("click", () => show(true));
-  cancel.addEventListener("click", () => show(false));
-  const label = (text, field) => {
-    const id = `st-visit-${text.split(" ")[0].toLowerCase()}`;
+  const label = (text, field, id) => {
     field.id = id;
     const l = el("label", "st-visit-label", text);
     l.htmlFor = id;
     return l;
   };
-  form.append(el("div", "st-visit-form-title", "Add a visit"),
-    label("Stadium", pick), pick, label("Day you went", day), day,
+  const note = el("p", "st-visit-note muted");
+  note.setAttribute("role", "status");
+  const fields = el("div", "st-visit-fields",
+    label("Stadium or team", pick, "st-visit-pick"), pick,
+    label("Day you went", day, "st-visit-day"), day, note,
     el("div", "st-visit-form-btns", add, cancel));
-  form.addEventListener("submit", (e) => {
+  const confirm = el("div", "st-visit-confirm");
+  confirm.hidden = true;
+  const show = (on) => {
+    form.hidden = !on;
+    open.hidden = on;
+    open.setAttribute("aria-expanded", String(on));
+    if (on) pick.focus();
+    else { form.reset(); fields.hidden = false; confirm.hidden = true; note.textContent = ""; open.focus(); }
+  };
+  open.addEventListener("click", () => show(true));
+  cancel.addEventListener("click", () => show(false));
+  form.append(el("div", "st-visit-form-title", "Add a visit"), fields, confirm);
+  const save = (key, date) => { addVisit(key, date); onVisitsChange(); };
+  const keyOf = (g) => g.stadiumKey ?? stadiumMatch(league, g).key;
+  const daysApart = (a, b) => Math.round(Math.abs(Date.parse(a) - Date.parse(b)) / 864e5);
+  /** Ask about one game: yes saves it; the other button does what `other` says. */
+  const ask = (question, g, yesText, other) => {
+    const r = byKey.get(keyOf(g));
+    const yes = el("button", "pchip on", yesText);
+    yes.type = "button";
+    yes.addEventListener("click", () => save(r.key, g.date));
+    const no = el("button", "pchip", other.text);
+    no.type = "button";
+    no.addEventListener("click", other.run);
+    confirm.replaceChildren(
+      el("div", "st-visit-label", question),
+      el("div", "st-visit-game-pick",
+        el("div", "st-visit-when", dayText(g.date)),
+        el("div", "", gameText(league, g)),
+        el("div", "muted", `${r.name} · ${r.city}`)),
+      el("div", "st-visit-form-btns", yes, no));
+    paintTeam(confirm.children[1], league.teamById.get(g.home));
+    fields.hidden = true;
+    confirm.hidden = false;
+    yes.focus();
+  };
+  const back = () => { confirm.hidden = true; fields.hidden = false; pick.focus(); };
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!pick.value || !day.value) return;
-    addVisit(pick.value, day.value);
-    onVisitsChange();
+    const [kind, id] = pick.value.split(":");
+    const date = day.value;
+    note.textContent = "";
+    add.disabled = true;
+    let games = [];
+    try { games = findVisitGames ? await findVisitGames(date) : visitGames; } catch { /* offline: no lookup */ }
+    add.disabled = false;
+    const near = (ok, span) => games
+      .filter((g) => isDecided(g.date) && ok(g) && byKey.has(keyOf(g)) && daysApart(g.date, date) <= span)
+      .sort((a, b) => daysApart(a.date, date) - daysApart(b.date, date))[0];
+    if (kind === "s") {
+      const g = near((g) => keyOf(g) === id, 3);
+      if (!g || g.date === date) return save(id, date);
+      return ask(`No NFL game at ${byKey.get(id).name} that day. Was it this one?`, g, "Yes, that game",
+        { text: `No, keep ${dayText(date)}`, run: () => save(id, date) });
+    }
+    const t = league.teamById.get(id);
+    const g = near((g) => g.home === id || g.away === id, 7);
+    if (!g) {
+      note.textContent = `No ${t.name} game at an NFL stadium within a week of ${dayText(date)}. Check the day, or pick the stadium instead.`;
+      return;
+    }
+    ask(g.date === date ? "Is this the game?" : `Closest ${t.name} game to ${dayText(date)}. Is this it?`, g, "Yes, add it",
+      { text: "No, go back", run: back });
   });
   adding.append(open, form);
   box.append(adding);
