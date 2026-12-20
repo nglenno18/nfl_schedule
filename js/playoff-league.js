@@ -55,7 +55,7 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
     const t = league.teamById.get(r.team);
     const ab = el("span", "pl-ab", t.id);
     paintTeam(ab, t);
-    const b = el("button", `pl-row${mine.has(t.id) ? " me" : ""}`,
+    const b = el("button", `pl-row${mine.has(t.id) && !final ? " me" : ""}`,
       el("span", "pl-sn", String(r.seed)), ab,
       el("span", "pl-name", el("b", null, t.name), el("span", "pl-note muted", note)),
       el("span", "pl-rec", rec(r.w, r.l, r.t)),
@@ -319,10 +319,27 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
     if (id) for (const n of dlg.querySelectorAll(`[data-team="${id}"]`)) n.classList.add(cls);
   };
   let picked = null;
+  // The teams the picked team beat in the playoffs get a lighter mark, and their row says so.
+  const ROUND_WORDS = { WC: "Wild Card", DIV: "Divisional", CON: "title game", SB: "Super Bowl" };
+  function markBeaten(id) {
+    for (const n of dlg.querySelectorAll(".beat")) n.classList.remove("beat");
+    for (const n of dlg.querySelectorAll(".pl-note[data-was]")) { n.textContent = n.dataset.was; delete n.dataset.was; }
+    if (!id || !cur?.final) return;
+    for (const g of cur.season.playoffs ?? []) {
+      if (winner(g) !== id) continue;
+      const l = loser(g);
+      for (const n of dlg.querySelectorAll(`[data-team="${l}"]`)) {
+        n.classList.add("beat");
+        const note = n.querySelector(".pl-note");
+        if (note) { note.dataset.was = note.textContent; note.textContent = `Lost to ${id} · ${ROUND_WORDS[g.round]}`; }
+      }
+    }
+  }
   body.addEventListener("click", (e) => {
     const n = e.target.closest("[data-team]");
     picked = n && n.dataset.team !== picked ? n.dataset.team : null;
     light("hl", picked);
+    markBeaten(picked);
   });
   body.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse" && matchMedia("(hover: hover)").matches) light("hov", e.target.closest("[data-team]")?.dataset.team); });
   body.addEventListener("pointerleave", () => light("hov", null));

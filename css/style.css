@@ -1030,3 +1030,7 @@ body.viewing-shared { padding-bottom: 7rem; }
 .cell.int::after { content: ""; width: 0.75rem; height: 0.75rem; top: 1px; right: 1px; background: #d4a000;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Teams the highlighted team beat in the playoffs. */
+.pl-bg > div.beat { background: color-mix(in srgb, #c0392b 16%, transparent); border-radius: 5px; }
+.pl-row.beat { border-color: #c0392b; border-style: dashed; background: color-mix(in srgb, #c0392b 6%, var(--card)); }
+.pl-row.beat .pl-note { color: #c0392b; font-weight: 700; }
