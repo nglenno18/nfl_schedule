@@ -978,3 +978,7 @@ body.viewing-shared { padding-bottom: 7rem; }
   .pl-bracket-full { display: grid; }
   .pl-bracket-one { display: none; }
 }
+/* A team tapped (or hovered) in the bracket or the list lights up in both. */
+.pl-dialog [data-team] { cursor: pointer; }
+.pl-bg > div.hl, .pl-bg > div.hov { background: color-mix(in srgb, #e0b100 30%, transparent); border-radius: 5px; color: var(--fg); }
+.pl-row.hl, .pl-row.hov { border-color: #b8860b; box-shadow: inset 0 0 0 1px #b8860b; background: color-mix(in srgb, #e0b100 14%, var(--card)); }

@@ -60,7 +60,7 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
       el("span", "pl-name", el("b", null, t.name), el("span", "pl-note muted", note)),
       el("span", "pl-rec", rec(r.w, r.l, r.t)),
       final ? finishBadge(t.id, r.seed, post) : oddsBadge(odds?.get(t.id)));
-    if (final) return b;
+    if (final) { b.dataset.team = t.id; return b; }
     b.type = "button";
     b.title = `The ${t.location} ${t.name}' full Playoff Picture`;
     b.addEventListener("click", () => onPick(t.id));
@@ -148,7 +148,9 @@ function bracketCols(league, conf, post, seedOf) {
     const w = winner(g), l = loser(g), side = (id, won) => {
       const ab = el("span", "pl-ab", id);
       paintTeam(ab, league.teamById.get(id));
-      return el("div", won ? "w" : null, ab, el("span", "pl-bs", String(seedOf(id) ?? "")), el("b", null, String(id === g.home ? g.result.home : g.result.away)));
+      const d = el("div", won ? "w" : null, ab, el("span", "pl-bs", String(seedOf(id) ?? "")), el("b", null, String(id === g.home ? g.result.home : g.result.away)));
+      d.dataset.team = id;
+      return d;
     };
     const box = el("div", "pl-bg", side(w, true), side(l, false));
     box.title = `${league.teamById.get(w).name} beat the ${league.teamById.get(l).name}${g.result.overtime ? " in overtime" : ""}`;
@@ -158,7 +160,9 @@ function bracketCols(league, conf, post, seedOf) {
   const one = league.teams.find((t) => t.conference === conf && seedOf(t.id) === 1);
   const ab = el("span", "pl-ab", one.id);
   paintTeam(ab, one);
-  const bye = el("div", "pl-bg bye", el("div", "w", ab, el("span", "pl-bs", "1"), el("b", null, "Bye")));
+  const byeRow = el("div", "w", ab, el("span", "pl-bs", "1"), el("b", null, "Bye"));
+  byeRow.dataset.team = one.id;
+  const bye = el("div", "pl-bg bye", byeRow);
   return {
     cols: [
       col("Wild Card", post.filter((g) => g.round === "WC" && inConf(g)), bye),
@@ -302,12 +306,26 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
       c.odds.then((o) => { if (t === token && cur.season === season) { cur.odds = o; if (view === "table" && dlg.open) showTable(); } });
     }
     scrollY = 0;
+    picked = null;
     showTable(dir);
     for (const k of [i - 1, i + 1]) if (entries[k]) loadSeason(entries[k]);
   }
   prev.addEventListener("click", () => show(i - 1, -1));
   next.addEventListener("click", () => show(i + 1, 1));
 
+  // Past seasons: tap (or hover) a team in the bracket or the list to light it up in both.
+  const light = (cls, id) => {
+    for (const n of dlg.querySelectorAll(`.${cls}`)) n.classList.remove(cls);
+    if (id) for (const n of dlg.querySelectorAll(`[data-team="${id}"]`)) n.classList.add(cls);
+  };
+  let picked = null;
+  body.addEventListener("click", (e) => {
+    const n = e.target.closest("[data-team]");
+    picked = n && n.dataset.team !== picked ? n.dataset.team : null;
+    light("hl", picked);
+  });
+  body.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse" && matchMedia("(hover: hover)").matches) light("hov", e.target.closest("[data-team]")?.dataset.team); });
+  body.addEventListener("pointerleave", () => light("hov", null));
   close.addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // tap outside the card
   dlg.addEventListener("keydown", (e) => {
