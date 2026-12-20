@@ -777,6 +777,9 @@ body.viewing-shared { padding-bottom: 7rem; }
   .field.years { flex: none; flex-direction: row; align-items: center; gap: 0.5rem; min-height: 3.3rem; }
   /* Once "Your Teams" shows above the picker, drop the range to line up with the button. */
   .filters:has(#picker-label:not([hidden])) .field.years { margin-top: calc(0.95rem * 1.4 + 0.2rem); }
+  /* The rotation button gets its own line under the pickers, so they keep their room. */
+  .filters:has(.rot-field) { flex-wrap: wrap; }
+  .filters .rot-field { flex: 1 1 100%; }
   .masthead { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
 
@@ -852,7 +855,9 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pp-seg[hidden], .pp-seg button[hidden] { display: none; }
 
 /* ---- division rotation pop-up (js/rotation.js) ---- */
-.rot-link { font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0.3rem 0; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; }
+.rot-open { font: inherit; font-size: 0.95rem; font-weight: 600; color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; min-height: 2.5rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.rot-field { flex: none; align-items: flex-start; }
+.rot-open:hover { border-color: var(--accent); }
 .rot-ic { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-size: 0.8rem; }
 .rot-ic.big { width: 2.4rem; height: 2.4rem; font-size: 1.2rem; flex: none; }
 .rot-dialog { border: 1px solid var(--line); border-radius: 16px; padding: 0; width: min(760px, calc(100% - 2rem)); max-height: calc(100% - 2rem); background: var(--card); color: var(--fg); display: flex; flex-direction: column; overflow: hidden; }

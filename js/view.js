@@ -8,7 +8,6 @@ import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile } from "./timeline.js";
 import { renderStadiumPanel, stadiumOf } from "./stadiums.js";
 import { starButton } from "./interested.js";
-import { rotationLink } from "./rotation.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -244,8 +243,6 @@ export function renderSchedule(root, summary, league, view) {
     const oneDiv = !view.focus && view.teamIds.size > 1 && league.divisions.find((d) => [...view.teamIds].every((id) => d.teams.includes(id)));
     if (view.focus) head.append(divisionsPlayed(league, season, view.focus));
     else if (oneDiv) head.append(divisionsPlayed(league, season, [...view.teamIds][0], oneDiv.name));
-    const myDiv = view.focus ? league.divisions.find((d) => d.teams.includes(view.focus)) : oneDiv;
-    head.append(rotationLink(league, season.season, myDiv?.id));
     const next = isAnnounced(season.status) ? upNextWeek(season, games) : null;
     if (next && next > 1 && view.mode !== "timeline") {
       const a = el("a", "jump", `Jump to week ${next} (up next)`);

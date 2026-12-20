@@ -1,7 +1,7 @@
 // Division Rotation: a pop-up that steps (or swipes) through the seasons and
 // shows which divisions meet in each one: in conference, cross conference and
-// the 17th game. Opened from a small link by each season's heading, so it adds
-// one line to the page. Pairings are read from each season's own games.
+// the 17th game. Opened from the Division rotation button beside the Seasons
+// and Teams pickers. Pairings are read from each season's own games.
 
 import { loadSeasonIndex, loadSeason } from "./data.js";
 
@@ -10,15 +10,6 @@ function el(tag, cls, ...children) {
   if (cls) e.className = cls;
   for (const c of children) if (c != null && c !== false) e.append(c);
   return e;
-}
-
-/** The small "Division rotation" link for a season's heading. */
-export function rotationLink(league, year, mine) {
-  const b = el("button", "rot-link", el("span", "rot-ic", "⟳"), " Division rotation");
-  b.type = "button";
-  b.setAttribute("aria-haspopup", "dialog");
-  b.addEventListener("click", () => openRotation(league, year, mine));
-  return b;
 }
 
 const KINDS = [

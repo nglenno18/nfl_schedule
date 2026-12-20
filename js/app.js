@@ -14,6 +14,7 @@ import { openFromUrl, closeSharedView, addSharedToMine } from "./backup.js";
 import { sharedView } from "./shared.js";
 import { initAccount } from "./account.js";
 import { renderPlayoffs } from "./playoff-view.js";
+import { openRotation } from "./rotation.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -585,6 +586,12 @@ async function main() {
   buildSeasonSelect();
   buildPicker();
   $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season), current: false }).catch(showError));
+  $("#rotation-open").addEventListener("click", () => {
+    // Opens on the first season in view, with the picked team's (or whole division's) pairs outlined.
+    const ids = [...state.teams];
+    const div = ids.length && league.divisions.find((d) => ids.every((id) => d.teams.includes(id)));
+    openRotation(league, state.years[0] ?? defaultYear(), div?.id).catch(showError);
+  });
   $("#this-season").addEventListener("click", () => apply({ ...state, years: [defaultYear()], current: true }).catch(showError));
 
   $("#filters").addEventListener("change", (e) => {
