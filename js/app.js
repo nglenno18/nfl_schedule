@@ -15,6 +15,7 @@ import { sharedView } from "./shared.js";
 import { initAccount } from "./account.js";
 import { renderPlayoffs } from "./playoff-view.js";
 import { openRotation } from "./rotation.js";
+import { loadFavorites, toggleFavorite } from "./favorites.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -194,6 +195,19 @@ function btn(cls, text, data) {
 
 function buildPicker() {
   const root = $("#picker-divs");
+  // Favorites on top. Edit turns every team into a star toggle until Done editing.
+  const favs = document.createElement("div");
+  favs.className = "pdiv favs";
+  favs.id = "picker-favs";
+  const favHead = btn("pchip div fav-head", "Favorites", {});
+  favHead.prepend(Object.assign(document.createElement("span"), { className: "fav-st", textContent: "★" }));
+  favHead.setAttribute("aria-pressed", "false");
+  favHead.setAttribute("aria-label", "Edit favorites");
+  favHead.addEventListener("click", () => setFavEditing(!favEditing()));
+  favs.append(favHead,
+    Object.assign(document.createElement("p"), { className: "fav-note", textContent: "Tap any team to add or remove it. You can also tap ☆ on a game or a team's schedule." }),
+    Object.assign(document.createElement("div"), { className: "pteams", id: "picker-fav-teams" }));
+  root.append(favs);
   for (const conf of league.conferences) {
     for (const d of league.divisions.filter((x) => x.conference === conf.id)) {
       const row = document.createElement("div");
@@ -205,6 +219,7 @@ function buildPicker() {
         const t = league.teamById.get(id);
         const b = btn("pchip team", t.name, { pick: id, search: `${t.id} ${t.location} ${t.name}`.toLowerCase() });
         b.prepend(Object.assign(document.createElement("b"), { textContent: `${id} ` }));
+        b.append(favStar());
         paintTeam(b, t);
         teams.append(b);
       }
@@ -216,6 +231,11 @@ function buildPicker() {
   $("#picker").addEventListener("click", (e) => {
     const b = e.target.closest("[data-pick]");
     if (!b) return;
+    // Editing favorites: a team tap stars or unstars it; picks stay as they are.
+    if (favEditing()) {
+      if (league.teamById.has(b.dataset.pick)) toggleFavorite(b.dataset.pick);
+      return;
+    }
     apply({ ...state, teams: toggle(state.teams, b.dataset.pick) }).catch(showError);
   });
   $("#picker-open").addEventListener("click", () => setPickerOpen($("#picker").hidden));
@@ -224,7 +244,7 @@ function buildPicker() {
   $("#team-search").addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
-    const hits = [...document.querySelectorAll(".pchip.team:not([hidden])")];
+    const hits = [...document.querySelectorAll(".pdiv:not(.favs) .pchip.team:not([hidden])")];
     if (hits.length === 1) { hits[0].click(); e.target.value = ""; filterPicker(); }
   });
   $("#chosen").addEventListener("click", onChipRemove);
@@ -250,7 +270,45 @@ function onChipRemove(e) {
   apply({ ...state, teams: new Set([...state.teams].filter((id) => !drop.has(id))) }).catch(showError);
 }
 
+const favEditing = () => $("#picker").classList.contains("fav-editing");
+
+function setFavEditing(on) {
+  $("#picker").classList.toggle("fav-editing", on);
+  const head = $("#picker-favs .fav-head");
+  head.setAttribute("aria-pressed", String(on));
+  head.setAttribute("aria-label", on ? "Done editing favorites" : "Edit favorites");
+  drawFavorites();
+}
+
+const favStar = () => Object.assign(document.createElement("span"), { className: "fav-mark", ariaHidden: "true" });
+
+/** The Favorites row on top of the picker, and the star on every team while editing. */
+function drawFavorites() {
+  const favs = new Set(loadFavorites());
+  const box = $("#picker-fav-teams");
+  if (!box) return;
+  box.replaceChildren();
+  for (const d of league.divisions) for (const id of d.teams) {
+    if (!favs.has(id)) continue;
+    const t = league.teamById.get(id);
+    const b = btn("pchip team", t.name, { pick: id, search: `${t.id} ${t.location} ${t.name}`.toLowerCase() });
+    b.prepend(Object.assign(document.createElement("b"), { textContent: `${id} ` }));
+    b.append(favStar());
+    paintTeam(b, t);
+    box.append(b);
+  }
+  if (!favs.size) box.append(Object.assign(document.createElement("p"), { className: "fav-empty", textContent: "Tap ✎ Edit, or ☆ on a game or a team's schedule, to keep teams here." }));
+  for (const b of document.querySelectorAll("#picker .pchip.team")) {
+    const on = favs.has(b.dataset.pick);
+    b.querySelector(".fav-mark").textContent = on ? "★" : "☆";
+    b.classList.toggle("fav", on);
+  }
+  markPicked();
+  filterPicker();
+}
+
 function setPickerOpen(open) {
+  if (!open) setFavEditing(false);
   $("#picker").hidden = !open;
   $("#picker-open").setAttribute("aria-expanded", String(open));
   if (open) hideEgg();
@@ -267,7 +325,8 @@ function filterPicker() {
       b.hidden = !!q && !divHit && !b.dataset.search.includes(q);
       any ||= !b.hidden;
     }
-    row.hidden = !any;
+    // An empty Favorites row keeps its hint, except while searching.
+    row.hidden = !any && (!!q || !row.classList.contains("favs"));
   }
 }
 
@@ -323,7 +382,11 @@ function syncControls() {
   if (!eggTeams()) hideEgg();
   paintSections(state.teams.size === 1 ? league.teamById.get([...state.teams][0]) : null);
 
-  // Selected state in the picker.
+  drawFavorites();
+}
+
+/** Selected state in the picker. */
+function markPicked() {
   for (const b of document.querySelectorAll("#picker [data-pick]")) {
     const p = b.dataset.pick;
     const on = p === "all" ? state.teams.size === 0 : state.teams.size > 0 && expand(p).every((id) => state.teams.has(id));
@@ -602,6 +665,7 @@ async function main() {
   });
   $("#filters").addEventListener("submit", (e) => e.preventDefault());
   document.addEventListener("interested-change", () => showInterested().catch(showError));
+  document.addEventListener("favorites-change", drawFavorites);
   // Lists changed on another device (or merged in at sign-in): redraw.
   document.addEventListener("lists-synced", () => apply(state).catch(showError));
   document.addEventListener("account-change", () => apply(state).catch(showError));

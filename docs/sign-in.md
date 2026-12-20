@@ -1,6 +1,6 @@
 # Google sign-in (free)
 
-Signing in with Google keeps **Game Plan** and **My Visits** in sync on every
+Signing in with Google keeps **Game Plan**, **My Visits** and your **favorite teams** in sync on every
 device: star a game on your phone and it shows up on your laptop. Without
 sign-in the site works exactly as before, with the lists kept in one browser.
 

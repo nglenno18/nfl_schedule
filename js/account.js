@@ -1,4 +1,4 @@
-// Google sign-in, so Game Plan and My Visits follow you to every device.
+// Google sign-in, so Game Plan, My Visits and favorite teams follow you to every device.
 //
 // Free: Firebase Authentication (Google sign-in) and Cloud Firestore on the
 // no-cost Spark plan, which needs no card. The Firebase code loads from
@@ -7,8 +7,8 @@
 //
 // Each person's lists live in one Firestore document, nflScheduleLists/<their id>
 // (its own collection, so it can share a Firebase project with another app):
-//   { visits: { "<stadium key>": ["2024-09-15", ...] }, plan: [{ id, season, home, away }], updated }
-// the same shapes visits.js and interested.js keep in localStorage.
+//   { visits: { "<stadium key>": ["2024-09-15", ...] }, plan: [{ id, season, home, away }], favorites: ["GB", ...], updated }
+// the same shapes visits.js, interested.js and favorites.js keep in localStorage.
 //
 // Sync:
 //  - Signing in merges this browser's lists with the saved ones (nothing is
@@ -23,6 +23,8 @@ import { sharedView } from "./shared.js";
 // Always your own lists (the *Own* loaders), even while a shared view is open.
 import { loadOwnVisits as loadVisits, saveOwnVisits as saveVisits } from "./visits.js";
 import { loadOwnInterested as loadInterested, saveOwnInterested as saveInterested } from "./interested.js";
+import { loadFavorites, saveFavorites } from "./favorites.js";
+import { ticketIcon } from "./section.js";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.5.1";
 
@@ -47,6 +49,7 @@ function el(tag, cls, ...children) {
 const localLists = () => ({
   visits: loadVisits(),
   plan: loadInterested().map(({ id, season, home, away }) => ({ id, season, home, away })),
+  favorites: loadFavorites(),
 });
 
 // Firestore hands keys back in its own order, so compare sorted.
@@ -70,7 +73,8 @@ export function mergeLists(a, b) {
     ids.add(e.id);
     plan.push({ id: e.id, season: Number(e.season) || Number(e.id.slice(0, 4)), home: e.home, away: e.away });
   }
-  return { visits, plan };
+  const favorites = [...new Set([...(a.favorites ?? []), ...(b.favorites ?? [])].filter((id) => typeof id === "string"))];
+  return { visits, plan, favorites };
 }
 
 /** Write lists into this browser without sending them straight back. */
@@ -80,6 +84,7 @@ function applyLocal(lists) {
   try {
     saveVisits(lists.visits ?? {});
     saveInterested(Array.isArray(lists.plan) ? lists.plan : []);
+    saveFavorites(Array.isArray(lists.favorites) ? lists.favorites : []);
   } finally {
     applyingRemote = false;
   }
@@ -112,7 +117,7 @@ function syncFailed(what, err) {
 
 const remoteLists = (snap) => {
   const d = snap.exists() ? snap.data() : {};
-  return { visits: d.visits ?? {}, plan: Array.isArray(d.plan) ? d.plan : [] };
+  return { visits: d.visits ?? {}, plan: Array.isArray(d.plan) ? d.plan : [], favorites: Array.isArray(d.favorites) ? d.favorites : [] };
 };
 
 /**
@@ -163,7 +168,7 @@ let box = null;
 
 const STATUS_TEXT = {
   syncing: "Syncing…",
-  synced: "Game Plan and My Visits are synced",
+  synced: "Game Plan, My Visits and favorites are synced",
   offline: "Offline: changes will sync when you're back online",
   error: "Couldn't sync just now. Your lists are still saved here.",
 };
@@ -314,13 +319,14 @@ function hideToast() {
 
 /** Once per browser, right after the first game or visit saved while signed out. */
 function maybeToast(e) {
+  if (e.detail?.kind === "favorites") return; // a favorite is one tap to redo: no nudge for it
   if (!offerSignIn()) return;
   try { if (localStorage.getItem(TIP_SEEN)) return; } catch { return; }
   const lists = localLists();
   if (!lists.plan.length && !Object.keys(lists.visits).length) return; // only removals so far
   try { localStorage.setItem(TIP_SEEN, "1"); } catch { /* private mode */ }
   hideToast();
-  const head = e.detail?.kind === "visits" ? "⚑ Visit saved" : "★ Saved to your Game Plan";
+  const head = e.detail?.kind === "visits" ? "⚑ Visit saved" : [ticketIcon(), " Saved to your Game Plan"];
   const close = el("button", "signin-toast-x", "×");
   close.type = "button";
   close.setAttribute("aria-label", "Dismiss");
@@ -328,7 +334,7 @@ function maybeToast(e) {
   const btn = signInButton("Sign in", "signin-toast-btn");
   btn.addEventListener("click", hideToast);
   toast = el("div", "signin-toast",
-    el("p", null, el("b", null, head), "Saved on this browser only. Sign in to keep it on every device."),
+    el("p", null, el("b", null, ...[head].flat()), "Saved on this browser only. Sign in to keep it on every device."),
     btn, close);
   toast.setAttribute("role", "status");
   document.body.append(toast);
