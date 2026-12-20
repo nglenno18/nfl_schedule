@@ -2,7 +2,7 @@
   "version": 1,
   "season": 2026,
   "status": "in_progress",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "sources": [
     {
       "name": "nflverse open NFL schedule data",
@@ -3461,7 +3461,12 @@
       "explanation": "Conference rotation: every NFC East team plays every NFC West team this season. Same-conference divisions meet this way once every 3 years.",
       "week": 15,
       "date": "2026-12-19",
-      "kickoff": "2026-12-19T17:00:00-05:00"
+      "kickoff": "2026-12-19T17:00:00-05:00",
+      "result": {
+        "home": 17,
+        "away": 25,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-CHI-BUF",
@@ -3472,7 +3477,12 @@
       "explanation": "Cross-conference rotation: every AFC East team plays every NFC North team this season. Each AFC division meets each NFC division this way once every 4 years.",
       "week": 15,
       "date": "2026-12-19",
-      "kickoff": "2026-12-19T20:20:00-05:00"
+      "kickoff": "2026-12-19T20:20:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 28,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-IND-TEN",
