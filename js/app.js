@@ -27,7 +27,8 @@ let renderToken = 0;
 function toHash(s) {
   const p = new URLSearchParams();
   // "all" rather than a range, so a saved link keeps covering every season as new ones are added.
-  p.set("season", isAllYears(s.years) && s.years.length > 1 ? "all" : s.years.length > 1 ? `${s.years[0]}-${s.years.at(-1)}` : String(s.years[0]));
+  // "current" likewise follows the season under way, so a saved view moves on to next season by itself.
+  p.set("season", s.current ? "current" : isAllYears(s.years) && s.years.length > 1 ? "all" : s.years.length > 1 ? `${s.years[0]}-${s.years.at(-1)}` : String(s.years[0]));
   if (s.teams.size) p.set("teams", compress(s.teams).join(","));
   if (s.at?.size) p.set("at", [...s.at].join(","));
   if (s.vs?.size) p.set("vs", [...s.vs].join(","));
@@ -37,7 +38,8 @@ function toHash(s) {
 function fromHash(hash) {
   const p = new URLSearchParams(hash.replace(/^#/, ""));
   const s = {};
-  if (p.get("season") === "all") s.years = seasonIndex.map((e) => e.season);
+  if (p.get("season") === "current") { s.years = [defaultYear()]; s.current = true; }
+  else if (p.get("season") === "all") s.years = seasonIndex.map((e) => e.season);
   else if (p.has("season")) {
     // "2026" or a range "2026-2030" (a multi-year view, seasons stacked in order).
     const [a, b = a] = p.get("season").split("-").map(Number);
@@ -135,13 +137,16 @@ function compress(teams) {
 function sanitize(s) {
   const known = new Set(seasonIndex.map((e) => e.season));
   let years = (s.years ?? []).filter((y) => known.has(y));
+  // No season given means the current one, and it follows the calendar like "This season".
+  let current = !!s.current || !years.length;
   if (!years.length) years = [defaultYear()];
+  if (years.length !== 1 || years[0] !== defaultYear()) current = false;
   let teams = new Set([...(s.teams ?? [])].filter((id) => league.teamById.has(id)));
   if (teams.size === league.teams.length) teams = new Set(); // everything = all
   const stadiums = allStadiums(league);
   const at = new Set([...(s.at ?? [])].filter((k) => stadiums.has(k)));
   const vs = new Set([...(s.vs ?? [])].filter((id) => league.teamById.has(id)));
-  return { years, teams, at, vs, explain: !!s.explain, mode: "timeline" };
+  return { years, current, teams, at, vs, explain: !!s.explain, mode: "timeline" };
 }
 
 /** The season under way, else the latest one with real games, else the first. */
@@ -167,6 +172,7 @@ function fillThrough() {
   for (const e of seasonIndex) if (e.season >= from) sel.append(new Option(String(e.season), e.season));
   sel.value = String(state.years.at(-1));
   $("#all-years").classList.toggle("on", isAllYears(state.years));
+  $("#this-season").classList.toggle("on", state.years.length === 1 && state.years[0] === defaultYear());
 }
 
 const isAllYears = (years) => years.length === seasonIndex.length;
@@ -393,7 +399,7 @@ function readControls() {
   const from = Number($("#season").value);
   const to = Math.max(from, Number($("#through").value));
   const years = seasonIndex.map((e) => e.season).filter((y) => y >= from && y <= to);
-  return { ...state, years };
+  return { ...state, years, current: false };
 }
 
 // ---- render ----------------------------------------------------------------
@@ -578,7 +584,8 @@ async function main() {
   }
   buildSeasonSelect();
   buildPicker();
-  $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season) }).catch(showError));
+  $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season), current: false }).catch(showError));
+  $("#this-season").addEventListener("click", () => apply({ ...state, years: [defaultYear()], current: true }).catch(showError));
 
   $("#filters").addEventListener("change", (e) => {
     apply(readControls()).catch(showError);
