@@ -248,6 +248,7 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pchip.on b { color: inherit; opacity: 0.8; }
 .pchip.div { font-weight: 600; }
 .pchip.ghost { color: var(--accent); border-style: dashed; }
+.pchip.ghost.on { color: var(--accent-fg); border-style: solid; }
 .pchip.removable::after { content: " ×"; font-weight: 700; }
 .picker {
   margin-top: 0.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
@@ -280,10 +281,15 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .range { display: flex; align-items: center; gap: 0.4rem; }
 .range .to { color: var(--muted); font-size: 0.9rem; }
 .range select { min-width: 0; }
-#all-years { min-height: 2.5rem; border-radius: 8px; }
+#all-years, #this-season { min-height: 2.5rem; border-radius: 8px; white-space: nowrap; }
 @media (max-width: 520px) {
   .field.years { flex: 1 1 100%; }
   .range select { flex: 1; }
+}
+@media (max-width: 400px) {
+  .range { gap: 0.3rem; }
+  .range .pchip { padding: 0.35rem 0.5rem; }
+  .range select { padding-left: 0.4rem; padding-right: 0.2rem; }
 }
 
 /* ---- stadium tracker ---- */
