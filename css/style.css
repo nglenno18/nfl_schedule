@@ -842,3 +842,31 @@ body.viewing-shared { padding-bottom: 7rem; }
 }
 .pp-root li[hidden] { display: none; }
 .pp-seg[hidden], .pp-seg button[hidden] { display: none; }
+
+/* ---- division pairings (folded under the season's "Who the … play") ---- */
+.pairings { margin: 0.5rem 0 0.2rem; }
+.pairings > summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; font-weight: 600; padding: 0.3rem 0; list-style: none; }
+.pairings > summary::-webkit-details-marker { display: none; }
+.pairings > summary::after { content: " ▾"; font-size: 0.8em; }
+.pairings[open] > summary::after { content: " ▴"; }
+.pr-group h4 { margin: 0.6rem 0 0.1rem; font-size: 0.92rem; }
+.pr-group p { margin: 0 0 0.35rem; font-size: 0.8rem; }
+.pr-list { display: grid; grid-template-columns: 1fr; gap: 0.35rem; }
+@media (min-width: 560px) { .pr-list { grid-template-columns: 1fr 1fr; } }
+.pr { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.35rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 0.8rem; }
+.pr-v { color: var(--muted); }
+.pr.me { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.team-colored .pr.me { border-color: var(--t-line); box-shadow: inset 0 0 0 1px var(--t-line); }
+/* One hue per compass point, so a pairing is easy to spot from season to season. */
+.dv { display: inline-flex; align-items: baseline; gap: 0.15rem; font-size: 0.82rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 6px; white-space: nowrap; }
+.dv-c { font-size: 0.68rem; font-weight: 800; opacity: 0.75; }
+.dv-E { background: #dcefe9; color: #0d5c47; }
+.dv-N { background: #e7e0f6; color: #4b2a8c; }
+.dv-S { background: #fde5cf; color: #8a4300; }
+.dv-W { background: #dbe8f8; color: #12457e; }
+@media (prefers-color-scheme: dark) {
+  .dv-E { background: #183a31; color: #9fe0c9; }
+  .dv-N { background: #2c2445; color: #cdbdf5; }
+  .dv-S { background: #43290f; color: #f7c58f; }
+  .dv-W { background: #1a3050; color: #a9cbf5; }
+}
