@@ -1,7 +1,7 @@
 // League Playoff Picture: a pop-up with both conferences' seeds if the season
 // ended today, the teams still in the hunt, and each team's odds. Tapping a team
 // opens its full Playoff Picture breakdown in the same pop-up. Opened from the
-// Playoff Picture button beside the Division rotation button.
+// Playoff standings button beside the Division rotation button.
 
 import { prepare, today, leagueOdds } from "./playoffs.js";
 import { renderPlayoffs, breakdownReady, pctText } from "./playoff-view.js";
@@ -105,7 +105,7 @@ export async function openLeaguePlayoffs(league, season, mine = new Set()) {
   close.type = "button";
   close.setAttribute("aria-label", "Close");
   const sub = el("span", "muted");
-  const titleText = el("b", null, "Playoff Picture");
+  const titleText = el("b", null, "Playoff Standings");
   const back = el("button", "pl-back", "‹ All teams");
   back.type = "button";
   back.hidden = true;
@@ -115,7 +115,7 @@ export async function openLeaguePlayoffs(league, season, mine = new Set()) {
   const dlg = el("dialog", "rot-dialog pl-dialog",
     el("div", "rot-top", el("span", "rot-ic big pl-ic", "🏆"), el("div", "rot-title", titleText, sub), close),
     el("div", "pl-bar", back, seg), body);
-  dlg.setAttribute("aria-label", "Playoff Picture");
+  dlg.setAttribute("aria-label", "Playoff standings");
 
   // Phones show one conference at a time (tabs or a swipe); wider screens show both.
   let conf = [...mine].map((id) => league.teamById.get(id)?.conference)[0] ?? "AFC";
@@ -139,7 +139,7 @@ export async function openLeaguePlayoffs(league, season, mine = new Set()) {
     view = "table";
     back.hidden = true;
     seg.hidden = false;
-    titleText.textContent = "Playoff Picture";
+    titleText.textContent = "Playoff Standings";
     sub.textContent = over ? `${season.season} final seeds` : `${season.season} · if the season ended today, week ${week}`;
     const grid = el("div", "pl-grid",
       confCard(league, P, "AFC", o, mine, showTeam),
