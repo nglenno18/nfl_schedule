@@ -532,25 +532,54 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
   box.append(sectionSummary("⚑", "My Visits", `${keys.length} of ${rows.length} stadiums`));
   if (keys.length) box.append(signInNote() ?? "");
 
-  // Add a visit
+  // Add a visit: a button first; the stadium and day fields show only after
+  // it is tapped, and start empty so nothing is picked for you.
+  const adding = el("div", "st-visit-add");
+  const open = el("button", "pchip ghost st-visit-open", "+ Add a visit");
+  open.type = "button";
+  open.setAttribute("aria-expanded", "false");
   const form = el("form", "st-visit-form");
+  form.hidden = true;
   const pick = el("select");
+  pick.required = true;
   pick.setAttribute("aria-label", "Stadium you visited");
+  pick.append(Object.assign(document.createElement("option"), { value: "", textContent: "Choose a stadium…", disabled: true, selected: true }));
   for (const r of [...rows].sort((a, b) => a.name.localeCompare(b.name))) {
     pick.append(Object.assign(document.createElement("option"), { value: r.key, textContent: `${r.name} (${r.hosts.join("/")})` }));
   }
   const day = Object.assign(document.createElement("input"), { type: "date", required: true });
   day.setAttribute("aria-label", "Day you visited");
-  const add = el("button", "pchip", "Add visit");
+  const add = el("button", "pchip on", "Add visit");
   add.type = "submit";
-  form.append(pick, day, add);
+  const cancel = el("button", "pchip", "Cancel");
+  cancel.type = "button";
+  const show = (on) => {
+    form.hidden = !on;
+    open.hidden = on;
+    open.setAttribute("aria-expanded", String(on));
+    if (on) pick.focus();
+    else { form.reset(); open.focus(); }
+  };
+  open.addEventListener("click", () => show(true));
+  cancel.addEventListener("click", () => show(false));
+  const label = (text, field) => {
+    const id = `st-visit-${text.split(" ")[0].toLowerCase()}`;
+    field.id = id;
+    const l = el("label", "st-visit-label", text);
+    l.htmlFor = id;
+    return l;
+  };
+  form.append(el("div", "st-visit-form-title", "Add a visit"),
+    label("Stadium", pick), pick, label("Day you went", day), day,
+    el("div", "st-visit-form-btns", add, cancel));
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!day.value) return;
+    if (!pick.value || !day.value) return;
     addVisit(pick.value, day.value);
     onVisitsChange();
   });
-  box.append(form);
+  adding.append(open, form);
+  box.append(adding);
 
   // Every visit in the order it happened, with the game played there that day.
   const all = keys.flatMap((k) => visits[k].map((d) => ({ k, d }))).sort((a, b) => a.d.localeCompare(b.d) || a.k.localeCompare(b.k));
