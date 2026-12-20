@@ -117,6 +117,15 @@ function checkSeason(file, isSample = false) {
       if (![1, 2, 3, 4].includes(place)) fail(name, `divisionFinish for ${team} must be 1-4`);
     }
   }
+  if (s.playoffs != null) {
+    if (!Array.isArray(s.playoffs)) fail(name, "playoffs must be a list");
+    else for (const g of s.playoffs) {
+      const where = `${name} playoff game ${g.away}@${g.home}`;
+      if (!["WC", "DIV", "CON", "SB"].includes(g.round)) fail(where, "round must be WC, DIV, CON or SB");
+      if (!teamIds.has(g.home) || !teamIds.has(g.away)) fail(where, "needs two known teams");
+      if (!(g.result && Number.isInteger(g.result.home) && Number.isInteger(g.result.away))) fail(where, "result needs home and away scores");
+    }
+  }
   // Since 2021 every team plays 17 regular-season games (opponent-slot entries count for their team).
   if (s.season >= 2021 && !isSample) {
     const count = new Map(league.teams.map((t) => [t.id, 0]));

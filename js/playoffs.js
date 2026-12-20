@@ -456,3 +456,52 @@ export function today(P, conf) {
   const ordered = seedConference(P, S, conf, rng(1), notes);
   return ordered.map((t, i) => ({ team: P.ids[t], seed: i + 1, w: S.w[t], l: S.l[t], t: S.t[t], how: notes.get(t) ?? null, divWinner: i < 4 }));
 }
+
+/**
+ * League-wide odds: play out the rest of the season `sims` times (coin flips)
+ * and count how often each team makes the playoffs, wins its division and gets
+ * the #1 seed. Teams that never got in get a second look with them winning
+ * every game they have left, so a long shot reads "under 1%", not "out".
+ * Returns Map(team id -> { playoffs, division, top, alive }).
+ */
+export async function leagueOdds(P, { sims = 3000, seed = 11, tick = null } = {}) {
+  const rand = rng(seed);
+  const R = P.remaining;
+  const n = P.n;
+  const hit = { playoffs: new Float64Array(n), division: new Float64Array(n), top: new Float64Array(n) };
+  const out = new Array(R.length);
+  const confs = [...new Set(P.conf)];
+  const tally = (into, w) => {
+    const S = standings(P, out);
+    for (const c of confs) {
+      seedConference(P, S, c, rand).forEach((t, i) => {
+        if (i < 7) into.playoffs[t] += w;
+        if (i < 4) into.division[t] += w;
+        if (i === 0) into.top[t] += w;
+      });
+    }
+  };
+  for (let s = 0; s < (R.length ? sims : 1); s++) {
+    if (tick && s % 250 === 249) await tick();
+    for (let i = 0; i < R.length; i++) out[i] = rand() < 0.5 ? 1 : 0;
+    tally(hit, 1 / (R.length ? sims : 1));
+  }
+  const res = new Map(P.ids.map((id, t) => [id, { playoffs: hit.playoffs[t], division: hit.division[t], top: hit.top[t], alive: hit.playoffs[t] > 0 }]));
+  // Long shots: let the team win out and see if it can still get in.
+  const RETRY = 400;
+  for (let t = 0; t < n && R.length; t++) {
+    if (hit.playoffs[t] > 0) continue;
+    const own = R.map((g, i) => i).filter((i) => R[i].h === t || R[i].a === t);
+    if (!own.length) continue;
+    const once = { playoffs: new Float64Array(n), division: new Float64Array(n), top: new Float64Array(n) };
+    for (let s = 0; s < RETRY; s++) {
+      if (tick && s % 250 === 249) await tick();
+      for (let i = 0; i < R.length; i++) out[i] = rand() < 0.5 ? 1 : 0;
+      for (const i of own) out[i] = R[i].h === t ? 1 : 0;
+      tally(once, 1);
+      if (once.playoffs[t]) break;
+    }
+    if (once.playoffs[t]) res.get(P.ids[t]).alive = true;
+  }
+  return res;
+}

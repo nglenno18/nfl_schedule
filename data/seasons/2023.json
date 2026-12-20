@@ -78,6 +78,138 @@
     "TEN": 4,
     "WAS": 4
   },
+  "playoffs": [
+    {
+      "round": "WC",
+      "away": "CLE",
+      "home": "HOU",
+      "result": {
+        "home": 45,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "MIA",
+      "home": "KC",
+      "result": {
+        "home": 26,
+        "away": 7,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "GB",
+      "home": "DAL",
+      "result": {
+        "home": 32,
+        "away": 48,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "LAR",
+      "home": "DET",
+      "result": {
+        "home": 24,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "PIT",
+      "home": "BUF",
+      "result": {
+        "home": 31,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "PHI",
+      "home": "TB",
+      "result": {
+        "home": 32,
+        "away": 9,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "HOU",
+      "home": "BAL",
+      "result": {
+        "home": 34,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "GB",
+      "home": "SF",
+      "result": {
+        "home": 24,
+        "away": 21,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "TB",
+      "home": "DET",
+      "result": {
+        "home": 31,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "KC",
+      "home": "BUF",
+      "result": {
+        "home": 24,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "round": "CON",
+      "away": "KC",
+      "home": "BAL",
+      "result": {
+        "home": 10,
+        "away": 17,
+        "overtime": false
+      }
+    },
+    {
+      "round": "CON",
+      "away": "DET",
+      "home": "SF",
+      "result": {
+        "home": 34,
+        "away": 31,
+        "overtime": false
+      }
+    },
+    {
+      "round": "SB",
+      "away": "SF",
+      "home": "KC",
+      "result": {
+        "home": 25,
+        "away": 22,
+        "overtime": true
+      }
+    }
+  ],
   "games": [
     {
       "id": "2023-REG-DET-KC",

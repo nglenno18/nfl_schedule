@@ -63,6 +63,7 @@ The year is the season's start year: the 2027 season starts in September 2027 an
 | `weeks` | no | Number of regular-season weeks, once known |
 | `byes` | no | `{ teamId: week }`, once announced |
 | `divisionFinish` | no | `{ teamId: 1-4 }`, each team's place in its division, once the season is `final`. Next season's standings games are resolved from it |
+| `playoffs` | no | Playoff games played so far: `[{ round: "WC"\|"DIV"\|"CON"\|"SB", away, home, result: { home, away, overtime } }]`, in round order. Shown by Playoff Standings |
 | `games` | yes | List of games (below) |
 
 **Season status**

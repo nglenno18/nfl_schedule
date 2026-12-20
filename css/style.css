@@ -927,6 +927,77 @@ body.viewing-shared { padding-bottom: 7rem; }
   .dv-W { background: #1a3050; color: #a9cbf5; }
 }
 
+/* ---- League Playoff Picture pop-up (js/playoff-league.js) ---- */
+.rot-field:has(.pl-open:not([hidden])) { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+/* On their own line the two buttons split the full width evenly. */
+.rot-field:has(.pl-open:not([hidden])) .rot-open { flex: 1 1 0; justify-content: center; }
+@container (min-width: 900px) { .rot-field:has(.pl-open:not([hidden])) .rot-open { flex: none; } }
+.pl-ic { background: #203731; color: #ffb612; }
+.pl-bar { display: flex; align-items: center; justify-content: center; padding: 0.2rem 0.9rem 0.5rem; }
+.pl-bar:not(:has(> :not([hidden]))) { display: none; }
+.pl-back { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.7rem; cursor: pointer; margin-right: auto; }
+.pl-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.pl-seg[hidden] { display: none; }
+.pl-seg button { font: inherit; font-size: 0.9rem; font-weight: 700; border: 0; background: var(--card); color: var(--fg); padding: 0.4rem 1.4rem; cursor: pointer; }
+.pl-seg button.on { background: var(--accent); color: var(--accent-fg); }
+.pl-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+@media (max-width: 699px) { .pl-dialog[data-conf="AFC"] .pl-conf[data-conf="NFC"], .pl-dialog[data-conf="NFC"] .pl-conf[data-conf="AFC"] { display: none; } }
+@media (min-width: 700px) {
+  .pl-dialog { width: min(980px, calc(100% - 2rem)); }
+  .pl-seg { display: none; }
+  .pl-grid { grid-template-columns: 1fr 1fr; }
+}
+.pl-conf h3 { margin: 0.3rem 0 0.4rem; font-size: 1rem; }
+.pl-list { display: flex; flex-direction: column; gap: 0.3rem; }
+.pl-row { font: inherit; color: inherit; text-align: left; display: grid; grid-template-columns: 1.5rem 2.7rem 1fr auto 4.6rem; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; width: 100%; }
+@media (hover: hover) { .pl-row:hover { border-color: var(--accent); } }
+.pl-row.me { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.pl-sn { font-weight: 800; color: var(--muted); text-align: center; }
+.pl-ab { font-size: 0.72rem; font-weight: 800; text-align: center; padding: 0.2rem 0; border-radius: 6px; background: var(--t1, var(--chip)); color: var(--tfg, var(--fg)); box-shadow: inset 0 -3px 0 var(--t2, transparent); }
+.pl-name { display: flex; flex-direction: column; min-width: 0; }
+.pl-name b { font-size: 0.92rem; }
+.pl-note { font-size: 0.74rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-rec { font-size: 0.86rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-odds { font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.4rem; border-radius: 999px; color: #fff; text-align: center; white-space: nowrap; }
+.pl-odds.wait { color: var(--muted); background: var(--chip); }
+.pl-hunt { margin: 0.8rem 0 0.35rem; font-size: 0.9rem; padding-top: 0.5rem; border-top: 2px dashed #c0392b; }
+.pl-out { font-size: 0.8rem; margin: 0.6rem 0 0; }
+.pl-team .sec { margin-top: 0.2rem; }
+/* Past seasons: champion banner, bracket, and how far each seed went. */
+.pl-champ { display: flex; gap: 0.8rem; align-items: center; padding: 0.9rem 1rem; border-radius: 14px; color: #fff; background: linear-gradient(120deg, var(--c1), color-mix(in srgb, var(--c1) 70%, #000)); box-shadow: inset 0 -4px 0 var(--c2); margin: 0.2rem 0 0.6rem; }
+.pl-trophy { font-size: 2.2rem; }
+.pl-ch-l { font-size: 0.75rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+.pl-ch-n { font-size: 1.25rem; font-weight: 800; }
+.pl-ch-s { font-size: 0.85rem; opacity: 0.9; }
+.pl-bracket { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; margin-bottom: 0.8rem; }
+.pl-bcol { display: flex; flex-direction: column; gap: 0.3rem; }
+.pl-bgames { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 0.4rem; }
+.pl-bcol h5 { margin: 0; font-size: 0.68rem; color: var(--muted); text-align: center; }
+.pl-bg { border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 0.72rem; padding: 0.15rem 0.25rem; }
+.pl-bg > div { display: flex; align-items: center; gap: 0.2rem; color: var(--muted); padding: 0.05rem 0; }
+.pl-bg > div.w { color: var(--fg); font-weight: 800; }
+.pl-bg b { margin-left: auto; }
+.pl-bg .pl-ab { font-size: 0.56rem; width: 1.9rem; padding: 0.1rem 0; }
+.pl-bs { font-size: 0.6rem; min-width: 0.5rem; }
+.pl-fin { font-size: 0.66rem; white-space: normal; line-height: 1.15; }
+.pl-row:has(.pl-fin) { grid-template-columns: 1.5rem 2.7rem 1fr auto 5.4rem; }
+.b-champ { background: linear-gradient(90deg, #b8860b, #e0b100); }
+.b-runner { background: #6b7280; }
+.b-lost { background: #9ca3af; }
+@media (prefers-color-scheme: dark) { .b-lost { background: #4b5563; } .b-runner { background: #374151; } }
+/* Wide screens: one bracket across the top, NFC mirrored, Super Bowl in the middle; phones keep one per conference. */
+.pl-bracket-full { display: none; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin: 0.2rem 0 1rem; }
+.pl-bracket-full .pl-bcol:nth-child(4) .pl-bg { border-color: #b8860b; box-shadow: 0 0 0 1px #b8860b; }
+.pl-bcol.mirror .pl-bg > div { flex-direction: row-reverse; }
+.pl-bcol.mirror .pl-bg b { margin-left: 0; margin-right: auto; }
+@media (min-width: 700px) {
+  .pl-bracket-full { display: grid; }
+  .pl-bracket-one { display: none; }
+}
+/* A team tapped (or hovered) in the bracket or the list lights up in both. */
+.pl-dialog [data-team] { cursor: pointer; }
+.pl-bg > div.hl, .pl-bg > div.hov { background: color-mix(in srgb, #e0b100 30%, transparent); border-radius: 5px; color: var(--fg); }
+.pl-row.hl, .pl-row.hov { border-color: #b8860b; box-shadow: inset 0 0 0 1px #b8860b; background: color-mix(in srgb, #e0b100 14%, var(--card)); }
 /* ---- favorite teams: a quiet star on the open game and a team's schedule, and a Favorites row on top of the picker */
 .fav-btn { display: inline-flex; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.9rem; font-weight: 600; min-height: 2.2rem;
   padding: 0.2rem 0.6rem; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }

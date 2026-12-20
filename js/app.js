@@ -15,6 +15,7 @@ import { sharedView } from "./shared.js";
 import { initAccount } from "./account.js";
 import { renderPlayoffs } from "./playoff-view.js";
 import { openRotation } from "./rotation.js";
+import { openLeaguePlayoffs, standingsSeasons } from "./playoff-league.js";
 import { loadFavorites, toggleFavorite } from "./favorites.js";
 
 const $ = (sel) => document.querySelector(sel);
@@ -666,6 +667,16 @@ async function main() {
     const div = ids.length && league.divisions.find((d) => ids.every((id) => d.teams.includes(id)));
     openRotation(league, state.years[0] ?? defaultYear(), div?.id).catch(showError);
   });
+  // Playoff Standings: finished seasons, and the one being played from its halfway point.
+  standingsSeasons(seasonIndex).then((entries) => {
+    $("#playoffs-open").hidden = !entries.length;
+    $("#playoffs-open").addEventListener("click", () => {
+      // Opens on the latest season with standings that's in view (or before it); picked teams are outlined.
+      const last = Math.max(...state.years, 0);
+      const at = entries.filter((e) => e.season <= last).at(-1) ?? entries.at(-1);
+      openLeaguePlayoffs(league, entries, at.season, new Set(state.teams)).catch(showError);
+    });
+  }).catch(showError);
   $("#this-season").addEventListener("click", () => apply({ ...state, years: [defaultYear()], current: true }).catch(showError));
 
   $("#filters").addEventListener("change", (e) => {
