@@ -1026,20 +1026,19 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pl-row.beat { border-color: #c0392b; border-style: dashed; background: color-mix(in srgb, #c0392b 6%, var(--card)); }
 .pl-row.beat .pl-note { color: #c0392b; font-weight: 700; }
 
-/* Division rotation and Playoff standings sit with Your Teams: a full-width row above it on phones,
-   small buttons at the end of its line on wider screens. */
+/* Division rotation and Playoff standings: a full-width row above Your Teams on phones,
+   small buttons over the season range on wider screens. */
 .pick-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .pick-head .rot-field { display: flex; gap: 0.5rem; }
-.lbl-short { display: none; }
 @media (max-width: 699px) {
   .pick-head .rot-field { order: -1; flex: 1 1 100%; margin-bottom: 0.4rem; }
   .pick-head .rot-open { flex: 1 1 0; justify-content: center; }
 }
 @media (min-width: 700px) {
-  .pick-head { flex-wrap: nowrap; min-height: 2.1rem; }
-  .pick-head .rot-field { margin-left: auto; }
-  .pick-head .rot-open { font-size: 0.8rem; min-height: 2rem; padding: 0.25rem 0.55rem; }
+  /* Over the season range, its right edge lined up with All. */
+  .filters { position: relative; }
+  .pick-head { min-height: 2.1rem; }
+  .pick-head .rot-field { position: absolute; top: 0; right: 0; }
+  .pick-head .rot-open { font-size: 0.8rem; min-height: 2rem; padding: 0.25rem 0.6rem; }
   .pick-head .rot-ic { width: 1.1rem; height: 1.1rem; font-size: 0.7rem; }
-  .lbl-long { display: none; }
-  .lbl-short { display: inline; }
 }
