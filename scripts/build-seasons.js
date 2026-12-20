@@ -207,6 +207,8 @@ function classify(games) {
   }
 }
 
+const ROUNDS = ["WC", "DIV", "CON", "SB"];
+
 function importSeason(season, rows, finishes, updated, needVenues, prevFinishes) {
   const reg = rows.filter((r) => +r.season === season && r.game_type === "REG");
   if (!reg.length) return null;
@@ -260,6 +262,12 @@ function importSeason(season, rows, finishes, updated, needVenues, prevFinishes)
     byes: Object.fromEntries(Object.entries(byes).sort()),
   };
   if (allPlayed && finishes) s.divisionFinish = finishes;
+  // Playoff games played so far, for the Playoff Standings bracket.
+  const post = rows.filter((r) => +r.season === season && ROUNDS.includes(r.game_type) && played(r)).map((r) => ({
+    round: r.game_type, away: team(r.away_team), home: team(r.home_team),
+    result: { home: +r.home_score, away: +r.away_score, overtime: r.overtime === "1" },
+  })).sort((a, b) => ROUNDS.indexOf(a.round) - ROUNDS.indexOf(b.round));
+  if (post.length) s.playoffs = post;
   s.games = ordered;
   return s;
 }

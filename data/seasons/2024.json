@@ -78,6 +78,138 @@
     "TEN": 4,
     "WAS": 2
   },
+  "playoffs": [
+    {
+      "round": "WC",
+      "away": "LAC",
+      "home": "HOU",
+      "result": {
+        "home": 32,
+        "away": 12,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "PIT",
+      "home": "BAL",
+      "result": {
+        "home": 28,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "DEN",
+      "home": "BUF",
+      "result": {
+        "home": 31,
+        "away": 7,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "GB",
+      "home": "PHI",
+      "result": {
+        "home": 22,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "WAS",
+      "home": "TB",
+      "result": {
+        "home": 20,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "MIN",
+      "home": "LAR",
+      "result": {
+        "home": 27,
+        "away": 9,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "HOU",
+      "home": "KC",
+      "result": {
+        "home": 23,
+        "away": 14,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "WAS",
+      "home": "DET",
+      "result": {
+        "home": 31,
+        "away": 45,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "LAR",
+      "home": "PHI",
+      "result": {
+        "home": 28,
+        "away": 22,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "BAL",
+      "home": "BUF",
+      "result": {
+        "home": 27,
+        "away": 25,
+        "overtime": false
+      }
+    },
+    {
+      "round": "CON",
+      "away": "WAS",
+      "home": "PHI",
+      "result": {
+        "home": 55,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "round": "CON",
+      "away": "BUF",
+      "home": "KC",
+      "result": {
+        "home": 32,
+        "away": 29,
+        "overtime": false
+      }
+    },
+    {
+      "round": "SB",
+      "away": "KC",
+      "home": "PHI",
+      "result": {
+        "home": 40,
+        "away": 22,
+        "overtime": false
+      }
+    }
+  ],
   "games": [
     {
       "id": "2024-REG-BAL-KC",

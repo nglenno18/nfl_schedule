@@ -78,6 +78,138 @@
     "TEN": 4,
     "WAS": 3
   },
+  "playoffs": [
+    {
+      "round": "WC",
+      "away": "LAR",
+      "home": "CAR",
+      "result": {
+        "home": 31,
+        "away": 34,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "GB",
+      "home": "CHI",
+      "result": {
+        "home": 31,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "BUF",
+      "home": "JAX",
+      "result": {
+        "home": 24,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "SF",
+      "home": "PHI",
+      "result": {
+        "home": 19,
+        "away": 23,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "LAC",
+      "home": "NE",
+      "result": {
+        "home": 16,
+        "away": 3,
+        "overtime": false
+      }
+    },
+    {
+      "round": "WC",
+      "away": "HOU",
+      "home": "PIT",
+      "result": {
+        "home": 6,
+        "away": 30,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "BUF",
+      "home": "DEN",
+      "result": {
+        "home": 33,
+        "away": 30,
+        "overtime": true
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "SF",
+      "home": "SEA",
+      "result": {
+        "home": 41,
+        "away": 6,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "HOU",
+      "home": "NE",
+      "result": {
+        "home": 28,
+        "away": 16,
+        "overtime": false
+      }
+    },
+    {
+      "round": "DIV",
+      "away": "LAR",
+      "home": "CHI",
+      "result": {
+        "home": 17,
+        "away": 20,
+        "overtime": true
+      }
+    },
+    {
+      "round": "CON",
+      "away": "NE",
+      "home": "DEN",
+      "result": {
+        "home": 7,
+        "away": 10,
+        "overtime": false
+      }
+    },
+    {
+      "round": "CON",
+      "away": "LAR",
+      "home": "SEA",
+      "result": {
+        "home": 31,
+        "away": 27,
+        "overtime": false
+      }
+    },
+    {
+      "round": "SB",
+      "away": "SEA",
+      "home": "NE",
+      "result": {
+        "home": 13,
+        "away": 29,
+        "overtime": false
+      }
+    }
+  ],
   "games": [
     {
       "id": "2025-REG-DAL-PHI",
