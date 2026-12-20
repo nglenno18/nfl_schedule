@@ -777,10 +777,20 @@ body.viewing-shared { padding-bottom: 7rem; }
   .field.years { flex: none; flex-direction: row; align-items: center; gap: 0.5rem; min-height: 3.3rem; }
   /* Once "Your Teams" shows above the picker, drop the range to line up with the button. */
   .filters:has(#picker-label:not([hidden])) .field.years { margin-top: calc(0.95rem * 1.4 + 0.2rem); }
-  /* The rotation button gets its own line under the pickers, so they keep their room. */
+  /* Narrow desktops: the rotation button takes its own line under the pickers. */
   .filters:has(.rot-field) { flex-wrap: wrap; }
   .filters .rot-field { flex: 1 1 100%; }
+  /* The header spans the same width as the timeline below it. */
+  body:has(main .timeline) .top { padding-left: max(1rem, calc((100% - 1400px) / 2 + 1rem)); padding-right: max(1rem, calc((100% - 1400px) / 2 + 1rem)); }
   .masthead { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+.top { container-type: inline-size; }
+/* Wide enough: team picker, season range and rotation button on one line, spread across the width. */
+@container (min-width: 900px) {
+  .filters:has(.rot-field) { flex-wrap: nowrap; }
+  .filters .picker-field { flex: 1 1 0; }
+  .filters .rot-field { flex: none; min-height: 3.3rem; justify-content: center; }
+  .filters:has(#picker-label:not([hidden])) .rot-field { margin-top: calc(0.95rem * 1.4 + 0.2rem); }
 }
 
 /* ---- Playoff Picture (js/playoff-view.js) ---- */
