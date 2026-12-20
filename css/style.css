@@ -379,6 +379,15 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-visit-form { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.3rem 0 0.5rem; }
 .st-visit-form select, .st-visit-form input { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; min-height: 2.5rem; }
 .st-visit-form select { flex: 1 1 14rem; min-width: 0; }
+.st-visit-form select:invalid { color: var(--muted); }
+.st-visit-form[hidden], .st-visit-open[hidden] { display: none; }
+.st-visit-form-btns { display: flex; gap: 0.4rem; }
+.st-visit-add { margin: 0.3rem 0 0.5rem; }
+/* Opened from "+ Add a visit": a small card with labels. */
+.st-visit-add .st-visit-form { flex-direction: column; align-items: stretch; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem; max-width: 30rem; }
+.st-visit-add .st-visit-form select { flex: 0 0 auto; }
+.st-visit-form-title { font-weight: 700; }
+.st-visit-label { font-size: 0.85rem; font-weight: 600; margin-bottom: -0.2rem; }
 .st-visit-box > summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
 .st-visit-list { list-style: none; padding: 0; margin: 0; counter-reset: visit; display: flex; flex-direction: column; gap: 0.4rem; }
 .st-visit { counter-increment: visit; display: flex; align-items: flex-start; gap: 0.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.3rem 0.45rem 0.6rem; }
