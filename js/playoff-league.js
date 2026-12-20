@@ -50,7 +50,7 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
   const card = el("section", "pl-conf");
   card.dataset.conf = conf;
   card.append(el("h3", null, conf));
-  if (final && post.length) card.append(bracket(league, conf, post, seedOf));
+  if (final && post.length) card.append(bracket(league, conf, post, allSeeds(P)));
   const row = (r, note) => {
     const t = league.teamById.get(r.team);
     const ab = el("span", "pl-ab", t.id);
@@ -107,6 +107,12 @@ const winner = (g) => (g.result.home > g.result.away ? g.home : g.away);
 const loser = (g) => (g.result.home > g.result.away ? g.away : g.home);
 const roman = (n) => [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
 
+/** Each team's final seed in its conference. */
+function allSeeds(P) {
+  const m = new Map([...today(P, "AFC"), ...today(P, "NFC")].map((r) => [r.team, r.seed]));
+  return (id) => m.get(id);
+}
+
 /** How far a team went: "Won Super Bowl", "Lost Divisional", "Still in"… */
 function finishBadge(id, seed, post) {
   if (seed > 7) return el("span", "pl-odds b-out", "Out");
@@ -134,30 +140,46 @@ function champBanner(league, season, post) {
   return box;
 }
 
-/** One conference's bracket: Wild Card, Divisional, conference title, Super Bowl. */
-function bracket(league, conf, post, seedOf) {
+/** Columns of one conference's bracket (Wild Card, Divisional, title), and the Super Bowl's. */
+function bracketCols(league, conf, post, seedOf) {
   const inConf = (g) => league.teamById.get(g.home).conference === conf;
   const low = (g) => Math.min(seedOf(g.home) ?? 99, seedOf(g.away) ?? 99);
   const mini = (g) => {
     const w = winner(g), l = loser(g), side = (id, won) => {
       const ab = el("span", "pl-ab", id);
       paintTeam(ab, league.teamById.get(id));
-      const conf2 = league.teamById.get(id).conference;
-      return el("div", won ? "w" : null, ab, el("span", "pl-bs", conf2 === conf || g.round !== "SB" ? String(seedOf(id) ?? "") : ""), el("b", null, String(id === g.home ? g.result.home : g.result.away)));
+      return el("div", won ? "w" : null, ab, el("span", "pl-bs", String(seedOf(id) ?? "")), el("b", null, String(id === g.home ? g.result.home : g.result.away)));
     };
     const box = el("div", "pl-bg", side(w, true), side(l, false));
     box.title = `${league.teamById.get(w).name} beat the ${league.teamById.get(l).name}${g.result.overtime ? " in overtime" : ""}`;
     return box;
   };
-  const col = (title, games, lead = null) => el("div", "pl-bcol", el("h5", null, title), el("div", "pl-bgames", lead, ...games.sort((a, b) => low(a) - low(b)).map(mini)));
+  const col = (title, games, lead = null) => el("div", "pl-bcol", el("h5", null, title), el("div", "pl-bgames", lead, ...games.sort((x, y) => low(x) - low(y)).map(mini)));
   const one = league.teams.find((t) => t.conference === conf && seedOf(t.id) === 1);
-  const bye = el("div", "pl-bg bye", el("div", "w", (() => { const a = el("span", "pl-ab", one.id); paintTeam(a, one); return a; })(), el("span", "pl-bs", "1"), el("b", null, "Bye")));
-  const sb = post.filter((g) => g.round === "SB");
-  return el("div", "pl-bracket",
-    col("Wild Card", post.filter((g) => g.round === "WC" && inConf(g)), bye),
-    col("Divisional", post.filter((g) => g.round === "DIV" && inConf(g))),
-    col(`${conf} title`, post.filter((g) => g.round === "CON" && inConf(g))),
-    col("Super Bowl", sb));
+  const ab = el("span", "pl-ab", one.id);
+  paintTeam(ab, one);
+  const bye = el("div", "pl-bg bye", el("div", "w", ab, el("span", "pl-bs", "1"), el("b", null, "Bye")));
+  return {
+    cols: [
+      col("Wild Card", post.filter((g) => g.round === "WC" && inConf(g)), bye),
+      col("Divisional", post.filter((g) => g.round === "DIV" && inConf(g))),
+      col(`${conf} title`, post.filter((g) => g.round === "CON" && inConf(g))),
+    ],
+    sb: () => col("Super Bowl", post.filter((g) => g.round === "SB")),
+  };
+}
+
+/** One conference's bracket, for phones: Wild Card on the left, Super Bowl on the right. */
+function bracket(league, conf, post, seedOf) {
+  const { cols, sb } = bracketCols(league, conf, post, seedOf);
+  return el("div", "pl-bracket pl-bracket-one", ...cols, sb());
+}
+
+/** Both conferences in one bracket, for wide screens: AFC from the left, NFC mirrored from the right, Super Bowl in the middle. */
+function fullBracket(league, post, seedOf) {
+  const afc = bracketCols(league, "AFC", post, seedOf), nfc = bracketCols(league, "NFC", post, seedOf);
+  for (const c of nfc.cols) c.classList.add("mirror");
+  return el("div", "pl-bracket pl-bracket-full", ...afc.cols, afc.sb(), ...nfc.cols.reverse());
 }
 
 let open = null;
@@ -241,7 +263,7 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
       : odds
         ? `Odds from ${(3000).toLocaleString()} simulated finishes of the ${P.remaining.length} games left, each a coin flip, seeded with the NFL's tiebreakers. "Out" means they missed in every finish, even winning out. Tap a team for its full picture.`
         : "Working out everyone's odds…");
-    const wrap = el("div", "rot-body", final ? champBanner(league, season.season, season.playoffs ?? []) : null, grid, foot);
+    const wrap = el("div", "rot-body", final ? champBanner(league, season.season, post) : null, final && post.length ? fullBracket(league, post, allSeeds(P)) : null, grid, foot);
     if (dir) wrap.classList.add(dir > 0 ? "from-right" : "from-left");
     body.replaceChildren(wrap);
     body.scrollTop = dir ? 0 : scrollY;

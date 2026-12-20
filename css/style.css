@@ -969,3 +969,12 @@ body.viewing-shared { padding-bottom: 7rem; }
 .b-runner { background: #6b7280; }
 .b-lost { background: #9ca3af; }
 @media (prefers-color-scheme: dark) { .b-lost { background: #4b5563; } .b-runner { background: #374151; } }
+/* Wide screens: one bracket across the top, NFC mirrored, Super Bowl in the middle; phones keep one per conference. */
+.pl-bracket-full { display: none; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin: 0.2rem 0 1rem; }
+.pl-bracket-full .pl-bcol:nth-child(4) .pl-bg { border-color: #b8860b; box-shadow: 0 0 0 1px #b8860b; }
+.pl-bcol.mirror .pl-bg > div { flex-direction: row-reverse; }
+.pl-bcol.mirror .pl-bg b { margin-left: 0; margin-right: auto; }
+@media (min-width: 700px) {
+  .pl-bracket-full { display: grid; }
+  .pl-bracket-one { display: none; }
+}
