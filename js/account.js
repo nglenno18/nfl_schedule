@@ -32,6 +32,8 @@ let fb = null;       // { auth, db, fns }
 let user = null;
 let unsubscribe = null;
 let applyingRemote = false;
+let ready = false;   // the saved copy has been read and merged since sign-in
+let lastError = "";  // Firestore's error code, shown with the error status
 let pushTimer = 0;
 let status = "";     // "", "syncing", "synced", "offline", "error"
 
@@ -85,52 +87,74 @@ function applyLocal(lists) {
 }
 
 async function push() {
-  if (!fb || !user) return;
+  if (!fb || !user || !ready) return;
   const { doc, setDoc, serverTimestamp } = fb.fns;
   setStatus("syncing");
   try {
     await setDoc(doc(fb.db, COLLECTION, user.uid), { ...localLists(), updated: serverTimestamp() });
     setStatus(navigator.onLine === false ? "offline" : "synced");
   } catch (err) {
-    console.warn("Sync failed", err);
-    setStatus("error");
+    syncFailed("Sync failed", err);
   }
 }
 
 function schedulePush() {
-  if (applyingRemote || !user) return;
+  if (applyingRemote || !user || !ready) return;
   clearTimeout(pushTimer);
   pushTimer = setTimeout(push, 300);
 }
 
-async function startSync() {
-  const { doc, getDoc, onSnapshot } = fb.fns;
+function syncFailed(what, err) {
+  console.warn(what, err);
+  lastError = err?.code || err?.name || "unknown";
+  setStatus("error");
+}
+
+const remoteLists = (snap) => {
+  const d = snap.exists() ? snap.data() : {};
+  return { visits: d.visits ?? {}, plan: Array.isArray(d.plan) ? d.plan : [] };
+};
+
+/**
+ * Listen to the saved copy. The first answer from the server (not the cache)
+ * is merged with this browser's lists; after that the saved copy leads.
+ * A listener, unlike a one-off read, simply waits while the phone is offline
+ * or the connection is slow to start, instead of failing.
+ */
+function startSync() {
+  const { doc, onSnapshot } = fb.fns;
   const ref = doc(fb.db, COLLECTION, user.uid);
-  setStatus("syncing");
-  try {
-    const snap = await getDoc(ref);
-    const merged = mergeLists(localLists(), snap.exists() ? snap.data() : {});
-    applyLocal(merged);
-    if (!snap.exists() || !same(merged, { visits: snap.data().visits ?? {}, plan: snap.data().plan ?? [] })) await push();
-    else setStatus("synced");
-  } catch (err) {
-    console.warn("Sync failed", err);
-    setStatus("error");
-    return;
-  }
-  unsubscribe = onSnapshot(ref, (s) => {
+  ready = false;
+  lastError = "";
+  setStatus(navigator.onLine === false ? "offline" : "syncing");
+  unsubscribe = onSnapshot(ref, { includeMetadataChanges: true }, (s) => {
     // Our own write echoes back first with pending writes; skip those.
-    if (!s.exists() || s.metadata.hasPendingWrites) return;
-    const d = s.data();
-    applyLocal({ visits: d.visits ?? {}, plan: Array.isArray(d.plan) ? d.plan : [] });
-    setStatus("synced");
-  }, (err) => { console.warn("Sync stopped", err); setStatus("error"); });
+    if (s.metadata.hasPendingWrites) return;
+    if (!ready) {
+      if (s.metadata.fromCache) return; // wait for the server's copy before merging
+      ready = true;
+      const remote = remoteLists(s);
+      const merged = mergeLists(localLists(), remote);
+      applyLocal(merged);
+      if (!s.exists() || !same(merged, remote)) { push(); return; }
+    } else {
+      applyLocal(remoteLists(s));
+    }
+    setStatus(s.metadata.fromCache || navigator.onLine === false ? "offline" : "synced");
+  }, (err) => syncFailed("Sync stopped", err));
 }
 
 function stopSync() {
   unsubscribe?.();
   unsubscribe = null;
+  ready = false;
   clearTimeout(pushTimer);
+}
+
+function retrySync() {
+  if (!fb || !user) return;
+  stopSync();
+  startSync();
 }
 
 // ---- the header button --------------------------------------------------------
@@ -143,6 +167,13 @@ const STATUS_TEXT = {
   offline: "Offline: changes will sync when you're back online",
   error: "Couldn't sync just now. Your lists are still saved here.",
 };
+
+/** Why sync failed, in a few plain words, with the error code to report. */
+function errorDetail(code) {
+  if (code === "permission-denied") return "The database turned this account away (permission-denied).";
+  if (code === "unavailable") return "The sync server couldn't be reached (unavailable).";
+  return code ? `Error: ${code}.` : "";
+}
 
 function setStatus(s) {
   status = s;
@@ -181,11 +212,18 @@ function draw() {
   const out = el("button", "acct-signout", "Sign out");
   out.type = "button";
   out.addEventListener("click", signOut);
+  let retry = null;
+  if (status === "error") {
+    retry = el("button", "acct-signout acct-retry", "Try again");
+    retry.type = "button";
+    retry.addEventListener("click", (e) => { e.stopPropagation(); retrySync(); });
+  }
   const menu = el("div", "acct-menu",
     el("p", "acct-name", name),
     user.email && user.email !== name ? el("p", "acct-email muted", user.email) : null,
     el("p", `acct-status ${status}`, STATUS_TEXT[status] ?? ""),
-    out);
+    status === "error" && lastError ? el("p", "acct-error muted", errorDetail(lastError)) : null,
+    el("div", "acct-actions", retry, out));
   const wasOpen = box.querySelector(".acct-menu:not([hidden])") != null;
   menu.hidden = !wasOpen;
   toggle.setAttribute("aria-expanded", String(wasOpen));
@@ -312,7 +350,11 @@ export async function initAccount(container) {
   });
   document.addEventListener("lists-saved", schedulePush);
   document.addEventListener("lists-saved", maybeToast);
-  addEventListener("online", () => { if (user && status === "offline") push(); });
+  addEventListener("online", () => {
+    if (!user) return;
+    if (status === "error") retrySync();
+    else if (status === "offline" && ready) push();
+  });
   try {
     const [app, auth, store] = await Promise.all([
       import(`${SDK}/firebase-app.js`),
