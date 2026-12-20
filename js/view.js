@@ -8,6 +8,7 @@ import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile } from "./timeline.js";
 import { renderStadiumPanel, stadiumOf } from "./stadiums.js";
 import { starButton } from "./interested.js";
+import { favButton } from "./favorites.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -68,7 +69,7 @@ function teamName(league, side, short) {
  * focus: the team id the view is about (team scope), so the card reads
  *        "@ Texans  W 36–31"; null in multi-team views ("Bills @ Texans").
  */
-function gameCard(league, g, { focus, explain, showWhen, hideChip }) {
+function gameCard(league, g, { focus, explain, showWhen, hideChip, favs }) {
   const card = el("article", "game");
   card.dataset.id = g.id;
 
@@ -105,6 +106,11 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip }) {
   }
   if (isDecided(g.matchup) && !hideChip) meta.append(el("span", `chip m-${g.matchup}`, MATCHUP_LABELS[g.matchup] ?? g.matchup));
   card.append(meta);
+  // The open game (favs): a quiet star for each team, to favorite it.
+  if (favs) {
+    const teams = [g.away, g.home].map((s) => typeof s === "string" && league.teamById.get(s)).filter(Boolean);
+    if (teams.length) card.append(el("div", "fav-row", ...teams.map((t) => favButton(t))));
+  }
   card.append(starButton(g));
 
   if (isDecided(g.explanation)) {
@@ -238,7 +244,16 @@ export function renderSchedule(root, summary, league, view) {
       note.append(` Times are in your time zone (${tz.replace(/_/g, " ")}).`);
     }
     head.append(note);
-    if (view.focus && isDecided(season.status) && games.some((g) => isDecided(g.result))) head.append(record(games, view.focus));
+    if (view.focus) {
+      // The record once games are played, and (first season only) a star to favorite the team.
+      const rec = isDecided(season.status) && games.some((g) => isDecided(g.result)) ? record(games, view.focus) : null;
+      const team = i === 0 && league.teamById.get(view.focus);
+      if (rec || team) {
+        const line = rec ?? el("p", "record");
+        if (team) line.append(favButton(team, "Favorite"));
+        head.append(line);
+      }
+    }
     // One team, or one whole division (its teams share the same rotation).
     const oneDiv = !view.focus && view.teamIds.size > 1 && league.divisions.find((d) => [...view.teamIds].every((id) => d.teams.includes(id)));
     if (view.focus) head.append(divisionsPlayed(league, season, view.focus));
@@ -267,7 +282,7 @@ export function renderSchedule(root, summary, league, view) {
         filtered: view.filtered,
         at: view.at,
         // The tile opens with the explanation showing: that's what it's for.
-        card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true }),
+        card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true, favs: true }),
       }));
       return;
     }

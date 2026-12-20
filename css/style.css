@@ -379,6 +379,22 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-visit-form { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.3rem 0 0.5rem; }
 .st-visit-form select, .st-visit-form input { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; min-height: 2.5rem; }
 .st-visit-form select { flex: 1 1 14rem; min-width: 0; }
+.st-visit-form select:invalid { color: var(--muted); }
+.st-visit-form[hidden], .st-visit-open[hidden] { display: none; }
+.st-visit-form-btns { display: flex; gap: 0.4rem; }
+.st-visit-add { margin: 0.3rem 0 0.5rem; }
+/* Opened from "+ Add a visit": a small card with labels. */
+.st-visit-add .st-visit-form { flex-direction: column; align-items: stretch; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem; max-width: 30rem; }
+.st-visit-add .st-visit-form select { flex: 0 0 auto; }
+.st-visit-form-title { font-weight: 700; }
+.st-visit-fields, .st-visit-confirm { display: flex; flex-direction: column; gap: 0.4rem; }
+.st-visit-fields[hidden], .st-visit-confirm[hidden] { display: none; }
+.st-visit-note:empty { display: none; }
+.st-visit-note { margin: 0; font-size: 0.88rem; }
+.st-visit-game-pick { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; }
+.st-visit-game-pick.tc { border-left: 5px solid var(--t1); }
+@media (prefers-color-scheme: dark) { .st-visit-game-pick.tc { border-left-color: var(--t-bright); } }
+.st-visit-label { font-size: 0.85rem; font-weight: 600; margin-bottom: -0.2rem; }
 .st-visit-box > summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
 .st-visit-list { list-style: none; padding: 0; margin: 0; counter-reset: visit; display: flex; flex-direction: column; gap: 0.4rem; }
 .st-visit { counter-increment: visit; display: flex; align-items: flex-start; gap: 0.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.3rem 0.45rem 0.6rem; }
@@ -982,3 +998,35 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pl-dialog [data-team] { cursor: pointer; }
 .pl-bg > div.hl, .pl-bg > div.hov { background: color-mix(in srgb, #e0b100 30%, transparent); border-radius: 5px; color: var(--fg); }
 .pl-row.hl, .pl-row.hov { border-color: #b8860b; box-shadow: inset 0 0 0 1px #b8860b; background: color-mix(in srgb, #e0b100 14%, var(--card)); }
+/* ---- favorite teams: a quiet star on the open game and a team's schedule, and a Favorites row on top of the picker */
+.fav-btn { display: inline-flex; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.9rem; font-weight: 600; min-height: 2.2rem;
+  padding: 0.2rem 0.6rem; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.fav-btn .fav-ic { font-size: 1.45rem; line-height: 1; }
+.fav-btn.on { color: var(--fg); }
+.fav-btn.on .fav-ic { color: #e0a400; }
+@media (hover: hover) { .fav-btn:hover { background: var(--chip); } }
+.fav-row { display: flex; flex-wrap: wrap; gap: 0.2rem; margin: 0.3rem 0 0 -0.6rem; }
+.record .fav-btn { margin-left: 0.5rem; vertical-align: middle; font-size: 0.8rem; min-height: 2rem; padding: 0.15rem 0.65rem; border-color: var(--line); }
+.record .fav-btn .fav-ic { font-size: 1.05rem; }
+.pdiv.favs { grid-column: 1 / -1; background: color-mix(in srgb, #ffb612 9%, transparent); border: 1px solid color-mix(in srgb, #ffb612 45%, transparent);
+  border-radius: 10px; padding: 0.35rem 0.6rem 0.6rem; margin-bottom: 0.2rem; }
+.pdiv.favs .pchip.div { color: var(--fg); }
+.pdiv.favs .fav-st { color: #e0a400; margin-right: -0.2rem; }
+.pdiv.favs .pchip.div::after { content: "✎ Edit"; }
+.picker.fav-editing .pdiv.favs .pchip.div::after { content: "Done editing"; }
+.fav-note { display: none; font-size: 0.8rem; color: var(--fg); background: var(--bg); border-radius: 8px; padding: 0.4rem 0.6rem; margin: 0.1rem 0 0.5rem; }
+.picker.fav-editing .fav-note { display: block; }
+.fav-empty { font-size: 0.85rem; color: var(--muted); margin: 0.1rem 0 0; }
+/* the star on each team shows only while editing (and on the favorites themselves then) */
+.fav-mark { display: none; margin-left: 0.45rem; font-size: 1.1em; line-height: 1; color: var(--muted); }
+.picker.fav-editing .fav-mark { display: inline; }
+.pchip.fav .fav-mark { color: #e0a400; }
+.pchip.tc.on.fav .fav-mark { color: #ffd34d; }
+.picker.fav-editing .pdiv:not(.favs) .pchip.div::after { content: none; }
+.picker.fav-editing .quick { opacity: 0.45; pointer-events: none; }
+/* Game Plan's ticket */
+.ticket-ic { width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex: none; }
+.sec-icon .ticket-ic { width: 1.2rem; height: 1.2rem; }
+.cell.int::after { content: ""; width: 0.75rem; height: 0.75rem; top: 1px; right: 1px; background: #d4a000;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3C/svg%3E") center / contain no-repeat; }
