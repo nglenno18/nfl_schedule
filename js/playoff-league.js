@@ -1,11 +1,13 @@
-// League Playoff Picture: a pop-up with both conferences' seeds if the season
-// ended today, the teams still in the hunt, and each team's odds. Tapping a team
-// opens its full Playoff Picture breakdown in the same pop-up. Opened from the
-// Playoff standings button beside the Division rotation button.
+// Playoff Standings: a pop-up that steps (or swipes) through the seasons, like
+// Division Rotation. A finished season shows its final seeds and everyone who
+// missed. The season being played shows (from its halfway point) the seeds if
+// it ended today, the teams still in the hunt, and each team's odds; tapping a
+// team opens its full Playoff Picture breakdown in the same pop-up.
 
 import { prepare, today, leagueOdds } from "./playoffs.js";
 import { renderPlayoffs, breakdownReady, pctText } from "./playoff-view.js";
 import { paintTeam } from "./colors.js";
+import { loadSeason } from "./data.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -14,6 +16,7 @@ function el(tag, cls, ...children) {
   return e;
 }
 
+const ord = (n) => `${n}${["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0]}`;
 const rec = (w, l, t) => `${w}–${l}${t ? `–${t}` : ""}`;
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
@@ -41,7 +44,7 @@ function oddsBadge(o) {
   return el("span", `pl-odds ${p >= 0.99 ? "b-in" : p <= 0.01 ? "b-out" : "b-maybe"}`, p <= 0 ? "under 1%" : pctText(p));
 }
 
-function confCard(league, P, conf, odds, mine, onPick) {
+function confCard(league, P, conf, odds, mine, onPick, final) {
   const rows = today(P, conf);
   const card = el("section", "pl-conf");
   card.dataset.conf = conf;
@@ -54,7 +57,8 @@ function confCard(league, P, conf, odds, mine, onPick) {
       el("span", "pl-sn", String(r.seed)), ab,
       el("span", "pl-name", el("b", null, t.name), el("span", "pl-note muted", note)),
       el("span", "pl-rec", rec(r.w, r.l, r.t)),
-      oddsBadge(odds?.get(t.id)));
+      final ? el("span", `pl-odds ${r.seed <= 7 ? "b-in" : "b-out"}`, r.seed <= 7 ? "In" : "Out") : oddsBadge(odds?.get(t.id)));
+    if (final) return b;
     b.type = "button";
     b.title = `The ${t.location} ${t.name}' full Playoff Picture`;
     b.addEventListener("click", () => onPick(t.id));
@@ -72,6 +76,12 @@ function confCard(league, P, conf, odds, mine, onPick) {
   // Games back, the usual way: half the win gap plus half the loss gap.
   const behind = (r) => ((seventh.w - r.w) + (r.l - seventh.l)) / 2;
   const rest = rows.slice(7);
+  if (final) {
+    const m = el("div", "pl-list");
+    for (const r of rest) m.append(row(r, `${league.divisionById.get(league.teamById.get(r.team).division).name.split(" ")[1]} · ${ord(r.seed)} in the ${conf}`));
+    card.append(el("h4", "pl-hunt", "Missed the playoffs"), m);
+    return card;
+  }
   const hunt = rest.filter((r) => !odds || odds.get(r.team).alive);
   const out = odds ? rest.filter((r) => !odds.get(r.team).alive) : [];
   if (hunt.length) {
@@ -90,35 +100,53 @@ function confCard(league, P, conf, odds, mine, onPick) {
 
 let open = null;
 
+/** Seasons with standings to show: finished ones, and the one being played once it's halfway. */
+export async function standingsSeasons(index) {
+  const out = [];
+  for (const e of index) {
+    if (e.status === "final") out.push(e);
+    else if (e.status === "in_progress") {
+      const season = await loadSeason(e).catch(() => null);
+      if (season && halfway(season)) out.push(e);
+    }
+  }
+  return out;
+}
+
+function halfway(season) {
+  const { played, total } = progress(season);
+  return total > 0 && played >= total / 2;
+}
+
 /**
- * Open the league Playoff Picture for `entry` (the season being played).
- * mine: team ids to highlight (the picked teams).
+ * Open Playoff Standings. entries: from standingsSeasons(); year: the season to
+ * open on; mine: team ids to highlight (the picked teams).
  */
-export async function openLeaguePlayoffs(league, season, mine = new Set()) {
+export async function openLeaguePlayoffs(league, entries, year, mine = new Set()) {
   open?.close();
-  const { P, odds } = prepared(league, season);
-  const { played, total, week } = progress(season);
-  const over = played === total;
-  const canBreak = breakdownReady(season);
+  let i = Math.max(0, entries.findIndex((e) => e.season === year));
 
   const close = el("button", "rot-close", "×");
-  close.type = "button";
   close.setAttribute("aria-label", "Close");
+  const prev = el("button", "rot-step", "‹"), next = el("button", "rot-step", "›");
+  prev.setAttribute("aria-label", "Previous season");
+  next.setAttribute("aria-label", "Next season");
+  const yr = el("b", "rot-year");
+  const stepper = el("div", "rot-stepper", prev, yr, next);
   const sub = el("span", "muted");
   const titleText = el("b", null, "Playoff Standings");
   const back = el("button", "pl-back", "‹ All teams");
-  back.type = "button";
   back.hidden = true;
+  for (const b of [close, prev, next, back]) b.type = "button";
   const seg = el("div", "pl-seg");
   seg.setAttribute("role", "tablist");
   const body = el("div", "rot-scroll");
   const dlg = el("dialog", "rot-dialog pl-dialog",
     el("div", "rot-top", el("span", "rot-ic big pl-ic", "🏆"), el("div", "rot-title", titleText, sub), close),
-    el("div", "pl-bar", back, seg), body);
+    stepper, el("div", "pl-bar", back, seg), body);
   dlg.setAttribute("aria-label", "Playoff standings");
 
-  // Phones show one conference at a time (tabs or a swipe); wider screens show both.
-  let conf = [...mine].map((id) => league.teamById.get(id)?.conference)[0] ?? "AFC";
+  // Phones show one conference at a time (tabs); wider screens show both.
   const tabs = ["AFC", "NFC"].map((c) => {
     const b = el("button", null, c);
     b.type = "button";
@@ -128,27 +156,32 @@ export async function openLeaguePlayoffs(league, season, mine = new Set()) {
     return b;
   });
   function setConf(c) {
-    conf = c;
     dlg.dataset.conf = c;
     tabs.forEach((b) => { b.classList.toggle("on", b.textContent === c); b.setAttribute("aria-selected", String(b.textContent === c)); });
   }
-  setConf(conf);
+  setConf([...mine].map((id) => league.teamById.get(id)?.conference)[0] ?? "AFC");
 
-  let view = "table", scrollY = 0, oddsNow = null;
-  function showTable(o) {
+  let view = "table", scrollY = 0, cur = null, token = 0; // cur: { season, P, odds, final }
+  function showTable(dir = 0) {
     view = "table";
     back.hidden = true;
     seg.hidden = false;
+    stepper.hidden = false;
     titleText.textContent = "Playoff Standings";
-    sub.textContent = over ? `${season.season} final seeds` : `${season.season} · if the season ended today, week ${week}`;
+    const { season, P, odds, final } = cur;
+    sub.textContent = final ? "Final seeds" : `If the season ended today, week ${progress(season).week}`;
     const grid = el("div", "pl-grid",
-      confCard(league, P, "AFC", o, mine, showTeam),
-      confCard(league, P, "NFC", o, mine, showTeam));
-    const foot = el("p", "pp-foot muted", o
-      ? `Odds from ${(3000).toLocaleString()} simulated finishes of the ${P.remaining.length} games left, each a coin flip, seeded with the NFL's tiebreakers. "Out" means they missed in every finish, even winning out. Tap a team for its full picture.`
-      : "Working out everyone's odds…");
-    body.replaceChildren(grid, foot);
-    body.scrollTop = scrollY;
+      confCard(league, P, "AFC", odds, mine, showTeam, final),
+      confCard(league, P, "NFC", odds, mine, showTeam, final));
+    const foot = el("p", "pp-foot muted", final
+      ? `The seeds the ${season.season} regular season ended with.`
+      : odds
+        ? `Odds from ${(3000).toLocaleString()} simulated finishes of the ${P.remaining.length} games left, each a coin flip, seeded with the NFL's tiebreakers. "Out" means they missed in every finish, even winning out. Tap a team for its full picture.`
+        : "Working out everyone's odds…");
+    const wrap = el("div", "rot-body", grid, foot);
+    if (dir) wrap.classList.add(dir > 0 ? "from-right" : "from-left");
+    body.replaceChildren(wrap);
+    body.scrollTop = dir ? 0 : scrollY;
   }
   function showTeam(id) {
     scrollY = body.scrollTop;
@@ -156,37 +189,59 @@ export async function openLeaguePlayoffs(league, season, mine = new Set()) {
     const t = league.teamById.get(id);
     back.hidden = false;
     seg.hidden = true;
+    stepper.hidden = true;
     titleText.textContent = `${t.location} ${t.name}`;
     sub.textContent = "What they need to make the playoffs";
     const slot = el("div", "playoffs pl-team");
     body.replaceChildren(slot);
     body.scrollTop = 0;
-    if (canBreak) renderPlayoffs(slot, league, season, [id], { open: true });
-    else slot.append(el("p", "muted", over ? "The regular season is over, so the seeds are set." : "The full breakdown opens at the halfway point of the season."));
+    if (breakdownReady(cur.season)) renderPlayoffs(slot, league, cur.season, [id], { open: true });
+    else slot.append(el("p", "muted", "The regular season is over, so the seeds are set."));
   }
-  back.addEventListener("click", () => showTable(oddsNow));
+  back.addEventListener("click", () => showTable());
+
+  async function show(n, dir = 0) {
+    i = Math.min(entries.length - 1, Math.max(0, n));
+    const entry = entries[i], t = ++token;
+    yr.textContent = entry.season;
+    prev.disabled = i === 0;
+    next.disabled = i === entries.length - 1;
+    const season = await loadSeason(entry);
+    if (t !== token) return;
+    const { played, total } = progress(season);
+    const final = played === total;
+    if (final) cur = { season, P: prepare(league, season), odds: null, final };
+    else {
+      const c = prepared(league, season);
+      cur = { season, P: c.P, odds: null, final };
+      c.odds.then((o) => { if (t === token && cur.season === season) { cur.odds = o; if (view === "table" && dlg.open) showTable(); } });
+    }
+    scrollY = 0;
+    showTable(dir);
+    for (const k of [i - 1, i + 1]) if (entries[k]) loadSeason(entries[k]);
+  }
+  prev.addEventListener("click", () => show(i - 1, -1));
+  next.addEventListener("click", () => show(i + 1, 1));
 
   close.addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // tap outside the card
   dlg.addEventListener("keydown", (e) => {
     if (view !== "table") return;
-    if (e.key === "ArrowLeft") setConf("AFC");
-    if (e.key === "ArrowRight") setConf("NFC");
+    if (e.key === "ArrowLeft") show(i - 1, -1);
+    if (e.key === "ArrowRight") show(i + 1, 1);
   });
-  // Swipe between the conferences on a phone.
+  // Swipe left or right to change season, as in Division Rotation.
   let sx = 0, sy = 0;
   dlg.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   dlg.addEventListener("touchend", (e) => {
     if (view !== "table") return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) setConf(dx < 0 ? "NFC" : "AFC");
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) dx < 0 ? show(i + 1, 1) : show(i - 1, -1);
   });
   dlg.addEventListener("close", () => { dlg.remove(); if (open === dlg) open = null; });
 
   document.body.append(dlg);
   open = dlg;
   dlg.showModal();
-  showTable(null);
-  oddsNow = await odds;
-  if (dlg.open && view === "table") showTable(oddsNow);
+  await show(i);
 }

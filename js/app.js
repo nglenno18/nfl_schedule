@@ -15,7 +15,7 @@ import { sharedView } from "./shared.js";
 import { initAccount } from "./account.js";
 import { renderPlayoffs } from "./playoff-view.js";
 import { openRotation } from "./rotation.js";
-import { openLeaguePlayoffs } from "./playoff-league.js";
+import { openLeaguePlayoffs, standingsSeasons } from "./playoff-league.js";
 
 const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
@@ -596,13 +596,16 @@ async function main() {
     const div = ids.length && league.divisions.find((d) => ids.every((id) => d.teams.includes(id)));
     openRotation(league, state.years[0] ?? defaultYear(), div?.id).catch(showError);
   });
-  // Playoff Picture: the whole league, while a season is being played.
-  const playing = seasonIndex.find((e) => e.status === "in_progress");
-  $("#playoffs-open").hidden = !playing;
-  $("#playoffs-open").addEventListener("click", () => {
-    // Picked teams are highlighted; a pick made in the pop-up also redraws the page's own Playoff Picture.
-    loadSeason(playing).then((season) => openLeaguePlayoffs(league, season, new Set(state.teams))).catch(showError);
-  });
+  // Playoff Standings: finished seasons, and the one being played from its halfway point.
+  standingsSeasons(seasonIndex).then((entries) => {
+    $("#playoffs-open").hidden = !entries.length;
+    $("#playoffs-open").addEventListener("click", () => {
+      // Opens on the latest season with standings that's in view (or before it); picked teams are outlined.
+      const last = Math.max(...state.years, 0);
+      const at = entries.filter((e) => e.season <= last).at(-1) ?? entries.at(-1);
+      openLeaguePlayoffs(league, entries, at.season, new Set(state.teams)).catch(showError);
+    });
+  }).catch(showError);
   $("#this-season").addEventListener("click", () => apply({ ...state, years: [defaultYear()], current: true }).catch(showError));
 
   $("#filters").addEventListener("change", (e) => {
