@@ -484,9 +484,12 @@ async function apply(next) {
   await Promise.all([showInterested(), showPlayoffs()]);
 }
 
-/** "Playoff Picture": one section per picked team (up to 4), in the second half of a season. */
+/**
+ * "Playoff Picture": one section per picked team (up to 4), in the second half
+ * of a season, and only while the picked seasons include the one being played.
+ */
 async function showPlayoffs() {
-  const entry = seasonIndex.find((e) => e.status === "in_progress");
+  const entry = seasonIndex.find((e) => e.status === "in_progress" && state.years.includes(e.season));
   const season = entry ? await loadSeason(entry).catch(() => null) : null;
   renderPlayoffs($("#playoffs"), league, season, [...state.teams]);
 }
