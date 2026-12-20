@@ -913,6 +913,9 @@ body.viewing-shared { padding-bottom: 7rem; }
 
 /* ---- League Playoff Picture pop-up (js/playoff-league.js) ---- */
 .rot-field:has(.pl-open:not([hidden])) { flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+/* On their own line the two buttons split the full width evenly. */
+.rot-field:has(.pl-open:not([hidden])) .rot-open { flex: 1 1 0; justify-content: center; }
+@container (min-width: 900px) { .rot-field:has(.pl-open:not([hidden])) .rot-open { flex: none; } }
 .pl-ic { background: #203731; color: #ffb612; }
 .pl-bar { display: flex; align-items: center; justify-content: center; padding: 0.2rem 0.9rem 0.5rem; }
 .pl-bar:not(:has(> :not([hidden]))) { display: none; }
