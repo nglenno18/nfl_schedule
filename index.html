@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#013369">
   <title>Stadium Season</title>
   <!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->
-  <link rel="stylesheet" href="css/style.css?v=6d89a6cdff">
-  <script type="importmap">{"imports":{"./js/account.js":"./js/account.js?v=832808bbb6","./js/app.js":"./js/app.js?v=c531db0e21","./js/backup.js":"./js/backup.js?v=ebac672ea2","./js/colors.js":"./js/colors.js?v=399f0d9cbc","./js/data.js":"./js/data.js?v=67a69f7832","./js/facts.js":"./js/facts.js?v=f5e99555b9","./js/firebase-config.js":"./js/firebase-config.js?v=29aab9f16f","./js/interested.js":"./js/interested.js?v=afe8b7c3ac","./js/playoff-view.js":"./js/playoff-view.js?v=817eb64acc","./js/playoffs.js":"./js/playoffs.js?v=08923350c4","./js/rotation.js":"./js/rotation.js?v=b891a0810b","./js/section.js":"./js/section.js?v=ec9e1e9ee9","./js/shared.js":"./js/shared.js?v=3fa380296b","./js/stadiums.js":"./js/stadiums.js?v=ea20b5f6d2","./js/timeline.js":"./js/timeline.js?v=9baf505b33","./js/view.js":"./js/view.js?v=d7e8479f07","./js/visits.js":"./js/visits.js?v=b5f1ee5fa0"}}</script>
-  <script type="module" src="js/app.js?v=c531db0e21"></script>
+  <link rel="stylesheet" href="css/style.css?v=0d48cb9f76">
+  <script type="importmap">{"imports":{"./js/account.js":"./js/account.js?v=832808bbb6","./js/app.js":"./js/app.js?v=4eb38acf03","./js/backup.js":"./js/backup.js?v=ebac672ea2","./js/colors.js":"./js/colors.js?v=399f0d9cbc","./js/data.js":"./js/data.js?v=67a69f7832","./js/facts.js":"./js/facts.js?v=f5e99555b9","./js/firebase-config.js":"./js/firebase-config.js?v=29aab9f16f","./js/interested.js":"./js/interested.js?v=afe8b7c3ac","./js/playoff-league.js":"./js/playoff-league.js?v=4c89ec3d6f","./js/playoff-view.js":"./js/playoff-view.js?v=3a125a13cd","./js/playoffs.js":"./js/playoffs.js?v=cddece1081","./js/rotation.js":"./js/rotation.js?v=b891a0810b","./js/section.js":"./js/section.js?v=ec9e1e9ee9","./js/shared.js":"./js/shared.js?v=3fa380296b","./js/stadiums.js":"./js/stadiums.js?v=ea20b5f6d2","./js/timeline.js":"./js/timeline.js?v=9baf505b33","./js/view.js":"./js/view.js?v=d7e8479f07","./js/visits.js":"./js/visits.js?v=b5f1ee5fa0"}}</script>
+  <script type="module" src="js/app.js?v=4eb38acf03"></script>
   <!-- assets:end -->
 </head>
 <body>
@@ -52,6 +52,7 @@
       </div>
       <div class="field rot-field">
         <button type="button" id="rotation-open" class="rot-open" aria-haspopup="dialog"><span class="rot-ic" aria-hidden="true">⟳</span> Division rotation</button>
+        <button type="button" id="playoffs-open" class="rot-open pl-open" aria-haspopup="dialog" hidden><span class="rot-ic" aria-hidden="true">🏆</span> Playoff picture</button>
       </div>
     </form>
     <div id="chosen" class="chosen" aria-label="Selected"></div>

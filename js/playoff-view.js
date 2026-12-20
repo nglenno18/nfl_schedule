@@ -31,7 +31,7 @@ const store = {
   sset: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
-const pctText = (p) => {
+export const pctText = (p) => {
   if (p >= 0.9995) return "100%";
   if (p > 0.99) return "over 99%";
   if (p <= 0) return "0%";
@@ -44,7 +44,7 @@ const rec = (w, l, t) => `${w}–${l}${t ? `–${t}` : ""}`;
 const MAX_TEAMS = 4; // a whole division
 
 let ctx = null; // the team being drawn: { root, league, season, P, team, goal, picks, cache, token }
-let ctxs = []; // one per team shown
+let groups = new Map(); // root element -> its contexts, one per team shown (the page, and the league pop-up)
 let shared = null; // { league, season, P, picks: Map gameId -> winner id, cache } for all of them
 
 /**
@@ -52,12 +52,10 @@ let shared = null; // { league, season, P, picks: Map gameId -> winner id, cache
  * per picked team, for 1 to 4 teams, from the halfway point of a season still
  * being played. season: the in-progress season file, or null to hide it.
  */
-export function renderPlayoffs(root, league, season, teams) {
-  const reg = season ? season.games.filter((g) => (!g.type || g.type === "REG") && typeof g.home === "string") : [];
-  const played = reg.filter((g) => g.result).length;
-  if (!teams.length || teams.length > MAX_TEAMS || !reg.length || played === reg.length || played < reg.length / 2) {
+export function renderPlayoffs(root, league, season, teams, { open = false } = {}) {
+  if (!teams.length || teams.length > MAX_TEAMS || !breakdownReady(season)) {
     root.replaceChildren();
-    ctxs = [];
+    groups.delete(root);
     return;
   }
   if (!shared || shared.season !== season) {
@@ -70,19 +68,31 @@ export function renderPlayoffs(root, league, season, teams) {
   }
   let goal = store.get(GOAL_KEY, "playoffs");
   if (!GOALS[goal]) goal = "playoffs";
-  ctxs = teams.map((team) => {
+  const ctxs = teams.map((team) => {
     const slot = el("div", "pp-slot");
-    const c = { ...shared, team, goal, root: slot, token: 0 };
+    const c = { ...shared, team, goal, root: slot, token: 0, open };
     // Whatever is tapped inside a team's section works on that team.
     for (const type of ["click", "change", "toggle"]) slot.addEventListener(type, () => { ctx = c; }, true);
     return c;
   });
   root.replaceChildren(...ctxs.map((c) => c.root));
-  drawAll();
+  groups.set(root, ctxs);
+  for (const c of ctxs) { ctx = c; draw(); }
 }
 
+/** The breakdown shows from the halfway point of the regular season until its last game. */
+export function breakdownReady(season) {
+  const reg = season ? season.games.filter((g) => (!g.type || g.type === "REG") && typeof g.home === "string") : [];
+  const played = reg.filter((g) => g.result).length;
+  return reg.length > 0 && played < reg.length && played >= reg.length / 2;
+}
+
+/** Picks are shared, so a pick redraws every Playoff Picture on screen. */
 function drawAll() {
-  for (const c of ctxs) { ctx = c; draw(); }
+  for (const [root, list] of groups) {
+    if (!root.isConnected) { groups.delete(root); continue; }
+    for (const c of list) { ctx = c; draw(); }
+  }
 }
 
 function saveState() {
@@ -115,14 +125,14 @@ function draw() {
   const token = ++ctx.token;
   const openKey = `${OPEN_KEY}:${ctx.team}`;
   const box = el("details", "sec sec-playoffs");
-  box.open = store.sget(openKey) === "1";
+  box.open = ctx.open || store.sget(openKey) === "1";
   const t = ctx.team ? league.teamById.get(ctx.team) : null;
   const left = t ? ctx.P.remaining.filter((g) => g.home === t.id || g.away === t.id).length : 0;
   const sub = el("span", "pp-sub", t ? `${t.name}: ${left} game${left === 1 ? "" : "s"} left · what they need to get in` : "Pick a team to see everything it needs to make the playoffs");
   box.append(sectionSummary("🏆", "Playoff Picture", "", sub));
   paint(box, t);
   box.addEventListener("toggle", () => {
-    store.sset(openKey, box.open ? "1" : "0");
+    if (!ctx.open) store.sset(openKey, box.open ? "1" : "0");
     if (box.open && !box.dataset.filled) fill(box, token);
   });
   root.replaceChildren(box);
@@ -202,7 +212,7 @@ function results(A) {
   const odds = A.odds[goal];
   const status = odds >= 0.9995 ? "In every simulated finish" : odds <= 0 ? "Out in every simulated finish" : null;
   const seventh = now[6];
-  const gap = mine.seed > 7 ? (seventh.w + seventh.t / 2) - (mine.w + mine.t / 2) : 0;
+  const gap = mine.seed > 7 ? ((seventh.w - mine.w) + (mine.l - seventh.l)) / 2 : 0; // games back
   const hero = el("div", "pp-hero",
     el("div", "pp-big", el("div", "pp-pct", pctText(odds)), el("div", "pp-lbl", goalWords)),
     el("div", "pp-now",
