@@ -48,7 +48,7 @@ a { color: inherit; }
 .acct-dot.synced { background: var(--win); }
 .acct-dot.syncing { background: #e0a800; }
 .acct-dot.error, .acct-dot.offline { background: var(--loss); }
-.acct-menu { position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; width: min(16rem, calc(100vw - 1.5rem)); background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); padding: 0.7rem 0.8rem; font-size: 0.85rem; }
+.acct-menu { color: var(--fg); position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; width: min(16rem, calc(100vw - 1.5rem)); background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); padding: 0.7rem 0.8rem; font-size: 0.85rem; }
 .acct-menu[hidden] { display: none; }
 .acct-menu p { margin: 0 0 0.3rem; overflow-wrap: anywhere; }
 .acct-name { font-weight: 700; }
@@ -56,6 +56,8 @@ a { color: inherit; }
 .acct-status { font-size: 0.8rem; color: var(--muted); }
 .acct-status.synced { color: var(--win); }
 .acct-status.error { color: var(--loss); }
+.acct-error { font-size: 0.75rem; margin: 0; }
+.acct-actions { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .acct-signout { margin-top: 0.3rem; font: inherit; font-size: 0.82rem; color: var(--fg); background: var(--chip); border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.7rem; cursor: pointer; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: flex-end; margin: 0; }
 .field { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.8rem; color: var(--muted); border: 0; padding: 0; margin: 0; min-width: 0; }
