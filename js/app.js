@@ -503,6 +503,13 @@ async function apply(next) {
     loadFacts().catch(() => null),
   ]);
   const visitGames = [...recentVisitGames, ...pastGames];
+  // Games within a week or so of a day, for adding a visit by team or to check a stadium's day.
+  const findVisitGames = async (date) => {
+    const y = Number(date.slice(0, 4)) - (Number(date.slice(5, 7)) <= 2 ? 1 : 0);
+    const entries = seasonIndex.filter((e) => Math.abs(e.season - y) <= 1);
+    const [recent, past] = await Promise.all([loadGames(entries), y <= seasonIndex[0].season ? loadPastGames() : []]);
+    return [...recent, ...past];
+  };
   if (token !== renderToken) return;
   const focus = state.teams.size === 1 ? [...state.teams][0] : null;
   const who = focus ? `the ${league.teamById.get(focus).name}` : state.teams.size ? "these teams" : "NFL teams";
@@ -521,6 +528,7 @@ async function apply(next) {
     onToggleVs: (id) => apply(toggleOpponent(id)).catch(showError),
     visits,
     visitGames,
+    findVisitGames,
     onVisitsChange: () => apply(state).catch(showError),
     teamPicked: state.teams.size > 0,
     onModeSwitch: (m) => apply(switchMapMode(m)).catch(showError),
