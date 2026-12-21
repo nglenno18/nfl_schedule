@@ -3669,7 +3669,12 @@
       "explanation": "Division game: NFC North rivals play each other twice every season, once at each stadium.",
       "week": 15,
       "date": "2026-12-20",
-      "kickoff": "2026-12-20T19:20:00-06:00"
+      "kickoff": "2026-12-20T19:20:00-06:00",
+      "result": {
+        "home": 24,
+        "away": 27,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-NE-KC",
