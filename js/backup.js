@@ -191,21 +191,49 @@ export function addSharedToMine({ gameIds = new Set(), visitDates = new Map() } 
   return { visitsAdded, gamesAdded };
 }
 
-/** Put text on the clipboard, with a fallback for browsers without the async API. */
-export async function copyText(text) {
+/** Focus and select a real, rendered text field before the legacy copy command. */
+function selectCopyField(field) {
   try {
-    await navigator.clipboard.writeText(text);
-    return true;
+    field.focus({ preventScroll: true });
   } catch {
-    const ta = Object.assign(document.createElement("textarea"), { value: text });
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
-    document.body.append(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand("copy"); } catch { /* not allowed */ }
+    field.focus();
+  }
+  field.select();
+  field.setSelectionRange(0, field.value.length);
+}
+
+function legacyCopy(field) {
+  try {
+    selectCopyField(field);
+    return document.execCommand("copy") === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Put text on the clipboard. When the modern API is absent, the fallback runs
+ * synchronously inside the original tap instead of losing user activation. */
+export async function copyText(text, field = null) {
+  try {
+    if (typeof navigator.clipboard?.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* denied by browser: still try the legacy route */ }
+
+  // A rendered field is more reliable on mobile than an unfocused hidden textarea.
+  // For toolbar buttons, the caller's field is visible already.
+  if (field) return field.value === text && legacyCopy(field);
+  const previous = document.activeElement;
+  const ta = Object.assign(document.createElement("textarea"), { value: text });
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;opacity:0;top:0;left:0;width:1px;height:1px;font-size:16px";
+  document.body.append(ta);
+  try {
+    return legacyCopy(ta);
+  } finally {
     ta.remove();
-    return ok;
+    try { previous?.focus({ preventScroll: true }); } catch { /* focus was lost */ }
   }
 }
 
@@ -233,24 +261,93 @@ function el(tag, cls, ...children) {
   return e;
 }
 
-/** A button that copies, then says so for a moment. */
-function copyButton(label, cls, getText) {
-  const b = el("button", `int-tool ${cls}`, label);
-  b.type = "button";
-  b.addEventListener("click", async () => {
-    const ok = await copyText(getText());
-    b.textContent = ok ? "✓ Copied" : "Couldn't copy";
-    b.classList.toggle("done", ok);
-    setTimeout(() => { b.textContent = label; b.classList.remove("done"); }, 2000);
-  });
-  return b;
-}
-
-/** The copy buttons, the same in My Visits and Game Plan: both cover both lists. */
+/** The copy buttons, the same in My Visits and Game Plan: both cover both lists.
+ * Both expose the exact text even if a browser blocks the clipboard. */
 export function listTools() {
   const bar = el("div", "int-tools");
-  bar.append(copyButton("📋 Copy list", "copy-list", allListsText));
-  bar.append(copyButton("🔗 Copy share link", "copy-share", shareLink));
+  const status = el("p", "copy-status");
+  status.setAttribute("role", "status");
+  const field = el("textarea", "copy-field");
+  field.readOnly = true;
+  field.spellcheck = false;
+  const retry = el("button", "int-tool", "Copy again");
+  retry.type = "button";
+  const select = el("button", "int-tool", "Select text");
+  select.type = "button";
+  const summary = el("summary", "copy-preview-heading", "Show copied text");
+  const preview = el("details", "copy-preview", summary, field, el("div", "copy-preview-actions", retry, select));
+  preview.hidden = true;
+  status.hidden = true;
+  let request = 0;
+  let active = null;
+  let label = "";
+  let resetTimer;
+
+  function resetButton() {
+    clearTimeout(resetTimer);
+    if (!active) return;
+    active.textContent = label;
+    active.classList.remove("done");
+  }
+
+  function result(ok, mine) {
+    if (mine !== request) return;
+    status.textContent = ok ? "Copied to clipboard." : "Clipboard access was blocked. Select the text below and use your device's Copy command.";
+    summary.textContent = ok ? "Show copied text" : "Copy manually";
+    if (ok) {
+      if (document.activeElement === field) {
+        try { active?.focus({ preventScroll: true }); } catch { /* keep current focus */ }
+      }
+      preview.open = false;
+      active?.classList.add("done");
+      if (active) active.textContent = "✓ Copied";
+      resetTimer = setTimeout(resetButton, 2000);
+    } else {
+      preview.open = true;
+      if (active) active.textContent = label;
+    }
+  }
+
+  const button = (caption, cls, getText, name, rows) => {
+    const b = el("button", `int-tool ${cls}`, caption);
+    b.type = "button";
+    b.addEventListener("click", async () => {
+      resetButton();
+      const mine = ++request;
+      active = b;
+      label = caption;
+      status.hidden = false;
+      status.textContent = "Copying…";
+      try {
+        field.value = getText();
+        field.rows = rows;
+        field.setAttribute("aria-label", name);
+        preview.hidden = false;
+        // Keep the field rendered while copying so the fallback can focus it.
+        preview.open = true;
+        summary.textContent = "Show text";
+        result(await copyText(field.value, field), mine);
+      } catch {
+        if (mine !== request) return;
+        preview.hidden = true;
+        status.textContent = "Couldn't prepare the text to copy. Please refresh and try again.";
+      }
+    });
+    return b;
+  };
+
+  retry.addEventListener("click", async () => {
+    resetButton();
+    const mine = ++request;
+    // Use this fresh tap's activation directly on the visible, selected text.
+    if (legacyCopy(field)) { result(true, mine); return; }
+    result(await copyText(field.value, field), mine);
+  });
+  select.addEventListener("click", () => selectCopyField(field));
+
+  bar.append(button("📋 Copy list", "copy-list", allListsText, "Game Plan and visits", 6));
+  bar.append(button("🔗 Copy share link", "copy-share", shareLink, "Share link", 3));
+  bar.append(status, preview);
   bar.append(el("p", "int-tools-note", sharedView()
     ? "Both buttons cover the Game Plan and visits you're looking at. The share link passes them on as they are."
     : "Both buttons cover Game Plan and My Visits. Send the share link to friends: it shows them your Game Plan and visits without changing their own lists."));
