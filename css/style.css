@@ -486,6 +486,12 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .int-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.6rem 0 0.4rem; }
 .int-tool { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: inherit; cursor: pointer; }
 .int-tool.done { background: #e6f6ec; color: #1d7a43; border-color: #b9e3c8; }
+.copy-status { flex-basis: 100%; margin: 0.1rem 0 0; color: var(--muted); font-size: 0.82rem; }
+.copy-preview { width: 100%; min-width: 0; margin: 0; }
+.copy-status[hidden], .copy-preview[hidden] { display: none; }
+.copy-preview-heading { color: var(--accent); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.copy-field { display: block; width: 100%; min-width: 0; max-height: 11rem; margin-top: 0.4rem; padding: 0.55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; font-size: 16px; resize: vertical; user-select: text; -webkit-user-select: text; overflow-wrap: anywhere; }
+.copy-preview-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
 .int-tools-note { flex-basis: 100%; margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--muted); }
 .restored { margin: 0.5rem 0; padding: 0.55rem 0.8rem; border-radius: 8px; background: #e6f6ec; color: #1d7a43; font-weight: 600; }
 /* Signed out: a note at the top of Game Plan and My Visits, and a one-time pop-up after the first save (js/account.js). */
