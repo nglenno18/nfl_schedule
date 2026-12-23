@@ -96,8 +96,9 @@ assert.deepEqual(writes, []);
 openSharedImport(league, view, details, addSharedToMine);
 dialog = document.body.querySelector("dialog");
 inputs = dialog.querySelectorAll("input");
-inputs[1].checked = true;
-inputs[4].checked = true;
+const choices = dialog.querySelectorAll(".shared-choice");
+choices.find(c => c.textContent.includes("Chicago Bears @ Green Bay Packers")).querySelector("input").checked = true;
+choices.find(c => c.textContent.includes("Lambeau Field") && c.textContent.includes(new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" }).format(new Date("2024-10-06T12:00:00Z")))).querySelector("input").checked = true;
 dialog.querySelector(".shared-import-list").dispatchEvent(new Event("change"));
 assert.equal(findButton("Save selected").disabled, false);
 findButton("Save selected").click();
@@ -131,6 +132,33 @@ assert.deepEqual(sharedView().plan, [first]);
 writes = [];
 closeSharedView();
 assert.deepEqual(writes, []);
+
+// Picker sorting is independent of sender ordering, and includes projected games.
+const future = { ...first, id: "2028-test", season: 2028 };
+const later = { ...second, id: "2027-later", season: 2027 };
+const earlier = { ...already, id: "2027-earlier", season: 2027 };
+const tbd = { ...first, id: "2027-tbd", season: 2027 };
+const orderingView = {
+  plan: [earlier, first, tbd, future, later],
+  visits: { GB: ["2025-09-15", "2023-09-15"], TB: ["2024-09-15"] }
+};
+const orderingSnapshot = structuredClone(orderingView);
+openSharedImport(league, orderingView, [
+  { ...earlier, date: "2027-09-01" }, { ...later, date: "2027-12-01" },
+  { ...first, date: "2026-12-01" }, future, tbd
+], () => {});
+dialog = document.body.querySelector("dialog");
+const labels = dialog.querySelectorAll(".shared-choice");
+assert.deepEqual(labels.slice(0, 5).map(c => c.querySelector("small").textContent.split(" · ").find(s => s.endsWith("season"))),
+  ["2028 season", "2027 season", "2027 season", "2027 season", "2026 season"]);
+const fmt = d => new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
+assert.ok(labels[1].textContent.includes(fmt("2027-12-01")));
+assert.ok(labels[2].textContent.includes(fmt("2027-09-01")));
+assert.ok(labels[3].textContent.includes("Date TBD"));
+assert.deepEqual(labels.slice(5).map(c => c.querySelector("small").textContent.split(" · ")[0]),
+  ["2023-09-15", "2024-09-15", "2025-09-15"].map(fmt));
+assert.deepEqual(orderingView, orderingSnapshot);
+dialog.close();
 
 // The same native, closed details contains both the list and the mini-grid
 // for team, division, and multi-season views.

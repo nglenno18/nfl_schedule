@@ -34,7 +34,11 @@ export function openSharedImport(league, view, games, onSave) {
   list.append(el("div", "shared-import-tools", all, clear));
   if (view.plan.length) {
     const group = el("fieldset", null, el("legend", null, "Game Plan"));
-    for (const e of view.plan) {
+    // Newest season first, then newest scheduled date. Unknown dates go last
+    // within their season; never reorder the shared list itself.
+    const plan = [...view.plan].sort((a, b) => b.season - a.season ||
+      (byId.get(b.id)?.date ?? "").localeCompare(byId.get(a.id)?.date ?? "") || a.id.localeCompare(b.id));
+    for (const e of plan) {
       const g = byId.get(e.id);
       const detail = g?.date ? `${day(g.date)} · ${e.season} season` : `${e.season} season · Date TBD`;
       group.append(choice({ gameId: e.id }, `${name(e.away)} @ ${name(e.home)}`, detail));
@@ -44,9 +48,12 @@ export function openSharedImport(league, view, games, onSave) {
   if (Object.keys(view.visits).length) {
     const group = el("fieldset", null, el("legend", null, "My Visits"),
       el("p", "muted", "Only select visits you also made."));
-    for (const [key, dates] of Object.entries(view.visits)) {
+    // Sort each individual visit across all stadiums, oldest to newest.
+    const visits = Object.entries(view.visits).flatMap(([key, dates]) => dates.map(date => ({ key, date })))
+      .sort((a, b) => a.date.localeCompare(b.date) || a.key.localeCompare(b.key));
+    for (const { key, date } of visits) {
       const stadium = stadiums.get(key);
-      for (const date of dates) group.append(choice({ key, date }, stadium?.name ?? key,
+      group.append(choice({ key, date }, stadium?.name ?? key,
         [day(date), stadium?.city].filter(Boolean).join(" · ")));
     }
     list.append(group);
