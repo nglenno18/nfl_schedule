@@ -2,7 +2,7 @@
 // share link. While it is open, Game Plan and My Visits show their lists
 // instead of yours, kept in memory only: nothing is written to this browser
 // or to the signed-in account, whoever is signed in. Closing it (or adding
-// their games to your Game Plan) brings your own lists back.
+// selected games or visits to your lists) brings your own lists back.
 
 let shared = null; // { from, visits, plan, backup }
 
