@@ -12,6 +12,7 @@ import { interestedGames, interestedSeasons, renderInterested } from "./interest
 import { paintTeam, luminance } from "./colors.js";
 import { openFromUrl, closeSharedView, addSharedToMine } from "./backup.js";
 import { sharedView } from "./shared.js";
+import { openSharedImport } from "./shared-import.js";
 import { initAccount } from "./account.js";
 import { renderPlayoffs } from "./playoff-view.js";
 import { openRotation } from "./rotation.js";
@@ -742,7 +743,7 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 /**
  * While a share link is open, a bar says whose lists are on show and offers to
- * add their games to your Game Plan or go back to your own lists. Whoever is
+ * select games or visits to add to your lists, or go back. Whoever is
  * signed in here, nothing of theirs changes until they pick Add.
  */
 /** Someone tried to change a shared view's lists: the bar says why nothing changed, for a few seconds. */
@@ -788,14 +789,30 @@ function drawSharedBar() {
   const leave = () => { drawSharedBar(); apply(state).catch(showError); };
   const actions = document.createElement("div");
   actions.className = "shared-actions";
-  const addLabel = view.backup ? "Add all to my lists" : "Add to my Game Plan";
-  if (games || (view.backup && stadiums)) {
-    actions.append(btn(addLabel, "shared-add", () => {
-      const { visitsAdded, gamesAdded } = addSharedToMine();
-      const added = [gamesAdded ? plural(gamesAdded, "Game Plan game") : null, visitsAdded ? plural(visitsAdded, "visit") : null].filter(Boolean);
-      flashNote(added.length ? `Added ${added.join(" and ")} to your lists.` : "Your lists already had everything in it.");
-      leave();
-    }));
+  if (games || stadiums) {
+    const add = btn("Choose what to save", "shared-add", async () => {
+      add.disabled = true;
+      try {
+        // Resolve projected game IDs before the selector snapshots their labels and IDs.
+        const entries = seasonIndex.filter((e) => view.plan.some((g) => g.season === e.season));
+        const allGames = await loadGames(entries).catch(() => []);
+        if (sharedView() !== view) return;
+        const resolved = interestedGames(league, allGames);
+        openSharedImport(league, view, resolved, (selection) => {
+          if (sharedView() !== view) return;
+          const { visitsAdded, gamesAdded } = addSharedToMine(selection);
+          const added = [gamesAdded ? plural(gamesAdded, "Game Plan game") : null, visitsAdded ? plural(visitsAdded, "visit") : null].filter(Boolean);
+          flashNote(added.length ? `Added ${added.join(" and ")} to your lists.` : "Your lists already had the selected items.");
+          leave();
+        });
+      } catch (err) {
+        showError(err);
+      } finally {
+        add.disabled = false;
+      }
+    });
+    add.setAttribute("aria-haspopup", "dialog");
+    actions.append(add);
   }
   actions.append(btn("Back to my lists", "shared-close", () => { closeSharedView(); leave(); }));
   bar.replaceChildren(text, actions);

@@ -367,7 +367,7 @@ function divsList(league, who, groups, nameOf) {
       mini.append(el("span", `dm-c dk${typeOf.has(d.id) ? ` t-${typeOf.get(d.id)}` : ""}`));
     }
   }
-  return el("div", "divs-wrap", el("p", "divs-cap", `Who the ${who} play`), el("div", "divs-row", dl, mini));
+  return el("details", "divs-wrap", el("summary", "divs-cap", `Who the ${who} play`), el("div", "divs-row", dl, mini));
 }
 
 function record(games, focus) {

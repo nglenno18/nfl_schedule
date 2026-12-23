@@ -1,7 +1,7 @@
 // Share link: your Game Plan and My Visits packed into a link you can send to
 // someone else. Opening it shows those lists as a shared view (js/shared.js)
 // without touching the lists of whoever opens it, signed in or not; they can
-// then add the games to their own Game Plan, or go back to their lists.
+// then select games or visits to add to their own lists, or go back.
 //
 // The lists ride in the query, apart from the "#..." part that holds the
 // schedule filters. The short form, "?s=", is plain text that only uses
@@ -17,8 +17,7 @@
 // ("2027-REG-GB-AFC-N-same"), so they aren't stored.
 // Lists that don't fit the short form go as "?share=" (base64 JSON).
 // Backup links from before sign-in ("?b=", "?backup=") still open, the same
-// way, but offer to add everything back, visits included, since they were
-// your own.
+// way and also allow selective restoration.
 
 import { loadVisits, loadOwnVisits, saveOwnVisits } from "./visits.js";
 import { loadInterested, loadOwnInterested, saveOwnInterested } from "./interested.js";
@@ -155,32 +154,39 @@ export function closeSharedView() {
 }
 
 /**
- * Add the shared view's Game Plan games (and, for an old backup link of your
- * own, its visits too) to your own lists, then close it. Returns what was added.
+ * Add only explicitly selected games and dated visits from the shared view.
+ * Never replace the recipient's existing lists; ignore items already saved.
  */
-export function addSharedToMine() {
+export function addSharedToMine({ gameIds = new Set(), visitDates = new Map() } = {}) {
   const view = sharedView();
-  if (!view) return { visitsAdded: 0, gamesAdded: 0 };
+  if (!view || (!gameIds.size && !visitDates.size)) return { visitsAdded: 0, gamesAdded: 0 };
   let visitsAdded = 0;
-  if (view.backup) {
-    const visits = loadOwnVisits();
-    for (const [key, dates] of Object.entries(view.visits)) {
-      const have = new Set(visits[key] ?? []);
-      for (const d of dates) if (!have.has(d)) { have.add(d); visitsAdded++; }
-      if (have.size) visits[key] = [...have].sort();
+  const visits = loadOwnVisits();
+  for (const [key, dates] of Object.entries(view.visits)) {
+    const selected = visitDates.get(key);
+    if (!selected?.size) continue;
+    const have = new Set(Object.hasOwn(visits, key) ? visits[key] : []);
+    let changed = false;
+    for (const date of dates) {
+      if (!selected.has(date) || have.has(date)) continue;
+      have.add(date);
+      visitsAdded++;
+      changed = true;
     }
-    saveOwnVisits(visits);
+    if (changed) Object.defineProperty(visits, key, { value: [...have].sort(), enumerable: true, configurable: true, writable: true });
   }
+  if (visitsAdded) saveOwnVisits(visits);
+
   let gamesAdded = 0;
   const plan = loadOwnInterested();
   const ids = new Set(plan.map((e) => e.id));
   for (const e of view.plan) {
-    if (ids.has(e.id)) continue;
+    if (!gameIds.has(e.id) || ids.has(e.id)) continue;
     plan.push(e);
     ids.add(e.id);
     gamesAdded++;
   }
-  saveOwnInterested(plan);
+  if (gamesAdded) saveOwnInterested(plan);
   closeSharedView();
   return { visitsAdded, gamesAdded };
 }
