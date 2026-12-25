@@ -2,7 +2,7 @@
   "version": 1,
   "season": 2026,
   "status": "in_progress",
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "sources": [
     {
       "name": "nflverse open NFL schedule data",
@@ -3701,7 +3701,12 @@
       "explanation": "Cross-conference rotation: every NFC East team plays every AFC South team this season. Each AFC division meets each NFC division this way once every 4 years.",
       "week": 16,
       "date": "2026-12-24",
-      "kickoff": "2026-12-24T20:15:00-05:00"
+      "kickoff": "2026-12-24T20:15:00-05:00",
+      "result": {
+        "home": 13,
+        "away": 17,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-GB-CHI",
@@ -3880,6 +3885,17 @@
       "kickoff": "2026-12-31T20:15:00-05:00"
     },
     {
+      "id": "2026-REG-WAS-JAX",
+      "type": "REG",
+      "away": "WAS",
+      "home": "JAX",
+      "matchup": "interconference_rotation",
+      "explanation": "Cross-conference rotation: every AFC South team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "week": 17,
+      "date": "2027-01-02",
+      "kickoff": "2027-01-02T16:30:00-05:00"
+    },
+    {
       "id": "2026-REG-KC-LAC",
       "type": "REG",
       "away": "KC",
@@ -3887,8 +3903,8 @@
       "matchup": "division",
       "explanation": "Division game: AFC West rivals play each other twice every season, once at each stadium.",
       "week": 17,
-      "date": "2027-01-03",
-      "kickoff": "2027-01-03T10:00:00-08:00"
+      "date": "2027-01-02",
+      "kickoff": "2027-01-02T17:00:00-08:00"
     },
     {
       "id": "2026-REG-NYG-DAL",
@@ -3919,17 +3935,6 @@
       "home": "MIA",
       "matchup": "division",
       "explanation": "Division game: AFC East rivals play each other twice every season, once at each stadium.",
-      "week": 17,
-      "date": "2027-01-03",
-      "kickoff": "2027-01-03T13:00:00-05:00"
-    },
-    {
-      "id": "2026-REG-DEN-NE",
-      "type": "REG",
-      "away": "DEN",
-      "home": "NE",
-      "matchup": "conference_rotation",
-      "explanation": "Conference rotation: every AFC East team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
       "week": 17,
       "date": "2027-01-03",
       "kickoff": "2027-01-03T13:00:00-05:00"
@@ -3990,15 +3995,15 @@
       "kickoff": "2027-01-03T13:00:00-05:00"
     },
     {
-      "id": "2026-REG-WAS-JAX",
+      "id": "2026-REG-PHI-SF",
       "type": "REG",
-      "away": "WAS",
-      "home": "JAX",
-      "matchup": "interconference_rotation",
-      "explanation": "Cross-conference rotation: every AFC South team plays every NFC East team this season. Each AFC division meets each NFC division this way once every 4 years.",
+      "away": "PHI",
+      "home": "SF",
+      "matchup": "conference_rotation",
+      "explanation": "Conference rotation: every NFC West team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
       "week": 17,
       "date": "2027-01-03",
-      "kickoff": "2027-01-03T13:00:00-05:00"
+      "kickoff": "2027-01-03T13:25:00-08:00"
     },
     {
       "id": "2026-REG-LV-ARI",
@@ -4023,15 +4028,15 @@
       "kickoff": "2027-01-03T15:25:00-06:00"
     },
     {
-      "id": "2026-REG-PHI-SF",
+      "id": "2026-REG-DEN-NE",
       "type": "REG",
-      "away": "PHI",
-      "home": "SF",
+      "away": "DEN",
+      "home": "NE",
       "matchup": "conference_rotation",
-      "explanation": "Conference rotation: every NFC West team plays every NFC East team this season. Same-conference divisions meet this way once every 3 years.",
+      "explanation": "Conference rotation: every AFC East team plays every AFC West team this season. Same-conference divisions meet this way once every 3 years.",
       "week": 17,
       "date": "2027-01-03",
-      "kickoff": "2027-01-03T17:20:00-08:00"
+      "kickoff": "2027-01-03T20:20:00-05:00"
     },
     {
       "id": "2026-REG-HOU-GB",
