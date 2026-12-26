@@ -5,7 +5,8 @@
 // another so the view scrolls through the years to come.
 
 import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, loadMap, loadPastGames, loadFacts } from "./data.js";
-import { renderSchedule } from "./view.js";
+import { renderSchedule, renderGameDay } from "./view.js";
+import { closeTile } from "./timeline.js";
 import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
 import { loadVisits, visitSeasons } from "./visits.js";
 import { interestedGames, interestedSeasons, renderInterested } from "./interested.js";
@@ -545,6 +546,7 @@ async function apply(next) {
 
   renderSchedule($("#schedule"), $("#summary"), league, {
     seasons,
+    currentYear: defaultYear(),
     games: shown,
     filtered: state.at.size > 0 || state.vs.size > 0,
     at: state.at,
@@ -650,7 +652,7 @@ function titleFor(s) {
 async function main() {
   // If the browser paired this script with an older cached page, the controls
   // it needs are missing. Say so instead of failing silently.
-  if (!$("#picker-open") || !$("#through")) {
+  if (!$("#picker-open") || !$("#through") || !$("#game-day-shortcut")) {
     $("#status").textContent = "The site was just updated. Please reload the page.";
     return;
   }
@@ -662,7 +664,22 @@ async function main() {
   }
   buildSeasonSelect();
   buildPicker();
-  initIntroduction($("#intro-open"), {
+  // The shortcut is deliberately outside the filters: always the complete,
+  // unfiltered current season, loaded only when the user opens Game Day.
+  const shortcut = $("#game-day-shortcut");
+  const gameDayPanel = $("#game-day-panel");
+  shortcut.addEventListener("toggle", async () => {
+    if (!shortcut.open) { closeTile(); return; }
+    const entry = seasonIndex.find((e) => e.season === defaultYear());
+    gameDayPanel.textContent = "Loading upcoming games…";
+    try {
+      const season = entry ? await loadSeason(entry) : null;
+      if (shortcut.open) renderGameDay(gameDayPanel, league, season);
+    } catch (err) {
+      gameDayPanel.textContent = "Could not load upcoming games. Close and reopen Game Day to retry.";
+    }
+  });
+  const openLinkedIntroduction = initIntroduction($("#intro-open"), {
     league, seasonIndex, currentYear: defaultYear(),
     // Only explicit "Open in the app" actions leave the practice experience.
     explore: async (target, demo) => {
@@ -732,6 +749,7 @@ async function main() {
   const start = location.hash.length > 1 ? location.hash : saved ?? "";
   await apply(fromHash(start)).catch(showError);
   flashEgg();
+  openLinkedIntroduction?.();
   initAccount($("#account")).catch(() => { /* lists stay in this browser */ });
 }
 

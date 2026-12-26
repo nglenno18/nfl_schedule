@@ -5,6 +5,7 @@ import { allStadiums, homeKey, filterByStadium, filterByOpponent } from "./stadi
 import { factToggle, futureTag, changing } from "./facts.js";
 import { seasonBody } from "./rotation.js";
 import { analyze, gameSwing, prepare, today } from "./playoffs.js";
+import { copyText } from "./backup.js";
 
 const el = (tag, cls, ...children) => {
   const n = document.createElement(tag);
@@ -23,10 +24,24 @@ const heading = (label) => el("h3", null, label);
 const note = (label) => el("p", "intro-note", label);
 const ordered = (games) => [...games].sort((a, b) => a.season - b.season || (a.date ?? "").localeCompare(b.date ?? ""));
 
+/** Only the public app path and tour flag; never the sender's filters or lists. */
+export const introductionLink = () => `${location.origin}${location.pathname}?intro=1`;
+
+function clearIntroductionFlag() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("intro") !== "1") return;
+  params.delete("intro");
+  const query = params.toString();
+  history.replaceState(history.state, "", location.pathname + (query ? "?" + query : "") + location.hash);
+}
+
 export function initIntroduction(trigger, { league, seasonIndex, currentYear, explore }) {
   if (!trigger) return;
   trigger.disabled = false;
-  trigger.addEventListener("click", () => openIntroduction({ trigger, league, seasonIndex, currentYear, explore }));
+  const launch = () => openIntroduction({ trigger, league, seasonIndex, currentYear, explore });
+  trigger.addEventListener("click", launch);
+  // Run once after the initial app render; normal visits do not auto-open.
+  return () => { if (new URLSearchParams(location.search).get("intro") === "1") launch(); };
 }
 
 export function openIntroduction({ trigger, league, seasonIndex, currentYear, explore }) {
@@ -66,8 +81,42 @@ export function openIntroduction({ trigger, league, seasonIndex, currentYear, ex
   const next = button("Next", () => page === steps.length - 1 ? dlg.close() : show(page + 1), "intro-primary");
   const skip = button("Exit tour", () => dlg.close(), "intro-skip");
   const actionBar = el("div", "intro-footer", skip, el("div", "intro-nav", back, next));
-  dlg.append(el("header", "intro-header", el("div", null, el("span", "intro-kicker", "STADIUM SEASON"), counter), close),
-    progress, el("div", "intro-scroll", title, body), actionBar);
+
+  const copiedStatus = el("p", "intro-copy-status");
+  copiedStatus.setAttribute("role", "status");
+  const copyField = el("textarea", "intro-copy-field");
+  copyField.readOnly = true;
+  copyField.spellcheck = false;
+  copyField.rows = 2;
+  copyField.setAttribute("aria-label", "Introduction link");
+  const selectLink = button("Select link", () => {
+    copyField.focus();
+    copyField.select();
+    copyField.setSelectionRange(0, copyField.value.length);
+  }, "intro-choice");
+  const manualCopy = el("div", "intro-copy-manual", copyField, selectLink);
+  manualCopy.hidden = true;
+  const copyFeedback = el("div", "intro-copy-feedback", copiedStatus, manualCopy);
+  copyFeedback.hidden = true;
+  const copy = button("Copy link", async () => {
+    copy.disabled = true;
+    copyField.value = introductionLink();
+    copyFeedback.hidden = false;
+    manualCopy.hidden = false; // legacy clipboard requires a rendered, selectable field
+    copiedStatus.textContent = "Copying introduction link…";
+    const ok = await copyText(copyField.value, copyField);
+    if (!dlg.open) return;
+    copiedStatus.textContent = ok ? "Introduction link copied." : "Clipboard access was blocked. Select the link below to copy it manually.";
+    manualCopy.hidden = ok;
+    copy.textContent = ok ? "✓ Copied" : "Copy link";
+    copy.disabled = false;
+    if (ok) copy.focus({ preventScroll: true });
+  }, "intro-copy");
+  copy.setAttribute("aria-label", "Copy introduction link");
+  copy.title = "Copy a link that opens this introduction directly";
+  dlg.append(el("header", "intro-header", el("div", null, el("span", "intro-kicker", "STADIUM SEASON"), counter),
+    el("div", "intro-header-actions", copy, close)), progress, copyFeedback,
+    el("div", "intro-scroll", title, body), actionBar);
 
   const live = (label, target) => button(label, () => {
     dlg.close();
@@ -355,6 +404,7 @@ export function openIntroduction({ trigger, league, seasonIndex, currentYear, ex
   dlg.addEventListener("close", () => {
     generation++;
     dlg.remove();
+    clearIntroductionFlag();
     if (!document.querySelector("dialog[open]")) trigger?.focus({ preventScroll: true });
   });
   document.body.append(dlg);

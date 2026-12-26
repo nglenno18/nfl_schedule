@@ -1069,6 +1069,70 @@ body.viewing-shared { padding-bottom: 7rem; }
   .pick-head .rot-ic { width: 1.1rem; height: 1.1rem; font-size: 0.7rem; }
 }
 
+/* ---- Game Day: kickoff labels, independent chronological week columns ---- */
+:root {
+  --gd-sat-bg: #e0ecff; --gd-sat-fg: #244b88;
+  --gd-holiday-bg: #ffedc9; --gd-holiday-fg: #805008;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gd-sat-bg: #263f64; --gd-sat-fg: #c3daff;
+    --gd-holiday-bg: #513d20; --gd-holiday-fg: #ffdc96;
+  }
+}
+.tl-grid.by-date { grid-template-columns: 7.5rem repeat(var(--weeks), minmax(4.5rem, 1fr)); }
+.tl-grid.by-kickoff { grid-template-columns: repeat(var(--weeks), minmax(6.8rem, 1fr)); }
+.tl-grid.by-date button.cell { min-height: 3.4rem; padding: 0.38rem 0.1rem 0.12rem; justify-content: flex-start; }
+.tl-game-when { display: grid; gap: 0.08rem; align-content: center; width: 100%; margin-top: auto; padding: 0.2rem 0.1rem; font-size: 0.67rem; line-height: 1.18; font-weight: 500; color: var(--muted); text-align: center; }
+.tl-kickoff-time { white-space: nowrap; }
+.tl-holiday-name { font-size: 0.66rem; font-weight: 700; overflow-wrap: anywhere; }
+.tl-game-when.saturday, .gd-day.saturday, .sw.saturday { background: var(--gd-sat-bg); color: var(--gd-sat-fg); }
+.tl-game-when.holiday, .gd-day.holiday, .sw.holiday { background: var(--gd-holiday-bg); color: var(--gd-holiday-fg); }
+.tl-grid.by-date .res { white-space: nowrap; }
+.tl-grid.by-kickoff .cell { border-right: 1px solid var(--line); }
+.tl-grid.by-kickoff .kickoff-cell .opp { font-weight: 650; }
+.matchup-opp { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: center; gap: 0.2rem; }
+.matchup-at { font-weight: 400; font-size: 0.69rem; color: var(--muted); }
+.matchup-score { color: var(--muted); }
+.tl-gameday-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 0.35rem; margin: 0 0 0.45rem; }
+.tl-gameday-switch { display: flex; align-items: center; gap: 0.45rem; background: none; border: 0; font: inherit; font-size: 0.9rem; font-weight: 650; color: var(--fg); cursor: pointer; padding: 0.25rem 0.15rem; min-height: 2.25rem; }
+.tl-switch-track { box-sizing: border-box; display: flex; align-items: center; width: 2.5rem; height: 1.4rem; padding: 0.13rem; border-radius: 1rem; background: var(--line); transition: background 0.13s; border: 1px solid var(--muted); }
+.tl-switch-track::before { content: ""; width: 1rem; height: 1rem; border-radius: 50%; background: var(--card); box-shadow: 0 1px 3px #0003; }
+.tl-gameday-switch[aria-checked="true"] .tl-switch-track { background: var(--accent); border-color: var(--accent); justify-content: flex-end; }
+.tl-gameday-help { position: relative; }
+.tl-gameday-info { width: 1.5rem; height: 1.5rem; font: inherit; font-weight: 700; font-size: 0.82rem; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.tl-gameday-description { display: none; position: absolute; z-index: 10; top: calc(100% + 0.3rem); right: 0; width: min(17rem, calc(100vw - 2.5rem)); padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--fg); font-size: 0.82rem; line-height: 1.4; box-shadow: 0 5px 20px #0002; }
+.tl-gameday-info:focus-visible + .tl-gameday-description, .tl-gameday-description.open { display: block; }
+@media (hover: hover) { .tl-gameday-info:hover + .tl-gameday-description { display: block; } }
+@media (max-width: 520px) {
+  .tl-grid.by-date { grid-template-columns: 3.4rem repeat(var(--weeks), 4.5rem); }
+  .tl-grid.by-kickoff { grid-template-columns: repeat(var(--weeks), 6.8rem); }
+  .tl-gameday-toolbar { min-height: 2.6rem; }
+  .tl-gameday-switch { min-height: 2.6rem; }
+  .tl-gameday-info { width: 1.8rem; height: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-switch-track { transition: none; } }
+
+/* League-wide weekly shortcut, not part of the season/team filter form. */
+.game-day-shortcut { margin: 0.15rem 0 0.7rem; border: 1px solid var(--line); border-radius: 9px; background: var(--card); overflow: hidden; }
+.game-day-shortcut > summary { display: flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.85rem; cursor: pointer; font-size: 0.92rem; font-weight: 700; color: var(--accent); list-style: none; }
+.game-day-shortcut > summary::-webkit-details-marker { display: none; }
+.game-day-shortcut > summary::after { content: "⌄"; margin-left: auto; color: var(--muted); }
+.game-day-shortcut[open] > summary::after { content: "⌃"; }
+.gd-shortcut-hint { font-size: 0.76rem; font-weight: 500; color: var(--muted); }
+.gd-panel { border-top: 1px solid var(--line); padding: 0.65rem 0.8rem 0.8rem; }
+.gd-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.3rem 0.75rem; margin-bottom: 0.55rem; }
+.gd-heading > span { font-size: 0.75rem; }
+.gd-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.6rem; align-items: start; }
+.gd-group { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.gd-day { font-size: 0.85rem; margin: 0; background: var(--chip); padding: 0.5rem 0.65rem; font-weight: 650; }
+.gd-game { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 2.6rem; padding: 0.5rem 0.65rem; font: inherit; font-size: 0.85rem; text-align: left; color: var(--fg); background: var(--card); border: 0; border-top: 1px solid var(--line); cursor: pointer; }
+.gd-game:hover, .gd-game.selected { background: var(--chip); }
+.gd-time { font-size: 0.75rem; font-weight: 650; flex: 0 0 4.4rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gd-matchup { min-width: 0; font-weight: 650; overflow-wrap: anywhere; }
+.gd-at { color: var(--muted); font-weight: 400; }
+.gd-empty { margin: 0; font-size: 0.85rem; }
+
 /* ---- Interactive introduction: a replayable, isolated practice tour ---- */
 .mast-actions { display:flex; align-items:center; gap:.45rem; flex:none; }
 .intro-open { width:1.9rem; height:1.9rem; border-radius:50%; border:1px solid rgb(255 255 255 / .65); color:#fff; background:rgb(255 255 255 / .08); font:700 1rem/1 system-ui,sans-serif; cursor:pointer; display:grid; place-items:center; }
@@ -1166,3 +1230,12 @@ body.viewing-shared { padding-bottom: 7rem; }
   .byline { font-size:.47rem; letter-spacing:.03em; }
   .mast-actions { gap:.25rem; }
 }
+.intro-header .intro-header-actions { flex:none; flex-wrap:nowrap; gap:.35rem; }
+.intro-copy { min-height:2rem; white-space:nowrap; color:#fff; background:rgb(255 255 255 / .10); border:1px solid #94a8be; border-radius:8px; padding:.25rem .55rem; font:600 .77rem/1.2 system-ui,sans-serif; cursor:pointer; }
+.intro-copy:disabled { opacity:.65; cursor:default; }
+.intro-copy-feedback { padding:.5rem 1.15rem; background:var(--bg); border-bottom:1px solid var(--line); }
+.intro-copy-feedback[hidden], .intro-copy-manual[hidden] { display:none; }
+.intro-copy-status { margin:0; color:var(--fg); font-size:.8rem; }
+.intro-copy-manual { display:flex; align-items:center; gap:.5rem; margin-top:.4rem; }
+.intro-copy-field { width:100%; min-width:0; resize:none; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--fg); padding:.35rem; font:inherit; font-size:.8rem; }
+@media(max-width:360px) { .intro-header { padding:.7rem .75rem; gap:.4rem; } .intro-header > div:first-child { gap:.2rem .4rem; } .intro-kicker { font-size:.72rem; } }

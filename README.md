@@ -10,7 +10,8 @@ A free, static website that shows the NFL schedule for any team, division, confe
 
 - **Seasons**: a From–To range. Pick the same season twice for one year, or a later "To" season to stack the seasons one after another and scroll through them. "This season" jumps back to the season under way (links made with it, `#season=current`, move on to the next season by themselves), and "All" picks every season.
 - **Teams**: open the picker to choose any mix of teams, divisions and conferences (search by name or abbreviation; tap a division for all four teams). Selected items show as chips you can remove, plus an "All teams" chip to go back to every team in one tap. Nothing selected means all 32 teams. The choice is kept in the URL (`#season=2026-2030&teams=AFC-W,CHI`), so a view can be bookmarked or shared, and the last view is remembered.
-- **View**: Timeline (default) is a grid with one row per team. Official seasons have one column per week: home games shaded, away games marked @, wins and losses colored, byes hatched, and the upcoming week highlighted. Projected seasons use the same grid, but because weeks aren't set yet the columns are the formula's game types (division, conference rotation, other conference, standings, 17th game), home games first. Tap a game for its details. List shows the same games as cards.
+- **View**: Timeline (default) is a grid with one row per team. Official seasons have one column per week: home games shaded, away games marked @, wins and losses colored, byes hatched, and the upcoming week highlighted. Projected seasons use the same grid, but because weeks aren't set yet the columns are the formula's game types (division, conference rotation, other conference, standings, 17th game), home games first. Tap a game for its details. The current season has a Game Day toggle for multi-team timelines: each week independently orders its unique matchups by kickoff, including completed games and scores. Turn it off to restore the division-grouped team rows. Official game squares display the weekday and kickoff in your time zone, with blue Saturdays and gold named holidays.
+- **Game Day shortcut**: above the season and team filters, shows the remaining games in the next active NFL week, grouped by day and kickoff time. It always covers the full league, independent of the schedule filters.
 - **Stadiums**: a US map with every NFL stadium (and a collapsible list). Tap one or more stadiums to filter: the timeline and list narrow to every future game the selected teams play there (any team selection), and the seasons widen to everything still to come. The matches also show right under the map. While you scroll the schedule, a bar pinned to the top of the screen keeps showing the picked stadiums and opponents (tap × to drop one, or Clear). The timeline groups its rows by picked stadium: the home team first, then the teams that visit, each row showing only that stadium's games. With All teams, a note says these are every team's games there and links to the team picker ("Choose Your Teams"). Projected seasons count the home team's stadium; standings games whose home team isn't known yet show as "maybe". Links keep the filter (`at=GB,KC`, keyed by home team; MetLife = NYJ, SoFi = LAC). International and neutral-site games get a corner marker on the timeline.
 - **Map taps on a phone**: pins that sit close together (Baltimore and Washington, the Northeast, Ohio) are spread apart with a short line to the real spot. A tap picks the nearest pin; when two or three are too close to tell apart, a short "which one?" list opens.
 - **Opponents**: switch the map to "Games vs this team" (or use the Opponent dropdown) to narrow to every future game the selected teams play against those opponents, home or away. Works together with the stadium filter. Links keep it (`vs=GB,DEN`).
@@ -40,6 +41,7 @@ Season files are built by `scripts/build-seasons.js` from free nflverse data plu
 
 ```
 node scripts/validate.js
+node scripts/test-gameday.mjs
 ```
 
 ## Layout
@@ -51,6 +53,7 @@ js/data.js            loads teams and seasons, filter helpers
 js/app.js             filters, state and URL (#season=2026&team=KC)
 js/view.js            renders the season (list view, game cards)
 js/stadiums.js        stadium map and filter
+js/gameday.js         shared kickoff ordering, holiday labels, and upcoming week logic
 js/timeline.js        timeline grid: teams x weeks (or x game type for projected seasons)
 data/teams.json       32 teams, divisions, conferences
 data/stadium-facts.json  facts and future plans per stadium, with sources
