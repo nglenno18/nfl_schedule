@@ -5,6 +5,7 @@
 // Projected seasons have no weeks yet, so their rows list opponents only.
 
 import { isDecided } from "./data.js";
+import { gameDayInfo, chronologicalWeeks } from "./gameday.js";
 import { loadInterested } from "./interested.js";
 import { allStadiums, homeKey, stadiumMatch } from "./stadiums.js";
 
@@ -69,27 +70,54 @@ function oppCode(side) {
   return side.division.replace("-", " ");
 }
 
-function cellFor(teamId, g, starred) {
+function addKickoff(cell, g) {
+  const info = gameDayInfo(g);
+  const line = el("span", `tl-game-when ${info.category}`);
+  if (info.holiday) line.append(el("span", "tl-holiday-name", info.holiday));
+  line.append(el("span", "tl-kickoff-time", info.day ? `${info.day} ${info.compactTime ?? "TBD"}` : "Date TBD"));
+  cell.append(line);
+}
+
+function markGame(cell, g, starred) {
+  cell.type = "button";
+  cell.dataset.game = g.id;
+  if (starred.has(g.id)) cell.classList.add("int");
+  if (isDecided(g.venue)) {
+    cell.classList.add("neutral");
+    cell.title = `${g.venue.name}, ${g.venue.city}`;
+  }
+}
+
+function cellFor(teamId, g, starred, hasWeeks) {
   const home = g.home === teamId;
   const opp = home ? g.away : g.home;
   const cell = el("button", `cell ${home ? "home" : "away"}`);
-  cell.type = "button";
-  cell.dataset.game = g.id;
+  markGame(cell, g, starred);
   cell.dataset.team = teamId;
-  if (starred.has(g.id)) cell.classList.add("int");
   cell.append(el("span", "opp", `${home ? "" : "@"}${oppCode(opp)}`));
   if (isDecided(g.result)) {
     const us = home ? g.result.home : g.result.away;
     const them = home ? g.result.away : g.result.home;
     const r = us > them ? "W" : us < them ? "L" : "T";
     cell.classList.add(`r-${r}`);
-    cell.append(el("span", "res", r));
+    cell.append(el("span", "res", hasWeeks ? `${r} ${us}–${them}` : r));
   }
   if (typeof opp !== "string") cell.title = "Opponent depends on next season's standings";
-  if (isDecided(g.venue)) {
-    cell.classList.add("neutral");
-    cell.title = `${g.venue.name}, ${g.venue.city}`;
+  if (hasWeeks) addKickoff(cell, g);
+  return cell;
+}
+
+/** Chronological cells are league matchups, not a team's row. Keep both teams
+ * and an unambiguous away–home score on completed games. */
+function matchupCell(g, starred) {
+  const cell = el("button", "cell kickoff-cell");
+  markGame(cell, g, starred);
+  cell.append(el("span", "opp matchup-opp", oppCode(g.away), el("span", "matchup-at", "@"), oppCode(g.home)));
+  if (isDecided(g.result)) {
+    const { away, home } = g.result;
+    cell.append(el("span", "res matchup-score", `${away}–${home} · Final`));
   }
+  addKickoff(cell, g);
   return cell;
 }
 
@@ -160,8 +188,61 @@ function typeColumns() {
 /**
  * opts: { teamIds, focus, explain, nextWeek, card(game, teamId) -> element }
  */
+let gameDayOrder = false;
+
 export function renderTimeline(league, season, games, opts) {
   const wrap = el("div", "timeline");
+  const canSort = opts.canGameDay && games.some((g) => isDecided(g.week));
+  const content = el("div", "tl-content");
+  if (canSort) {
+    const toggle = el("button", "tl-gameday-switch", el("span", "tl-switch-track"), el("span", null, "Game Day"));
+    toggle.type = "button";
+    toggle.setAttribute("role", "switch");
+    toggle.setAttribute("aria-checked", String(gameDayOrder));
+    const info = el("button", "tl-gameday-info", "i");
+    info.type = "button";
+    info.setAttribute("aria-label", "About Game Day sorting");
+    info.setAttribute("aria-expanded", "false");
+    const description = el("span", "tl-gameday-description",
+      "Sort every week's games by day and kickoff time, including completed games. Turn it off to restore the division-grouped team timeline.");
+    description.id = `gameday-help-${season.season}`;
+    info.setAttribute("aria-describedby", description.id);
+    info.setAttribute("aria-controls", description.id);
+    info.addEventListener("click", () => {
+      const open = info.getAttribute("aria-expanded") !== "true";
+      info.setAttribute("aria-expanded", String(open));
+      description.classList.toggle("open", open);
+    });
+    info.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        info.setAttribute("aria-expanded", "false");
+        description.classList.remove("open");
+      }
+    });
+    const toolbar = el("div", "tl-gameday-toolbar", toggle, el("div", "tl-gameday-help", info, description));
+    wrap.append(toolbar);
+    toggle.addEventListener("click", () => {
+      closeTile();
+      // Preserve the first visible week when switching layouts, rather than
+      // resetting to the upcoming week or treating a particular column as the sort key.
+      const scroller = content.querySelector(".tl-scroll");
+      const sidebar = content.querySelector(".tl-team");
+      const edge = scroller?.getBoundingClientRect().left + (sidebar?.offsetWidth ?? 0);
+      const visible = [...content.querySelectorAll(".tl-week[data-week]")].find((c) => c.getBoundingClientRect().right > edge + 2);
+      gameDayOrder = !gameDayOrder;
+      toggle.setAttribute("aria-checked", String(gameDayOrder));
+      content.replaceChildren(renderTimelineGrid(league, season, games, {
+        ...opts, gameDay: gameDayOrder, anchorWeek: visible?.dataset.week,
+      }));
+    });
+  }
+  content.append(renderTimelineGrid(league, season, games, { ...opts, gameDay: canSort && gameDayOrder }));
+  wrap.append(content);
+  return wrap;
+}
+
+function renderTimelineGrid(league, season, games, opts) {
+  const wrap = el("div", "tl-grid-wrap");
   const teams = rowTeams(league, opts.teamIds);
   const hasWeeks = games.some((g) => isDecided(g.week));
   // A view of several teams lists each projected standings game once, from
@@ -178,58 +259,87 @@ export function renderTimeline(league, season, games, opts) {
   const byes = opts.filtered ? {} : season.byes ?? {};
 
   const starred = new Set(loadInterested().map((e) => e.id));
-  const grid = el("div", `tl-grid${hasWeeks ? "" : " by-type"}`);
+  const gameDay = hasWeeks && opts.gameDay;
+  const grid = el("div", `tl-grid${hasWeeks ? " by-date" : " by-type"}${gameDay ? " by-kickoff" : ""}`);
   grid.style.setProperty("--weeks", cols.length);
 
   // Header rows: month (or game type), then week number and start date (or home/away).
-  grid.append(el("div", "tl-corner tl-month-row"));
+  if (!gameDay) grid.append(el("div", "tl-corner tl-month-row"));
   for (const c of cols) grid.append(el("div", `tl-month${c.top ? " start" : ""}`, c.top));
-  grid.append(el("div", "tl-corner", hasWeeks ? "Week" : "Game"));
+  if (!gameDay) grid.append(el("div", "tl-corner", hasWeeks ? "Week" : "Game"));
   for (const c of cols) {
-    grid.append(el("div", `tl-week${c.next ? " next" : ""}`,
-      hasWeeks ? el("span", "n", c.label) : el("span", "d", c.label),
-      c.sub ? el("span", "d", c.sub) : null));
+    const header = el("div", `tl-week${c.next ? " next" : ""}`,
+      hasWeeks ? el("span", "n", gameDay ? `Week ${c.label}` : c.label) : el("span", "d", c.label),
+      c.sub ? el("span", "d", c.sub) : null);
+    if (hasWeeks) header.dataset.week = c.label;
+    grid.append(header);
   }
 
-  // One row per team. Picked stadiums group the rows under each stadium.
-  const groups = opts.at?.size ? stadiumGroups(league, opts.teamIds, games, opts.at) : [{ label: null, teams, games }];
-  for (const { label: groupLabel, teams: groupTeams, games: groupGames } of groups) {
-    if (groupLabel) grid.append(el("div", "tl-group", el("span", null, groupLabel)));
-    for (const id of groupTeams) {
-      if (opts.filtered && !groupGames.some((g) => g.home === id || g.away === id)) continue;
-      const t = league.teamById.get(id);
-      const label = el("div", "tl-team", el("span", "code", id), el("span", "name", t.name));
-      label.title = `${t.location} ${t.name}`;
-      grid.append(label);
-      const mine = groupGames.filter((g) => g.home === id || g.away === id);
-      for (const c of cols) {
-        const g = c.pick(mine, id, byes);
-        const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g, starred) : el("div", "cell empty");
-        if (c.next) slot.classList.add("next");
+  if (gameDay) {
+    const columns = chronologicalWeeks(games, cols.length);
+    const depth = Math.max(0, ...columns.map((column) => column.length));
+    // One chronological column per week. Rows have no fixed team meaning.
+    for (let i = 0; i < depth; i++) {
+      for (let w = 0; w < cols.length; w++) {
+        const g = columns[w][i];
+        const slot = g ? matchupCell(g, starred) : el("div", "cell empty");
+        if (cols[w].next) slot.classList.add("next");
         grid.append(slot);
+      }
+    }
+  } else {
+    // One row per team. Picked stadiums group the rows under each stadium.
+    const groups = opts.at?.size ? stadiumGroups(league, opts.teamIds, games, opts.at) : [{ label: null, teams, games }];
+    for (const { label: groupLabel, teams: groupTeams, games: groupGames } of groups) {
+      if (groupLabel) grid.append(el("div", "tl-group", el("span", null, groupLabel)));
+      for (const id of groupTeams) {
+        if (opts.filtered && !groupGames.some((g) => g.home === id || g.away === id)) continue;
+        const t = league.teamById.get(id);
+        const label = el("div", "tl-team", el("span", "code", id), el("span", "name", t.name));
+        label.title = `${t.location} ${t.name}`;
+        grid.append(label);
+        const mine = groupGames.filter((g) => g.home === id || g.away === id);
+        for (const c of cols) {
+          const g = c.pick(mine, id, byes);
+          const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g, starred, hasWeeks) : el("div", "cell empty");
+          if (c.next) slot.classList.add("next");
+          grid.append(slot);
+        }
       }
     }
   }
   const scroller = el("div", "tl-scroll", grid);
   wrap.append(scroller);
-  if (opts.legend !== false) wrap.append(legend(!hasWeeks));
+  if (opts.legend !== false) wrap.append(legend(!hasWeeks, gameDay));
   // With a map filter on, start at the first matching game in this grid
   // (games before it in the season don't match); otherwise at the week up next.
-  if (opts.filtered) {
+  if (opts.anchorWeek) {
+    requestAnimationFrame(() => {
+      const col = [...grid.querySelectorAll(".tl-week[data-week]")].find((c) => c.dataset.week === opts.anchorWeek);
+      const first = grid.querySelector(".tl-team");
+      if (col) {
+        const base = scroller.getBoundingClientRect().left - scroller.scrollLeft;
+        scroller.scrollLeft = Math.max(0, col.getBoundingClientRect().left - base - (first?.offsetWidth ?? 0));
+      }
+    });
+  } else if (opts.filtered) {
     requestAnimationFrame(() => {
       const cells = [...grid.querySelectorAll(".cell[data-game]")];
       const first = grid.querySelector(".tl-team");
-      if (!cells.length || !first) return;
+      if (!cells.length) return;
       const base = scroller.getBoundingClientRect().left - scroller.scrollLeft;
       const left = Math.min(...cells.map((c) => c.getBoundingClientRect().left - base));
       const colW = cells[0].offsetWidth;
-      scroller.scrollLeft = Math.max(0, left - first.offsetWidth - colW / 2);
+      scroller.scrollLeft = Math.max(0, left - (first?.offsetWidth ?? 0) - colW / 2);
     });
   } else if (opts.nextWeek) {
     requestAnimationFrame(() => {
       const col = grid.querySelector(".tl-week.next");
       const first = grid.querySelector(".tl-team");
-      if (col && first) scroller.scrollLeft = Math.max(0, col.offsetLeft - first.offsetWidth - col.offsetWidth * 2);
+      if (col) {
+        const base = scroller.getBoundingClientRect().left - scroller.scrollLeft;
+        scroller.scrollLeft = Math.max(0, col.getBoundingClientRect().left - base - (first?.offsetWidth ?? 0) - col.offsetWidth * 2);
+      }
     });
   }
   if (hasWeeks) {
@@ -247,10 +357,13 @@ export function renderTimeline(league, season, games, opts) {
   return wrap;
 }
 
-function legend(projected) {
+function legend(projected, gameDay) {
   const l = el("div", "tl-legend muted");
-  l.append(el("span", null, el("i", "sw home"), " Home"), el("span", null, el("i", "sw away"), " Away (@)"));
-  if (!projected) l.append(el("span", null, el("i", "sw r-W"), " Win"), el("span", null, el("i", "sw r-L"), " Loss"), el("span", null, el("i", "sw bye"), " Bye"));
+  if (!gameDay) {
+    l.append(el("span", null, el("i", "sw home"), " Home"), el("span", null, el("i", "sw away"), " Away (@)"));
+    if (!projected) l.append(el("span", null, el("i", "sw r-W"), " Win"), el("span", null, el("i", "sw r-L"), " Loss"), el("span", null, el("i", "sw bye"), " Bye"));
+  }
+  if (!projected) l.append(el("span", null, el("i", "sw saturday"), " Saturday"), el("span", null, el("i", "sw holiday"), " Holiday"));
   l.append(el("span", null, el("i", "sw neutral"), " International / neutral site"));
   l.append(el("span", null, "Tap a game to see why they play"));
   return l;

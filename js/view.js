@@ -5,7 +5,8 @@
 // team or division) only needs app.js to pass more than one season.
 
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
-import { renderTimeline, closeTile } from "./timeline.js";
+import { renderTimeline, closeTile, showTile } from "./timeline.js";
+import { upcomingWeek, gameDayInfo } from "./gameday.js";
 import { renderStadiumPanel, stadiumOf } from "./stadiums.js";
 import { starButton } from "./interested.js";
 import { favButton } from "./favorites.js";
@@ -129,6 +130,54 @@ function resultBadge(g, focus) {
     return el("span", `result r-${r}`, `${r} ${us}–${them}${ot}`);
   }
   return el("span", "result", `${away}–${home}${ot}`);
+}
+
+// ---- independent upcoming-game shortcut ------------------------------------
+
+/** League-wide games still to kick off in the next active NFL week. The
+ * caller always passes the current season, never the filtered calendar.
+ */
+export function renderGameDay(root, league, season, now = new Date()) {
+  root.replaceChildren();
+  const upcoming = upcomingWeek(season, now);
+  if (!upcoming) {
+    root.append(el("p", "gd-empty muted", "No upcoming games are scheduled."));
+    return;
+  }
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, " ");
+  root.append(el("div", "gd-heading",
+    el("strong", null, `Week ${upcoming.week} · ${season.season} season`),
+    el("span", "muted", `Upcoming games · ${tz}`)));
+
+  const dates = new Map();
+  for (const g of upcoming.games) {
+    const info = gameDayInfo(g);
+    const sameDay = dates.get(info.date) ?? [];
+    sameDay.push({ game: g, info });
+    dates.set(info.date, sameDay);
+  }
+  const dayFormat = new Intl.DateTimeFormat(undefined, { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
+  const groups = el("div", "gd-groups");
+  for (const [date, entries] of dates) {
+    const [{ info }] = entries;
+    const label = date ? dayFormat.format(new Date(`${date}T12:00:00Z`)) : "Date TBD";
+    const group = el("section", "gd-group");
+    group.append(el("h3", `gd-day ${info.category}`, info.holiday ? `${info.holiday} · ${label}` : label));
+    for (const { game, info } of entries) {
+      const g = { ...game, season: season.season, seasonStatus: season.status };
+      const time = info.time ?? "Time TBD";
+      const matchup = el("span", "gd-matchup", teamName(league, g.away, true), el("span", "gd-at", " @ "), teamName(league, g.home, true));
+      const row = el("button", "gd-game", el("span", "gd-time", time), matchup);
+      row.type = "button";
+      row.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showTile(row, gameCard(league, g, { focus: null, showWhen: true, favs: true }));
+      });
+      group.append(row);
+    }
+    groups.append(group);
+  }
+  root.append(groups);
 }
 
 // ---- a season --------------------------------------------------------------
@@ -281,6 +330,7 @@ export function renderSchedule(root, summary, league, view) {
         legend: i === 0,
         filtered: view.filtered,
         at: view.at,
+        canGameDay: season.season === view.currentYear && isAnnounced(season.status) && view.teamIds.size > 1,
         // The tile opens with the explanation showing: that's what it's for.
         card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true, favs: true }),
       }));
