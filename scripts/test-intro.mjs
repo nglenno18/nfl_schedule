@@ -12,7 +12,8 @@ class Element extends EventTarget {
     this.dataset = {};
     this.style = { setProperty() {} };
     this.className = "";
-    this.classList = { add: c => { this.className += " " + c; } };
+    this.classList = { toggle: (c, active) => { this.className = this.className.split(" ").filter(n => n !== c).concat(active ? [c] : []).join(" "); } };
+    if (tagName === "iframe") this.contentWindow = { messages: [], postMessage(data, origin) { this.messages.push({ data, origin }); } };
     this.open = this.checked = this.disabled = false;
   }
   append(...nodes) {
@@ -40,7 +41,7 @@ class Element extends EventTarget {
   get parentElement() { return this.parent; }
   get isConnected() { return this === document.body || !!this.parent?.isConnected; }
   querySelectorAll(selector) {
-    const matches = n => selector === "dialog[open]" ? n.tagName === "dialog" && n.open
+    const matches = n => (selector === "dialog[open]" || selector === ".intro-dialog[open]") ? n.tagName === "dialog" && n.open
       : selector.startsWith(".") ? n.className.split(" ").includes(selector.slice(1)) : n.tagName === selector;
     return this.children.filter(n => n instanceof Element).flatMap(n => [...(matches(n) ? [n] : []), ...n.querySelectorAll(selector)]);
   }
@@ -75,100 +76,85 @@ const original = [...storage];
 const store = { getItem: k => storage.get(k) ?? null, setItem: (k, v) => { storage.set(k, v); throw Error("Unexpected practice storage write: " + k); } };
 globalThis.localStorage = globalThis.sessionStorage = store;
 
-const { loadLeague, loadSeasonIndex } = await import("../js/data.js");
-const { initIntroduction, introductionLink } = await import("../js/intro.js");
-const league = await loadLeague();
-const seasonIndex = await loadSeasonIndex();
-const currentYear = seasonIndex.find(e => e.status === "in_progress" || e.status === "announced")?.season ?? seasonIndex.findLast(e => e.status === "final").season;
+const { initIntroduction, introductionLink, TOUR_STEPS } = await import("../js/intro.js");
 const trigger = document.createElement("button");
 trigger.disabled = true;
 document.body.append(trigger);
-let explored = [];
-const openLinked = initIntroduction(trigger, { league, seasonIndex, currentYear, explore: (...args) => explored.push(args) });
+const openLinked = initIntroduction(trigger);
 assert.equal(trigger.disabled, false);
 const wait = async () => { for (let i=0; i<5; i++) await new Promise(resolve => setImmediate(resolve)); };
 const dialog = () => document.querySelector("dialog[open]");
 const findButton = label => dialog().querySelectorAll("button").find(b => b.textContent === label);
 const click = label => { const b = findButton(label); assert.ok(b, "Missing button: " + label); b.click(); };
-const next = async () => { click("Next"); await wait(); };
-const text = () => dialog().textContent;
+const script = () => dialog().querySelector(".intro-script");
+const message = (source, data, origin = location.origin) =>
+  window.dispatchEvent(Object.assign(new Event("message"), { source, data, origin }));
 openLinked();
-assert.equal(dialog(), null, "normal visits do not automatically open the introduction");
+assert.equal(dialog(), null);
 trigger.click();
-assert.match(text(), /Every stadium, every season/);
-// The copied URL omits both private shared query parameters and filters.
+trigger.click();
+assert.equal(document.body.querySelectorAll("dialog[open]").length, 1);
+assert.equal(script().children[0].textContent, "STADIUM SEASON!\n(every stadium, every season)");
+assert.match(script().textContent, /It's never too early to start a Game Plan!/);
 click("Copy link"); await wait();
 assert.equal(clipboard, "https://example.test/nfl_schedule/?intro=1");
 assert.equal(introductionLink(), clipboard);
-assert.match(text(), /Introduction link copied/);
+assert.match(dialog().textContent, /Introduction link copied/);
 blockClipboard = true;
-click("✓ Copied"); await wait();
-assert.match(text(), /Clipboard access was blocked/);
+click("Copy link"); await wait();
+assert.match(dialog().textContent, /Clipboard access was blocked/);
 assert.equal(dialog().querySelector(".intro-copy-field").value, clipboard);
-assert.equal(dialog().querySelector(".intro-copy-manual").hidden, false);
 click("Select link");
 assert.deepEqual(dialog().querySelector(".intro-copy-field").selection, [0, clipboard.length]);
-blockClipboard = false;
-await next();
-assert.ok(dialog().querySelector(".pr-list"), "rotation loaded");
-const year = dialog().querySelector(".intro-stepper").querySelector("strong").textContent;
-click("›"); await wait();
-assert.notEqual(dialog().querySelector(".intro-stepper").querySelector("strong").textContent, year);
-await next();
-assert.ok(dialog().querySelector(".intro-standings-row"), "standings loaded");
-dialog().querySelector(".intro-standings-row").click();
-click("Win division");
-await wait();
-if (dialog().querySelector(".intro-cheer-row")) {
-  const pick = dialog().querySelector(".intro-cheer-row").querySelector("button");
-  pick.click();
-  await wait();
-  assert.ok(findButton("Clear practice pick"));
-  click("Clear practice pick");
+const frame = dialog().querySelector("iframe");
+assert.equal(frame.src, undefined);
+click("Next");
+assert.equal(frame.src, "https://example.test/nfl_schedule/?tour-preview=1");
+message({}, { type: "stadium-tour-ready" });
+message(frame.contentWindow, { type: "stadium-tour-ready" }, "https://wrong.test");
+assert.equal(frame.contentWindow.messages.length, 0);
+message(frame.contentWindow, { type: "stadium-tour-ready" });
+assert.equal(frame.contentWindow.messages.at(-1).data.step, "home");
+for (let i=2; i<TOUR_STEPS.length; i++) {
+  click("Next");
+  assert.deepEqual(script().children.map(n => n.textContent), TOUR_STEPS[i].text);
+  if (TOUR_STEPS[i].preview) assert.equal(frame.contentWindow.messages.at(-1).data.step, TOUR_STEPS[i].preview);
 }
-await next();
-assert.ok(dialog().querySelector(".intro-map"));
-assert.ok(dialog().querySelectorAll(".intro-game").length > 0, "Denver matches loaded");
-click("Games vs this team"); await wait();
-assert.ok(dialog().querySelectorAll(".intro-game").length > 0);
-click("Games at this stadium"); await wait();
-dialog().querySelector(".intro-game").click();
-await wait();
-assert.ok(dialog().querySelector(".sf-card"), "stadium facts loaded");
-await next();
-click("＋ Add to practice Game Plan");
-click("☆ Bears");
-assert.ok(findButton("✓ In practice Game Plan"));
-await next();
-const choice = dialog().querySelector("input");
-choice.checked = true; choice.dispatchEvent(new Event("change"));
-click("Preview save selected");
-assert.match(text(), /1 game selected/);
-await next();
-click("＋ Record a practice visit");
-click("Stadium changes"); await wait();
-assert.ok(dialog().querySelector(".intro-stadium-list"));
-await next();
-click("Start exploring");
+click("Back"); assert.equal(frame.contentWindow.messages.at(-1).data.step, "stadium-list");
+click("Next"); click("Start exploring");
 assert.equal(dialog(), null);
+assert.equal(frame.isConnected, false);
+globalThis.location = new URL(clipboard + "&s=private#season=current");
+openLinked(); assert.ok(dialog());
+click("Exit tour"); assert.equal(location.search, "?s=private");
+assert.equal(location.hash, "#season=current");
 assert.deepEqual([...storage], original);
-assert.deepEqual(explored, []);
-trigger.click();
-assert.match(text(), /1 of 9/);
-await next();
-click("Open Division Rotation in the app");
-assert.equal(dialog(), null);
-assert.equal(explored[0][0], "rotation");
+// A framed preview must not read/write any real user state.
+globalThis.location = new URL("https://example.test/nfl_schedule/?tour-preview=1");
+window.parent = {};
+const isolated = await import("../js/storage.js?isolation=1");
+assert.equal(isolated.tourPreview, true);
+assert.equal(isolated.localStorage.getItem("nfl-schedule:interested"), null);
+isolated.localStorage.setItem("nfl-schedule:interested", "demo");
+assert.equal(isolated.localStorage.getItem("nfl-schedule:interested"), "demo");
+assert.equal(isolated.sessionStorage.getItem("nfl-schedule:interested"), null);
+isolated.localStorage.clear();
 assert.deepEqual([...storage], original);
-// Following the clean introduction URL opens step one; dismissing consumes
-// only the introduction marker, retaining unrelated query/hash state.
-globalThis.location = new URL(clipboard + "&s=some-share#season=current&teams=GB");
-openLinked();
-assert.match(text(), /1 of 9/);
-click("Exit tour");
-assert.equal(dialog(), null);
-assert.equal(location.search, "?s=some-share");
-assert.equal(location.hash, "#season=current&teams=GB");
-openLinked();
-assert.equal(dialog(), null);
-console.log("✓ Introduction steps, practice interactions, explicit navigation, clean share URL, clipboard fallback and direct opening");
+window.parent = window;
+assert.equal((await import("../js/storage.js?normal=1")).tourPreview, false);
+// Every stadium with NFL home teams has a sourced price.
+const facts = JSON.parse(readFileSync(new URL("../data/stadium-facts.json", import.meta.url)));
+const { loadLeague } = await import("../js/data.js");
+const league = await loadLeague();
+assert.equal(Object.keys(facts.ticketPrices.byTeam).length, 32);
+for (const id of league.teamById.keys()) assert.ok(facts.ticketPrices.byTeam[id] > 0, id);
+assert.ok(facts.sources[facts.ticketPrices.source]);
+const { ticketStats } = await import("../js/facts.js");
+const price = ticketStats(league, facts, ["LAC", "LAR"]);
+assert.match(price.textContent, /\$383/);
+assert.match(price.textContent, /\$471/);
+assert.match(price.textContent, /Nov 26, 2026/);
+console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
+// Check that the real preview module and its imports resolve.
+const { TOUR_COMMANDS } = await import("../js/tour-preview.js");
+assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));

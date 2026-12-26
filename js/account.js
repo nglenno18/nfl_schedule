@@ -18,6 +18,8 @@
 //    removals included.
 //  - Signing out keeps the lists in this browser; they just stop syncing.
 
+import { localStorage, tourPreview } from "./storage.js";
+
 import { firebaseConfig } from "./firebase-config.js";
 import { sharedView } from "./shared.js";
 // Always your own lists (the *Own* loaders), even while a shared view is open.
@@ -201,7 +203,7 @@ function draw() {
     const b = el("button", "acct-signin", googleMark(), "Sign in");
     b.type = "button";
     b.title = "Sign in with Google to keep Game Plan and My Visits on every device";
-    b.addEventListener("click", signIn);
+    b.addEventListener("click", tourPreview ? () => alertNote("Google sign-in is available in the main app. Tour changes are not saved.") : signIn);
     box.replaceChildren(b);
     return;
   }
@@ -348,6 +350,7 @@ export function firstName() {
 
 /** Start sign-in if the site has a Firebase project. Safe to call once at startup. */
 export async function initAccount(container) {
+  if (tourPreview) { box = container; draw(); return; }
   if (!firebaseConfig || !container) return;
   box = container;
   document.addEventListener("click", (e) => {

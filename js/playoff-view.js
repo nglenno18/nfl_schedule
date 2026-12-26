@@ -2,6 +2,8 @@
 // games and everyone else's, which games to root for, and the seeds today.
 // The math lives in playoffs.js; this file only draws it.
 
+import { localStorage, sessionStorage } from "./storage.js";
+
 import { prepare, analyze, tree, verdict, today, gameSwing, GOALS } from "./playoffs.js";
 import { sectionSummary } from "./section.js";
 import { luminance } from "./colors.js";
@@ -155,7 +157,7 @@ async function fill(box, token) {
   box.append(body);
   body.append(controls());
   if (!ctx.team) {
-    body.append(el("p", "muted", "Choose a team above. Its odds, the results it needs, and the games to root for show here."));
+    body.append(el("p", "muted", "Choose a team above. Its odds, the results it needs, and the Cheer Chart show here."));
     return;
   }
   const wait = el("p", "pp-wait muted", "Playing out the rest of the season thousands of times…");
@@ -372,7 +374,7 @@ function condText(A, f, vals) {
 
 function rootFor(A) {
   const card = el("div", "pp-card pp-root");
-  card.append(el("h3", null, "Root for", el("span", "muted", " · biggest swing first")));
+  card.append(el("h3", null, "Cheer Chart", el("span", "muted", " · biggest swing first")));
   const sw = gameSwing(A, ctx.goal);
   const R = ctx.P.remaining;
   const rows = R.map((g, i) => ({ g, i, s: sw[i] })).filter((r) => r.s).map((r) => ({ ...r, d: Math.abs(r.s[0] - r.s[1]) }))
