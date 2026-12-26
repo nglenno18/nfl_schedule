@@ -14,6 +14,7 @@ import { openFromUrl, closeSharedView, addSharedToMine } from "./backup.js";
 import { sharedView } from "./shared.js";
 import { openSharedImport } from "./shared-import.js";
 import { initAccount } from "./account.js";
+import { initIntroduction } from "./intro.js";
 import { renderPlayoffs } from "./playoff-view.js";
 import { openRotation } from "./rotation.js";
 import { openLeaguePlayoffs, standingsSeasons } from "./playoff-league.js";
@@ -661,6 +662,36 @@ async function main() {
   }
   buildSeasonSelect();
   buildPicker();
+  initIntroduction($("#intro-open"), {
+    league, seasonIndex, currentYear: defaultYear(),
+    // Only explicit "Open in the app" actions leave the practice experience.
+    explore: async (target, demo) => {
+      try {
+        if (target === "rotation") return openRotation(league, state.years[0] ?? defaultYear(), league.teamById.get(demo.team)?.division);
+        if (target === "playoffs") {
+          const entries = await standingsSeasons(seasonIndex);
+          if (!entries.length) { flashNote("Playoff standings are not available yet."); return; }
+          return openLeaguePlayoffs(league, entries, entries.at(-1).season, new Set([demo.team]));
+        }
+        if (target === "map") {
+          const stadium = allStadiums(league).get(demo.stadium);
+          if (!stadium) return;
+          // The user explicitly chose to explore their demonstration filters.
+          try { sessionStorage.setItem("nfl-schedule:map-mode", demo.mode); } catch {}
+          await apply({ ...state, current: false, years: futureYears(), teams: new Set([demo.team]),
+            at: new Set(demo.mode === "at" ? [demo.stadium] : []), vs: new Set(demo.mode === "vs" ? stadium.hosts : []) });
+        }
+        const selector = { map: ".stadiums", plan: "#trip-slot .sec", visits: ".sec-visits", stadiums: ".st-listbox" }[target];
+        const section = selector && $(selector);
+        if (section) {
+          const parent = section.closest(".stadiums");
+          if (parent) parent.open = true;
+          if (section.tagName === "DETAILS") section.open = true;
+          section.scrollIntoView({ block: "start", behavior: "auto" });
+        }
+      } catch (err) { showError(err); }
+    }
+  });
   $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season), current: false }).catch(showError));
   $("#rotation-open").addEventListener("click", () => {
     // Opens on the first season in view, with the picked team's (or whole division's) pairs outlined.
