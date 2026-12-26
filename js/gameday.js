@@ -61,6 +61,23 @@ export function compareKickoff(a, b) {
   return (ta === tb ? 0 : ta - tb) || a.id.localeCompare(b.id);
 }
 
+/** The weekly shortcut uses one full-width day section, then one row per
+ * common kickoff instant (including date/time TBD). Keep the original games
+ * for the existing clickable game details.
+ */
+export function groupGameDays(games) {
+  const groups = new Map();
+  for (const game of [...games].sort(compareKickoff)) {
+    const info = gameDayInfo(game);
+    if (!groups.has(info.date)) groups.set(info.date, { date: info.date, info, slots: new Map() });
+    const day = groups.get(info.date);
+    const instant = kickoff(game)?.getTime() ?? null;
+    if (!day.slots.has(instant)) day.slots.set(instant, { time: info.time, games: [] });
+    day.slots.get(instant).games.push(game);
+  }
+  return [...groups.values()].map(({ date, info, slots }) => ({ date, info, slots: [...slots.values()] }));
+}
+
 /** Each real matchup appears once, regardless of how many teams are selected. */
 export function chronologicalWeeks(games, weeks) {
   const columns = Array.from({ length: weeks }, () => []);

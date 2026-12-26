@@ -220,7 +220,10 @@ export function renderTimeline(league, season, games, opts) {
       }
     });
     const toolbar = el("div", "tl-gameday-toolbar", toggle, el("div", "tl-gameday-help", info, description));
-    wrap.append(toolbar);
+    if (opts.gameDayToolbarHost) {
+      opts.gameDayToolbarHost.append(toolbar);
+      wrap.classList.add("with-game-day-header");
+    } else wrap.append(toolbar);
     toggle.addEventListener("click", () => {
       closeTile();
       // Preserve the first visible week when switching layouts, rather than
