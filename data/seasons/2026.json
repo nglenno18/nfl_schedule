@@ -2,7 +2,7 @@
   "version": 1,
   "season": 2026,
   "status": "in_progress",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "sources": [
     {
       "name": "nflverse open NFL schedule data",
@@ -3733,7 +3733,12 @@
       "explanation": "Conference rotation: every AFC West team plays every AFC East team this season. Same-conference divisions meet this way once every 3 years.",
       "week": 16,
       "date": "2026-12-25",
-      "kickoff": "2026-12-25T14:30:00-07:00"
+      "kickoff": "2026-12-25T14:30:00-07:00",
+      "result": {
+        "home": 20,
+        "away": 24,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-LAR-SEA",
@@ -3744,7 +3749,12 @@
       "explanation": "Division game: NFC West rivals play each other twice every season, once at each stadium.",
       "week": 16,
       "date": "2026-12-25",
-      "kickoff": "2026-12-25T17:15:00-08:00"
+      "kickoff": "2026-12-25T17:15:00-08:00",
+      "result": {
+        "home": 20,
+        "away": 13,
+        "overtime": false
+      }
     },
     {
       "id": "2026-REG-CIN-IND",
