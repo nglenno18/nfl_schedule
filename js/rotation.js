@@ -49,7 +49,7 @@ function chip(d) {
   return el("span", `dv dv-${part[0]}`, el("span", "dv-c", conf), ` ${part}`);
 }
 
-function seasonBody(league, season, mine) {
+export function seasonBody(league, season, mine) {
   const body = el("div", "rot-body");
   const p = pairings(league, season);
   if (!KINDS.some(([k]) => p[k].length)) {
