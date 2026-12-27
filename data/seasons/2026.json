@@ -4015,6 +4015,11 @@
       "week": 16,
       "date": "2026-12-26",
       "kickoff": "2026-12-26T19:00:00-06:00",
+      "result": {
+        "home": 10,
+        "away": 17,
+        "overtime": false
+      },
       "network": "NFL Network"
     },
     {
