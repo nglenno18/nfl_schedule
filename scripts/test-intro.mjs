@@ -328,6 +328,43 @@ console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket
 // Check that the real preview module and its imports resolve.
 const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText, welcomeExampleView, chooseTourPlayoffTeam, welcomeMatchupSummary, gameDayTourView } = await import("../js/tour-preview.js");
 assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
+// The decorative pass must use the new map's actual pin positions instead
+// of previous viewport coordinates; a missing pin must never create a fake one.
+const { presentWelcomeFootball } = await import("../js/tour-preview.js");
+assert.equal(typeof presentWelcomeFootball, "function", "welcome football renderer exists");
+const footballMap = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+for (const [key, transform] of [["MIA","translate(700 430)"],["KC","translate(420 220)"],["CHI","translate(520 120)"]]) {
+  const pin = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  pin.setAttribute("class","pin"); pin.setAttribute("data-key",key); pin.setAttribute("transform",transform);
+  footballMap.append(pin);
+}
+const ball = () => footballMap.querySelector(".tour-football");
+const motion = () => ball()?.querySelector("animateMotion");
+presentWelcomeFootball(footballMap, null, "MIA", false);
+assert.equal(ball().getAttribute("transform"),"translate(700 453)","ball starts just below Miami instead of covering its pin");
+assert.equal(motion(),null,"first destination rests without a fictional pass origin");
+assert.equal(ball().getAttribute("aria-hidden"),"true","decoration is not announced");
+assert.equal(ball().getAttribute("pointer-events"),"none","never blocks a pin");
+presentWelcomeFootball(footballMap,"MIA","KC",false);
+assert.equal(footballMap.querySelectorAll(".tour-football").length,1);
+assert.equal(ball().getAttribute("transform"),"translate(420 243)");
+assert.match(motion().getAttribute("path"),/^M 280 210 Q .* 0 0$/,"Miami to KC arc starts at the actual previous pin and ends at KC");
+presentWelcomeFootball(footballMap,"KC","CHI",false);
+assert.equal(ball().getAttribute("transform"),"translate(520 143)");
+assert.match(motion().getAttribute("path"),/^M -100 100 Q .* 0 0$/,"KC to Chicago arc");
+presentWelcomeFootball(footballMap,"CHI","KC",false);
+assert.match(motion().getAttribute("path"),/^M 100 -100 Q .* 0 0$/,"Back reverses the pass");
+presentWelcomeFootball(footballMap,"KC","CHI",true);
+assert.equal(ball().getAttribute("transform"),"translate(520 143)");
+assert.equal(motion(),null,"reduced motion snaps to the destination");
+presentWelcomeFootball(footballMap,"MISSING","KC",false);
+assert.equal(motion(),null,"missing origin shows a stationary ball");
+presentWelcomeFootball(footballMap,"KC","MISSING",false);
+assert.equal(ball(),null,"no destination means no ball");
+presentWelcomeFootball(footballMap,null,"MIA",false);
+presentWelcomeFootball(footballMap,"MIA",null,false);
+assert.equal(ball(),null,"cover and later steps clear the ball");
+
 assert.equal(typeof upcomingDenverGames, "function");
 const sortView = gameDayTourView(2026);
 assert.deepEqual(sortView.years,[2026],"Game Day sorting must open the actual current season, not projected years");
