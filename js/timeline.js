@@ -383,6 +383,7 @@ let tileCell = null;
 
 function closeTile() {
   if (!tile) return;
+  tile.close?.();
   tile.remove();
   tile = null;
   tileCell?.classList.remove("selected");
@@ -398,15 +399,31 @@ function showTile(cell, card) {
   close.type = "button";
   close.setAttribute("aria-label", "Close");
   close.addEventListener("click", closeTile);
-  tile = el("div", "tile", close, card);
+  const matchup = card.classList.contains("match-sheet");
+  tile = el(matchup ? "dialog" : "div", matchup ? "tile sheet matchup-dialog" : "tile", close, card);
+  if (matchup) {
+    tile.setAttribute("aria-label", "Why they play");
+    tile.addEventListener("click", e => {
+      if (e.target !== tile) return;
+      const r = tile.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) closeTile();
+    });
+    tile.addEventListener("cancel", e => {
+      e.preventDefault();
+      const back = card.querySelector(".match-detail:not([hidden]) button");
+      if (back) back.click();
+      else closeTile();
+    });
+  }
   tile.setAttribute("role", "dialog");
   tile.addEventListener("click", (e) => e.stopPropagation());
   document.body.append(tile);
+  tile.showModal?.();
   placeTile();
 }
 
 function placeTile() {
-  if (!tile || !tileCell) return;
+  if (!tile || !tileCell || tile.open) return;
   const sheet = window.innerWidth < 600;
   tile.classList.toggle("sheet", sheet);
   if (sheet) {
@@ -423,7 +440,7 @@ function placeTile() {
 }
 
 document.addEventListener("click", closeTile);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeTile(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tile?.open) closeTile(); });
 window.addEventListener("resize", placeTile);
 // Keep a floating tile next to its game while the page or grid scrolls.
 document.addEventListener("scroll", () => {

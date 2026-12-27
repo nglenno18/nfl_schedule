@@ -4,6 +4,8 @@
 // The view is built per season, so a multi-year view (several seasons for one
 // team or division) only needs app.js to pass more than one season.
 
+import { prepareSheet, reason } from "./matchup.js";
+import { tourPreview } from "./storage.js";
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile, showTile } from "./timeline.js";
 import { upcomingWeek, groupGameDays, gameDayInfo } from "./gameday.js";
@@ -71,9 +73,9 @@ function teamName(league, side, short) {
  * focus: the team id the view is about (team scope), so the card reads
  *        "@ Texans  W 36–31"; null in multi-team views ("Bills @ Texans").
  */
-function gameCard(league, g, { focus, explain, showWhen, hideChip, favs }) {
+function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, historical }) {
   const card = el("article", "game");
-  card.dataset.id = g.id;
+  if (g.id) card.dataset.id = g.id;
 
   const line = el("div", "matchup");
   if (focus) {
@@ -113,11 +115,12 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs }) {
     const teams = [g.away, g.home].map((s) => typeof s === "string" && league.teamById.get(s)).filter(Boolean);
     if (teams.length) card.append(el("div", "fav-row", ...teams.map((t) => favButton(t))));
   }
-  card.append(starButton(g));
+  if (!historical) card.append(starButton(g));
 
-  if (isDecided(g.explanation)) {
-    card.append(el("div", "why", el("span", "why-h", "Why they play"), el("p", null, g.explanation)));
+  if (isDecided(g.explanation) || favs) {
+    card.append(el("div", "why", el("span", "why-h", "Why they play"), el("p", null, reason(g))));
   }
+  if (favs && !tourPreview) prepareSheet(card,league,g,old => gameCard(league,old,{historical:true}));
   return card;
 }
 
