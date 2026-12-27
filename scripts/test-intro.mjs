@@ -38,6 +38,9 @@ class Element extends EventTarget {
   getAttribute(k) { return this.attributes[k]; }
   get textContent() { return this.children.map(n => n instanceof Element ? n.textContent : n).join(""); }
   set textContent(v) { this.replaceChildren(String(v)); }
+  getBoundingClientRect() { return {left:0,top:0,width:1000,height:700}; }
+  get offsetWidth() { return 320; }
+  get offsetHeight() { return 180; }
   get parentElement() { return this.parent; }
   get isConnected() { return this === document.body || !!this.parent?.isConnected; }
   querySelectorAll(selector) {
@@ -76,7 +79,21 @@ const original = [...storage];
 const store = { getItem: k => storage.get(k) ?? null, setItem: (k, v) => { storage.set(k, v); throw Error("Unexpected practice storage write: " + k); } };
 globalThis.localStorage = globalThis.sessionStorage = store;
 
-const { initIntroduction, introductionLink, TOUR_STEPS } = await import("../js/intro.js");
+const { initIntroduction, introductionLink, tourPreviewLink, placeCallout, TOUR_STEPS } = await import("../js/intro.js");
+assert.equal(typeof placeCallout, "function", "position helper exists");
+const bounds = {width: 1000, height: 700}, popup = {width: 320, height: 180};
+const hit = {x: 100, y: 160, width: 200, height: 120};
+const placed = placeCallout(bounds, hit, popup);
+assert.equal(placed.dock, false);
+assert.ok(placed.x >= hit.x + hit.width || placed.y >= hit.y + hit.height || placed.x+popup.width <= hit.x || placed.y+popup.height <= hit.y, "popup does not cover target");
+assert.ok(placed.x >= 0 && placed.x+popup.width <= bounds.width && placed.y >= 0 && placed.y+popup.height <= bounds.height);
+assert.equal(placeCallout({width: 360,height: 550}, {x: 0,y: 20,width: 360,height: 480}, {width: 340,height: 190}).dock, true);
+assert.equal(placeCallout(bounds, null, popup).dock, true);
+assert.equal(placeCallout(bounds, {x: NaN,y: 0,width: 20,height: 20}, popup).dock, true);
+assert.equal(TOUR_STEPS.length, 16, "approved 16 popup steps");
+assert.ok(TOUR_STEPS.every(s => s.preview && s.title && s.text.every(t => !/[()]/.test(t))), "Every step has real app preview and no parenthetical copy");
+assert.match(tourPreviewLink("manifest-a"), /tour-preview=1&v=/);
+assert.notEqual(tourPreviewLink("manifest-a"), tourPreviewLink("manifest-b"));
 const trigger = document.createElement("button");
 trigger.disabled = true;
 document.body.append(trigger);
@@ -94,7 +111,7 @@ assert.equal(dialog(), null);
 trigger.click();
 trigger.click();
 assert.equal(document.body.querySelectorAll("dialog[open]").length, 1);
-assert.equal(script().children[0].textContent, "STADIUM SEASON!\n(every stadium, every season)");
+assert.equal(script().children[0].textContent, "Welcome to Stadium Season!");
 assert.match(script().textContent, /It's never too early to start a Game Plan!/);
 click("Copy link"); await wait();
 assert.equal(clipboard, "https://example.test/nfl_schedule/?intro=1");
@@ -107,17 +124,28 @@ assert.equal(dialog().querySelector(".intro-copy-field").value, clipboard);
 click("Select link");
 assert.deepEqual(dialog().querySelector(".intro-copy-field").selection, [0, clipboard.length]);
 const frame = dialog().querySelector("iframe");
-assert.equal(frame.src, undefined);
-click("Next");
-assert.equal(frame.src, "https://example.test/nfl_schedule/?tour-preview=1");
+assert.match(frame.src, /^https:\/\/example.test\/nfl_schedule\/\?tour-preview=1&v=/);
 message({}, { type: "stadium-tour-ready" });
 message(frame.contentWindow, { type: "stadium-tour-ready" }, "https://wrong.test");
 assert.equal(frame.contentWindow.messages.length, 0);
 message(frame.contentWindow, { type: "stadium-tour-ready" });
-assert.equal(frame.contentWindow.messages.at(-1).data.step, "home");
-for (let i=2; i<TOUR_STEPS.length; i++) {
-  click("Next");
-  assert.deepEqual(script().children.map(n => n.textContent), TOUR_STEPS[i].text);
+assert.equal(frame.contentWindow.messages.at(-1).data.step, "welcome");
+const req = frame.contentWindow.messages.at(-1).data.request;
+const spot = dialog().querySelector(".intro-spotlight");
+assert.ok(spot, "spotlight overlay exists");
+message(frame.contentWindow, {type: "stadium-tour-result", request: req-1, rect: hit});
+assert.equal(spot.hidden, true, "old result ignored");
+message(frame.contentWindow, {type: "stadium-tour-result", request: req, rect: hit});
+assert.equal(spot.hidden, false, "active target is highlighted");
+assert.equal(frame.contentWindow.messages.at(-1).data.type, "stadium-tour-recenter", "real target is recentered after the parent lays out the frame");
+assert.equal(frame.contentWindow.messages.at(-1).data.request, req);
+message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: null}, "https://wrong.test");
+assert.equal(spot.hidden, false, "foreign origin ignored");
+message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: null});
+assert.equal(spot.hidden, true, "missing or offscreen target clears spotlight");
+for (let i=1; i<TOUR_STEPS.length; i++) {
+  click(i === 1 ? "Start tour" : "Next");
+  assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[i].title, ...TOUR_STEPS[i].text]);
   if (TOUR_STEPS[i].preview) assert.equal(frame.contentWindow.messages.at(-1).data.step, TOUR_STEPS[i].preview);
 }
 click("Back"); assert.equal(frame.contentWindow.messages.at(-1).data.step, "stadium-list");
@@ -156,8 +184,15 @@ assert.match(price.textContent, /\$471/);
 assert.match(price.textContent, /Nov 26, 2026/);
 console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
 // Check that the real preview module and its imports resolve.
-const { TOUR_COMMANDS, selectTourTeam } = await import("../js/tour-preview.js");
+const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames } = await import("../js/tour-preview.js");
 assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
+assert.equal(typeof upcomingDenverGames, "function");
+assert.deepEqual(upcomingDenverGames(league, [
+  {id:"future", away:"CHI",home:"DEN",season:2035},
+  {id:"played", away:"CHI",home:"DEN",result:{home:14,away:21}},
+  {id:"neutral", away:"CHI",home:"DEN",venue:{neutral:true}},
+  {id:"home", away:"DEN",home:"CHI"}
+]).map(g=>g.id), ["future"], "Only future Denver stadium games inform example");
 
 // Reproduce the browser race: a closed standings dialog can still be present
 // when a new one is opened. Only the newly opened dialog may receive the click.

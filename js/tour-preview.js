@@ -1,7 +1,6 @@
-// Real app navigation used only in the isolated tour iframe. We open the same
-// views, dialogs, cards and sections that ordinary users see. No alternate UI.
-import { loadGames } from "./data.js";
-import { homeKey } from "./stadiums.js";
+// Navigation and target reporting inside the real, memory-only app preview.
+import { loadGames, loadFacts } from "./data.js";
+import { homeKey, filterByStadium } from "./stadiums.js";
 import { openRotation } from "./rotation.js";
 import { openLeaguePlayoffs, standingsSeasons } from "./playoff-league.js";
 import { closeTile } from "./timeline.js";
@@ -9,17 +8,48 @@ import { isInterested, toggleInterested } from "./interested.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
 import { sessionStorage, tourPreview } from "./storage.js";
 
-export const TOUR_COMMANDS = new Set(["home", "rotation", "standings", "picture", "cheer", "stadium", "timeline", "game", "plan", "visits", "stadium-list"]);
+export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "rotation-years", "standings", "picture", "cheer", "teams", "map", "stadium", "timeline", "game", "plan", "share", "stadium-list", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+export function upcomingDenverGames(league, all) {
+  return filterByStadium(league, all.filter(g => g.away === "CHI" && g.home === "DEN"), new Set([homeKey(league, "DEN")]));
+}
+const teamRow = (dialog, id) => dialog && [...dialog.querySelectorAll(".pl-row")].find(n => n.querySelector(".pl-ab")?.textContent === id);
 
-// A closed dialog may still be in the DOM until its close event is handled.
-// Only select the team in the newly opened standings dialog.
 export function selectTourTeam(dialog, id) {
-  const row = [...dialog.querySelectorAll(".pl-row")].find(n => n.querySelector(".pl-ab")?.textContent === id);
+  const row = teamRow(dialog, id);
   if (!row || !dialog.open) return false;
   row.click();
   return true;
+}
+
+// Clamp a target to both the app viewport and clipping scroll containers.
+// Never highlight an invisible control behind an open native dialog.
+function visibleRect(node) {
+  if (Array.isArray(node)) {
+    const rects = node.map(visibleRect).filter(Boolean);
+    if (!rects.length) return null;
+    const x = Math.min(...rects.map(r => r.x)), y = Math.min(...rects.map(r => r.y));
+    return {x,y,width: Math.max(...rects.map(r => r.x+r.width))-x,height: Math.max(...rects.map(r => r.y+r.height))-y};
+  }
+  if (!node?.isConnected || !node.getClientRects().length) return null;
+  const dialog = [...document.querySelectorAll("dialog[open]")].at(-1);
+  if (dialog && !dialog.contains(node)) return null;
+  let { left, top, right, bottom } = node.getBoundingClientRect();
+  for (let p = node.parentElement; p && p !== document.body; p = p.parentElement) {
+    const style = getComputedStyle(p), b = p.getBoundingClientRect();
+    if (/auto|scroll|hidden|clip/.test(style.overflowX)) { left = Math.max(left, b.left); right = Math.min(right, b.right); }
+    if (/auto|scroll|hidden|clip/.test(style.overflowY)) { top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom); }
+  }
+  left = Math.max(0, left); top = Math.max(0, top);
+  const sticky = $(".filter-stick");
+  if (!dialog && sticky && !sticky.contains(node)) {
+    const b = sticky.getBoundingClientRect();
+    if (b.top <= 1 && b.bottom > top && b.left < right && b.right > left) top = Math.max(top, b.bottom);
+  }
+  right = Math.min(window.innerWidth, right); bottom = Math.min(window.innerHeight, bottom);
+  if (right - left < 3 || bottom - top < 3) return null;
+  return { x: Math.round(left), y: Math.round(top), width: Math.round(right-left), height: Math.round(bottom-top) };
 }
 
 export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
@@ -27,94 +57,135 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   const den = homeKey(league, "DEN");
   const years = seasonIndex.filter(e => e.season >= currentYear).map(e => e.season);
   const range = years.length ? years : [currentYear];
-  let active = 0, queued = Promise.resolve(), demoGames;
+  let active = 0, queued = Promise.resolve(), demoGames, tracking = null, lastRect = "", raf = 0;
   const reply = (type, data = {}) => window.parent.postMessage({ type, ...data }, location.origin);
-  const show = (target, block = "start") => {
-    const section = typeof target === "string" ? $(target) : target;
-    section?.scrollIntoView({ block, inline: "nearest", behavior: "auto" });
-    return section;
-  };
-  const close = () => {
-    closeTile();
-    for (const d of document.querySelectorAll("dialog[open]")) d.close();
-  };
-  const bearsDenver = () => apply({ years: range, teams: new Set(["CHI"]), at: new Set([den]), vs: new Set(), current: false });
+  const close = () => { closeTile(); for (const d of document.querySelectorAll("dialog[open]")) d.close(); };
+  const bears = (at = new Set()) => apply({ years: range, teams: new Set(["CHI"]), at, vs: new Set(), current: false });
+  const bearsDenver = () => bears(new Set([den]));
   const gameData = () => demoGames ??= loadGames(seasonIndex.filter(e => e.season >= currentYear));
-  const denverGame = all => all.find(g => g.season === 2027 && g.away === "CHI" && g.home === "DEN") ??
-    all.find(g => g.away === "CHI" && g.home === "DEN");
+  const denverGames = all => upcomingDenverGames(league, all);
+  const denverGame = all => denverGames(all).find(g => g.season === 2027) ?? denverGames(all)[0];
   const conditionalGame = all => all.find(g => g.season === 2027 && g.away === "GB" && g.home?.division === "AFC-N") ??
     all.find(g => g.away === "GB" && typeof g.home !== "string");
+  const target = (resolve, extra = {}) => ({ resolve, ...extra });
+  const center = (result) => {
+    const node = result?.scrollTo?.() ?? result?.resolve?.();
+    const first = Array.isArray(node) ? node.find(Boolean) : node;
+    first?.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" });
+  };
+  const by = (selector, extra) => target(() => $(selector), extra);
+  const findCell = game => game && [...document.querySelectorAll("#schedule .cell[data-game]")].find(n => n.dataset.game === game.id);
+  const denPin = () => [...document.querySelectorAll(".st-map .pin")].find(n => n.getAttribute("data-key") === den);
+  const activeDialog = selector => $(selector + "[open]");
+
+  function scheduleRect() {
+    if (!tracking || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      if (!tracking || tracking.token !== active) return;
+      const rect = visibleRect(tracking.resolve?.());
+      const stamp = JSON.stringify(rect);
+      if (stamp !== lastRect) {
+        lastRect = stamp;
+        reply("stadium-tour-target", { request: tracking.request, rect });
+      }
+    });
+  }
+  const mutations = new MutationObserver(scheduleRect);
+  mutations.observe(document.body, { subtree: true, childList: true, attributes: true });
+  document.addEventListener("scroll", scheduleRect, { capture: true, passive: true });
+  window.addEventListener("resize", scheduleRect);
+  const resize = new ResizeObserver(scheduleRect);
+  resize.observe(document.documentElement);
+
   async function openPlayoffs(step, token) {
     const entries = await standingsSeasons(seasonIndex);
-    if (token !== active) return;
-    if (!entries.length) return "Playoff standings aren't available for the current season yet.";
-    const dialog = await openLeaguePlayoffs(league, entries, entries.at(-1).season, new Set(["CHI"]));
-    if (token !== active || step === "standings") return;
-    if (!selectTourTeam(dialog, "CHI")) return "Select a team to explore its Playoff Picture.";
-    // The actual Playoff Picture calculates its own odds asynchronously.
-    if (step === "cheer") {
-      for (let i = 0; i < 80 && token === active; i++) {
-        const chart = dialog.querySelector(".pp-root");
-        if (chart) { show(chart); return; }
-        if (!dialog.open) return;
-        await pause(150);
-      }
-      if (token === active) return "Cheer Chart appears during the active playoff race; the app may still be calculating.";
+    if (token !== active) return {};
+    if (!entries.length) return { message: "Playoff standings aren't available for this season yet." };
+    const dialog = await openLeaguePlayoffs(league, entries, entries.at(-1).season, new Set(["CHI"]),
+      { initialTeam: step === "cheer" ? "CHI" : null });
+    if (token !== active) return {};
+    if (entries.at(-1).status === "final") {
+      return target(() => dialog.open ? dialog.querySelector(".pl-grid") : $("#playoffs-open"), {
+        text: step === "picture" ? "Swipe between seasons to explore past playoff brackets and final seeds. During the active playoff race, select a team to see its Playoff Picture." : "The Cheer Chart shows which other matchups will impact your team's playoff chances during the active playoff race. The regular season is over, so the seeds are set.",
+        message: "Showing the most recent completed season."
+      });
     }
+    if (step === "picture") return target(() => dialog.open ? teamRow(dialog, "CHI") ?? dialog.querySelector(".pl-team") : $("#playoffs-open"));
+    for (let i = 0; i < 80 && token === active && dialog.open; i++) {
+      if (dialog.querySelector(".pp-root")) return target(() => dialog.open ? dialog.querySelector(".pp-root") : null, { scrollTo: () => dialog.querySelector(".pp-root h3") });
+      await pause(150);
+    }
+    return { message: "Cheer Chart is available during an active playoff race. If it isn't showing yet, explore the standings and try a team." };
   }
+
   async function navigate(step, token) {
     close();
-    if (step === "home") {
-      await apply({ years: range.slice(0, 7), teams: new Set(["GB"]), at: new Set(), vs: new Set(), current: false });
-      if (token === active) window.scrollTo(0, 0);
-      return;
+    if (["welcome", "signin", "rotation", "standings"].includes(step)) {
+      if (step === "welcome") {
+        sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
+        await apply({ years: range.slice(0,7), teams: new Set(["GB"]), at: new Set(), vs: new Set(), current: false });
+        return by(".st-map");
+      }
+      if (step === "signin") return by("#account .acct-signin");
+      if (step === "rotation") return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
+      return target(() => activeDialog(".pl-dialog")?.querySelector(".pl-grid") ?? $("#playoffs-open"));
     }
-    if (step === "rotation") {
+    if (step === "rotation-years") {
       await openRotation(league, currentYear, league.teamById.get("GB")?.division);
-      return;
+      return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
     }
-    if (["standings", "picture", "cheer"].includes(step)) return openPlayoffs(step, token);
+    if (["picture", "cheer"].includes(step)) return openPlayoffs(step, token);
+    if (step === "teams" || step === "map") {
+      sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
+      sessionStorage.setItem("nfl-schedule:map-mode", "at");
+      await bears();
+      return step === "teams" ? by("#picker-open") : target(() => [$(".st-mode"), denPin()], { scrollTo: () => denPin() ?? $(".st-mode") });
+    }
     if (["stadium", "timeline", "game"].includes(step)) {
       sessionStorage.setItem("nfl-schedule:map-mode", "at");
       sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
       await bearsDenver();
-      if (token !== active) return;
+      if (token !== active) return {};
       if (step === "stadium") {
         const facts = $(".sf-picked .sf-toggle");
         if (facts) facts.open = true;
-        show(".stadiums");
-        return;
+        return target(() => $(".sf-picked .sf-toggle"), { scrollTo: () => $(".sf-picked .sf-toggle summary") });
       }
-      const game = denverGame(await gameData());
-      if (token !== active) return;
-      const cell = game && [...document.querySelectorAll("#schedule .cell[data-game]")].find(n => n.dataset.game === game.id);
+      const all = await gameData(), game = denverGame(all);
+      if (token !== active) return {};
+      const cell = findCell(game);
+      const futureYears = [...new Set(denverGames(all).map(g => g.season))].sort();
+      if (step === "timeline") {
+        const yearsText = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" }).format(futureYears.map(String));
+        const text = futureYears.length ? `The Bears are projected to travel to Denver in ${yearsText}. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works.` :
+          "No future Bears games at Denver appear in the selected seasons. Tap a matchup in the timeline to see why they play.";
+        return target(() => findCell(game) ?? $("#schedule"), { text });
+      }
       if (cell) {
         cell.scrollIntoView({ block: "center", inline: "center", behavior: "auto" });
-        if (step === "game") cell.click();
-      } else show("#schedule");
-      return;
+        cell.click();
+      }
+      const facts = await loadFacts().catch(() => null);
+      const future = facts?.stadiums?.["Empower Field at Mile High"]?.future;
+      let text = game ? `Favorite the Bears and add the ${game.season} game to your Game Plan.` : "Favorite the Bears and add a matchup to your Game Plan from the timeline.";
+      if (future?.status === "replacing" && future.year && game && game.season < future.year) text = `With a new Denver stadium planned for ${future.year}, let's catch a game at the current Mile High. ` + text;
+      return target(() => $(".tile") ? [$(".tile .fav-row"), $(".tile .star")] : findCell(game), { text, scrollTo: () => $(".tile") ?? findCell(game) });
     }
-    if (step === "plan") {
-      // Demonstrate the script even if someone skipped the previous step.
-      // These are real game records, written only to the frame's memory store.
+    if (step === "plan" || step === "share") {
       const all = await gameData();
-      if (token !== active) return;
+      if (token !== active) return {};
       const denGame = denverGame(all), slot = conditionalGame(all);
       if (!isFavorite("CHI")) toggleFavorite("CHI");
       for (const g of [denGame, slot].filter(Boolean)) if (!isInterested(g)) toggleInterested(g);
       sessionStorage.setItem("nfl-schedule:interested-open", "1");
       sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
       await bearsDenver();
-      if (token !== active) return;
+      if (token !== active) return {};
       const plan = $("#trip-slot .sec-plan");
-      if (plan) {
-        plan.open = true;
-        const uncertain = plan.querySelector(".int-card[data-region]");
-        // Focus lights up the four potential venues in the same map.
-        uncertain?.focus({ preventScroll: true });
-        show(plan);
-      }
-      return;
+      if (plan) plan.open = true;
+      if (step === "share") return by("#trip-slot .copy-share");
+      return target(() => $("#trip-slot .int-card[data-region]") ?? $("#trip-slot .sec-plan"));
     }
     if (step === "visits" || step === "stadium-list") {
       sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
@@ -122,25 +193,45 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       sessionStorage.setItem("nfl-schedule:visits-open", step === "visits" ? "1" : "0");
       sessionStorage.setItem("nfl-schedule:stadium-list-show", "changes");
       await bearsDenver();
-      if (token !== active) return;
-      // Display each real section in its own preview.
+      if (token !== active) return {};
       const list = $(".st-listbox"), visits = $(".st-visits");
       if (list) list.open = step === "stadium-list";
       if (visits) visits.open = step === "visits";
-      show(step === "visits" ? visits : list);
+      return step === "visits" ? by(".st-visit-open") : target(() => $(".st-list-show") ?? $(".st-listbox summary"));
     }
+    return {};
   }
+
   window.addEventListener("message", e => {
-    if (e.source !== window.parent || e.origin !== location.origin || e.data?.type !== "stadium-tour-step" || !TOUR_COMMANDS.has(e.data.step)) return;
+    if (e.source !== window.parent || e.origin !== location.origin) return;
+    if (e.data?.type === "stadium-tour-recenter") {
+      if (tracking && tracking.request === e.data.request && tracking.token === active) {
+        const current = tracking;
+        requestAnimationFrame(() => {
+          if (current !== tracking || current.token !== active) return;
+          center(current);
+          scheduleRect();
+        });
+      }
+      return;
+    }
+    if (e.data?.type !== "stadium-tour-step" || !TOUR_COMMANDS.has(e.data.step)) return;
     const { step, request } = e.data;
     const token = ++active;
+    tracking = null;
     queued = queued.catch(() => {}).then(async () => {
       if (token !== active) return;
       try {
-        const message = await navigate(step, token);
-        if (token === active) reply("stadium-tour-result", { request, message });
+        const result = await navigate(step, token);
+        if (token !== active) return;
+        center(result);
+        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo };
+        const rect = visibleRect(result?.resolve?.());
+        lastRect = JSON.stringify(rect);
+        reply("stadium-tour-result", { request, rect, message: result?.message, text: result?.text });
+        scheduleRect();
       } catch {
-        if (token === active) reply("stadium-tour-result", { request, message: "This view couldn't open automatically. You can still explore the actual app below." });
+        if (token === active) reply("stadium-tour-result", { request, rect: null, message: "This view couldn't open automatically. You can still explore the actual app." });
       }
     });
   });
