@@ -75,6 +75,7 @@ function addKickoff(cell, g) {
   const line = el("span", `tl-game-when ${info.category}`);
   if (info.holiday) line.append(el("span", "tl-holiday-name", info.holiday));
   line.append(el("span", "tl-kickoff-time", info.day ? `${info.day} ${info.compactTime ?? "TBD"}` : "Date TBD"));
+  line.append(el("span", "tl-network", info.network));
   cell.append(line);
 }
 

@@ -21,6 +21,9 @@ assert.equal(gameDayInfo(game("holiday-sat", 16, "2027-12-25")).category, "holid
 assert.equal(gameDayInfo(game("day-tbd", 16, "2026-12-26")).day, "Sat");
 assert.equal(gameDayInfo(game("day-tbd", 16, "2026-12-26")).time, null);
 assert.equal(gameDayInfo(game("tbd", 16)).day, null);
+assert.equal(gameDayInfo({ ...game("network", 16), network: "ESPN / ABC" }).network, "ESPN / ABC");
+assert.equal(gameDayInfo(game("tbd", 16)).network, "TBD");
+assert.equal(gameDayInfo({ ...game("empty-network", 16), network: " " }).network, "TBD");
 assert.equal(scheduleDay(game("fallback", 16, undefined, "2026-12-26T23:40:00-06:00")), "2026-12-27");
 
 const thurs = game("thur", 16, "2026-12-24", "2026-12-24T20:15:00-05:00", score);
