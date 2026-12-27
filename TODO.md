@@ -2,7 +2,7 @@
 
 ## Interactive introduction
 
-- [ ] Separate the welcome title and tagline into their own guided opening section before the three stadium stops. Keep the Seattle map visible without a selected stadium; do not repeat the welcome heading on the stadium stops. Preserve original narration, the three cards and 14 main steps.
+- [x] Separate the welcome title and tagline into their own guided opening section before the three stadium stops. Keep the Seattle map visible without a selected stadium; do not repeat the welcome heading on the stadium stops. Preserve original narration, the three cards and 14 main steps. Verified standalone title/tagline, unfiltered first map request and back navigation, original narration across all stops, real cards, 14-step flow and regression suite. Live visual verification pending merge.
 
 - [x] Change the demo's starting team to Seattle; replace the opening LA/SoFi stop with Miami/Hard Rock Stadium, preserving the other narration, guided popouts, and deliberate Bears/Denver example. Verified real Hard Rock Stadium card, unchanged remaining narration and 14-step navigation, Seattle filters, and actual projected trips in 2028/2030; merged and deployed in PR #99; verified in desktop browser.
 
