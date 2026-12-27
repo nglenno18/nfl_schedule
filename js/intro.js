@@ -18,6 +18,15 @@ const button = (label, action, cls) => {
   return b;
 };
 
+// One shared registry keeps the real app control IDs, numbered outlines, and
+// guide copy in sync. The preview reports only controls that are actually visible.
+export const HEADER_GUIDE = [
+  { id: "signin", label: "Sign in", selector: "#account .acct-signin" },
+  { id: "gameday", label: "Game Day", selector: "#game-day-shortcut > summary", detail: "See upcoming games and kickoff times." },
+  { id: "rotation", label: "Division rotation", selector: "#rotation-open", detail: "Explore how future opponents are determined." },
+  { id: "playoffs", label: "Playoff standings", selector: "#playoffs-open", detail: "Follow the playoff race and past brackets." }
+];
+
 // A dedicated welcome cover, then one guided stop per destination.
 const WELCOME_PANELS = [
   { start: 0, end: 1 },
@@ -165,10 +174,10 @@ export function placeCallout(viewport, target, popup) {
   const fit = choices.find(p => p.x >= pad && p.y >= pad && p.x+pw <= w-pad && p.y+ph <= h-pad);
   return fit ? { ...fit, dock: false } : { dock: true };
 }
-function rectInView(rect, w, h) {
+function rectInView(rect, w, h, pad = 4) {
   if (!rect || ![rect.x,rect.y,rect.width,rect.height].every(Number.isFinite)) return null;
-  const x = clamp(rect.x-4,0,w), y = clamp(rect.y-4,0,h);
-  const r = clamp(rect.x+rect.width+4,0,w), b = clamp(rect.y+rect.height+4,0,h);
+  const x = clamp(rect.x-pad,0,w), y = clamp(rect.y-pad,0,h);
+  const r = clamp(rect.x+rect.width+pad,0,w), b = clamp(rect.y+rect.height+pad,0,h);
   return rect.width > 0 && rect.height > 0 && r>x && b>y ? {x,y,width:r-x,height:b-y} : null;
 }
 function setRect(node, x, y, w, h) {
@@ -196,7 +205,7 @@ export function openIntroduction(trigger) {
   const dlg = el("dialog", "intro-dialog");
   dlg.setAttribute("aria-label", "Take the Tour");
   let step = 0, request = 0, ready = false, started = false, targetRect = null, docked = false;
-  let welcomePanel = 0, anchorRect = null;
+  let welcomePanel = 0, anchorRect = null, guideHighlights = [];
   const count = el("span", "intro-counter");
   const title = el("strong", "intro-title", "Take the Tour");
   const progress = el("progress", "intro-progress");
@@ -212,7 +221,12 @@ export function openIntroduction(trigger) {
   frameStatus.setAttribute("role", "status");
   const masks = Array.from({ length: 4 }, () => el("div", "intro-mask"));
   const ring = el("div", "intro-ring");
-  const spotlight = el("div", "intro-spotlight", ...masks, ring);
+  const guideRings = HEADER_GUIDE.map((entry, i) => {
+    const node = el("div", "intro-guide-ring", el("span", "intro-guide-number", String(i + 1)));
+    node.hidden = true;
+    return node;
+  });
+  const spotlight = el("div", "intro-spotlight", ...masks, ring, ...guideRings);
   spotlight.setAttribute("aria-hidden", "true");
   spotlight.hidden = true;
   const preview = el("div", "intro-preview-frame", frame, spotlight);
@@ -272,6 +286,13 @@ export function openIntroduction(trigger) {
     const { width: w, height: h } = preview.getBoundingClientRect();
     const rect = rectInView(targetRect, w, h);
     spotlight.hidden = !rect;
+    const headerGuide = TOUR_STEPS[step].preview === "signin";
+    ring.hidden = headerGuide;
+    for (const [i, entry] of HEADER_GUIDE.entries()) {
+      const control = headerGuide && rectInView(guideHighlights.find(hit => hit?.id === entry.id)?.rect, w, h, 1);
+      guideRings[i].hidden = !control;
+      if (control) setRect(guideRings[i], control.x, control.y, control.width, control.height);
+    }
     if (rect) {
       const {x,y,width:tw,height:th} = rect;
       setRect(ring,x,y,tw,th);
@@ -329,12 +350,13 @@ export function openIntroduction(trigger) {
     if (e.data?.request !== request) return;
     if (e.data.type === "stadium-tour-result") {
       frameStatus.textContent = e.data.message || "Tour changes are not saved.";
-      if (step !== 0 && typeof e.data.text === "string" && e.data.text.length < 1000) {
+      if (step !== 0 && TOUR_STEPS[step].preview !== "signin" && typeof e.data.text === "string" && e.data.text.length < 1000) {
         script.replaceChildren(el("h2", null, TOUR_STEPS[step].title), el("p", null, e.data.text));
       }
     }
     if (e.data.type === "stadium-tour-result" || e.data.type === "stadium-tour-target") {
       targetRect = e.data.rect ?? null;
+      guideHighlights = Array.isArray(e.data.highlights) ? e.data.highlights : [];
       anchorRect = e.data.anchorRect ?? null;
       // The initial loading dock may become a floating callout once the
       // frame supplies a real target. Later scroll events keep docking stable.
@@ -363,21 +385,34 @@ export function openIntroduction(trigger) {
     frame.setAttribute("tabindex", locked ? "-1" : "0");
     popup.classList.toggle("intro-welcome", step === 0);
     popup.classList.toggle("intro-cover", welcomeCover);
+    popup.classList.toggle("intro-header-guide", item.preview === "signin");
     if (step === 0) {
       const { team, start, end } = WELCOME_PANELS[welcomePanel];
       const paragraphs = item.text.slice(start,end).map(text => el("p", null, text));
       if (welcomeCover) {
-        script.replaceChildren(el("h2", null, item.title), ...paragraphs);
+        const logo = document.querySelector(".masthead .mark")?.cloneNode(true);
+        if (logo) { logo.setAttribute("class", "intro-cover-logo"); logo.setAttribute("aria-hidden", "true"); }
+        const heading = el("h2", null, el("span", "intro-cover-welcome", "Welcome to "), el("span", "intro-cover-name", "Stadium Season!"));
+        script.replaceChildren(...(logo ? [logo] : []), heading, ...paragraphs);
       } else {
         const slot = el("div", "intro-stadium-card", el("p", "muted", "Loading stadium facts…"));
         script.replaceChildren(...paragraphs, slot);
         renderWelcomeCard(slot, team, request);
       }
+    } else if (item.preview === "signin") {
+      const items = HEADER_GUIDE.map((entry, i) => {
+        const number = el("span", "intro-guide-key", String(i + 1));
+        number.setAttribute("aria-hidden", "true");
+        return el("li", "intro-guide-item", number,
+          el("div", null, el("strong", null, entry.label), el("span", "intro-guide-detail", entry.detail ?? item.text[0])));
+      });
+      script.replaceChildren(el("h2", null, item.title), el("ol", "intro-guide-list", ...items));
     } else {
       script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => el("p", null, text)));
     }
     script.scrollTop = 0;
     targetRect = anchorRect = null;
+    guideHighlights = [];
     docked = true;
     layout();
     if (item.preview) {

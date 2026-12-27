@@ -7,8 +7,9 @@ import { closeTile } from "./timeline.js";
 import { isInterested, toggleInterested } from "./interested.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
 import { sessionStorage, tourPreview } from "./storage.js";
+import { HEADER_GUIDE } from "./intro.js";
 
-export const TOUR_BASE_TEAM = "SEA";
+export const TOUR_BASE_TEAM = "GB";
 export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "standings", "picture", "cheer", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -105,10 +106,11 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       if (!tracking || tracking.token !== active) return;
       const rect = visibleRect(tracking.resolve?.());
       const anchorRect = visibleRect(tracking.anchor?.());
-      const stamp = JSON.stringify([rect, anchorRect]);
+      const highlights = tracking.highlights?.().map(({id,node}) => ({id, rect:visibleRect(node)}));
+      const stamp = JSON.stringify([rect, anchorRect, highlights]);
       if (stamp !== lastRect) {
         lastRect = stamp;
-        reply("stadium-tour-target", { request: tracking.request, rect, anchorRect });
+        reply("stadium-tour-target", { request: tracking.request, rect, anchorRect, highlights });
       }
     });
   }
@@ -142,7 +144,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
 
   async function navigate(step, token, example) {
     close();
-    document.documentElement.classList.toggle("tour-welcome", step === "welcome");
+    document.documentElement.classList.toggle("tour-welcome", step === "welcome" || step === "signin");
     if (["welcome", "signin", "standings"].includes(step)) {
       if (step === "welcome") {
         sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
@@ -157,7 +159,18 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
           "Tour changes are not saved.";
         return by(".st-map", {message, anchor: () => $(".st-map .tour-example-pin")});
       }
-      if (step === "signin") return by("#account .acct-signin");
+      if (step === "signin") {
+        // Return to the base-team header and keep the preview at the top,
+        // rather than centering one control and pushing the others offscreen.
+        const gameDay = $("#game-day-shortcut");
+        if (gameDay) gameDay.open = false;
+        await apply(welcomeExampleView(league, range).view);
+        if (token !== active) return {};
+        const controls = () => HEADER_GUIDE.map(({id,selector}) => ({id,node:$(selector)}));
+        return target(() => controls().map(({node}) => node), {
+          scrollTo: () => $(".masthead"), highlights: controls
+        });
+      }
       return target(() => activeDialog(".pl-dialog")?.querySelector(".pl-grid") ?? $("#playoffs-open"));
     }
     if (step === "rotation") {
@@ -249,11 +262,12 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
         const result = await navigate(step, token, example);
         if (token !== active) return;
         center(result);
-        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, anchor: result?.anchor };
+        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, anchor: result?.anchor, highlights: result?.highlights };
         const rect = visibleRect(result?.resolve?.());
         const anchorRect = visibleRect(result?.anchor?.());
-        lastRect = JSON.stringify([rect, anchorRect]);
-        reply("stadium-tour-result", { request, rect, anchorRect, message: result?.message, text: result?.text });
+        const highlights = result?.highlights?.().map(({id,node}) => ({id, rect:visibleRect(node)}));
+        lastRect = JSON.stringify([rect, anchorRect, highlights]);
+        reply("stadium-tour-result", { request, rect, anchorRect, highlights, message: result?.message, text: result?.text });
         scheduleRect();
       } catch {
         if (token === active) reply("stadium-tour-result", { request, rect: null, message: "This view couldn't open automatically. You can still explore the actual app." });
