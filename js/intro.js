@@ -18,9 +18,9 @@ const button = (label, action, cls) => {
   return b;
 };
 
-// One guided stop per destination; the original narration is unmodified.
+// One guided stop per destination; keep the owner-approved narration.
 const WELCOME_PANELS = [
-  { team: "LAC", start: 0, end: 3 },
+  { team: "MIA", start: 0, end: 3 },
   { team: "KC", start: 3, end: 4 },
   { team: "CHI", start: 4, end: 6 }
 ];
@@ -33,7 +33,7 @@ export const TOUR_STEPS = [
     "text": [
       "Every stadium, every season.",
       "A visualization of the NFL Schedule, with a special focus on stadiums and locations.",
-      "Ever thought to yourself, “Wow, I would love to see my team play in LA”, but you never see that matchup on the schedule?",
+      "Ever thought to yourself, “Wow, I would love to see my team play in Miami”, but you never see that matchup on the schedule?",
       "“I want to see Patrick Mahomes at Arrowhead”, but the Chiefs aren't in your division?",
       "“We should go to Soldier Field before the Bears move to Indiana!”, but you're not sure when your team travels to Chicago?",
       "Well, now you know! With Stadium Season, every stadium is just a click away. Every potential matchup, every season, right at your fingertips. It's never too early to start a Game Plan!"
