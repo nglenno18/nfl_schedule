@@ -90,7 +90,19 @@ assert.ok(placed.x >= 0 && placed.x+popup.width <= bounds.width && placed.y >= 0
 assert.equal(placeCallout({width: 360,height: 550}, {x: 0,y: 20,width: 360,height: 480}, {width: 340,height: 190}).dock, true);
 assert.equal(placeCallout(bounds, null, popup).dock, true);
 assert.equal(placeCallout(bounds, {x: NaN,y: 0,width: 20,height: 20}, popup).dock, true);
-assert.equal(TOUR_STEPS.length, 16, "approved 16 popup steps");
+assert.equal(TOUR_STEPS.length, 14, "two redundant steps are consolidated");
+assert.deepEqual(TOUR_STEPS[0].text, [
+  "Every stadium, every season.",
+  "A visualization of the NFL Schedule, with a special focus on stadiums and locations.",
+  "Ever thought to yourself, “Wow, I would love to see my team play in LA”, but you never see that matchup on the schedule?",
+  "“I want to see Patrick Mahomes at Arrowhead”, but the Chiefs aren't in your division?",
+  "“We should go to Soldier Field before the Bears move to Indiana!”, but you're not sure when your team travels to Chicago?",
+  "Well, now you know! With Stadium Season, every stadium is just a click away. Every potential matchup, every season, right at your fingertips. It's never too early to start a Game Plan!"
+], "restore the author's original pitch and examples verbatim");
+assert.equal(TOUR_STEPS.filter(s => s.preview.startsWith("rotation")).length, 1);
+assert.match(TOUR_STEPS.find(s => s.preview === "rotation").text.join(" "), /division matchups.*Swipe or click the arrows/i);
+assert.equal(TOUR_STEPS.filter(s => ["timeline", "game"].includes(s.preview)).length, 1);
+assert.match(TOUR_STEPS.find(s => s.preview === "game").text.join(" "), /2027 and 2035.*why they play.*Game Plan/i);
 assert.ok(TOUR_STEPS.every(s => s.preview && s.title && s.text.every(t => !/[()]/.test(t))), "Every step has real app preview and no parenthetical copy");
 assert.match(tourPreviewLink("manifest-a"), /tour-preview=1&v=/);
 assert.notEqual(tourPreviewLink("manifest-a"), tourPreviewLink("manifest-b"));
@@ -113,6 +125,7 @@ trigger.click();
 assert.equal(document.body.querySelectorAll("dialog[open]").length, 1);
 assert.equal(script().children[0].textContent, "Welcome to Stadium Season!");
 assert.match(script().textContent, /It's never too early to start a Game Plan!/);
+assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[0].title, ...TOUR_STEPS[0].text]);
 click("Copy link"); await wait();
 assert.equal(clipboard, "https://example.test/nfl_schedule/?intro=1");
 assert.equal(introductionLink(), clipboard);
@@ -184,9 +197,14 @@ assert.match(price.textContent, /\$471/);
 assert.match(price.textContent, /Nov 26, 2026/);
 console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
 // Check that the real preview module and its imports resolve.
-const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames } = await import("../js/tour-preview.js");
+const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText } = await import("../js/tour-preview.js");
 assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
 assert.equal(typeof upcomingDenverGames, "function");
+const planText = gamePlanTourText([2027, 2035], {season: 2027}, {status: "replacing", year: 2031});
+assert.equal(planText, TOUR_STEPS.find(s => s.preview === "game").text[0], "live combined callout retains the whole promised story");
+assert.match(gamePlanTourText([2035], {season: 2035}, {status: "replacing", year: 2031}), /2035.*why they play.*add the 2035 game/);
+assert.doesNotMatch(gamePlanTourText([2035], {season: 2035}, {status: "replacing", year: 2031}), /current Mile High/);
+assert.match(gamePlanTourText([], null, null), /No future Bears games.*add a game to your Game Plan/);
 assert.deepEqual(upcomingDenverGames(league, [
   {id:"future", away:"CHI",home:"DEN",season:2035},
   {id:"played", away:"CHI",home:"DEN",result:{home:14,away:21}},
