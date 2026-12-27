@@ -1171,6 +1171,9 @@ body.viewing-shared { padding-bottom: 7rem; }
 
 
 /* ---- Take the Tour: actual app preview and original transcript ---- */
+@font-face { font-family:"Tour Barlow"; src:url("../fonts/tour-barlow-bold.woff") format("woff"); font-weight:700; font-display:swap; }
+@font-face { font-family:"Tour Nunito"; src:url("../fonts/tour-nunito-regular.woff") format("woff"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Tour Nunito"; src:url("../fonts/tour-nunito-bold.woff") format("woff"); font-weight:700; font-display:swap; }
 .mast-actions { display:flex; align-items:center; gap:.45rem; flex:none; }
 .intro-open { white-space:nowrap; border-radius:7px; border:1px solid rgb(255 255 255 / .65); color:#fff; background:rgb(255 255 255 / .08); font:600 .78rem/1.2 system-ui,sans-serif; padding:.4rem .55rem; cursor:pointer; }
 .intro-open:hover { background:rgb(255 255 255 / .2); }
@@ -1182,9 +1185,9 @@ body.viewing-shared { padding-bottom: 7rem; }
 .intro-dialog::backdrop { background:rgb(6 18 35 / .64); }
 .intro-header { flex:none; display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.55rem .9rem; color:white; background:#013369; }
 .intro-header-title, .intro-header-actions { display:flex; align-items:center; gap:.55rem; }
-.intro-title { font-size:1rem; font-weight:700; white-space:nowrap; }
+.intro-title { font-family:"Tour Barlow","Arial Narrow",system-ui,sans-serif; font-size:1.15rem; font-weight:700; white-space:nowrap; }
 .intro-counter { font-size:.78rem; color:#d7e2ef; white-space:nowrap; }
-.intro-close, .intro-copy { color:#fff; background:rgb(255 255 255 / .1); border:1px solid #94a8be; border-radius:7px; padding:.4rem .6rem; font:600 .8rem/1.2 system-ui,sans-serif; cursor:pointer; white-space:nowrap; }
+.intro-close, .intro-copy { color:#fff; background:rgb(255 255 255 / .1); border:1px solid #94a8be; border-radius:7px; padding:.4rem .6rem; font:700 .8rem/1.2 "Tour Nunito",system-ui,sans-serif; cursor:pointer; white-space:nowrap; }
 .intro-close { font-size:1.2rem; padding:.23rem .55rem; }
 .intro-progress { width:100%; height:4px; border:0; flex:none; accent-color:#ffb612; }
 .intro-content { position:relative; flex:1; min-height:0; min-width:0; display:flex; flex-direction:column; overflow:hidden; }
@@ -1192,19 +1195,47 @@ body.viewing-shared { padding-bottom: 7rem; }
 .intro-frame { display:block; width:100%; height:100%; flex:1; min-height:0; border:0; background:var(--bg); }
 .intro-spotlight { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
 .intro-mask { position:absolute; background:rgb(6 18 35 / .46); pointer-events:none; }
-.intro-ring { position:absolute; border:2px solid #ffb612; border-radius:9px; box-shadow:0 0 0 1px #013369; pointer-events:none; }
+.intro-ring, .intro-guide-ring { position:absolute; border:2px solid #ffb612; border-radius:9px; box-shadow:0 0 0 1px #013369; pointer-events:none; }
 .intro-popup { position:absolute; z-index:3; width:min(340px,calc(100% - 20px)); max-height:calc(100% - 20px); min-height:0; display:flex; flex-direction:column; overflow:hidden; background:var(--card); color:var(--fg); border:1px solid var(--line); border-top:4px solid #ffb612; border-radius:11px; box-shadow:0 7px 24px rgb(0 0 0 / .28); }
+.intro-guide-ring { border-color:#ffb612; box-shadow:0 0 0 1px #013369,0 0 10px rgb(255 182 18 / .38); }
+.intro-guide-number, .intro-guide-key { display:grid; place-items:center; width:1.28rem; height:1.28rem; flex:none; color:#102b49; background:#ffb612; border:1px solid #102b49; border-radius:50%; font:800 .74rem/1 system-ui,sans-serif; }
+.intro-guide-number { position:absolute; right:-4px; top:-8px; }
 .intro-popup.intro-welcome { width:min(480px,calc(100% - 20px)); }
 .intro-content.docked .intro-popup { position:static; flex:none; width:100%; max-height:46%; border-radius:0; border-left:0; border-right:0; border-bottom:0; box-shadow:0 -4px 16px rgb(0 0 0 / .16); }
 .intro-content.docked .intro-script,.intro-content.docked .intro-frame-status,.intro-content.docked .intro-footer { width:min(100%,760px); align-self:center; }
-.intro-script { flex:1; overflow:auto; overscroll-behavior:contain; min-height:0; padding:.85rem .95rem .3rem; font:inherit; line-height:1.5; outline:none; }
-.intro-script h2 { font:700 1rem/1.35 system-ui,sans-serif; margin:0 0 .4rem; color:var(--fg); }
+.intro-script { flex:1; overflow:auto; overscroll-behavior:contain; min-height:0; padding:.85rem .95rem .3rem; font:400 .98rem/1.48 "Tour Nunito",ui-rounded,system-ui,sans-serif; outline:none; }
+.intro-script h2 { font:700 1.42rem/1.1 "Tour Barlow","Arial Narrow",system-ui,sans-serif; letter-spacing:.01em; margin:0 0 .55rem; color:var(--fg); }
 .intro-script p { margin:0; font:inherit; }
 .intro-script p + p { margin-top:.6rem; }
-.intro-cover .intro-script { text-align:center; padding:1.4rem .95rem 1rem; }
-.intro-cover .intro-script h2 { font:700 1.3rem/1.3 system-ui,sans-serif; margin:0 0 .45rem; }
-.intro-cover .intro-script p { font:500 1rem/1.4 system-ui,sans-serif; }
-.intro-cover .intro-frame-status { text-align:center; }
+/* A kickoff card built from the exact masthead mark and team-neutral
+   Stadium Season colors. The real map remains visible above/behind it. */
+.intro-popup.intro-cover { color:#fff; background:linear-gradient(145deg,#013369,#0a2147); border-top-color:#ffb612; }
+.intro-cover .intro-script { text-align:center; padding:1.1rem .85rem .9rem; background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgb(255 255 255 / .08) calc(10% - 1px) 10%); border-bottom:1px solid rgb(255 255 255 / .15); }
+.intro-cover-logo { display:block; margin:0 auto .48rem; width:clamp(3.15rem,12vw,5.2rem); height:auto; filter:drop-shadow(0 5px 7px rgb(0 0 0 / .28)); }
+.intro-cover .intro-script h2 { color:#fff; margin:0 0 .55rem; line-height:1.12; }
+.intro-cover-welcome { display:block; font-size:1.15rem; font-weight:700; letter-spacing:.015em; }
+.intro-cover-name { display:block; margin-top:.16rem; font:700 clamp(1.85rem,6.7vw,3.05rem)/1.08 "Tour Barlow","Arial Narrow",system-ui,sans-serif; letter-spacing:.025em; text-transform:uppercase; color:#ffb612; text-shadow:0 3px 0 rgb(0 0 0 / .24); }
+.intro-cover .intro-script > p { font:700 clamp(.94rem,3.3vw,1.13rem)/1.3 "Tour Nunito",ui-rounded,system-ui,sans-serif; color:#fff; }
+.intro-cover .intro-frame-status { text-align:center; color:#d7e2ef; }
+.intro-cover .intro-footer { color:var(--fg); }
+.intro-header-guide { width:min(430px,calc(100% - 20px)); }
+.intro-guide-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.42rem .7rem; padding:0; margin:0; list-style:none; }
+.intro-guide-item { display:flex; align-items:flex-start; gap:.4rem; min-width:0; }
+.intro-guide-item strong { display:block; font-size:.9rem; line-height:1.2; margin-bottom:.14rem; }
+.intro-guide-detail { display:block; font-size:.8rem; line-height:1.32; color:var(--muted); }
+.intro-stadium-card { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.intro-content.docked .intro-header-guide { max-height:47%; }
+@media(max-height:600px) {
+  .intro-cover .intro-script { padding:.55rem .75rem; }
+  .intro-cover-logo { width:3rem; margin-bottom:.25rem; }
+  .intro-cover-name { font-size:1.8rem; }
+  .intro-guide-list { grid-template-columns:1fr; gap:.28rem; }
+  .intro-guide-detail { display:inline; font-size:.75rem; line-height:1.25; }
+  .intro-guide-item strong { display:inline; font-size:.8rem; margin-right:.35rem; }
+  .intro-guide-item { line-height:1.2; }
+  .intro-header-guide .intro-script { padding:.45rem .65rem .15rem; }
+  .intro-header-guide .intro-script h2 { font-size:1.25rem; margin-bottom:.35rem; }
+}
 /* Lock page browsing only inside the isolated preview; programmatic target
    scrolling and later modal/timeline interactions remain available. */
 html.tour-page-locked, html:has(.intro-dialog[open]) { overflow:hidden; overscroll-behavior:none; }
@@ -1220,7 +1251,7 @@ html.tour-welcome .filter-stick { position:static; }
 .intro-frame-status { flex:none; font-size:.72rem; color:var(--muted); padding:.25rem .95rem .55rem; margin:0; }
 .intro-footer { flex:none; max-width:none; width:100%; box-sizing:border-box; display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.45rem .75rem; border-top:1px solid var(--line); background:var(--card); margin:0; }
 .intro-nav { display:flex; gap:.5rem; }
-.intro-primary,.intro-secondary,.intro-skip { border:1px solid var(--line); border-radius:7px; font:600 .88rem/1.2 system-ui,sans-serif; padding:.55rem .8rem; cursor:pointer; color:var(--fg); background:var(--card); white-space:nowrap; }
+.intro-primary,.intro-secondary,.intro-skip { border:1px solid var(--line); border-radius:7px; font:700 .88rem/1.2 "Tour Nunito",ui-rounded,system-ui,sans-serif; padding:.55rem .8rem; cursor:pointer; color:var(--fg); background:var(--card); white-space:nowrap; }
 .intro-primary { color:#fff; background:#013369; border-color:#013369; }
 .intro-skip { border-color:transparent; }
 .intro-dialog button:disabled { opacity:.45; cursor:default; }

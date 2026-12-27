@@ -30,6 +30,11 @@ class Element extends EventTarget {
     this.children = [];
     this.append(...nodes);
   }
+  cloneNode(deep) {
+    const n = new Element(this.tagName); n.className = this.className; n.attributes = {...this.attributes};
+    if (deep) n.append(...this.children.map(c => c instanceof Element ? c.cloneNode(true) : c));
+    return n;
+  }
   remove() {
     if (this.parent) this.parent.children = this.parent.children.filter(n => n !== this);
     this.parent = null;
@@ -79,7 +84,7 @@ const original = [...storage];
 const store = { getItem: k => storage.get(k) ?? null, setItem: (k, v) => { storage.set(k, v); throw Error("Unexpected practice storage write: " + k); } };
 globalThis.localStorage = globalThis.sessionStorage = store;
 
-const { initIntroduction, introductionLink, tourPreviewLink, placeCallout, TOUR_STEPS } = await import("../js/intro.js");
+const { initIntroduction, introductionLink, tourPreviewLink, placeCallout, TOUR_STEPS, HEADER_GUIDE } = await import("../js/intro.js");
 assert.equal(typeof placeCallout, "function", "position helper exists");
 const bounds = {width: 1000, height: 700}, popup = {width: 320, height: 180};
 const hit = {x: 100, y: 160, width: 200, height: 120};
@@ -106,6 +111,9 @@ assert.match(TOUR_STEPS.find(s => s.preview === "game").text.join(" "), /2027 an
 assert.ok(TOUR_STEPS.every(s => s.preview && s.title && s.text.every(t => !/[()]/.test(t))), "Every step has real app preview and no parenthetical copy");
 assert.match(tourPreviewLink("manifest-a"), /tour-preview=1&v=/);
 assert.notEqual(tourPreviewLink("manifest-a"), tourPreviewLink("manifest-b"));
+const mastLogo = document.createElement("svg"); mastLogo.className = "mark";
+const originalQuery = document.querySelector;
+document.querySelector = selector => selector === ".masthead .mark" ? mastLogo : originalQuery(selector);
 const trigger = document.createElement("button");
 trigger.disabled = true;
 document.body.append(trigger);
@@ -123,8 +131,9 @@ assert.equal(dialog(), null);
 trigger.click();
 trigger.click();
 assert.equal(document.body.querySelectorAll("dialog[open]").length, 1);
-assert.equal(script().children[0].textContent, "Welcome to Stadium Season!");
-assert.deepEqual(script().children.map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."], "welcome title and tagline occupy their own section");
+assert.ok(script().querySelector(".intro-cover-logo"), "cover displays the existing masthead logo");
+assert.equal(script().querySelector("h2").textContent, "Welcome to Stadium Season!");
+assert.deepEqual(script().children.filter(n => n.tagName !== "svg").map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."], "welcome title and tagline occupy their own section");
 assert.ok(!script().querySelector(".sf-toggle"), "welcome has no stadium card");
 assert.equal(dialog().querySelector(".intro-stop-count").hidden, true, "no stadium counter on the welcome section");
 click("Copy link"); await wait();
@@ -144,7 +153,7 @@ message(frame.contentWindow, { type: "stadium-tour-ready" }, "https://wrong.test
 assert.equal(frame.contentWindow.messages.length, 0);
 message(frame.contentWindow, { type: "stadium-tour-ready" });
 assert.equal(frame.contentWindow.messages.at(-1).data.step, "welcome");
-assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined, "unfiltered Seattle map on welcome cover");
+assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined, "unfiltered Packers map on welcome cover");
 const req = frame.contentWindow.messages.at(-1).data.request;
 const spot = dialog().querySelector(".intro-spotlight");
 assert.ok(spot, "spotlight overlay exists");
@@ -159,7 +168,7 @@ assert.equal(spot.hidden, false, "foreign origin ignored");
 message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: null});
 assert.equal(spot.hidden, true, "missing or offscreen target clears spotlight");
 // Each original example is a guided popout with its real stadium card.
-const narration = [script().children[1].textContent];
+const narration = [script().querySelector("p").textContent];
 const examples = [
   ["MIA", "Hard Rock Stadium", 1, 3],
   ["KC", "GEHA Field at Arrowhead Stadium", 3, 4],
@@ -194,7 +203,7 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
 }
 assert.deepEqual(narration, TOUR_STEPS[0].text);
 click("Back"); click("Back"); click("Back");
-assert.deepEqual(script().children.map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."]);
+assert.deepEqual(script().children.filter(n => n.tagName !== "svg").map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."]);
 assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
 assert.equal(findButton("Back").disabled, true);
 click("Next ›"); click("Next ›"); click("Next ›");
@@ -206,13 +215,28 @@ click("Start tour");
 assert.equal(frame.contentWindow.messages.at(-1).data.step, "signin");
 assert.ok(frame.className.includes("intro-preview-locked"), "Google preview locked");
 assert.equal(frame.getAttribute("tabindex"), "-1");
+assert.deepEqual(HEADER_GUIDE.map(x => x.label), ["Sign in", "Game Day", "Division rotation", "Playoff standings"]);
+assert.equal(script().querySelectorAll(".intro-guide-item").length, 4, "all four controls explained on one slide");
+const signinReq = frame.contentWindow.messages.at(-1).data.request;
+const headerRects = [
+  {id:"signin",rect:{x:800,y:20,width:100,height:30}},
+  {id:"gameday",rect:{x:30,y:90,width:900,height:40}},
+  {id:"rotation",rect:{x:650,y:150,width:130,height:35}},
+  {id:"playoffs",rect:{x:790,y:150,width:140,height:35}}
+];
+message(frame.contentWindow, {type:"stadium-tour-result", request:signinReq, rect:{x:30,y:20,width:900,height:165}, highlights:headerRects});
+assert.equal(spot.querySelectorAll(".intro-guide-ring").filter(n => !n.hidden).length, 4, "four distinct control outlines");
+message(frame.contentWindow, {type:"stadium-tour-target", request:signinReq, rect:{x:30,y:20,width:900,height:165}, highlights:headerRects.slice(0,3)});
+assert.equal(spot.querySelectorAll(".intro-guide-ring").filter(n => !n.hidden).length, 3, "unavailable playoff control is not falsely highlighted");
 click("Back");
+assert.equal(spot.querySelectorAll(".intro-guide-ring").filter(n => !n.hidden).length, 0, "header outlines cleared on back");
 assert.equal(frame.contentWindow.messages.at(-1).data.step, "welcome");
 assert.equal(frame.contentWindow.messages.at(-1).data.example, "CHI");
 
 for (let i=1; i<TOUR_STEPS.length; i++) {
   click(i === 1 ? "Start tour" : "Next");
-  assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[i].title, ...TOUR_STEPS[i].text]);
+  if (i === 1) { assert.equal(script().querySelector("h2").textContent, TOUR_STEPS[i].title); assert.ok(script().textContent.includes(TOUR_STEPS[i].text[0])); }
+  else assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[i].title, ...TOUR_STEPS[i].text]);
   assert.equal(frame.className.includes("intro-preview-locked"), i === 1);
   if (TOUR_STEPS[i].preview) assert.equal(frame.contentWindow.messages.at(-1).data.step, TOUR_STEPS[i].preview);
 }
@@ -261,7 +285,7 @@ for (const [id, stadium, key] of [["MIA", "Hard Rock Stadium", "MIA"], ["KC", "G
   const selected = welcomeExampleView(league, exampleYears, id);
   assert.deepEqual([...selected.view.at], [key], stadium);
   assert.equal(selected.stadium, stadium);
-  assert.deepEqual([...selected.view.teams], ["SEA"], "Seattle is the base team for all opening stops");
+  assert.deepEqual([...selected.view.teams], ["GB"], "Green Bay is the base team for all opening stops");
   assert.deepEqual(selected.view.years, exampleYears.slice(0, 7));
   assert.equal(selected.view.vs.size, 0);
 }
@@ -336,10 +360,10 @@ console.log("All three standings-based opponents and real future division pairin
 // The real dialog loads the whole available history and preserves annual navigation.
 const entries = JSON.parse(readFileSync(new URL("../data/seasons/index.json", import.meta.url))).seasons;
 const allSeasons = entries.map(e => JSON.parse(readFileSync(new URL(`../data/seasons/${e.file}`, import.meta.url))));
-for (const [destination, year] of [["MIA",2028],["KC",2030],["CHI",2030]]) {
+for (const [destination, year] of [["MIA",2030],["KC",2027],["CHI",2027]]) {
   const { view } = welcomeExampleView(league, exampleYears, destination);
   const matching = allSeasons.find(s => s.season === year).games.some(g => view.teams.has(g.away) && view.at.has(g.home));
-  assert.ok(matching, `Seattle demo displays a real projected ${year} trip to ${destination}`);
+  assert.ok(matching, `Packers demo displays a real projected ${year} trip to ${destination}`);
 }
 for (const season of allSeasons) {
   const pairs = pairings(league, season);
