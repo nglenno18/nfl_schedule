@@ -124,7 +124,9 @@ trigger.click();
 trigger.click();
 assert.equal(document.body.querySelectorAll("dialog[open]").length, 1);
 assert.equal(script().children[0].textContent, "Welcome to Stadium Season!");
-assert.deepEqual(script().children.filter(n => n.tagName === "p").map(n => n.textContent), TOUR_STEPS[0].text.slice(0,3));
+assert.deepEqual(script().children.map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."], "welcome title and tagline occupy their own section");
+assert.ok(!script().querySelector(".sf-toggle"), "welcome has no stadium card");
+assert.equal(dialog().querySelector(".intro-stop-count").hidden, true, "no stadium counter on the welcome section");
 click("Copy link"); await wait();
 assert.equal(clipboard, "https://example.test/nfl_schedule/?intro=1");
 assert.equal(introductionLink(), clipboard);
@@ -142,6 +144,7 @@ message(frame.contentWindow, { type: "stadium-tour-ready" }, "https://wrong.test
 assert.equal(frame.contentWindow.messages.length, 0);
 message(frame.contentWindow, { type: "stadium-tour-ready" });
 assert.equal(frame.contentWindow.messages.at(-1).data.step, "welcome");
+assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined, "unfiltered Seattle map on welcome cover");
 const req = frame.contentWindow.messages.at(-1).data.request;
 const spot = dialog().querySelector(".intro-spotlight");
 assert.ok(spot, "spotlight overlay exists");
@@ -156,19 +159,22 @@ assert.equal(spot.hidden, false, "foreign origin ignored");
 message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: null});
 assert.equal(spot.hidden, true, "missing or offscreen target clears spotlight");
 // Each original example is a guided popout with its real stadium card.
-const narration = [];
+const narration = [script().children[1].textContent];
 const examples = [
-  ["MIA", "Hard Rock Stadium", 0, 3],
+  ["MIA", "Hard Rock Stadium", 1, 3],
   ["KC", "GEHA Field at Arrowhead Stadium", 3, 4],
   ["CHI", "Soldier Field", 4, 6],
 ];
 for (const [i, [team, name, start, end]] of examples.entries()) {
-  if (i) click("Next ›");
+  click("Next ›");
   await wait();
   const msg = frame.contentWindow.messages.findLast(m => m.data.type === "stadium-tour-step").data;
   assert.equal(msg.step, "welcome");
   assert.equal(msg.example, team);
   assert.equal(dialog().querySelector(".intro-counter").textContent, "1 of 14");
+  assert.equal(dialog().querySelector(".intro-stop-count").textContent, `Stadium ${i+1} of 3`);
+  assert.equal(dialog().querySelector(".intro-stop-count").hidden, false);
+  assert.ok(!script().textContent.includes("Welcome to Stadium Season!"), "heading does not repeat on a stadium stop");
   assert.ok(frame.className.includes("intro-preview-locked"));
   assert.equal(frame.getAttribute("tabindex"), "-1");
   const paragraphs = script().children.filter(n => n.tagName === "p").map(n => n.textContent);
@@ -187,6 +193,11 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   message(frame.contentWindow, {type:"stadium-tour-result", request:msg.request, rect:hit, anchorRect:{x:150,y:190,width:12,height:12}});
 }
 assert.deepEqual(narration, TOUR_STEPS[0].text);
+click("Back"); click("Back"); click("Back");
+assert.deepEqual(script().children.map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."]);
+assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
+assert.equal(findButton("Back").disabled, true);
+click("Next ›"); click("Next ›"); click("Next ›");
 click("Back");
 assert.equal(frame.contentWindow.messages.at(-1).data.example, "KC");
 click("Next ›");
