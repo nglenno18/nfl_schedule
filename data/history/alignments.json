@@ -1,0 +1,12 @@
+[
+  {"start":1933,"end":1950,"groups":{"Eastern Division":["NYG","brooklyn","WAS","PHI","PIT","joint43","boston","joint45","bulldogs"],"Western Division":["CHI","DET","GB","reds","gunners","ARI","LAR","joint44"]},"sources":["season"]},
+  {"start":1950,"end":1953,"groups":{"American Conference":["CLE","NYG","PIT","PHI","ARI","WAS"],"National Conference":["LAR","CHI","DET","GB","SF","colts50","bulldogs","texans"]},"sources":["season"]},
+  {"start":1953,"end":1961,"groups":{"Eastern Conference":["CLE","NYG","PIT","PHI","ARI","WAS"],"Western Conference":["LAR","CHI","DET","GB","SF","IND","DAL"]},"sources":["season"]},
+  {"start":1961,"end":1967,"groups":{"Eastern Conference":["CLE","NYG","PIT","PHI","ARI","WAS","DAL","ATL"],"Western Conference":["LAR","CHI","DET","GB","SF","IND","MIN"]},"sources":["season"]},
+  {"start":1967,"end":1968,"groups":{"Eastern-Capitol":["DAL","PHI","WAS","NO"],"Eastern-Century":["CLE","ARI","PIT","NYG"],"Western-Coastal":["LAR","IND","ATL","SF"],"Western-Central":["GB","CHI","DET","MIN"]},"sources":["season"]},
+  {"start":1968,"end":1969,"groups":{"Eastern-Capitol":["DAL","PHI","WAS","NYG"],"Eastern-Century":["CLE","ARI","PIT","NO"],"Western-Coastal":["LAR","IND","ATL","SF"],"Western-Central":["GB","CHI","DET","MIN"]},"sources":["season"]},
+  {"start":1969,"end":1970,"groups":{"Eastern-Capitol":["DAL","PHI","WAS","NO"],"Eastern-Century":["CLE","ARI","PIT","NYG"],"Western-Coastal":["LAR","IND","ATL","SF"],"Western-Central":["GB","CHI","DET","MIN"]},"sources":["season"]},
+  {"start":1970,"end":1977,"groups":{"AFC-E":["IND","MIA","NYJ","BUF","NE"],"AFC-C":["CIN","CLE","PIT","TEN"],"AFC-W":["LV","KC","LAC","DEN","TB"],"NFC-E":["DAL","NYG","ARI","WAS","PHI"],"NFC-C":["MIN","DET","GB","CHI"],"NFC-W":["LAR","SF","ATL","NO","SEA"]},"sources":["season"]},
+  {"start":1977,"end":2002,"groups":{"AFC-E":["IND","MIA","NYJ","BUF","NE"],"AFC-C":["CIN","CLE","PIT","TEN","JAX","BAL"],"AFC-W":["LV","KC","LAC","DEN","SEA"],"NFC-E":["DAL","NYG","ARI","WAS","PHI"],"NFC-C":["MIN","DET","GB","CHI","TB"],"NFC-W":["LAR","SF","ATL","NO","CAR"]},"sources":["season"]},
+  {"start":2002,"end":2027,"groups":{"AFC-E":["BUF","MIA","NE","NYJ"],"AFC-N":["BAL","CIN","CLE","PIT"],"AFC-S":["HOU","IND","JAX","TEN"],"AFC-W":["DEN","KC","LV","LAC"],"NFC-E":["DAL","NYG","PHI","WAS"],"NFC-N":["CHI","DET","GB","MIN"],"NFC-S":["ATL","CAR","NO","TB"],"NFC-W":["ARI","LAR","SF","SEA"]},"sources":["season"]}
+]

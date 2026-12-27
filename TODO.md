@@ -124,3 +124,55 @@ Use existing Stadium Season typography, team assets, colors and card styling. Th
 ```
 
 Design defaults to confirm during implementation: five meetings, newest first, prior to selected game; history collapsed initially; regular season plus postseason; use all available relevant rotation years with compact scrolling if needed. The original chat mockups used CHI/SEA as a visual example only; their illustrative year/host values must not be copied into production. No application implementation or deployment authorized by this documentation update.
+
+## Future work — NFL seasons and team history
+
+- [ ] Extend the season selector through the NFL’s entire history, including defunct teams. Show each season’s team names, home cities and stadiums. Flag gaps in historical data.
+- [ ] Add a Team History section for each franchise. Let users step through a dated timeline of name changes and relocations and see each move traced on the map from the previous home to the new one.
+- [ ] Link related teams in both directions. Explain when and how they were connected, including shared owners, ownership changes, mergers and temporary combined teams. Distinguish official franchise continuity from shared ownership or a reused name.
+
+- [ ] Connect the NFL Time Machine and Team History views (interview decision C). Scrub through seasons on the national map to see teams appear, disappear, move and change names. Select a team to isolate its journey. Select a dated event on its timeline to return to the league map at that season with the team highlighted.
+- [ ] Base team histories and records on official franchise lineage (interview decision 2C). Solid lines show official relocations. Dashed lines show transfers of football operations. Give shared ownership, mergers and other relationships distinct markers and a legend. Make each event selectable for a dated explanation. For Cleveland and Baltimore, show the 1996 operations transfer separately from the Browns’ hiatus and 1999 return. Keep each franchise’s records separate.
+- [ ] Initial scope (decision 3A) — Cover APFA/NFL seasons from 1920 onward, including defunct teams. Show teams only during their APFA/NFL seasons. Exclude other leagues’ seasons and games from this phase.
+- [ ] Future expansion (decision 3C) — Add pre-1920 origins, independent teams and other professional leagues, including the various AFLs, AAFC, WFL, USFL, XFL and UFL. Include folded teams and league filters on the map with the NFL selected by default.
+- [ ] Time Machine playback (decision 4C) — Let users scrub through seasons, select a year directly, play, pause, rewind, adjust speed and jump between major milestones. Animate franchise moves on the map. With storytelling enabled, pause at significant events for historical photographs and explanatory cards. Turning storytelling off allows uninterrupted playback.
+- [ ] History navigation (decision 5C) — Add a dedicated History tab with a map, timeline, franchise directory and historical events. Offer Time Machine access from the existing map and Team History from team and stadium cards. Include historical seasons in the schedule selector. Open a historical matchup in its season’s schedule and let users return to the same place in History.
+- [ ] Historical seasons (decision 6C) — Support full Stadium Season functionality wherever historical evidence permits. Include interactive schedules and maps, all documented games with dates, scores and venues, standings, era-specific divisions and conferences, championship results and applicable playoff brackets. Explain scheduling using each era’s rules. Support historical stadium visits and head-to-head records across official franchise relocations. Flag missing or disputed information and distinguish it from features that did not apply in that era.
+- [ ] Interactive stadium history (decision 7C) — Let users explore a city’s NFL venues over time. Animate moves between stadiums within a city and distinguish them from franchise relocations. Include temporary homes and map demolished venues at their original coordinates with details of what occupies each site today. Show historical photos, names, opening and demolition dates, capacity changes, renovations, tenants and years of occupancy. Link every documented game in scope played at each venue.
+- [ ] Multiple home venues (decision 8C) — Use the main team marker for the primary stadium and smaller markers for secondary venues. Selecting a team reveals every home venue that season and game counts by venue. Distinguish recurring secondary homes, temporary homes and neutral sites. Selecting a week highlights the actual game location.
+- [ ] Interactive ownership network (decision 9C) — Show dated ownership timelines with purchases, sales, reported prices, known stake percentages, ownership groups and family succession. Select an owner to see all documented NFL franchise affiliations. Filter the map by person, family or group. Distinguish overlapping ownership from successive holdings and explain swaps, mergers, financial rescues and documented links between ownership decisions and relocations.
+- [ ] Layered ownership network (decision 10C) — Show controlling owners by default. Let users reveal minority stakes, highlight historically significant minority owners and filter by time period and ownership percentage. Display documented percentages and label unknown stakes. Distinguish individuals, families, corporations and investment groups. Represent community ownership separately.
+- [ ] Historical evidence and corrections (decision 11C) — Keep citations collapsed by default and let users expand each claim’s sources. Include original newspaper clippings and archival material where rights permit. Label disputed, estimated and unknown information, explain credible competing interpretations and distinguish official NFL recognition from other historical evidence. Let users submit corrections with supporting evidence.
+- [ ] Time Machine storytelling (decision 12C) — Anchor brief illustrated pop-ups to map pins for minor events. Give major milestones documentary-style chapters with camera transitions, historical photographs and narration text. Animate moves between cities and introduce franchises with era-appropriate logos where available and permitted. Let users expand any event for its full history, skip or replay it, or disable storytelling at any time.
+- [ ] Historical visual identity (decision 13C) — Use period-appropriate team names, logos, colors and stadium imagery. Keep the map, controls and navigation consistent. Style story cards and decorative elements by era, from newspaper typography and sepia photography (1920s–40s) to football programs (1950s–60s), retro broadcasts (1970s–80s), sports TV graphics (1990s–2000s) and current Stadium Season branding. Let users turn off era styling independently of storytelling.
+- [ ] Time Machine pacing (decision 14C) — Offer Quick Tour for major league milestones, Full History for all significant events, Franchise Journey for one team, City History for one city and Custom for selected event categories, date ranges and playback speed. Every mode supports automatic progression or manual advancement and shows upcoming events on the timeline.
+- [ ] History dashboard (decision 15C) — Open on a full-screen current-season map with a historical timeline. Feature Play NFL History, Explore a Franchise and Explore a City, plus featured stories, On This Day events and an option to resume a previous exploration. Play NFL History rewinds to 1920 before advancing through the seasons.
+- [ ] Interactive rivalry journeys (decision 16C) — Extend head-to-head results back to 1920 where applicable. Include all-time records, scoring margins, longest winning streaks, playoff meetings, notable games and trophy history. Animate meetings on the map in a narrated chronological tour. Show periods of dominance, interruptions and revivals, and explain the effects of relocations and realignment. Compare records by stadium, decade and era.
+- [ ] Matchup coverage (decision 17C) — Generate statistical histories and maps of documented meetings for every franchise pairing. Make defunct and relocated teams searchable by historical name. Help users discover forgotten rivalries and add curated stories with sources explaining the significance of established rivalries. Link these profiles from Matchup History in Why They Play.
+
+### History delivery sequence (decision 18A)
+
+Proceed league-wide in this order. Other professional leagues remain future work.
+
+1. Establish the historical data foundation, franchise identities and APFA/NFL seasons from 1920 onward.
+2. Add historical schedules, stadiums and matchup records.
+3. Build the History dashboard, interactive map and Time Machine.
+4. Add ownership networks and franchise connections.
+5. Add documentary storytelling, archival imagery and era-specific styling.
+6. Add rivalry journeys and advanced exploration.
+
+### Phase 1 data sourcing (decision 19C)
+
+- [ ] Import and normalize reliable, appropriately licensed datasets. Cross-check records against multiple sources and independently research gaps and conflicts.
+- [x] Keep the historical database under version control with citations attached to individual records. Automate consistency checks and track research completeness by season and franchise.
+
+- [ ] Partial records (decision 20C) — Publish verified fields with citations. Label unknown, estimated and disputed fields individually. Show approximate locations only when evidence supports them. Track open research internally and accept supporting evidence from users. Explain exclusions in affected statistics. For example, count a verified result in head-to-head totals even if its venue is unknown, but omit it from stadium-specific totals and precise map pins.
+
+### Phase 1 build checkpoint
+
+- [x] Reconcile open #102 (8ffd292), build cited identity periods, relationships and alignment, then validate coverage and modern compatibility. Isolated clone nfl on history/foundation-e6ad2af from e6ad2af. No release authorized.
+- [x] Close review findings on relationship chronology, inactive alignment entries and explicit unknown status. Check generated release and compatibility.
+
+Verified on the isolated branch with scripts/history.mjs, scripts/validate.js, all scripts/test-*.mjs and scripts/test-networks.cjs. 107 inventories through 2026, 83 participant keys including three combinations. See [review instructions](docs/history-data.md). Existing runtime and schedule files unchanged. Pending PR review, no merge or deployment.
+- [ ] Revisit Cleveland 1921 and Akron 1923–25 names and Detroit 1920–21 continuity with primary evidence. Relationship disputes are reported separately from participant-field counts.
+- [ ] Before Phase 2, verify exact feed redistribution rights and inventory historical game gaps. No third-party feed imported. Preserve later phases and other leagues as deferred.
