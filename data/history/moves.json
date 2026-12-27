@@ -1,0 +1,19 @@
+[
+  {"id":"CHI","year":1921,"from":"Decatur","to":"Chicago","sources":["hall","modern"]},
+  {"id":"pottsville","year":1929,"from":"Pottsville","to":"Boston","sources":["hall"]},
+  {"id":"orange","year":1930,"from":"Orange","to":"Newark","sources":["hall"]},
+  {"id":"DET","year":1934,"from":"Portsmouth","to":"Detroit","sources":["hall","modern"]},
+  {"id":"WAS","year":1937,"from":"Boston","to":"Washington","sources":["hall"]},
+  {"id":"LAR","year":1946,"from":"Cleveland","to":"Los Angeles","sources":["hall"]},
+  {"id":"ARI","year":1960,"from":"Chicago","to":"St. Louis","sources":["hall"]},
+  {"id":"LV","year":1982,"from":"Oakland","to":"Los Angeles","sources":["hall"]},
+  {"id":"IND","year":1984,"from":"Baltimore","to":"Indianapolis","sources":["hall"]},
+  {"id":"ARI","year":1988,"from":"St. Louis","to":"Phoenix","sources":["hall"]},
+  {"id":"LV","year":1995,"from":"Los Angeles","to":"Oakland","sources":["hall"]},
+  {"id":"LAR","year":1995,"from":"Los Angeles","to":"St. Louis","sources":["hall"]},
+  {"id":"TEN","year":1997,"from":"Houston","to":"Memphis","sources":["hall","oilers"]},
+  {"id":"TEN","year":1998,"from":"Memphis","to":"Nashville","sources":["oilers"]},
+  {"id":"LAR","year":2016,"from":"St. Louis","to":"Los Angeles","sources":["move","season"]},
+  {"id":"LAC","year":2017,"from":"San Diego","to":"Los Angeles","sources":["la"]},
+  {"id":"LV","year":2020,"from":"Oakland","to":"Las Vegas","sources":["lv"]}
+]

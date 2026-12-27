@@ -1,0 +1,15 @@
+[
+  {"from":"heralds","to":"det21","year":1921,"type":"possible-continuity","status":"disputed","reason":"The Hall separates these entries. The 1921 account describes a rename.","sources":["hall","season"]},
+  {"from":"PHI","to":"PIT","year":1940,"type":"successive-owner","person":"Bert Bell","sources":["bell"]},
+  {"from":"PHI","to":"joint43","year":1943,"type":"combined","sources":["war"]},
+  {"from":"PIT","to":"joint43","year":1943,"type":"combined","sources":["war"]},
+  {"from":"ARI","to":"joint44","year":1944,"type":"combined","sources":["war"]},
+  {"from":"PIT","to":"joint44","year":1944,"type":"combined","sources":["war"]},
+  {"from":"brooklyn","to":"joint45","year":1945,"type":"combined","sources":["boston"]},
+  {"from":"boston","to":"joint45","year":1945,"type":"combined","sources":["boston"]},
+  {"from":"CLE","to":"BAL","year":1996,"type":"operations","sources":["cle"]},
+  {"from":"dayton","to":"brooklyn","year":1930,"type":"purchase","sources":["hall"]},
+  {"from":"duluth","to":"orange","year":1929,"type":"transfer","sources":["hall"]},
+  {"from":"reds","to":"gunners","year":1934,"type":"purchase","sources":["hall"]},
+  {"from":"bulldogs","to":"texans","year":1952,"type":"assets","sources":["hall"]}
+]
