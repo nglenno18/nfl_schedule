@@ -1362,3 +1362,42 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .match-score strong { color: var(--win); }
 .match-detail .match-action { width: calc(100% - 2rem); }
 @media (prefers-reduced-motion: reduce) { .tile.sheet.matchup-dialog { animation: none; } }
+
+/* Historical schedules use era-specific controls and their own venue inventory. */
+.past-only :is(.picker-field,#chosen,#egg,#picker,#playoffs,#summary,#schedule) { display:none !important; }
+#past { margin:1rem auto 2rem; max-width:760px; line-height:1.4; }
+#past[hidden], #past [hidden] { display:none; }
+.past-bar, .past-steps { display:flex; align-items:center; gap:.45rem; justify-content:space-between; }
+#past h2, #past h3, #past h4 { margin:.9rem 0 .45rem; }
+#past h2 { font: 700 1.35rem "Barlow Condensed",sans-serif; }
+#past h4 { color:var(--accent); font-size:.81rem; text-transform:uppercase; letter-spacing:.06em; }
+#past select { min-width:0; width:100%; border:1px solid var(--line); border-radius:9px; background:var(--card); color:var(--fg); padding:.6rem; font:inherit; font-size:.92rem; }
+#past .past-steps select { width:auto; }
+#past .pchip { white-space:normal; min-height:36px; padding:.45rem .7rem; margin:.15rem; }
+#past button:disabled { opacity:.4; }
+.past-banner { display:grid; gap:.3rem; margin:.6rem 0 1rem; padding:1rem 1.2rem; color:white; background:linear-gradient(110deg,#092446,#154578); border-radius:13px; border-left:5px solid #ffbb31; }
+.past-banner small { color:#ffd16b; letter-spacing:.12em; font-weight:750; font-size:.7rem; }
+.past-banner strong { font:700 1.7rem "Barlow Condensed",sans-serif; }
+.past-banner span, #past p { font-size:.88rem; }
+.past-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin-bottom:.75rem; }
+.past-box,.past-game { background:var(--card); border:1px solid var(--line); border-radius:10px; margin:.4rem 0; padding:0 .85rem; }
+#past summary { cursor:pointer; padding:.8rem 0; font-weight:650; }
+#past details[open] { padding-bottom:.75rem; }
+#past a { display:block; margin:.4rem 0; color:var(--accent); }
+#past svg { width:100%; display:block; }
+#past circle { cursor:pointer; }
+.past-game summary { display:grid; grid-template-columns:4rem 1fr auto 1fr; gap:.5rem; align-items:center; font-size:.91rem; }
+.past-game summary::-webkit-details-marker {display:none}
+.past-game summary span:first-of-type { text-align:right; }
+.past-game strong { font-variant-numeric:tabular-nums; border-radius:6px; background:var(--chip); padding:.4rem; white-space:nowrap; }
+.past-game small { grid-column:2/-1; text-align:center; }
+.past-game small, .past-game time { font-weight:500; color:var(--muted); }
+.past-game[open] { border-color:var(--accent); }
+@media(max-width:520px){
+  .past-game summary { font-size:.84rem; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+  .past-game time { grid-column:1/-1; font-size:.75rem; }
+  .past-game small { grid-column:1/-1; }
+  .past-game span { overflow-wrap:anywhere; }
+  #past .past-steps .pchip { margin:0; }
+  #past .past-steps { gap:.18rem; }
+}
