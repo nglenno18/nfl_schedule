@@ -4032,6 +4032,11 @@
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T12:00:00-06:00",
+      "result": {
+        "home": 41,
+        "away": 16,
+        "overtime": false
+      },
       "network": "FOX"
     },
     {
@@ -4044,6 +4049,11 @@
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T13:00:00-05:00",
+      "result": {
+        "home": 6,
+        "away": 16,
+        "overtime": false
+      },
       "network": "FOX"
     },
     {
@@ -4056,6 +4066,11 @@
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T13:00:00-05:00",
+      "result": {
+        "home": 23,
+        "away": 20,
+        "overtime": true
+      },
       "network": "CBS"
     },
     {
@@ -4068,6 +4083,11 @@
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T13:00:00-05:00",
+      "result": {
+        "home": 20,
+        "away": 22,
+        "overtime": false
+      },
       "network": "FOX"
     },
     {
@@ -4080,6 +4100,11 @@
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T13:00:00-05:00",
+      "result": {
+        "home": 34,
+        "away": 0,
+        "overtime": false
+      },
       "network": "CBS"
     },
     {
@@ -4092,6 +4117,11 @@
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T13:00:00-05:00",
+      "result": {
+        "home": 9,
+        "away": 26,
+        "overtime": false
+      },
       "network": "CBS"
     },
     {
