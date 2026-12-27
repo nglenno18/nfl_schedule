@@ -100,3 +100,9 @@ Use existing Stadium Season typography, team assets, colors and card styling. Th
 ```
 
 Design defaults to confirm during implementation: five meetings, newest first, prior to selected game; history collapsed initially; regular season plus postseason; use all available relevant rotation years with compact scrolling if needed. The original chat mockups used CHI/SEA as a visual example only; their illustrative year/host values must not be copied into production. No application implementation or deployment authorized by this documentation update.
+
+## Future work — NFL seasons and team history
+
+- [ ] Extend the season selector through the NFL’s entire history, including defunct teams. Show each season’s team names, home cities and stadiums. Flag gaps in historical data.
+- [ ] Add a Team History section for each franchise. Let users step through a dated timeline of name changes and relocations and see each move traced on the map from the previous home to the new one.
+- [ ] Link related teams in both directions. Explain when and how they were connected, including shared owners, ownership changes, mergers and temporary combined teams. Distinguish official franchise continuity from shared ownership or a reused name.
