@@ -2,7 +2,9 @@
 
 ## Interactive introduction
 
-- [x] Change the demo's starting team to Seattle; replace the opening LA/SoFi stop with Miami/Hard Rock Stadium, preserving the other narration, guided popouts, and deliberate Bears/Denver example. Verified real Hard Rock Stadium card, unchanged remaining narration and 14-step navigation, Seattle filters, and actual projected trips in 2028/2030; branch implementation verified, live visual check pending merge.
+- [ ] Separate the welcome title and tagline into their own guided opening section before the three stadium stops. Keep the Seattle map visible without a selected stadium; do not repeat the welcome heading on the stadium stops. Preserve original narration, the three cards and 14 main steps.
+
+- [x] Change the demo's starting team to Seattle; replace the opening LA/SoFi stop with Miami/Hard Rock Stadium, preserving the other narration, guided popouts, and deliberate Bears/Denver example. Verified real Hard Rock Stadium card, unchanged remaining narration and 14-step navigation, Seattle filters, and actual projected trips in 2028/2030; merged and deployed in PR #99; verified in desktop browser.
 
 - [x] Replace the opening's tappable text with three consecutive guided popouts: LA/SoFi, Mahomes/Arrowhead, and Chicago/Soldier Field. Use the exact script and a real stadium card in each, with Next/Back inside the popout and an automatically selected map pin. Prevent users from scrolling the underlying app during the tour; lock the preview during welcome and Google sign-in while keeping intended later modal interactions available. Keep app state isolated and preserve 14 main steps and the copy link. Verified exact narration across the three stops, actual collapsed/expanded stadium cards, forward/back navigation, locked welcome and sign-in frame, and isolation in the targeted automated tests; Merged/deployed in PR #98 and verified in a desktop browser; physical mobile verification pending.
 
@@ -15,7 +17,7 @@
 
 ## Division Rotation
 
-- [x] Remove the formula banner and shorten the descriptions without losing all three standings-based opponents or future pairing/host data. Verified concise descriptions, no formula box, all years grouped by host, and actual dialog navigation through 2036. Branch implementation verified; live visual check pending merge.
+- [x] Remove the formula banner and shorten the descriptions without losing all three standings-based opponents or future pairing/host data. Verified concise descriptions, no formula box, all years grouped by host, and actual dialog navigation through 2036. Merged and deployed in PR #99; verified in desktop browser.
 
 - [x] Add all three prior-season same-place opponents to the real Division Rotation page, including the two same-conference standings opponents and the cross-conference 17th game. Explain the complete 17-game formula and show later years for each pairing from available schedule data, distinguishing home/away for standings games and projected seasons. Verified all indexed seasons 2023–2036, both same-conference home/away pairings per division, the 17th-game pairing, recurrence years and hosts, and actual dialog year navigation. Merged/deployed in PR #98 and verified in a desktop browser.
 
