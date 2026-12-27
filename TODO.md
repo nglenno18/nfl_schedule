@@ -106,3 +106,5 @@ Design defaults to confirm during implementation: five meetings, newest first, p
 - [ ] Extend the season selector through the NFL’s entire history, including defunct teams. Show each season’s team names, home cities and stadiums. Flag gaps in historical data.
 - [ ] Add a Team History section for each franchise. Let users step through a dated timeline of name changes and relocations and see each move traced on the map from the previous home to the new one.
 - [ ] Link related teams in both directions. Explain when and how they were connected, including shared owners, ownership changes, mergers and temporary combined teams. Distinguish official franchise continuity from shared ownership or a reused name.
+
+- [ ] Connect the NFL Time Machine and Team History views (interview decision C). Scrub through seasons on the national map to see teams appear, disappear, move and change names. Select a team to isolate its journey. Select a dated event on its timeline to return to the league map at that season with the team highlighted.
