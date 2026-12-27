@@ -22,3 +22,17 @@ Policy source: https://github.com/nglenno18/dev-skills (snapshot 7b670e9). When 
 - At the start of a Codex task that would materially benefit from Superpowers (requirements, design, nontrivial implementation, debugging, testing, review or integration), check actual skill availability using the current harness. If missing or unverifiable, warn the owner once before substantive work, distinguishing confirmed absence from uncertainty. Recommend connecting/installing Superpowers in Codex; do not install without authorization or block otherwise permitted work solely because it is absent. Follow equivalent manual workflows and all project constraints. Skip the warning for trivial edits and routine questions.
 
 Policy warning source: dev-skills commit de1ca32.
+
+## Mandatory durable backlog capture
+- At task start, identify and read the repository's designated backlog (default root TODO.md; preserve an existing designated alternative). Create one only if none exists.
+- Capture actionable owner requests, deferred features, bugs, unresolved decisions, blockers and follow-ups as soon as identified, including during requirements interviews, design discussions, implementation, review and handoff. Do not wait for build approval to record documentation-only backlog items; respect repository write and integration authorization.
+- Before ending or handing off a task, reconcile new requests against the backlog, deduplicate, preserve constraints and mark completed only with verification evidence. Record pending branch/PR status separately from merged or deployed status.
+- For concurrent threads, fetch the latest backlog before writing, preserve others' entries and reconcile through the normal isolated branch/PR workflow. If unable to persist or integrate, explicitly report the exact uncaptured items and pending PR or blocker. Never claim that chat context automatically updates files.
+- Apply this policy in every project and every development phase, including interview-me, create-design, build and handoff. Backlog updates are documentation, not permission to implement deferred work.
+
+## Policy freshness and new projects
+- At the start of a new development session or resumed handoff, check the canonical nglenno18/dev-skills main AGENTS.md revision once using lightweight metadata when available. Compare its blob SHA or revision with the last applied revision. Retrieve full policy only when changed or no cached policy exists. Do not poll per message, test or edit. If unavailable, continue with the local policy and disclose that freshness could not be verified.
+- Preserve stricter project-specific instructions; reconcile policy updates through approved documentation changes, not silent overwrites. Never claim automatic plugin updates or installation.
+- When initializing a new project, incorporate the current universal policy into root AGENTS.md, identify or create the designated TODO.md, record the policy revision, and verify instruction discovery. Reconcile prior actionable requests when onboarding an existing project; do not mark unverified work complete.
+
+Applied universal policy revision: 35b829798a51ce74d7e324829101c04e981035ac.
