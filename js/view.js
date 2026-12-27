@@ -114,6 +114,14 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, histori
   if (favs) {
     const teams = [g.away, g.home].map((s) => typeof s === "string" && league.teamById.get(s)).filter(Boolean);
     if (teams.length) card.append(el("div", "fav-row", ...teams.map((t) => favButton(t))));
+    if(!tourPreview && teams.length){
+      const links=teams.map(t=>{
+        const a=el("a","tm-card-link",t.name+" history");
+        a.href="#"+new URLSearchParams({view:"history",mode:"franchise",entity:t.id,year:String(g.season)});
+        return a;
+      });
+      card.append(el("div","tm-card-links",...links));
+    }
   }
   if (!historical) card.append(starButton(g));
 

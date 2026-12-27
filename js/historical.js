@@ -58,7 +58,7 @@ function mapPanel(map,venues,choose) {
 
 // Keep the visit private when navigating between historical ranges.
 let pendingVisit;
-export async function renderArchive(root,years,focus,signal) {
+export async function renderArchive(root,years,focus,signal,focusGame="") {
   async function read(file) {
     const response=await fetch(new URL("../data/"+file,import.meta.url),{signal});
     if(!response.ok) throw Error(file);
@@ -278,6 +278,29 @@ export async function renderArchive(root,years,focus,signal) {
         });
         card.append(toggle);
       }
+      const why=el("div","","past-box");
+      why.hidden=true;
+      const sameDivision=teams.find(t=>t.id===g.home)?.division;
+      const sharedDivision=sameDivision && sameDivision===teams.find(t=>t.id===g.away)?.division;
+      why.append(el("p",stage!=="Regular season"?
+        stage+" · documented postseason or championship context.":
+        year>=2002&&sharedDivision?"Division opponents under the NFL scheduling formula.":
+        "The specific scheduling reason is not established in this historical record. See season alignment and cited results."),
+        el("small","Historical evidence only; modern rotations are not projected backward."));
+      const whyButton=button("Why They Play",()=>{
+        why.hidden=!why.hidden;whyButton.setAttribute("aria-expanded",String(!why.hidden));
+      });
+      whyButton.setAttribute("aria-expanded","false");
+      if(year===1932&&deciding){const a=el("a","Source: the 1932 deciding game");a.href="https://www.profootballhof.com/football-history/the-first-playoff-game";why.append(a);}
+      else if(year>=2002&&sharedDivision&&stage==="Regular season"){const a=el("a","Source: NFL scheduling formula");a.href="https://operations.nfl.com/calendar-events/nfl-schedule/making-the-schedule";why.append(a);}
+      card.append(whyButton,why);
+      const histories=el("div","","tm-card-links");
+      for(const id of [g.away,g.home]){
+        const a=el("a",name(id)+" history","tm-card-link");
+        a.href="#"+new URLSearchParams({view:"history",year:String(year),mode:"franchise",entity:id});
+        histories.append(a);
+      }
+      card.append(histories);
       card.append(button("Matchup totals",()=>{teamId=g.away;opponentId=g.home;divisionId=siteId="";render();document.getElementById("past-total").scrollIntoView();}));
       content.append(card);
     }
@@ -294,5 +317,11 @@ export async function renderArchive(root,years,focus,signal) {
       card.open=true;
       card.scrollIntoView({block:"center"});
     }
-  } else render();
+  } else {
+    render();
+    if(focusGame){
+      const card=document.getElementById("game-"+focusGame);
+      if(card && all.some(g=>g.id===focusGame)){card.open=true;card.scrollIntoView({block:"center"});}
+    }
+  }
 }

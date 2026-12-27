@@ -1,0 +1,461 @@
+{
+  "source": "https://github.com/kelvins/US-Cities-Database/tree/ab0961970d41f43f731314ef6f91e36606aafaac",
+  "precision": "approximate modern city area, rounded to 0.1 degree; no historical venue inference",
+  "areas": {
+    "Akron": {
+      "state": "OH",
+      "point": [
+        729.7,
+        225.6
+      ]
+    },
+    "Arlington": {
+      "state": "TX",
+      "point": [
+        469.6,
+        431.7
+      ]
+    },
+    "Atlanta": {
+      "state": "GA",
+      "point": [
+        701.6,
+        392.1
+      ]
+    },
+    "Baltimore": {
+      "state": "MD",
+      "point": [
+        816.2,
+        251.0
+      ]
+    },
+    "Boston": {
+      "state": "MA",
+      "point": [
+        890.4,
+        159.9
+      ]
+    },
+    "Brooklyn": {
+      "state": "NY",
+      "point": [
+        853.4,
+        208.4
+      ]
+    },
+    "Buffalo": {
+      "state": "NY",
+      "point": [
+        764.6,
+        176.7
+      ]
+    },
+    "Canton": {
+      "state": "OH",
+      "point": [
+        732.0,
+        229.8
+      ]
+    },
+    "Charlotte": {
+      "state": "NC",
+      "point": [
+        761.8,
+        351.9
+      ]
+    },
+    "Chicago": {
+      "state": "IL",
+      "point": [
+        627.4,
+        217.7
+      ]
+    },
+    "Cincinnati": {
+      "state": "OH",
+      "point": [
+        687.2,
+        274.4
+      ]
+    },
+    "Cleveland": {
+      "state": "OH",
+      "point": [
+        724.7,
+        215.1
+      ]
+    },
+    "Columbus": {
+      "state": "OH",
+      "point": [
+        707.8,
+        249.1
+      ]
+    },
+    "Dallas": {
+      "state": "TX",
+      "point": [
+        475.2,
+        425.0
+      ]
+    },
+    "Dayton": {
+      "state": "OH",
+      "point": [
+        690.3,
+        258.2
+      ]
+    },
+    "Decatur": {
+      "state": "IL",
+      "point": [
+        609.7,
+        266.3
+      ]
+    },
+    "Denver": {
+      "state": "CO",
+      "point": [
+        338.3,
+        263.6
+      ]
+    },
+    "Detroit": {
+      "state": "MI",
+      "point": [
+        699.5,
+        200.6
+      ]
+    },
+    "Duluth": {
+      "state": "MN",
+      "point": [
+        553.7,
+        106.9
+      ]
+    },
+    "East Rutherford": {
+      "state": "NJ",
+      "point": [
+        851.2,
+        206.6
+      ]
+    },
+    "Evansville": {
+      "state": "IN",
+      "point": [
+        635.1,
+        304.6
+      ]
+    },
+    "Glendale": {
+      "state": "AZ",
+      "point": [
+        194.0,
+        386.4
+      ]
+    },
+    "Green Bay": {
+      "state": "WI",
+      "point": [
+        616.0,
+        160.6
+      ]
+    },
+    "Hammond": {
+      "state": "IN",
+      "point": [
+        629.7,
+        224.3
+      ]
+    },
+    "Hartford": {
+      "state": "CT",
+      "point": [
+        868.4,
+        179.4
+      ]
+    },
+    "Houston": {
+      "state": "TX",
+      "point": [
+        501.6,
+        496.2
+      ]
+    },
+    "Indianapolis": {
+      "state": "IN",
+      "point": [
+        656.5,
+        259.8
+      ]
+    },
+    "Inglewood": {
+      "state": "CA",
+      "point": [
+        85.2,
+        352.6
+      ]
+    },
+    "Jacksonville": {
+      "state": "FL",
+      "point": [
+        766.3,
+        464.1
+      ]
+    },
+    "Kansas City": {
+      "state": "MO",
+      "point": [
+        513.8,
+        284.0
+      ]
+    },
+    "Kenosha": {
+      "state": "WI",
+      "point": [
+        622.8,
+        202.5
+      ]
+    },
+    "Las Vegas": {
+      "state": "NV",
+      "point": [
+        153.8,
+        317.4
+      ]
+    },
+    "Los Angeles": {
+      "state": "CA",
+      "point": [
+        88.7,
+        353.5
+      ]
+    },
+    "Louisville": {
+      "state": "KY",
+      "point": [
+        665.6,
+        297.1
+      ]
+    },
+    "Memphis": {
+      "state": "TN",
+      "point": [
+        599.8,
+        374.7
+      ]
+    },
+    "Miami": {
+      "state": "FL",
+      "point": [
+        807.0,
+        556.0
+      ]
+    },
+    "Milwaukee": {
+      "state": "WI",
+      "point": [
+        620.5,
+        193.7
+      ]
+    },
+    "Minneapolis": {
+      "state": "MN",
+      "point": [
+        532.3,
+        154.2
+      ]
+    },
+    "Muncie": {
+      "state": "IN",
+      "point": [
+        667.5,
+        251.9
+      ]
+    },
+    "Nashville": {
+      "state": "TN",
+      "point": [
+        652.8,
+        343.5
+      ]
+    },
+    "New Orleans": {
+      "state": "LA",
+      "point": [
+        603.1,
+        486.1
+      ]
+    },
+    "New York": {
+      "state": "NY",
+      "point": [
+        853.4,
+        208.4
+      ]
+    },
+    "Newark": {
+      "state": "NJ",
+      "point": [
+        850.1,
+        209.1
+      ]
+    },
+    "Oakland": {
+      "state": "CA",
+      "point": [
+        41.2,
+        253.3
+      ]
+    },
+    "Orange": {
+      "state": "NJ",
+      "point": [
+        849.6,
+        207.0
+      ]
+    },
+    "Orchard Park": {
+      "state": "NY",
+      "point": [
+        766.6,
+        178.6
+      ]
+    },
+    "Philadelphia": {
+      "state": "PA",
+      "point": [
+        838.9,
+        227.8
+      ]
+    },
+    "Phoenix": {
+      "state": "AZ",
+      "point": [
+        195.8,
+        386.7
+      ]
+    },
+    "Pittsburgh": {
+      "state": "PA",
+      "point": [
+        756.1,
+        232.6
+      ]
+    },
+    "Portsmouth": {
+      "state": "OH",
+      "point": [
+        713.5,
+        277.7
+      ]
+    },
+    "Pottsville": {
+      "state": "PA",
+      "point": [
+        817.6,
+        216.4
+      ]
+    },
+    "Providence": {
+      "state": "RI",
+      "point": [
+        889.1,
+        174.1
+      ]
+    },
+    "Racine": {
+      "state": "WI",
+      "point": [
+        622.6,
+        200.2
+      ]
+    },
+    "Rochester": {
+      "state": "NY",
+      "point": [
+        784.0,
+        166.3
+      ]
+    },
+    "Rock Island": {
+      "state": "IL",
+      "point": [
+        578.9,
+        230.2
+      ]
+    },
+    "San Diego": {
+      "state": "CA",
+      "point": [
+        100.1,
+        385.9
+      ]
+    },
+    "San Francisco": {
+      "state": "CA",
+      "point": [
+        37.3,
+        254.5
+      ]
+    },
+    "Santa Clara": {
+      "state": "CA",
+      "point": [
+        41.6,
+        265.0
+      ]
+    },
+    "Seattle": {
+      "state": "WA",
+      "point": [
+        99.2,
+        42.8
+      ]
+    },
+    "St. Louis": {
+      "state": "MO",
+      "point": [
+        587.8,
+        294.7
+      ]
+    },
+    "Staten Island": {
+      "state": "NY",
+      "point": [
+        852.2,
+        210.9
+      ]
+    },
+    "Tampa": {
+      "state": "FL",
+      "point": [
+        754.3,
+        515.1
+      ]
+    },
+    "Toledo": {
+      "state": "OH",
+      "point": [
+        695.1,
+        217.0
+      ]
+    },
+    "Tonawanda": {
+      "state": "NY",
+      "point": [
+        764.2,
+        174.5
+      ]
+    },
+    "Washington": {
+      "state": "DC",
+      "point": [
+        812.5,
+        258.6
+      ]
+    }
+  }
+}
