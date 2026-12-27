@@ -13,6 +13,15 @@ export const TOUR_COMMANDS = new Set(["home", "rotation", "standings", "picture"
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+// A closed dialog may still be in the DOM until its close event is handled.
+// Only select the team in the newly opened standings dialog.
+export function selectTourTeam(dialog, id) {
+  const row = [...dialog.querySelectorAll(".pl-row")].find(n => n.querySelector(".pl-ab")?.textContent === id);
+  if (!row || !dialog.open) return false;
+  row.click();
+  return true;
+}
+
 export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   if (!tourPreview) return;
   const den = homeKey(league, "DEN");
@@ -39,16 +48,15 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
     const entries = await standingsSeasons(seasonIndex);
     if (token !== active) return;
     if (!entries.length) return "Playoff standings aren't available for the current season yet.";
-    await openLeaguePlayoffs(league, entries, entries.at(-1).season, new Set(["CHI"]));
+    const dialog = await openLeaguePlayoffs(league, entries, entries.at(-1).season, new Set(["CHI"]));
     if (token !== active || step === "standings") return;
-    const team = [...document.querySelectorAll(".pl-dialog .pl-row")].find(row => row.querySelector(".pl-ab")?.textContent === "CHI");
-    team?.click();
+    if (!selectTourTeam(dialog, "CHI")) return "Select a team to explore its Playoff Picture.";
     // The actual Playoff Picture calculates its own odds asynchronously.
     if (step === "cheer") {
       for (let i = 0; i < 80 && token === active; i++) {
-        const chart = $(".pl-dialog .pp-root");
+        const chart = dialog.querySelector(".pp-root");
         if (chart) { show(chart); return; }
-        if (!$(".pl-dialog[open]")) return;
+        if (!dialog.open) return;
         await pause(150);
       }
       if (token === active) return "Cheer Chart appears during the active playoff race; the app may still be calculating.";

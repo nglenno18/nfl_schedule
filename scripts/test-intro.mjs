@@ -156,5 +156,28 @@ assert.match(price.textContent, /\$471/);
 assert.match(price.textContent, /Nov 26, 2026/);
 console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
 // Check that the real preview module and its imports resolve.
-const { TOUR_COMMANDS } = await import("../js/tour-preview.js");
+const { TOUR_COMMANDS, selectTourTeam } = await import("../js/tour-preview.js");
 assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
+
+// Reproduce the browser race: a closed standings dialog can still be present
+// when a new one is opened. Only the newly opened dialog may receive the click.
+const choices = [];
+const makeStandings = (name, opened) => {
+  const dlg = document.createElement("dialog");
+  dlg.className = "pl-dialog";
+  dlg.open = opened;
+  for (const id of ["GB", "CHI"]) {
+    const row = document.createElement("button"); row.className = "pl-row";
+    const ab = document.createElement("span"); ab.className = "pl-ab"; ab.textContent = id;
+    row.append(ab); row.addEventListener("click", () => choices.push([name, id]));
+    dlg.append(row);
+  }
+  document.body.append(dlg);
+  return dlg;
+};
+const oldStandings = makeStandings("old", false);
+const newStandings = makeStandings("new", true);
+assert.equal(selectTourTeam(oldStandings, "CHI"), false);
+assert.equal(selectTourTeam(newStandings, "CHI"), true);
+assert.deepEqual(choices, [["new", "CHI"]]);
+console.log("Playoff tour selects the team only in the current standings dialog.");
