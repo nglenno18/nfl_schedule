@@ -210,7 +210,7 @@ function halfway(season) {
  * Open Playoff Standings. entries: from standingsSeasons(); year: the season to
  * open on; mine: team ids to highlight (the picked teams).
  */
-export async function openLeaguePlayoffs(league, entries, year, mine = new Set()) {
+export async function openLeaguePlayoffs(league, entries, year, mine = new Set(), { initialTeam = null } = {}) {
   open?.close();
   let i = Math.max(0, entries.findIndex((e) => e.season === year));
 
@@ -364,5 +364,6 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
   open = dlg;
   dlg.showModal();
   await show(i);
+  if (initialTeam && dlg.open && cur && !cur.final && league.teamById.has(initialTeam)) showTeam(initialTeam);
   return dlg;
 }

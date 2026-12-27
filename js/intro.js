@@ -15,63 +15,163 @@ const button = (label, action, cls) => {
   return b;
 };
 
-// Keep the wording, punctuation and paragraph breaks from Nolan's messages;
-// the preview is the current app, while the text is the original example.
+// Approved narration; review-only wording changes live in the design document.
 export const TOUR_STEPS = [
-  { text: [
-    "STADIUM SEASON!\n(every stadium, every season)",
-    "A visualization of the NFL Schedule, with a special focus on stadiums and locations.",
-    "Ever thought to yourself, “Wow, I would love to see my team play in LA”, but you never see that matchup on the schedule?",
-    "“I want to see Patrick Mahomes at Arrowhead”, but the Chiefs aren't in your division?",
-    "“We should go to Soldier Field before the Bears move to Indiana!”, but you're not sure when your team travels to Chicago?",
-    "Well, now you know! With Stadium Season, every stadium is just a click away. Every potential matchup, every season, right at your fingertips. It's never too early to start a Game Plan!"
-  ] },
-  { preview: "home", text: [
-    "At the top of the page, we have Google account sign in, a Division Rotation, and Playoff Standings."
-  ] },
-  { preview: "rotation", text: [
-    "Divisional Rotation page is just informational. Shows all division matchups and provides an explanation for each type. Swipe or click the arrows to go from year to year and see how the divisions rotate.",
-    "(I will be adding Rivalries Jersey information here also, including a countdown for New Jersey releases and their scheduled debut games, since those are being rolled out for 2 divisions each year)"
-  ] },
-  { preview: "standings", text: [
-    "Halfway through the year, the “Playoff Standings” button will appear. This page shows the current standings, including an “In The Hunt” category."
-  ] },
-  { preview: "picture", text: [
-    "Swiping between years will show the entire playoff bracket for past years. Selecting any team will present their Playoff Picture:"
-  ] },
-  { preview: "cheer", text: [
-    "And the playoff picture includes what I will be calling a “Cheer Chart”. A list of matchups that will impact this teams playoff chances (who you should root for):"
-  ] },
-  { preview: "stadium", text: [
-    "Back on the Home Page, we have the Bears as “My Team”, and we want to see when is the next time the Bears play at Mile High stadium in Denver (switching to “Games vs this Team” will also show home games against Broncos).",
-    "The stadium card appears, and you can see any scheduled stadium updates, stadium ratings, capacity, field material, roof type, etc ,etc."
-  ] },
-  { preview: "timeline", text: [
-    "Scroll down to view the results, and we see that the Bears are only scheduled to go to Denver in 2027 and in 2035! (This is because the NFL changes the hosting rotation after 2028, I'm adding explanation dropdowns for these results)."
-  ] },
-  { preview: "game", text: [
-    "We saw Mile High is moving to a new location in 2031 from the Stadium Card, so I want to go to this game. I'll set the Bears as a favorite team, and I'll add this game to my Game Plan :"
-  ] },
-  { preview: "plan", text: [
-    "The Game Plan lives under the Map. I've highlighted a divisional matchup that will be determined by ranks at the end of this season, so the four potential locations are highlighted on the map.",
-    "Users can copy their Game Plan and send to each other. If I receive a Game Plan link from another user, I can choose to save those games in my Game Plan."
-  ] },
-  { preview: "visits", text: [
-    "There's also a My Visits section below Game Plan, and a Stadium List section before the visits."
-  ] },
-  { preview: "stadium-list", text: [
-    "Stadium List can be sorted/filtered by upcoming renovations."
-  ] },
-  { text: [
-    "That's all 🙏",
-    "I've already found multiple games I didn't clock (added them to my Game Plan, of course)",
-    "And stadiums I didn't know were moving/changing"
-  ] }
+  {
+    "preview": "welcome",
+    "title": "Welcome to Stadium Season!",
+    "text": [
+      "Every stadium, every season. Ever wish you could see your team play in LA, catch Patrick Mahomes at Arrowhead, or visit Soldier Field before it changes? Now you can look years ahead. It's never too early to start a Game Plan!"
+    ]
+  },
+  {
+    "preview": "signin",
+    "title": "Make it yours",
+    "text": [
+      "Sign in with Google to keep your Game Plan and My Visits across your devices."
+    ]
+  },
+  {
+    "preview": "rotation",
+    "title": "How the schedule works",
+    "text": [
+      "See all the divisional matchups and learn how the NFL determines who plays whom."
+    ]
+  },
+  {
+    "preview": "rotation-years",
+    "title": "Look years ahead",
+    "text": [
+      "Swipe or click the arrows to go from year to year and see how the divisions rotate. Rivalries jersey release and debut game information is planned for this section too."
+    ]
+  },
+  {
+    "preview": "standings",
+    "title": "The playoff race",
+    "text": [
+      "Halfway through the season, Playoff Standings will appear. See who's in, who's leading their division and who's still in the hunt."
+    ]
+  },
+  {
+    "preview": "picture",
+    "title": "Your Playoff Picture",
+    "text": [
+      "Select any team to see what it needs to make the playoffs, win its division or earn the number one seed. Swipe between seasons to explore past playoff brackets."
+    ]
+  },
+  {
+    "preview": "cheer",
+    "title": "Who should you root for?",
+    "text": [
+      "The Cheer Chart shows which other matchups will impact your team's playoff chances. Pick a winner and see what changes!"
+    ]
+  },
+  {
+    "preview": "teams",
+    "title": "Let's plan a trip",
+    "text": [
+      "Back on the home page, let's select the Bears and find out when they're next traveling to Denver."
+    ]
+  },
+  {
+    "preview": "map",
+    "title": "Pick a destination",
+    "text": [
+      "Tap Denver on the map to find future games at Mile High. Switch to Games vs this team to include home games against the Broncos, too."
+    ]
+  },
+  {
+    "preview": "stadium",
+    "title": "Get to know the stadium",
+    "text": [
+      "Explore the stadium's capacity, ratings, field material, roof, average ticket price estimates and planned renovations or replacements."
+    ]
+  },
+  {
+    "preview": "timeline",
+    "title": "Find your matchup",
+    "text": [
+      "The Bears are projected to travel to Denver in 2027 and 2035. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works."
+    ]
+  },
+  {
+    "preview": "game",
+    "title": "Make it a Game Plan",
+    "text": [
+      "With a new Denver stadium planned for 2031, let's catch a game at the current Mile High. Favorite the Bears and add the 2027 game to your Game Plan."
+    ]
+  },
+  {
+    "preview": "plan",
+    "title": "Even the undecided matchups",
+    "text": [
+      "Some future opponents depend on where teams finish in their divisions. Highlight one of these games and see all four potential destinations on the map."
+    ]
+  },
+  {
+    "preview": "share",
+    "title": "Bring your friends",
+    "text": [
+      "Send your Game Plan to friends. They can explore your games and choose which ones to save to their own Game Plan."
+    ]
+  },
+  {
+    "preview": "stadium-list",
+    "title": "See what's changing",
+    "text": [
+      "Explore the stadiums and filter for upcoming renovations and replacements. Don't miss your chance to visit a stadium before it changes."
+    ]
+  },
+  {
+    "preview": "visits",
+    "title": "Every stadium, every season",
+    "text": [
+      "Keep track of the stadiums you've visited. I've already found games I didn't clock and stadiums I didn't know were changing. Time to start your own Game Plan!"
+    ]
+  }
 ];
 
 /** Public app path only; do not share the sender's URL state or lists. */
 export const introductionLink = () => `${location.origin}${location.pathname}?intro=1`;
-export const tourPreviewLink = () => `${location.origin}${location.pathname}?tour-preview=1`;
+// All loaded asset stamps contribute to the iframe's cache key, so even a
+// change to a different module or stylesheet obtains the current app document.
+export function tourPreviewLink(manifest = (document.querySelector('script[type="importmap"]')?.textContent ?? "") +
+  (document.querySelector('link[rel="stylesheet"]')?.getAttribute("href") ?? "")) {
+  let version = 2166136261;
+  for (const c of manifest) version = Math.imul(version ^ c.charCodeAt(0), 16777619);
+  return `${location.origin}${location.pathname}?tour-preview=1&v=${(version >>> 0).toString(16)}`;
+}
+
+// Geometry in iframe viewport pixels. Prefer a nearby non-overlapping
+// placement; if the viewport cannot fit both, dock the popup outside the frame.
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+export function placeCallout(viewport, target, popup) {
+  const { width: w, height: h } = viewport;
+  const { width: pw, height: ph } = popup;
+  const pad = 10, gap = 14;
+  if (w < 650 || !target || ![w,h,pw,ph,target.x,target.y,target.width,target.height].every(Number.isFinite)
+      || target.width <= 0 || target.height <= 0 || pw + 2*pad > w || ph + 2*pad > h) return { dock: true };
+  const { x, y, width: tw, height: th } = target;
+  const cx = clamp(x + (tw-pw)/2, pad, w-pw-pad);
+  const cy = clamp(y + (th-ph)/2, pad, h-ph-pad);
+  const choices = [
+    { x: x+tw+gap, y: cy },
+    { x: x-pw-gap, y: cy },
+    { x: cx, y: y+th+gap },
+    { x: cx, y: y-ph-gap }
+  ];
+  const fit = choices.find(p => p.x >= pad && p.y >= pad && p.x+pw <= w-pad && p.y+ph <= h-pad);
+  return fit ? { ...fit, dock: false } : { dock: true };
+}
+function rectInView(rect, w, h) {
+  if (!rect || ![rect.x,rect.y,rect.width,rect.height].every(Number.isFinite)) return null;
+  const x = clamp(rect.x-4,0,w), y = clamp(rect.y-4,0,h);
+  const r = clamp(rect.x+rect.width+4,0,w), b = clamp(rect.y+rect.height+4,0,h);
+  return rect.width > 0 && rect.height > 0 && r>x && b>y ? {x,y,width:r-x,height:b-y} : null;
+}
+function setRect(node, x, y, w, h) {
+  Object.assign(node.style, {left: x+"px",top: y+"px",width: Math.max(0,w)+"px",height: Math.max(0,h)+"px"});
+}
 
 function clearIntroductionFlag() {
   const params = new URLSearchParams(location.search);
@@ -93,7 +193,7 @@ export function openIntroduction(trigger) {
   if (document.querySelector(".intro-dialog[open]")) return;
   const dlg = el("dialog", "intro-dialog");
   dlg.setAttribute("aria-label", "Take the Tour");
-  let step = 0, request = 0, ready = false, started = false;
+  let step = 0, request = 0, ready = false, started = false, targetRect = null, docked = false;
   const count = el("span", "intro-counter");
   const title = el("strong", "intro-title", "Take the Tour");
   const progress = el("progress", "intro-progress");
@@ -103,11 +203,17 @@ export function openIntroduction(trigger) {
   const frame = el("iframe", "intro-frame");
   frame.title = "Interactive Stadium Season preview";
   frame.setAttribute("sandbox", "allow-same-origin allow-scripts allow-forms");
-  frame.setAttribute("loading", "lazy");
+  frame.setAttribute("loading", "eager");
+  frame.setAttribute("allow", "clipboard-write");
   const frameStatus = el("p", "intro-frame-status");
   frameStatus.setAttribute("role", "status");
-  const preview = el("div", "intro-preview-frame", frameStatus, frame);
-  const content = el("div", "intro-content", script, preview);
+  const masks = Array.from({ length: 4 }, () => el("div", "intro-mask"));
+  const ring = el("div", "intro-ring");
+  const spotlight = el("div", "intro-spotlight", ...masks, ring);
+  spotlight.setAttribute("aria-hidden", "true");
+  spotlight.hidden = true;
+  const preview = el("div", "intro-preview-frame", frame, spotlight);
+  const content = el("div", "intro-content", preview);
   const close = button("×", () => dlg.close(), "intro-close");
   close.setAttribute("aria-label", "Close introduction");
   const back = button("Back", () => show(step - 1), "intro-secondary");
@@ -141,9 +247,47 @@ export function openIntroduction(trigger) {
     if (ok) copy.focus({ preventScroll: true });
   }, "intro-copy");
   copy.setAttribute("aria-label", "Copy introduction link");
+  const popup = el("div", "intro-popup", script, frameStatus,
+    el("div", "intro-footer", button("Exit tour", () => dlg.close(), "intro-skip"), el("div", "intro-nav", back, next)));
+  popup.setAttribute("role", "region");
+  popup.setAttribute("aria-label", "Tour instructions");
+  content.append(popup);
   dlg.append(el("header", "intro-header", el("div", "intro-header-title", title, count),
-    el("div", "intro-header-actions", copy, close)), progress, feedback, content,
-    el("footer", "intro-footer", button("Exit tour", () => dlg.close(), "intro-skip"), el("div", "intro-nav", back, next)));
+    el("div", "intro-header-actions", copy, close)), progress, feedback, content);
+  // Overlay is only decorative and remains pointer-transparent. The real
+  // highlighted controls can be clicked, scrolled and keyboard operated.
+  function layout() {
+    content.classList.toggle("docked", docked);
+    const { width: w, height: h } = preview.getBoundingClientRect();
+    const rect = rectInView(targetRect, w, h);
+    spotlight.hidden = !rect;
+    if (rect) {
+      const {x,y,width:tw,height:th} = rect;
+      setRect(ring,x,y,tw,th);
+      setRect(masks[0],0,0,w,y);
+      setRect(masks[1],0,y,x,th);
+      setRect(masks[2],x+tw,y,w-x-tw,th);
+      setRect(masks[3],0,y+th,w,h-y-th);
+    }
+    // Keep a docking decision for this step: shrinking the frame must not
+    // repeatedly switch between docked and floating layouts.
+    const placement = placeCallout({width:w,height:h}, rect, {width:popup.offsetWidth,height:popup.offsetHeight});
+    if (placement.dock) docked = true;
+    content.classList.toggle("docked", docked);
+    if (!docked) {
+      popup.style.left = placement.x+"px";
+      popup.style.top = placement.y+"px";
+    } else {
+      popup.style.left = "";
+      popup.style.top = "";
+    }
+  }
+  const recenter = () => frame.contentWindow?.postMessage({ type: "stadium-tour-recenter", request }, location.origin);
+  const onResize = () => { docked = false; layout(); if (ready) recenter(); };
+  window.addEventListener("resize", onResize);
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(layout) : null;
+  observer?.observe(preview);
+  observer?.observe(popup);
 
   function sendStep() {
     const command = TOUR_STEPS[step].preview;
@@ -154,8 +298,20 @@ export function openIntroduction(trigger) {
   function receive(e) {
     if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
     if (e.data?.type === "stadium-tour-ready") { ready = true; sendStep(); }
-    if (e.data?.type === "stadium-tour-result" && e.data.request === request) {
-      frameStatus.textContent = e.data.message || "Actual app preview · tour changes are not saved";
+    if (e.data?.request !== request) return;
+    if (e.data.type === "stadium-tour-result") {
+      frameStatus.textContent = e.data.message || "Tour changes are not saved.";
+      if (typeof e.data.text === "string" && e.data.text.length < 1000) {
+        script.replaceChildren(el("h2", null, TOUR_STEPS[step].title), el("p", null, e.data.text));
+      }
+    }
+    if (e.data.type === "stadium-tour-result" || e.data.type === "stadium-tour-target") {
+      targetRect = e.data.rect ?? null;
+      // The initial loading dock may become a floating callout once the
+      // frame supplies a real target. Later scroll events keep docking stable.
+      if (e.data.type === "stadium-tour-result") docked = false;
+      layout();
+      if (e.data.type === "stadium-tour-result") recenter();
     }
   }
   window.addEventListener("message", receive);
@@ -167,11 +323,12 @@ export function openIntroduction(trigger) {
     count.textContent = `${step + 1} of ${TOUR_STEPS.length}`;
     progress.max = TOUR_STEPS.length; progress.value = step + 1;
     back.disabled = step === 0;
-    next.textContent = step === TOUR_STEPS.length - 1 ? "Start exploring" : "Next";
-    script.replaceChildren(...item.text.map(text => el("p", null, text)));
+    next.textContent = step === TOUR_STEPS.length - 1 ? "Start exploring" : step === 0 ? "Start tour" : "Next";
+    script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => el("p", null, text)));
     script.scrollTop = 0;
-    preview.hidden = !item.preview;
-    content.classList.toggle("has-preview", !!item.preview);
+    targetRect = null;
+    docked = true;
+    layout();
     if (item.preview) {
       frameStatus.textContent = "Loading the actual app…";
       if (!started) { started = true; frame.src = tourPreviewLink(); }
@@ -181,6 +338,8 @@ export function openIntroduction(trigger) {
   }
   dlg.addEventListener("close", () => {
     window.removeEventListener("message", receive);
+    window.removeEventListener("resize", onResize);
+    observer?.disconnect();
     frame.remove();
     dlg.remove();
     clearIntroductionFlag();

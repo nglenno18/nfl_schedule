@@ -26,18 +26,18 @@
 ### Task 1: Script and navigation
 Files: js/intro.js, js/tour-preview.js, js/playoff-league.js only if needed, scripts/test-intro.mjs.
 Interfaces: TOUR_STEPS entries contain step key, title, popup text; TOUR_COMMANDS contains the same keys. Frame replies with the current request, truthful status and clipped target rect or null.
-- [ ] Add failing assertions for 16 steps, no parentheses, every step has a preview, all command keys match; test versioned preview link and clean share link.
-- [ ] Run node scripts/test-intro.mjs; expect red for new steps.
-- [ ] Implement the approved copy and actual navigation/target lookup, including initial map, individual header controls, stable playoff team selection, Denver and Game Plan interactions; version iframe URL from loaded manifest. Ensure target refresh on scroll, resize, rerender; avoid polling forever. Check current projected years and fallback for unavailable views.
-- [ ] Run smoke tests and syntax check; expect green. Commit task.
+- [x] Add failing assertions for 16 steps, no parentheses, every step has a preview, all command keys match; test versioned preview link and clean share link.
+- [x] Run node scripts/test-intro.mjs; expect red for new steps.
+- [x] Implement the approved copy and actual navigation/target lookup, including initial map, individual header controls, stable playoff team selection, Denver and Game Plan interactions; version iframe URL from loaded manifest. Ensure target refresh on scroll, resize, rerender; avoid polling forever. Check current projected years and fallback for unavailable views.
+- [x] Run smoke tests and syntax check; expect green. Commit task.
 
 ### Task 2: Spotlight presentation and verification
 Files: js/intro.js, css/style.css, new js/tour-layout.js if helpful, scripts/test-intro.mjs, index.html.
 Interfaces: placeCallout(viewport, clippedTarget, popupSize) yields a clamped popup location that prefers a non-overlapping placement; parent creates four noninteractive mask pieces surrounding target, or clears spotlight on unavailable target. Use frame-relative rectangles translated to parent coordinates.
-- [ ] Add failing assertions for target and missing target placement, narrow viewport, overflow/clamping, frame-origin guards, stale request, and versioned iframe navigation. Run tests red.
-- [ ] Implement full-screen real app, anchored popup with focus handling, thick visible outline, view-safe placement, responsive docking and navigation; clear masks on exit, respect reduced motion, keep Copy link and manual fallback. The popup cannot intercept pointer events intended for the target.
-- [ ] Stamp assets; run node scripts/test-intro.mjs, test-shared-import.mjs, test-gameday.mjs, test-network-ui.mjs, test-networks.cjs and node scripts/stamp-assets.js --check. Run JS syntax checks. Inspect diff for security and regressions; report any browser checks pending.
+- [x] Add failing assertions for target and missing target placement, narrow viewport, overflow/clamping, frame-origin guards, stale request, and versioned iframe navigation. Run tests red.
+- [x] Implement full-screen real app, anchored popup with focus handling, thick visible outline, view-safe placement, responsive docking and navigation; clear masks on exit, respect reduced motion, keep Copy link and manual fallback. The popup cannot intercept pointer events intended for the target.
+- [x] Stamp assets; run node scripts/test-intro.mjs, test-shared-import.mjs, test-gameday.mjs, test-network-ui.mjs, test-networks.cjs and node scripts/stamp-assets.js --check. Run JS syntax checks. Inspect diff for security and regressions; report any browser checks pending.
 - [ ] Commit tested changes, open PR, wait for owner merge/deploy approval. Verify live visual behavior after authorized deploy.
 
 ## Checkpoint
-Branch tour/spotlight-walkthrough, base 1f3c7b08e17c02f2e28c2b483ce3f8eb3f041cc1; isolated cloud checkout nfl_schedule-tour-spotlight. Default inline execution, targeted tests. No product edits yet.
+Branch tour/spotlight-walkthrough, base 1f3c7b08e17c02f2e28c2b483ce3f8eb3f041cc1; isolated cloud checkout nfl_schedule-tour-spotlight. Default inline execution, targeted tests. Product changes implemented in isolated checkout, targeted RED→GREEN tests for script, versioned frame links, geometry, stale messages, recentering, future Denver games and privacy; shared import, Game Day, network UI and network matching checks green. Whole-branch independent review addressed seasonal availability, actual action highlights, stadium-card anchor, responsive recentering, future/neutral-venue filtering. Browser rendering and physical mobile test pending because local browser executable is unavailable. Latest main changed only AGENTS.md; reconcile by using its tree and preserving plan branch history. Integration and deployment await owner authorization.
