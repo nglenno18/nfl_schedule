@@ -70,7 +70,7 @@ export function laterPairings(history, kind, x, y, year) {
   return (history?.pairs.get(pairKey(kind,x,y)) ?? []).filter(r => r.year > year);
 }
 
-function chip(d) {
+export function chip(d) {
   const [conf, part] = d.name.split(" ");
   return el("span", `dv dv-${part[0]}`, el("span", "dv-c", conf), ` ${part}`);
 }
