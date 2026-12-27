@@ -12,7 +12,7 @@ class Element extends EventTarget {
     this.dataset = {};
     this.style = { setProperty() {} };
     this.className = "";
-    this.classList = { toggle: (c, active) => { this.className = this.className.split(" ").filter(n => n !== c).concat(active ? [c] : []).join(" "); } };
+    this.classList = { add: c => { if (!this.className.split(" ").includes(c)) this.className += " " + c; }, toggle: (c, active) => { this.className = this.className.split(" ").filter(n => n !== c).concat(active ? [c] : []).join(" "); } };
     if (tagName === "iframe") this.contentWindow = { messages: [], postMessage(data, origin) { this.messages.push({ data, origin }); } };
     this.open = this.checked = this.disabled = false;
   }
@@ -124,8 +124,7 @@ trigger.click();
 trigger.click();
 assert.equal(document.body.querySelectorAll("dialog[open]").length, 1);
 assert.equal(script().children[0].textContent, "Welcome to Stadium Season!");
-assert.match(script().textContent, /It's never too early to start a Game Plan!/);
-assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[0].title, ...TOUR_STEPS[0].text]);
+assert.deepEqual(script().children.filter(n => n.tagName === "p").map(n => n.textContent), TOUR_STEPS[0].text.slice(0,3));
 click("Copy link"); await wait();
 assert.equal(clipboard, "https://example.test/nfl_schedule/?intro=1");
 assert.equal(introductionLink(), clipboard);
@@ -156,35 +155,54 @@ message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: n
 assert.equal(spot.hidden, false, "foreign origin ignored");
 message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: null});
 assert.equal(spot.hidden, true, "missing or offscreen target clears spotlight");
-// The three original phrases are functional buttons without rewriting the pitch.
-const welcomeButtons = script().querySelectorAll("button");
-assert.deepEqual(welcomeButtons.map(b => b.textContent), ["play in LA", "Patrick Mahomes at Arrowhead", "Soldier Field"]);
-for (const [i, team] of ["LAC", "KC", "CHI"].entries()) {
-  welcomeButtons[i].click();
-  const msg = frame.contentWindow.messages.at(-1).data;
-  assert.equal(msg.type, "stadium-tour-step");
+// Each original example is a guided popout with its real stadium card.
+const narration = [];
+const examples = [
+  ["LAC", "SoFi Stadium", 0, 3],
+  ["KC", "GEHA Field at Arrowhead Stadium", 3, 4],
+  ["CHI", "Soldier Field", 4, 6],
+];
+for (const [i, [team, name, start, end]] of examples.entries()) {
+  if (i) click("Next ›");
+  await wait();
+  const msg = frame.contentWindow.messages.findLast(m => m.data.type === "stadium-tour-step").data;
   assert.equal(msg.step, "welcome");
   assert.equal(msg.example, team);
   assert.equal(dialog().querySelector(".intro-counter").textContent, "1 of 14");
-  assert.deepEqual(welcomeButtons.map(b => b.getAttribute("aria-pressed")), welcomeButtons.map((_, j) => String(i === j)));
-  message(frame.contentWindow, {type:"stadium-tour-result", request:msg.request, rect:hit, message:"Selected stadium on the map. Tour changes are not saved."});
-  assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[0].title, ...TOUR_STEPS[0].text]);
+  assert.ok(frame.className.includes("intro-preview-locked"));
+  assert.equal(frame.getAttribute("tabindex"), "-1");
+  const paragraphs = script().children.filter(n => n.tagName === "p").map(n => n.textContent);
+  assert.deepEqual(paragraphs, TOUR_STEPS[0].text.slice(start,end));
+  narration.push(...paragraphs);
+  const card = script().querySelector(".sf-toggle");
+  assert.ok(card, "real stadium card in popout");
+  assert.ok(card.textContent.includes(name));
+  assert.match(card.textContent, /seats/);
+  card.open = true;
+  card.dispatchEvent(new Event("toggle"));
+  assert.ok(card.querySelector(".sf-card"), "exact expanded stadium facts card");
+  assert.match(card.textContent, /Avg. ticket price/);
+  card.open = false;
+  card.dispatchEvent(new Event("toggle"));
+  message(frame.contentWindow, {type:"stadium-tour-result", request:msg.request, rect:hit, anchorRect:{x:150,y:190,width:12,height:12}});
 }
-// Tapping the selected example again clears the demo stadium.
-welcomeButtons[2].click();
-assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
-assert.ok(welcomeButtons.every(b => b.getAttribute("aria-pressed") === "false"));
+assert.deepEqual(narration, TOUR_STEPS[0].text);
+click("Back");
+assert.equal(frame.contentWindow.messages.at(-1).data.example, "KC");
+click("Next ›");
+assert.equal(frame.contentWindow.messages.at(-1).data.example, "CHI");
 click("Start tour");
 assert.equal(frame.contentWindow.messages.at(-1).data.step, "signin");
-assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
+assert.ok(frame.className.includes("intro-preview-locked"), "Google preview locked");
+assert.equal(frame.getAttribute("tabindex"), "-1");
 click("Back");
 assert.equal(frame.contentWindow.messages.at(-1).data.step, "welcome");
-assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
-assert.ok(script().querySelectorAll("button").every(b => b.getAttribute("aria-pressed") === "false"));
+assert.equal(frame.contentWindow.messages.at(-1).data.example, "CHI");
 
 for (let i=1; i<TOUR_STEPS.length; i++) {
   click(i === 1 ? "Start tour" : "Next");
   assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[i].title, ...TOUR_STEPS[i].text]);
+  assert.equal(frame.className.includes("intro-preview-locked"), i === 1);
   if (TOUR_STEPS[i].preview) assert.equal(frame.contentWindow.messages.at(-1).data.step, TOUR_STEPS[i].preview);
 }
 click("Back"); assert.equal(frame.contentWindow.messages.at(-1).data.step, "stadium-list");
@@ -273,3 +291,59 @@ assert.equal(selectTourTeam(oldStandings, "CHI"), false);
 assert.equal(selectTourTeam(newStandings, "CHI"), true);
 assert.deepEqual(choices, [["new", "CHI"]]);
 console.log("Playoff tour selects the team only in the current standings dialog.");
+
+// Actual season files: all three standings-based opponents and future recurrences.
+const { pairings, rotationHistory, laterPairings, seasonBody, openRotation } = await import("../js/rotation.js");
+const seasons = [2026,2027,2028,2029,2030].map(y => JSON.parse(readFileSync(new URL(`../data/seasons/${y}.json`, import.meta.url))));
+const p = pairings(league, seasons[0]);
+assert.equal(p.conference_rotation.length, 4);
+assert.equal(p.interconference_rotation.length, 4);
+assert.equal(p.conference_standings.length, 8);
+assert.equal(p.interconference_17th.length, 4);
+for (const d of league.divisions) {
+  assert.equal(p.conference_standings.filter(r => r.x.id === d.id).length, 1);
+  assert.equal(p.conference_standings.filter(r => r.y.id === d.id).length, 1);
+  assert.equal(p.interconference_17th.filter(r => r.x.id === d.id || r.y.id === d.id).length, 1);
+}
+const history = rotationHistory(league, seasons);
+const later = (kind,a,b) => laterPairings(history,kind,league.divisionById.get(a),league.divisionById.get(b),2026);
+assert.deepEqual(later("conference_rotation","NFC-N","NFC-S").map(r=>r.year), [2029]);
+assert.deepEqual(later("interconference_rotation","NFC-N","AFC-E").map(r=>r.year), [2030]);
+assert.deepEqual(later("conference_standings","NFC-N","NFC-E").map(r=>[r.year,r.host.id]), [[2027,"NFC-N"],[2029,"NFC-E"],[2030,"NFC-E"]]);
+assert.deepEqual(later("interconference_17th","NFC-N","AFC-S").map(r=>[r.year,r.host.id]), [[2030,"AFC-S"]]);
+const rotation = seasonBody(league,seasons[0],"NFC-N",history);
+assert.match(rotation.textContent, /6.*4.*4.*2.*1.*17/);
+assert.match(rotation.textContent, /Same-conference standings/);
+assert.match(rotation.textContent, /one home and one away/i);
+assert.match(rotation.textContent, /2029/);
+assert.match(rotation.textContent, /2030.*AFC South hosts/);
+console.log("All three standings-based opponents and real future division pairings passed.");
+
+// The real dialog loads the whole available history and preserves annual navigation.
+const entries = JSON.parse(readFileSync(new URL("../data/seasons/index.json", import.meta.url))).seasons;
+const allSeasons = entries.map(e => JSON.parse(readFileSync(new URL(`../data/seasons/${e.file}`, import.meta.url))));
+for (const season of allSeasons) {
+  const pairs = pairings(league, season);
+  assert.equal(pairs.conference_standings.length, 8, String(season.season));
+  assert.equal(pairs.interconference_17th.length, 4, String(season.season));
+  for (const d of league.divisions) {
+    assert.equal(pairs.conference_standings.filter(r => r.x.id === d.id).length, 1);
+    assert.equal(pairs.conference_standings.filter(r => r.y.id === d.id).length, 1);
+  }
+}
+await openRotation(league, 2026, "NFC-N");
+await wait();
+const rot = document.querySelector(".rot-dialog");
+assert.equal(rot.querySelector(".rot-year").textContent, "2026");
+assert.match(rot.querySelector(".rot-body").textContent, new RegExp("through " + entries.at(-1).season));
+assert.match(rot.querySelector(".rot-body").textContent, /2029.*2032/);
+rot.querySelectorAll(".rot-step")[1].click();
+await wait();
+assert.equal(rot.querySelector(".rot-year").textContent, "2027");
+assert.match(rot.querySelector(".rot-status").textContent, /Projected/);
+rot.querySelectorAll(".rot-step")[0].click();
+await wait();
+assert.equal(rot.querySelector(".rot-year").textContent, "2026");
+rot.close();
+assert.deepEqual([...storage], original);
+console.log("Actual Division Rotation dialog, full available schedule horizon, year navigation, and storage isolation passed.");

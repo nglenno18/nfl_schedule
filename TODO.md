@@ -2,12 +2,18 @@
 
 ## Interactive introduction
 
-- [x] Implement interactive welcome pitch: tap the original LA, Mahomes/Arrowhead, and Soldier Field/Chicago phrases to select their actual stadium on the live preview map and display matching games. Preserve the verbatim script, 14 steps, copy link, and isolated demo state. Implementation verified by automated transcript, example selection/deselection, real stadium key, isolation, sharing, Game Day, network and asset tests. Branch: `tour/interactive-opening-map`; merge, deployment and live visual verification pending.
+- [x] Replace the opening's tappable text with three consecutive guided popouts: LA/SoFi, Mahomes/Arrowhead, and Chicago/Soldier Field. Use the exact script and a real stadium card in each, with Next/Back inside the popout and an automatically selected map pin. Prevent users from scrolling the underlying app during the tour; lock the preview during welcome and Google sign-in while keeping intended later modal interactions available. Keep app state isolated and preserve 14 main steps and the copy link. Verified exact narration across the three stops, actual collapsed/expanded stadium cards, forward/back navigation, locked welcome and sign-in frame, and isolation in the targeted automated tests; live/mobile visual verification pending.
+
+- [x] Implement interactive welcome pitch: tap the original LA, Mahomes/Arrowhead, and Soldier Field/Chicago phrases to select their actual stadium on the live preview map and display matching games. Preserve the verbatim script, 14 steps, copy link, and isolated demo state. Implementation verified by automated transcript, example selection/deselection, real stadium key, isolation, sharing, Game Day, network and asset tests. Merged in [PR #97](https://github.com/nglenno18/nfl_schedule/pull/97) and verified on the live site. Superseded by the guided popout design above.
 
 - [x] Implement the 14-step tour: restore the original opening pitch, consolidate Division Rotation and the Denver matchup/Game Plan callouts, retain the actual app views and copy link. Implementation verified by the transcript/navigation, isolation, sharing, Game Day, network, and asset-stamp tests against PR #95 and the latest schedule data on 2026-12-27. [PR #95](https://github.com/nglenno18/nfl_schedule/pull/95) records integration status; check the GitHub Pages deployment for live status.
 - [ ] Verify visual layout and scrolling on a physical mobile device, especially the longer opening popup.
 - [ ] Consider defaulting the Cheer Chart example to a genuinely competitive playoff goal when the illustrated team has clinched a berth. This is a suggested refinement, not approved implementation scope.
 - [ ] Add Rivalries jersey release countdowns and scheduled debut games to Division Rotation when the information is available; identified in the original tour brief as planned, not yet verified implemented.
+
+## Division Rotation
+
+- [x] Add all three prior-season same-place opponents to the real Division Rotation page, including the two same-conference standings opponents and the cross-conference 17th game. Explain the complete 17-game formula and show later years for each pairing from available schedule data, distinguishing home/away for standings games and projected seasons. Verified all indexed seasons 2023–2036, both same-conference home/away pairings per division, the 17th-game pairing, recurrence years and hosts, and actual dialog year navigation. Live visual verification pending.
 
 ## Development policy
 

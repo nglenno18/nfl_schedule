@@ -1,6 +1,9 @@
 // The tour's transcript is the author's original text. Every preview is the
 // ACTUAL app in an isolated frame, not a separately implemented imitation.
 import { copyText } from "./backup.js";
+import { loadLeague, loadFacts } from "./data.js";
+import { allStadiums, homeKey } from "./stadiums.js";
+import { factToggle } from "./facts.js";
 
 const el = (tag, cls, ...children) => {
   const n = document.createElement(tag);
@@ -15,11 +18,11 @@ const button = (label, action, cls) => {
   return b;
 };
 
-// Parts of the verbatim welcome pitch double as actual map controls.
-const WELCOME_EXAMPLES = [
-  { phrase: "play in LA", team: "LAC", label: "Explore SoFi Stadium on the map" },
-  { phrase: "Patrick Mahomes at Arrowhead", team: "KC", label: "Explore Arrowhead Stadium on the map" },
-  { phrase: "Soldier Field", team: "CHI", label: "Explore Soldier Field on the map" }
+// One guided stop per destination; the original narration is unmodified.
+const WELCOME_PANELS = [
+  { team: "LAC", start: 0, end: 3 },
+  { team: "KC", start: 3, end: 4 },
+  { team: "CHI", start: 4, end: 6 }
 ];
 
 // Approved narration; review-only wording changes live in the design document.
@@ -192,7 +195,7 @@ export function openIntroduction(trigger) {
   const dlg = el("dialog", "intro-dialog");
   dlg.setAttribute("aria-label", "Take the Tour");
   let step = 0, request = 0, ready = false, started = false, targetRect = null, docked = false;
-  let welcomeExample, exampleButtons = [];
+  let welcomePanel = 0, anchorRect = null;
   const count = el("span", "intro-counter");
   const title = el("strong", "intro-title", "Take the Tour");
   const progress = el("progress", "intro-progress");
@@ -215,8 +218,15 @@ export function openIntroduction(trigger) {
   const content = el("div", "intro-content", preview);
   const close = button("×", () => dlg.close(), "intro-close");
   close.setAttribute("aria-label", "Close introduction");
-  const back = button("Back", () => show(step - 1), "intro-secondary");
-  const next = button("Next", () => step === TOUR_STEPS.length - 1 ? dlg.close() : show(step + 1), "intro-primary");
+  const back = button("Back", () => {
+    if (step === 0) show(0, welcomePanel - 1);
+    else show(step - 1, step === 1 ? WELCOME_PANELS.length - 1 : 0);
+  }, "intro-secondary");
+  const next = button("Next", () => {
+    if (step === 0 && welcomePanel < WELCOME_PANELS.length - 1) show(0, welcomePanel + 1);
+    else if (step === TOUR_STEPS.length - 1) dlg.close();
+    else show(step + 1);
+  }, "intro-primary");
 
   const copiedStatus = el("p", "intro-copy-status");
   copiedStatus.setAttribute("role", "status");
@@ -246,15 +256,16 @@ export function openIntroduction(trigger) {
     if (ok) copy.focus({ preventScroll: true });
   }, "intro-copy");
   copy.setAttribute("aria-label", "Copy introduction link");
-  const popup = el("div", "intro-popup", script, frameStatus,
+  const stopCount = el("span", "intro-stop-count");
+  const popup = el("div", "intro-popup", stopCount, script, frameStatus,
     el("div", "intro-footer", button("Exit tour", () => dlg.close(), "intro-skip"), el("div", "intro-nav", back, next)));
   popup.setAttribute("role", "region");
   popup.setAttribute("aria-label", "Tour instructions");
   content.append(popup);
   dlg.append(el("header", "intro-header", el("div", "intro-header-title", title, count),
     el("div", "intro-header-actions", copy, close)), progress, feedback, content);
-  // Overlay is only decorative and remains pointer-transparent. The real
-  // highlighted controls can be clicked, scrolled and keyboard operated.
+  // Spotlight is decorative; the preview is intentionally read-only during
+  // the opening and sign-in, but other steps keep their guided controls.
   function layout() {
     content.classList.toggle("docked", docked);
     const { width: w, height: h } = preview.getBoundingClientRect();
@@ -270,7 +281,8 @@ export function openIntroduction(trigger) {
     }
     // Keep a docking decision for this step: shrinking the frame must not
     // repeatedly switch between docked and floating layouts.
-    const placement = placeCallout({width:w,height:h}, rect, {width:popup.offsetWidth,height:popup.offsetHeight});
+    const placement = placeCallout({width:w,height:h}, rectInView(anchorRect, w, h) ?? rect, {width:popup.offsetWidth,height:popup.offsetHeight});
+    const newlyDocked = !docked && placement.dock;
     if (placement.dock) docked = true;
     content.classList.toggle("docked", docked);
     if (!docked) {
@@ -280,6 +292,8 @@ export function openIntroduction(trigger) {
       popup.style.left = "";
       popup.style.top = "";
     }
+    // Expanding real stadium details can shrink a previously floating view.
+    if (newlyDocked && ready && targetRect) recenter();
   }
   const recenter = () => frame.contentWindow?.postMessage({ type: "stadium-tour-recenter", request }, location.origin);
   const onResize = () => { docked = false; layout(); if (ready) recenter(); };
@@ -288,27 +302,24 @@ export function openIntroduction(trigger) {
   observer?.observe(preview);
   observer?.observe(popup);
 
-  function welcomeParagraph(text) {
-    const example = WELCOME_EXAMPLES.find(e => text.includes(e.phrase));
-    if (!example) return el("p", null, text);
-    const offset = text.indexOf(example.phrase);
-    const b = button(example.phrase, () => {
-      if (step !== 0) return;
-      welcomeExample = welcomeExample === example.team ? undefined : example.team;
-      request++;
-      for (const entry of exampleButtons) entry.button.setAttribute("aria-pressed", String(entry.team === welcomeExample));
-      sendStep();
-    }, "intro-example");
-    b.setAttribute("title", example.label);
-    b.setAttribute("aria-pressed", "false");
-    exampleButtons.push({button:b, team:example.team});
-    return el("p", null, text.slice(0, offset), b, text.slice(offset + example.phrase.length));
+  // Reuse the same stadium facts component as the app, with its native
+  // expandable details and no storage key. Late responses cannot affect a new stop.
+  async function renderWelcomeCard(slot, team, token) {
+    try {
+      const [league, facts] = await Promise.all([loadLeague(), loadFacts()]);
+      if (!dlg.open || token !== request) return;
+      const row = allStadiums(league).get(homeKey(league, team));
+      const card = row && factToggle(league, facts, row, { title: true });
+      slot.replaceChildren(card ?? el("p", "muted", "Stadium facts are not available."));
+    } catch {
+      if (dlg.open && token === request) slot.textContent = "Stadium facts could not load.";
+    }
   }
   function sendStep() {
     const command = TOUR_STEPS[step].preview;
     if (!command || !ready) return;
     frameStatus.textContent = "Opening the actual app…";
-    frame.contentWindow.postMessage({ type: "stadium-tour-step", step: command, request, ...(command === "welcome" && welcomeExample ? {example:welcomeExample} : {}) }, location.origin);
+    frame.contentWindow.postMessage({ type: "stadium-tour-step", step: command, request, ...(command === "welcome" ? {example:WELCOME_PANELS[welcomePanel].team} : {}) }, location.origin);
   }
   function receive(e) {
     if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
@@ -316,12 +327,13 @@ export function openIntroduction(trigger) {
     if (e.data?.request !== request) return;
     if (e.data.type === "stadium-tour-result") {
       frameStatus.textContent = e.data.message || "Tour changes are not saved.";
-      if (typeof e.data.text === "string" && e.data.text.length < 1000) {
+      if (step !== 0 && typeof e.data.text === "string" && e.data.text.length < 1000) {
         script.replaceChildren(el("h2", null, TOUR_STEPS[step].title), el("p", null, e.data.text));
       }
     }
     if (e.data.type === "stadium-tour-result" || e.data.type === "stadium-tour-target") {
       targetRect = e.data.rect ?? null;
+      anchorRect = e.data.anchorRect ?? null;
       // The initial loading dock may become a floating callout once the
       // frame supplies a real target. Later scroll events keep docking stable.
       if (e.data.type === "stadium-tour-result") docked = false;
@@ -331,20 +343,32 @@ export function openIntroduction(trigger) {
   }
   window.addEventListener("message", receive);
 
-  function show(index) {
+  function show(index, panel = 0) {
     step = Math.max(0, Math.min(index, TOUR_STEPS.length - 1));
     request++;
     const item = TOUR_STEPS[step];
     count.textContent = `${step + 1} of ${TOUR_STEPS.length}`;
     progress.max = TOUR_STEPS.length; progress.value = step + 1;
-    back.disabled = step === 0;
-    next.textContent = step === TOUR_STEPS.length - 1 ? "Start exploring" : step === 0 ? "Start tour" : "Next";
-    welcomeExample = undefined;
-    exampleButtons = [];
-    script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => step === 0 ? welcomeParagraph(text) : el("p", null, text)));
+    welcomePanel = Math.max(0, Math.min(panel, WELCOME_PANELS.length - 1));
+    back.disabled = step === 0 && welcomePanel === 0;
+    next.textContent = step === TOUR_STEPS.length - 1 ? "Start exploring"
+      : step === 0 ? welcomePanel === WELCOME_PANELS.length - 1 ? "Start tour" : "Next ›" : "Next";
+    stopCount.hidden = step !== 0;
+    stopCount.textContent = `Stadium ${welcomePanel + 1} of ${WELCOME_PANELS.length}`;
+    const locked = step === 0 || item.preview === "signin";
+    frame.classList.toggle("intro-preview-locked", locked);
+    frame.setAttribute("tabindex", locked ? "-1" : "0");
     popup.classList.toggle("intro-welcome", step === 0);
+    if (step === 0) {
+      const { team, start, end } = WELCOME_PANELS[welcomePanel];
+      const slot = el("div", "intro-stadium-card", el("p", "muted", "Loading stadium facts…"));
+      script.replaceChildren(el("h2", null, item.title), ...item.text.slice(start,end).map(text => el("p", null, text)), slot);
+      renderWelcomeCard(slot, team, request);
+    } else {
+      script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => el("p", null, text)));
+    }
     script.scrollTop = 0;
-    targetRect = null;
+    targetRect = anchorRect = null;
     docked = true;
     layout();
     if (item.preview) {
