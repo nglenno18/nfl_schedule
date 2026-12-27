@@ -3,6 +3,8 @@
 //
 // Stored as { "<stadium key>": ["2024-09-15", ...] }, dates sorted.
 
+import { localStorage } from "./storage.js";
+
 import { sharedView } from "./shared.js";
 
 const KEY = "nfl-schedule:visits";
