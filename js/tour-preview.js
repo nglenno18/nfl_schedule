@@ -72,6 +72,7 @@ function visibleRect(node) {
 
 export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   if (!tourPreview) return;
+  document.documentElement.classList.add("tour-page-locked");
   const den = homeKey(league, "DEN");
   const years = seasonIndex.filter(e => e.season >= currentYear).map(e => e.season);
   const range = years.length ? years : [currentYear];
@@ -102,10 +103,11 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       raf = 0;
       if (!tracking || tracking.token !== active) return;
       const rect = visibleRect(tracking.resolve?.());
-      const stamp = JSON.stringify(rect);
+      const anchorRect = visibleRect(tracking.anchor?.());
+      const stamp = JSON.stringify([rect, anchorRect]);
       if (stamp !== lastRect) {
         lastRect = stamp;
-        reply("stadium-tour-target", { request: tracking.request, rect });
+        reply("stadium-tour-target", { request: tracking.request, rect, anchorRect });
       }
     });
   }
@@ -139,6 +141,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
 
   async function navigate(step, token, example) {
     close();
+    document.documentElement.classList.toggle("tour-welcome", step === "welcome");
     if (["welcome", "signin", "standings"].includes(step)) {
       if (step === "welcome") {
         sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
@@ -150,8 +153,8 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
         const pin = selected.key && [...document.querySelectorAll(".st-map .pin")].find(n => n.getAttribute("data-key") === selected.key);
         pin?.classList.add("tour-example-pin");
         const message = pin ? `Showing ${selected.stadium} on the map. Tour changes are not saved.` :
-          "Tap an underlined destination to try the map. Tour changes are not saved.";
-        return by(".st-map", {message});
+          "Tour changes are not saved.";
+        return by(".st-map", {message, anchor: () => $(".st-map .tour-example-pin")});
       }
       if (step === "signin") return by("#account .acct-signin");
       return target(() => activeDialog(".pl-dialog")?.querySelector(".pl-grid") ?? $("#playoffs-open"));
@@ -245,10 +248,11 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
         const result = await navigate(step, token, example);
         if (token !== active) return;
         center(result);
-        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo };
+        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, anchor: result?.anchor };
         const rect = visibleRect(result?.resolve?.());
-        lastRect = JSON.stringify(rect);
-        reply("stadium-tour-result", { request, rect, message: result?.message, text: result?.text });
+        const anchorRect = visibleRect(result?.anchor?.());
+        lastRect = JSON.stringify([rect, anchorRect]);
+        reply("stadium-tour-result", { request, rect, anchorRect, message: result?.message, text: result?.text });
         scheduleRect();
       } catch {
         if (token === active) reply("stadium-tour-result", { request, rect: null, message: "This view couldn't open automatically. You can still explore the actual app." });
