@@ -7,6 +7,10 @@
     {
       "name": "nflverse open NFL schedule data",
       "url": "https://github.com/nflverse/nfldata"
+    },
+    {
+      "name": "ESPN NFL broadcast listings",
+      "url": "https://www.espn.com/nfl/schedule"
     }
   ],
   "weeks": 18,
@@ -225,7 +229,8 @@
         "home": 24,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-KC-LAC",
@@ -248,7 +253,8 @@
         "home": 27,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "YouTube"
     },
     {
       "id": "2025-REG-ARI-NO",
@@ -264,7 +270,8 @@
         "home": 13,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CAR-JAX",
@@ -280,7 +287,8 @@
         "home": 26,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CIN-CLE",
@@ -296,7 +304,8 @@
         "home": 16,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LV-NE",
@@ -312,7 +321,8 @@
         "home": 13,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-MIA-IND",
@@ -328,7 +338,8 @@
         "home": 33,
         "away": 8,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NYG-WAS",
@@ -344,7 +355,8 @@
         "home": 21,
         "away": 6,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-PIT-NYJ",
@@ -360,7 +372,8 @@
         "home": 32,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-TB-ATL",
@@ -376,7 +389,8 @@
         "home": 20,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-SF-SEA",
@@ -392,7 +406,8 @@
         "home": 13,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-HOU-LAR",
@@ -408,7 +423,8 @@
         "home": 14,
         "away": 9,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-TEN-DEN",
@@ -424,7 +440,8 @@
         "home": 20,
         "away": 12,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DET-GB",
@@ -440,7 +457,8 @@
         "home": 27,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-BAL-BUF",
@@ -456,7 +474,8 @@
         "home": 41,
         "away": 40,
         "overtime": false
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-MIN-CHI",
@@ -472,7 +491,8 @@
         "home": 24,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-WAS-GB",
@@ -488,7 +508,8 @@
         "home": 27,
         "away": 18,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-LAR-TEN",
@@ -504,7 +525,8 @@
         "home": 19,
         "away": 33,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NYG-DAL",
@@ -520,7 +542,8 @@
         "home": 40,
         "away": 37,
         "overtime": true
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-SF-NO",
@@ -536,7 +559,8 @@
         "home": 21,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-BUF-NYJ",
@@ -552,7 +576,8 @@
         "home": 10,
         "away": 30,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CHI-DET",
@@ -568,7 +593,8 @@
         "home": 52,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CLE-BAL",
@@ -584,7 +610,8 @@
         "home": 41,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-JAX-CIN",
@@ -600,7 +627,8 @@
         "home": 31,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NE-MIA",
@@ -616,7 +644,8 @@
         "home": 27,
         "away": 33,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-SEA-PIT",
@@ -632,7 +661,8 @@
         "home": 17,
         "away": 31,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CAR-ARI",
@@ -648,7 +678,8 @@
         "home": 27,
         "away": 22,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-PHI-KC",
@@ -664,7 +695,8 @@
         "home": 17,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DEN-IND",
@@ -680,7 +712,8 @@
         "home": 29,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ATL-MIN",
@@ -696,7 +729,8 @@
         "home": 6,
         "away": 22,
         "overtime": false
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-TB-HOU",
@@ -712,7 +746,8 @@
         "home": 19,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-LAC-LV",
@@ -728,7 +763,8 @@
         "home": 9,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-MIA-BUF",
@@ -744,7 +780,8 @@
         "home": 31,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-CIN-MIN",
@@ -760,7 +797,8 @@
         "home": 48,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-IND-TEN",
@@ -776,7 +814,8 @@
         "home": 20,
         "away": 41,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ATL-CAR",
@@ -792,7 +831,8 @@
         "home": 30,
         "away": 0,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-GB-CLE",
@@ -808,7 +848,8 @@
         "home": 13,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-HOU-JAX",
@@ -824,7 +865,8 @@
         "home": 17,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAR-PHI",
@@ -840,7 +882,8 @@
         "home": 33,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LV-WAS",
@@ -856,7 +899,8 @@
         "home": 41,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYJ-TB",
@@ -872,7 +916,8 @@
         "home": 29,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-PIT-NE",
@@ -888,7 +933,8 @@
         "home": 14,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DEN-LAC",
@@ -904,7 +950,8 @@
         "home": 23,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NO-SEA",
@@ -920,7 +967,8 @@
         "home": 44,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ARI-SF",
@@ -936,7 +984,8 @@
         "home": 16,
         "away": 15,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DAL-CHI",
@@ -952,7 +1001,8 @@
         "home": 31,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-KC-NYG",
@@ -968,7 +1018,8 @@
         "home": 9,
         "away": 22,
         "overtime": false
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-DET-BAL",
@@ -984,7 +1035,8 @@
         "home": 30,
         "away": 38,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-SEA-ARI",
@@ -1000,7 +1052,8 @@
         "home": 20,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-TEN-HOU",
@@ -1016,7 +1069,8 @@
         "home": 26,
         "away": 0,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CAR-NE",
@@ -1032,7 +1086,8 @@
         "home": 42,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CLE-DET",
@@ -1048,7 +1103,8 @@
         "home": 34,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LAC-NYG",
@@ -1064,7 +1120,8 @@
         "home": 21,
         "away": 18,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NO-BUF",
@@ -1080,7 +1137,8 @@
         "home": 31,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-PHI-TB",
@@ -1096,7 +1154,8 @@
         "home": 25,
         "away": 31,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-WAS-ATL",
@@ -1112,7 +1171,8 @@
         "home": 34,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-IND-LAR",
@@ -1128,7 +1188,8 @@
         "home": 27,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-JAX-SF",
@@ -1144,7 +1205,8 @@
         "home": 21,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CHI-LV",
@@ -1160,7 +1222,8 @@
         "home": 24,
         "away": 25,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-MIN-PIT",
@@ -1183,7 +1246,8 @@
         "home": 24,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "NFL Network / NFL+"
     },
     {
       "id": "2025-REG-BAL-KC",
@@ -1199,7 +1263,8 @@
         "home": 37,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-GB-DAL",
@@ -1215,7 +1280,8 @@
         "home": 40,
         "away": 40,
         "overtime": true
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-CIN-DEN",
@@ -1231,7 +1297,8 @@
         "home": 28,
         "away": 3,
         "overtime": false
-      }
+      },
+      "network": "ABC"
     },
     {
       "id": "2025-REG-NYJ-MIA",
@@ -1247,7 +1314,8 @@
         "home": 27,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-SF-LAR",
@@ -1263,7 +1331,8 @@
         "home": 23,
         "away": 26,
         "overtime": true
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-NYG-NO",
@@ -1279,7 +1348,8 @@
         "home": 26,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DAL-NYJ",
@@ -1295,7 +1365,8 @@
         "home": 22,
         "away": 37,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DEN-PHI",
@@ -1311,7 +1382,8 @@
         "home": 17,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-HOU-BAL",
@@ -1327,7 +1399,8 @@
         "home": 10,
         "away": 44,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LV-IND",
@@ -1343,7 +1416,8 @@
         "home": 40,
         "away": 6,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-MIA-CAR",
@@ -1359,7 +1433,8 @@
         "home": 27,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-TB-SEA",
@@ -1375,7 +1450,8 @@
         "home": 35,
         "away": 38,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-TEN-ARI",
@@ -1391,7 +1467,8 @@
         "home": 21,
         "away": 22,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-WAS-LAC",
@@ -1407,7 +1484,8 @@
         "home": 10,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-MIN-CLE",
@@ -1430,7 +1508,8 @@
         "home": 17,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "NFL Network / NFL+"
     },
     {
       "id": "2025-REG-DET-CIN",
@@ -1446,7 +1525,8 @@
         "home": 24,
         "away": 37,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NE-BUF",
@@ -1462,7 +1542,8 @@
         "home": 20,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-KC-JAX",
@@ -1478,7 +1559,8 @@
         "home": 31,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-PHI-NYG",
@@ -1494,7 +1576,8 @@
         "home": 34,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-NE-NO",
@@ -1510,7 +1593,8 @@
         "home": 19,
         "away": 25,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ARI-IND",
@@ -1526,7 +1610,8 @@
         "home": 31,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CLE-PIT",
@@ -1542,7 +1627,8 @@
         "home": 23,
         "away": 9,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DAL-CAR",
@@ -1558,7 +1644,8 @@
         "home": 30,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LAC-MIA",
@@ -1574,7 +1661,8 @@
         "home": 27,
         "away": 29,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAR-BAL",
@@ -1590,7 +1678,8 @@
         "home": 3,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-SEA-JAX",
@@ -1606,7 +1695,8 @@
         "home": 12,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-TEN-LV",
@@ -1622,7 +1712,8 @@
         "home": 20,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DEN-NYJ",
@@ -1645,7 +1736,8 @@
         "home": 11,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "NFL Network / NFL+"
     },
     {
       "id": "2025-REG-CIN-GB",
@@ -1661,7 +1753,8 @@
         "home": 27,
         "away": 18,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-SF-TB",
@@ -1677,7 +1770,8 @@
         "home": 30,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DET-KC",
@@ -1693,7 +1787,8 @@
         "home": 30,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-BUF-ATL",
@@ -1709,7 +1804,8 @@
         "home": 24,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-CHI-WAS",
@@ -1725,7 +1821,8 @@
         "home": 24,
         "away": 25,
         "overtime": false
-      }
+      },
+      "network": "ABC"
     },
     {
       "id": "2025-REG-PIT-CIN",
@@ -1741,7 +1838,8 @@
         "home": 33,
         "away": 31,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-LV-KC",
@@ -1757,7 +1855,8 @@
         "home": 31,
         "away": 0,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NE-TEN",
@@ -1773,7 +1872,8 @@
         "home": 13,
         "away": 31,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NO-CHI",
@@ -1789,7 +1889,8 @@
         "home": 26,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-PHI-MIN",
@@ -1805,7 +1906,8 @@
         "home": 22,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CAR-NYJ",
@@ -1821,7 +1923,8 @@
         "home": 6,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-MIA-CLE",
@@ -1837,7 +1940,8 @@
         "home": 31,
         "away": 6,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-IND-LAC",
@@ -1853,7 +1957,8 @@
         "home": 24,
         "away": 38,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-GB-ARI",
@@ -1869,7 +1974,8 @@
         "home": 23,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYG-DEN",
@@ -1885,7 +1991,8 @@
         "home": 33,
         "away": 32,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAR-JAX",
@@ -1908,7 +2015,8 @@
         "home": 7,
         "away": 35,
         "overtime": false
-      }
+      },
+      "network": "NFL Network / NFL+"
     },
     {
       "id": "2025-REG-WAS-DAL",
@@ -1924,7 +2032,8 @@
         "home": 44,
         "away": 22,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-ATL-SF",
@@ -1940,7 +2049,8 @@
         "home": 20,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-TB-DET",
@@ -1956,7 +2066,8 @@
         "home": 24,
         "away": 9,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-HOU-SEA",
@@ -1972,7 +2083,8 @@
         "home": 27,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-MIN-LAC",
@@ -1988,7 +2100,8 @@
         "home": 37,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-SF-HOU",
@@ -2004,7 +2117,8 @@
         "home": 26,
         "away": 15,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-BUF-CAR",
@@ -2020,7 +2134,8 @@
         "home": 9,
         "away": 40,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CHI-BAL",
@@ -2036,7 +2151,8 @@
         "home": 30,
         "away": 16,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CLE-NE",
@@ -2052,7 +2168,8 @@
         "home": 32,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-MIA-ATL",
@@ -2068,7 +2185,8 @@
         "home": 10,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NYG-PHI",
@@ -2084,7 +2202,8 @@
         "home": 38,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYJ-CIN",
@@ -2100,7 +2219,8 @@
         "home": 38,
         "away": 39,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DAL-DEN",
@@ -2116,7 +2236,8 @@
         "home": 44,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-TB-NO",
@@ -2132,7 +2253,8 @@
         "home": 3,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-TEN-IND",
@@ -2148,7 +2270,8 @@
         "home": 38,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-GB-PIT",
@@ -2164,7 +2287,8 @@
         "home": 25,
         "away": 35,
         "overtime": false
-      }
+      },
+      "network": "NBC"
     },
     {
       "id": "2025-REG-WAS-KC",
@@ -2180,7 +2304,8 @@
         "home": 28,
         "away": 7,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-BAL-MIA",
@@ -2196,7 +2321,8 @@
         "home": 6,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-CAR-GB",
@@ -2212,7 +2338,8 @@
         "home": 13,
         "away": 16,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DEN-HOU",
@@ -2228,7 +2355,8 @@
         "home": 15,
         "away": 18,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LAC-TEN",
@@ -2244,7 +2372,8 @@
         "home": 20,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ATL-NE",
@@ -2260,7 +2389,8 @@
         "home": 24,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CHI-CIN",
@@ -2276,7 +2406,8 @@
         "home": 42,
         "away": 47,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-IND-PIT",
@@ -2292,7 +2423,8 @@
         "home": 27,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-MIN-DET",
@@ -2308,7 +2440,8 @@
         "home": 24,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-SF-NYG",
@@ -2324,7 +2457,8 @@
         "home": 24,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-JAX-LV",
@@ -2340,7 +2474,8 @@
         "home": 29,
         "away": 30,
         "overtime": true
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NO-LAR",
@@ -2356,7 +2491,8 @@
         "home": 34,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-KC-BUF",
@@ -2372,7 +2508,8 @@
         "home": 28,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-SEA-WAS",
@@ -2388,7 +2525,8 @@
         "home": 14,
         "away": 38,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-ARI-DAL",
@@ -2404,7 +2542,8 @@
         "home": 17,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-LV-DEN",
@@ -2420,7 +2559,8 @@
         "home": 10,
         "away": 7,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-BAL-MIN",
@@ -2436,7 +2576,8 @@
         "home": 19,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-JAX-HOU",
@@ -2452,7 +2593,8 @@
         "home": 36,
         "away": 29,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NYG-CHI",
@@ -2468,7 +2610,8 @@
         "home": 24,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-BUF-MIA",
@@ -2484,7 +2627,8 @@
         "home": 30,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CLE-NYJ",
@@ -2500,7 +2644,8 @@
         "home": 27,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NE-TB",
@@ -2516,7 +2661,8 @@
         "home": 23,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NO-CAR",
@@ -2532,7 +2678,8 @@
         "home": 7,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-ARI-SEA",
@@ -2548,7 +2695,8 @@
         "home": 44,
         "away": 22,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAR-SF",
@@ -2564,7 +2712,8 @@
         "home": 26,
         "away": 42,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-ATL-IND",
@@ -2587,7 +2736,8 @@
         "home": 31,
         "away": 25,
         "overtime": true
-      }
+      },
+      "network": "NFL Network / NFL+"
     },
     {
       "id": "2025-REG-DET-WAS",
@@ -2603,7 +2753,8 @@
         "home": 22,
         "away": 44,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-PIT-LAC",
@@ -2619,7 +2770,8 @@
         "home": 25,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-PHI-GB",
@@ -2635,7 +2787,8 @@
         "home": 7,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-NYJ-NE",
@@ -2651,7 +2804,8 @@
         "home": 27,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-CHI-MIN",
@@ -2667,7 +2821,8 @@
         "home": 17,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-HOU-TEN",
@@ -2683,7 +2838,8 @@
         "home": 13,
         "away": 16,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CAR-ATL",
@@ -2699,7 +2855,8 @@
         "home": 27,
         "away": 30,
         "overtime": true
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CIN-PIT",
@@ -2715,7 +2872,8 @@
         "home": 34,
         "away": 12,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-GB-NYG",
@@ -2731,7 +2889,8 @@
         "home": 20,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LAC-JAX",
@@ -2747,7 +2906,8 @@
         "home": 35,
         "away": 6,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-TB-BUF",
@@ -2763,7 +2923,8 @@
         "home": 44,
         "away": 32,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-SEA-LAR",
@@ -2779,7 +2940,8 @@
         "home": 21,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-SF-ARI",
@@ -2795,7 +2957,8 @@
         "home": 22,
         "away": 41,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-KC-DEN",
@@ -2811,7 +2974,8 @@
         "home": 22,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-WAS-MIA",
@@ -2834,7 +2998,8 @@
         "home": 16,
         "away": 13,
         "overtime": true
-      }
+      },
+      "network": "NFL Network / NFL+"
     },
     {
       "id": "2025-REG-BAL-CLE",
@@ -2850,7 +3015,8 @@
         "home": 16,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DET-PHI",
@@ -2866,7 +3032,8 @@
         "home": 16,
         "away": 9,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-DAL-LV",
@@ -2882,7 +3049,8 @@
         "home": 16,
         "away": 33,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-BUF-HOU",
@@ -2898,7 +3066,8 @@
         "home": 23,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-IND-KC",
@@ -2914,7 +3083,8 @@
         "home": 23,
         "away": 20,
         "overtime": true
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-MIN-GB",
@@ -2930,7 +3100,8 @@
         "home": 23,
         "away": 6,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-PIT-CHI",
@@ -2946,7 +3117,8 @@
         "home": 31,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-SEA-TEN",
@@ -2962,7 +3134,8 @@
         "home": 24,
         "away": 30,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NE-CIN",
@@ -2978,7 +3151,8 @@
         "home": 20,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NYG-DET",
@@ -2994,7 +3168,8 @@
         "home": 34,
         "away": 27,
         "overtime": true
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYJ-BAL",
@@ -3010,7 +3185,8 @@
         "home": 23,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CLE-LV",
@@ -3026,7 +3202,8 @@
         "home": 10,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-JAX-ARI",
@@ -3042,7 +3219,8 @@
         "home": 24,
         "away": 27,
         "overtime": true
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ATL-NO",
@@ -3058,7 +3236,8 @@
         "home": 10,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-PHI-DAL",
@@ -3074,7 +3253,8 @@
         "home": 24,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-TB-LAR",
@@ -3090,7 +3270,8 @@
         "home": 34,
         "away": 7,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-CAR-SF",
@@ -3106,7 +3287,8 @@
         "home": 20,
         "away": 9,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-GB-DET",
@@ -3122,7 +3304,8 @@
         "home": 24,
         "away": 31,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-KC-DAL",
@@ -3138,7 +3321,8 @@
         "home": 31,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "CBS / Paramount+"
     },
     {
       "id": "2025-REG-CIN-BAL",
@@ -3154,7 +3338,8 @@
         "home": 14,
         "away": 32,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-CHI-PHI",
@@ -3170,7 +3355,8 @@
         "home": 15,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-JAX-TEN",
@@ -3186,7 +3372,8 @@
         "home": 3,
         "away": 25,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ARI-TB",
@@ -3202,7 +3389,8 @@
         "home": 20,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-ATL-NYJ",
@@ -3218,7 +3406,8 @@
         "home": 27,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-HOU-IND",
@@ -3234,7 +3423,8 @@
         "home": 16,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAR-CAR",
@@ -3250,7 +3440,8 @@
         "home": 31,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NO-MIA",
@@ -3266,7 +3457,8 @@
         "home": 21,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-SF-CLE",
@@ -3282,7 +3474,8 @@
         "home": 8,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-MIN-SEA",
@@ -3298,7 +3491,8 @@
         "home": 26,
         "away": 0,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LV-LAC",
@@ -3314,7 +3508,8 @@
         "home": 31,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-BUF-PIT",
@@ -3330,7 +3525,8 @@
         "home": 7,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DEN-WAS",
@@ -3346,7 +3542,8 @@
         "home": 26,
         "away": 27,
         "overtime": true
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-NYG-NE",
@@ -3362,7 +3559,8 @@
         "home": 33,
         "away": 15,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-DAL-DET",
@@ -3378,7 +3576,8 @@
         "home": 44,
         "away": 30,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-WAS-MIN",
@@ -3394,7 +3593,8 @@
         "home": 31,
         "away": 0,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CIN-BUF",
@@ -3410,7 +3610,8 @@
         "home": 39,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-IND-JAX",
@@ -3426,7 +3627,8 @@
         "home": 36,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-MIA-NYJ",
@@ -3442,7 +3644,8 @@
         "home": 10,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NO-TB",
@@ -3458,7 +3661,8 @@
         "home": 20,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-PIT-BAL",
@@ -3474,7 +3678,8 @@
         "home": 22,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-SEA-ATL",
@@ -3490,7 +3695,8 @@
         "home": 9,
         "away": 37,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-TEN-CLE",
@@ -3506,7 +3712,8 @@
         "home": 29,
         "away": 31,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DEN-LV",
@@ -3522,7 +3729,8 @@
         "home": 17,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAR-ARI",
@@ -3538,7 +3746,8 @@
         "home": 17,
         "away": 45,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CHI-GB",
@@ -3554,7 +3763,8 @@
         "home": 28,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-HOU-KC",
@@ -3570,7 +3780,8 @@
         "home": 10,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-PHI-LAC",
@@ -3586,7 +3797,8 @@
         "home": 22,
         "away": 19,
         "overtime": true
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-ATL-TB",
@@ -3602,7 +3814,8 @@
         "home": 28,
         "away": 29,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-ARI-HOU",
@@ -3618,7 +3831,8 @@
         "home": 40,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CLE-CHI",
@@ -3634,7 +3848,8 @@
         "home": 31,
         "away": 3,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LAC-KC",
@@ -3650,7 +3865,8 @@
         "home": 13,
         "away": 16,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-BAL-CIN",
@@ -3666,7 +3882,8 @@
         "home": 0,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-BUF-NE",
@@ -3682,7 +3899,8 @@
         "home": 31,
         "away": 35,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LV-PHI",
@@ -3698,7 +3916,8 @@
         "home": 31,
         "away": 0,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYJ-JAX",
@@ -3714,7 +3933,8 @@
         "home": 48,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-WAS-NYG",
@@ -3730,7 +3950,8 @@
         "home": 21,
         "away": 29,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-DET-LAR",
@@ -3746,7 +3967,8 @@
         "home": 41,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-IND-SEA",
@@ -3762,7 +3984,8 @@
         "home": 18,
         "away": 16,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-TEN-SF",
@@ -3778,7 +4001,8 @@
         "home": 37,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-GB-DEN",
@@ -3794,7 +4018,8 @@
         "home": 34,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CAR-NO",
@@ -3810,7 +4035,8 @@
         "home": 20,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-MIN-DAL",
@@ -3826,7 +4052,8 @@
         "home": 26,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-MIA-PIT",
@@ -3842,7 +4069,8 @@
         "home": 28,
         "away": 15,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-LAR-SEA",
@@ -3858,7 +4086,8 @@
         "home": 38,
         "away": 37,
         "overtime": true
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-PHI-WAS",
@@ -3874,7 +4103,8 @@
         "home": 18,
         "away": 29,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-GB-CHI",
@@ -3890,7 +4120,8 @@
         "home": 22,
         "away": 16,
         "overtime": true
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-KC-TEN",
@@ -3906,7 +4137,8 @@
         "home": 26,
         "away": 9,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAC-DAL",
@@ -3922,7 +4154,8 @@
         "home": 17,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYJ-NO",
@@ -3938,7 +4171,8 @@
         "home": 29,
         "away": 6,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-BUF-CLE",
@@ -3954,7 +4188,8 @@
         "home": 20,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CIN-MIA",
@@ -3970,7 +4205,8 @@
         "home": 21,
         "away": 45,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-MIN-NYG",
@@ -3986,7 +4222,8 @@
         "home": 13,
         "away": 16,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-TB-CAR",
@@ -4002,7 +4239,8 @@
         "home": 23,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-ATL-ARI",
@@ -4018,7 +4256,8 @@
         "home": 19,
         "away": 26,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-JAX-DEN",
@@ -4034,7 +4273,8 @@
         "home": 20,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-LV-HOU",
@@ -4050,7 +4290,8 @@
         "home": 23,
         "away": 21,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-PIT-DET",
@@ -4066,7 +4307,8 @@
         "home": 24,
         "away": 29,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-NE-BAL",
@@ -4082,7 +4324,8 @@
         "home": 24,
         "away": 28,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-SF-IND",
@@ -4098,7 +4341,8 @@
         "home": 27,
         "away": 48,
         "overtime": false
-      }
+      },
+      "network": "ESPN / ABC"
     },
     {
       "id": "2025-REG-DAL-WAS",
@@ -4114,7 +4358,8 @@
         "home": 23,
         "away": 30,
         "overtime": false
-      }
+      },
+      "network": "Netflix"
     },
     {
       "id": "2025-REG-DET-MIN",
@@ -4130,7 +4375,8 @@
         "home": 23,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "Netflix"
     },
     {
       "id": "2025-REG-DEN-KC",
@@ -4146,7 +4392,8 @@
         "home": 13,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "Prime Video"
     },
     {
       "id": "2025-REG-HOU-LAC",
@@ -4162,7 +4409,8 @@
         "home": 16,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "NFL Network"
     },
     {
       "id": "2025-REG-BAL-GB",
@@ -4178,7 +4426,8 @@
         "home": 24,
         "away": 41,
         "overtime": false
-      }
+      },
+      "network": "Peacock"
     },
     {
       "id": "2025-REG-NO-TEN",
@@ -4194,7 +4443,8 @@
         "home": 26,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-ARI-CIN",
@@ -4210,7 +4460,8 @@
         "home": 37,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-JAX-IND",
@@ -4226,7 +4477,8 @@
         "home": 17,
         "away": 23,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NE-NYJ",
@@ -4242,7 +4494,8 @@
         "home": 10,
         "away": 42,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-PIT-CLE",
@@ -4258,7 +4511,8 @@
         "home": 13,
         "away": 6,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-SEA-CAR",
@@ -4274,7 +4528,8 @@
         "home": 10,
         "away": 27,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-TB-MIA",
@@ -4290,7 +4545,8 @@
         "home": 20,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYG-LV",
@@ -4306,7 +4562,8 @@
         "home": 10,
         "away": 34,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-PHI-BUF",
@@ -4322,7 +4579,8 @@
         "home": 12,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-CHI-SF",
@@ -4338,7 +4596,8 @@
         "home": 42,
         "away": 38,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     },
     {
       "id": "2025-REG-LAR-ATL",
@@ -4354,7 +4613,8 @@
         "home": 27,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "ESPN"
     },
     {
       "id": "2025-REG-CAR-TB",
@@ -4370,7 +4630,8 @@
         "home": 16,
         "away": 14,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-SEA-SF",
@@ -4386,7 +4647,8 @@
         "home": 3,
         "away": 13,
         "overtime": false
-      }
+      },
+      "network": "ABC / ESPN"
     },
     {
       "id": "2025-REG-GB-MIN",
@@ -4402,7 +4664,8 @@
         "home": 16,
         "away": 3,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-IND-HOU",
@@ -4418,7 +4681,8 @@
         "home": 38,
         "away": 30,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-CLE-CIN",
@@ -4434,7 +4698,8 @@
         "home": 18,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DAL-NYG",
@@ -4450,7 +4715,8 @@
         "home": 34,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NO-ATL",
@@ -4466,7 +4732,8 @@
         "home": 19,
         "away": 17,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-TEN-JAX",
@@ -4482,7 +4749,8 @@
         "home": 41,
         "away": 7,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-ARI-LAR",
@@ -4498,7 +4766,8 @@
         "home": 37,
         "away": 20,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-KC-LV",
@@ -4514,7 +4783,8 @@
         "home": 14,
         "away": 12,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-LAC-DEN",
@@ -4530,7 +4800,8 @@
         "home": 19,
         "away": 3,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-DET-CHI",
@@ -4546,7 +4817,8 @@
         "home": 16,
         "away": 19,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-MIA-NE",
@@ -4562,7 +4834,8 @@
         "home": 38,
         "away": 10,
         "overtime": false
-      }
+      },
+      "network": "FOX"
     },
     {
       "id": "2025-REG-NYJ-BUF",
@@ -4578,7 +4851,8 @@
         "home": 35,
         "away": 8,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-WAS-PHI",
@@ -4594,7 +4868,8 @@
         "home": 17,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "CBS"
     },
     {
       "id": "2025-REG-BAL-PIT",
@@ -4610,7 +4885,8 @@
         "home": 26,
         "away": 24,
         "overtime": false
-      }
+      },
+      "network": "NBC / Peacock"
     }
   ]
 }

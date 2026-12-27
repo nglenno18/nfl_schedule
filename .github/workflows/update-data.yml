@@ -62,11 +62,19 @@ jobs:
         # Projects ten years past the current one, so a new season appears each January.
         run: node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through $(( $(date -u +%Y) + 10 ))
 
+      - name: Refresh TV and streaming listings
+        # Daily or manual only; score-only rebuilds preserve unchanged networks.
+        if: steps.gate.outputs.run == 'yes' && (github.event_name != 'schedule' || github.event.schedule == '7 11 * * *')
+        run: node scripts/refresh-networks.js
+
       - name: Check the data
         if: steps.gate.outputs.run == 'yes'
         run: |
           node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --check
           node scripts/validate.js
+          node scripts/test-networks.cjs
+          node scripts/test-gameday.mjs
+          node scripts/test-network-ui.mjs
 
       - name: Commit if anything real changed
         if: steps.gate.outputs.run == 'yes'

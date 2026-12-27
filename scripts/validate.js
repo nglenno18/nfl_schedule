@@ -107,6 +107,7 @@ function checkSeason(file, isSample = false) {
     if (g.date != null && !isDate(g.date)) fail(where, "date must be YYYY-MM-DD");
     if (g.kickoff != null && !isKickoff(g.kickoff)) fail(where, "kickoff must be ISO 8601 with an offset");
     if (g.kickoff != null && g.date == null) fail(where, "kickoff is set but date is not");
+    if (g.network != null && (typeof g.network !== "string" || !g.network.trim())) fail(where, "network must be nonempty text");
     if (g.venue != null && !g.venue.name) fail(where, "venue needs a name");
     if (g.result != null && !(Number.isInteger(g.result.home) && Number.isInteger(g.result.away)))
       fail(where, "result needs home and away scores");
