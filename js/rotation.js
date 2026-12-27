@@ -13,10 +13,10 @@ function el(tag, cls, ...children) {
 }
 
 const KINDS = [
-  ["conference_rotation", "In conference · 4 games", "Play all four teams in one other division of your conference: two home and two away. Each division pairing repeats every 3 years."],
-  ["interconference_rotation", "Cross conference · 4 games", "Play all four teams in one division of the other conference: two home and two away. Each AFC–NFC pairing repeats every 4 years."],
-  ["conference_standings", "Same-conference standings · 2 games", "Play the team that finished in your same division position last season from each of the two remaining divisions in your conference. Your own division and the full four-team rotation above are excluded. You play one home and one away."],
-  ["interconference_17th", "Cross-conference standings · 17th game", "Play one team that finished in your same division position last season, from a designated division in the other conference that is not the full four-team rotation above. The home division is shown after ‘at’."],
+  ["conference_rotation", "In conference · 4 games", "Face all four teams in one other division in your conference. Two home, two away. Repeats every 3 years."],
+  ["interconference_rotation", "Cross conference · 4 games", "Face all four teams in a division of the other conference. Two home, two away. Repeats every 4 years."],
+  ["conference_standings", "Same-conference standings · 2 games", "Face the same-place team from each of the two remaining divisions in your conference, based on last season. One home and one away."],
+  ["interconference_17th", "Cross-conference standings · 17th game", "Face one team matching last season's division finish, from the opposite conference outside the four-team rotation."],
 ];
 
 const STATUS = { final: "Played", in_progress: "This season", projected: "Projected from the NFL scheduling formula" };
@@ -82,13 +82,11 @@ export function seasonBody(league, season, mine, history = null) {
     body.append(el("p", "muted", "No pairings for this season yet."));
     return body;
   }
-  body.append(el("div", "rot-formula",
-    el("b", null, "6 + 4 + 4 + 2 + 1 = 17 games"),
-    el("p", "muted", "Division rivals: 6 games every year, one home and one away against each of the three teams in your division. The other 11 games are determined by the rotations below. Three of those are based on your previous season’s final division position, not your current record.")));
+  body.append(el("p", "rot-rivals muted", el("b", null, "Division rivals · 6 games"), " — Home and away against each rival."));
   const lastYear = history?.years.at(-1);
   const futureNote = !history ? "Loading later pairing years…"
     : lastYear > season.season
-      ? `Later pairings in available schedules through ${lastYear}. Future seasons are projected; home divisions are shown for standings games.`
+      ? `Later pairings through ${lastYear} · Future seasons are projected.`
       : "No later season is available in the loaded schedule.";
   body.append(el("p", "rot-future-note muted", futureNote));
   for (const [kind, title, note] of KINDS) {
@@ -100,8 +98,18 @@ export function seasonBody(league, season, mine, history = null) {
         el("div", "pr-pair", chip(x), el("span", "pr-v", directed(kind) ? "at" : "and"), chip(y)));
       if (history && lastYear > season.season) {
         const later = laterPairings(history, kind, x, y, season.season);
-        const label = later.length ? later.map(r => r.host ? `${r.year} · ${r.host.name} hosts` : String(r.year)).join("  /  ") : "No later pairing in loaded seasons";
-        row.append(el("div", "pr-next muted", later.length ? el("b", null, "Next: ") : null, label));
+        if (!later.length) row.append(el("div", "pr-next muted", "No later pairing in loaded seasons"));
+        else if (directed(kind)) {
+          // Group years by host instead of repeating the same division name.
+          const hosts = new Map();
+          for (const { year, host } of later) {
+            const years = hosts.get(host.name) ?? [];
+            years.push(year);
+            hosts.set(host.name, years);
+          }
+          row.append(el("div", "pr-next muted", ...[...hosts].map(([name, years]) =>
+            el("div", null, el("b", null, `${name} hosts: `), years.join(", ")))));
+        } else row.append(el("div", "pr-next muted", el("b", null, "Next: "), later.map(r => r.year).join(", ")));
       }
       list.append(row);
     }

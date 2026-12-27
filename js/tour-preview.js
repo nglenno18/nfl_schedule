@@ -8,6 +8,7 @@ import { isInterested, toggleInterested } from "./interested.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
 import { sessionStorage, tourPreview } from "./storage.js";
 
+export const TOUR_BASE_TEAM = "SEA";
 export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "standings", "picture", "cheer", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -16,12 +17,12 @@ export function upcomingDenverGames(league, all) {
 }
 // Only the three authored examples may drive the welcome map from a message.
 export function welcomeExampleView(league, range, example) {
-  if (example != null && !["LAC", "KC", "CHI"].includes(example)) return null;
+  if (example != null && !["MIA", "KC", "CHI"].includes(example)) return null;
   const team = example && league.teamById.get(example);
   if (example != null && !team) return null;
   const key = team ? homeKey(league, example) : null;
   return { key, stadium: team?.stadium.name ?? null,
-    view: { years: range.slice(0,7), teams: new Set(["GB"]), at: new Set(key ? [key] : []), vs: new Set(), current: false }
+    view: { years: range.slice(0,7), teams: new Set([TOUR_BASE_TEAM]), at: new Set(key ? [key] : []), vs: new Set(), current: false }
   };
 }
 // Matchup years and the planned stadium replacement come from the real app.
@@ -84,8 +85,8 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   const gameData = () => demoGames ??= loadGames(seasonIndex.filter(e => e.season >= currentYear));
   const denverGames = all => upcomingDenverGames(league, all);
   const denverGame = all => denverGames(all).find(g => g.season === 2027) ?? denverGames(all)[0];
-  const conditionalGame = all => all.find(g => g.season === 2027 && g.away === "GB" && g.home?.division === "AFC-N") ??
-    all.find(g => g.away === "GB" && typeof g.home !== "string");
+  const conditionalGame = all => all.find(g => g.season === 2027 && g.away === TOUR_BASE_TEAM && g.matchup === "interconference_17th" && typeof g.home !== "string") ??
+    all.find(g => g.away === TOUR_BASE_TEAM && typeof g.home !== "string");
   const target = (resolve, extra = {}) => ({ resolve, ...extra });
   const center = (result) => {
     const node = result?.scrollTo?.() ?? result?.resolve?.();
@@ -160,7 +161,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       return target(() => activeDialog(".pl-dialog")?.querySelector(".pl-grid") ?? $("#playoffs-open"));
     }
     if (step === "rotation") {
-      await openRotation(league, currentYear, league.teamById.get("GB")?.division);
+      await openRotation(league, currentYear, league.teamById.get(TOUR_BASE_TEAM)?.division);
       return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
     }
     if (["picture", "cheer"].includes(step)) return openPlayoffs(step, token);

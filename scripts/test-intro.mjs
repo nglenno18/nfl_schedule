@@ -94,11 +94,11 @@ assert.equal(TOUR_STEPS.length, 14, "two redundant steps are consolidated");
 assert.deepEqual(TOUR_STEPS[0].text, [
   "Every stadium, every season.",
   "A visualization of the NFL Schedule, with a special focus on stadiums and locations.",
-  "Ever thought to yourself, “Wow, I would love to see my team play in LA”, but you never see that matchup on the schedule?",
+  "Ever thought to yourself, “Wow, I would love to see my team play in Miami”, but you never see that matchup on the schedule?",
   "“I want to see Patrick Mahomes at Arrowhead”, but the Chiefs aren't in your division?",
   "“We should go to Soldier Field before the Bears move to Indiana!”, but you're not sure when your team travels to Chicago?",
   "Well, now you know! With Stadium Season, every stadium is just a click away. Every potential matchup, every season, right at your fingertips. It's never too early to start a Game Plan!"
-], "restore the author's original pitch and examples verbatim");
+], "keep the original pitch verbatim except the approved Miami substitution");
 assert.equal(TOUR_STEPS.filter(s => s.preview.startsWith("rotation")).length, 1);
 assert.match(TOUR_STEPS.find(s => s.preview === "rotation").text.join(" "), /division matchups.*Swipe or click the arrows/i);
 assert.equal(TOUR_STEPS.filter(s => ["timeline", "game"].includes(s.preview)).length, 1);
@@ -158,7 +158,7 @@ assert.equal(spot.hidden, true, "missing or offscreen target clears spotlight");
 // Each original example is a guided popout with its real stadium card.
 const narration = [];
 const examples = [
-  ["LAC", "SoFi Stadium", 0, 3],
+  ["MIA", "Hard Rock Stadium", 0, 3],
   ["KC", "GEHA Field at Arrowhead Stadium", 3, 4],
   ["CHI", "Soldier Field", 4, 6],
 ];
@@ -244,16 +244,17 @@ console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket
 const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText, welcomeExampleView } = await import("../js/tour-preview.js");
 assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
 assert.equal(typeof upcomingDenverGames, "function");
-// Resolve real stadium keys from league data, including the shared LA venue.
+// Resolve real stadium keys from league data for all three opening destinations.
 const exampleYears = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
-for (const [id, stadium, key] of [["LAC", "SoFi Stadium", "LAC"], ["KC", "GEHA Field at Arrowhead Stadium", "KC"], ["CHI", "Soldier Field", "CHI"]]) {
+for (const [id, stadium, key] of [["MIA", "Hard Rock Stadium", "MIA"], ["KC", "GEHA Field at Arrowhead Stadium", "KC"], ["CHI", "Soldier Field", "CHI"]]) {
   const selected = welcomeExampleView(league, exampleYears, id);
   assert.deepEqual([...selected.view.at], [key], stadium);
   assert.equal(selected.stadium, stadium);
-  assert.deepEqual([...selected.view.teams], ["GB"], "keep the existing welcome team");
+  assert.deepEqual([...selected.view.teams], ["SEA"], "Seattle is the base team for all opening stops");
   assert.deepEqual(selected.view.years, exampleYears.slice(0, 7));
   assert.equal(selected.view.vs.size, 0);
 }
+assert.equal(welcomeExampleView(league, exampleYears, "LAC"), null, "old LA stop is no longer a demo destination");
 assert.equal(welcomeExampleView(league, exampleYears, "DEN"), null, "unlisted message cannot select an arbitrary example");
 assert.equal(welcomeExampleView(league, exampleYears).view.at.size, 0, "plain welcome keeps the map unfiltered");
 
@@ -312,16 +313,23 @@ assert.deepEqual(later("interconference_rotation","NFC-N","AFC-E").map(r=>r.year
 assert.deepEqual(later("conference_standings","NFC-N","NFC-E").map(r=>[r.year,r.host.id]), [[2027,"NFC-N"],[2029,"NFC-E"],[2030,"NFC-E"]]);
 assert.deepEqual(later("interconference_17th","NFC-N","AFC-S").map(r=>[r.year,r.host.id]), [[2030,"AFC-S"]]);
 const rotation = seasonBody(league,seasons[0],"NFC-N",history);
-assert.match(rotation.textContent, /6.*4.*4.*2.*1.*17/);
+assert.ok(!rotation.querySelector(".rot-formula"), "no big formula box");
+assert.match(rotation.textContent, /Division rivals · 6 games/);
+assert.ok(rotation.querySelectorAll(".pr-group").every(group => group.querySelector("p").textContent.length <= 155), "explanations are concise");
 assert.match(rotation.textContent, /Same-conference standings/);
 assert.match(rotation.textContent, /one home and one away/i);
 assert.match(rotation.textContent, /2029/);
-assert.match(rotation.textContent, /2030.*AFC South hosts/);
+assert.match(rotation.textContent, /AFC South hosts: 2030/);
 console.log("All three standings-based opponents and real future division pairings passed.");
 
 // The real dialog loads the whole available history and preserves annual navigation.
 const entries = JSON.parse(readFileSync(new URL("../data/seasons/index.json", import.meta.url))).seasons;
 const allSeasons = entries.map(e => JSON.parse(readFileSync(new URL(`../data/seasons/${e.file}`, import.meta.url))));
+for (const [destination, year] of [["MIA",2028],["KC",2030],["CHI",2030]]) {
+  const { view } = welcomeExampleView(league, exampleYears, destination);
+  const matching = allSeasons.find(s => s.season === year).games.some(g => view.teams.has(g.away) && view.at.has(g.home));
+  assert.ok(matching, `Seattle demo displays a real projected ${year} trip to ${destination}`);
+}
 for (const season of allSeasons) {
   const pairs = pairings(league, season);
   assert.equal(pairs.conference_standings.length, 8, String(season.season));
@@ -337,6 +345,9 @@ const rot = document.querySelector(".rot-dialog");
 assert.equal(rot.querySelector(".rot-year").textContent, "2026");
 assert.match(rot.querySelector(".rot-body").textContent, new RegExp("through " + entries.at(-1).season));
 assert.match(rot.querySelector(".rot-body").textContent, /2029.*2032/);
+assert.ok(rot.querySelectorAll(".pr-next").some(row =>
+  row.textContent.includes("NFC North hosts: 2027, 2032, 2033") &&
+  row.textContent.includes("NFC East hosts: 2029, 2030, 2035, 2036")), "same-place rematches are grouped by host without dropping years");
 rot.querySelectorAll(".rot-step")[1].click();
 await wait();
 assert.equal(rot.querySelector(".rot-year").textContent, "2027");

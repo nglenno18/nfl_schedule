@@ -933,8 +933,7 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.35rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 0.8rem; }
 .pr-pair { display:flex; align-items:center; justify-content:center; gap:.4rem; flex-wrap:wrap; }
 .pr-next { text-align:center; font-size:.72rem; line-height:1.4; overflow-wrap:anywhere; }
-.rot-formula { border:1px solid var(--line); border-radius:10px; padding:.6rem; margin-bottom:.6rem; background:var(--card); }
-.rot-formula p, .rot-future-note { font-size:.8rem; margin:.3rem 0 0; line-height:1.45; }
+.rot-rivals, .rot-future-note { font-size:.8rem; margin:.3rem 0 0; line-height:1.45; }
 .pr-v { color: var(--muted); }
 .pr.me { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
 /* One hue per compass point, so a pairing is easy to spot from season to season. */

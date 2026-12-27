@@ -18,7 +18,7 @@ import { sharedView } from "./shared.js";
 import { openSharedImport } from "./shared-import.js";
 import { initAccount } from "./account.js";
 import { initIntroduction } from "./intro.js";
-import { mountTourPreview } from "./tour-preview.js";
+import { mountTourPreview, TOUR_BASE_TEAM } from "./tour-preview.js";
 import { renderPlayoffs } from "./playoff-view.js";
 import { openRotation } from "./rotation.js";
 import { openLeaguePlayoffs, standingsSeasons } from "./playoff-league.js";
@@ -721,7 +721,7 @@ async function main() {
 
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch { /* private mode */ }
-  const start = tourPreview ? "#season=current&teams=GB" : location.hash.length > 1 ? location.hash : saved ?? "";
+  const start = tourPreview ? `#season=current&teams=${TOUR_BASE_TEAM}` : location.hash.length > 1 ? location.hash : saved ?? "";
   await apply(fromHash(start)).catch(showError);
   flashEgg();
   openLinkedIntroduction?.();
