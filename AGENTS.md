@@ -17,3 +17,8 @@ Apply to every coding task, whether or not a skill is invoked. Preserve stricter
 
 ## Shared workflow
 Policy source: https://github.com/nglenno18/dev-skills (snapshot 7b670e9). When Superpowers is installed, map interview-me to brainstorming, create-design to writing-plans, and build to executing-plans. Otherwise follow equivalent steps manually. Require owner approval of implementation scope before coding; default to inline execution and targeted tests. Never infer merge or deployment approval. Preserve existing project-specific instructions. Native skill availability must be verified, not assumed.
+
+## Codex skill availability warning
+- At the start of a Codex task that would materially benefit from Superpowers (requirements, design, nontrivial implementation, debugging, testing, review or integration), check actual skill availability using the current harness. If missing or unverifiable, warn the owner once before substantive work, distinguishing confirmed absence from uncertainty. Recommend connecting/installing Superpowers in Codex; do not install without authorization or block otherwise permitted work solely because it is absent. Follow equivalent manual workflows and all project constraints. Skip the warning for trivial edits and routine questions.
+
+Policy warning source: dev-skills commit de1ca32.
