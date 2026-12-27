@@ -141,3 +141,5 @@ Proceed league-wide in this order. Other professional leagues remain future work
 
 - [ ] Import and normalize reliable, appropriately licensed datasets. Cross-check records against multiple sources and independently research gaps and conflicts.
 - [ ] Keep the historical database under version control with citations attached to individual records. Automate consistency checks and track research completeness by season and franchise.
+
+- [ ] Partial records (decision 20C) — Publish verified fields with citations. Label unknown, estimated and disputed fields individually. Show approximate locations only when evidence supports them. Track open research internally and accept supporting evidence from users. Explain exclusions in affected statistics. For example, count a verified result in head-to-head totals even if its venue is unknown, but omit it from stadium-specific totals and precise map pins.
