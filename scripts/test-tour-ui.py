@@ -16,31 +16,47 @@ with sync_playwright() as pw:
         status = tour.locator(".intro-frame-status")
         expect(script.get_by_role("heading")).to_have_text("Welcome to Stadium Season!")
         expect(script.locator(".intro-cover-logo")).to_be_visible()
+        expect(script).to_contain_text("A visualization of the NFL Schedule, with a special focus on stadiums and locations")
         expect(status).to_have_text("Tour changes are not saved.")
         expect(frame.locator("#picker-summary")).to_contain_text("Packers")
         assert script.evaluate("n => n.scrollHeight <= n.clientHeight + 1"), f"Welcome cover scrolls at {width}x{height}"
         if os.getenv("TOUR_SCREENSHOTS"):
             page.screenshot(path=f"/tmp/stadium-welcome-{width}.png")
-        for name in ["Hard Rock Stadium", "GEHA Field at Arrowhead Stadium", "Soldier Field"]:
+        stops = [
+            ("Hard Rock Stadium", "Ever thought to yourself, “Wow, I would love to see my team play in Miami”, but you never see that matchup on the schedule?", "Dolphins"),
+            ("GEHA Field at Arrowhead Stadium", "“I want to see Patrick Mahomes at Arrowhead”, but the Chiefs aren't in your division?", "Chiefs"),
+            ("Soldier Field", "“We should go to Soldier Field before the Bears move to Indiana!”, but you're not sure when your team travels to Chicago?", "Bears")
+        ]
+        for i, (name, story, opponent) in enumerate(stops):
             tour.get_by_role("button", name="Next ›", exact=True).click()
-            expect(script.locator(".sf-toggle")).to_contain_text(name)
-            bubble = tour.locator(".intro-popup.intro-thought.intro-anchored")
-            expect(bubble).to_be_visible()
+            panel = tour.locator(".intro-popup.intro-example-panel")
+            expect(panel.locator(".sf-toggle")).to_contain_text(name)
+            expect(panel.locator(".intro-matchup")).to_contain_text(f"Packers @ {opponent}")
+            bubble = tour.locator(".intro-thought.intro-anchored")
+            expect(bubble).to_have_text(story)
+            expect(bubble.locator("button")).to_have_count(0)
+            expect(bubble.locator(".sf-toggle")).to_have_count(0)
             expect(tour.locator(".intro-thought-trail")).to_be_visible()
             expect(tour.locator(".intro-thought-dot")).to_have_count(2)
             expect(frame.locator(".tour-example-pin .dot")).to_be_visible()
             box, pin = bubble.bounding_box(), frame.locator(".tour-example-pin .dot").bounding_box()
+            panel_box = panel.bounding_box()
             assert box["x"] >= 0 and box["y"] >= 0
-            assert box["x"] + box["width"] <= width + 1 and box["y"] + box["height"] <= height + 1
+            assert box["x"] + box["width"] <= width + 1 and box["y"] + box["height"] <= panel_box["y"] + 1
+            assert abs(panel_box["y"] + panel_box["height"] - height) <= 1, (width, name, panel_box)
             assert (box["x"] + box["width"] <= pin["x"] or box["x"] >= pin["x"] + pin["width"] or
                     box["y"] + box["height"] <= pin["y"] or box["y"] >= pin["y"] + pin["height"]), (width,name,box,pin)
             assert tour.locator(".intro-frame").get_attribute("tabindex") == "-1"
-            expect(bubble.locator(".intro-primary")).to_be_visible()
+            expect(panel.locator(".intro-primary")).to_be_visible()
+            expect(panel.get_by_role("button", name="Back")).to_be_visible()
+            # No manual app scrolling or tapping should change the preview.
+            assert tour.locator(".intro-frame").evaluate("n => getComputedStyle(n).pointerEvents") == "none"
             if os.getenv("TOUR_SCREENSHOTS"):
                 page.screenshot(path=f"/tmp/stadium-bubble-{width}-{name.split()[0]}.png")
 
         tour.get_by_role("button", name="Start tour").click()
         expect(status).to_have_text("Tour changes are not saved.")
+        expect(script.get_by_role("heading")).to_have_text("Your starting lineup")
         expect(tour.locator(".intro-guide-item")).to_have_count(4)
         expect(tour.locator(".intro-guide-ring:not([hidden])")).to_have_count(4)
         expect(frame.locator("#picker-summary")).to_contain_text("Packers")
@@ -68,7 +84,7 @@ with sync_playwright() as pw:
         tour.get_by_role("button", name="Back").click()
         expect(tour.locator(".intro-guide-ring:not([hidden])")).to_have_count(0)
         expect(script.locator(".sf-toggle")).to_contain_text("Soldier Field")
-        expect(tour.locator(".intro-popup.intro-thought.intro-anchored")).to_be_visible()
+        expect(tour.locator(".intro-thought.intro-anchored")).to_be_visible()
         tour.get_by_role("button", name="Start tour").click()
         tour.get_by_role("button", name="Next", exact=True).click()
         expect(tour.locator(".intro-counter")).to_have_text("3 of 13")
