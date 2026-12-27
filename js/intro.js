@@ -18,9 +18,10 @@ const button = (label, action, cls) => {
   return b;
 };
 
-// One guided stop per destination; keep the owner-approved narration.
+// A dedicated welcome cover, then one guided stop per destination.
 const WELCOME_PANELS = [
-  { team: "MIA", start: 0, end: 3 },
+  { start: 0, end: 1 },
+  { team: "MIA", start: 1, end: 3 },
   { team: "KC", start: 3, end: 4 },
   { team: "CHI", start: 4, end: 6 }
 ];
@@ -319,7 +320,8 @@ export function openIntroduction(trigger) {
     const command = TOUR_STEPS[step].preview;
     if (!command || !ready) return;
     frameStatus.textContent = "Opening the actual app…";
-    frame.contentWindow.postMessage({ type: "stadium-tour-step", step: command, request, ...(command === "welcome" ? {example:WELCOME_PANELS[welcomePanel].team} : {}) }, location.origin);
+    const example = command === "welcome" ? WELCOME_PANELS[welcomePanel].team : undefined;
+    frame.contentWindow.postMessage({ type: "stadium-tour-step", step: command, request, ...(example ? {example} : {}) }, location.origin);
   }
   function receive(e) {
     if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
@@ -353,17 +355,24 @@ export function openIntroduction(trigger) {
     back.disabled = step === 0 && welcomePanel === 0;
     next.textContent = step === TOUR_STEPS.length - 1 ? "Start exploring"
       : step === 0 ? welcomePanel === WELCOME_PANELS.length - 1 ? "Start tour" : "Next ›" : "Next";
-    stopCount.hidden = step !== 0;
-    stopCount.textContent = `Stadium ${welcomePanel + 1} of ${WELCOME_PANELS.length}`;
+    const welcomeCover = step === 0 && welcomePanel === 0;
+    stopCount.hidden = step !== 0 || welcomeCover;
+    stopCount.textContent = stopCount.hidden ? "" : `Stadium ${welcomePanel} of ${WELCOME_PANELS.length - 1}`;
     const locked = step === 0 || item.preview === "signin";
     frame.classList.toggle("intro-preview-locked", locked);
     frame.setAttribute("tabindex", locked ? "-1" : "0");
     popup.classList.toggle("intro-welcome", step === 0);
+    popup.classList.toggle("intro-cover", welcomeCover);
     if (step === 0) {
       const { team, start, end } = WELCOME_PANELS[welcomePanel];
-      const slot = el("div", "intro-stadium-card", el("p", "muted", "Loading stadium facts…"));
-      script.replaceChildren(el("h2", null, item.title), ...item.text.slice(start,end).map(text => el("p", null, text)), slot);
-      renderWelcomeCard(slot, team, request);
+      const paragraphs = item.text.slice(start,end).map(text => el("p", null, text));
+      if (welcomeCover) {
+        script.replaceChildren(el("h2", null, item.title), ...paragraphs);
+      } else {
+        const slot = el("div", "intro-stadium-card", el("p", "muted", "Loading stadium facts…"));
+        script.replaceChildren(...paragraphs, slot);
+        renderWelcomeCard(slot, team, request);
+      }
     } else {
       script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => el("p", null, text)));
     }
