@@ -14,6 +14,16 @@ const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 export function upcomingDenverGames(league, all) {
   return filterByStadium(league, all.filter(g => g.away === "CHI" && g.home === "DEN"), new Set([homeKey(league, "DEN")]));
 }
+// Only the three authored examples may drive the welcome map from a message.
+export function welcomeExampleView(league, range, example) {
+  if (example != null && !["LAC", "KC", "CHI"].includes(example)) return null;
+  const team = example && league.teamById.get(example);
+  if (example != null && !team) return null;
+  const key = team ? homeKey(league, example) : null;
+  return { key, stadium: team?.stadium.name ?? null,
+    view: { years: range.slice(0,7), teams: new Set(["GB"]), at: new Set(key ? [key] : []), vs: new Set(), current: false }
+  };
+}
 // Matchup years and the planned stadium replacement come from the real app.
 export function gamePlanTourText(years, game, future) {
   if (!game || !years.length) return "No future Bears games at Denver appear in the selected seasons. Tap another matchup in the timeline to see why they play, favorite a team and add a game to your Game Plan.";
@@ -127,13 +137,21 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
     return { message: "Cheer Chart is available during an active playoff race. If it isn't showing yet, explore the standings and try a team." };
   }
 
-  async function navigate(step, token) {
+  async function navigate(step, token, example) {
     close();
     if (["welcome", "signin", "standings"].includes(step)) {
       if (step === "welcome") {
         sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
-        await apply({ years: range.slice(0,7), teams: new Set(["GB"]), at: new Set(), vs: new Set(), current: false });
-        return by(".st-map");
+        sessionStorage.setItem("nfl-schedule:map-mode", "at");
+        const selected = welcomeExampleView(league, range, example);
+        if (!selected) return {};
+        await apply(selected.view);
+        if (token !== active) return {};
+        const pin = selected.key && [...document.querySelectorAll(".st-map .pin")].find(n => n.getAttribute("data-key") === selected.key);
+        pin?.classList.add("tour-example-pin");
+        const message = pin ? `Showing ${selected.stadium} on the map. Tour changes are not saved.` :
+          "Tap an underlined destination to try the map. Tour changes are not saved.";
+        return by(".st-map", {message});
       }
       if (step === "signin") return by("#account .acct-signin");
       return target(() => activeDialog(".pl-dialog")?.querySelector(".pl-grid") ?? $("#playoffs-open"));
@@ -217,13 +235,14 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       return;
     }
     if (e.data?.type !== "stadium-tour-step" || !TOUR_COMMANDS.has(e.data.step)) return;
-    const { step, request } = e.data;
+    const { step, request, example } = e.data;
+    if (example != null && (step !== "welcome" || !welcomeExampleView(league, range, example))) return;
     const token = ++active;
     tracking = null;
     queued = queued.catch(() => {}).then(async () => {
       if (token !== active) return;
       try {
-        const result = await navigate(step, token);
+        const result = await navigate(step, token, example);
         if (token !== active) return;
         center(result);
         tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo };
