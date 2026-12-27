@@ -1,6 +1,6 @@
 // Navigation and target reporting inside the real, memory-only app preview.
-import { loadGames, loadFacts, loadSeason } from "./data.js";
-import { homeKey, filterByStadium } from "./stadiums.js";
+import { loadGames, loadFacts, loadSeason, gamesInView } from "./data.js";
+import { homeKey, filterByStadium, stadiumMatch } from "./stadiums.js";
 import { openRotation } from "./rotation.js";
 import { openLeaguePlayoffs, standingsSeasons, activePlayoffOdds } from "./playoff-league.js";
 import { closeTile } from "./timeline.js";
@@ -10,7 +10,7 @@ import { sessionStorage, tourPreview } from "./storage.js";
 import { HEADER_GUIDE } from "./intro.js";
 
 export const TOUR_BASE_TEAM = "GB";
-export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "picture", "cheer", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
+export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "picture", "cheer", "gameday-sort", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 export function upcomingDenverGames(league, all) {
@@ -22,9 +22,33 @@ export function welcomeExampleView(league, range, example) {
   const team = example && league.teamById.get(example);
   if (example != null && !team) return null;
   const key = team ? homeKey(league, example) : null;
-  return { key, stadium: team?.stadium.name ?? null,
+  return { key, team: example ?? null, stadium: team?.stadium.name ?? null,
     view: { years: range.slice(0,7), teams: new Set([TOUR_BASE_TEAM]), at: new Set(key ? [key] : []), vs: new Set(), current: false }
   };
+}
+// The real switch exists only for multi-team views of the current
+// announced season. Empty teams is the application's All teams selection.
+export function gameDayTourView(currentYear) {
+  return { years:[currentYear], current:true, teams:new Set(), at:new Set(), vs:new Set() };
+}
+// Match the real app's stadium filtering, including conditional standings
+// opponents, but present the opening example as compact season information.
+export function welcomeMatchupSummary(league, games, selected) {
+  if (!selected?.key || !selected.team) return "";
+  const {view,key,team} = selected;
+  const matches = filterByStadium(league, gamesInView(league,
+    games.filter(g => view.years.includes(g.season)), view.teams), view.at);
+  const label = `${league.teamById.get(TOUR_BASE_TEAM).name} @ ${league.teamById.get(team).name}`;
+  if (!matches.length) return `${label} · No upcoming matchups through ${view.years.at(-1)}`;
+  const confirmed = new Set(), projected = new Set(), possible = new Set();
+  for (const g of matches) {
+    if (stadiumMatch(league,g).key !== key || typeof g.home !== "string" || typeof g.away !== "string") possible.add(g.season);
+    else if (g.seasonStatus === "projected") projected.add(g.season);
+    else confirmed.add(g.season);
+  }
+  const years = set => [...set].sort((a,b)=>a-b).join(", ");
+  return [label, confirmed.size && `${years(confirmed)} scheduled`,
+    projected.size && `${years(projected)} projected`, possible.size && `${years(possible)} possible by standings`].filter(Boolean).join(" · ");
 }
 // Matchup years and the planned stadium replacement come from the real app.
 export function gamePlanTourText(years, game, future) {
@@ -102,7 +126,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   const center = (result) => {
     const node = result?.scrollTo?.() ?? result?.resolve?.();
     const first = Array.isArray(node) ? node.find(Boolean) : node;
-    first?.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" });
+    first?.scrollIntoView({ block: result?.scrollBlock ?? "center", inline: "nearest", behavior: "auto" });
   };
   const by = (selector, extra) => target(() => $(selector), extra);
   const findCell = game => game && [...document.querySelectorAll("#schedule .cell[data-game]")].find(n => n.dataset.game === game.id);
@@ -184,7 +208,13 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
         pin?.classList.add("tour-example-pin");
         const message = pin ? `Showing ${selected.stadium} on the map. Tour changes are not saved.` :
           "Tour changes are not saved.";
-        return by(".st-map", {message, anchor: () => $(".st-map .tour-example-pin .dot")});
+        let matchup;
+        if (selected.key) {
+          const games = await loadGames(seasonIndex.filter(e => selected.view.years.includes(e.season)));
+          if (token !== active) return {};
+          matchup = welcomeMatchupSummary(league, games, selected);
+        }
+        return by(".st-map", {message, matchup, anchor: () => $(".st-map .tour-example-pin .dot")});
       }
       if (step === "signin") {
         // Return to the base-team header and keep the preview at the top,
@@ -204,6 +234,25 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
     }
     if (["picture", "cheer"].includes(step)) return openPlayoffs(step, token);
+    if (step === "gameday-sort") {
+      // Start with the actual division-grouped grid and let the user operate
+      // the real timeline switch. Both the filter and sort state are isolated.
+      sessionStorage.setItem("nfl-schedule:stadiums-open", "0");
+      await apply(gameDayTourView(currentYear));
+      if (token !== active) return {};
+      const toggle = $(".tl-gameday-switch");
+      if (!toggle) {
+        return target(() => $(".season-head"), {
+          scrollBlock: "start",
+          text: "When the current season's schedule is announced, select multiple teams or All teams to use Game Day sorting. Switch between kickoff order and the division-grouped timeline.",
+          message: "The Game Day toggle is unavailable in the loaded season."
+        });
+      }
+      if (toggle.getAttribute("aria-checked") === "true") toggle.click();
+      return target(() => $(".tl-gameday-switch"), {
+        scrollTo: () => $(".season-head.has-gameday") ?? $(".tl-gameday-switch"), scrollBlock: "start"
+      });
+    }
     if (step === "teams" || step === "map") {
       sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
       sessionStorage.setItem("nfl-schedule:map-mode", "at");
@@ -288,12 +337,12 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
         const result = await navigate(step, token, example);
         if (token !== active) return;
         center(result);
-        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, anchor: result?.anchor, highlights: result?.highlights };
+        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, scrollBlock: result?.scrollBlock, anchor: result?.anchor, highlights: result?.highlights };
         const rect = visibleRect(result?.resolve?.());
         const anchorRect = visibleRect(result?.anchor?.());
         const highlights = result?.highlights?.().map(({id,node}) => ({id, rect:visibleRect(node)}));
         lastRect = JSON.stringify([rect, anchorRect, highlights]);
-        reply("stadium-tour-result", { request, rect, anchorRect, highlights, message: result?.message, text: result?.text });
+        reply("stadium-tour-result", { request, rect, anchorRect, highlights, message: result?.message, text: result?.text, matchup: result?.matchup });
         scheduleRect();
       } catch {
         if (token === active) reply("stadium-tour-result", { request, rect: null, message: "This view couldn't open automatically. You can still explore the actual app." });
