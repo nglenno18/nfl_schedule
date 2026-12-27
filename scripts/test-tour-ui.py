@@ -24,6 +24,21 @@ with sync_playwright() as pw:
         for name in ["Hard Rock Stadium", "GEHA Field at Arrowhead Stadium", "Soldier Field"]:
             tour.get_by_role("button", name="Next ›", exact=True).click()
             expect(script.locator(".sf-toggle")).to_contain_text(name)
+            bubble = tour.locator(".intro-popup.intro-thought.intro-anchored")
+            expect(bubble).to_be_visible()
+            expect(tour.locator(".intro-thought-trail")).to_be_visible()
+            expect(tour.locator(".intro-thought-dot")).to_have_count(2)
+            expect(frame.locator(".tour-example-pin .dot")).to_be_visible()
+            box, pin = bubble.bounding_box(), frame.locator(".tour-example-pin .dot").bounding_box()
+            assert box["x"] >= 0 and box["y"] >= 0
+            assert box["x"] + box["width"] <= width + 1 and box["y"] + box["height"] <= height + 1
+            assert (box["x"] + box["width"] <= pin["x"] or box["x"] >= pin["x"] + pin["width"] or
+                    box["y"] + box["height"] <= pin["y"] or box["y"] >= pin["y"] + pin["height"]), (width,name,box,pin)
+            assert tour.locator(".intro-frame").get_attribute("tabindex") == "-1"
+            expect(bubble.locator(".intro-primary")).to_be_visible()
+            if os.getenv("TOUR_SCREENSHOTS"):
+                page.screenshot(path=f"/tmp/stadium-bubble-{width}-{name.split()[0]}.png")
+
         tour.get_by_role("button", name="Start tour").click()
         expect(status).to_have_text("Tour changes are not saved.")
         expect(tour.locator(".intro-guide-item")).to_have_count(4)
@@ -53,6 +68,19 @@ with sync_playwright() as pw:
         tour.get_by_role("button", name="Back").click()
         expect(tour.locator(".intro-guide-ring:not([hidden])")).to_have_count(0)
         expect(script.locator(".sf-toggle")).to_contain_text("Soldier Field")
+        expect(tour.locator(".intro-popup.intro-thought.intro-anchored")).to_be_visible()
+        tour.get_by_role("button", name="Start tour").click()
+        tour.get_by_role("button", name="Next", exact=True).click()
+        expect(tour.locator(".intro-counter")).to_have_text("3 of 13")
+        tour.get_by_role("button", name="Next", exact=True).click()
+        expect(tour.locator(".intro-counter")).to_have_text("4 of 13")
+        expect(script.get_by_role("heading")).to_have_text("Your Playoff Picture")
+        expect(frame.locator(".pl-dialog[open] .pl-team")).to_be_visible(timeout=20000)
+        selected = frame.locator(".pl-dialog[open] .rot-title b").inner_text()
+        tour.get_by_role("button", name="Next", exact=True).click()
+        expect(script.get_by_role("heading")).to_have_text("Who should you root for?")
+        expect(frame.locator(".pl-dialog[open] .pp-root")).to_be_visible(timeout=20000)
+        expect(frame.locator(".pl-dialog[open] .rot-title b")).to_have_text(selected)
         page.close()
         print(f"Tour typography, logo, Packers, four actual header controls, locked preview and navigation passed at {width}x{height}")
     browser.close()

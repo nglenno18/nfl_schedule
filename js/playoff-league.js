@@ -29,6 +29,12 @@ function prepared(league, season) {
   return cached;
 }
 
+// Use the same cached real-season simulation as the standings dialog for
+// the guided introduction. No fabricated records or odds.
+export function activePlayoffOdds(league, season) {
+  return breakdownReady(season) ? prepared(league, season).odds : null;
+}
+
 /** The regular season's games: how many are played, how many there are, and the week now being played. */
 function progress(season) {
   const reg = season.games.filter((g) => (!g.type || g.type === "REG") && typeof g.home === "string");

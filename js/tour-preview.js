@@ -1,8 +1,8 @@
 // Navigation and target reporting inside the real, memory-only app preview.
-import { loadGames, loadFacts } from "./data.js";
+import { loadGames, loadFacts, loadSeason } from "./data.js";
 import { homeKey, filterByStadium } from "./stadiums.js";
 import { openRotation } from "./rotation.js";
-import { openLeaguePlayoffs, standingsSeasons } from "./playoff-league.js";
+import { openLeaguePlayoffs, standingsSeasons, activePlayoffOdds } from "./playoff-league.js";
 import { closeTile } from "./timeline.js";
 import { isInterested, toggleInterested } from "./interested.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
@@ -10,7 +10,7 @@ import { sessionStorage, tourPreview } from "./storage.js";
 import { HEADER_GUIDE } from "./intro.js";
 
 export const TOUR_BASE_TEAM = "GB";
-export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "standings", "picture", "cheer", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
+export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "picture", "cheer", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 export function upcomingDenverGames(league, all) {
@@ -33,6 +33,16 @@ export function gamePlanTourText(years, game, future) {
   let text = `The Bears are projected to travel to Denver in ${yearsText}. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works. `;
   if (future?.status === "replacing" && future.year && game.season < future.year) text += `With a new Denver stadium planned for ${future.year}, let's catch a game at the current Mile High. `;
   return text + `Favorite the Bears and add the ${game.season} game to your Game Plan.`;
+}
+// The app treats >=99.95% as "In"; prefer Green Bay only if the model
+// still gives it both a path in and a path out. Otherwise select the
+// actual contender closest to 50% so the Cheer Chart has useful swings.
+export function chooseTourPlayoffTeam(odds, preferred = TOUR_BASE_TEAM) {
+  const contenders = [...(odds ?? [])].filter(([,o]) => o?.alive &&
+    Number.isFinite(o.playoffs) && o.playoffs > 0 && o.playoffs < .9995);
+  if (contenders.some(([id]) => id === preferred)) return preferred;
+  contenders.sort(([a,x],[b,y]) => Math.abs(x.playoffs-.5)-Math.abs(y.playoffs-.5) || a.localeCompare(b));
+  return contenders[0]?.[0] ?? null;
 }
 const teamRow = (dialog, id) => dialog && [...dialog.querySelectorAll(".pl-row")].find(n => n.querySelector(".pl-ab")?.textContent === id);
 
@@ -121,22 +131,39 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   const resize = new ResizeObserver(scheduleRect);
   resize.observe(document.documentElement);
 
+  let playoffDemo;
   async function openPlayoffs(step, token) {
-    const entries = await standingsSeasons(seasonIndex);
+    // Reuse the selection on both slides and on back navigation. The
+    // production league odds and Playoff Picture share the season cache.
+    playoffDemo ??= (async () => {
+      const entries = await standingsSeasons(seasonIndex);
+      const latest = entries.at(-1);
+      if (!latest) return { entries };
+      const season = await loadSeason(latest);
+      const odds = await activePlayoffOdds(league, season);
+      return { entries, latest, odds, contender: chooseTourPlayoffTeam(odds) };
+    })().catch(error => { playoffDemo = null; throw error; });
+    const {entries, latest, odds, contender} = await playoffDemo;
     if (token !== active) return {};
-    if (!entries.length) return { message: "Playoff standings aren't available for this season yet." };
-    const dialog = await openLeaguePlayoffs(league, entries, entries.at(-1).season, new Set(["CHI"]),
-      { initialTeam: step === "cheer" ? "CHI" : null });
+    if (!latest) return { message: "Playoff standings aren't available for this season yet." };
+    const team = contender ?? TOUR_BASE_TEAM;
+    const dialog = await openLeaguePlayoffs(league, entries, latest.season, new Set([team]),
+      { initialTeam: odds ? team : null });
     if (token !== active) return {};
-    if (entries.at(-1).status === "final") {
+    if (!odds) {
       return target(() => dialog.open ? dialog.querySelector(".pl-grid") : $("#playoffs-open"), {
-        text: step === "picture" ? "Swipe between seasons to explore past playoff brackets and final seeds. During the active playoff race, select a team to see its Playoff Picture." : "The Cheer Chart shows which other matchups will impact your team's playoff chances during the active playoff race. The regular season is over, so the seeds are set.",
-        message: "Showing the most recent completed season."
+        text: step === "picture" ? "Swipe between seasons to explore past playoff brackets and final seeds. During the active playoff race, select a team to see its Playoff Picture." : "The Cheer Chart shows which other matchups will impact your team's playoff chances during the active playoff race. There is no active regular-season playoff race to demonstrate right now.",
+        message: "Showing real standings from the most recent available season."
       });
     }
-    if (step === "picture") return target(() => dialog.open ? teamRow(dialog, "CHI") ?? dialog.querySelector(".pl-team") : $("#playoffs-open"));
+    const name = league.teamById.get(team)?.name ?? team;
+    const message = contender ? `Showing the ${name} — still in the playoff hunt in the current model. Tour changes are not saved.`
+      : `No unsettled playoff probability in the current model. Showing the ${name}' actual playoff picture.`;
+    if (step === "picture") return target(() => dialog.open ? [dialog.querySelector(".sec-playoffs summary"), dialog.querySelector(".pp-top")] : $("#playoffs-open"), {
+      message, scrollTo: () => dialog.querySelector(".sec-playoffs summary")
+    });
     for (let i = 0; i < 80 && token === active && dialog.open; i++) {
-      if (dialog.querySelector(".pp-root")) return target(() => dialog.open ? dialog.querySelector(".pp-root") : null, { scrollTo: () => dialog.querySelector(".pp-root h3") });
+      if (dialog.querySelector(".pp-root")) return target(() => dialog.open ? dialog.querySelector(".pp-root") : null, { message, scrollTo: () => dialog.querySelector(".pp-root h3") });
       await pause(150);
     }
     return { message: "Cheer Chart is available during an active playoff race. If it isn't showing yet, explore the standings and try a team." };
@@ -145,7 +172,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   async function navigate(step, token, example) {
     close();
     document.documentElement.classList.toggle("tour-welcome", step === "welcome" || step === "signin");
-    if (["welcome", "signin", "standings"].includes(step)) {
+    if (["welcome", "signin"].includes(step)) {
       if (step === "welcome") {
         sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
         sessionStorage.setItem("nfl-schedule:map-mode", "at");
@@ -157,7 +184,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
         pin?.classList.add("tour-example-pin");
         const message = pin ? `Showing ${selected.stadium} on the map. Tour changes are not saved.` :
           "Tour changes are not saved.";
-        return by(".st-map", {message, anchor: () => $(".st-map .tour-example-pin")});
+        return by(".st-map", {message, anchor: () => $(".st-map .tour-example-pin .dot")});
       }
       if (step === "signin") {
         // Return to the base-team header and keep the preview at the top,
@@ -171,7 +198,6 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
           scrollTo: () => $(".masthead"), highlights: controls
         });
       }
-      return target(() => activeDialog(".pl-dialog")?.querySelector(".pl-grid") ?? $("#playoffs-open"));
     }
     if (step === "rotation") {
       await openRotation(league, currentYear, league.teamById.get(TOUR_BASE_TEAM)?.division);
