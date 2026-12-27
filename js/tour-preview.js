@@ -31,6 +31,54 @@ export function welcomeExampleView(league, range, example) {
 export function gameDayTourView(currentYear) {
   return { years:[currentYear], current:true, teams:new Set(), at:new Set(), vs:new Set() };
 }
+// This little football lives inside the real map SVG. Reading the marker's
+// translation (including decluttering) makes the pass responsive without
+// guessed geography or stale coordinates from the previous viewport.
+const mapSvg = (tag, attrs) => {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+};
+export function presentWelcomeFootball(map, fromKey, toKey, reduceMotion) {
+  if (!map) return null;
+  for (const old of map.querySelectorAll(".tour-football")) old.remove();
+  const position = key => {
+    if (!key) return null;
+    const pin = [...map.querySelectorAll(".pin")].find(n => n.getAttribute("data-key") === key);
+    const coords = pin?.getAttribute("transform")?.match(/^translate\(\s*([^\s,]+)[,\s]+([^\s,]+)\s*\)$/);
+    if (!coords) return null;
+    const [x,y] = coords.slice(1).map(Number);
+    // Rest just below the pin, away from its circle and label above it.
+    return Number.isFinite(x) && Number.isFinite(y) ? {x,y:y+23} : null;
+  };
+  const end = position(toKey);
+  if (!end) return null;
+  const ball = mapSvg("g", {class:"tour-football",transform:`translate(${end.x} ${end.y})`,
+    "aria-hidden":"true","pointer-events":"none"});
+  const moving = mapSvg("g", {});
+  const shape = mapSvg("g", {transform:"rotate(-22)"});
+  shape.append(
+    mapSvg("path",{d:"M-20 0 Q0 -22 20 0 Q0 22 -20 0Z",fill:"#8b451f",stroke:"#fff4dc","stroke-width":"2.5"}),
+    mapSvg("path",{d:"M-12 -7 L-12 7 M12 -7 L12 7 M-7 0 H7 M-4 -3 V3 M0 -3 V3 M4 -3 V3",
+      fill:"none",stroke:"#fff4dc","stroke-width":"2","stroke-linecap":"round"})
+  );
+  moving.append(shape);
+  ball.append(moving);
+  const start = position(fromKey);
+  let flight;
+  if (!reduceMotion && start && fromKey !== toKey) {
+    const dx = start.x-end.x, dy = start.y-end.y;
+    const lift = Math.min(90,Math.max(25,Math.hypot(dx,dy)*.24));
+    flight = mapSvg("animateMotion", {path:`M ${dx} ${dy} Q ${dx/2} ${dy/2-lift} 0 0`,
+      dur:"780ms",begin:"indefinite",fill:"remove"});
+    moving.append(flight);
+  }
+  map.append(ball);
+  // SMIL is supported in modern browsers; if unavailable the ball simply
+  // rests at its destination. No timer, repeated animation or input lock.
+  try { flight?.beginElement?.(); } catch { flight?.remove(); }
+  return ball;
+}
 // Match the real app's stadium filtering, including conditional standings
 // opponents, but present the opening example as compact season information.
 export function welcomeMatchupSummary(league, games, selected) {
@@ -113,6 +161,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   const years = seasonIndex.filter(e => e.season >= currentYear).map(e => e.season);
   const range = years.length ? years : [currentYear];
   let active = 0, queued = Promise.resolve(), demoGames, tracking = null, lastRect = "", raf = 0;
+  let lastWelcomeKey = null;
   const reply = (type, data = {}) => window.parent.postMessage({ type, ...data }, location.origin);
   const close = () => { closeTile(); for (const d of document.querySelectorAll("dialog[open]")) d.close(); };
   const bears = (at = new Set()) => apply({ years: range, teams: new Set(["CHI"]), at, vs: new Set(), current: false });
@@ -214,7 +263,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
           if (token !== active) return {};
           matchup = welcomeMatchupSummary(league, games, selected);
         }
-        return by(".st-map", {message, matchup, anchor: () => $(".st-map .tour-example-pin .dot")});
+        return by(".st-map", {message, matchup, welcomeKey: selected.key, anchor: () => $(".st-map .tour-example-pin .dot")});
       }
       if (step === "signin") {
         // Return to the base-team header and keep the preview at the top,
@@ -331,12 +380,21 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
     if (example != null && (step !== "welcome" || !welcomeExampleView(league, range, example))) return;
     const token = ++active;
     tracking = null;
+    if (step !== "welcome" || !example) {
+      presentWelcomeFootball($(".st-map svg"), null, null, true);
+      lastWelcomeKey = null;
+    }
     queued = queued.catch(() => {}).then(async () => {
       if (token !== active) return;
       try {
         const result = await navigate(step, token, example);
         if (token !== active) return;
         center(result);
+        if (step === "welcome" && example) {
+          const ball = presentWelcomeFootball($(".st-map svg"), lastWelcomeKey, result?.welcomeKey,
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          lastWelcomeKey = ball ? result.welcomeKey : null;
+        }
         tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, scrollBlock: result?.scrollBlock, anchor: result?.anchor, highlights: result?.highlights };
         const rect = visibleRect(result?.resolve?.());
         const anchorRect = visibleRect(result?.anchor?.());

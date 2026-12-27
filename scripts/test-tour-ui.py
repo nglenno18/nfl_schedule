@@ -6,7 +6,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     for width, height in [(375, 812), (320, 568), (1280, 800)]:
         page = browser.new_page(viewport={"width": width, "height": height},
-                                has_touch=width < 650, reduced_motion="reduce")
+                                has_touch=width < 650, reduced_motion="no-preference" if width == 1280 else "reduce")
         page.set_default_timeout(10000)
         page.route("https://**", lambda route: route.abort())
         page.goto("http://localhost:8125/?intro=1")
@@ -27,6 +27,8 @@ with sync_playwright() as pw:
             ("GEHA Field at Arrowhead Stadium", "“I want to see Patrick Mahomes at Arrowhead”, but the Chiefs aren't in your division?", "Chiefs"),
             ("Soldier Field", "“We should go to Soldier Field before the Bears move to Indiana!”, but you're not sure when your team travels to Chicago?", "Bears")
         ]
+        football = frame.locator(".tour-football")
+        expect(football).to_have_count(0)
         for i, (name, story, opponent) in enumerate(stops):
             tour.get_by_role("button", name="Next ›", exact=True).click()
             panel = tour.locator(".intro-popup.intro-example-panel")
@@ -39,6 +41,16 @@ with sync_playwright() as pw:
             expect(tour.locator(".intro-thought-trail")).to_be_visible()
             expect(tour.locator(".intro-thought-dot")).to_have_count(2)
             expect(frame.locator(".tour-example-pin .dot")).to_be_visible()
+            expect(football).to_be_visible()
+            # Actual SVG map coordinate, not guessed pixel positions; the
+            # static transform stays at the destination during the pass.
+            selected = frame.locator(".tour-example-pin").get_attribute("transform")
+            xy = selected.removeprefix("translate(").removesuffix(")").split()
+            expected_x, expected_y = float(xy[0]), float(xy[1]) + 23
+            ball_xy = football.get_attribute("transform").removeprefix("translate(").removesuffix(")").split()
+            assert abs(float(ball_xy[0])-expected_x) < .01 and abs(float(ball_xy[1])-expected_y) < .01
+            expect(football.locator("animateMotion")).to_have_count(1 if width == 1280 and i > 0 else 0)
+
             box, pin = bubble.bounding_box(), frame.locator(".tour-example-pin .dot").bounding_box()
             panel_box = panel.bounding_box()
             assert box["x"] >= 0 and box["y"] >= 0
@@ -54,7 +66,19 @@ with sync_playwright() as pw:
             if os.getenv("TOUR_SCREENSHOTS"):
                 page.screenshot(path=f"/tmp/stadium-bubble-{width}-{name.split()[0]}.png")
 
+        # Back follows the same real route in reverse, and another Next
+        # must leave exactly one ball on the Chicago map.
+        tour.get_by_role("button", name="Back").click()
+        expect(panel.locator(".sf-toggle")).to_contain_text("Arrowhead")
+        expect(tour.locator(".intro-thought.intro-anchored")).to_contain_text("Mahomes")
+        expect(football).to_be_visible()
+        expect(football.locator("animateMotion")).to_have_count(1 if width == 1280 else 0)
+        tour.get_by_role("button", name="Next ›", exact=True).click()
+        expect(panel.locator(".sf-toggle")).to_contain_text("Soldier Field")
+        expect(football).to_be_visible()
+        expect(football).to_have_count(1)
         tour.get_by_role("button", name="Start tour").click()
+        expect(football).to_have_count(0)
         expect(status).to_have_text("Tour changes are not saved.")
         expect(script.get_by_role("heading")).to_have_text("Your starting lineup")
         expect(tour.locator(".intro-guide-item")).to_have_count(4)
