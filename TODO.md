@@ -136,3 +136,8 @@ Proceed league-wide in this order. Other professional leagues remain future work
 4. Add ownership networks and franchise connections.
 5. Add documentary storytelling, archival imagery and era-specific styling.
 6. Add rivalry journeys and advanced exploration.
+
+### Phase 1 data sourcing (decision 19C)
+
+- [ ] Import and normalize reliable, appropriately licensed datasets. Cross-check records against multiple sources and independently research gaps and conflicts.
+- [ ] Keep the historical database under version control with citations attached to individual records. Automate consistency checks and track research completeness by season and franchise.
