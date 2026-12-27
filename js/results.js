@@ -1,0 +1,64 @@
+// The final column is neutral in the early extract and overtime in the modern archive.
+export function normalize(rows, {sites, events}) {
+  return rows.map(([season,date,round,away,as,home,hs,venue,flag])=>{
+    const id = [date,away,home].join("-")
+    const name = events[id] || venue
+    const site = name ? {name,...sites[name]} : null
+    const neutral = season < 1999 ? Boolean(flag) : round === "SB" ? true : null
+    return {id,season,date,round,away,as,home,hs,site,neutral}
+  })
+}
+
+export function meetings(games,a,b) {
+  return games.filter(g=>(g.home===a && g.away===b)||(g.away===a && g.home===b))
+}
+
+export function records(games) {
+  const table = {}
+  for (const g of games) {
+    if (g.round !== "REG") continue
+    for (const [id,x,y] of [[g.home,g.hs,g.as],[g.away,g.as,g.hs]]) {
+      const line = table[id] ??= {w:0,l:0,t:0}
+      line[x===y?"t":x>y?"w":"l"]++
+    }
+  }
+  return table
+}
+
+export function roster(year,periods,alignments) {
+  const active = p => p.start <= year && year < p.end
+  const groups = Object.entries(alignments.find(active)?.groups ?? {})
+  return periods.filter(active).map(p=>({
+    id:p.id, name:[p.market,p.nickname].filter(Boolean).join(" "),
+    alternative:p.dispute?.alternative,
+    division:groups.find(([,ids])=>ids.includes(p.id))?.[0] ?? ""
+  }))
+}
+
+// Unplayed teams and pre-1972 all-tie records have no percentage.
+export function percentage(line,year) {
+  if(!line)return null
+  const {w,l,t}=line
+  const ties=year>=1972?t:0
+  return w+l+ties ? (w+ties/2)/(w+l+ties) : null
+}
+
+// Chronological rounds, with no assumed seed or invented next opponent.
+export function postseason(games) {
+  const post=games.filter(g=>g.round!=="REG")
+  if(!post.length)return []
+  const y=post[0].season
+  const groups=[]
+  function take(label,count){
+    if(count)groups.push({label,games:post.splice(0,count)})
+  }
+  if(y<1967)take("Division / conference tiebreak",post.length-1)
+  else if(y<1970)take("Conference championships",2)
+  else {
+    take(y===1982?"First round":"Wild card",post.length-7)
+    take("Divisional",4)
+    take("Conference championships",2)
+  }
+  take(y<1970?"NFL championship":"Super Bowl",1)
+  return groups
+}

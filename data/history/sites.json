@@ -1,0 +1,934 @@
+{
+  "sites": {
+    "Triangle Park": {
+      "id": "triangle-park",
+      "city": "Dayton",
+      "map": null,
+      "point": [
+        688.6,
+        258.7
+      ],
+      "coordinates": [
+        39.78503,
+        -84.199596
+      ],
+      "source": "https://en.wikipedia.org/wiki/Triangle_Park_(Dayton)"
+    },
+    "Douglas Park": {
+      "id": "douglas-park",
+      "city": "Rock Island",
+      "map": null,
+      "point": [
+        579.1,
+        230.3
+      ],
+      "coordinates": [
+        41.495083,
+        -90.585278
+      ],
+      "source": "https://en.wikipedia.org/wiki/Douglas_Park_(Rock_Island)"
+    },
+    "Akron League Park": {
+      "id": "akron-league-park",
+      "city": "Akron",
+      "map": null
+    },
+    "Wrigley Field": {
+      "id": "wrigley-field",
+      "city": "Chicago",
+      "map": null,
+      "point": [
+        626.4,
+        216.7
+      ],
+      "coordinates": [
+        41.94806,
+        -87.65556
+      ],
+      "source": "https://en.wikipedia.org/wiki/Wrigley_Field"
+    },
+    "Cubs Park": {
+      "id": "wrigley-field",
+      "city": "Chicago",
+      "map": null,
+      "point": [
+        626.4,
+        216.7
+      ],
+      "coordinates": [
+        41.94806,
+        -87.65556
+      ],
+      "source": "https://en.wikipedia.org/wiki/Wrigley_Field"
+    },
+    "Lakeside Park": {
+      "id": "lakeside-park",
+      "city": "Canton",
+      "map": null
+    },
+    "Mack Park": {
+      "id": "mack-park",
+      "city": "Detroit",
+      "map": null
+    },
+    "Canisius Field": {
+      "id": "canisius-field",
+      "city": "Buffalo",
+      "map": null
+    },
+    "Dunn Field": {
+      "id": "dunn-field",
+      "city": "Cleveland",
+      "map": null
+    },
+    "Staley Field": {
+      "id": "staley-field",
+      "city": "Decatur",
+      "map": null
+    },
+    "Buffalo Baseball Park": {
+      "id": "buffalo-baseball-park",
+      "city": "Buffalo",
+      "map": null
+    },
+    "Normal Park": {
+      "id": "normal-park",
+      "city": "Chicago",
+      "map": null
+    },
+    "Polo Grounds": {
+      "id": "polo-grounds",
+      "city": "New York",
+      "map": null,
+      "point": [
+        853.7,
+        205.3
+      ],
+      "coordinates": [
+        40.83167,
+        -73.93722
+      ],
+      "source": "https://en.wikipedia.org/wiki/Polo_Grounds"
+    },
+    "Chicago Stadium": {
+      "id": "chicago-stadium",
+      "city": "Chicago",
+      "map": null,
+      "point": [
+        626.3,
+        218.2
+      ],
+      "coordinates": [
+        41.88167,
+        -87.67278
+      ],
+      "source": "https://en.wikipedia.org/wiki/Chicago_Stadium"
+    },
+    "University of Detroit Stadium": {
+      "id": "university-of-detroit-stadium",
+      "city": "Detroit",
+      "map": null
+    },
+    "State Fair Park": {
+      "id": "state-fair-park",
+      "city": "West Allis",
+      "map": null
+    },
+    "Griffith Stadium": {
+      "id": "griffith-stadium",
+      "city": "Washington",
+      "map": null
+    },
+    "Cleveland Stadium": {
+      "id": "cleveland-stadium",
+      "city": "Cleveland",
+      "map": null,
+      "point": [
+        724.7,
+        214.9
+      ],
+      "coordinates": [
+        41.50667,
+        -81.69722
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cleveland_Stadium"
+    },
+    "Comiskey Park": {
+      "id": "comiskey-park",
+      "city": "Chicago",
+      "map": null,
+      "point": [
+        627.0,
+        219.3
+      ],
+      "coordinates": [
+        41.83167,
+        -87.63417
+      ],
+      "source": "https://en.wikipedia.org/wiki/Comiskey_Park"
+    },
+    "Shibe Park": {
+      "id": "shibe-park",
+      "city": "Philadelphia",
+      "map": null
+    },
+    "Los Angeles Memorial Coliseum": {
+      "id": "los-angeles-memorial-coliseum",
+      "city": "Los Angeles",
+      "map": null,
+      "point": [
+        87.2,
+        352.8
+      ],
+      "coordinates": [
+        34.01417,
+        -118.28778
+      ],
+      "source": "https://en.wikipedia.org/wiki/Los_Angeles_Memorial_Coliseum"
+    },
+    "Briggs Stadium": {
+      "id": "briggs-stadium",
+      "city": "Detroit",
+      "map": null
+    },
+    "Yankee Stadium": {
+      "id": "yankee-stadium",
+      "city": "New York",
+      "map": null,
+      "point": [
+        853.8,
+        205.3
+      ],
+      "coordinates": [
+        40.82694,
+        -73.92806
+      ],
+      "source": "https://en.wikipedia.org/wiki/Yankee_Stadium_(1923)"
+    },
+    "Memorial Stadium": {
+      "id": "memorial-stadium",
+      "city": "Baltimore",
+      "map": null
+    },
+    "Franklin Field": {
+      "id": "franklin-field",
+      "city": "Philadelphia",
+      "map": null
+    },
+    "Cotton Bowl": {
+      "id": "cotton-bowl",
+      "city": "Dallas",
+      "map": null
+    },
+    "Metropolitan Stadium": {
+      "id": "metropolitan-stadium",
+      "city": "Bloomington",
+      "map": null
+    },
+    "Miami Orange Bowl": {
+      "id": "miami-orange-bowl",
+      "city": "Miami",
+      "map": null
+    },
+    "Tulane Stadium": {
+      "id": "tulane-stadium",
+      "city": "New Orleans",
+      "map": null
+    },
+    "Rice Stadium": {
+      "id": "rice-stadium",
+      "city": "Houston",
+      "map": null
+    },
+    "Rose Bowl": {
+      "id": "rose-bowl",
+      "city": "Pasadena",
+      "map": null,
+      "point": [
+        90.1,
+        350.1
+      ],
+      "coordinates": [
+        34.161,
+        -118.168
+      ],
+      "source": "https://en.wikipedia.org/wiki/Rose_Bowl_(stadium)"
+    },
+    "Pontiac Silverdome": {
+      "id": "pontiac-silverdome",
+      "city": "Pontiac",
+      "map": null
+    },
+    "Tampa Stadium": {
+      "id": "tampa-stadium",
+      "city": "Tampa",
+      "map": null
+    },
+    "Stanford Stadium": {
+      "id": "stanford-stadium",
+      "city": "Stanford",
+      "map": null
+    },
+    "Qualcomm Stadium": {
+      "id": "qualcomm-stadium",
+      "city": "San Diego",
+      "map": null
+    },
+    "San Diego–Jack Murphy Stadium": {
+      "id": "qualcomm-stadium",
+      "city": "San Diego",
+      "map": null
+    },
+    "Hubert H. Humphrey Metrodome": {
+      "id": "hubert-h.-humphrey-metrodome",
+      "city": "Minneapolis",
+      "map": null
+    },
+    "Metrodome": {
+      "id": "hubert-h.-humphrey-metrodome",
+      "city": "Minneapolis",
+      "map": null
+    },
+    "Mall of America Field": {
+      "id": "hubert-h.-humphrey-metrodome",
+      "city": "Minneapolis",
+      "map": null
+    },
+    "Georgia Dome": {
+      "id": "georgia-dome",
+      "city": "Atlanta",
+      "map": null,
+      "point": [
+        701.7,
+        393.0
+      ],
+      "coordinates": [
+        33.758,
+        -84.401
+      ],
+      "source": "https://en.wikipedia.org/wiki/Georgia_Dome"
+    },
+    "Sun Devil Stadium": {
+      "id": "sun-devil-stadium",
+      "city": "Tempe",
+      "map": null
+    },
+    "Milwaukee County Stadium": {
+      "id": "milwaukee-county-stadium",
+      "city": "Milwaukee",
+      "map": null,
+      "point": [
+        619.2,
+        193.1
+      ],
+      "coordinates": [
+        43.03,
+        -87.974
+      ],
+      "source": "https://en.wikipedia.org/wiki/Milwaukee_County_Stadium"
+    },
+    "RCA Dome": {
+      "id": "rca-dome",
+      "city": "Indianapolis",
+      "map": null
+    },
+    "Giants Stadium": {
+      "id": "giants-stadium",
+      "city": "East Rutherford",
+      "map": null
+    },
+    "Veterans Stadium": {
+      "id": "veterans-stadium",
+      "city": "Philadelphia",
+      "map": null
+    },
+    "Seattle Kingdome": {
+      "id": "seattle-kingdome",
+      "city": "Seattle",
+      "map": null
+    },
+    "TWA Dome": {
+      "id": "twa-dome",
+      "city": "St. Louis",
+      "map": null
+    },
+    "Dome at America's Center": {
+      "id": "twa-dome",
+      "city": "St. Louis",
+      "map": null
+    },
+    "Edward Jones Dome": {
+      "id": "twa-dome",
+      "city": "St. Louis",
+      "map": null
+    },
+    "Mile High Stadium": {
+      "id": "mile-high-stadium",
+      "city": "Denver",
+      "map": null
+    },
+    "Cinergy Field": {
+      "id": "cinergy-field",
+      "city": "Cincinnati",
+      "map": null
+    },
+    "Foxboro Stadium": {
+      "id": "foxboro-stadium",
+      "city": "Foxborough",
+      "map": null
+    },
+    "Candlestick Park": {
+      "id": "candlestick-park",
+      "city": "San Francisco",
+      "map": null
+    },
+    "3Com Park": {
+      "id": "candlestick-park",
+      "city": "San Francisco",
+      "map": null
+    },
+    "Monster Park": {
+      "id": "candlestick-park",
+      "city": "San Francisco",
+      "map": null
+    },
+    "Texas Stadium": {
+      "id": "texas-stadium",
+      "city": "Irving",
+      "map": null
+    },
+    "Oakland-Alameda County Coliseum": {
+      "id": "oakland-alameda-county-coliseum",
+      "city": "Oakland",
+      "map": null
+    },
+    "Network Associates Coliseum": {
+      "id": "oakland-alameda-county-coliseum",
+      "city": "Oakland",
+      "map": null
+    },
+    "McAfee Coliseum": {
+      "id": "oakland-alameda-county-coliseum",
+      "city": "Oakland",
+      "map": null
+    },
+    "O.co Coliseum": {
+      "id": "oakland-alameda-county-coliseum",
+      "city": "Oakland",
+      "map": null
+    },
+    "Ring Central Coliseum": {
+      "id": "oakland-alameda-county-coliseum",
+      "city": "Oakland",
+      "map": null
+    },
+    "Three Rivers Stadium": {
+      "id": "three-rivers-stadium",
+      "city": "Pittsburgh",
+      "map": null
+    },
+    "Husky Stadium": {
+      "id": "husky-stadium",
+      "city": "Seattle",
+      "map": null
+    },
+    "Memorial Stadium (Champaign)": {
+      "id": "memorial-stadium-(champaign)",
+      "city": "Champaign",
+      "map": null
+    },
+    "Alamo Dome": {
+      "id": "alamo-dome",
+      "city": "San Antonio",
+      "map": null
+    },
+    "Azteca Stadium": {
+      "id": "azteca-stadium",
+      "city": "Mexico City",
+      "map": null
+    },
+    "Tiger Stadium (LSU)": {
+      "id": "tiger-stadium-(lsu)",
+      "city": "Baton Rouge",
+      "map": null
+    },
+    "Wembley Stadium": {
+      "id": "wembley-stadium",
+      "city": "London",
+      "map": null
+    },
+    "Rogers Centre": {
+      "id": "rogers-centre",
+      "city": "Toronto",
+      "map": null
+    },
+    "TCF Bank Stadium": {
+      "id": "tcf-bank-stadium",
+      "city": "Minneapolis",
+      "map": null
+    },
+    "Twickenham Stadium": {
+      "id": "twickenham-stadium",
+      "city": "London",
+      "map": null
+    },
+    "StubHub Center": {
+      "id": "stubhub-center",
+      "city": "Carson",
+      "map": null
+    },
+    "Tottenham Stadium": {
+      "id": "tottenham-stadium",
+      "city": "London",
+      "map": null
+    },
+    "Allianz Arena": {
+      "id": "allianz-arena",
+      "city": "Munich",
+      "map": null
+    },
+    "Soldier Field": {
+      "id": "soldier-field",
+      "city": "Chicago, IL",
+      "map": "CHI"
+    },
+    "Huntington Bank Field": {
+      "id": "huntington-bank-field",
+      "city": "Cleveland, OH",
+      "map": "CLE"
+    },
+    "Cleveland Browns Stadium": {
+      "id": "huntington-bank-field",
+      "city": "Cleveland, OH",
+      "map": "CLE"
+    },
+    "Lambeau Field": {
+      "id": "lambeau-field",
+      "city": "Green Bay, WI",
+      "map": "GB"
+    },
+    "EverBank Stadium": {
+      "id": "everbank-stadium",
+      "city": "Jacksonville, FL",
+      "map": "JAX"
+    },
+    "Alltel Stadium": {
+      "id": "everbank-stadium",
+      "city": "Jacksonville, FL",
+      "map": "JAX"
+    },
+    "Caesars Superdome": {
+      "id": "caesars-superdome",
+      "city": "New Orleans, LA",
+      "map": "NO"
+    },
+    "Louisiana Superdome": {
+      "id": "caesars-superdome",
+      "city": "New Orleans, LA",
+      "map": "NO"
+    },
+    "Raymond James Stadium": {
+      "id": "raymond-james-stadium",
+      "city": "Tampa, FL",
+      "map": "TB"
+    },
+    "Nissan Stadium": {
+      "id": "nissan-stadium",
+      "city": "Nashville, TN",
+      "map": "TEN"
+    },
+    "Adelphia Coliseum": {
+      "id": "nissan-stadium",
+      "city": "Nashville, TN",
+      "map": "TEN"
+    },
+    "Northwest Stadium": {
+      "id": "northwest-stadium",
+      "city": "Landover, MD",
+      "map": "WAS"
+    },
+    "Jack Kent Cooke Stadium": {
+      "id": "northwest-stadium",
+      "city": "Landover, MD",
+      "map": "WAS"
+    },
+    "M&T Bank Stadium": {
+      "id": "m&t-bank-stadium",
+      "city": "Baltimore, MD",
+      "map": "BAL"
+    },
+    "PSINet Stadium": {
+      "id": "m&t-bank-stadium",
+      "city": "Baltimore, MD",
+      "map": "BAL"
+    },
+    "Highmark Stadium": {
+      "id": "orchard-park-1973",
+      "city": "Orchard Park, NY",
+      "map": null
+    },
+    "Ralph Wilson Stadium": {
+      "id": "orchard-park-1973",
+      "city": "Orchard Park, NY",
+      "map": null
+    },
+    "Bank of America Stadium": {
+      "id": "bank-of-america-stadium",
+      "city": "Charlotte, NC",
+      "map": "CAR"
+    },
+    "Ericsson Stadium": {
+      "id": "bank-of-america-stadium",
+      "city": "Charlotte, NC",
+      "map": "CAR"
+    },
+    "GEHA Field at Arrowhead Stadium": {
+      "id": "geha-field-at-arrowhead-stadium",
+      "city": "Kansas City, MO",
+      "map": "KC"
+    },
+    "Arrowhead Stadium": {
+      "id": "geha-field-at-arrowhead-stadium",
+      "city": "Kansas City, MO",
+      "map": "KC"
+    },
+    "Hard Rock Stadium": {
+      "id": "hard-rock-stadium",
+      "city": "Miami Gardens, FL",
+      "map": "MIA"
+    },
+    "Pro Player Stadium": {
+      "id": "hard-rock-stadium",
+      "city": "Miami Gardens, FL",
+      "map": "MIA"
+    },
+    "FedExField": {
+      "id": "northwest-stadium",
+      "city": "Landover, MD",
+      "map": "WAS"
+    },
+    "Paycor Stadium": {
+      "id": "paycor-stadium",
+      "city": "Cincinnati, OH",
+      "map": "CIN"
+    },
+    "Paul Brown Stadium": {
+      "id": "paycor-stadium",
+      "city": "Cincinnati, OH",
+      "map": "CIN"
+    },
+    "Empower Field at Mile High": {
+      "id": "empower-field-at-mile-high",
+      "city": "Denver, CO",
+      "map": "DEN"
+    },
+    "Invesco Field at Mile High": {
+      "id": "empower-field-at-mile-high",
+      "city": "Denver, CO",
+      "map": "DEN"
+    },
+    "Acrisure Stadium": {
+      "id": "acrisure-stadium",
+      "city": "Pittsburgh, PA",
+      "map": "PIT"
+    },
+    "Heinz Field": {
+      "id": "acrisure-stadium",
+      "city": "Pittsburgh, PA",
+      "map": "PIT"
+    },
+    "The Coliseum": {
+      "id": "nissan-stadium",
+      "city": "Nashville, TN",
+      "map": "TEN"
+    },
+    "NRG Stadium": {
+      "id": "nrg-stadium",
+      "city": "Houston, TX",
+      "map": "HOU"
+    },
+    "Reliant Stadium": {
+      "id": "nrg-stadium",
+      "city": "Houston, TX",
+      "map": "HOU"
+    },
+    "Gillette Stadium": {
+      "id": "gillette-stadium",
+      "city": "Foxborough, MA",
+      "map": "NE"
+    },
+    "Ravens Stadium": {
+      "id": "m&t-bank-stadium",
+      "city": "Baltimore, MD",
+      "map": "BAL"
+    },
+    "Lumen Field": {
+      "id": "lumen-field",
+      "city": "Seattle, WA",
+      "map": "SEA"
+    },
+    "Seahawks Stadium": {
+      "id": "lumen-field",
+      "city": "Seattle, WA",
+      "map": "SEA"
+    },
+    "Ford Field": {
+      "id": "ford-field",
+      "city": "Detroit, MI",
+      "map": "DET"
+    },
+    "Lincoln Financial Field": {
+      "id": "lincoln-financial-field",
+      "city": "Philadelphia, PA",
+      "map": "PHI"
+    },
+    "Qwest Field": {
+      "id": "lumen-field",
+      "city": "Seattle, WA",
+      "map": "SEA"
+    },
+    "Dolphin Stadium": {
+      "id": "hard-rock-stadium",
+      "city": "Miami Gardens, FL",
+      "map": "MIA"
+    },
+    "LP Field": {
+      "id": "nissan-stadium",
+      "city": "Nashville, TN",
+      "map": "TEN"
+    },
+    "State Farm Stadium": {
+      "id": "state-farm-stadium",
+      "city": "Glendale, AZ",
+      "map": "ARI"
+    },
+    "University of Phoenix Stadium": {
+      "id": "state-farm-stadium",
+      "city": "Glendale, AZ",
+      "map": "ARI"
+    },
+    "Jacksonville Municipal Stadium": {
+      "id": "everbank-stadium",
+      "city": "Jacksonville, FL",
+      "map": "JAX"
+    },
+    "Lucas Oil Stadium": {
+      "id": "lucas-oil-stadium",
+      "city": "Indianapolis, IN",
+      "map": "IND"
+    },
+    "AT&T Stadium": {
+      "id": "at&t-stadium",
+      "city": "Arlington, TX",
+      "map": "DAL"
+    },
+    "Cowboys Stadium": {
+      "id": "at&t-stadium",
+      "city": "Arlington, TX",
+      "map": "DAL"
+    },
+    "EverBank Field": {
+      "id": "everbank-stadium",
+      "city": "Jacksonville, FL",
+      "map": "JAX"
+    },
+    "MetLife Stadium": {
+      "id": "metlife-stadium",
+      "city": "East Rutherford, NJ",
+      "map": "NYJ"
+    },
+    "New Meadowlands Stadium": {
+      "id": "metlife-stadium",
+      "city": "East Rutherford, NJ",
+      "map": "NYJ"
+    },
+    "Sun Life Stadium": {
+      "id": "hard-rock-stadium",
+      "city": "Miami Gardens, FL",
+      "map": "MIA"
+    },
+    "Sports Authority Field at Mile High": {
+      "id": "empower-field-at-mile-high",
+      "city": "Denver, CO",
+      "map": "DEN"
+    },
+    "Mercedes-Benz Superdome": {
+      "id": "caesars-superdome",
+      "city": "New Orleans, LA",
+      "map": "NO"
+    },
+    "CenturyLink Field": {
+      "id": "lumen-field",
+      "city": "Seattle, WA",
+      "map": "SEA"
+    },
+    "FirstEnergy Stadium": {
+      "id": "huntington-bank-field",
+      "city": "Cleveland, OH",
+      "map": "CLE"
+    },
+    "Levi's Stadium": {
+      "id": "levi's-stadium",
+      "city": "Santa Clara, CA",
+      "map": "SF"
+    },
+    "New Era Field": {
+      "id": "orchard-park-1973",
+      "city": "Orchard Park, NY",
+      "map": null
+    },
+    "U.S. Bank Stadium": {
+      "id": "u.s.-bank-stadium",
+      "city": "Minneapolis, MN",
+      "map": "MIN"
+    },
+    "Mercedes-Benz Stadium": {
+      "id": "mercedes-benz-stadium",
+      "city": "Atlanta, GA",
+      "map": "ATL"
+    },
+    "TIAA Bank Stadium": {
+      "id": "everbank-stadium",
+      "city": "Jacksonville, FL",
+      "map": "JAX"
+    },
+    "SoFi Stadium": {
+      "id": "sofi-stadium",
+      "city": "Inglewood, CA",
+      "map": "LAC"
+    },
+    "Allegiant Stadium": {
+      "id": "allegiant-stadium",
+      "city": "Las Vegas, NV",
+      "map": "LV"
+    },
+    "City Stadium": {
+      "id": "lambeau-field",
+      "city": "Green Bay, WI",
+      "map": "GB"
+    },
+    "Joe Robbie Stadium": {
+      "id": "hard-rock-stadium",
+      "city": "Miami Gardens, FL",
+      "map": "MIA"
+    }
+  },
+  "events": {
+    "1920-10-03-columbus-dayton": "Triangle Park",
+    "1920-10-03-muncie-rock": "Douglas Park",
+    "1920-10-10-columbus-akron": "Akron League Park",
+    "1920-10-10-ARI-tigers": "Cubs Park",
+    "1920-10-10-cle20-dayton": "Triangle Park",
+    "1920-10-10-hammond-rock": "Douglas Park",
+    "1920-10-17-CHI-rock": "Douglas Park",
+    "1920-10-17-cle20-canton": "Lakeside Park",
+    "1920-10-17-heralds-tigers": "Cubs Park",
+    "1920-10-17-hammond-dayton": "Triangle Park",
+    "1920-10-24-columbus-heralds": "Mack Park",
+    "1920-10-24-cle20-akron": "Akron League Park",
+    "1920-10-24-canton-dayton": "Triangle Park",
+    "1920-10-24-CHI-tigers": "Cubs Park",
+    "1920-10-24-ARI-rock": "Douglas Park",
+    "1920-10-31-roch-buffalo": "Canisius Field",
+    "1920-10-31-heralds-ARI": "Cubs Park",
+    "1920-10-31-columbus-cle20": "Dunn Field",
+    "1920-10-31-akron-canton": "Lakeside Park",
+    "1920-10-31-tigers-rock": "Douglas Park",
+    "1920-11-07-canton-cle20": "Dunn Field",
+    "1920-11-07-CHI-rock": "Douglas Park",
+    "1920-11-07-ARI-tigers": "Cubs Park",
+    "1920-11-14-tigers-canton": "Lakeside Park",
+    "1920-11-14-akron-cle20": "Dunn Field",
+    "1920-11-14-dayton-rock": "Douglas Park",
+    "1920-11-14-columbus-buffalo": "Canisius Field",
+    "1920-11-21-hammond-CHI": "Staley Field",
+    "1920-11-21-canton-buffalo": "Canisius Field",
+    "1920-11-21-dayton-akron": "Akron League Park",
+    "1920-11-25-heralds-dayton": "Triangle Park",
+    "1920-11-25-canton-akron": "Akron League Park",
+    "1920-11-25-CHI-tigers": "Cubs Park",
+    "1920-11-28-cle20-buffalo": "Buffalo Baseball Park",
+    "1920-11-28-CHI-ARI": "Normal Park",
+    "1920-11-28-akron-dayton": "Triangle Park",
+    "1920-12-04-canton-buffalo": "Polo Grounds",
+    "1920-12-05-akron-buffalo": "Buffalo Baseball Park",
+    "1920-12-05-CHI-ARI": "Cubs Park",
+    "1920-12-12-akron-CHI": "Cubs Park",
+    "1994-09-04-MIN-GB": "Lambeau Field",
+    "1994-09-11-MIA-GB": "Milwaukee County Stadium",
+    "1994-09-25-TB-GB": "Lambeau Field",
+    "1994-10-09-LAR-GB": "Lambeau Field",
+    "1994-11-06-DET-GB": "Milwaukee County Stadium",
+    "1994-11-13-NYJ-GB": "Lambeau Field",
+    "1994-12-11-CHI-GB": "Lambeau Field",
+    "1994-12-18-ATL-GB": "Milwaukee County Stadium",
+    "1994-12-31-DET-GB": "Lambeau Field",
+    "1932-12-18-DET-CHI": "Chicago Stadium",
+    "1933-12-17-NYG-CHI": "Wrigley Field",
+    "1934-12-09-CHI-NYG": "Polo Grounds",
+    "1935-12-15-NYG-DET": "University of Detroit Stadium",
+    "1936-12-13-GB-WAS": "Polo Grounds",
+    "1937-12-12-WAS-CHI": "Wrigley Field",
+    "1938-12-11-GB-NYG": "Polo Grounds",
+    "1939-12-10-NYG-GB": "State Fair Park",
+    "1940-12-08-CHI-WAS": "Griffith Stadium",
+    "1941-12-21-NYG-CHI": "Wrigley Field",
+    "1942-12-13-CHI-WAS": "Griffith Stadium",
+    "1943-12-26-WAS-CHI": "Wrigley Field",
+    "1944-12-17-GB-NYG": "Polo Grounds",
+    "1945-12-16-WAS-LAR": "Cleveland Stadium",
+    "1946-12-15-CHI-NYG": "Polo Grounds",
+    "1947-12-28-PHI-ARI": "Comiskey Park",
+    "1948-12-19-ARI-PHI": "Shibe Park",
+    "1949-12-18-PHI-LAR": "Los Angeles Memorial Coliseum",
+    "1950-12-24-LAR-CLE": "Cleveland Stadium",
+    "1951-12-23-CLE-LAR": "Los Angeles Memorial Coliseum",
+    "1952-12-28-DET-CLE": "Cleveland Stadium",
+    "1953-12-27-CLE-DET": "Briggs Stadium",
+    "1954-12-26-DET-CLE": "Cleveland Stadium",
+    "1955-12-26-CLE-LAR": "Los Angeles Memorial Coliseum",
+    "1956-12-30-CHI-NYG": "Yankee Stadium",
+    "1957-12-29-CLE-DET": "Briggs Stadium",
+    "1958-12-28-IND-NYG": "Yankee Stadium",
+    "1959-12-27-NYG-IND": "Memorial Stadium",
+    "1960-12-26-GB-PHI": "Franklin Field",
+    "1961-12-31-NYG-GB": "City Stadium",
+    "1962-12-30-GB-NYG": "Yankee Stadium",
+    "1963-12-29-NYG-CHI": "Wrigley Field",
+    "1964-12-27-IND-CLE": "Cleveland Stadium",
+    "1966-01-02-CLE-GB": "Lambeau Field",
+    "1967-01-01-GB-DAL": "Cotton Bowl",
+    "1967-12-31-DAL-GB": "Lambeau Field",
+    "1968-12-29-IND-CLE": "Cleveland Stadium",
+    "1970-01-04-CLE-MIN": "Metropolitan Stadium",
+    "1971-01-17-IND-DAL": "Miami Orange Bowl",
+    "1972-01-16-DAL-MIA": "Tulane Stadium",
+    "1973-01-14-MIA-WAS": "Los Angeles Memorial Coliseum",
+    "1974-01-13-MIA-MIN": "Rice Stadium",
+    "1975-01-12-MIN-PIT": "Tulane Stadium",
+    "1976-01-18-DAL-PIT": "Miami Orange Bowl",
+    "1977-01-09-MIN-LV": "Rose Bowl",
+    "1978-01-15-DAL-DEN": "Louisiana Superdome",
+    "1979-01-21-DAL-PIT": "Miami Orange Bowl",
+    "1980-01-20-PIT-LAR": "Rose Bowl",
+    "1981-01-25-PHI-LV": "Louisiana Superdome",
+    "1982-01-24-CIN-SF": "Pontiac Silverdome",
+    "1983-01-30-MIA-WAS": "Rose Bowl",
+    "1984-01-22-LV-WAS": "Tampa Stadium",
+    "1985-01-20-MIA-SF": "Stanford Stadium",
+    "1986-01-26-CHI-NE": "Louisiana Superdome",
+    "1987-01-25-DEN-NYG": "Rose Bowl",
+    "1988-01-31-DEN-WAS": "San Diego–Jack Murphy Stadium",
+    "1989-01-22-CIN-SF": "Joe Robbie Stadium",
+    "1990-01-28-DEN-SF": "Louisiana Superdome",
+    "1991-01-27-BUF-NYG": "Tampa Stadium",
+    "1992-01-26-BUF-WAS": "Metrodome",
+    "1993-01-31-BUF-DAL": "Rose Bowl",
+    "1994-01-30-BUF-DAL": "Georgia Dome",
+    "1995-01-29-LAC-SF": "Joe Robbie Stadium",
+    "1996-01-28-DAL-PIT": "Sun Devil Stadium",
+    "1997-01-26-GB-NE": "Louisiana Superdome",
+    "1998-01-25-DEN-GB": "Qualcomm Stadium",
+    "1999-01-31-ATL-DEN": "Pro Player Stadium"
+  }
+}
