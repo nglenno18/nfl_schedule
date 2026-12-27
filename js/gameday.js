@@ -48,7 +48,8 @@ export function gameDayInfo(g) {
   const time = d ? timeLocal.format(d) : null;
   // Compact, but retains both minutes and AM/PM.
   const compactTime = time ? time.replace(/\s*AM$/i, "a").replace(/\s*PM$/i, "p") : null;
-  return { date, day, time, compactTime, holiday, category };
+  const network = typeof g.network === "string" && g.network.trim() ? g.network.trim() : "TBD";
+  return { date, day, time, compactTime, holiday, category, network };
 }
 
 /** Dates first, then kickoff instants; known-date/unknown-time games come last

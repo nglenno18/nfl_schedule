@@ -19,6 +19,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { preserveNetworks } = require("./refresh-networks.js");
 
 const root = path.join(__dirname, "..");
 const seasonsDir = path.join(root, "data/seasons");
@@ -441,7 +442,10 @@ function main() {
       const finishes = prev && prev.status === "final" ? prev.divisionFinish : null;
       s = project(y, real, finishes || null, updated);
     }
-    writeJson(path.join(seasonsDir, `${y}.json`), s);
+    const file = path.join(seasonsDir, `${y}.json`);
+    if (rows && s.status !== "projected" && fs.existsSync(file))
+      preserveNetworks(s, JSON.parse(fs.readFileSync(file, "utf8")));
+    writeJson(file, s);
     written.push({ season: y, status: s.status, file: `${y}.json` });
   }
 

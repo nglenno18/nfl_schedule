@@ -10,7 +10,7 @@ From [nflverse/nfldata](https://github.com/nflverse/nfldata) `games.csv` and `st
 - **Week 18** dates and times are set by the NFL after week 17. Until then nflverse shows every week-18 game on one placeholder date and time, so the script leaves `date` and `kickoff` out for those games.
 - **International and neutral-site venues** are a small table in the script (`VENUES`), checked against NFL.com's announcements, because some nflverse stadium ids for those games are wrong.
 - **Results** are filled in for games that have been played. A season is `final` once every regular-season game has a result, and then gets `divisionFinish` from `standings.csv`.
-- **TV networks** are not in the nflverse data, so `network` is left out for now.
+- **TV networks** are enriched from ESPN NFL scoreboard broadcast listings with `node scripts/refresh-networks.js`. The script uses the US national listings and matches season, week, away/home teams and kickoff. Unlisted networks stay undecided; the Game Day displays show TBD. The daily and manual refreshes update listings, and score-only rebuilds preserve a verified network unless the kickoff changes.
 
 ## Projected seasons (after the current season)
 

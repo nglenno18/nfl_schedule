@@ -6,7 +6,7 @@
 
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile, showTile } from "./timeline.js";
-import { upcomingWeek, groupGameDays } from "./gameday.js";
+import { upcomingWeek, groupGameDays, gameDayInfo } from "./gameday.js";
 import { paintTeam } from "./colors.js";
 import { renderStadiumPanel, stadiumOf } from "./stadiums.js";
 import { starButton } from "./interested.js";
@@ -195,9 +195,10 @@ export function renderGameDay(root, league, season, now = new Date()) {
         const g = { ...game, season: season.season, seasonStatus: season.status };
         const matchup = el("span", "gd-matchup", shortcutTeam(league, g.away),
           el("span", "gd-at", "@"), shortcutTeam(league, g.home));
-        const tile = el("button", "gd-game", matchup);
+        const network = gameDayInfo(g).network;
+        const tile = el("button", "gd-game", matchup, el("span", "gd-network", network));
         tile.type = "button";
-        tile.setAttribute("aria-label", `${teamName(league, g.away)} at ${teamName(league, g.home)}, ${label}`);
+        tile.setAttribute("aria-label", `${teamName(league, g.away)} at ${teamName(league, g.home)}, ${label}, ${network}`);
         tile.addEventListener("click", (e) => {
           e.stopPropagation();
           showTile(tile, gameCard(league, g, { focus: null, showWhen: true, favs: true }));
