@@ -96,24 +96,25 @@ assert.equal(placeCallout({width: 360,height: 550}, {x: 0,y: 20,width: 360,heigh
 assert.equal(placeCallout(bounds, null, popup).dock, true);
 assert.equal(placeCallout(bounds, {x: NaN,y: 0,width: 20,height: 20}, popup).dock, true);
 // Thought bubbles must fit the viewport and leave the selected pin uncovered,
-// including small phone maps, edge pins, and a long expandable stadium card.
+// including small phone maps and edge pins. The bubble contains only the short script.
 for (const [viewport, pin, size] of [
-  [{width:320,height:510},{x:257,y:270,width:10,height:10},{width:300,height:420}],
-  [{width:375,height:750},{x:160,y:315,width:12,height:12},{width:320,height:280}],
-  [{width:375,height:750},{x:265,y:280,width:10,height:10},{width:320,height:440}],
-  [{width:1280,height:730},{x:810,y:490,width:18,height:18},{width:320,height:280}],
-  [{width:1280,height:730},{x:8,y:18,width:12,height:12},{width:320,height:500}],
-  [{width:320,height:510},{x:302,y:480,width:9,height:9},{width:300,height:330}]
+  [{width:320,height:282},{x:257,y:175,width:10,height:10},{width:236,height:96}],
+  [{width:375,height:420},{x:160,y:155,width:12,height:12},{width:245,height:82}],
+  [{width:375,height:420},{x:265,y:280,width:10,height:10},{width:245,height:104}],
+  [{width:1280,height:480},{x:810,y:290,width:18,height:18},{width:250,height:80}],
+  [{width:1280,height:480},{x:8,y:18,width:12,height:12},{width:250,height:86}],
+  [{width:320,height:282},{x:302,y:250,width:9,height:9},{width:236,height:90}]
 ]) {
   const b = placeThoughtBubble(viewport,pin,size);
   assert.ok(b, "valid visible pin has a floating bubble");
   assert.ok(b.x>=0 && b.y>=0 && b.x+b.width<=viewport.width && b.y+b.height<=viewport.height, "bubble inside viewport");
   assert.ok(b.x+b.width<=pin.x || b.x>=pin.x+pin.width || b.y+b.height<=pin.y || b.y>=pin.y+pin.height, "bubble never covers its pin");
-  assert.ok(b.height<=size.height && b.height>=112, "content height adapts while navigation remains available");
+  assert.equal(b.height,size.height, "the entire short pitch fits without scrolling or clipping");
   assert.equal(b.dots.length,2);
   assert.ok(b.dots.every(d => d.x>=0 && d.y>=0 && d.x<=viewport.width && d.y<=viewport.height), "trail stays visible");
 }
 assert.equal(placeThoughtBubble({width:320,height:510},null,{width:300,height:250}),null);
+assert.equal(placeThoughtBubble({width:320,height:260},{x:160,y:125,width:12,height:12},{width:250,height:160}),null,"never cap or clip a bubble to fit an impossible placement");
 assert.equal(TOUR_STEPS.length, 13, "standalone playoff race slide removed");
 assert.deepEqual(TOUR_STEPS[0].text, [
   "Every stadium, every season.",
@@ -124,6 +125,7 @@ assert.deepEqual(TOUR_STEPS[0].text, [
   "Well, now you know! With Stadium Season, every stadium is just a click away. Every potential matchup, every season, right at your fingertips. It's never too early to start a Game Plan!"
 ], "keep the original pitch verbatim except the approved Miami substitution");
 assert.equal(TOUR_STEPS.filter(s => s.preview.startsWith("rotation")).length, 1);
+assert.equal(TOUR_STEPS.find(s => s.preview === "visits").title, "Make it yours");
 assert.deepEqual(TOUR_STEPS.slice(3,5).map(s=>s.preview),["picture","cheer"],"picture and Cheer Chart follow division rotation without a redundant standings slide");
 assert.match(TOUR_STEPS.find(s => s.preview === "rotation").text.join(" "), /division matchups.*Swipe or click the arrows/i);
 assert.equal(TOUR_STEPS.filter(s => ["timeline", "game"].includes(s.preview)).length, 1);
@@ -153,7 +155,7 @@ trigger.click();
 assert.equal(document.body.querySelectorAll("dialog[open]").length, 1);
 assert.ok(script().querySelector(".intro-cover-logo"), "cover displays the existing masthead logo");
 assert.equal(script().querySelector("h2").textContent, "Welcome to Stadium Season!");
-assert.deepEqual(script().children.filter(n => n.tagName !== "svg").map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."], "welcome title and tagline occupy their own section");
+assert.deepEqual(script().children.filter(n => n.tagName !== "svg").map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season.", "A visualization of the NFL Schedule, with a special focus on stadiums and locations."], "welcome title and tagline occupy their own section");
 assert.ok(!script().querySelector(".sf-toggle"), "welcome has no stadium card");
 assert.equal(dialog().querySelector(".intro-stop-count").hidden, true, "no stadium counter on the welcome section");
 click("Copy link"); await wait();
@@ -188,11 +190,11 @@ assert.equal(spot.hidden, false, "foreign origin ignored");
 message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: null});
 assert.equal(spot.hidden, true, "missing or offscreen target clears spotlight");
 // Each original example is a guided popout with its real stadium card.
-const narration = [script().querySelector("p").textContent];
+const narration = script().children.filter(n => n.tagName === "p").map(n => n.textContent);
 const examples = [
-  ["MIA", "Hard Rock Stadium", 1, 3],
+  ["MIA", "Hard Rock Stadium", 2, 3],
   ["KC", "GEHA Field at Arrowhead Stadium", 3, 4],
-  ["CHI", "Soldier Field", 4, 6],
+  ["CHI", "Soldier Field", 4, 5],
 ];
 for (const [i, [team, name, start, end]] of examples.entries()) {
   click("Next ›");
@@ -206,11 +208,18 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   assert.ok(!script().textContent.includes("Welcome to Stadium Season!"), "heading does not repeat on a stadium stop");
   assert.ok(frame.className.includes("intro-preview-locked"));
   assert.equal(frame.getAttribute("tabindex"), "-1");
-  const paragraphs = script().children.filter(n => n.tagName === "p").map(n => n.textContent);
-  assert.deepEqual(paragraphs, TOUR_STEPS[0].text.slice(start,end));
-  narration.push(...paragraphs);
+  const bubble = dialog().querySelector(".intro-thought");
+  assert.ok(bubble && !bubble.hidden, "a separate thought bubble is visible");
+  assert.equal(bubble.textContent, TOUR_STEPS[0].text.slice(start,end).join(""), "only the individual example belongs inside the thought bubble");
+  assert.equal(bubble.querySelectorAll("button").length, 0, "navigation must stay in the pinned bottom panel");
+  assert.equal(bubble.querySelector(".sf-toggle"), null, "stadium facts must not be inside the thought bubble");
+  narration.push(bubble.textContent);
+  if (team === "CHI") {
+    assert.ok(script().textContent.includes(TOUR_STEPS[0].text[5]), "concluding paragraph remains in the bottom panel");
+    narration.push(TOUR_STEPS[0].text[5]);
+  }
   const card = script().querySelector(".sf-toggle");
-  assert.ok(card, "real stadium card in popout");
+  assert.ok(card, "real stadium card in pinned bottom panel");
   assert.ok(card.textContent.includes(name));
   assert.match(card.textContent, /seats/);
   card.open = true;
@@ -219,10 +228,13 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   assert.match(card.textContent, /Avg. ticket price/);
   card.open = false;
   card.dispatchEvent(new Event("toggle"));
-  message(frame.contentWindow, {type:"stadium-tour-result", request:msg.request, rect:hit, anchorRect:{x:150+i*55,y:190+i*40,width:12,height:12}});
-  assert.ok(dialog().querySelector(".intro-popup").className.includes("intro-thought"));
-  assert.ok(dialog().querySelector(".intro-popup").className.includes("intro-anchored"));
-  assert.ok(!dialog().querySelector(".intro-content").className.includes("docked"), "stadium bubble floats over the map");
+  message(frame.contentWindow, {type:"stadium-tour-result", request:msg.request, rect:hit, anchorRect:{x:150+i*55,y:190+i*40,width:12,height:12}, matchup:"Packers at " + name + " · upcoming games"});
+  assert.equal(script().querySelector(".intro-matchup").textContent, "Packers at " + name + " · upcoming games");
+  assert.ok(!dialog().querySelector(".intro-popup").className.includes("intro-thought"));
+  assert.ok(bubble.className.includes("intro-anchored"));
+  assert.ok(dialog().querySelector(".intro-content").className.includes("docked"), "stadium facts and navigation stay docked beneath the map");
+  assert.ok(dialog().querySelector(".intro-popup").querySelectorAll("button").includes(findButton("Back")));
+  assert.ok(dialog().querySelector(".intro-popup").querySelectorAll("button").includes(findButton(team === "CHI" ? "Start tour" : "Next ›")));
   assert.equal(dialog().querySelector(".intro-thought-trail").hidden,false);
   assert.equal(dialog().querySelectorAll(".intro-thought-dot").length,2);
   const trail = dialog().querySelector(".intro-thought-trail");
@@ -236,10 +248,11 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
 }
 assert.deepEqual(narration, TOUR_STEPS[0].text);
 click("Back"); click("Back"); click("Back");
-assert.deepEqual(script().children.filter(n => n.tagName !== "svg").map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season."]);
+assert.deepEqual(script().children.filter(n => n.tagName !== "svg").map(n => n.textContent), ["Welcome to Stadium Season!", "Every stadium, every season.", "A visualization of the NFL Schedule, with a special focus on stadiums and locations."]);
 assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
 assert.equal(findButton("Back").disabled, true);
 assert.equal(dialog().querySelector(".intro-thought-trail").hidden,true,"thought trail disappears on cover");
+assert.equal(dialog().querySelector(".intro-thought").hidden,true,"thought bubble disappears on cover");
 click("Next ›"); click("Next ›"); click("Next ›");
 click("Back");
 assert.equal(frame.contentWindow.messages.at(-1).data.example, "KC");
@@ -250,6 +263,7 @@ assert.equal(frame.contentWindow.messages.at(-1).data.step, "signin");
 assert.ok(frame.className.includes("intro-preview-locked"), "Google preview locked");
 assert.equal(frame.getAttribute("tabindex"), "-1");
 assert.deepEqual(HEADER_GUIDE.map(x => x.label), ["Sign in", "Game Day", "Division rotation", "Playoff standings"]);
+assert.equal(script().querySelector("h2").textContent, "Your starting lineup");
 assert.equal(script().querySelectorAll(".intro-guide-item").length, 4, "all four controls explained on one slide");
 const signinReq = frame.contentWindow.messages.at(-1).data.request;
 const headerRects = [
@@ -310,7 +324,7 @@ assert.match(price.textContent, /\$471/);
 assert.match(price.textContent, /Nov 26, 2026/);
 console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
 // Check that the real preview module and its imports resolve.
-const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText, welcomeExampleView, chooseTourPlayoffTeam } = await import("../js/tour-preview.js");
+const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText, welcomeExampleView, chooseTourPlayoffTeam, welcomeMatchupSummary } = await import("../js/tour-preview.js");
 assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
 assert.equal(typeof upcomingDenverGames, "function");
 const liveOdds = (gb,other) => new Map([["GB",{alive:gb>0,playoffs:gb}],["CHI",{alive:other>0,playoffs:other}],["SEA",{alive:true,playoffs:.76}],["NO",{alive:false,playoffs:0}]]);
@@ -328,6 +342,16 @@ for (const [id, stadium, key] of [["MIA", "Hard Rock Stadium", "MIA"], ["KC", "G
   assert.deepEqual(selected.view.years, exampleYears.slice(0, 7));
   assert.equal(selected.view.vs.size, 0);
 }
+const sample = [
+  {season:2027, seasonStatus:"projected", away:"GB", home:"KC"},
+  {season:2029, seasonStatus:"projected", away:"GB", home:{division:"AFC-W",finish:2}},
+  {season:2030, seasonStatus:"projected", away:"KC", home:"GB"},
+  {season:2031, seasonStatus:"projected", away:"GB", home:"KC", venue:{name:"Neutral field"}},
+  {season:2032, seasonStatus:"projected", away:"GB", home:"KC",result:{away:17,home:14}},
+  {season:2033, seasonStatus:"projected", away:"GB", home:"KC"}
+];
+assert.equal(welcomeMatchupSummary(league, sample, welcomeExampleView(league, exampleYears, "KC")), "Packers @ Chiefs · 2027 projected · 2029 possible by standings");
+assert.equal(welcomeMatchupSummary(league, [], welcomeExampleView(league, exampleYears, "MIA")), "Packers @ Dolphins · No upcoming matchups through 2032");
 assert.equal(welcomeExampleView(league, exampleYears, "LAC"), null, "old LA stop is no longer a demo destination");
 assert.equal(welcomeExampleView(league, exampleYears, "DEN"), null, "unlisted message cannot select an arbitrary example");
 assert.equal(welcomeExampleView(league, exampleYears).view.at.size, 0, "plain welcome keeps the map unfiltered");

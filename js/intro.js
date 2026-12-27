@@ -29,10 +29,10 @@ export const HEADER_GUIDE = [
 
 // A dedicated welcome cover, then one guided stop per destination.
 const WELCOME_PANELS = [
-  { start: 0, end: 1 },
-  { team: "MIA", start: 1, end: 3 },
+  { start: 0, end: 2 },
+  { team: "MIA", start: 2, end: 3 },
   { team: "KC", start: 3, end: 4 },
-  { team: "CHI", start: 4, end: 6 }
+  { team: "CHI", start: 4, end: 5 }
 ];
 
 // Approved narration; review-only wording changes live in the design document.
@@ -51,7 +51,7 @@ export const TOUR_STEPS = [
   },
   {
     "preview": "signin",
-    "title": "Make it yours",
+    "title": "Your starting lineup",
     "text": [
       "Sign in with Google to keep your Game Plan and My Visits across your devices."
     ]
@@ -128,7 +128,7 @@ export const TOUR_STEPS = [
   },
   {
     "preview": "visits",
-    "title": "Every stadium, every season",
+    "title": "Make it yours",
     "text": [
       "Keep track of the stadiums you've visited. I've already found games I didn't clock and stadiums I didn't know were changing. Time to start your own Game Plan!"
     ]
@@ -167,40 +167,38 @@ export function placeCallout(viewport, target, popup) {
   const fit = choices.find(p => p.x >= pad && p.y >= pad && p.x+pw <= w-pad && p.y+ph <= h-pad);
   return fit ? { ...fit, dock: false } : { dock: true };
 }
-// A thought bubble can sit above/below the pin even on a narrow phone.
-// Fit the complete card when possible, otherwise cap its scrollable body
-// to the available space. The fixed navigation and selected marker stay clear.
+// Place the short narration bubble in full, never on top of its pinned marker
+// or the separate, docked stadium information. The map viewport excludes the card.
 export function placeThoughtBubble(viewport, pin, popup) {
   const {width:w,height:h} = viewport;
-  const pad=10, gap=26, minHeight=112;
-  if (!pin || ![w,h,pin.x,pin.y,pin.width,pin.height,popup.width,popup.height].every(Number.isFinite)
-      || pin.width <= 0 || pin.height <= 0 || popup.width <= 0 || popup.height <= 0
-      || pin.x < 0 || pin.y < 0 || pin.x+pin.width > w || pin.y+pin.height > h) return null;
-  const width = Math.min(popup.width,w-2*pad);
-  if (width < 180 || h < minHeight+2*pad) return null;
+  const {width,height} = popup;
+  const pad=8, gap=20;
+  if (!pin || ![w,h,pin.x,pin.y,pin.width,pin.height,width,height].every(Number.isFinite)
+      || pin.width <= 0 || pin.height <= 0 || width <= 0 || height <= 0
+      || pin.x < 0 || pin.y < 0 || pin.x+pin.width > w || pin.y+pin.height > h
+      || width+2*pad>w || height+2*pad>h) return null;
   const {x,y,width:pw,height:ph} = pin;
   const cx=x+pw/2, cy=y+ph/2;
-  const cap=Math.min(360,Math.max(minHeight,Math.floor(h*.56)));
-  const desired=Math.min(popup.height,cap), sideRoom=Math.min(h-2*pad,cap), sideHeight=Math.min(desired,sideRoom);
   const horizontalX=clamp(cx-width/2,pad,w-width-pad);
-  const aboveRoom=Math.min(y-gap-pad,cap), belowRoom=Math.min(h-y-ph-gap-pad,cap);
-  const aboveHeight=Math.min(desired,aboveRoom), belowHeight=Math.min(desired,belowRoom);
-  const choices=[];
-  if (x+pw+gap+width<=w-pad) choices.push({side:"right",x:x+pw+gap,y:clamp(cy-sideHeight/2,pad,h-sideHeight-pad),height:sideHeight,maxHeight:sideRoom});
-  if (x-gap-width>=pad) choices.push({side:"left",x:x-gap-width,y:clamp(cy-sideHeight/2,pad,h-sideHeight-pad),height:sideHeight,maxHeight:sideRoom});
-  if (aboveHeight>=Math.min(desired,minHeight)) choices.push({side:"above",x:horizontalX,y:y-gap-aboveHeight,height:aboveHeight,maxHeight:aboveRoom});
-  if (belowHeight>=Math.min(desired,minHeight)) choices.push({side:"below",x:horizontalX,y:y+ph+gap,height:belowHeight,maxHeight:belowRoom});
-  const b=choices.find(c=>c.height>=desired) ?? choices.sort((a,b)=>b.height-a.height)[0];
+  const verticalY=clamp(cy-height/2,pad,h-height-pad);
+  const choices=[
+    {side:"right",x:x+pw+gap,y:verticalY},
+    {side:"left",x:x-gap-width,y:verticalY},
+    {side:"above",x:horizontalX,y:y-gap-height},
+    {side:"below",x:horizontalX,y:y+ph+gap}
+  ];
+  const b=choices.find(c=>c.x>=pad && c.y>=pad && c.x+width<=w-pad && c.y+height<=h-pad);
   if (!b) return null;
-  const edgeX=clamp(cx,b.x+17,b.x+width-17), edgeY=clamp(cy,b.y+17,b.y+b.height-17);
+  const edgeX=clamp(cx,b.x+Math.min(17,width/2),b.x+width-Math.min(17,width/2));
+  const edgeY=clamp(cy,b.y+Math.min(17,height/2),b.y+height-Math.min(17,height/2));
   const ends={
     right:[{x:x+pw,y:cy},{x:b.x,y:edgeY}],
     left:[{x,y:cy},{x:b.x+width,y:edgeY}],
-    above:[{x:cx,y},{x:edgeX,y:b.y+b.height}],
+    above:[{x:cx,y},{x:edgeX,y:b.y+height}],
     below:[{x:cx,y:y+ph},{x:edgeX,y:b.y}]
   };
   const [a,z]=ends[b.side];
-  return {...b,width,dots:[.25,.66].map(t=>({x:a.x+(z.x-a.x)*t,y:a.y+(z.y-a.y)*t}))};
+  return {...b,width,height,dots:[.22,.65].map(t=>({x:a.x+(z.x-a.x)*t,y:a.y+(z.y-a.y)*t}))};
 }
 function rectInView(rect, w, h, pad = 4) {
   if (!rect || ![rect.x,rect.y,rect.width,rect.height].every(Number.isFinite)) return null;
@@ -261,7 +259,12 @@ export function openIntroduction(trigger) {
   const thoughtTrail = el("div", "intro-thought-trail", ...thoughtDots);
   thoughtTrail.setAttribute("aria-hidden", "true");
   thoughtTrail.hidden = true;
-  const preview = el("div", "intro-preview-frame", frame, spotlight, thoughtTrail);
+  const thoughtBubble = el("div", "intro-thought");
+  thoughtBubble.setAttribute("role", "note");
+  thoughtBubble.setAttribute("aria-label", "Stadium story");
+  thoughtBubble.setAttribute("aria-live", "polite");
+  thoughtBubble.hidden = true;
+  const preview = el("div", "intro-preview-frame", frame, spotlight, thoughtTrail, thoughtBubble);
   const content = el("div", "intro-content", preview);
   const close = button("×", () => dlg.close(), "intro-close");
   close.setAttribute("aria-label", "Close introduction");
@@ -334,37 +337,37 @@ export function openIntroduction(trigger) {
       setRect(masks[2],x+tw,y,w-x-tw,th);
       setRect(masks[3],0,y+th,w,h-y-th);
     }
-    // The three opening stories float on the map at every normal viewport
-    // size; never shrink the iframe into a bottom sheet merely to fit text.
     thoughtTrail.hidden = true;
+    thoughtBubble.hidden = !thought;
+    thoughtBubble.classList.toggle("intro-anchored", false);
     if (thought) {
-      docked = false;
-      content.classList.toggle("docked", false);
-      const pin = rectInView(anchorRect, w, h, 2);
-      popup.classList.toggle("intro-anchored", !!pin);
-      const extra = Math.max(0, (script.scrollHeight || 0) - (script.clientHeight || 0));
-      const placement = placeThoughtBubble({width:w,height:h}, pin, {width:popup.offsetWidth,height:popup.offsetHeight+extra});
+      // The stadium card and all controls are a separate, fixed bottom panel.
+      // Only the one-sentence story floats above the map.
+      docked = true;
+      content.classList.toggle("docked", true);
+      popup.style.left = popup.style.top = popup.style.maxHeight = "";
+      const { width: mapWidth, height: mapHeight } = preview.getBoundingClientRect();
+      const pin = rectInView(anchorRect, mapWidth, mapHeight, 1);
+      const placement = placeThoughtBubble({width:mapWidth,height:mapHeight}, pin,
+        {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight});
       if (placement) {
-        popup.style.left = placement.x+"px";
-        popup.style.top = placement.y+"px";
-        popup.style.maxHeight = Math.floor(placement.maxHeight)+"px";
-        popup.classList.toggle("intro-anchored", true);
+        thoughtBubble.style.left = placement.x+"px";
+        thoughtBubble.style.top = placement.y+"px";
+        thoughtBubble.classList.toggle("intro-anchored", true);
         thoughtTrail.hidden = false;
         placement.dots.forEach((dot,i) => {
-          const size=i===0 ? 7 : 12;
+          const size=i===0 ? 6 : 10;
           setRect(thoughtDots[i],dot.x-size/2,dot.y-size/2,size,size);
         });
       } else {
-        popup.classList.toggle("intro-anchored", false);
-        // While map data is loading or a pin is unavailable, keep the bubble
-        // readable without drawing a misleading trail to a made-up point.
-        popup.style.maxHeight = Math.max(100,Math.floor(h*.60))+"px";
-        popup.style.left = Math.max(10,(w-popup.offsetWidth)/2)+"px";
-        popup.style.top = Math.max(10,h-popup.offsetHeight-10)+"px";
+        // Keep the narration readable while the true pin is loading; never
+        // invent a pin or draw a connecting trail to an unavailable point.
+        thoughtBubble.style.left = Math.max(8,(mapWidth-thoughtBubble.offsetWidth)/2)+"px";
+        thoughtBubble.style.top = (pin && pin.y < mapHeight/2
+          ? Math.max(8,mapHeight-thoughtBubble.offsetHeight-8) : 8)+"px";
       }
       return;
     }
-    popup.classList.toggle("intro-anchored", false);
     popup.style.maxHeight = "";
     // Keep a docking decision for this step: shrinking the frame must not
     // repeatedly switch between docked and floating layouts.
@@ -385,9 +388,17 @@ export function openIntroduction(trigger) {
   const recenter = () => frame.contentWindow?.postMessage({ type: "stadium-tour-recenter", request }, location.origin);
   const onResize = () => { docked = false; layout(); if (ready) recenter(); };
   window.addEventListener("resize", onResize);
-  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(layout) : null;
+  let previewSize = "";
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
+    layout();
+    const {width,height} = preview.getBoundingClientRect();
+    const size = `${width}×${height}`;
+    if (size !== previewSize && step === 0 && welcomePanel > 0 && ready && targetRect) recenter();
+    previewSize = size;
+  }) : null;
   observer?.observe(preview);
   observer?.observe(popup);
+  observer?.observe(thoughtBubble);
 
   // Reuse the same stadium facts component as the app, with its native
   // expandable details and no storage key. Late responses cannot affect a new stop.
@@ -415,6 +426,11 @@ export function openIntroduction(trigger) {
     if (e.data?.request !== request) return;
     if (e.data.type === "stadium-tour-result") {
       frameStatus.textContent = e.data.message || "Tour changes are not saved.";
+      if (step === 0 && welcomePanel > 0) {
+        const result = script.querySelector(".intro-matchup");
+        if (result) result.textContent = typeof e.data.matchup === "string" && e.data.matchup.length < 500
+          ? e.data.matchup : "Upcoming matchups could not load.";
+      }
       if (step !== 0 && TOUR_STEPS[step].preview !== "signin" && typeof e.data.text === "string" && e.data.text.length < 1000) {
         script.replaceChildren(el("h2", null, TOUR_STEPS[step].title), el("p", null, e.data.text));
       }
@@ -425,7 +441,7 @@ export function openIntroduction(trigger) {
       anchorRect = e.data.anchorRect ?? null;
       // The initial loading dock may become a floating callout once the
       // frame supplies a real target. Later scroll events keep docking stable.
-      if (e.data.type === "stadium-tour-result") docked = false;
+      if (e.data.type === "stadium-tour-result" && !(step === 0 && welcomePanel > 0)) docked = false;
       layout();
       if (e.data.type === "stadium-tour-result") recenter();
     }
@@ -450,7 +466,10 @@ export function openIntroduction(trigger) {
     frame.setAttribute("tabindex", locked ? "-1" : "0");
     popup.classList.toggle("intro-welcome", step === 0);
     popup.classList.toggle("intro-cover", welcomeCover);
-    popup.classList.toggle("intro-thought", step === 0 && !welcomeCover);
+    const stadiumStop = step === 0 && !welcomeCover;
+    popup.classList.toggle("intro-example-panel", stadiumStop);
+    thoughtBubble.hidden = !stadiumStop;
+    thoughtBubble.textContent = "";
     popup.classList.toggle("intro-header-guide", item.preview === "signin");
     if (step === 0) {
       const { team, start, end } = WELCOME_PANELS[welcomePanel];
@@ -461,8 +480,11 @@ export function openIntroduction(trigger) {
         const heading = el("h2", null, el("span", "intro-cover-welcome", "Welcome to "), el("span", "intro-cover-name", "Stadium Season!"));
         script.replaceChildren(...(logo ? [logo] : []), heading, ...paragraphs);
       } else {
-        const slot = el("div", "intro-stadium-card", el("p", "muted", "Loading stadium facts…"));
-        script.replaceChildren(...paragraphs, slot);
+        const slot = el("div", "intro-stadium-card sf-picked", el("p", "muted", "Loading stadium facts…"));
+        thoughtBubble.textContent = item.text.slice(start,end).join(" ");
+        const matchup = el("p", "intro-matchup", "Loading upcoming matchups…");
+        const conclusion = team === "CHI" ? el("p", "intro-conclusion", item.text[5]) : null;
+        script.replaceChildren(slot, matchup, ...(conclusion ? [conclusion] : []));
         renderWelcomeCard(slot, team, request);
       }
     } else if (item.preview === "signin") {
@@ -479,7 +501,7 @@ export function openIntroduction(trigger) {
     script.scrollTop = 0;
     targetRect = anchorRect = null;
     guideHighlights = [];
-    docked = step !== 0 || welcomeCover;
+    docked = true;
     popup.style.maxHeight = "";
     layout();
     if (item.preview) {
