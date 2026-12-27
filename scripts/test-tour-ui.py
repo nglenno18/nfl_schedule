@@ -34,11 +34,12 @@ with sync_playwright() as pw:
             panel = tour.locator(".intro-popup.intro-example-panel")
             expect(panel.locator(".sf-toggle")).to_contain_text(name)
             expect(panel.locator(".intro-matchup")).to_contain_text(f"Packers @ {opponent}")
-            bubble = tour.locator(".intro-thought.intro-anchored")
+            bubble = tour.locator(".intro-thought.intro-anchored:visible, .intro-thought-fallback:visible")
             expect(bubble).to_have_text(story)
+            expect(bubble.locator("em")).to_be_visible()
+            assert bubble.locator("em").evaluate("n => getComputedStyle(n).fontStyle") == "italic"
             expect(bubble.locator("button")).to_have_count(0)
             expect(bubble.locator(".sf-toggle")).to_have_count(0)
-            expect(tour.locator(".intro-thought-trail")).to_be_visible()
             expect(tour.locator(".intro-thought-dot")).to_have_count(2)
             expect(frame.locator(".tour-example-pin .dot")).to_be_visible()
             expect(football).to_be_visible()
@@ -51,13 +52,19 @@ with sync_playwright() as pw:
             assert abs(float(ball_xy[0])-expected_x) < .01 and abs(float(ball_xy[1])-expected_y) < .01
             expect(football.locator("animateMotion")).to_have_count(1 if width == 1280 and i > 0 else 0)
 
-            box, pin = bubble.bounding_box(), frame.locator(".tour-example-pin .dot").bounding_box()
+            box = bubble.bounding_box()
             panel_box = panel.bounding_box()
             assert box["x"] >= 0 and box["y"] >= 0
-            assert box["x"] + box["width"] <= width + 1 and box["y"] + box["height"] <= panel_box["y"] + 1
+            assert box["x"] + box["width"] <= width + 1
             assert abs(panel_box["y"] + panel_box["height"] - height) <= 1, (width, name, panel_box)
-            assert (box["x"] + box["width"] <= pin["x"] or box["x"] >= pin["x"] + pin["width"] or
-                    box["y"] + box["height"] <= pin["y"] or box["y"] >= pin["y"] + pin["height"]), (width,name,box,pin)
+            if "intro-thought-fallback" not in bubble.get_attribute("class"):
+                assert box["y"] + box["height"] <= panel_box["y"] + 1
+                expect(tour.locator(".intro-thought-trail")).to_be_visible()
+                for key in ("MIA", "KC", "CHI"):
+                    pin = frame.locator(f'.st-map .pin[data-key="{key}"] .dot').bounding_box()
+                    assert pin is not None
+                    assert (box["x"] + box["width"] <= pin["x"] or box["x"] >= pin["x"] + pin["width"] or
+                            box["y"] + box["height"] <= pin["y"] or box["y"] >= pin["y"] + pin["height"]), (width,name,key,box,pin)
             assert tour.locator(".intro-frame").get_attribute("tabindex") == "-1"
             expect(panel.locator(".intro-primary")).to_be_visible()
             expect(panel.get_by_role("button", name="Back")).to_be_visible()
@@ -70,7 +77,7 @@ with sync_playwright() as pw:
         # must leave exactly one ball on the Chicago map.
         tour.get_by_role("button", name="Back").click()
         expect(panel.locator(".sf-toggle")).to_contain_text("Arrowhead")
-        expect(tour.locator(".intro-thought.intro-anchored")).to_contain_text("Mahomes")
+        expect(tour.locator(".intro-thought.intro-anchored:visible, .intro-thought-fallback:visible")).to_contain_text("Mahomes")
         expect(football).to_be_visible()
         expect(football.locator("animateMotion")).to_have_count(1 if width == 1280 else 0)
         tour.get_by_role("button", name="Next ›", exact=True).click()
@@ -108,10 +115,10 @@ with sync_playwright() as pw:
         tour.get_by_role("button", name="Back").click()
         expect(tour.locator(".intro-guide-ring:not([hidden])")).to_have_count(0)
         expect(script.locator(".sf-toggle")).to_contain_text("Soldier Field")
-        expect(tour.locator(".intro-thought.intro-anchored")).to_be_visible()
+        expect(tour.locator(".intro-thought.intro-anchored:visible, .intro-thought-fallback:visible")).to_be_visible()
         tour.get_by_role("button", name="Start tour").click()
         tour.get_by_role("button", name="Next", exact=True).click()
-        expect(tour.locator(".intro-counter")).to_have_text("3 of 14")
+        expect(tour.locator(".intro-counter")).to_have_text("3 of 11")
         rotation = frame.locator(".rot-dialog[open]")
         expect(rotation.locator(".rot-top")).to_be_visible()
         expect(rotation.locator(".dv").first).to_be_visible()
@@ -122,7 +129,7 @@ with sync_playwright() as pw:
         if os.getenv("TOUR_SCREENSHOTS"):
             page.screenshot(path=f"/tmp/stadium-rotation-{width}.png")
         tour.get_by_role("button", name="Next", exact=True).click()
-        expect(tour.locator(".intro-counter")).to_have_text("4 of 14")
+        expect(tour.locator(".intro-counter")).to_have_text("4 of 11")
         expect(script.get_by_role("heading")).to_have_text("Your Playoff Picture")
         expect(frame.locator(".pl-dialog[open] .pl-team")).to_be_visible(timeout=20000)
         selected = frame.locator(".pl-dialog[open] .rot-title b").inner_text()
@@ -131,7 +138,7 @@ with sync_playwright() as pw:
         expect(frame.locator(".pl-dialog[open] .pp-root")).to_be_visible(timeout=20000)
         expect(frame.locator(".pl-dialog[open] .rot-title b")).to_have_text(selected)
         tour.get_by_role("button", name="Next", exact=True).click()
-        expect(tour.locator(".intro-counter")).to_have_text("6 of 14")
+        expect(tour.locator(".intro-counter")).to_have_text("6 of 11")
         expect(script.get_by_role("heading")).to_have_text("Game Day timeline")
         switch = frame.get_by_role("switch", name="Game Day")
         expect(frame.locator("#picker-summary")).to_contain_text("All teams")
@@ -156,6 +163,23 @@ with sync_playwright() as pw:
         tour.get_by_role("button", name="Next", exact=True).click()
         expect(script.get_by_role("heading")).to_have_text("Let's plan a trip")
         expect(frame.locator("#picker-summary")).to_contain_text("Bears")
+        for title in ("Pick a destination","Get to know the stadium","See what's changing","Make it yours"):
+            tour.get_by_role("button",name="Next",exact=True).click()
+            expect(script.get_by_role("heading")).to_have_text(title)
+        expect(tour.locator(".intro-counter")).to_have_text("11 of 11")
+        expect(script.locator(".intro-plan-action")).to_have_count(4)
+        expect(frame.locator(".tile")).to_be_visible()
+        for label, target in [
+            ("Possible destinations","#trip-slot .sec-plan[open]"),
+            ("Share Game Plan","#trip-slot .copy-share"),
+            ("My Visits",".st-visits[open]"),
+            ("Add a matchup",".tile")]:
+            action=script.get_by_role("button",name=label,exact=True)
+            action.click()
+            expect(action).to_have_attribute("aria-pressed","true")
+            expect(tour.locator(".intro-counter")).to_have_text("11 of 11")
+            expect(frame.locator(target)).to_be_visible()
+        expect(tour.get_by_role("button",name="Start exploring")).to_be_visible()
         page.close()
         print(f"Tour typography, logo, Packers, four actual header controls, locked preview and navigation passed at {width}x{height}")
     browser.close()

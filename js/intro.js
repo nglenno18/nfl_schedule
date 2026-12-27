@@ -106,27 +106,6 @@ export const TOUR_STEPS = [
     ]
   },
   {
-    "preview": "game",
-    "title": "Find a matchup and make a Game Plan",
-    "text": [
-      "The Bears are projected to travel to Denver in 2027 and 2035. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works. With a new Denver stadium planned for 2031, let's catch a game at the current Mile High. Favorite the Bears and add the 2027 game to your Game Plan."
-    ]
-  },
-  {
-    "preview": "plan",
-    "title": "Even the undecided matchups",
-    "text": [
-      "Some future opponents depend on where teams finish in their divisions. Highlight one of these games and see all four potential destinations on the map."
-    ]
-  },
-  {
-    "preview": "share",
-    "title": "Bring your friends",
-    "text": [
-      "Send your Game Plan to friends. They can explore your games and choose which ones to save to their own Game Plan."
-    ]
-  },
-  {
     "preview": "stadium-list",
     "title": "See what's changing",
     "text": [
@@ -134,13 +113,25 @@ export const TOUR_STEPS = [
     ]
   },
   {
-    "preview": "visits",
+    "preview": "game",
     "title": "Make it yours",
     "text": [
-      "Keep track of the stadiums you've visited. I've already found games I didn't clock and stadiums I didn't know were changing. Time to start your own Game Plan!"
+      "The Bears are projected to travel to Denver in 2027 and 2035. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works. With a new Denver stadium planned for 2031, let's catch a game at the current Mile High. Favorite the Bears and add the 2027 game to your Game Plan."
     ]
   }
 ];
+
+// Four optional focus controls on one slide, not additional tour stops.
+const PLAN_GUIDE = [
+  {command:"game", label:"Add a matchup"},
+  {command:"plan", label:"Possible destinations", detail:"Some future opponents depend on where teams finish. Highlight a conditional matchup to see the four possible stadiums on the map."},
+  {command:"share", label:"Share Game Plan", detail:"Send your Game Plan to friends. They can explore your games and choose which to save to their own Game Plan."},
+  {command:"visits", label:"My Visits", detail:"Keep track of the stadiums you've visited. It's never too early to start your own Game Plan!"}
+];
+function setThoughtText(node, text) {
+  node.replaceChildren(...text.split(/(“[^”]*”)/g).filter(Boolean).map(part =>
+    part.startsWith("“") && part.endsWith("”") ? el("em","intro-quote",part) : part));
+}
 
 /** Public app path only; do not share the sender's URL state or lists. */
 export const introductionLink = () => `${location.origin}${location.pathname}?intro=1`;
@@ -176,7 +167,7 @@ export function placeCallout(viewport, target, popup) {
 }
 // Place the short narration bubble in full, never on top of its pinned marker
 // or the separate, docked stadium information. The map viewport excludes the card.
-export function placeThoughtBubble(viewport, pin, popup) {
+export function placeThoughtBubble(viewport, pin, popup, protectedPins = []) {
   const {width:w,height:h} = viewport;
   const {width,height} = popup;
   const pad=8, gap=20;
@@ -188,13 +179,23 @@ export function placeThoughtBubble(viewport, pin, popup) {
   const cx=x+pw/2, cy=y+ph/2;
   const horizontalX=clamp(cx-width/2,pad,w-width-pad);
   const verticalY=clamp(cy-height/2,pad,h-height-pad);
+  const avoid = [pin, ...protectedPins].filter(r => r && [r.x,r.y,r.width,r.height].every(Number.isFinite));
+  const fits = c => c.x>=pad && c.y>=pad && c.x+width<=w-pad && c.y+height<=h-pad &&
+    avoid.every(r => c.x+width<=r.x || c.x>=r.x+r.width || c.y+height<=r.y || c.y>=r.y+r.height);
   const choices=[
     {side:"right",x:x+pw+gap,y:verticalY},
     {side:"left",x:x-gap-width,y:verticalY},
     {side:"above",x:horizontalX,y:y-gap-height},
     {side:"below",x:horizontalX,y:y+ph+gap}
   ];
-  const b=choices.find(c=>c.x>=pad && c.y>=pad && c.x+width<=w-pad && c.y+height<=h-pad);
+  // Try the normal nearby sides first; on narrow maps slide the bubble along
+  // the side until it clears *every* actual story pin, not just its destination.
+  const xs = [pad,w-width-pad,...avoid.flatMap(r=>[r.x-width-4,r.x+r.width+4])].map(v=>clamp(v,pad,w-width-pad));
+  const ys = [pad,h-height-pad,...avoid.flatMap(r=>[r.y-height-4,r.y+r.height+4])].map(v=>clamp(v,pad,h-height-pad));
+  const alternatives = choices.flatMap(c => c.side==="above" || c.side==="below"
+    ? xs.map(v=>({...c,x:v})) : ys.map(v=>({...c,y:v})))
+    .sort((a,b)=>Math.hypot(a.x-horizontalX,a.y-verticalY)-Math.hypot(b.x-horizontalX,b.y-verticalY));
+  const b=choices.find(fits) ?? alternatives.find(fits);
   if (!b) return null;
   const edgeX=clamp(cx,b.x+Math.min(17,width/2),b.x+width-Math.min(17,width/2));
   const edgeY=clamp(cy,b.y+Math.min(17,height/2),b.y+height-Math.min(17,height/2));
@@ -238,7 +239,8 @@ export function openIntroduction(trigger) {
   const dlg = el("dialog", "intro-dialog");
   dlg.setAttribute("aria-label", "Take the Tour");
   let step = 0, request = 0, ready = false, started = false, targetRect = null, docked = false;
-  let welcomePanel = 0, anchorRect = null, guideHighlights = [];
+  let welcomePanel = 0, anchorRect = null, guideHighlights = [], protectedRects = [], thoughtDocked = false;
+  let activePlanAction = 0;
   const count = el("span", "intro-counter");
   const title = el("strong", "intro-title", "Take the Tour");
   const progress = el("progress", "intro-progress");
@@ -271,6 +273,10 @@ export function openIntroduction(trigger) {
   thoughtBubble.setAttribute("aria-label", "Stadium story");
   thoughtBubble.setAttribute("aria-live", "polite");
   thoughtBubble.hidden = true;
+  const fallbackThought = el("div","intro-thought-fallback");
+  fallbackThought.setAttribute("role","note");
+  fallbackThought.setAttribute("aria-label","Stadium story");
+  fallbackThought.hidden = true;
   const preview = el("div", "intro-preview-frame", frame, spotlight, thoughtTrail, thoughtBubble);
   const content = el("div", "intro-content", preview);
   const close = button("×", () => dlg.close(), "intro-close");
@@ -348,7 +354,7 @@ export function openIntroduction(trigger) {
       setRect(masks[3],0,y+th,w,h-y-th);
     }
     thoughtTrail.hidden = true;
-    thoughtBubble.hidden = !thought;
+    thoughtBubble.hidden = !thought || thoughtDocked;
     thoughtBubble.classList.toggle("intro-anchored", false);
     if (thought) {
       // The stadium card and all controls are a separate, fixed bottom panel.
@@ -358,8 +364,10 @@ export function openIntroduction(trigger) {
       popup.style.left = popup.style.top = popup.style.maxHeight = "";
       const { width: mapWidth, height: mapHeight } = preview.getBoundingClientRect();
       const pin = rectInView(anchorRect, mapWidth, mapHeight, 1);
+      const protectedPins = protectedRects.map(r=>rectInView(r,mapWidth,mapHeight,8)).filter(Boolean);
+      if (thoughtDocked) return;
       const placement = placeThoughtBubble({width:mapWidth,height:mapHeight}, pin,
-        {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight});
+        {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight}, protectedPins);
       if (placement) {
         thoughtBubble.style.left = placement.x+"px";
         thoughtBubble.style.top = placement.y+"px";
@@ -369,9 +377,16 @@ export function openIntroduction(trigger) {
           const size=i===0 ? 6 : 10;
           setRect(thoughtDots[i],dot.x-size/2,dot.y-size/2,size,size);
         });
+      } else if (pin && protectedPins.length) {
+        // A very short viewport can make every safe position impossible.
+        // Keep the thought readable in the pinned panel rather than hiding a
+        // stadium marker or making the user scroll the underlying app.
+        thoughtDocked = true;
+        setThoughtText(fallbackThought,thoughtBubble.textContent);
+        fallbackThought.hidden = false;
+        thoughtBubble.hidden = true;
       } else {
-        // Keep the narration readable while the true pin is loading; never
-        // invent a pin or draw a connecting trail to an unavailable point.
+        // Temporary position while the true map anchor is loading.
         thoughtBubble.style.left = Math.max(8,(mapWidth-thoughtBubble.offsetWidth)/2)+"px";
         thoughtBubble.style.top = (pin && pin.y < mapHeight/2
           ? Math.max(8,mapHeight-thoughtBubble.offsetHeight-8) : 8)+"px";
@@ -396,7 +411,12 @@ export function openIntroduction(trigger) {
     if (newlyDocked && ready && targetRect) recenter();
   }
   const recenter = () => frame.contentWindow?.postMessage({ type: "stadium-tour-recenter", request }, location.origin);
-  const onResize = () => { docked = false; layout(); if (ready) recenter(); };
+  const onResize = () => {
+    docked = thoughtDocked = false;
+    fallbackThought.hidden = true;
+    fallbackThought.replaceChildren();
+    layout(); if (ready) recenter();
+  };
   window.addEventListener("resize", onResize);
   let previewSize = "";
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
@@ -424,7 +444,7 @@ export function openIntroduction(trigger) {
     }
   }
   function sendStep() {
-    const command = TOUR_STEPS[step].preview;
+    const command = TOUR_STEPS[step].preview === "game" ? PLAN_GUIDE[activePlanAction].command : TOUR_STEPS[step].preview;
     if (!command || !ready) return;
     frameStatus.textContent = "Opening the actual app…";
     const example = command === "welcome" ? WELCOME_PANELS[welcomePanel].team : undefined;
@@ -442,13 +462,17 @@ export function openIntroduction(trigger) {
           ? e.data.matchup : "Upcoming matchups could not load.";
       }
       if (step !== 0 && TOUR_STEPS[step].preview !== "signin" && typeof e.data.text === "string" && e.data.text.length < 1000) {
-        script.replaceChildren(el("h2", null, TOUR_STEPS[step].title), el("p", null, e.data.text));
+        if (TOUR_STEPS[step].preview === "game") {
+          const detail = script.querySelector(".intro-plan-detail");
+          if (detail) detail.textContent = e.data.text;
+        } else script.replaceChildren(el("h2", null, TOUR_STEPS[step].title), el("p", null, e.data.text));
       }
     }
     if (e.data.type === "stadium-tour-result" || e.data.type === "stadium-tour-target") {
       targetRect = e.data.rect ?? null;
       guideHighlights = Array.isArray(e.data.highlights) ? e.data.highlights : [];
       anchorRect = e.data.anchorRect ?? null;
+      protectedRects = Array.isArray(e.data.protectedRects) ? e.data.protectedRects : [];
       // The initial loading dock may become a floating callout once the
       // frame supplies a real target. Later scroll events keep docking stable.
       if (e.data.type === "stadium-tour-result" && !(step === 0 && welcomePanel > 0)) docked = false;
@@ -457,6 +481,20 @@ export function openIntroduction(trigger) {
     }
   }
   window.addEventListener("message", receive);
+
+  function choosePlanAction(index) {
+    activePlanAction = index;
+    const guide = PLAN_GUIDE[index];
+    for (const [i,b] of [...script.querySelectorAll(".intro-plan-action")].entries()) b.setAttribute("aria-pressed",String(i===index));
+    const detail = script.querySelector(".intro-plan-detail");
+    if (detail) detail.textContent = guide.detail ?? TOUR_STEPS[step].text[0];
+    request++;
+    targetRect = anchorRect = null;
+    guideHighlights = [];
+    docked = true;
+    layout();
+    sendStep();
+  }
 
   function show(index, panel = 0) {
     step = Math.max(0, Math.min(index, TOUR_STEPS.length - 1));
@@ -480,6 +518,10 @@ export function openIntroduction(trigger) {
     popup.classList.toggle("intro-example-panel", stadiumStop);
     thoughtBubble.hidden = !stadiumStop;
     thoughtBubble.textContent = "";
+    thoughtDocked = false;
+    fallbackThought.hidden = true;
+    fallbackThought.replaceChildren();
+    activePlanAction = 0;
     popup.classList.toggle("intro-header-guide", item.preview === "signin");
     if (step === 0) {
       const { team, start, end } = WELCOME_PANELS[welcomePanel];
@@ -491,10 +533,10 @@ export function openIntroduction(trigger) {
         script.replaceChildren(...(logo ? [logo] : []), heading, ...paragraphs);
       } else {
         const slot = el("div", "intro-stadium-card sf-picked", el("p", "muted", "Loading stadium facts…"));
-        thoughtBubble.textContent = item.text.slice(start,end).join(" ");
+        setThoughtText(thoughtBubble,item.text.slice(start,end).join(" "));
         const matchup = el("p", "intro-matchup", "Loading upcoming matchups…");
         const conclusion = team === "CHI" ? el("p", "intro-conclusion", item.text[5]) : null;
-        script.replaceChildren(slot, matchup, ...(conclusion ? [conclusion] : []));
+        script.replaceChildren(fallbackThought, slot, matchup, ...(conclusion ? [conclusion] : []));
         renderWelcomeCard(slot, team, request);
       }
     } else if (item.preview === "signin") {
@@ -505,12 +547,21 @@ export function openIntroduction(trigger) {
           el("div", null, el("strong", null, entry.label), el("span", "intro-guide-detail", entry.detail ?? item.text[0])));
       });
       script.replaceChildren(el("h2", null, item.title), el("ol", "intro-guide-list", ...items));
+    } else if (item.preview === "game") {
+      const actions = PLAN_GUIDE.map((entry,i)=>{
+        const b = button(entry.label,()=>choosePlanAction(i),"intro-plan-action");
+        b.setAttribute("aria-pressed",String(i===0));
+        return b;
+      });
+      script.replaceChildren(el("h2",null,item.title),el("div","intro-plan-actions",...actions),
+        el("p","intro-plan-detail",item.text[0]));
     } else {
       script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => el("p", null, text)));
     }
     script.scrollTop = 0;
     targetRect = anchorRect = null;
     guideHighlights = [];
+    protectedRects = [];
     docked = true;
     popup.style.maxHeight = "";
     layout();

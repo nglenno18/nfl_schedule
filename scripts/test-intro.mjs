@@ -115,7 +115,15 @@ for (const [viewport, pin, size] of [
 }
 assert.equal(placeThoughtBubble({width:320,height:510},null,{width:300,height:250}),null);
 assert.equal(placeThoughtBubble({width:320,height:260},{x:160,y:125,width:12,height:12},{width:250,height:160}),null,"never cap or clip a bubble to fit an impossible placement");
-assert.equal(TOUR_STEPS.length, 14, "one interactive Game Day timeline stop; no standalone playoff standings slide");
+assert.equal(TOUR_STEPS.length, 11, "four personal planning stops become one final slide");
+assert.deepEqual(TOUR_STEPS.slice(-2).map(s=>s.preview),["stadium-list","game"],"Stadium List remains separate before the combined finish");
+const clearPin = {x:420,y:230,width:12,height:12};
+const priorPin={x:480,y:242,width:18,height:18};
+const clearBubble=placeThoughtBubble({width:1000,height:480},clearPin,{width:248,height:84},[priorPin]);
+assert.ok(clearBubble,"a pin-safe alternative exists");
+assert.ok(clearBubble.x+clearBubble.width<=priorPin.x || clearBubble.x>=priorPin.x+priorPin.width || clearBubble.y+clearBubble.height<=priorPin.y || clearBubble.y>=priorPin.y+priorPin.height,"Chicago's bubble must not hide the Kansas City pin");
+const blocked={x:0,y:0,width:320,height:260};
+assert.equal(placeThoughtBubble({width:320,height:260},{x:160,y:125,width:10,height:10},{width:200,height:80},[blocked]),null,"no fallback may cover a protected pin");
 assert.deepEqual(TOUR_STEPS[0].text, [
   "Every stadium, every season.",
   "A visualization of the NFL Schedule, with a special focus on stadiums and locations.",
@@ -125,7 +133,7 @@ assert.deepEqual(TOUR_STEPS[0].text, [
   "Well, now you know! With Stadium Season, every stadium is just a click away. Every potential matchup, every season, right at your fingertips. It's never too early to start a Game Plan!"
 ], "keep the original pitch verbatim except the approved Miami substitution");
 assert.equal(TOUR_STEPS.filter(s => s.preview.startsWith("rotation")).length, 1);
-assert.equal(TOUR_STEPS.find(s => s.preview === "visits").title, "Make it yours");
+assert.equal(TOUR_STEPS.at(-1).title, "Make it yours");
 assert.deepEqual(TOUR_STEPS.slice(3,7).map(s=>s.preview),["picture","cheer","gameday-sort","teams"],"the Game Day timeline is its own current-season stop before the road-trip example");
 assert.match(TOUR_STEPS.find(s=>s.preview==="gameday-sort").text.join(" "), /turn.*Game Day.*kickoff time.*division.grouped/i);
 assert.match(HEADER_GUIDE.find(s=>s.id==="gameday").detail,/upcoming/i);
@@ -204,7 +212,7 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   const msg = frame.contentWindow.messages.findLast(m => m.data.type === "stadium-tour-step").data;
   assert.equal(msg.step, "welcome");
   assert.equal(msg.example, team);
-  assert.equal(dialog().querySelector(".intro-counter").textContent, "1 of 14");
+  assert.equal(dialog().querySelector(".intro-counter").textContent, "1 of 11");
   assert.equal(dialog().querySelector(".intro-stop-count").textContent, `Stadium ${i+1} of 3`);
   assert.equal(dialog().querySelector(".intro-stop-count").hidden, false);
   assert.ok(!script().textContent.includes("Welcome to Stadium Season!"), "heading does not repeat on a stadium stop");
@@ -213,6 +221,7 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   const bubble = dialog().querySelector(".intro-thought");
   assert.ok(bubble && !bubble.hidden, "a separate thought bubble is visible");
   assert.equal(bubble.textContent, TOUR_STEPS[0].text.slice(start,end).join(""), "only the individual example belongs inside the thought bubble");
+  assert.match(bubble.querySelector("em")?.textContent ?? "", /^“.*”$/, "only the original quote is emphasized");
   assert.equal(bubble.querySelectorAll("button").length, 0, "navigation must stay in the pinned bottom panel");
   assert.equal(bubble.querySelector(".sf-toggle"), null, "stadium facts must not be inside the thought bubble");
   narration.push(bubble.textContent);
@@ -246,6 +255,18 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   assert.notEqual(firstDot.style.left,firstLeft,"thought trail follows a moved real anchor");
   message(frame.contentWindow, {type:"stadium-tour-target", request:msg.request, rect:hit, anchorRect:null});
   assert.equal(trail.hidden,true,"no made-up trail for an unavailable pin");
+  if (team === "CHI") {
+    // The former KC pin cannot be covered: even a cramped viewport with no
+    // collision-free position must preserve the narration in the pinned panel.
+    message(frame.contentWindow,{type:"stadium-tour-target",request:msg.request,rect:hit,
+      anchorRect:{x:300,y:250,width:12,height:12},protectedRects:[{x:0,y:0,width:1000,height:700}]});
+    assert.equal(bubble.hidden,true);
+    const fallback=script().querySelector(".intro-thought-fallback");
+    assert.equal(fallback.hidden,false);
+    assert.equal(fallback.textContent,TOUR_STEPS[0].text[4]);
+    assert.ok(fallback.querySelector("em"));
+    assert.equal(trail.hidden,true);
+  }
 
 }
 assert.deepEqual(narration, TOUR_STEPS[0].text);
@@ -286,7 +307,20 @@ assert.equal(frame.contentWindow.messages.at(-1).data.example, "CHI");
 for (let i=1; i<TOUR_STEPS.length; i++) {
   click(i === 1 ? "Start tour" : "Next");
   if (i === 1) { assert.equal(script().querySelector("h2").textContent, TOUR_STEPS[i].title); assert.ok(script().textContent.includes(TOUR_STEPS[i].text[0])); }
-  else assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[i].title, ...TOUR_STEPS[i].text]);
+  else if (i === TOUR_STEPS.length-1) {
+    assert.equal(script().querySelector("h2").textContent,"Make it yours");
+    const actions=script().querySelectorAll(".intro-plan-action");
+    assert.equal(actions.length,4,"all four features accessible in one slide");
+    assert.deepEqual(actions.map(n=>n.textContent),["Add a matchup","Possible destinations","Share Game Plan","My Visits"]);
+    const finalCount=dialog().querySelector(".intro-counter").textContent;
+    for (const [index,command] of ["game","plan","share","visits"].entries()) {
+      actions[index].click();
+      assert.equal(frame.contentWindow.messages.at(-1).data.step,command);
+      assert.equal(dialog().querySelector(".intro-counter").textContent,finalCount,"feature selection is not a new slide");
+      assert.equal(actions[index].getAttribute("aria-pressed"),"true");
+    }
+    actions[0].click();
+  } else assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[i].title, ...TOUR_STEPS[i].text]);
   assert.equal(frame.className.includes("intro-preview-locked"), i === 1);
   if (TOUR_STEPS[i].preview) assert.equal(frame.contentWindow.messages.at(-1).data.step, TOUR_STEPS[i].preview);
 }
@@ -327,7 +361,7 @@ assert.match(price.textContent, /Nov 26, 2026/);
 console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
 // Check that the real preview module and its imports resolve.
 const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText, welcomeExampleView, chooseTourPlayoffTeam, welcomeMatchupSummary, gameDayTourView } = await import("../js/tour-preview.js");
-assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
+assert.deepEqual([...TOUR_COMMANDS], [...TOUR_STEPS.map(s => s.preview).filter(Boolean),"plan","share","visits"]);
 // The decorative pass must use the new map's actual pin positions instead
 // of previous viewport coordinates; a missing pin must never create a fake one.
 const { presentWelcomeFootball } = await import("../js/tour-preview.js");

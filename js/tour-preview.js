@@ -10,7 +10,7 @@ import { sessionStorage, tourPreview } from "./storage.js";
 import { HEADER_GUIDE } from "./intro.js";
 
 export const TOUR_BASE_TEAM = "GB";
-export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "picture", "cheer", "gameday-sort", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
+export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "picture", "cheer", "gameday-sort", "teams", "map", "stadium", "stadium-list", "game", "plan", "share", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 export function upcomingDenverGames(league, all) {
@@ -181,6 +181,10 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   const findCell = game => game && [...document.querySelectorAll("#schedule .cell[data-game]")].find(n => n.dataset.game === game.id);
   const denPin = () => [...document.querySelectorAll(".st-map .pin")].find(n => n.getAttribute("data-key") === den);
   const activeDialog = selector => $(selector + "[open]");
+  const welcomePins = () => {
+    const keys = new Set(["MIA","KC","CHI"].map(team=>homeKey(league,team)));
+    return [...document.querySelectorAll(".st-map .pin")].filter(n=>keys.has(n.getAttribute("data-key"))).map(n=>n.querySelector(".dot"));
+  };
 
   function scheduleRect() {
     if (!tracking || raf) return;
@@ -190,10 +194,11 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       const rect = visibleRect(tracking.resolve?.());
       const anchorRect = visibleRect(tracking.anchor?.());
       const highlights = tracking.highlights?.().map(({id,node}) => ({id, rect:visibleRect(node)}));
-      const stamp = JSON.stringify([rect, anchorRect, highlights]);
+      const protectedRects = tracking.protectedPins?.().map(visibleRect).filter(Boolean) ?? [];
+      const stamp = JSON.stringify([rect, anchorRect, highlights, protectedRects]);
       if (stamp !== lastRect) {
         lastRect = stamp;
-        reply("stadium-tour-target", { request: tracking.request, rect, anchorRect, highlights });
+        reply("stadium-tour-target", { request: tracking.request, rect, anchorRect, highlights, protectedRects });
       }
     });
   }
@@ -263,7 +268,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
           if (token !== active) return {};
           matchup = welcomeMatchupSummary(league, games, selected);
         }
-        return by(".st-map", {message, matchup, welcomeKey: selected.key, anchor: () => $(".st-map .tour-example-pin .dot")});
+        return by(".st-map", {message, matchup, welcomeKey: selected.key, protectedPins: welcomePins, anchor: () => $(".st-map .tour-example-pin .dot")});
       }
       if (step === "signin") {
         // Return to the base-team header and keep the preview at the top,
@@ -395,12 +400,13 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
             window.matchMedia("(prefers-reduced-motion: reduce)").matches);
           lastWelcomeKey = ball ? result.welcomeKey : null;
         }
-        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, scrollBlock: result?.scrollBlock, anchor: result?.anchor, highlights: result?.highlights };
+        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, scrollBlock: result?.scrollBlock, anchor: result?.anchor, highlights: result?.highlights, protectedPins: result?.protectedPins };
         const rect = visibleRect(result?.resolve?.());
         const anchorRect = visibleRect(result?.anchor?.());
         const highlights = result?.highlights?.().map(({id,node}) => ({id, rect:visibleRect(node)}));
-        lastRect = JSON.stringify([rect, anchorRect, highlights]);
-        reply("stadium-tour-result", { request, rect, anchorRect, highlights, message: result?.message, text: result?.text, matchup: result?.matchup });
+        const protectedRects = result?.protectedPins?.().map(visibleRect).filter(Boolean) ?? [];
+        lastRect = JSON.stringify([rect, anchorRect, highlights, protectedRects]);
+        reply("stadium-tour-result", { request, rect, anchorRect, highlights, protectedRects, message: result?.message, text: result?.text, matchup: result?.matchup });
         scheduleRect();
       } catch {
         if (token === active) reply("stadium-tour-result", { request, rect: null, message: "This view couldn't open automatically. You can still explore the actual app." });
