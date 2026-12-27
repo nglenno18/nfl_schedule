@@ -1,0 +1,29 @@
+name: Historical archive checks
+on:
+  pull_request:
+    paths:
+      - 'data/history/**'
+      - 'js/history*.js'
+      - 'js/results.js'
+      - 'js/app.js'
+      - 'scripts/*history*'
+      - 'scripts/*time-machine*'
+      - 'scripts/test-results.mjs'
+      - '.github/workflows/history-checks.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node scripts/history.mjs
+          node scripts/test-history.mjs
+          node scripts/test-results.mjs
+          node scripts/test-time-machine.mjs
+          node scripts/build-history-playback.mjs --check
+          node scripts/stamp-assets.js --check

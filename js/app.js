@@ -31,6 +31,61 @@ let league, seasonIndex;
 const historicalYears = Array.from({length:103}, (_,i)=>1920+i);
 const selectableYears = () => [...historicalYears, ...seasonIndex.map(e=>e.season)];
 let archiveRequest;
+let historyRequest, historyController, historyPending, historyRouteToken=0;
+let lastHistory=null, lastSchedule=null;
+const isHistoryHash=hash=>new URLSearchParams(hash.replace(/^#/,"")).get("view")==="history";
+function historyReturnButton(){ $("#history-return").hidden=!lastHistory||isHistoryHash(location.hash); }
+function scheduleFromHistory({back,year,team,game}){
+  if(!isHistoryHash(location.hash))return;
+  lastHistory={hash:location.hash,nav:historyController?.snapshot()};
+  const p=new URLSearchParams({season:String(year??defaultYear())});
+  if(team)p.set(year<2023?"archiveTeam":"teams",team);
+  if(game)p.set("historyGame",game);
+  const hash=back?(lastSchedule??"#season=current"):"#"+p;
+  history.pushState(null,"",hash);
+  route(hash).catch(showError);
+}
+async function route(hash){
+  const token=++historyRouteToken;
+  if(tourPreview||!isHistoryHash(hash)){
+    if(historyRequest){
+      historyRequest.abort();historyRequest=null;historyController=null;historyPending=null;
+    }
+    document.body.classList.remove("history-mode");
+    $("#history-dashboard").hidden=true;
+    historyReturnButton();
+    return apply(fromHash(hash));
+  }
+  // Do not let a pending schedule/Archive render mutate the History screen.
+  ++renderToken;archiveRequest?.abort();closeTile();
+  document.body.classList.remove("past-only");
+  document.body.classList.add("history-mode");
+  const root=$("#history-dashboard");root.hidden=false;
+  document.title="NFL History & Time Machine · Stadium Season";
+  $("#history-open").setAttribute("aria-current","page");
+  $("#history-return").hidden=true;
+  if(!historyRequest){
+    historyRequest=new AbortController();const request=historyRequest;
+    root.replaceChildren("Loading historical catalog…");
+    historyPending=import("./history.js").then(module=>module.mountHistory(root,{
+      league,seasonIndex,currentYear:defaultYear(),signal:request.signal,onSchedule:scheduleFromHistory
+    }));
+  }
+  const request=historyRequest;
+  try{
+    const controller=await historyPending;
+    if(request.signal.aborted||token!==historyRouteToken)return;
+    historyController=controller;
+    controller.show(hash,history.state?.tm);
+  }catch(err){
+    if(request.signal.aborted||token!==historyRouteToken)return;
+    historyRequest=null;historyPending=null;historyController=null;request.abort();
+    const retry=btn("tm-button","Retry");retry.onclick=()=>route(location.hash).catch(showError);
+    const back=btn("tm-button","Back to schedule");back.onclick=()=>scheduleFromHistory({back:true});
+    root.replaceChildren("History could not load. ",retry,back);
+  }
+}
+
 let state = { years: [], teams: new Set(), at: new Set(), explain: false, mode: "timeline" };
 let renderToken = 0;
 
@@ -44,6 +99,8 @@ function toHash(s) {
   if (s.teams.size) p.set("teams", compress(s.teams).join(","));
   if (s.at?.size) p.set("at", [...s.at].join(","));
   if (s.vs?.size) p.set("vs", [...s.vs].join(","));
+  if(s.archiveTeam)p.set("archiveTeam",s.archiveTeam);
+  if(s.historyGame)p.set("historyGame",s.historyGame);
   return `#${p}`.replace(/%2C/g, ",");
 }
 
@@ -65,6 +122,8 @@ function fromHash(hash) {
   s.vs = new Set((p.get("vs") ?? "").split(",").filter(Boolean));
   if (p.has("view")) s.mode = p.get("view");
   if (p.has("why")) s.explain = p.get("why") === "1";
+  s.archiveTeam=p.get("archiveTeam");
+  s.historyGame=p.get("historyGame");
   return s;
 }
 
@@ -158,7 +217,9 @@ function sanitize(s) {
   const stadiums = allStadiums(league);
   const at = new Set([...(s.at ?? [])].filter((k) => stadiums.has(k)));
   const vs = new Set([...(s.vs ?? [])].filter((id) => league.teamById.has(id)));
-  return { years, current, teams, at, vs, explain: !!s.explain, mode: "timeline" };
+  const archiveTeam=years[0]<2023&&/^[a-zA-Z0-9_-]{1,32}$/.test(s.archiveTeam??"")?s.archiveTeam:"";
+  const historyGame=/^[a-zA-Z0-9_-]{1,100}$/.test(s.historyGame??"")?s.historyGame:"";
+  return { years, current, teams, at, vs, archiveTeam, historyGame, explain: !!s.explain, mode: "timeline" };
 }
 
 /** The season under way, else the latest one with real games, else the first. */
@@ -473,12 +534,14 @@ function readControls() {
   const from = Number($("#season").value);
   const to = from < 2023 && state.years[0] >= 2023 ? from : Math.max(from, Number($("#through").value));
   const years = selectableYears().filter((y) => y >= from && y <= to);
-  return { ...state, years, current: false };
+  return { ...state, years, current: false, archiveTeam:"", historyGame:"" };
 }
 
 // ---- render ----------------------------------------------------------------
 
 async function apply(next) {
+  if(!tourPreview&&isHistoryHash(location.hash))return;
+  $("#history-open")?.removeAttribute("aria-current");
   state = sanitize(next);
   syncControls();
   const hash = toHash(state);
@@ -499,10 +562,10 @@ async function apply(next) {
   if (past.length) {
     closeTile();
     const request = archiveRequest = new AbortController();
-    const focus = priorSelection ?? (state.teams.size===1 ? [...state.teams][0] : "");
+    const focus = state.historyGame ? "" : state.archiveTeam || priorSelection || (state.teams.size===1 ? [...state.teams][0] : "");
     archive.textContent = "Loading historical results…";
     import("./historical.js").then(module=>{
-      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal);
+      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,state.historyGame);
     }).catch(()=>{
       if (request.signal.aborted) return;
       const retry = document.createElement("button");
@@ -594,6 +657,10 @@ async function apply(next) {
     stick.className = "filter-stick";
     stick.append(filterBar(), ...(state.teams.size ? [] : [allTeamsNote()]));
     $("#schedule").prepend(stick);
+  }
+  if(state.historyGame){
+    const cell=[...$("#schedule").querySelectorAll("[data-game]")].find(el=>el.dataset.game===state.historyGame);
+    if(cell){cell.scrollIntoView({block:"center",inline:"center"});cell.click();}
   }
   document.title = `${titleFor(state)} · Stadium Season`;
   await Promise.all([showInterested(), showPlayoffs()]);
@@ -742,7 +809,29 @@ async function main() {
   document.addEventListener("lists-synced", () => apply(state).catch(showError));
   document.addEventListener("account-change", () => apply(state).catch(showError));
   document.addEventListener("shared-locked", nudgeSharedBar);
-  window.addEventListener("hashchange", () => apply(fromHash(location.hash)).catch(showError));
+  window.addEventListener("hashchange", (event) => {
+    const oldHash=new URL(event.oldURL).hash;
+    if(isHistoryHash(location.hash)&&!isHistoryHash(oldHash))lastSchedule=oldHash;
+    if(!isHistoryHash(location.hash)&&historyController){
+      lastHistory=historyController.checkpoint();
+    }
+    route(location.hash).catch(showError);
+  });
+  if(!tourPreview){
+    $("#history-nav").hidden=false;
+    $("#history-open").onclick=()=>{
+      if(isHistoryHash(location.hash))return;
+      lastSchedule=location.hash;
+      history.pushState(null,"","#view=history");
+      route(location.hash).catch(showError);
+      scrollTo(0,0);
+    };
+    $("#history-return").onclick=()=>{
+      if(!lastHistory)return;
+      history.pushState({tm:lastHistory.nav},"",lastHistory.hash);
+      route(location.hash).catch(showError);
+    };
+  }
 
   const shared = openFromUrl();
   if (shared?.error) flashNote("That share link looks damaged, so there's nothing to show.");
@@ -751,7 +840,7 @@ async function main() {
   let saved = null;
   try { saved = localStorage.getItem(STORE); } catch { /* private mode */ }
   const start = tourPreview ? `#season=current&teams=${TOUR_BASE_TEAM}` : location.hash.length > 1 ? location.hash : saved ?? "";
-  await apply(fromHash(start)).catch(showError);
+  await route(start).catch(showError);
   flashEgg();
   openLinkedIntroduction?.();
   if (tourPreview) {

@@ -8,7 +8,7 @@
 // (international games are assigned when each schedule comes out). A standings
 // game whose home team isn't known yet only "maybe" happens at a stadium.
 
-import { localStorage, sessionStorage } from "./storage.js";
+import { localStorage, sessionStorage, tourPreview } from "./storage.js";
 
 import { isDecided } from "./data.js";
 import { showTile, closeTile } from "./timeline.js";
@@ -160,6 +160,11 @@ export function renderStadiumPanel(league, opts) {
   const { rows, at, map, who, homeKeys, lastSeason, onToggle, onClear, results = [], includePlayed = false, visits = {}, visitGames = [], onVisitsChange = () => {}, findVisitGames = null,
     vs = new Set(), oppCounts = new Map(), onToggleVs = () => {}, facts = null, teamPicked = true, onModeSwitch = null } = opts;
   const filtering = at.size > 0 || vs.size > 0;
+  const historyLink=r=>{
+    const a=el("a","tm-card-link","City history");
+    a.href="#"+new URLSearchParams({view:"history",mode:"city",entity:r.city.split(", ")[0]});
+    return a;
+  };
   const box = el("details", "stadiums");
   box.open = filtering || sessionStorage.getItem("nfl-schedule:stadiums-open") !== "0";
   box.addEventListener("toggle", () => sessionStorage.setItem("nfl-schedule:stadiums-open", box.open ? "1" : "0"));
@@ -251,7 +256,7 @@ export function renderStadiumPanel(league, opts) {
     // A facts card for each stadium picked on the map.
     if (facts && at.size) {
       const cards = el("div", "sf-picked");
-      for (const k of at) { const r = byKey.get(k); const c = r && factToggle(league, facts, r, { title: true, storeKey: `map-${k}` }); if (c) cards.append(c); }
+      for (const k of at) { const r = byKey.get(k); const c = r && factToggle(league, facts, r, { title: true, storeKey: `map-${k}` }); if (c) {cards.append(c);if(!tourPreview)cards.append(historyLink(r));} }
       if (cards.childElementCount) box.append(cards);
     }
     // The list of matching games only once a team is picked: for all 32 teams it's just noise.
@@ -303,7 +308,7 @@ export function renderStadiumPanel(league, opts) {
           futureRoofChip(facts?.stadiums[r.name])),
         when,
         visits[r.key]?.length ? el("span", "st-next been", `Visited: ${visits[r.key].map(dayText).join(", ")}`) : null,
-        factToggle(league, facts, r, { storeKey: `list-${r.key}` })));
+        factToggle(league, facts, r, { storeKey: `list-${r.key}` }),!tourPreview?historyLink(r):null));
     paintTeam(li, league.teamById.get(r.hosts[0]));
     return li;
   };

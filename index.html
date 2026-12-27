@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#013369">
   <title>Stadium Season</title>
   <!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->
-  <link rel="stylesheet" href="css/style.css?v=36fcf704f2">
-  <script type="importmap">{"imports":{"./js/account.js":"./js/account.js?v=b9cc57964d","./js/app.js":"./js/app.js?v=cdef467602","./js/backup.js":"./js/backup.js?v=2d7c326fba","./js/colors.js":"./js/colors.js?v=399f0d9cbc","./js/data.js":"./js/data.js?v=67a69f7832","./js/facts.js":"./js/facts.js?v=06a44bfde4","./js/favorites.js":"./js/favorites.js?v=0fc1b245cc","./js/firebase-config.js":"./js/firebase-config.js?v=29aab9f16f","./js/gameday.js":"./js/gameday.js?v=6abba33237","./js/historical.js":"./js/historical.js?v=d77f8e458a","./js/interested.js":"./js/interested.js?v=2cef4f5a6a","./js/intro.js":"./js/intro.js?v=556c57ad37","./js/matchup.js":"./js/matchup.js?v=6b4b9d1d05","./js/playoff-league.js":"./js/playoff-league.js?v=7319255eb4","./js/playoff-view.js":"./js/playoff-view.js?v=e97af6cd6d","./js/playoffs.js":"./js/playoffs.js?v=cddece1081","./js/results.js":"./js/results.js?v=0527071840","./js/rotation.js":"./js/rotation.js?v=4f4fc30cef","./js/section.js":"./js/section.js?v=75d1cb3373","./js/shared-import.js":"./js/shared-import.js?v=3699422995","./js/shared.js":"./js/shared.js?v=23a568c628","./js/stadiums.js":"./js/stadiums.js?v=e3613e454a","./js/storage.js":"./js/storage.js?v=02de60a47d","./js/timeline.js":"./js/timeline.js?v=e14c9b82b5","./js/tour-preview.js":"./js/tour-preview.js?v=7691d8ddb6","./js/view.js":"./js/view.js?v=336fc65118","./js/visits.js":"./js/visits.js?v=90a85cda71"}}</script>
-  <script type="module" src="js/app.js?v=cdef467602"></script>
+  <link rel="stylesheet" href="css/style.css?v=25ce88c021">
+  <script type="importmap">{"imports":{"./js/account.js":"./js/account.js?v=b9cc57964d","./js/app.js":"./js/app.js?v=2385936b8e","./js/backup.js":"./js/backup.js?v=2d7c326fba","./js/colors.js":"./js/colors.js?v=399f0d9cbc","./js/data.js":"./js/data.js?v=67a69f7832","./js/facts.js":"./js/facts.js?v=06a44bfde4","./js/favorites.js":"./js/favorites.js?v=0fc1b245cc","./js/firebase-config.js":"./js/firebase-config.js?v=29aab9f16f","./js/gameday.js":"./js/gameday.js?v=6abba33237","./js/historical.js":"./js/historical.js?v=24e8e7d500","./js/history-model.js":"./js/history-model.js?v=73b90bccdf","./js/history.js":"./js/history.js?v=a1defbc273","./js/interested.js":"./js/interested.js?v=2cef4f5a6a","./js/intro.js":"./js/intro.js?v=556c57ad37","./js/matchup.js":"./js/matchup.js?v=6b4b9d1d05","./js/playoff-league.js":"./js/playoff-league.js?v=7319255eb4","./js/playoff-view.js":"./js/playoff-view.js?v=e97af6cd6d","./js/playoffs.js":"./js/playoffs.js?v=cddece1081","./js/results.js":"./js/results.js?v=0527071840","./js/rotation.js":"./js/rotation.js?v=4f4fc30cef","./js/section.js":"./js/section.js?v=75d1cb3373","./js/shared-import.js":"./js/shared-import.js?v=3699422995","./js/shared.js":"./js/shared.js?v=23a568c628","./js/stadiums.js":"./js/stadiums.js?v=6e8bc383e2","./js/storage.js":"./js/storage.js?v=02de60a47d","./js/timeline.js":"./js/timeline.js?v=e14c9b82b5","./js/tour-preview.js":"./js/tour-preview.js?v=7691d8ddb6","./js/view.js":"./js/view.js?v=89aa4a40d9","./js/visits.js":"./js/visits.js?v=90a85cda71"}}</script>
+  <script type="module" src="js/app.js?v=2385936b8e"></script>
   <!-- assets:end -->
 </head>
 <body>
@@ -34,6 +34,10 @@
       </div>
     </div>
   </header>
+  <nav class="history-nav" aria-label="Explore Stadium Season" id="history-nav" hidden>
+    <button type="button" class="tm-nav-button" id="history-open">History &amp; Time Machine</button>
+    <button type="button" class="tm-nav-button" id="history-return" hidden>Return to History</button>
+  </nav>
   <header class="top">
     <details id="game-day-shortcut" class="game-day-shortcut">
       <summary>Game Day <span class="gd-shortcut-hint">Upcoming games</span></summary>
@@ -84,6 +88,7 @@
     <p id="restored" class="restored" role="status" hidden></p>
     <div id="shared-bar" class="shared-bar" role="status" hidden></div>
     <p id="status" role="status"></p>
+    <section id="history-dashboard" aria-label="NFL History and Time Machine" hidden></section>
     <section id="past" aria-label="Historical results" hidden></section>
     <div id="playoffs" class="playoffs"></div>
     <div id="summary" class="summary"></div>
