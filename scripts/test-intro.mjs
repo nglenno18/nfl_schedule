@@ -156,6 +156,32 @@ message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: n
 assert.equal(spot.hidden, false, "foreign origin ignored");
 message(frame.contentWindow, {type: "stadium-tour-target", request: req, rect: null});
 assert.equal(spot.hidden, true, "missing or offscreen target clears spotlight");
+// The three original phrases are functional buttons without rewriting the pitch.
+const welcomeButtons = script().querySelectorAll("button");
+assert.deepEqual(welcomeButtons.map(b => b.textContent), ["play in LA", "Patrick Mahomes at Arrowhead", "Soldier Field"]);
+for (const [i, team] of ["LAC", "KC", "CHI"].entries()) {
+  welcomeButtons[i].click();
+  const msg = frame.contentWindow.messages.at(-1).data;
+  assert.equal(msg.type, "stadium-tour-step");
+  assert.equal(msg.step, "welcome");
+  assert.equal(msg.example, team);
+  assert.equal(dialog().querySelector(".intro-counter").textContent, "1 of 14");
+  assert.deepEqual(welcomeButtons.map(b => b.getAttribute("aria-pressed")), welcomeButtons.map((_, j) => String(i === j)));
+  message(frame.contentWindow, {type:"stadium-tour-result", request:msg.request, rect:hit, message:"Selected stadium on the map. Tour changes are not saved."});
+  assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[0].title, ...TOUR_STEPS[0].text]);
+}
+// Tapping the selected example again clears the demo stadium.
+welcomeButtons[2].click();
+assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
+assert.ok(welcomeButtons.every(b => b.getAttribute("aria-pressed") === "false"));
+click("Start tour");
+assert.equal(frame.contentWindow.messages.at(-1).data.step, "signin");
+assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
+click("Back");
+assert.equal(frame.contentWindow.messages.at(-1).data.step, "welcome");
+assert.equal(frame.contentWindow.messages.at(-1).data.example, undefined);
+assert.ok(script().querySelectorAll("button").every(b => b.getAttribute("aria-pressed") === "false"));
+
 for (let i=1; i<TOUR_STEPS.length; i++) {
   click(i === 1 ? "Start tour" : "Next");
   assert.deepEqual(script().children.map(n => n.textContent), [TOUR_STEPS[i].title, ...TOUR_STEPS[i].text]);
@@ -197,9 +223,22 @@ assert.match(price.textContent, /\$471/);
 assert.match(price.textContent, /Nov 26, 2026/);
 console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
 // Check that the real preview module and its imports resolve.
-const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText } = await import("../js/tour-preview.js");
+const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText, welcomeExampleView } = await import("../js/tour-preview.js");
 assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.map(s => s.preview).filter(Boolean));
 assert.equal(typeof upcomingDenverGames, "function");
+// Resolve real stadium keys from league data, including the shared LA venue.
+const exampleYears = [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033];
+for (const [id, stadium, key] of [["LAC", "SoFi Stadium", "LAC"], ["KC", "GEHA Field at Arrowhead Stadium", "KC"], ["CHI", "Soldier Field", "CHI"]]) {
+  const selected = welcomeExampleView(league, exampleYears, id);
+  assert.deepEqual([...selected.view.at], [key], stadium);
+  assert.equal(selected.stadium, stadium);
+  assert.deepEqual([...selected.view.teams], ["GB"], "keep the existing welcome team");
+  assert.deepEqual(selected.view.years, exampleYears.slice(0, 7));
+  assert.equal(selected.view.vs.size, 0);
+}
+assert.equal(welcomeExampleView(league, exampleYears, "DEN"), null, "unlisted message cannot select an arbitrary example");
+assert.equal(welcomeExampleView(league, exampleYears).view.at.size, 0, "plain welcome keeps the map unfiltered");
+
 const planText = gamePlanTourText([2027, 2035], {season: 2027}, {status: "replacing", year: 2031});
 assert.equal(planText, TOUR_STEPS.find(s => s.preview === "game").text[0], "live combined callout retains the whole promised story");
 assert.match(gamePlanTourText([2035], {season: 2035}, {status: "replacing", year: 2031}), /2035.*why they play.*add the 2035 game/);
