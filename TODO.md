@@ -125,3 +125,14 @@ Design defaults to confirm during implementation: five meetings, newest first, p
 - [ ] History dashboard (decision 15C) — Open on a full-screen current-season map with a historical timeline. Feature Play NFL History, Explore a Franchise and Explore a City, plus featured stories, On This Day events and an option to resume a previous exploration. Play NFL History rewinds to 1920 before advancing through the seasons.
 - [ ] Interactive rivalry journeys (decision 16C) — Extend head-to-head results back to 1920 where applicable. Include all-time records, scoring margins, longest winning streaks, playoff meetings, notable games and trophy history. Animate meetings on the map in a narrated chronological tour. Show periods of dominance, interruptions and revivals, and explain the effects of relocations and realignment. Compare records by stadium, decade and era.
 - [ ] Matchup coverage (decision 17C) — Generate statistical histories and maps of documented meetings for every franchise pairing. Make defunct and relocated teams searchable by historical name. Help users discover forgotten rivalries and add curated stories with sources explaining the significance of established rivalries. Link these profiles from Matchup History in Why They Play.
+
+### History delivery sequence (decision 18A)
+
+Proceed league-wide in this order. Other professional leagues remain future work.
+
+1. Establish the historical data foundation, franchise identities and APFA/NFL seasons from 1920 onward.
+2. Add historical schedules, stadiums and matchup records.
+3. Build the History dashboard, interactive map and Time Machine.
+4. Add ownership networks and franchise connections.
+5. Add documentary storytelling, archival imagery and era-specific styling.
+6. Add rivalry journeys and advanced exploration.
