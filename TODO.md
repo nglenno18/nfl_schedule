@@ -173,6 +173,16 @@ Proceed league-wide in this order. Other professional leagues remain future work
 - [x] Reconcile open #102 (8ffd292), build cited identity periods, relationships and alignment, then validate coverage and modern compatibility. Isolated clone nfl on history/foundation-e6ad2af from e6ad2af. No release authorized.
 - [x] Close review findings on relationship chronology, inactive alignment entries and explicit unknown status. Check generated release and compatibility.
 
-Verified on the isolated branch with scripts/history.mjs, scripts/validate.js, all scripts/test-*.mjs and scripts/test-networks.cjs. 107 inventories through 2026, 83 participant keys including three combinations. See [review instructions](docs/history-data.md). Existing runtime and schedule files unchanged. Pending PR review, no merge or deployment.
+Verified on the isolated branch with scripts/history.mjs, scripts/validate.js, all scripts/test-*.mjs and scripts/test-networks.cjs. 107 inventories through 2026, 83 participant keys including three combinations. See [review instructions](docs/history-data.md). Existing runtime and schedule files unchanged. Merged via #109 at 5562b7f.
 - [ ] Revisit Cleveland 1921 and Akron 1923–25 names and Detroit 1920–21 continuity with primary evidence. Relationship disputes are reported separately from participant-field counts.
-- [ ] Before Phase 2, verify exact feed redistribution rights and inventory historical game gaps. No third-party feed imported. Preserve later phases and other leagues as deferred.
+- [x] Reviewed historical results sourcing and annual gaps in docs/results.md. Existing nflverse scope unchanged.
+
+### Phase 2 — historical schedules and venues
+
+- [x] Build on verified #109, isolated worktree phase2, branch history/seasons-5562 from 5562b7f. Audit sources, normalize historical results, reconcile modern overlap and record gaps.
+- [x] Add historical From–To, dated team and division filters, results, title context, matchup totals, venue maps and persistent visits. Test edge cases and modern behavior. Leave Phases 3–6 and other leagues deferred.
+
+Branch verification — [sources, limits and commands](docs/results.md). All Node suites and asset checks passed. Historical visits, mixed ranges and matchup browser checks passed at 375 and 1280 px. No edits to existing modern data. PR review pending. No merge or release authorized.
+- [ ] Expand venue evidence for 9,955 unknown sites, verify historical city labels, week numbers and neutral status where missing. Add evidence for finer era scheduling explanations and official tie-break ordering. Never guess from present home venues.
+- [ ] Investigate the existing 375 px introduction guide test failure. Playoff control outside frame, reproduced on both #109 and the Phase 2 branch.
+- [ ] Future consideration — migration of local historical visits to account and share formats that retain full dates and facility keys. Keep legacy links intact.

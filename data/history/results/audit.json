@@ -1,0 +1,397 @@
+{
+  "1920": {
+    "games": 40,
+    "excluded": 50,
+    "missing": []
+  },
+  "1921": {
+    "games": 66,
+    "excluded": 0,
+    "missing": []
+  },
+  "1922": {
+    "games": 74,
+    "excluded": 0,
+    "missing": []
+  },
+  "1923": {
+    "games": 88,
+    "excluded": 0,
+    "missing": []
+  },
+  "1924": {
+    "games": 80,
+    "excluded": 0,
+    "missing": []
+  },
+  "1925": {
+    "games": 104,
+    "excluded": 0,
+    "missing": []
+  },
+  "1926": {
+    "games": 116,
+    "excluded": 0,
+    "missing": []
+  },
+  "1927": {
+    "games": 72,
+    "excluded": 0,
+    "missing": []
+  },
+  "1928": {
+    "games": 56,
+    "excluded": 0,
+    "missing": []
+  },
+  "1929": {
+    "games": 70,
+    "excluded": 0,
+    "missing": []
+  },
+  "1930": {
+    "games": 73,
+    "excluded": 0,
+    "missing": []
+  },
+  "1931": {
+    "games": 59,
+    "excluded": 0,
+    "missing": []
+  },
+  "1932": {
+    "games": 48,
+    "excluded": 0,
+    "missing": []
+  },
+  "1933": {
+    "games": 58,
+    "excluded": 0,
+    "missing": []
+  },
+  "1934": {
+    "games": 61,
+    "excluded": 0,
+    "missing": []
+  },
+  "1935": {
+    "games": 54,
+    "excluded": 0,
+    "missing": []
+  },
+  "1936": {
+    "games": 55,
+    "excluded": 0,
+    "missing": []
+  },
+  "1937": {
+    "games": 56,
+    "excluded": 0,
+    "missing": []
+  },
+  "1938": {
+    "games": 56,
+    "excluded": 0,
+    "missing": []
+  },
+  "1939": {
+    "games": 56,
+    "excluded": 0,
+    "missing": []
+  },
+  "1940": {
+    "games": 56,
+    "excluded": 0,
+    "missing": []
+  },
+  "1941": {
+    "games": 57,
+    "excluded": 0,
+    "missing": []
+  },
+  "1942": {
+    "games": 56,
+    "excluded": 0,
+    "missing": []
+  },
+  "1943": {
+    "games": 42,
+    "excluded": 0,
+    "missing": []
+  },
+  "1944": {
+    "games": 51,
+    "excluded": 0,
+    "missing": []
+  },
+  "1945": {
+    "games": 51,
+    "excluded": 0,
+    "missing": []
+  },
+  "1946": {
+    "games": 56,
+    "excluded": 57,
+    "missing": []
+  },
+  "1947": {
+    "games": 62,
+    "excluded": 57,
+    "missing": []
+  },
+  "1948": {
+    "games": 61,
+    "excluded": 58,
+    "missing": []
+  },
+  "1949": {
+    "games": 61,
+    "excluded": 45,
+    "missing": []
+  },
+  "1950": {
+    "games": 81,
+    "excluded": 0,
+    "missing": []
+  },
+  "1951": {
+    "games": 73,
+    "excluded": 0,
+    "missing": []
+  },
+  "1952": {
+    "games": 74,
+    "excluded": 0,
+    "missing": []
+  },
+  "1953": {
+    "games": 73,
+    "excluded": 0,
+    "missing": []
+  },
+  "1954": {
+    "games": 73,
+    "excluded": 0,
+    "missing": []
+  },
+  "1955": {
+    "games": 73,
+    "excluded": 0,
+    "missing": []
+  },
+  "1956": {
+    "games": 73,
+    "excluded": 0,
+    "missing": []
+  },
+  "1957": {
+    "games": 74,
+    "excluded": 0,
+    "missing": []
+  },
+  "1958": {
+    "games": 74,
+    "excluded": 0,
+    "missing": []
+  },
+  "1959": {
+    "games": 73,
+    "excluded": 0,
+    "missing": []
+  },
+  "1960": {
+    "games": 79,
+    "excluded": 57,
+    "missing": []
+  },
+  "1961": {
+    "games": 99,
+    "excluded": 57,
+    "missing": []
+  },
+  "1962": {
+    "games": 99,
+    "excluded": 57,
+    "missing": []
+  },
+  "1963": {
+    "games": 99,
+    "excluded": 58,
+    "missing": []
+  },
+  "1964": {
+    "games": 99,
+    "excluded": 57,
+    "missing": []
+  },
+  "1965": {
+    "games": 100,
+    "excluded": 57,
+    "missing": []
+  },
+  "1966": {
+    "games": 106,
+    "excluded": 65,
+    "missing": []
+  },
+  "1967": {
+    "games": 115,
+    "excluded": 65,
+    "missing": []
+  },
+  "1968": {
+    "games": 115,
+    "excluded": 73,
+    "missing": []
+  },
+  "1969": {
+    "games": 115,
+    "excluded": 74,
+    "missing": []
+  },
+  "1970": {
+    "games": 189,
+    "excluded": 0,
+    "missing": []
+  },
+  "1971": {
+    "games": 189,
+    "excluded": 0,
+    "missing": []
+  },
+  "1972": {
+    "games": 189,
+    "excluded": 0,
+    "missing": []
+  },
+  "1973": {
+    "games": 189,
+    "excluded": 0,
+    "missing": []
+  },
+  "1974": {
+    "games": 189,
+    "excluded": 0,
+    "missing": []
+  },
+  "1975": {
+    "games": 189,
+    "excluded": 0,
+    "missing": []
+  },
+  "1976": {
+    "games": 203,
+    "excluded": 0,
+    "missing": []
+  },
+  "1977": {
+    "games": 203,
+    "excluded": 0,
+    "missing": []
+  },
+  "1978": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1979": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1980": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1981": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1982": {
+    "games": 141,
+    "excluded": 0,
+    "missing": []
+  },
+  "1983": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1984": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1985": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1986": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1987": {
+    "games": 219,
+    "excluded": 0,
+    "missing": []
+  },
+  "1988": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1989": {
+    "games": 233,
+    "excluded": 0,
+    "missing": []
+  },
+  "1990": {
+    "games": 235,
+    "excluded": 0,
+    "missing": []
+  },
+  "1991": {
+    "games": 235,
+    "excluded": 0,
+    "missing": []
+  },
+  "1992": {
+    "games": 235,
+    "excluded": 0,
+    "missing": []
+  },
+  "1993": {
+    "games": 235,
+    "excluded": 0,
+    "missing": []
+  },
+  "1994": {
+    "games": 235,
+    "excluded": 0,
+    "missing": []
+  },
+  "1995": {
+    "games": 251,
+    "excluded": 0,
+    "missing": []
+  },
+  "1996": {
+    "games": 251,
+    "excluded": 0,
+    "missing": []
+  },
+  "1997": {
+    "games": 251,
+    "excluded": 0,
+    "missing": []
+  },
+  "1998": {
+    "games": 251,
+    "excluded": 0,
+    "missing": []
+  }
+}

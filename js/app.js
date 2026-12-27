@@ -28,6 +28,9 @@ const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
 
 let league, seasonIndex;
+const historicalYears = Array.from({length:103}, (_,i)=>1920+i);
+const selectableYears = () => [...historicalYears, ...seasonIndex.map(e=>e.season)];
+let archiveRequest;
 let state = { years: [], teams: new Set(), at: new Set(), explain: false, mode: "timeline" };
 let renderToken = 0;
 
@@ -52,7 +55,7 @@ function fromHash(hash) {
   else if (p.has("season")) {
     // "2026" or a range "2026-2030" (a multi-year view, seasons stacked in order).
     const [a, b = a] = p.get("season").split("-").map(Number);
-    if (a && b >= a) s.years = Array.from({ length: b - a + 1 }, (_, i) => a + i);
+    if (a >= 1920 && b >= a && b <= seasonIndex.at(-1).season) s.years = Array.from({ length: b - a + 1 }, (_, i) => a + i);
   }
   // teams= takes any mix of conference, division and team ids. The older
   // team= / division= / conference= links still work.
@@ -144,7 +147,7 @@ function compress(teams) {
 
 /** Drop anything the data does not know about, and fill in defaults. */
 function sanitize(s) {
-  const known = new Set(seasonIndex.map((e) => e.season));
+  const known = new Set(selectableYears());
   let years = (s.years ?? []).filter((y) => known.has(y));
   // No season given means the current one, and it follows the calendar like "This season".
   let current = !!s.current || !years.length;
@@ -170,7 +173,7 @@ function defaultYear() {
 
 function buildSeasonSelect() {
   const sel = $("#season");
-  for (const e of seasonIndex) sel.append(new Option(String(e.season), e.season));
+  for (const y of selectableYears()) sel.append(new Option(String(y), y));
 }
 
 /** "To" lists the start season and every later one; nothing else depends on it. */
@@ -178,13 +181,13 @@ function fillThrough() {
   const sel = $("#through");
   const from = state.years[0];
   sel.replaceChildren();
-  for (const e of seasonIndex) if (e.season >= from) sel.append(new Option(String(e.season), e.season));
+  for (const y of selectableYears()) if (y >= from) sel.append(new Option(String(y), y));
   sel.value = String(state.years.at(-1));
   $("#all-years").classList.toggle("on", isAllYears(state.years));
   $("#this-season").classList.toggle("on", state.years.length === 1 && state.years[0] === defaultYear());
 }
 
-const isAllYears = (years) => years.length === seasonIndex.length;
+const isAllYears = (years) => years.length === seasonIndex.length && years[0] === seasonIndex[0].season;
 
 // ---- team picker -----------------------------------------------------------
 // One panel with search, quick picks (All, AFC, NFC), and every division with
@@ -468,8 +471,8 @@ function readControls() {
   // From and To are a plain range. Moving From past To pulls To along;
   // otherwise neither control changes the other.
   const from = Number($("#season").value);
-  const to = Math.max(from, Number($("#through").value));
-  const years = seasonIndex.map((e) => e.season).filter((y) => y >= from && y <= to);
+  const to = from < 2023 && state.years[0] >= 2023 ? from : Math.max(from, Number($("#through").value));
+  const years = selectableYears().filter((y) => y >= from && y <= to);
   return { ...state, years, current: false };
 }
 
@@ -485,7 +488,33 @@ async function apply(next) {
   try { localStorage.setItem(STORE, hash); } catch { /* private mode */ }
 
   const token = ++renderToken;
-  const entries = state.years.map((y) => seasonIndex.find((e) => e.season === y));
+  archiveRequest?.abort();
+  const past = state.years.filter(y=>y<2023);
+  const entries = seasonIndex.filter(e=>state.years.includes(e.season));
+  const archive = $("#past");
+  const priorSelection = $("#past-team")?.value;
+  document.body.classList.toggle("past-only", !entries.length);
+  archive.replaceChildren();
+  archive.hidden = !past.length;
+  if (past.length) {
+    closeTile();
+    const request = archiveRequest = new AbortController();
+    const focus = priorSelection ?? (state.teams.size===1 ? [...state.teams][0] : "");
+    archive.textContent = "Loading historical results…";
+    import("./historical.js").then(module=>{
+      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal);
+    }).catch(()=>{
+      if (request.signal.aborted) return;
+      const retry = document.createElement("button");
+      retry.textContent = "Retry";
+      retry.onclick = ()=>apply(state).catch(showError);
+      archive.replaceChildren("Historical results unavailable. ",retry);
+    });
+    if (!entries.length) {
+      document.title = past[0]+" · Stadium Season";
+      return;
+    }
+  }
   const [seasons, games] = await Promise.all([Promise.all(entries.map(loadSeason)), loadGames(entries)]);
   if (token !== renderToken) return; // a newer change won the race
 
