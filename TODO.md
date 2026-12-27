@@ -24,3 +24,79 @@
 ## Development policy
 
 - [ ] Reconcile the project AGENTS.md policy against the newer canonical dev-skills revision (conditional phase separation and consistent thread naming) via an approved documentation update.
+
+
+## Why They Play — expandable matchup exploration (2026-12-27)
+
+Status: requirements captured; implementation pending. Scope is the existing schedule game card and its Why They Play action, not a new page.
+
+- [ ] Implement a mobile-first expandable bottom sheet. Open at the existing compact explanation, with selected matchup, team logos, season and actual scheduling reason intact. Add a visible drag handle and “Swipe up to explore rotation” affordance. Drag upward or tap to expand; drag down or tap to collapse; retain existing close/back behavior. Desktop must support click and keyboard expansion. Expanded content scrolls inside the sheet, not the underlying schedule. Preserve selected game, filters, scroll position and Game Plan state. Avoid gesture conflicts with internal scrolling; respect safe areas, reduced motion, focus trapping, Escape and accessible expanded-state labels.
+- [ ] Reuse the existing Division Rotation component/data and visual language, scoped strictly to the two selected teams’ divisions. Do not show unrelated division pairings or the entire league matrix. Show full-division rotation years (three-year same-conference, four-year interconference under current rules), including previous and upcoming years available from the existing dataset. Highlight the selected game's season when applicable; distinguish past, selected and future years. For same-division opponents show annual home-and-away games instead of a three/four-year cycle. Preserve the existing standalone Division Rotation page.
+- [ ] Show actual team-level home/away assignments for every rotation year, using explicit Away and Home columns or “AWAY @ HOME”, team logos/colors, and stadium beneath the host when known. Never imply that an entire division hosts the other division. Use authoritative schedule/rotation data; validate any projected host against the existing model and known schedules rather than blindly alternating. Mark projections, unknown venues and unavailable years honestly. A designated home team is not necessarily the physical host stadium for international/neutral-site games. Do not fabricate dates, venues or results.
+- [ ] Distinguish guaranteed full-division games from conditional same-place games (both same-conference standings opponents and the cross-conference 17th game). Explain the actual selected game's reason even when it falls outside a full-division year; show relevant conditional pairing/host years separately where supported, never promise these two teams will meet in a conditional year. For playoffs, preseason, historical rule changes or unknown classifications, use accurate context or an explicit unavailable state; do not force the current formula onto historical games.
+- [ ] Add a separately collapsible “Matchup History” section inside the expanded sheet, below rotation, collapsed by default. Show the five most recent completed meetings prior to the selected game (for a future game, prior completed meetings), newest first; exclude the selected game, future games and duplicates. Show season/date, away and home teams, final score, winner emphasis (ties handled neutrally), actual stadium and scheduling reason where reliably available. Clearly distinguish postseason and preseason; default to regular season and postseason, with preseason excluded unless explicitly supported. Provide “View full matchup history” to reveal additional available meetings within the same sheet. Historical rows open the existing game details without losing the original sheet state; back returns to the original matchup. Handle fewer than five games, missing scores/venues/reasons, loading and errors without invented data. Reset expansion/history state when switching to a different matchup.
+- [ ] Verify against existing data and UI: same-conference rotation, interconference rotation, same division, both same-conference standings slots, 17th game, postseason, neutral venue, selected historical/future game, missing data, ties, fewer than five meetings, multiple meetings in a season, correct home/away and year ordering, no unrelated divisions, mobile drag and internal scroll, desktop keyboard/click, close/back and state preservation. Add targeted regression tests; verify physical mobile and desktop layouts; do not mark complete before verification. Preserve existing schedule, Game Day, sharing, tour and standalone rotation behavior.
+
+### Wireframe mockups (design reference, not verified game data)
+
+Use existing Stadium Season typography, team assets, colors and card styling. These text wireframes preserve the three proposed UI states; sample years/hosts are placeholders, not factual assertions.
+
+**A — initial compact sheet**
+```text
+┌──────────────────────────────────┐
+│              ━━━━━               │
+│  [CHI logo]   vs   [SEA logo]  × │
+│  Why They Play                   │
+│  NFC North × NFC West            │
+│  Full division rotation          │
+│  Every three seasons             │
+│     ⌃ Swipe up to explore        │
+└──────────────────────────────────┘
+```
+
+**B — expanded sheet; history collapsed**
+```text
+┌──────────────────────────────────┐
+│              ━━━━━               │
+│  [CHI logo]   vs   [SEA logo]  × │
+│  Why They Play                   │
+│  [Actual scheduling explanation] │
+│ ──────────────────────────────── │
+│  Divisional Rotation             │
+│  [NFC North]  ↔  [NFC West]      │
+│  Every three seasons             │
+│  SEASON     AWAY        HOME     │
+│  Prior      [CHI]   @   [SEA]    │
+│                         Stadium  │
+│  Selected   [SEA]   @   [CHI]    │
+│                         Stadium  │
+│  Future     [CHI]   @   [SEA]    │
+│                         Projected│
+│  [Conditional meetings if relevant]
+│ ──────────────────────────────── │
+│  ◷ Matchup History    Last 5  ⌄  │
+│           ⌄ Collapse             │
+└──────────────────────────────────┘
+```
+
+**C — expanded sheet; history expanded**
+```text
+│  Divisional Rotation             │
+│  [Same scoped rotation as B]     │
+│ ──────────────────────────────── │
+│  ◷ Matchup History    Last 5  ⌃  │
+│ ┌──────────────────────────────┐ │
+│ │ [Date / season]              │ │
+│ │ [Away logo] score @ score [Home]
+│ │ [Winner emphasized]          │ │
+│ │ [Actual stadium]             │ │
+│ │ [Why they played]          › │ │
+│ └──────────────────────────────┘ │
+│  [Previous meeting card]         │
+│  [Three more meeting cards]      │
+│      View full matchup history   │
+│           ⌄ Collapse             │
+└──────────────────────────────────┘
+```
+
+Design defaults to confirm during implementation: five meetings, newest first, prior to selected game; history collapsed initially; regular season plus postseason; use all available relevant rotation years with compact scrolling if needed. The original chat mockups used CHI/SEA as a visual example only; their illustrative year/host values must not be copied into production. No application implementation or deployment authorized by this documentation update.
