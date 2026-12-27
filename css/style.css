@@ -1201,6 +1201,21 @@ body.viewing-shared { padding-bottom: 7rem; }
 .intro-guide-number, .intro-guide-key { display:grid; place-items:center; width:1.28rem; height:1.28rem; flex:none; color:#102b49; background:#ffb612; border:1px solid #102b49; border-radius:50%; font:800 .74rem/1 system-ui,sans-serif; }
 .intro-guide-number { position:absolute; right:-4px; top:-8px; }
 .intro-popup.intro-welcome { width:min(480px,calc(100% - 20px)); }
+/* Compact, pin-tethered opening story. Only the bubble body can scroll;
+   the actual map remains locked, visible and the navigation stays fixed. */
+.intro-popup.intro-thought { width:min(320px,calc(100% - 20px)); border:2px solid #d6a41c; border-radius:22px; box-shadow:0 6px 22px rgb(0 20 45 / .26); }
+.intro-thought .intro-stop-count { padding:.5rem .7rem 0; color:var(--accent); font-weight:700; font-size:.72rem; }
+.intro-thought .intro-script { padding:.5rem .7rem .45rem; font-size:.92rem; line-height:1.4; touch-action:pan-y; }
+.intro-thought .intro-script p + p { margin-top:.48rem; }
+.intro-thought .intro-stadium-card { margin-top:.5rem; }
+.intro-thought .intro-footer { padding:.35rem .55rem; }
+.intro-thought .intro-skip { display:none; } /* the tour close button remains visible */
+.intro-thought .intro-nav { width:100%; justify-content:space-between; }
+.intro-thought .intro-primary,.intro-thought .intro-secondary { padding:.42rem .7rem; }
+.intro-thought.intro-anchored .intro-frame-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0; }
+.intro-thought-trail { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
+.intro-thought-dot { position:absolute; border:1.5px solid #d6a41c; border-radius:50%; background:var(--card); box-shadow:0 2px 5px rgb(0 20 45 / .20); }
+
 .intro-content.docked .intro-popup { position:static; flex:none; width:100%; max-height:46%; border-radius:0; border-left:0; border-right:0; border-bottom:0; box-shadow:0 -4px 16px rgb(0 0 0 / .16); }
 .intro-content.docked .intro-script,.intro-content.docked .intro-frame-status,.intro-content.docked .intro-footer { width:min(100%,760px); align-self:center; }
 .intro-script { flex:1; overflow:auto; overscroll-behavior:contain; min-height:0; padding:.85rem .95rem .3rem; font:400 .98rem/1.48 "Tour Nunito",ui-rounded,system-ui,sans-serif; outline:none; }

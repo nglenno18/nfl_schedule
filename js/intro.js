@@ -64,17 +64,10 @@ export const TOUR_STEPS = [
     ]
   },
   {
-    "preview": "standings",
-    "title": "The playoff race",
-    "text": [
-      "Halfway through the season, Playoff Standings will appear. See who's in, who's leading their division and who's still in the hunt."
-    ]
-  },
-  {
     "preview": "picture",
     "title": "Your Playoff Picture",
     "text": [
-      "Select any team to see what it needs to make the playoffs, win its division or earn the number one seed. Swipe between seasons to explore past playoff brackets."
+      "Select any team in Playoff Standings to see what it needs to make the playoffs, win its division or earn the number one seed. Return to All teams and swipe between seasons to see past playoff brackets."
     ]
   },
   {
@@ -174,6 +167,41 @@ export function placeCallout(viewport, target, popup) {
   const fit = choices.find(p => p.x >= pad && p.y >= pad && p.x+pw <= w-pad && p.y+ph <= h-pad);
   return fit ? { ...fit, dock: false } : { dock: true };
 }
+// A thought bubble can sit above/below the pin even on a narrow phone.
+// Fit the complete card when possible, otherwise cap its scrollable body
+// to the available space. The fixed navigation and selected marker stay clear.
+export function placeThoughtBubble(viewport, pin, popup) {
+  const {width:w,height:h} = viewport;
+  const pad=10, gap=26, minHeight=112;
+  if (!pin || ![w,h,pin.x,pin.y,pin.width,pin.height,popup.width,popup.height].every(Number.isFinite)
+      || pin.width <= 0 || pin.height <= 0 || popup.width <= 0 || popup.height <= 0
+      || pin.x < 0 || pin.y < 0 || pin.x+pin.width > w || pin.y+pin.height > h) return null;
+  const width = Math.min(popup.width,w-2*pad);
+  if (width < 180 || h < minHeight+2*pad) return null;
+  const {x,y,width:pw,height:ph} = pin;
+  const cx=x+pw/2, cy=y+ph/2;
+  const cap=Math.min(360,Math.max(minHeight,Math.floor(h*.56)));
+  const desired=Math.min(popup.height,cap), sideRoom=Math.min(h-2*pad,cap), sideHeight=Math.min(desired,sideRoom);
+  const horizontalX=clamp(cx-width/2,pad,w-width-pad);
+  const aboveRoom=Math.min(y-gap-pad,cap), belowRoom=Math.min(h-y-ph-gap-pad,cap);
+  const aboveHeight=Math.min(desired,aboveRoom), belowHeight=Math.min(desired,belowRoom);
+  const choices=[];
+  if (x+pw+gap+width<=w-pad) choices.push({side:"right",x:x+pw+gap,y:clamp(cy-sideHeight/2,pad,h-sideHeight-pad),height:sideHeight,maxHeight:sideRoom});
+  if (x-gap-width>=pad) choices.push({side:"left",x:x-gap-width,y:clamp(cy-sideHeight/2,pad,h-sideHeight-pad),height:sideHeight,maxHeight:sideRoom});
+  if (aboveHeight>=Math.min(desired,minHeight)) choices.push({side:"above",x:horizontalX,y:y-gap-aboveHeight,height:aboveHeight,maxHeight:aboveRoom});
+  if (belowHeight>=Math.min(desired,minHeight)) choices.push({side:"below",x:horizontalX,y:y+ph+gap,height:belowHeight,maxHeight:belowRoom});
+  const b=choices.find(c=>c.height>=desired) ?? choices.sort((a,b)=>b.height-a.height)[0];
+  if (!b) return null;
+  const edgeX=clamp(cx,b.x+17,b.x+width-17), edgeY=clamp(cy,b.y+17,b.y+b.height-17);
+  const ends={
+    right:[{x:x+pw,y:cy},{x:b.x,y:edgeY}],
+    left:[{x,y:cy},{x:b.x+width,y:edgeY}],
+    above:[{x:cx,y},{x:edgeX,y:b.y+b.height}],
+    below:[{x:cx,y:y+ph},{x:edgeX,y:b.y}]
+  };
+  const [a,z]=ends[b.side];
+  return {...b,width,dots:[.25,.66].map(t=>({x:a.x+(z.x-a.x)*t,y:a.y+(z.y-a.y)*t}))};
+}
 function rectInView(rect, w, h, pad = 4) {
   if (!rect || ![rect.x,rect.y,rect.width,rect.height].every(Number.isFinite)) return null;
   const x = clamp(rect.x-pad,0,w), y = clamp(rect.y-pad,0,h);
@@ -229,7 +257,11 @@ export function openIntroduction(trigger) {
   const spotlight = el("div", "intro-spotlight", ...masks, ring, ...guideRings);
   spotlight.setAttribute("aria-hidden", "true");
   spotlight.hidden = true;
-  const preview = el("div", "intro-preview-frame", frame, spotlight);
+  const thoughtDots = [el("span", "intro-thought-dot"), el("span", "intro-thought-dot")];
+  const thoughtTrail = el("div", "intro-thought-trail", ...thoughtDots);
+  thoughtTrail.setAttribute("aria-hidden", "true");
+  thoughtTrail.hidden = true;
+  const preview = el("div", "intro-preview-frame", frame, spotlight, thoughtTrail);
   const content = el("div", "intro-content", preview);
   const close = button("×", () => dlg.close(), "intro-close");
   close.setAttribute("aria-label", "Close introduction");
@@ -287,7 +319,8 @@ export function openIntroduction(trigger) {
     const rect = rectInView(targetRect, w, h);
     spotlight.hidden = !rect;
     const headerGuide = TOUR_STEPS[step].preview === "signin";
-    ring.hidden = headerGuide;
+    const thought = step === 0 && welcomePanel > 0;
+    ring.hidden = headerGuide || thought;
     for (const [i, entry] of HEADER_GUIDE.entries()) {
       const control = headerGuide && rectInView(guideHighlights.find(hit => hit?.id === entry.id)?.rect, w, h, 1);
       guideRings[i].hidden = !control;
@@ -301,6 +334,38 @@ export function openIntroduction(trigger) {
       setRect(masks[2],x+tw,y,w-x-tw,th);
       setRect(masks[3],0,y+th,w,h-y-th);
     }
+    // The three opening stories float on the map at every normal viewport
+    // size; never shrink the iframe into a bottom sheet merely to fit text.
+    thoughtTrail.hidden = true;
+    if (thought) {
+      docked = false;
+      content.classList.toggle("docked", false);
+      const pin = rectInView(anchorRect, w, h, 2);
+      popup.classList.toggle("intro-anchored", !!pin);
+      const extra = Math.max(0, (script.scrollHeight || 0) - (script.clientHeight || 0));
+      const placement = placeThoughtBubble({width:w,height:h}, pin, {width:popup.offsetWidth,height:popup.offsetHeight+extra});
+      if (placement) {
+        popup.style.left = placement.x+"px";
+        popup.style.top = placement.y+"px";
+        popup.style.maxHeight = Math.floor(placement.maxHeight)+"px";
+        popup.classList.toggle("intro-anchored", true);
+        thoughtTrail.hidden = false;
+        placement.dots.forEach((dot,i) => {
+          const size=i===0 ? 7 : 12;
+          setRect(thoughtDots[i],dot.x-size/2,dot.y-size/2,size,size);
+        });
+      } else {
+        popup.classList.toggle("intro-anchored", false);
+        // While map data is loading or a pin is unavailable, keep the bubble
+        // readable without drawing a misleading trail to a made-up point.
+        popup.style.maxHeight = Math.max(100,Math.floor(h*.60))+"px";
+        popup.style.left = Math.max(10,(w-popup.offsetWidth)/2)+"px";
+        popup.style.top = Math.max(10,h-popup.offsetHeight-10)+"px";
+      }
+      return;
+    }
+    popup.classList.toggle("intro-anchored", false);
+    popup.style.maxHeight = "";
     // Keep a docking decision for this step: shrinking the frame must not
     // repeatedly switch between docked and floating layouts.
     const placement = placeCallout({width:w,height:h}, rectInView(anchorRect, w, h) ?? rect, {width:popup.offsetWidth,height:popup.offsetHeight});
@@ -385,6 +450,7 @@ export function openIntroduction(trigger) {
     frame.setAttribute("tabindex", locked ? "-1" : "0");
     popup.classList.toggle("intro-welcome", step === 0);
     popup.classList.toggle("intro-cover", welcomeCover);
+    popup.classList.toggle("intro-thought", step === 0 && !welcomeCover);
     popup.classList.toggle("intro-header-guide", item.preview === "signin");
     if (step === 0) {
       const { team, start, end } = WELCOME_PANELS[welcomePanel];
@@ -413,7 +479,8 @@ export function openIntroduction(trigger) {
     script.scrollTop = 0;
     targetRect = anchorRect = null;
     guideHighlights = [];
-    docked = true;
+    docked = step !== 0 || welcomeCover;
+    popup.style.maxHeight = "";
     layout();
     if (item.preview) {
       frameStatus.textContent = "Loading the actual app…";
