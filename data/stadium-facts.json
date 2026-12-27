@@ -4,6 +4,7 @@
  "note": "Stadium facts for the site's stadium cards. Capacities are the usual NFL configuration; sources disagree by a few thousand seats. Distances are straight-line miles from the stadium to the city centre named. Ratings: USA TODAY's 2024 critic ranking (1 = best) and RotoWire's 2026 fan vote. Future plans change: check the sources.",
  "souvenirNote": "Souvenir tickets: game tickets are mobile-only, but many teams sell a printed keepsake ticket for each home game (often through WWL Direct Souvenir, mailed after the game). Only the teams marked 'Sold' were confirmed; 'Couldn't confirm' means I didn't find it, not that it doesn't exist. Pins marked 'seen' are from resale listings, not the team.",
  "sources": {
+  "american-arenas-2026-tickets": {"name": "American Arenas: Average Ticket Prices by Team (Nov 26, 2026)", "url": "https://americanarenas.com/data/pricing/sports-ticket-prices-by-team/"},
   "wiki-list": {
    "name": "Wikipedia: List of current NFL stadiums (Dec 2026)",
    "url": "https://en.wikipedia.org/wiki/List_of_current_National_Football_League_stadiums"
@@ -107,6 +108,46 @@
   "vikings-stub": {
    "name": "Resale listing: Vikings 2024 official commemorative ticket stub",
    "url": "https://www.ebay.de/itm/357451446372"
+  }
+ },
+ "ticketPrices": {
+  "season": 2026,
+  "asOf": "2026-11-26",
+  "source": "american-arenas-2026-tickets",
+  "method": "Median of each remaining home game’s average listed ticket price, including fees; 3–5 games per team. Not a season-long purchase average.",
+  "byTeam": {
+   "ARI": 385,
+   "ATL": 384,
+   "BAL": 293,
+   "BUF": 933,
+   "CAR": 377,
+   "CHI": 1449,
+   "CIN": 533,
+   "CLE": 327,
+   "DAL": 625,
+   "DEN": 536,
+   "DET": 974,
+   "GB": 546,
+   "HOU": 358,
+   "IND": 286,
+   "JAX": 542,
+   "KC": 814,
+   "LV": 706,
+   "LAC": 383,
+   "LAR": 471,
+   "MIA": 551,
+   "MIN": 399,
+   "NE": 487,
+   "NO": 352,
+   "NYG": 420,
+   "NYJ": 321,
+   "PHI": 332,
+   "PIT": 499,
+   "SF": 823,
+   "SEA": 955,
+   "TB": 257,
+   "TEN": 199,
+   "WAS": 346
   }
  },
  "stadiums": {

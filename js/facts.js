@@ -5,6 +5,8 @@
 // map, and in the Stadium List a badge (e.g. "Moving out 2031") plus a
 // "Stadium facts" toggle on every row that opens the same card.
 
+import { sessionStorage } from "./storage.js";
+
 import { paintTeam } from "./colors.js";
 
 function el(tag, cls, ...children) {
@@ -24,6 +26,22 @@ const FUTURE = {
   upgrades: "Upgrades planned",
 };
 const nf = new Intl.NumberFormat();
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+// Shared venues report each team's prices separately rather than combining
+// differently sized samples. A dated listing snapshot is not a live quote.
+export function ticketStats(league, facts, hosts) {
+  const data = facts?.ticketPrices;
+  if (!data || !facts.sources?.[data.source]) return null;
+  const prices = hosts.filter(id => Number.isFinite(data.byTeam?.[id]));
+  if (!prices.length) return null;
+  const amount = el("span", "sf-ticket-amount", ...prices.map(id => el("span", null,
+    prices.length > 1 ? league.teamById.get(id)?.name + ": " : "", usd.format(data.byTeam[id]))));
+  const date = new Date(data.asOf + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const result = el("span", "sf-ticket", amount, el("small", "muted", "Typical game listing incl. fees · " + date + " · remaining home games ", sourceLinks(facts, [data.source])));
+  result.title = data.method;
+  return result;
+}
 const miles = (n) => (n < 1 ? "under 1 mi" : `${n} mi`);
 
 /** Short tag for a stadium's future, e.g. "New stadium 2031", or null when nothing is planned. */
@@ -69,11 +87,13 @@ export function factCard(league, facts, r) {
   }
 
   const stat = (k, v) => el("div", "sf-stat", el("dt", null, k), el("dd", null, v));
+  const price = ticketStats(league, facts, r.hosts);
   card.append(el("dl", "sf-stats",
     stat("Seats", nf.format(f.capacity)),
     stat("Opened", `${f.opened}${f.opened < 2026 ? ` (${2026 - f.opened} yrs)` : ""}`),
     stat("Roof", ROOF[f.roof]),
     stat("Field", el("span", null, SURFACE[f.surface], f.surfaceDetail !== SURFACE[f.surface] ? el("span", "muted", ` · ${f.surfaceDetail}`) : null)),
+    price ? stat("Avg. ticket price", price) : null,
     stat("Downtown", `${miles(f.miles)} to ${f.downtown}`),
     stat("Rated", el("span", null,
       f.rank.usaToday ? `#${f.rank.usaToday} of 30 by USA TODAY` : "Too new for USA TODAY's list",

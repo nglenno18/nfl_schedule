@@ -8,6 +8,8 @@
 // (international games are assigned when each schedule comes out). A standings
 // game whose home team isn't known yet only "maybe" happens at a stadium.
 
+import { localStorage, sessionStorage } from "./storage.js";
+
 import { isDecided } from "./data.js";
 import { showTile, closeTile } from "./timeline.js";
 import { addVisit, removeVisit } from "./visits.js";
@@ -274,7 +276,7 @@ export function renderStadiumPanel(league, opts) {
 
   // "Game Plan" (js/interested.js) fills this once its seasons are loaded.
   box.append(Object.assign(el("div", "st-trips-slot"), { id: "trip-slot" }));
-  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange, facts, findVisitGames));
+
 
   // Collapsible list: the same choices as the map, with the next game there.
   const listBox = el("details", "st-listbox sec sec-list");
@@ -350,6 +352,7 @@ export function renderStadiumPanel(league, opts) {
   }
   drawGroups();
   box.append(listBox);
+  box.append(renderVisits(league, rows, visits, visitGames, onVisitsChange, facts, findVisitGames));
   return box;
 }
 

@@ -6,6 +6,8 @@
 // the NFL releases the real schedule ("2027-REG-AFC-E-same-DEN" becomes
 // "2027-REG-BUF-DEN"), so the teams are kept too and used to find it again.
 
+import { localStorage, sessionStorage } from "./storage.js";
+
 import { isDecided, sideLabel } from "./data.js";
 import { paintTeam } from "./colors.js";
 import { listTools, listText } from "./backup.js";

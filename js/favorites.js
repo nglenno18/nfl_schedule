@@ -5,6 +5,8 @@
 //
 // Stored as ["GB", "KC", ...] (team ids).
 
+import { localStorage } from "./storage.js";
+
 const KEY = "nfl-schedule:favorites";
 
 export function loadFavorites() {
