@@ -21,7 +21,12 @@ export const TOUR_STEPS = [
     "preview": "welcome",
     "title": "Welcome to Stadium Season!",
     "text": [
-      "Every stadium, every season. Ever wish you could see your team play in LA, catch Patrick Mahomes at Arrowhead, or visit Soldier Field before it changes? Now you can look years ahead. It's never too early to start a Game Plan!"
+      "Every stadium, every season.",
+      "A visualization of the NFL Schedule, with a special focus on stadiums and locations.",
+      "Ever thought to yourself, “Wow, I would love to see my team play in LA”, but you never see that matchup on the schedule?",
+      "“I want to see Patrick Mahomes at Arrowhead”, but the Chiefs aren't in your division?",
+      "“We should go to Soldier Field before the Bears move to Indiana!”, but you're not sure when your team travels to Chicago?",
+      "Well, now you know! With Stadium Season, every stadium is just a click away. Every potential matchup, every season, right at your fingertips. It's never too early to start a Game Plan!"
     ]
   },
   {
@@ -35,14 +40,7 @@ export const TOUR_STEPS = [
     "preview": "rotation",
     "title": "How the schedule works",
     "text": [
-      "See all the divisional matchups and learn how the NFL determines who plays whom."
-    ]
-  },
-  {
-    "preview": "rotation-years",
-    "title": "Look years ahead",
-    "text": [
-      "Swipe or click the arrows to go from year to year and see how the divisions rotate. Rivalries jersey release and debut game information is planned for this section too."
+      "See all division matchups and learn why each type of matchup appears. Swipe or click the arrows to go from year to year and see how the divisions rotate. Rivalries jersey release and debut game information is planned for this section too."
     ]
   },
   {
@@ -88,17 +86,10 @@ export const TOUR_STEPS = [
     ]
   },
   {
-    "preview": "timeline",
-    "title": "Find your matchup",
-    "text": [
-      "The Bears are projected to travel to Denver in 2027 and 2035. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works."
-    ]
-  },
-  {
     "preview": "game",
-    "title": "Make it a Game Plan",
+    "title": "Find a matchup and make a Game Plan",
     "text": [
-      "With a new Denver stadium planned for 2031, let's catch a game at the current Mile High. Favorite the Bears and add the 2027 game to your Game Plan."
+      "The Bears are projected to travel to Denver in 2027 and 2035. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works. With a new Denver stadium planned for 2031, let's catch a game at the current Mile High. Favorite the Bears and add the 2027 game to your Game Plan."
     ]
   },
   {
@@ -325,6 +316,7 @@ export function openIntroduction(trigger) {
     back.disabled = step === 0;
     next.textContent = step === TOUR_STEPS.length - 1 ? "Start exploring" : step === 0 ? "Start tour" : "Next";
     script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => el("p", null, text)));
+    popup.classList.toggle("intro-welcome", step === 0);
     script.scrollTop = 0;
     targetRect = null;
     docked = true;
