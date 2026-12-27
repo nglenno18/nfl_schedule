@@ -15,6 +15,13 @@ const button = (label, action, cls) => {
   return b;
 };
 
+// Parts of the verbatim welcome pitch double as actual map controls.
+const WELCOME_EXAMPLES = [
+  { phrase: "play in LA", team: "LAC", label: "Explore SoFi Stadium on the map" },
+  { phrase: "Patrick Mahomes at Arrowhead", team: "KC", label: "Explore Arrowhead Stadium on the map" },
+  { phrase: "Soldier Field", team: "CHI", label: "Explore Soldier Field on the map" }
+];
+
 // Approved narration; review-only wording changes live in the design document.
 export const TOUR_STEPS = [
   {
@@ -185,6 +192,7 @@ export function openIntroduction(trigger) {
   const dlg = el("dialog", "intro-dialog");
   dlg.setAttribute("aria-label", "Take the Tour");
   let step = 0, request = 0, ready = false, started = false, targetRect = null, docked = false;
+  let welcomeExample, exampleButtons = [];
   const count = el("span", "intro-counter");
   const title = el("strong", "intro-title", "Take the Tour");
   const progress = el("progress", "intro-progress");
@@ -280,11 +288,27 @@ export function openIntroduction(trigger) {
   observer?.observe(preview);
   observer?.observe(popup);
 
+  function welcomeParagraph(text) {
+    const example = WELCOME_EXAMPLES.find(e => text.includes(e.phrase));
+    if (!example) return el("p", null, text);
+    const offset = text.indexOf(example.phrase);
+    const b = button(example.phrase, () => {
+      if (step !== 0) return;
+      welcomeExample = welcomeExample === example.team ? undefined : example.team;
+      request++;
+      for (const entry of exampleButtons) entry.button.setAttribute("aria-pressed", String(entry.team === welcomeExample));
+      sendStep();
+    }, "intro-example");
+    b.setAttribute("title", example.label);
+    b.setAttribute("aria-pressed", "false");
+    exampleButtons.push({button:b, team:example.team});
+    return el("p", null, text.slice(0, offset), b, text.slice(offset + example.phrase.length));
+  }
   function sendStep() {
     const command = TOUR_STEPS[step].preview;
     if (!command || !ready) return;
     frameStatus.textContent = "Opening the actual app…";
-    frame.contentWindow.postMessage({ type: "stadium-tour-step", step: command, request }, location.origin);
+    frame.contentWindow.postMessage({ type: "stadium-tour-step", step: command, request, ...(command === "welcome" && welcomeExample ? {example:welcomeExample} : {}) }, location.origin);
   }
   function receive(e) {
     if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
@@ -315,7 +339,9 @@ export function openIntroduction(trigger) {
     progress.max = TOUR_STEPS.length; progress.value = step + 1;
     back.disabled = step === 0;
     next.textContent = step === TOUR_STEPS.length - 1 ? "Start exploring" : step === 0 ? "Start tour" : "Next";
-    script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => el("p", null, text)));
+    welcomeExample = undefined;
+    exampleButtons = [];
+    script.replaceChildren(el("h2", null, item.title), ...item.text.map(text => step === 0 ? welcomeParagraph(text) : el("p", null, text)));
     popup.classList.toggle("intro-welcome", step === 0);
     script.scrollTop = 0;
     targetRect = null;
