@@ -44,4 +44,8 @@ assert.equal(timeline.querySelector(".tl-gameday-switch").getAttribute("aria-che
 assert.deepEqual(timeline.querySelectorAll(".tl-network").map(n => n.textContent), ["Netflix", "TBD"]);
 assert.equal(timeline.querySelectorAll(".kickoff-cell").length, 2);
 assert.equal(timeline.querySelector(".holiday").className.includes("tl-game-when"), true);
-console.log("✓ broadcast labels in weekly shortcut and chronological timeline");
+timeline.querySelector(".tl-gameday-switch").click();
+assert.equal(timeline.querySelector(".tl-gameday-switch").getAttribute("aria-checked"), "false");
+assert.equal(timeline.querySelectorAll(".kickoff-cell").length, 0, "switch restores the original division-grouped grid");
+assert.ok(timeline.querySelectorAll(".tl-team").length > 0);
+console.log("✓ broadcast labels in weekly shortcut and chronological timeline; switch restores division grouping");

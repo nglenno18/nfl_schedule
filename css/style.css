@@ -926,28 +926,43 @@ body.viewing-shared { padding-bottom: 7rem; }
 @keyframes rot-in-r { from { transform: translateX(24px); opacity: 0; } }
 @keyframes rot-in-l { from { transform: translateX(-24px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rot-body.from-right, .rot-body.from-left { animation: none; } }
-.pr-group h4 { margin: 0.7rem 0 0.1rem; font-size: 0.95rem; }
-.pr-group p { margin: 0 0 0.35rem; font-size: 0.8rem; }
+/* Match the masthead's scoreboard identity without changing any pairings
+   or host/year information. Scope header treatment to the rotation dialog. */
+.rot-dialog .rot-top {
+  padding:.78rem .9rem; color:#fff; background-color:#013369;
+  background-image:repeating-linear-gradient(90deg,transparent 0 63px,rgb(255 255 255 / .07) 63px 64px);
+  border-bottom:3px solid #ffb612;
+}
+.rot-dialog .rot-top .rot-title b { font:700 1.45rem/1.1 "Tour Barlow","Arial Narrow",system-ui,sans-serif; text-transform:uppercase; letter-spacing:.02em; color:#fff; }
+.rot-dialog .rot-top .rot-title span { color:#dce7f4; }
+.rot-dialog .rot-top .rot-ic { background:#ffb612; color:#013369; }
+.rot-dialog .rot-top .rot-close { color:#fff; border:1px solid rgb(255 255 255 / .38); border-radius:8px; }
+.rot-dialog .rot-stepper { padding-top:.6rem; }
+.rot-dialog .rot-step { background:var(--accent); color:var(--accent-fg); border-color:var(--accent); }
+.rot-dialog .rot-year { color:var(--accent); font:700 1.85rem/1.15 "Tour Barlow","Arial Narrow",system-ui,sans-serif; }
+.rot-dialog .rot-scroll { background:var(--bg); border-top:1px solid var(--line); padding-top:.45rem; }
+.pr-group h4 { margin: 0.7rem 0 0.2rem; font-size: 0.95rem; }
+.rot-dialog .pr-group h4 { border-left:3px solid #ffb612; padding-left:.45rem; color:var(--accent); }
+.pr-group p { margin: 0 0 0.45rem; font-size: 0.8rem; }
 .pr-list { display: grid; grid-template-columns: 1fr; gap: 0.35rem; }
 @media (min-width: 560px) { .pr-list { grid-template-columns: 1fr 1fr; } }
-.pr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.35rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 0.8rem; }
+.pr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.45rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 0.8rem; }
 .pr-pair { display:flex; align-items:center; justify-content:center; gap:.4rem; flex-wrap:wrap; }
-.pr-next { text-align:center; font-size:.72rem; line-height:1.4; overflow-wrap:anywhere; }
+.pr-next { text-align:center; font-size:.75rem; line-height:1.4; overflow-wrap:anywhere; }
+.pr-next b { color:var(--fg); }
 .rot-rivals, .rot-future-note { font-size:.8rem; margin:.3rem 0 0; line-height:1.45; }
 .pr-v { color: var(--muted); }
-.pr.me { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
-/* One hue per compass point, so a pairing is easy to spot from season to season. */
-.dv { display: inline-flex; align-items: baseline; gap: 0.15rem; font-size: 0.82rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 6px; white-space: nowrap; }
-.dv-c { font-size: 0.68rem; font-weight: 800; opacity: 0.75; }
-.dv-E { background: #dcefe9; color: #0d5c47; }
-.dv-N { background: #e7e0f6; color: #4b2a8c; }
-.dv-S { background: #fde5cf; color: #8a4300; }
-.dv-W { background: #dbe8f8; color: #12457e; }
-@media (prefers-color-scheme: dark) {
-  .dv-E { background: #183a31; color: #9fe0c9; }
-  .dv-N { background: #2c2445; color: #cdbdf5; }
-  .dv-S { background: #43290f; color: #f7c58f; }
-  .dv-W { background: #1a3050; color: #a9cbf5; }
+.pr.me { border-color:var(--accent); box-shadow:inset 4px 0 #ffb612; background:var(--card); }
+/* Same navy scoreboard badges throughout the app, including Why They Play.
+   Keep a bold compass-color stripe and the full written division name. */
+.dv { display:inline-flex; align-items:baseline; gap:.22rem; font-size:.82rem; font-weight:750; padding:.23rem .55rem .28rem; border-radius:5px; border:1px solid #013369; background:#013369; color:#fff; box-shadow:inset 0 -3px var(--dv-stripe,#ffb612); white-space:nowrap; }
+.dv-c { font-size:.66rem; font-weight:800; letter-spacing:.025em; color:#ffdb70; }
+.dv-E { --dv-stripe:#35c5a0; }
+.dv-N { --dv-stripe:#ffb612; }
+.dv-S { --dv-stripe:#f35b61; }
+.dv-W { --dv-stripe:#6fb1f1; }
+@media (prefers-color-scheme:dark) {
+  .dv { border-color:#426488; }
 }
 
 /* ---- League Playoff Picture pop-up (js/playoff-league.js) ---- */
@@ -1195,26 +1210,30 @@ body.viewing-shared { padding-bottom: 7rem; }
 .intro-frame { display:block; width:100%; height:100%; flex:1; min-height:0; border:0; background:var(--bg); }
 .intro-spotlight { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
 .intro-mask { position:absolute; background:rgb(6 18 35 / .46); pointer-events:none; }
+.intro-gameday-spotlight .intro-mask { display:none; }
 .intro-ring, .intro-guide-ring { position:absolute; border:2px solid #ffb612; border-radius:9px; box-shadow:0 0 0 1px #013369; pointer-events:none; }
 .intro-popup { position:absolute; z-index:3; width:min(340px,calc(100% - 20px)); max-height:calc(100% - 20px); min-height:0; display:flex; flex-direction:column; overflow:hidden; background:var(--card); color:var(--fg); border:1px solid var(--line); border-top:4px solid #ffb612; border-radius:11px; box-shadow:0 7px 24px rgb(0 0 0 / .28); }
 .intro-guide-ring { border-color:#ffb612; box-shadow:0 0 0 1px #013369,0 0 10px rgb(255 182 18 / .38); }
 .intro-guide-number, .intro-guide-key { display:grid; place-items:center; width:1.28rem; height:1.28rem; flex:none; color:#102b49; background:#ffb612; border:1px solid #102b49; border-radius:50%; font:800 .74rem/1 system-ui,sans-serif; }
 .intro-guide-number { position:absolute; right:-4px; top:-8px; }
 .intro-popup.intro-welcome { width:min(480px,calc(100% - 20px)); }
-/* Compact, pin-tethered opening story. Only the bubble body can scroll;
-   the actual map remains locked, visible and the navigation stays fixed. */
-.intro-popup.intro-thought { width:min(320px,calc(100% - 20px)); border:2px solid #d6a41c; border-radius:22px; box-shadow:0 6px 22px rgb(0 20 45 / .26); }
-.intro-thought .intro-stop-count { padding:.5rem .7rem 0; color:var(--accent); font-weight:700; font-size:.72rem; }
-.intro-thought .intro-script { padding:.5rem .7rem .45rem; font-size:.92rem; line-height:1.4; touch-action:pan-y; }
-.intro-thought .intro-script p + p { margin-top:.48rem; }
-.intro-thought .intro-stadium-card { margin-top:.5rem; }
-.intro-thought .intro-footer { padding:.35rem .55rem; }
-.intro-thought .intro-skip { display:none; } /* the tour close button remains visible */
-.intro-thought .intro-nav { width:100%; justify-content:space-between; }
-.intro-thought .intro-primary,.intro-thought .intro-secondary { padding:.42rem .7rem; }
-.intro-thought.intro-anchored .intro-frame-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0; }
+/* Narration alone floats near the map pin. Stadium facts and navigation
+   remain a separate bottom panel, including on narrow phones. */
+.intro-thought { position:absolute; z-index:4; box-sizing:border-box; width:min(248px,74%); height:auto; padding:.62rem .83rem; text-align:center; color:var(--fg); background:var(--card); border:2px solid #013369; border-radius:2rem; box-shadow:0 3px 0 #ffb612,0 6px 16px rgb(0 20 45 / .2); font:700 .88rem/1.32 "Tour Nunito",ui-rounded,system-ui,sans-serif; pointer-events:none; overflow-wrap:break-word; }
 .intro-thought-trail { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
-.intro-thought-dot { position:absolute; border:1.5px solid #d6a41c; border-radius:50%; background:var(--card); box-shadow:0 2px 5px rgb(0 20 45 / .20); }
+.intro-thought-dot { position:absolute; border:1.5px solid #013369; border-radius:50%; background:var(--card); box-shadow:0 1px 0 #ffb612; }
+.intro-content.docked .intro-popup.intro-example-panel { max-height:45%; }
+.intro-example-panel .intro-script { padding:.3rem .85rem .25rem; }
+.intro-example-panel .intro-stadium-card { margin:0; grid-template-columns:minmax(0,1fr); }
+.intro-example-panel .intro-matchup { font-size:.84rem; font-weight:700; margin:.38rem 0 0; color:var(--accent); }
+.intro-example-panel .intro-conclusion { font-size:.83rem; line-height:1.3; margin:.4rem 0 0; }
+.intro-example-panel .intro-stop-count { padding:.28rem .85rem 0; }
+.intro-example-panel .intro-frame-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); padding:0; }
+/* Keep the controls fixed even with expanded facts on the smallest phone. */
+.intro-example-panel .intro-footer { padding:.4rem .65rem; }
+@media(max-width:380px) {
+  .intro-thought { width:min(238px,76%); padding:.52rem .68rem; font-size:.81rem; line-height:1.28; }
+}
 
 .intro-content.docked .intro-popup { position:static; flex:none; width:100%; max-height:46%; border-radius:0; border-left:0; border-right:0; border-bottom:0; box-shadow:0 -4px 16px rgb(0 0 0 / .16); }
 .intro-content.docked .intro-script,.intro-content.docked .intro-frame-status,.intro-content.docked .intro-footer { width:min(100%,760px); align-self:center; }
@@ -1231,6 +1250,7 @@ body.viewing-shared { padding-bottom: 7rem; }
 .intro-cover-welcome { display:block; font-size:1.15rem; font-weight:700; letter-spacing:.015em; }
 .intro-cover-name { display:block; margin-top:.16rem; font:700 clamp(1.85rem,6.7vw,3.05rem)/1.08 "Tour Barlow","Arial Narrow",system-ui,sans-serif; letter-spacing:.025em; text-transform:uppercase; color:#ffb612; text-shadow:0 3px 0 rgb(0 0 0 / .24); }
 .intro-cover .intro-script > p { font:700 clamp(.94rem,3.3vw,1.13rem)/1.3 "Tour Nunito",ui-rounded,system-ui,sans-serif; color:#fff; }
+.intro-cover .intro-script > p + p { font-size:.88rem; font-weight:400; color:#d7e2ef; margin-top:.5rem; max-width:32rem; margin-inline:auto; }
 .intro-cover .intro-frame-status { text-align:center; color:#d7e2ef; }
 .intro-cover .intro-footer { color:var(--fg); }
 .intro-header-guide { width:min(430px,calc(100% - 20px)); }
@@ -1244,6 +1264,8 @@ body.viewing-shared { padding-bottom: 7rem; }
   .intro-cover .intro-script { padding:.55rem .75rem; }
   .intro-cover-logo { width:3rem; margin-bottom:.25rem; }
   .intro-cover-name { font-size:1.8rem; }
+  .intro-cover .intro-script > p + p { font-size:.78rem; }
+  .intro-example-panel .intro-stop-count { display:none; }
   .intro-guide-list { grid-template-columns:1fr; gap:.28rem; }
   .intro-guide-detail { display:inline; font-size:.75rem; line-height:1.25; }
   .intro-guide-item strong { display:inline; font-size:.8rem; margin-right:.35rem; }
@@ -1259,7 +1281,7 @@ html.tour-welcome .filter-stick { position:static; }
 .intro-frame.intro-preview-locked { pointer-events:none; }
 .intro-stop-count { flex:none; padding:.65rem .95rem 0; color:var(--muted); font-size:.75rem; font-weight:600; }
 .intro-stadium-card { margin-top:.7rem; }
-.intro-content.docked .intro-popup.intro-welcome { max-height:64%; }
+.intro-content.docked .intro-popup.intro-cover { max-height:64%; }
 .intro-content.docked .intro-stop-count { width:min(100%,760px); box-sizing:border-box; align-self:center; }
 .pin.on.tour-example-pin .dot { stroke:#ffb612; stroke-width:5; filter:drop-shadow(0 0 5px #ffb612); }
 
@@ -1328,7 +1350,7 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .match-rotation h4 { margin-top: 1rem; }
 .match-row { display: grid; grid-template-columns: 1fr 1fr auto 1fr; gap: .2rem .4rem; align-items: center;
   justify-items: center; padding: .45rem .2rem; border-bottom: 1px solid var(--line); }
-.match-row.current { background: var(--chip); box-shadow: inset 4px 0 var(--accent); border-radius: .5rem; font-weight: 700; }
+.match-row.current { background: var(--chip); box-shadow: inset 4px 0 #ffb612; border-radius: .5rem; font-weight: 700; }
 .match-year { text-align: center; }
 .match-year small { display: block; color: var(--muted); }
 .match-slot, .match-venue { grid-column: 2/-1; justify-self: stretch; }
