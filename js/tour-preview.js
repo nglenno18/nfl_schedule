@@ -8,11 +8,19 @@ import { isInterested, toggleInterested } from "./interested.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
 import { sessionStorage, tourPreview } from "./storage.js";
 
-export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "rotation-years", "standings", "picture", "cheer", "teams", "map", "stadium", "timeline", "game", "plan", "share", "stadium-list", "visits"]);
+export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "standings", "picture", "cheer", "teams", "map", "stadium", "game", "plan", "share", "stadium-list", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 export function upcomingDenverGames(league, all) {
   return filterByStadium(league, all.filter(g => g.away === "CHI" && g.home === "DEN"), new Set([homeKey(league, "DEN")]));
+}
+// Matchup years and the planned stadium replacement come from the real app.
+export function gamePlanTourText(years, game, future) {
+  if (!game || !years.length) return "No future Bears games at Denver appear in the selected seasons. Tap another matchup in the timeline to see why they play, favorite a team and add a game to your Game Plan.";
+  const yearsText = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" }).format(years.map(String));
+  let text = `The Bears are projected to travel to Denver in ${yearsText}. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works. `;
+  if (future?.status === "replacing" && future.year && game.season < future.year) text += `With a new Denver stadium planned for ${future.year}, let's catch a game at the current Mile High. `;
+  return text + `Favorite the Bears and add the ${game.season} game to your Game Plan.`;
 }
 const teamRow = (dialog, id) => dialog && [...dialog.querySelectorAll(".pl-row")].find(n => n.querySelector(".pl-ab")?.textContent === id);
 
@@ -121,17 +129,16 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
 
   async function navigate(step, token) {
     close();
-    if (["welcome", "signin", "rotation", "standings"].includes(step)) {
+    if (["welcome", "signin", "standings"].includes(step)) {
       if (step === "welcome") {
         sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
         await apply({ years: range.slice(0,7), teams: new Set(["GB"]), at: new Set(), vs: new Set(), current: false });
         return by(".st-map");
       }
       if (step === "signin") return by("#account .acct-signin");
-      if (step === "rotation") return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
       return target(() => activeDialog(".pl-dialog")?.querySelector(".pl-grid") ?? $("#playoffs-open"));
     }
-    if (step === "rotation-years") {
+    if (step === "rotation") {
       await openRotation(league, currentYear, league.teamById.get("GB")?.division);
       return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
     }
@@ -142,7 +149,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       await bears();
       return step === "teams" ? by("#picker-open") : target(() => [$(".st-mode"), denPin()], { scrollTo: () => denPin() ?? $(".st-mode") });
     }
-    if (["stadium", "timeline", "game"].includes(step)) {
+    if (["stadium", "game"].includes(step)) {
       sessionStorage.setItem("nfl-schedule:map-mode", "at");
       sessionStorage.setItem("nfl-schedule:stadiums-open", "1");
       await bearsDenver();
@@ -156,21 +163,15 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       if (token !== active) return {};
       const cell = findCell(game);
       const futureYears = [...new Set(denverGames(all).map(g => g.season))].sort();
-      if (step === "timeline") {
-        const yearsText = new Intl.ListFormat("en-US", { style: "long", type: "conjunction" }).format(futureYears.map(String));
-        const text = futureYears.length ? `The Bears are projected to travel to Denver in ${yearsText}. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works.` :
-          "No future Bears games at Denver appear in the selected seasons. Tap a matchup in the timeline to see why they play.";
-        return target(() => findCell(game) ?? $("#schedule"), { text });
-      }
       if (cell) {
         cell.scrollIntoView({ block: "center", inline: "center", behavior: "auto" });
         cell.click();
       }
       const facts = await loadFacts().catch(() => null);
       const future = facts?.stadiums?.["Empower Field at Mile High"]?.future;
-      let text = game ? `Favorite the Bears and add the ${game.season} game to your Game Plan.` : "Favorite the Bears and add a matchup to your Game Plan from the timeline.";
-      if (future?.status === "replacing" && future.year && game && game.season < future.year) text = `With a new Denver stadium planned for ${future.year}, let's catch a game at the current Mile High. ` + text;
-      return target(() => $(".tile") ? [$(".tile .fav-row"), $(".tile .star")] : findCell(game), { text, scrollTo: () => $(".tile") ?? findCell(game) });
+      if (token !== active) return {};
+      const text = gamePlanTourText(futureYears, game, future);
+      return target(() => $(".tile") ? [$(".tile .fav-row"), $(".tile .star")] : findCell(game) ?? $("#schedule"), { text, scrollTo: () => $(".tile") ?? findCell(game) ?? $("#schedule") });
     }
     if (step === "plan" || step === "share") {
       const all = await gameData();
