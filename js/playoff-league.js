@@ -364,4 +364,5 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
   open = dlg;
   dlg.showModal();
   await show(i);
+  return dlg;
 }
