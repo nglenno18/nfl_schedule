@@ -1,3 +1,4 @@
+import { refreshHistoryAccess } from "./history-access.js";
 // Google sign-in, so Game Plan, My Visits and favorite teams follow you to every device.
 //
 // Free: Firebase Authentication (Google sign-in) and Cloud Firestore on the
@@ -382,6 +383,9 @@ export async function initAccount(container) {
   fb.fns.onAuthStateChanged(fb.auth, (u) => {
     const was = user?.uid;
     user = u;
+    refreshHistoryAccess(u, fb.fns.getIdTokenResult).finally(() => {
+      if (user === u) document.dispatchEvent(new Event("history-auth-ready"));
+    });
     if (u && u.uid !== was) { stopSync(); startSync(); }
     if (!u) { stopSync(); status = ""; }
     if (u) hideToast();

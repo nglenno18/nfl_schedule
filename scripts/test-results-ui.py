@@ -1,5 +1,6 @@
 """Start python -m http.server 8124 from repo root first."""
 import os
+from history_fixture import mock_account
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
@@ -8,6 +9,7 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={"width":width,"height":820})
         page.set_default_timeout(5000)
         page.route("https://**", lambda route: route.abort())
+        mock_account(page)
         errors=[]
         page.on("pageerror", lambda err: errors.append(str(err)))
         base="http://localhost:8124/"

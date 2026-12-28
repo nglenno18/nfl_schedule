@@ -1,5 +1,6 @@
 """Serve root on port 8124; CHROMIUM points to a Chromium executable."""
 import os
+from history_fixture import mock_account
 from playwright.sync_api import sync_playwright
 
 BASE="http://localhost:8124/"
@@ -12,6 +13,7 @@ with sync_playwright() as pw:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:history_requests.append(r.url) if "/data/history/" in r.url else None)
         page.route("https://**",lambda r:r.abort())
+        mock_account(page)
         page.goto(BASE+"#season=current")
         page.locator("#schedule .timeline").first.wait_for()
         assert not history_requests
@@ -99,6 +101,7 @@ with sync_playwright() as pw:
     # Simulate a missing manifest; retry succeeds, schedule remains usable.
     page=browser.new_page()
     page.route("https://**",lambda r:r.abort())
+    mock_account(page)
     page.route("**/data/history/manifest.json",lambda r:r.fulfill(status=503,body="unavailable"))
     page.goto(BASE+"#view=history&year=1920")
     page.get_by_text("History could not load.",exact=False).wait_for()
@@ -122,6 +125,7 @@ with sync_playwright() as pw:
     # Resume falls back to memory when only history storage is denied.
     page=browser.new_page()
     page.route("https://**",lambda r:r.abort())
+    mock_account(page)
     page.add_init_script("""(()=>{const key='stadium-season:history-resume:v1';for(const method of ['getItem','setItem','removeItem']){const old=Storage.prototype[method];Storage.prototype[method]=function(k,...a){if(k===key)throw new Error('disabled');return old.call(this,k,...a);};}})()""")
     page.goto(BASE+"#view=history&year=1920")
     page.locator("#tm-map svg").wait_for()

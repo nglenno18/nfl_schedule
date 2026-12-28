@@ -28,6 +28,7 @@ with sync_playwright() as pw:
         cell = page.locator('.cell[data-game*="GB"]').first
         cell.click()
         dialog = page.locator(".matchup-dialog")
+        assert not page.locator(".tm-card-link").count()
         toggle = dialog.locator(".match-action").first
         assert toggle.get_attribute("aria-expanded") == "false"
         initial = page.evaluate("[scrollY, location.hash]")
