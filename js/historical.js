@@ -1,3 +1,4 @@
+import {sharedSeasons,teamMark,lineage,connectRounds} from "./era.js";
 import {canShowHistory} from "./history-access.js";
 import {seasonContext, journey} from "./season-context.js";
 import {seasonTravel} from "./season-travel.js";
@@ -46,6 +47,12 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     ...["history/periods.json","history/alignments.json","history/sites.json","us-map.json"].map(read),
     read("history/moves.json").catch(()=>null),read("history/city-areas.json").catch(()=>null)
   ]);
+  const identities=new Map();
+  for(const p of periods.slice().sort((a,b)=>a.start-b.start)){
+    if(!identities.has(p.id))identities.set(p.id,[]);
+    identities.get(p.id).push(p);
+  }
+  const periodName=p=>[p.market,p.nickname].filter(Boolean).join(" ");
   const seasons=new Map();
   let archive;
   // Bound network concurrency even when a visitor selects the whole archive.
@@ -93,8 +100,8 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
   root.replaceChildren(bar,content,visits,references);
   if (prior.year) range.value=prior.year;
   let teamId=prior.team??focus, opponentId=prior.opponent??"", divisionId=prior.division??"", siteId=prior.site??"", conferenceId=prior.conference??"";
-  let stopTravel;
-  signal.addEventListener("abort",()=>stopTravel?.(),{once:true});
+  let stopTravel,stopBracket;
+  signal.addEventListener("abort",()=>{stopTravel?.();stopBracket?.();},{once:true});
   function step(n){ range.selectedIndex+=n; changeYear(); }
   function changeYear(){conferenceId=divisionId=siteId=""; render();}
   range.onchange=changeYear;
@@ -117,9 +124,22 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
   }
   function render(){
     stopTravel?.();
+    stopBracket?.();
     const year=Number(range.value);
     const {games,teams,names}=seasons.get(year);
-    const name=id=>names.get(id);
+    const name=id=>names.get(id)??periodName(identities.get(id)?.at(-1)??{});
+    const mark=id=>teamMark(id,name(id),league);
+    function openRange(start,end=start,opponent=""){
+      if(start===end && seasons.has(start)){
+        range.value=start;
+        opponentId=opponent;
+        changeYear();
+        return;
+      }
+      const params=new URLSearchParams({season:start===end?start:start+"-"+end,archiveTeam:teamId});
+      if(opponent)params.set("archiveOpponent",opponent);
+      location.hash=params;
+    }
     const last=games.at(-1);
     const final = last.round===(year<1999?"POST":"SB") && last.hs!==last.as;
     const winner=early[year-1920]??(final?(last.hs>last.as?last.home:last.away):null);
@@ -128,6 +148,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     title.textContent=(year<1922?"APFA":"NFL")+" · "+year;
     const banner=el("div","","past-banner");
     banner.append(el("small",year>=1970?"SUPER BOWL CHAMPION":"LEAGUE CHAMPION"),el("strong",name(winner)??"Unconfirmed"));
+    if(winner)banner.prepend(mark(winner));
     const note=year===1920?"No official standings · Akron was awarded the title by league vote."
       :year===1925?"Official ruling disputed by Pottsville supporters. The Maroons defeated Chicago 21–7."
       :year===1932?"The Bears–Spartans decider counted in the regular standings."
@@ -153,10 +174,29 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     const eligible=sorted.filter(t=>group.includes(t)&&(!divisionId||t.division===divisionId));
     const option=t=>[t.id,t.name+(t.alternative?" *":"")];
     const team=select("Historical team","past-team",[["","All teams"],...eligible.map(option)]);
-    if(!eligible.some(t=>t.id===teamId)) teamId="";
-    if(!teamId||!names.has(opponentId))opponentId="";
+    if(!identities.has(teamId)||((divisionId||conferenceId)&&!eligible.some(t=>t.id===teamId)))teamId="";
+    const absent=teamId&&!names.has(teamId);
+    if(absent)team.add(new Option(name(teamId)+" · inactive",teamId));
+    if(!teamId||opponentId===teamId||!identities.has(opponentId))opponentId="";
     team.value=teamId;
-    const opponent=select("Opponent","past-opponent",[["","All opponents"],...sorted.filter(t=>t.id!==teamId).map(option)]);
+    const opponents=new Map();
+    for(const g of games){
+      const id=g.home===teamId?g.away:g.away===teamId?g.home:null;
+      if(id) opponents.set(id,(opponents.get(id)??0)+1);
+    }
+    const opponent=select("Opponent","past-opponent",[["","All opponents"]]);
+    function groupOptions(label,items){
+      if(!items.length)return;
+      const group=el("optgroup");
+      group.label=label;
+      for(const [id,text] of items)group.append(new Option(text,id));
+      opponent.append(group);
+    }
+    groupOptions("Played in "+year,sorted.filter(t=>opponents.has(t.id)).map(t=>[t.id,t.name+" · "+opponents.get(t.id)]));
+    groupOptions("Other teams in "+year,sorted.filter(t=>t.id!==teamId&&!opponents.has(t.id)).map(option));
+    groupOptions("Other eras",Array.from(identities).filter(([id])=>id!==teamId&&!names.has(id))
+      .map(([id,rows])=>[id,[...new Set(rows.map(periodName))].join(" / ")+" · "+rows[0].start+"–"+(rows.at(-1).end-1)])
+      .sort((a,b)=>a[1].localeCompare(b[1])));
     opponent.value=opponentId;
     opponent.disabled=!teamId;
     division.onchange=()=>{divisionId=division.value;teamId=opponentId=siteId="";render();};
@@ -169,21 +209,56 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       if(!venues.has(g.site.id))venues.set(g.site.id,{site:g.site,count:0});
       venues.get(g.site.id).count++;
     }
-    const venue=select("Game venue","past-site",[["","All venues"],...[...venues].map(([id,v])=>[id,v.site.name+" · "+v.count])]);
+    if(!venues.has(siteId))siteId="";
+    const venue=select("Game venue","past-site",[["",venues.size?"All venues":"No known venues"],
+      ...[...venues].sort((a,b)=>b[1].count-a[1].count).map(([id,v])=>[id,v.site.name+" · "+v.site.city+" · "+v.count])]);
     venue.disabled=!venues.size;
     venue.value=siteId;
     const choose=id=>{siteId=id;render();};
     venue.onchange=()=>choose(venue.value);
     filters.append(conference,division,team,opponent,venue);
     const total=el("div");total.id="past-total";
+    const selection=el("section","","era-selection");
+    if(teamId){
+      const rows=identities.get(teamId);
+      selection.append(el("strong",name(teamId)),lineage(rows,year,league));
+      if(absent){
+        const first=rows[0].start;
+        const nearest=rows.flatMap(p=>[p.start,p.end-1]).sort((a,b)=>Math.abs(a-year)-Math.abs(b-year))[0];
+        selection.append(el("p",year<first?"Joined the league in "+first+".":"Outside the league in "+year+"."),
+          button("Go to "+nearest,()=>openRange(nearest)));
+        if(winner)selection.append(button("Explore "+year+" "+name(winner),()=>{
+          teamId=winner;opponentId=siteId=divisionId=conferenceId="";render();
+        }));
+      }
+    }
     if(opponentId){
+      const overlap=sharedSeasons(periods,teamId,opponentId);
+      const suggestion=el("div","","era-suggestion");
+      suggestion.append(el("b",overlap.length?"Shared league seasons":"No shared league seasons"));
+      for(const [start,end] of overlap){
+        const label=start===end?String(start):start+"–"+end;
+        suggestion.append(el("span",label+" · "+(end<1922?"APFA":start<1922?"APFA / NFL":"NFL")));
+        const through=Math.min(end,2022);
+        if(start<=through && (start!==years[0]||through!==years.at(-1)))
+          suggestion.append(button("View "+(start===through?start:start+"–"+through),()=>openRange(start,through,opponentId)));
+      }
+      if(!overlap.length){
+        for(const id of [teamId,opponentId]){
+          const spans=sharedSeasons(periods,id,id).map(([a,b])=>a===b?a:a+"–"+b);
+          suggestion.append(el("span",name(id)+" · "+spans.join(", ")));
+        }
+      }
+      total.append(suggestion);
       const series=meetings(all,teamId,opponentId);
       const wins=series.filter(g=>(g.home===teamId?g.hs-g.as:g.as-g.hs)>0).length;
       const ties=series.filter(g=>g.hs===g.as).length;
-      total.append(el("strong",series.length+" meetings · "+years[0]+"–"+years.at(-1)),
+      if(!series.length)total.append(el("p","No recorded meetings in "+(years.length===1?year:years[0]+"–"+years.at(-1))+"."));
+      else total.append(el("strong",series.length+" meetings · "+years[0]+"–"+years.at(-1)),
         el("p",name(teamId)+" · "+wins+" wins, "+(series.length-wins-ties)+" losses, "+ties+" ties · includes playoffs"));
     }
-    content.replaceChildren(banner,filters,total);
+    if(absent && winner)banner.append(lineage(identities.get(winner),year,league));
+    content.replaceChildren(filters,selection,total,banner);
     const logo=document.querySelector(".brand a");
     if (logo) logo.href=journey(year,teamId);
     const scope=teamId?name(teamId):divisionId||conferenceId;
@@ -195,14 +270,17 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       const city=marketAt({identities:periods,moves},t.id,year);
       if(areas.areas[city])markets.set(city,areas.areas[city].point);
     }
-    stopTravel=seasonTravel(content,{games:visible,teams:rows,name,teamId,map,league,markets,choose,
-      fullSeason:games.filter(g=>g.home===teamId||g.away===teamId).sort((a,b)=>a.date.localeCompare(b.date))});
+    stopTravel=visible.length?seasonTravel(content,{games:visible,teams:rows,name,teamId,map,league,markets,choose,
+      fullSeason:games.filter(g=>g.home===teamId||g.away===teamId).sort((a,b)=>a.date.localeCompare(b.date))}):null;
+    const evidence=el("details","","past-box season-evidence");
+    content.append(evidence);
     if(year<=1925) {
       const context=el("a",year+" season evidence","muted");
       context.href="https://en.wikipedia.org/wiki/"+year+"_"+(year<1922?"APFA":"NFL")+"_season";
       context.target="_blank";
       context.rel="noopener";
-      content.append(context);
+      context.textContent="Season source ↗";
+      evidence.append(context);
     }
     for(const t of teams)if(t.alternative)content.append(el("p","* Disputed name: "+t.name+" / "+t.alternative,"muted"));
     const table=el("details","","past-box");
@@ -223,24 +301,46 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     }
     content.append(table);
     const stages=new Map();
-    const bracket=el("details","","past-box");
-    bracket.append(el("summary","Playoff bracket · by round"));
-    for(const round of postseason(games)){
-      bracket.append(el("h4",round.label));
+    const rounds=year===1932?[{label:"Title decider · regular season",games:[last]}]:postseason(games);
+    evidence.prepend(el("summary",year+" season evidence · "+(year>1932?"Playoff bracket":"Championship")));
+    const bracket=el("div","","era-bracket");
+    evidence.append(bracket);
+    if(!rounds.length)bracket.append(el("p",note));
+    for(const round of rounds){
+      const column=el("section");
+      column.append(el("h4",round.label));
+      bracket.append(column);
       for(const game of round.games){
         stages.set(game.id,round.label);
-        const jump=button(name(game.away)+" "+game.as+" – "+game.hs+" "+name(game.home),()=>{
-          teamId=opponentId=conferenceId=divisionId=siteId="";
-          render();
+        const jump=button("",()=>{
+          if(!visible.includes(game)){
+            teamId=opponentId=conferenceId=divisionId=siteId="";
+            render();
+          }
           const card=document.getElementById("game-"+game.id);
           card.open=true;
           card.scrollIntoView({block:"center"});
         });
-        bracket.append(jump);
+        jump.className="era-match";
+        jump.dataset.teams=[game.away,game.home].join(",");
+        if(game.as!==game.hs)jump.dataset.winner=game.as>game.hs?game.away:game.home;
+        for(const [id,score,other] of [[game.away,game.as,game.hs],[game.home,game.hs,game.as]]){
+          const row=el("span","",score>other?"advanced":"");
+          row.append(mark(id),el("span",name(id)),el("b",score));
+          jump.append(row);
+        }
+        column.append(jump);
       }
     }
-    if(stages.size)content.append(bracket);
+    if(winner){
+      const trophy=el("section","","era-trophy");
+      const champion=mark(winner);
+      champion.dataset.teams=winner;
+      trophy.append(el("h4","🏆 Champion"),champion,el("strong",name(winner)));
+      bracket.append(trophy);
+    }
 
+    stopBracket=connectRounds(evidence,bracket);
     if(venues.size){
       const panel=el("details","","past-box");
       panel.append(el("summary","Venues · "+venues.size+" documented"));
@@ -261,6 +361,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       if(stage!==previous){content.append(el("h4",stage));previous=stage;}
       const card=el("details","","past-game");
       card.id="game-"+g.id;
+      card.ontoggle=()=>{if(card.open&&card.isConnected)stopTravel.focusGame(g);};
       const summary=el("summary");
       const date=new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
       summary.append(el("time",date),el("span",name(g.away)),el("strong",g.as+" – "+g.hs),el("span",name(g.home)));
