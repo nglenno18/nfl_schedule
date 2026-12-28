@@ -4168,6 +4168,11 @@
       "week": 16,
       "date": "2026-12-27",
       "kickoff": "2026-12-27T19:20:00-06:00",
+      "result": {
+        "home": 24,
+        "away": 30,
+        "overtime": false
+      },
       "network": "NBC"
     },
     {
