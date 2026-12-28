@@ -1,3 +1,4 @@
+import { canShowHistory } from "./history-access.js";
 // Renders the schedule for a set of games. No state lives here: app.js
 // decides what is in view and calls renderSchedule() again on every change.
 //
@@ -114,7 +115,7 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, histori
   if (favs) {
     const teams = [g.away, g.home].map((s) => typeof s === "string" && league.teamById.get(s)).filter(Boolean);
     if (teams.length) card.append(el("div", "fav-row", ...teams.map((t) => favButton(t))));
-    if(!tourPreview && teams.length){
+    if(canShowHistory() && teams.length){
       const links=teams.map(t=>{
         const a=el("a","tm-card-link",t.name+" history");
         a.href="#"+new URLSearchParams({view:"history",mode:"franchise",entity:t.id,year:String(g.season)});

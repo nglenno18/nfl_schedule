@@ -227,3 +227,9 @@ Manual review of main 0930d05 in isolated checkout review, branch review/history
 - [ ] 65 — Make the Stadium Season header/logo an always-available History entry for the owner. Support keyboard activation and return to the original schedule. Retest 28 and 45.
 - [ ] 66 — Improve past-season map discovery. Today the map is nested under Venues and omitted without mapped sites (1926 has zero). Show coverage explicitly and distinguish team markets from confirmed game sites. Retest 21–23 and 31.
 - [ ] 67 — Play a selected team's season in chronological order on the map. Synchronize game rows and documented venues. Clearly indicate missing sites and avoid invented routes. Retest 33, 40–41 and 57–59.
+
+#### 61 — Owner preview build checkpoint
+
+- [x] Implement the History UI rollout on isolated branch `feature/history-owner-preview-0930d05` from main `0930d05` plus backlog PR #117 (`ef639cc`). Signed-out, unavailable-auth and non-owner sessions retain the regular 2023+ schedule and existing Matchup History. Direct archive routes, links, ownership and resume require the configured verified Google sign-in. A signed-out link falls back to the schedule. Sign in before opening an owner link. Public static assets remain readable.
+- [x] Verify locally with synthetic Firebase sessions. Public visibility test failed before gating. Access changes, results, playback, ownership and matchup browser suites passed at 375 and 1280 px, including deep-link retry and switching accounts. Node suites, historical data, playback index, schedule and asset checks passed. No production account writes.
+- [ ] Confirm with real owner and non-owner sign-ins on an authorized preview and retest #61 on release. Merge and deployment pending approval. #62–67 remain deferred.

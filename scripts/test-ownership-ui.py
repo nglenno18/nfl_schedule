@@ -1,5 +1,6 @@
 """Serve project root on port 8124; set CHROMIUM to executable as needed."""
 import os
+from history_fixture import mock_account
 from playwright.sync_api import sync_playwright
 BASE="http://localhost:8124/"
 with sync_playwright() as pw:
@@ -11,6 +12,7 @@ with sync_playwright() as pw:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:requests.append(r.url))
         page.route("https://**",lambda r:r.abort())
+        mock_account(page)
         page.goto(BASE+"#season=current")
         page.locator("#schedule .timeline").first.wait_for()
         assert not any("ownership.json" in u for u in requests)
@@ -81,6 +83,7 @@ with sync_playwright() as pw:
     # Failed optional data load does not disable original History.
     page=browser.new_page()
     page.route("https://**",lambda r:r.abort())
+    mock_account(page)
     page.route("**/data/history/ownership.json",lambda r:r.abort())
     page.goto(BASE+"#season=current")
     page.locator("#history-open").click()
