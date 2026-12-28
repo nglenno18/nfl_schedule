@@ -30,7 +30,7 @@ const STORE = "nfl-schedule:view";
 
 let league, seasonIndex;
 const historicalYears = Array.from({length:103}, (_,i)=>1920+i);
-const selectableYears = () => [...(canShowHistory() ? historicalYears : []), ...seasonIndex.map(e=>e.season)];
+const selectableYears = () => [...historicalYears, ...seasonIndex.map(e=>e.season)];
 let archiveRequest;
 let historyRequest, historyController, historyPending, historyRouteToken=0;
 let lastHistory=null, lastSchedule=null;
@@ -558,16 +558,38 @@ async function apply(next) {
   const entries = seasonIndex.filter(e=>state.years.includes(e.season));
   const archive = $("#past");
   const priorSelection = $("#past-team")?.value;
+  const priorFilters = archive.dataset.schedule === hash
+    ? Object.fromEntries(["year","conference","division","team","opponent","site"].map(key => [key, $("#past-"+key)?.value])) : {};
+  archive.dataset.schedule = hash;
+  const context = $("#season-context");
+  context.replaceChildren();
+  const brandLink = $(".brand a");
+  if (brandLink) {
+    const params = new URLSearchParams({view:"history",year:Math.min(state.years[0],defaultYear())});
+    if (state.teams.size===1) {
+      params.set("mode","franchise");
+      params.set("entity",[...state.teams][0]);
+    }
+    brandLink.href = "#"+params;
+  }
+  if (canShowHistory() && entries.length && state.teams.size) {
+    const ids = [...state.teams];
+    const team = league.teamById.get(ids[0]);
+    const label = ids.length === 1 ? team.location+" "+team.name : compress(state.teams).join(", ");
+    import("./season-context.js").then(({seasonContext}) => {
+      if (token === renderToken) seasonContext(context,entries.map(e=>e.season),ids,label,true);
+    });
+  }
   document.body.classList.toggle("past-only", !entries.length);
   archive.replaceChildren();
   archive.hidden = !past.length;
   if (past.length) {
     closeTile();
     const request = archiveRequest = new AbortController();
-    const focus = state.historyGame ? "" : state.archiveTeam || priorSelection || (state.teams.size===1 ? [...state.teams][0] : "");
+    const focus = state.historyGame ? "" : state.archiveTeam || (state.teams.size===1 ? [...state.teams][0] : priorSelection || "");
     archive.textContent = "Loading historical results…";
     import("./historical.js").then(module=>{
-      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,state.historyGame);
+      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,priorFilters.year ? "" : state.historyGame,priorFilters,league);
     }).catch(()=>{
       if (request.signal.aborted) return;
       const retry = document.createElement("button");
@@ -823,7 +845,13 @@ async function main() {
     document.addEventListener("history-access-change", () => {
       const allowed = canShowHistory();
       $("#history-nav").hidden = !allowed;
-      buildSeasonSelect();
+      $(".brand a")?.remove();
+      if (allowed) {
+        const logo = document.createElement("a");
+        logo.href = "#view=history";
+        logo.setAttribute("aria-label","Open Stadium Season History");
+        $(".brand").append(logo);
+      }
       if (!allowed) {
         lastHistory = lastSchedule = null;
         closeTile();
@@ -861,7 +889,7 @@ async function main() {
   // Render immediately even if Firebase is blocked. Restore an owner deep link
   // only for the initial account and only while the viewer has not navigated.
   const initial = fromHash(start);
-  let pendingStart = isHistoryHash(start) || initial.years?.[0] < 2023 || initial.historyGame ? start : null;
+  let pendingStart = isHistoryHash(start) || initial.historyGame ? start : null;
   document.addEventListener("history-auth-ready", () => { pendingStart = null; }, { once: true });
   const firstRender = route(start);
   const initialPublicHash = location.hash;

@@ -1574,3 +1574,56 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
  .own-heading h3 { font-size:1.25rem; }
 }
 .own-marker.own-event-marker .own-point,.own-marker.own-event-marker .own-community-mark { fill:#fff;stroke:#f08080;stroke-width:4; }
+
+/* Season exploration reuses the schedule grid and collapsible section header. */
+.brand { position:relative; }
+.brand > a { position:absolute; inset:0; border-radius:.35rem; }
+.brand > a:focus-visible { outline:3px solid #ffb612; }
+#past { max-width:1120px; }
+#past .season-history > summary { padding:.65rem .8rem; }
+.season-history { --sec:#154578; margin:0 0 .75rem; }
+.season-history article { padding:.4rem 0; border-bottom:1px solid var(--line); }
+.season-history article p { margin:.25rem 0; font-size:.88rem; }
+.season-history a { display:inline-block; margin:.55rem 0; font-weight:700; color:var(--accent); }
+.season-members { display:flex; flex-wrap:wrap; gap:0 1rem; }
+.season-map { background:#0b2440; color:#f7fbff; border-radius:14px; overflow:hidden; }
+.season-map-heading { background:#123762; padding:.7rem 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem; align-items:center; }
+.season-map-heading span { color:#ffcf68; font-weight:650; font-size:.85rem; }
+.season-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:center; }
+#past .season-map svg { max-height:330px; }
+#past .season-map circle { cursor:default; }
+#past .season-map circle[fill="#ffc34b"] { cursor:pointer; }
+.season-info { display:grid; gap:.65rem; padding:1rem; font-size:.88rem; }
+.season-info small { color:#c0d3ea; }
+.season-legend,.season-stop { display:grid; gap:.2rem; }
+.season-stop:empty { display:none; }
+.season-stop strong,.site-key { color:#ffd06a; }
+.market-key { color:#92dfff; }
+.season-controls { display:flex; gap:.5rem; }
+.season-controls button { background:#254970; color:white; border:0; border-radius:9px; min-height:44px; min-width:44px; font:bold 1.3rem system-ui; cursor:pointer; }
+.season-controls .season-play { flex:1; background:#ffbe35; color:#102747; font-size:.94rem; }
+.season-calendar .tl-grid { grid-template-columns:7.3rem repeat(var(--weeks),minmax(5.3rem,1fr)); width:100%; }
+.season-calendar .tl-team { font-size:.77rem; overflow-wrap:anywhere; }
+.season-calendar .tl-week { padding:.36rem 0; background:var(--chip); }
+.season-stack { display:grid; min-width:0; }
+.season-stack .cell { width:100%; padding:.45rem .2rem; min-height:3.6rem; gap:.22rem; }
+.season-opponent { font-size:.72rem; overflow-wrap:anywhere; }
+.season-calendar small { display:block; margin:.45rem 0; }
+@media (max-width:650px) {
+  .season-layout { grid-template-columns:1fr; }
+  .season-info { padding:.55rem .85rem .85rem; }
+  .season-calendar .tl-grid { grid-template-columns:5.6rem repeat(var(--weeks),minmax(4.75rem,1fr)); }
+
+}
+@media (prefers-reduced-motion:no-preference) {
+  .season-leg { stroke-dasharray:1; animation:draw-leg 1.1s ease-out; }
+  @keyframes draw-leg { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+}
+
+.season-history > div { max-height:18rem; overflow:auto; }
+.season-history article a { margin-bottom:.2rem; }
+.season-history article:last-of-type { margin-bottom:.5rem; }
+#past .season-history article a { margin:.2rem 0; }
+#past .past-filters:has(#past-conference:not([hidden])):has(#past-division:not([hidden])) #past-site { grid-column:1/-1; }
+.season-info .season-stop { min-height:5rem; }
+.season-calendar .cell { overflow-wrap:anywhere; }

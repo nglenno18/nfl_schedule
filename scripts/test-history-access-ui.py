@@ -16,16 +16,22 @@ with sync_playwright() as pw:
         def public():
             page.locator("#schedule .timeline").first.wait_for()
             assert page.locator("#history-nav").is_hidden()
-            assert page.locator("#season option").first.get_attribute("value") == "2023"
-            assert not page.locator(".tm-card-link, #past > *, #history-dashboard > *").count()
+            assert page.locator("#season option").first.get_attribute("value") == "1920"
+            assert not page.locator(".tm-card-link, .season-history, .brand a, #history-dashboard > *").count()
             assert not any(k in page.url for k in ("view=history","archiveTeam","historyGame","1920"))
         page.goto(BASE+"#season=current")
         public()
-        for link in ("#view=history&year=1920", "#season=1920&archiveTeam=CHI", "#season=1920-2023&historyGame=abc"):
-            page.evaluate("hash => location.hash=hash", link)
-            page.wait_for_function("!location.hash.includes('1920')")
-            public()
+        page.evaluate("location.hash='view=history&year=1920'")
+        page.wait_for_function("!location.hash.includes('1920')")
+        public()
         assert not archive and not errors, (archive, errors)
+        page.evaluate("location.hash='season=1920&archiveTeam=CHI'")
+        page.locator("#past button.cell").first.wait_for()
+        assert page.locator("#past-team").input_value()=="CHI"
+        assert not page.locator(".tm-card-link, .season-history, .brand a").count()
+        page.locator(".season-play").click()
+        assert page.locator(".season-stop").is_visible()
+        assert not any("ownership.json" in u or "playback-index" in u for u in archive)
         page.close()
         print("Public schedule passed", width)
         page = browser.new_page(viewport={"width":width,"height":820})
@@ -52,7 +58,9 @@ with sync_playwright() as pw:
         page.locator("#season").select_option("1920")
         page.locator(".past-game").first.wait_for()
         page.evaluate("window.testAccount(null)")
-        public()
+        page.locator("#past button.cell").first.wait_for()
+        assert page.locator("#history-nav").is_hidden()
+        assert not page.locator(".tm-card-link, .season-history, .brand a").count()
         assert not errors, errors
         print("Account transitions passed", width)
         page.close()

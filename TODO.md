@@ -233,3 +233,16 @@ Manual review of main 0930d05 in isolated checkout review, branch review/history
 - [x] Implement the History UI rollout on isolated branch `feature/history-owner-preview-0930d05` from main `0930d05` plus backlog PR #117 (`ef639cc`). Signed-out, unavailable-auth and non-owner sessions retain the regular 2023+ schedule and existing Matchup History. Direct archive routes, links, ownership and resume require the configured verified Google sign-in. A signed-out link falls back to the schedule. Sign in before opening an owner link. Public static assets remain readable.
 - [x] Verify locally with synthetic Firebase sessions. Public visibility test failed before gating. Access changes, results, playback, ownership and matchup browser suites passed at 375 and 1280 px, including deep-link retry and switching accounts. Node suites, historical data, playback index, schedule and asset checks passed. No production account writes.
 - [ ] Confirm with real owner and non-owner sign-ins on an authorized preview and retest #61 on release. Merge and deployment pending approval. #62–67 remain deferred.
+
+#### 62–67 — Public historical schedules and owner exploration
+
+The latest owner direction supersedes the pre-2023 restriction in 61. Everyone can choose years from 1920, view historical results and venue maps, and play a single team season. The dashboard, contextual History bars, brand shortcut, franchise journeys, ownership and multi-season playback remain owner-only. Phases 5–6 and navigation redesign stay deferred.
+
+- [x] 62. Reuse the timeline grid with dates, contemporary names, scores and links to game details. Verified 232 participant cells for 116 games in 1926.
+- [x] 63–64. Show dated changes and contextual team, division and conference History sections. Keep modern History data lazy until expansion.
+- [x] 65. Owner logo opens History for the selected year and franchise. Restore schedule filters on return.
+- [x] 66. Expose season maps and distinguish approximate team markets from mapped game sites. Resolve stadium IDs via the league venue name.
+- [x] 67. Play, pause, step and replay a team season. Highlight games chronologically and break travel lines across unknown or filtered-out stops. Respect reduced motion.
+- [ ] Check real sign-in, phone touch targets, calendar legibility, and animation during owner review. Changing the archive team in the local filter still leaves the original URL unchanged. Consider preserving archive filters in copied links and on reload.
+
+Isolated checkout review, branch feature/history-season-62-67 from merged #118 at ab1554c. Tested synthetic sessions and signed-out Chromium at 375 and 1280 px. Access, season exploration, results, matchup, ownership and playback suites passed, plus 12 Node suites, data validators, playback index and asset stamps. No changes to historical source data. Awaiting PR review and separate release approval.
