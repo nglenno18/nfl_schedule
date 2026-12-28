@@ -60,7 +60,8 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
   const city=button("Explore a City",()=>openDirectory("city"));
   const resume=button("Resume",()=>restoreResume());
   const clear=button("Clear saved exploration",()=>{previousResume=cachedResume=null;resumeCleared=true;resumeWrite(null);updateResume();},"tm-link");
-  primary.append(playLeague,franchise,city,resume,clear);
+  const ownershipButton=button("Explore Ownership",()=>openOwnership());
+  primary.append(playLeague,franchise,city,resume,ownershipButton,clear);
   const mode=select("tm-mode","Playback mode",MODES.map(k=>[k,MODE_NAMES[k]]));
   const speed=select("tm-speed","Seconds per event stop",SPEEDS.map(v=>[v,v+" sec / stop"]));
   const auto=el("input");auto.type="checkbox";auto.id="tm-auto";
@@ -115,9 +116,37 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
   const onThisDay=el("section","","tm-day");
   panel.append(eventPanel,selectedPanel,upcoming,directoryPanel,featured,onThisDay);
   sheet.append(sheetTitle,panel);workspace.append(mapColumn,sheet);
-  shell.append(title,primary,controls,workspace);
+  const ownershipHost=el("div","","own-host");ownershipHost.hidden=true;
+  shell.append(title,primary,controls,workspace,ownershipHost);
   root.replaceChildren(shell);
 
+  let ownershipRequest=null;
+  function closeOwnership(){
+    ownershipRequest?.abort();ownershipRequest=null;
+    ownershipHost.hidden=true;ownershipHost.replaceChildren();
+    controls.hidden=workspace.hidden=false;
+    ownershipButton.setAttribute("aria-pressed","false");
+  }
+  async function openOwnership(id=""){
+    pause();
+    ownershipRequest?.abort();
+    const request=new AbortController();ownershipRequest=request;
+    ownershipHost.hidden=false;controls.hidden=workspace.hidden=true;
+    ownershipButton.setAttribute("aria-pressed","true");
+    ownershipHost.replaceChildren(el("p","Loading ownership evidence…"));
+    try{
+      const {mountOwnership}=await import("./ownership.js");
+      if(request.signal.aborted||signal.aborted)return;
+      await mountOwnership(ownershipHost,{catalog:{...c,moves,links},map,areas,year:s.year,franchise:id,
+        signal:request.signal,onBack:()=>{closeOwnership();ownershipButton.focus();},
+        onFranchise:(franchise,year)=>{closeOwnership();choose("franchise",franchise,year);}});
+      if(request.signal.aborted||signal.aborted)return;
+      ownershipHost.querySelector("h3")?.scrollIntoView({block:"nearest"});
+    }catch(err){
+      if(request.signal.aborted||signal.aborted)return;
+      ownershipHost.replaceChildren(el("p","Ownership data unavailable. Existing History is still available."),button("Retry ownership data",()=>openOwnership(id)),button("Back to History",()=>{closeOwnership();ownershipButton.focus();}));
+    }
+  }
   function updateResume(){resume.hidden=!previousResume?.hash;clear.hidden=!previousResume?.hash&&!cachedResume?.hash;}
   function snapshot(){return {bounds:[...bounds],selection,cards:eventCards.checked,sheetOpen:sheet.open,sheetScroll:sheet.scrollTop,pageScroll:window.scrollY};}
   function checkpoint(){return {hash:historyHash(s),nav:snapshot()};}
@@ -133,6 +162,7 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
     clear.hidden=false;
   }
   function restoreResume(){
+    closeOwnership();
     if(!previousResume?.hash)return;
     const old=previousResume;
     show(old.hash,old,true);
@@ -167,6 +197,7 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
   }
   function jumpStart(){const y=s.mode==="quick"||s.mode==="full"?c.first:s.mode==="custom"?s.from:stops()[0]??s.year;change({year:y,event:""},{follow:true});}
   function startLeague(){
+    closeOwnership();
     directory="";search.value="";bounds=fullBounds(map);selection="";
     change({year:c.first,mode:"quick",entity:"",from:c.first,to:c.last,categories:[...CATEGORIES],event:""},{follow:true});
     if(s.auto)begin();
@@ -199,6 +230,7 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
   }
   function togglePlay(){if(playing)pause();else begin();}
   function openDirectory(kind){
+    closeOwnership();
     pause();directory=kind;search.value="";renderDirectory();sheet.open=true;search.focus();directoryPanel.scrollIntoView({block:"nearest"});
   }
   function choose(kind,entity,start){
@@ -425,7 +457,7 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
     }
     if(s.mode==="franchise"){
       const identity=c.identities.filter(p=>p.id===s.entity);
-      selectedPanel.append(el("h3",names(s.entity)+" · franchise journey"));
+      selectedPanel.append(el("h3",names(s.entity)+" · franchise journey"),button("Explore franchise ownership",()=>openOwnership(s.entity)));
       if(!activeAt(c,s.year).some(t=>t.id===s.entity))selectedPanel.append(el("p","Not active in this season. Gaps are preserved."));
       for(const p of identity)selectedPanel.append(button(p.name+" · "+(p.end===p.start+1?p.start:p.start+"–"+(p.end-1)),()=>change({year:p.start,event:""},{follow:true}),"tm-result"));
     }
@@ -481,6 +513,7 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
     }
   }
   function show(hash,nav,write=false){
+    closeOwnership();
     s=parseHistory(hash,c,currentYear);
     pause();
     bounds=validBounds(nav?.bounds,map)?[...nav.bounds]:fullBounds(map);
@@ -499,7 +532,7 @@ export async function mountHistory(root,{league,seasonIndex,currentYear,signal,o
     render();finishRestore();
     if(write)resumeWrite(cachedResume={hash:historyHash(s),...restoreSnapshot});
   }
-  function close(){pause();seasonRequest?.abort();if(s&&!resumeCleared)persist(false);}
+  function close(){pause();ownershipRequest?.abort();seasonRequest?.abort();if(s&&!resumeCleared)persist(false);}
   signal.addEventListener("abort",close,{once:true});
   return {show,close,snapshot,checkpoint};
 }

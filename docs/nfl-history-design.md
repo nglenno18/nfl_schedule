@@ -66,4 +66,4 @@ Before integration, compare existing links, saved data and current/future schedu
 
 ## Approval status
 
-The owner authorized Phase 1 implementation only. Later phases, merge and deployment require separate approval.
+Phases 1–3 were authorized and merged in PRs #109, #111 and #112. The owner authorized the Phase 4 ownership implementation and review plan; merge and deployment require separate approval. Phases 5–6 and global navigation redesign (PR #115 backlog) remain deferred.
