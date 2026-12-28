@@ -1,0 +1,56 @@
+"""Serve repository root on localhost:8124."""
+import os
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    for width in (375,1280):
+        page=browser.new_page(viewport={"width":width,"height":850},
+                              reduced_motion="reduce" if width==375 else "no-preference")
+        page.set_default_timeout(6000)
+        page.route("https://**",lambda r:r.abort())
+        errors=[]
+        page.on("pageerror",lambda err:errors.append(str(err)))
+        page.goto("http://localhost:8124/#season=2026&teams=GB")
+        q=page.locator
+        q("#season").select_option("1920")
+        assert q("#past-team").input_value()=="GB"
+        assert "Joined the league in 1921" in q(".era-selection").inner_text()
+        q(".past-banner > .era-mark img").wait_for()
+        q(".season-evidence summary").click()
+        assert "league vote" in q(".era-bracket").inner_text()
+        assert not q(".era-match").count()
+        q("#past").screenshot(path=f"/tmp/era{width}.png")
+        page.get_by_text("Go to 1921",exact=True).click()
+        page.wait_for_function("document.querySelector('#past-year')?.value==='1921'")
+        assert q("#past-team").input_value()=="GB"
+        q("#past-opponent").select_option("akron")
+        page.get_by_text("View 1921–1926",exact=True).click()
+        page.wait_for_function("document.querySelectorAll('#past-year option').length===6")
+        assert q("#past-opponent").input_value()=="akron"
+        assert "No recorded meetings" in q("#past-total").inner_text()
+        q("#past-team").select_option("akron")
+        q("#past-opponent").select_option("MIA")
+        assert "No shared league seasons" in q("#past-total").inner_text()
+        q("#past-team").select_option("CHI")
+        assert q(".era-track li").count()==3
+        q("#season").select_option("1994")
+        q("#past-team").select_option("GB")
+        assert q('#past-opponent optgroup').first.get_attribute('label')=="Played in 1994"
+        assert q("#past-site option").count()>1
+        svg=q(".season-map svg")
+        q(".season-next").click()
+        page.wait_for_timeout(550)
+        box=svg.get_attribute("viewBox")
+        q(".season-next").click()
+        page.wait_for_timeout(550)
+        assert box!=svg.get_attribute("viewBox")
+        q(".season-evidence summary").click()
+        assert q(".era-match").count()==11
+        assert q(".era-bracket section > svg path").count()==11
+        q(".era-bracket").screenshot(path=f"/tmp/bracket{width}.png")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        assert not errors,errors
+        print("Era UI passed",width)
+        page.close()
+    browser.close()

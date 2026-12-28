@@ -101,6 +101,7 @@ function toHash(s) {
   if (s.at?.size) p.set("at", [...s.at].join(","));
   if (s.vs?.size) p.set("vs", [...s.vs].join(","));
   if(s.archiveTeam)p.set("archiveTeam",s.archiveTeam);
+  if(s.archiveOpponent)p.set("archiveOpponent",s.archiveOpponent);
   if(s.historyGame)p.set("historyGame",s.historyGame);
   return `#${p}`.replace(/%2C/g, ",");
 }
@@ -124,6 +125,7 @@ function fromHash(hash) {
   if (p.has("view")) s.mode = p.get("view");
   if (p.has("why")) s.explain = p.get("why") === "1";
   s.archiveTeam=p.get("archiveTeam");
+  s.archiveOpponent=p.get("archiveOpponent");
   s.historyGame=p.get("historyGame");
   return s;
 }
@@ -219,8 +221,9 @@ function sanitize(s) {
   const at = new Set([...(s.at ?? [])].filter((k) => stadiums.has(k)));
   const vs = new Set([...(s.vs ?? [])].filter((id) => league.teamById.has(id)));
   const archiveTeam=years[0]<2023&&/^[a-zA-Z0-9_-]{1,32}$/.test(s.archiveTeam??"")?s.archiveTeam:"";
+  const archiveOpponent=archiveTeam && /^[a-zA-Z0-9_-]{1,32}$/.test(s.archiveOpponent??"")?s.archiveOpponent:"";
   const historyGame=canShowHistory() && /^[a-zA-Z0-9_-]{1,100}$/.test(s.historyGame??"")?s.historyGame:"";
-  return { years, current, teams, at, vs, archiveTeam, historyGame, explain: !!s.explain, mode: "timeline" };
+  return { years, current, teams, at, vs, archiveTeam, archiveOpponent, historyGame, explain: !!s.explain, mode: "timeline" };
 }
 
 /** The season under way, else the latest one with real games, else the first. */
@@ -536,7 +539,7 @@ function readControls() {
   const from = Number($("#season").value);
   const to = from < 2023 && state.years[0] >= 2023 ? from : Math.max(from, Number($("#through").value));
   const years = selectableYears().filter((y) => y >= from && y <= to);
-  return { ...state, years, current: false, archiveTeam:"", historyGame:"" };
+  return { ...state, years, current: false, archiveTeam:$("#past-team")?.value??"", archiveOpponent:$("#past-opponent")?.value??"", historyGame:"" };
 }
 
 // ---- render ----------------------------------------------------------------
@@ -589,7 +592,7 @@ async function apply(next) {
     const focus = state.historyGame ? "" : state.archiveTeam || (state.teams.size===1 ? [...state.teams][0] : priorSelection || "");
     archive.textContent = "Loading historical results…";
     import("./historical.js").then(module=>{
-      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,priorFilters.year ? "" : state.historyGame,priorFilters,league);
+      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,priorFilters.year ? "" : state.historyGame,{opponent:state.historyGame?"":state.archiveOpponent,...priorFilters},league);
     }).catch(()=>{
       if (request.signal.aborted) return;
       const retry = document.createElement("button");

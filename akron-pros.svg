@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 96">
+<title>Akron Pros · illustrated team badge</title>
+<path id="arch" d="M9 38 Q55 -1 101 38" fill="none"/>
+<g fill="#122943" font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
+<text font-size="23" letter-spacing="1"><textPath href="#arch" startOffset="50%">AKRON</textPath></text>
+<path d="M19 48Q55 9 91 48Q55 87 19 48" fill="#914b27" stroke="#29180f" stroke-width="3"/>
+<path d="M35 48h40m-30-5v10m7-10v10m7-10v10m7-10v10" stroke="#fff4d2" stroke-width="3"/>
+<text x="55" y="90" font-size="25" letter-spacing="2">PROS</text>
+</g></svg>

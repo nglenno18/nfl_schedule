@@ -246,3 +246,17 @@ The latest owner direction supersedes the pre-2023 restriction in 61. Everyone c
 - [ ] Check real sign-in, phone touch targets, calendar legibility, and animation during owner review. Changing the archive team in the local filter still leaves the original URL unchanged. Consider preserving archive filters in copied links and on reload.
 
 Isolated checkout review, branch feature/history-season-62-67 from merged #118 at ab1554c. Tested synthetic sessions and signed-out Chromium at 375 and 1280 px. Access, season exploration, results, matchup, ownership and playback suites passed, plus 12 Node suites, data validators, playback index and asset stamps. No changes to historical source data. Awaiting PR review and separate release approval.
+
+#### 68–73 — Historical team selection and game navigation
+
+Owner review of #119. Recheck at phone and desktop widths, preserving public schedules and owner-only History tools.
+
+- [x] 68. Separate champion from selected team. Show Akron Pros with a verified era logo where available or clearly identified substitute. Below the team show a compact dotted timeline with years, icons and contemporary names for the same franchise only. Test Decatur Staleys → Chicago Staleys → Chicago Bears and preserve disputed Akron labels.
+- [x] 69. Packers → 1920 clears the filter and leaves the Akron champion prominent. Preserve selection across years under the correct historical name. For absent teams keep the choice visible with first league year and explicit actions to jump to 1921 Green Bay or explore 1920 Akron. Never link Akron to Green Bay as a predecessor.
+- [x] 70. Pan to and highlight each documented game location on step, playback and direct selection. Keep map visible, honor reduced motion and clear stale highlights for unknown sites. Test repeat venues and filtered gaps.
+- [x] 71. Expand season evidence into a visual bracket with era team marks, rounds, scores and winner icons. Retain sources. For 1920 show the league vote and champion, for 1932 the special decider. Avoid invented playoff rounds.
+- [x] 72. Suggest documented opponents and stadiums from the selected team and season with game counts. Narrow venues by opponent, preserve broader historical matchup lookup and reset stale choices. Check missing venue coverage.
+
+- [x] 73. Offer opponents from other eras and suggest shared APFA/NFL membership ranges, retaining gaps. Open the available archive years with both teams selected. Distinguish shared seasons from documented games. Show each team's years when they never overlapped.
+
+Approved build in isolated stadium checkout on feature/archive-team-journeys from main 0ea50eb4150e7d861ed7ac3a7e7b605ebb106a01. Local verification passed for era overlap, results, asset stamps and Chromium at 375 and 1280 px (era, results, season history and access). Checked GB in 1920, Akron 1921–26, no overlap, 1994 map movement and bracket connectors. Akron uses a custom illustration, same-name modern franchises use current marks with initials as fallback. External logo delivery, real account sign-in and physical phone testing remain unverified. Historical data unchanged. Pending PR integration and deployment approval.

@@ -128,7 +128,7 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
     const card=document.getElementById("game-"+g.id);
     card.open=true;
     card.querySelector("summary").focus({preventScroll:true});
-    card.scrollIntoView({block:"center"});
+    (teamId?panel:card).scrollIntoView({block:"center"});
   });
   const play=node("button","season-play","▶︎ Play season");
   const prev=node("button","season-prev","‹");
@@ -142,6 +142,23 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
   } else if (games.length) info.append(node("small","","Choose one team to play its season."));
   const layer=svgNode("g",{"pointer-events":"none"});
   svg.append(layer);
+  const overview=svg.getAttribute("viewBox").split(" ").map(Number);
+  let motion;
+  function follow(point){
+    cancelAnimationFrame(motion);
+    const width=Math.min(360,overview[2]*.8), height=width/1.6;
+    const target=point?[Math.max(0,Math.min(960-width,point[0]-width/2)),
+      Math.max(0,Math.min(600-height,point[1]-height/2)),width,height]:overview;
+    const from=svg.getAttribute("viewBox").split(" ").map(Number);
+    const start=performance.now();
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function frame(now){
+      const t=reduced?1:Math.min(1,Math.max(0,(now-start)/460));
+      svg.setAttribute("viewBox",target.map((v,i)=>from[i]+(v-from[i])*t*t*(3-2*t)).join(" "));
+      if(t<1)motion=requestAnimationFrame(frame);
+    }
+    frame(start);
+  }
   function show(i) {
     for (const c of cells.get(games[index]?.id)??[]) c.classList.remove("selected");
     index=i;
@@ -156,6 +173,7 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
       node("span","",name(g.away)+" "+g.as+" – "+g.hs+" "+name(g.home)),
       node("span","",g.site ? g.site.name+(xy?"":" · unmapped") : "Venue unknown"));
     layer.replaceChildren();
+    if(teamId)follow(xy);
     const before=games[i-1];
     if (xy) {
       const last=before && point(before);
@@ -183,5 +201,9 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
     play.textContent="Ⅱ Pause";
     if (index<0 || index===games.length-1) show(0);
   };
-  return pause;
+  function focusGame(game){
+    const i=games.indexOf(game);
+    if(teamId && i>=0 && i!==index){pause();show(i);}
+  }
+  return Object.assign(()=>{pause();cancelAnimationFrame(motion);},{focusGame});
 }
