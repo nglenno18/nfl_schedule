@@ -256,16 +256,15 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   message(frame.contentWindow, {type:"stadium-tour-target", request:msg.request, rect:hit, anchorRect:null});
   assert.equal(trail.hidden,true,"no made-up trail for an unavailable pin");
   if (team === "CHI") {
-    // The former KC pin cannot be covered: even a cramped viewport with no
-    // collision-free position must preserve the narration in the pinned panel.
+    // Actual rectangles from both pins; the full quote stays in the map.
     message(frame.contentWindow,{type:"stadium-tour-target",request:msg.request,rect:hit,
-      anchorRect:{x:300,y:250,width:12,height:12},protectedRects:[{x:0,y:0,width:1000,height:700}]});
-    assert.equal(bubble.hidden,true);
-    const fallback=script().querySelector(".intro-thought-fallback");
-    assert.equal(fallback.hidden,false);
-    assert.equal(fallback.textContent,TOUR_STEPS[0].text[4]);
-    assert.ok(fallback.querySelector("em"));
-    assert.equal(trail.hidden,true);
+      anchorRect:{x:570,y:250,width:12,height:12},protectedRects:[{x:480,y:270,width:18,height:18},{x:570,y:250,width:12,height:12}]});
+    assert.equal(bubble.hidden,false);
+    assert.ok(bubble.className.includes("intro-anchored"));
+    assert.ok(parseFloat(bubble.style.left)+bubble.offsetWidth < 480, "Chicago story stays on the west side of both pins");
+    assert.equal(script().querySelector(".intro-thought-fallback"),null);
+    assert.ok(!script().textContent.includes(TOUR_STEPS[0].text[4]), "the quote never appears in the pinned card");
+    assert.equal(trail.hidden,false);
   }
 
 }
