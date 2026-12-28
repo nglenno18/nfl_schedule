@@ -207,3 +207,10 @@ Checkpoint: isolated clone `nfl_schedule`, branch `history/time-machine-7b49bc8`
 - [ ] Expand historically verified occupancy, primary/secondary/temporary sites, precise city locations, renovations and capacity where supported; fill unresolved or disputed data without inference. Phase 3 shows documented games and approximate market areas; Phase 4–6 content remains deferred.
 
 Phase 3 review status: verified implementation on the isolated feature branch; owner approved PR #112 integration; physical-device verification remains outstanding. Subsequent seasons require extending the cited historical catalog; no forward projection of historical facts.
+
+### Phase 4 — interactive ownership network
+
+- [ ] Research, cite and validate dated owners, holdings and transactions, including controlling/minority/community ownership, price and stake precision, cross-franchise links, swaps, succession, rescues, mergers and documented relocation decisions. Record unresolved coverage rather than inventing facts.
+- [ ] Build the History-local interactive ownership map, ownership filters, timelines, reciprocal owner/franchise navigation and evidence details. Keep current lineage, games and playback intact.
+- [ ] Verify Phase 4 acceptance and regression checks, independent review and PR handoff. Defer Phases 5–6 and global navigation redesign (#115).
+- Checkpoint: independent clone `nfl_schedule` in this task workspace; branch `history/ownership-phase4-9c0b823` from `9c0b823fa62f6539accc8c39dd55932dc647fa5d`. PRs #109, #111 and #112 verified merged and ancestors; #115 documentation-only verified merged. Canonical dev-skills policy checked (blob 57c4e277), latest additional handoff/release checklist rules applied; no silent AGENTS.md overwrite. All existing Node tests, schedule validation and asset stamp check passed on baseline. [Implementation plan](docs/superpowers/plans/2026-12-27-nfl-ownership-phase4.md). No application edits, merge or deploy yet.
