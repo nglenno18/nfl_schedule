@@ -9,7 +9,7 @@ with sync_playwright() as pw:
                                 has_touch=width < 650, reduced_motion="no-preference" if width == 1280 else "reduce")
         page.set_default_timeout(10000)
         page.route("https://**", lambda route: route.abort())
-        page.goto("http://localhost:8125/?intro=1")
+        page.goto("http://localhost:" + os.getenv("TOUR_PORT", "8125") + "/?intro=1")
         tour = page.locator(".intro-dialog")
         frame = page.frame_locator(".intro-frame")
         script = tour.locator(".intro-script")
@@ -34,7 +34,7 @@ with sync_playwright() as pw:
             panel = tour.locator(".intro-popup.intro-example-panel")
             expect(panel.locator(".sf-toggle")).to_contain_text(name)
             expect(panel.locator(".intro-matchup")).to_contain_text(f"Packers @ {opponent}")
-            bubble = tour.locator(".intro-thought.intro-anchored:visible, .intro-thought-fallback:visible")
+            bubble = tour.locator(".intro-thought.intro-anchored:visible")
             expect(bubble).to_have_text(story)
             expect(bubble.locator("em")).to_be_visible()
             assert bubble.locator("em").evaluate("n => getComputedStyle(n).fontStyle") == "italic"
@@ -57,14 +57,21 @@ with sync_playwright() as pw:
             assert box["x"] >= 0 and box["y"] >= 0
             assert box["x"] + box["width"] <= width + 1
             assert abs(panel_box["y"] + panel_box["height"] - height) <= 1, (width, name, panel_box)
-            if "intro-thought-fallback" not in bubble.get_attribute("class"):
-                assert box["y"] + box["height"] <= panel_box["y"] + 1
-                expect(tour.locator(".intro-thought-trail")).to_be_visible()
-                for key in ("MIA", "KC", "CHI"):
-                    pin = frame.locator(f'.st-map .pin[data-key="{key}"] .dot').bounding_box()
-                    assert pin is not None
-                    assert (box["x"] + box["width"] <= pin["x"] or box["x"] >= pin["x"] + pin["width"] or
-                            box["y"] + box["height"] <= pin["y"] or box["y"] >= pin["y"] + pin["height"]), (width,name,key,box,pin)
+            assert box["y"] + box["height"] <= panel_box["y"] + 1
+            expect(tour.locator(".intro-thought-trail")).to_be_visible()
+            for key in ("MIA", "KC", "CHI"):
+                pin_locator = frame.locator(f'.st-map .pin[data-key="{key}"] .dot')
+                expect(pin_locator).to_be_visible()
+                pin = pin_locator.bounding_box()
+                assert pin is not None
+                assert pin["y"] + pin["height"] <= panel_box["y"] + 1
+                assert (box["x"] + box["width"] <= pin["x"] or box["x"] >= pin["x"] + pin["width"] or
+                        box["y"] + box["height"] <= pin["y"] or box["y"] >= pin["y"] + pin["height"]), (width,name,key,box,pin)
+            if opponent == "Bears":
+                kc = frame.locator('.st-map .pin[data-key="KC"] .dot').bounding_box()
+                chi = frame.locator('.st-map .pin[data-key="CHI"] .dot').bounding_box()
+                assert box["x"] + box["width"] <= min(kc["x"], chi["x"]), (width, "Chicago story must float west of KC and CHI", box, kc, chi)
+                expect(panel).not_to_contain_text(story)
             assert tour.locator(".intro-frame").get_attribute("tabindex") == "-1"
             expect(panel.locator(".intro-primary")).to_be_visible()
             expect(panel.get_by_role("button", name="Back")).to_be_visible()
@@ -77,13 +84,21 @@ with sync_playwright() as pw:
         # must leave exactly one ball on the Chicago map.
         tour.get_by_role("button", name="Back").click()
         expect(panel.locator(".sf-toggle")).to_contain_text("Arrowhead")
-        expect(tour.locator(".intro-thought.intro-anchored:visible, .intro-thought-fallback:visible")).to_contain_text("Mahomes")
+        expect(tour.locator(".intro-thought.intro-anchored:visible")).to_contain_text("Mahomes")
         expect(football).to_be_visible()
         expect(football.locator("animateMotion")).to_have_count(1 if width == 1280 else 0)
         tour.get_by_role("button", name="Next ›", exact=True).click()
         expect(panel.locator(".sf-toggle")).to_contain_text("Soldier Field")
         expect(football).to_be_visible()
         expect(football).to_have_count(1)
+        expect(bubble).to_have_text(stops[-1][1])
+        right = bubble.bounding_box()["x"] + bubble.bounding_box()["width"]
+        for key in ("KC", "CHI"):
+            assert right <= frame.locator(f'.st-map .pin[data-key="{key}"] .dot').bounding_box()["x"]
+        if os.getenv("TOUR_OPENING_ONLY"):
+            page.close()
+            print(f"All three stories float and Chicago stays west of both pins at {width}x{height}, including Back/Next")
+            continue
         tour.get_by_role("button", name="Start tour").click()
         expect(football).to_have_count(0)
         expect(status).to_have_text("Tour changes are not saved.")
@@ -115,7 +130,7 @@ with sync_playwright() as pw:
         tour.get_by_role("button", name="Back").click()
         expect(tour.locator(".intro-guide-ring:not([hidden])")).to_have_count(0)
         expect(script.locator(".sf-toggle")).to_contain_text("Soldier Field")
-        expect(tour.locator(".intro-thought.intro-anchored:visible, .intro-thought-fallback:visible")).to_be_visible()
+        expect(tour.locator(".intro-thought.intro-anchored:visible")).to_be_visible()
         tour.get_by_role("button", name="Start tour").click()
         tour.get_by_role("button", name="Next", exact=True).click()
         expect(tour.locator(".intro-counter")).to_have_text("3 of 11")

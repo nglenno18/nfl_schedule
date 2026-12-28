@@ -167,7 +167,10 @@ export function placeCallout(viewport, target, popup) {
 }
 // Place the short narration bubble in full, never on top of its pinned marker
 // or the separate, docked stadium information. The map viewport excludes the card.
-export function placeThoughtBubble(viewport, pin, popup, protectedPins = []) {
+// Keep enough room between the narration and the westernmost story pin.
+const westBubbleEdge = (pin, protectedPins) =>
+  Math.min(pin.x, ...protectedPins.map(r => r.x)) - 12;
+export function placeThoughtBubble(viewport, pin, popup, protectedPins = [], preferWest = false) {
   const {width:w,height:h} = viewport;
   const {width,height} = popup;
   const pad=8, gap=20;
@@ -195,7 +198,8 @@ export function placeThoughtBubble(viewport, pin, popup, protectedPins = []) {
   const alternatives = choices.flatMap(c => c.side==="above" || c.side==="below"
     ? xs.map(v=>({...c,x:v})) : ys.map(v=>({...c,y:v})))
     .sort((a,b)=>Math.hypot(a.x-horizontalX,a.y-verticalY)-Math.hypot(b.x-horizontalX,b.y-verticalY));
-  const b=choices.find(fits) ?? alternatives.find(fits);
+  const west = {side:"left",x:westBubbleEdge(pin,avoid)-width,y:verticalY};
+  const b=(preferWest && fits(west) ? west : null) ?? choices.find(fits) ?? alternatives.find(fits);
   if (!b) return null;
   const edgeX=clamp(cx,b.x+Math.min(17,width/2),b.x+width-Math.min(17,width/2));
   const edgeY=clamp(cy,b.y+Math.min(17,height/2),b.y+height-Math.min(17,height/2));
@@ -239,7 +243,7 @@ export function openIntroduction(trigger) {
   const dlg = el("dialog", "intro-dialog");
   dlg.setAttribute("aria-label", "Take the Tour");
   let step = 0, request = 0, ready = false, started = false, targetRect = null, docked = false;
-  let welcomePanel = 0, anchorRect = null, guideHighlights = [], protectedRects = [], thoughtDocked = false;
+  let welcomePanel = 0, anchorRect = null, guideHighlights = [], protectedRects = [];
   let activePlanAction = 0;
   const count = el("span", "intro-counter");
   const title = el("strong", "intro-title", "Take the Tour");
@@ -273,10 +277,6 @@ export function openIntroduction(trigger) {
   thoughtBubble.setAttribute("aria-label", "Stadium story");
   thoughtBubble.setAttribute("aria-live", "polite");
   thoughtBubble.hidden = true;
-  const fallbackThought = el("div","intro-thought-fallback");
-  fallbackThought.setAttribute("role","note");
-  fallbackThought.setAttribute("aria-label","Stadium story");
-  fallbackThought.hidden = true;
   const preview = el("div", "intro-preview-frame", frame, spotlight, thoughtTrail, thoughtBubble);
   const content = el("div", "intro-content", preview);
   const close = button("×", () => dlg.close(), "intro-close");
@@ -354,7 +354,7 @@ export function openIntroduction(trigger) {
       setRect(masks[3],0,y+th,w,h-y-th);
     }
     thoughtTrail.hidden = true;
-    thoughtBubble.hidden = !thought || thoughtDocked;
+    thoughtBubble.hidden = !thought;
     thoughtBubble.classList.toggle("intro-anchored", false);
     if (thought) {
       // The stadium card and all controls are a separate, fixed bottom panel.
@@ -365,9 +365,26 @@ export function openIntroduction(trigger) {
       const { width: mapWidth, height: mapHeight } = preview.getBoundingClientRect();
       const pin = rectInView(anchorRect, mapWidth, mapHeight, 1);
       const protectedPins = protectedRects.map(r=>rectInView(r,mapWidth,mapHeight,8)).filter(Boolean);
-      if (thoughtDocked) return;
-      const placement = placeThoughtBubble({width:mapWidth,height:mapHeight}, pin,
-        {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight}, protectedPins);
+      const preferWest = WELCOME_PANELS[welcomePanel].team === "CHI";
+      const viewport = {width:mapWidth,height:mapHeight};
+      // Wrap the whole Chicago thought to the space strictly west of both
+      // Kansas City and Chicago, instead of moving it into the stadium card.
+      // Recompute against the actual map on every viewport/pin change.
+      const westWidth = pin && Math.floor(westBubbleEdge(pin,protectedPins)-8);
+      const preferredWidth = preferWest && westWidth > 0 ? westWidth+"px" : "";
+      thoughtBubble.style.maxWidth = preferredWidth;
+      let placement = placeThoughtBubble(viewport,pin,
+        {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight},protectedPins,preferWest);
+      if (!placement && pin) {
+        // Narrow phones can need more wrapping on the other two stops as
+        // well. Try a smaller floating bubble, never a quote inside the card.
+        for (const width of [Math.floor(mapWidth*.54),Math.floor(mapWidth*.44)]) {
+          thoughtBubble.style.maxWidth = Math.min(westWidth > 0 && preferWest ? westWidth : width,width)+"px";
+          placement = placeThoughtBubble(viewport,pin,
+            {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight},protectedPins,preferWest);
+          if (placement) break;
+        }
+      }
       if (placement) {
         thoughtBubble.style.left = placement.x+"px";
         thoughtBubble.style.top = placement.y+"px";
@@ -377,17 +394,11 @@ export function openIntroduction(trigger) {
           const size=i===0 ? 6 : 10;
           setRect(thoughtDots[i],dot.x-size/2,dot.y-size/2,size,size);
         });
-      } else if (pin && protectedPins.length) {
-        // A very short viewport can make every safe position impossible.
-        // Keep the thought readable in the pinned panel rather than hiding a
-        // stadium marker or making the user scroll the underlying app.
-        thoughtDocked = true;
-        setThoughtText(fallbackThought,thoughtBubble.textContent);
-        fallbackThought.hidden = false;
-        thoughtBubble.hidden = true;
       } else {
-        // Temporary position while the true map anchor is loading.
-        thoughtBubble.style.left = Math.max(8,(mapWidth-thoughtBubble.offsetWidth)/2)+"px";
+        // While the iframe is loading/recentering, keep narration separate
+        // from the card and on the west side for Chicago. No invented anchor.
+        thoughtBubble.style.maxWidth = preferWest ? Math.max(0,Math.floor(mapWidth*.44))+"px" : "";
+        thoughtBubble.style.left = (preferWest ? 8 : Math.max(8,(mapWidth-thoughtBubble.offsetWidth)/2))+"px";
         thoughtBubble.style.top = (pin && pin.y < mapHeight/2
           ? Math.max(8,mapHeight-thoughtBubble.offsetHeight-8) : 8)+"px";
       }
@@ -412,9 +423,7 @@ export function openIntroduction(trigger) {
   }
   const recenter = () => frame.contentWindow?.postMessage({ type: "stadium-tour-recenter", request }, location.origin);
   const onResize = () => {
-    docked = thoughtDocked = false;
-    fallbackThought.hidden = true;
-    fallbackThought.replaceChildren();
+    docked = false;
     layout(); if (ready) recenter();
   };
   window.addEventListener("resize", onResize);
@@ -518,9 +527,7 @@ export function openIntroduction(trigger) {
     popup.classList.toggle("intro-example-panel", stadiumStop);
     thoughtBubble.hidden = !stadiumStop;
     thoughtBubble.textContent = "";
-    thoughtDocked = false;
-    fallbackThought.hidden = true;
-    fallbackThought.replaceChildren();
+    thoughtBubble.style.maxWidth = "";
     activePlanAction = 0;
     popup.classList.toggle("intro-header-guide", item.preview === "signin");
     if (step === 0) {
@@ -536,7 +543,7 @@ export function openIntroduction(trigger) {
         setThoughtText(thoughtBubble,item.text.slice(start,end).join(" "));
         const matchup = el("p", "intro-matchup", "Loading upcoming matchups…");
         const conclusion = team === "CHI" ? el("p", "intro-conclusion", item.text[5]) : null;
-        script.replaceChildren(fallbackThought, slot, matchup, ...(conclusion ? [conclusion] : []));
+        script.replaceChildren(slot, matchup, ...(conclusion ? [conclusion] : []));
         renderWelcomeCard(slot, team, request);
       }
     } else if (item.preview === "signin") {
