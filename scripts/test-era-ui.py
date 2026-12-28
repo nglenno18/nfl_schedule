@@ -1,5 +1,6 @@
 """Serve repository root on localhost:8124."""
 import os
+from history_fixture import expand_team_filters
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
@@ -16,9 +17,10 @@ with sync_playwright() as pw:
         q("#season").select_option("1920")
         assert q("#past-team").input_value()=="GB"
         assert "Joined the league in 1921" in q(".era-selection").inner_text()
-        q(".past-banner > .era-mark img").wait_for()
+        assert not q(".past-banner,.era-selection .era-track").count()
         q(".season-evidence summary").click()
-        assert "league vote" in q(".era-bracket").inner_text()
+        q(".era-trophy img").wait_for()
+        assert "league vote" in q(".season-evidence").inner_text()
         assert not q(".era-match").count()
         q("#past").screenshot(path=f"/tmp/era{width}.png")
         page.get_by_text("Go to 1921",exact=True).click()
@@ -29,12 +31,15 @@ with sync_playwright() as pw:
         page.wait_for_function("document.querySelectorAll('#past-year option').length===6")
         assert q("#past-opponent").input_value()=="akron"
         assert "No recorded meetings" in q("#past-total").inner_text()
+        expand_team_filters(page)
         q("#past-team").select_option("akron")
         q("#past-opponent").select_option("MIA")
         assert "No shared league seasons" in q("#past-total").inner_text()
+        expand_team_filters(page)
         q("#past-team").select_option("CHI")
         assert q(".era-track li").count()==3
         q("#season").select_option("1994")
+        expand_team_filters(page)
         q("#past-team").select_option("GB")
         assert q('#past-opponent optgroup').first.get_attribute('label')=="Played in 1994"
         assert q("#past-site option").count()>1

@@ -1,3 +1,4 @@
+import {seasonPages} from "./season-pages.js";
 import { canShowHistory } from "./history-access.js";
 // Page logic: filters, state and URL. Rendering lives in view.js.
 //
@@ -312,7 +313,8 @@ function buildPicker() {
       if (league.teamById.has(b.dataset.pick)) toggleFavorite(b.dataset.pick);
       return;
     }
-    apply({ ...state, teams: toggle(state.teams, b.dataset.pick) }).catch(showError);
+    const teams=toggle(state.teams,b.dataset.pick);
+    apply({ ...state,teams,archiveTeam:state.years[0]<2023&&teams.size===1?[...teams][0]:"",archiveOpponent:"" }).catch(showError);
   });
   $("#picker-open").addEventListener("click", () => setPickerOpen($("#picker").hidden));
   $("#picker-done").addEventListener("click", () => setPickerOpen(false));
@@ -320,7 +322,7 @@ function buildPicker() {
   $("#team-search").addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
-    const hits = [...document.querySelectorAll(".pdiv:not(.favs) .pchip.team:not([hidden])")];
+    const hits = [...document.querySelectorAll(".pdiv:not(.favs) .pchip.team:not([hidden])")].filter(b=>b.getClientRects().length);
     if (hits.length === 1) { hits[0].click(); e.target.value = ""; filterPicker(); }
   });
   $("#chosen").addEventListener("click", onChipRemove);
@@ -374,7 +376,7 @@ function drawFavorites() {
     box.append(b);
   }
   if (!favs.size) box.append(Object.assign(document.createElement("p"), { className: "fav-empty", textContent: "Tap ✎ Edit, or ☆ on a game or a team's schedule, to keep teams here." }));
-  for (const b of document.querySelectorAll("#picker .pchip.team")) {
+  for (const b of document.querySelectorAll("#picker-divs .pchip.team")) {
     const on = favs.has(b.dataset.pick);
     b.querySelector(".fav-mark").textContent = on ? "★" : "☆";
     b.classList.toggle("fav", on);
@@ -539,12 +541,14 @@ function readControls() {
   const from = Number($("#season").value);
   const to = from < 2023 && state.years[0] >= 2023 ? from : Math.max(from, Number($("#through").value));
   const years = selectableYears().filter((y) => y >= from && y <= to);
-  return { ...state, years, current: false, archiveTeam:$("#past-team")?.value??"", archiveOpponent:$("#past-opponent")?.value??"", historyGame:"" };
+  const pick=document.body.classList.contains("past-only")?$("#past-team")?.value:null;
+  const teams=from>=2023 && pick && league.teamById.has(pick)?new Set([pick]):state.teams;
+  return { ...state, teams, years, current: false, archiveTeam:$("#past-team")?.value??"", archiveOpponent:$("#past-opponent")?.value??"", historyGame:"" };
 }
 
 // ---- render ----------------------------------------------------------------
 
-async function apply(next) {
+async function apply(next,requestedPage) {
   if(canShowHistory() && isHistoryHash(location.hash))return;
   $("#history-open")?.removeAttribute("aria-current");
   state = sanitize(next);
@@ -560,7 +564,7 @@ async function apply(next) {
   const past = state.years.filter(y=>y<2023);
   const entries = seasonIndex.filter(e=>state.years.includes(e.season));
   const archive = $("#past");
-  const priorSelection = $("#past-team")?.value;
+  $("#archive-picks").replaceChildren();
   const priorFilters = archive.dataset.schedule === hash
     ? Object.fromEntries(["year","conference","division","team","opponent","site"].map(key => [key, $("#past-"+key)?.value])) : {};
   archive.dataset.schedule = hash;
@@ -583,16 +587,35 @@ async function apply(next) {
       if (token === renderToken) seasonContext(context,entries.map(e=>e.season),ids,label,true);
     });
   }
-  document.body.classList.toggle("past-only", !entries.length);
+  const previousPage=Number(requestedPage??$("#page-season")?.value);
+  const keepPage=!!requestedPage || state.years.join(",")===$("#season-pages").dataset.range;
+  $("#season-pages").dataset.range=state.years.join(",");
+  const pages=seasonPages(state.years,keepPage && state.years.includes(previousPage)?previousPage:state.years[0]);
+  let selected;
+  pages.selected=(id,opponent,group)=>{selected={id,opponent,group};};
+  pages.switchEra=historical=>{
+    setPickerOpen(false);
+    if(!historical){
+      if(selected && (!selected.id||league.teamById.has(selected.id))){
+        const teams=new Set(selected.id?[selected.id]:selected.group.filter(id=>league.teamById.has(id)));
+        const vs=new Set(league.teamById.has(selected.opponent)?[selected.opponent]:[]);
+        if([...teams].join()!==[...state.teams].join()||[...vs].join()!==[...state.vs].join()){
+          apply({...state,teams,vs,archiveTeam:selected.id,archiveOpponent:selected.opponent},pages.year).catch(showError);
+          return;
+        }
+      }
+      syncControls();
+    }
+  };
   archive.replaceChildren();
-  archive.hidden = !past.length;
+  archive.hidden = pages.year>=2023;
   if (past.length) {
     closeTile();
     const request = archiveRequest = new AbortController();
-    const focus = state.historyGame ? "" : state.archiveTeam || (state.teams.size===1 ? [...state.teams][0] : priorSelection || "");
+    const focus = state.historyGame ? "" : state.archiveTeam || (state.teams.size===1 ? [...state.teams][0] : state.teams.size?"":priorFilters.team??"");
     archive.textContent = "Loading historical results…";
     import("./historical.js").then(module=>{
-      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,priorFilters.year ? "" : state.historyGame,{opponent:state.historyGame?"":state.archiveOpponent,...priorFilters},league);
+      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,priorFilters.year ? "" : state.historyGame,{opponent:state.historyGame?"":state.archiveOpponent,...priorFilters},league,pages);
     }).catch(()=>{
       if (request.signal.aborted) return;
       const retry = document.createElement("button");
@@ -678,6 +701,7 @@ async function apply(next) {
     mode: state.mode,
     stadiumPanel,
   });
+  pages.show(pages.year);
   if (state.at.size || state.vs.size) {
     // The bar and its All teams note stay pinned together while the schedule scrolls.
     const stick = document.createElement("div");
