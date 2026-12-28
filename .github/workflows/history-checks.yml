@@ -4,6 +4,8 @@ on:
     paths:
       - 'data/history/**'
       - 'js/history*.js'
+      - 'js/ownership*.js'
+      - 'scripts/test-ownership*'
       - 'js/results.js'
       - 'js/app.js'
       - 'scripts/*history*'
@@ -25,5 +27,6 @@ jobs:
           node scripts/test-history.mjs
           node scripts/test-results.mjs
           node scripts/test-time-machine.mjs
+          node scripts/test-ownership.mjs
           node scripts/build-history-playback.mjs --check
           node scripts/stamp-assets.js --check
