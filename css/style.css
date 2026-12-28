@@ -1370,7 +1370,7 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 @media (prefers-reduced-motion: reduce) { .tile.sheet.matchup-dialog { animation: none; } }
 
 /* Historical schedules use era-specific controls and their own venue inventory. */
-.past-only :is(.picker-field,#chosen,#egg,#picker,#playoffs,#summary,#schedule) { display:none !important; }
+.past-only :is(.rot-field,#chosen,#egg,#picker > .quick,#picker > .hint,#picker-divs,#playoffs,#summary,#schedule,#season-context) { display:none !important; }
 #past { margin:1rem auto 2rem; max-width:760px; line-height:1.4; }
 #past[hidden], #past [hidden] { display:none; }
 .past-bar, .past-steps { display:flex; align-items:center; gap:.45rem; justify-content:space-between; }
@@ -1660,3 +1660,48 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .era-bracket .era-trophy { align-items:center; justify-content:center; text-align:center; }
 .era-trophy .era-mark { width:4rem; height:4rem; }
 .era-bracket>p { min-width:9rem; }
+
+/* Season navigator, shared filter panel and venue history */
+#season-pages:not([hidden]) { display:flex; align-items:center; gap:.55rem; margin:.6rem auto; padding:.5rem; background:var(--card); border:1px solid var(--line); border-radius:14px; touch-action:pan-y; }
+#season-pages input { min-width:3rem; flex:1; accent-color:var(--accent); }
+#season-pages select { font:inherit; padding:.4rem; background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:8px; }
+#season-pages output { font-size:.8rem; white-space:nowrap; }
+#season-pages button { font-size:1.4rem; padding:.1rem .7rem; }
+#season-pages button:disabled { opacity:.3; }
+.season-offpage,.past-steps[hidden],body:not(.past-only) #archive-picks { display:none!important; }
+#archive-picks .team:not([hidden]) { display:flex; align-items:center; gap:.35rem; }
+#archive-picks .era-mark { width:1.6rem; height:1.6rem; font-size:.56rem; }
+.venue-head { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin:.35rem 0; }
+.venue-head b { font:700 1.3rem "Barlow Condensed",sans-serif; }
+.venue-track { display:flex; overflow-x:auto; gap:1.2rem; padding:.35rem 0 .65rem; }
+.venue-track button { position:relative; display:grid; gap:.25rem; min-width:8.7rem; border-radius:10px; text-align:left; padding:.55rem; font-size:.81rem; white-space:normal; }
+.venue-track button+button:before { content:""; position:absolute; left:-1.2rem; width:1.2rem; top:50%; border-top:3px dotted var(--muted); }
+.venue-track button[aria-current] { box-shadow:inset 0 -3px #e6a10c; }
+.venue-track button.active,.venue-head [aria-expanded=true] { background:#123762; color:white; }
+.venue-track button.active b { color:#ffd171; }
+.venue-path:not([hidden]) { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); background:#0b2440; color:white; margin:.65rem 0; align-items:center; border-radius:12px; overflow:hidden; }
+.venue-path svg { max-height:300px; }
+.venue-side { padding:.85rem; }
+.venue-card { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; font-size:.87rem; line-height:1.35; }
+.venue-body { display:grid; gap:.18rem; flex:1 1 8rem; }
+.venue-card a { color:#a9dfff; font-size:.74rem; }
+.venue-card strong { color:#ffd16b; }
+.venue-photo { width:8rem; max-width:100%; font-size:.7rem; color:#bfd2e2; }
+.venue-photo img { width:100%; max-height:7rem; object-fit:contain; display:block; border-radius:6px; }
+.era-match time { font-size:.7rem; color:var(--muted); padding-left:.2rem; }
+.era-bracket .era-mark img { width:95%; height:95%; }
+.season-evidence[open] { padding-bottom:.8rem; }
+@media (max-width:680px) {
+ .venue-path:not([hidden]) { grid-template-columns:1fr; }
+ .venue-path svg { max-height:200px; }
+ .venue-side { padding:.65rem; }
+ #season-pages:not([hidden]) { gap:.25rem; }
+}
+#past .venue-card a { color:#b4e1ff; display:inline; margin:.15rem 0; }
+.archive-refine { margin:0 0 .65rem; font-size:.85rem; color:var(--muted); }
+.archive-refine summary { cursor:pointer; padding:.25rem 0; }
+.archive-refine .past-filters { margin-top:.4rem; }
+.venue-track { position:relative; }
+.era-mark.staley-mark { background:#142c46; color:#ffb05c; font:900 1.2rem Georgia,serif; box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #d96e27; }
+.season-stop .game-return { justify-self:start; margin-top:.25rem; }
+#season-pages { max-width:1120px; }

@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         page.get_by_role("button",name="Zoom in").click()
         bounds=page.locator("#tm-map svg").get_attribute("viewBox")
         page.get_by_role("button",name="View season schedule").click()
-        page.locator("#past-team").wait_for()
+        page.locator("#past .archive-refine summary").wait_for()
         assert page.locator("#past-team").input_value()=="CHI"
         page.locator("#history-return").click()
         page.get_by_text("Decatur → Chicago",exact=True).first.wait_for()

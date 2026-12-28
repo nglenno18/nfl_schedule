@@ -17,6 +17,17 @@ export function sharedSeasons(periods,a,b) {
   return merged;
 }
 
+// Public-domain Wikimedia Commons files. See docs/stadium-history.md.
+const marks={
+  "Canton Bulldogs":"3/37/Bulldogs.png",
+  "Chicago Cardinals":"4/4d/Chicago_Cardinals_logo.png",
+  "Dayton Triangles":"6/65/Dayton_Triangles_(AFPA)_logo.png",
+  "Frankford Yellow Jackets":"6/66/FrankfordYellowjackets27a.gif",
+  "Portsmouth Spartans":"2/29/Portsmouth-Spartans-Logo-1929-1933.png",
+  "Rock Island Independents":"f/f0/RockIslandIndependants18.png",
+  "Houston Oilers":"b/b0/Houston_oilers_wordmark_1980-1996.gif"
+};
+
 export function teamMark(id,name,league){
   const badge=document.createElement("span");
   badge.className="era-mark";
@@ -24,15 +35,22 @@ export function teamMark(id,name,league){
   badge.textContent=name.split(/\s+/).map(s=>s[0]).join("").slice(0,3);
   badge.title="Team initials";
   const team=league.teamById.get(id);
+  if(name.endsWith(" Staleys")){
+    badge.classList.add("staley-mark");
+    badge.textContent="S";
+    badge.title="Staleys · illustrated monogram";
+  }
   const akron=name==="Akron Pros";
-  if(akron || (team && team.location+" "+team.name===name)){
+  const archive=marks[name];
+  if(archive || akron || (team && team.location+" "+team.name===name)){
     const image=new Image();
     image.alt="";
+    image.referrerPolicy="no-referrer";
     image.onload=()=>{
       badge.replaceChildren(image);
-      badge.title=akron?"Akron Pros · illustrated badge":"Current franchise logo";
+      badge.title=archive?"Historical team mark · Wikimedia Commons":akron?"Akron Pros · illustrated badge":"Current franchise logo";
     };
-    image.src=akron?new URL("../akron-pros.svg",import.meta.url):
+    image.src=archive?"https://upload.wikimedia.org/wikipedia/commons/"+archive:akron?new URL("../akron-pros.svg",import.meta.url):
       "https://a.espncdn.com/i/teamlogos/nfl/500/"+id.toLowerCase()+".png";
   }
   return badge;
@@ -49,7 +67,7 @@ export function lineage(rows,year,league){
     label.textContent=p.start+(p.end>p.start+1?"–"+(p.end-1):"");
     if(year>=p.start && year<p.end)item.setAttribute("aria-current","date");
     item.append(teamMark(p.id,name,league),label,name);
-    if(p.dispute)item.append(" (also recorded as "+p.dispute.alternative+")");
+    if(p.dispute)item.append(" (also recorded as "+p.dispute.alternative+(p.disputeUntil?" through "+p.disputeUntil:"")+")");
     list.append(item);
   }
   return list;
@@ -95,4 +113,16 @@ export function connectRounds(details,bracket){
     }
   };
   return ()=>observer.disconnect();
+}
+
+export function changes(rows){
+  const track=[];
+  for(const p of rows){
+    const last=track.at(-1);
+    if(last && last.market===p.market && last.nickname===p.nickname && last.end===p.start){
+      last.end=p.end;
+      if(last.dispute && !p.dispute)last.disputeUntil=p.start-1;
+    }else track.push({...p});
+  }
+  return new Set(track.map(p=>[p.market,p.nickname].join(" "))).size>1?track:[];
 }

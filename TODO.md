@@ -260,3 +260,22 @@ Owner review of #119. Recheck at phone and desktop widths, preserving public sch
 - [x] 73. Offer opponents from other eras and suggest shared APFA/NFL membership ranges, retaining gaps. Open the available archive years with both teams selected. Distinguish shared seasons from documented games. Show each team's years when they never overlapped.
 
 Approved build in isolated stadium checkout on feature/archive-team-journeys from main 0ea50eb4150e7d861ed7ac3a7e7b605ebb106a01. Local verification passed for era overlap, results, asset stamps and Chromium at 375 and 1280 px (era, results, season history and access). Checked GB in 1920, Akron 1921–26, no overlap, 1994 map movement and bracket connectors. Akron uses a custom illustration, same-name modern franchises use current marks with initials as fallback. External logo delivery, real account sign-in and physical phone testing remain unverified. Historical data unchanged. Pending PR integration and deployment approval.
+
+#### 74–80 — Season navigation and stadium history
+
+Follow-up to merged #120 (833dc16). Approved for implementation. Keep historical schedules public and existing History / Time Machine access restrictions intact.
+
+- [x] 74. Hide the franchise track for unchanged teams, including Green Bay. Show genuine changes of name or market, ignoring identical adjacent labels. Preserve inactive-season guidance.
+- [x] 75. Place a home stadium timeline beneath franchise changes, or directly beneath the selection when no franchise changes exist. Include dates, shared and overlapping homes and venue renames. “Show on map” animates dated dotted paths between verified locations. Support stepping, replay, reduced motion and return to game view. Distinguish missing locations from confirmed stops.
+- [x] 76. Remove the standalone champion banner. Reveal the champion with the playoff bracket or the era's actual title decision. Retain sources.
+- [x] 77. Strengthen the bracket with connected winners, readable rounds, byes where documented, dates, scores, team logos, and tappable game details. Source era-specific marks for historical teams across brackets and timelines. Label substitutes where authentic assets are unavailable.
+- [x] 78. Game rows below the map, calendar cells and bracket games should all bring the stadium into view, including without a team filter. Highlight the pin and show a stadium photo and sourced stats, with dates and explicit gaps. Clear stale map and card information for unknown venues.
+- [x] 79. Multi-year selections need swipe, previous/next, and direct season selection with position in range. Preserve filters and range totals across years. Test a range crossing 2022–23.
+- [x] 80. Unify historical and modern filters using the current picker, consistent selected chips and reset behavior. Retain era names, defunct teams, season-specific opponent and stadium suggestions, and shared-year shortcuts.
+
+Isolated build on feature/stadium-history-74-80 from main 833dc162168033f288484f14e06efe3ba55435ac. Changes span archive filtering, range navigation, stadium evidence and playback, bracket presentation and tests. [Sources and coverage](docs/stadium-history.md). Local checks passed for history, results, era, venue facts, ownership, playback, asset stamps and Chromium at 375 and 1280 px (stadium history, season history, era, results, access, Time Machine and matchup). Awaiting PR review and separate merge approval.
+
+- [ ] Extend observed home dates to verified tenures beyond Green Bay and Chicago. Forty team IDs have venue observations or curated periods. Map support covers 131 of 139 original named records, including aliases. Eight sites lack a map point and many games lack any site evidence.
+- [ ] Check actual third-party media delivery and attribution in a connected browser. Expand era marks, stadium photos and dated capacity sources where only substitutes or missing data are shown. Physical device and real sign-in verification remain outstanding.
+
+- [ ] Investigate the existing 375 px introduction header test failure. The Playoff standings control falls outside the frame in the starting lineup step on both unmodified 833dc16 and the refinement build. The guide ring aligns. Retest scripts/test-tour-ui.py at all three widths after the targeted tour fix.

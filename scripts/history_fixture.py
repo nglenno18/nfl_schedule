@@ -30,3 +30,11 @@ def mock_account(page, initial="owner"):
         page.route("https://www.gstatic.com/firebasejs/*/firebase-"+key+".js",
                    lambda r, *, body=body: r.fulfill(content_type="text/javascript",body=body,
                                                  headers={"Access-Control-Allow-Origin":"*"}))
+
+
+def expand_team_filters(page):
+    """Open the optional native controls alongside the shared team picker."""
+    summary = page.locator("#past .archive-refine summary")
+    summary.wait_for()
+    if not page.locator("#past .archive-refine[open]").count():
+        summary.click()

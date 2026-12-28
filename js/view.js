@@ -319,8 +319,8 @@ export function renderSchedule(root, summary, league, view) {
   summary.replaceChildren();
   if (view.stadiumPanel) summary.append(renderStadiumPanel(league, view.stadiumPanel));
 
-  // With a stadium filter, seasons with no matching games are left out.
-  const seasons = view.filtered ? view.seasons.filter((s) => view.games.some((g) => g.season === s.season)) : view.seasons;
+  // Keep empty pages in the selected range.
+  const seasons = view.seasons;
   const multi = seasons.length > 1;
   if (view.filtered && !seasons.length) root.append(el("p", "muted", "No games match the stadium and opponent filters."));
   seasons.forEach((season, i) => {
@@ -374,14 +374,19 @@ export function renderSchedule(root, summary, league, view) {
       });
       head.append(a);
     }
+    head.dataset.seasonPage=season.season;
     (multi ? root : summary).append(head);
+    function appendPage(node){
+      node.dataset.seasonPage=season.season;
+      root.append(node);
+    }
 
     if (!games.length) {
-      root.append(el("p", "muted", view.filtered ? "No games match the filters this season." : "No games in this view."));
+      appendPage(el("p", "muted", view.filtered ? "No games match the filters this season." : "No games in this view."));
       return;
     }
     if (view.mode === "timeline") {
-      root.append(renderTimeline(league, season, games, {
+      appendPage(renderTimeline(league, season, games, {
         ...opts,
         nextWeek: next,
         legend: i === 0,
@@ -394,7 +399,7 @@ export function renderSchedule(root, summary, league, view) {
       }));
       return;
     }
-    root.append(isAnnounced(season.status) && games.some((g) => isDecided(g.week))
+    appendPage(isAnnounced(season.status) && games.some((g) => isDecided(g.week))
       ? announcedSeason(league, season, games, opts)
       : projectedSeason(league, season, games, opts));
   });

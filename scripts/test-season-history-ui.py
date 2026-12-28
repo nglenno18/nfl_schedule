@@ -1,5 +1,6 @@
 """Local Chromium with synthetic Firebase. Serve repository root on port 8124."""
 import os
+from history_fixture import expand_team_filters
 from playwright.sync_api import sync_playwright
 from history_fixture import mock_account
 
@@ -14,10 +15,11 @@ with sync_playwright() as pw:
         mock_account(page)
         page.goto("http://localhost:8124/#season=1926")
         q=page.locator
-        q("#past-team").wait_for()
+        q("#past .archive-refine summary").wait_for()
         assert q("#past .timeline button.cell").count()==232
         assert q(".season-map svg").is_visible()
         assert "0 of 116" in q(".season-map").inner_text()
+        expand_team_filters(page)
         q("#past-team").select_option("CHI")
         q(".season-play").click()
         assert "Venue unknown" in q(".season-stop").inner_text()
@@ -26,10 +28,11 @@ with sync_playwright() as pw:
         q("#past button.cell").first.click()
         assert q(".past-game[open]").count()==1
         q("#season").select_option("1921")
-        q("#past-team").wait_for()
+        q("#past .archive-refine summary").wait_for()
         assert "Decatur → Chicago" in q(".season-history").inner_text()
         page.evaluate("location.hash='season=1994&archiveTeam=CHI'")
         page.wait_for_function("document.querySelector('#past-year')?.value==='1994'")
+        expand_team_filters(page)
         q("#past-team").select_option("GB")
         q(".season-play").click()
         q(".season-next").click()
@@ -44,11 +47,13 @@ with sync_playwright() as pw:
         q("#tm-map svg").wait_for()
         assert q("#tm-year").input_value()=="1994"
         page.get_by_role("button", name="Schedule", exact=True).click()
-        q("#past-team").wait_for()
+        q("#past .archive-refine summary").wait_for()
         assert q("#past-team").input_value()=="GB"
         q("#season").select_option("2002")
+        expand_team_filters(page)
         q("#past-conference").select_option("NFC")
         assert q("#past-team option").count()==17
+        expand_team_filters(page)
         q("#past-division").select_option("NFC-N")
         assert q("#past-team option").count()==5
         page.evaluate("location.hash='season=2026&teams=CHI'")

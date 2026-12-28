@@ -1,3 +1,4 @@
+import {coordinates,venueCard} from "./stadium-history.js";
 // Dates are the common unit across the archive. Empty dates do not imply byes.
 const node = (tag, cls, text = "") => Object.assign(document.createElement(tag), {className:cls,textContent:text});
 const shortDate = date => new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
@@ -57,12 +58,12 @@ function calendar(root, games, teams, name, jump) {
   return cells;
 }
 
-export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,choose,fullSeason}) {
+export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,choose,fullSeason,facts,seasonGames,closeTrack}) {
   const panel = node("section","season-map");
   const heading = node("div","season-map-heading");
   const svg = svgNode("svg",{viewBox:"0 0 960 600",role:"img","aria-label":"Game sites in gold and approximate team markets in blue"});
   svg.append(svgNode("path",{d:map.land,fill:"#24496d"}),svgNode("path",{d:map.borders,stroke:"#7291ad",fill:"none"}));
-  const point = g => g.site && (g.site.point || map.stadiums[league.teamById.get(g.site.map)?.stadium.name]);
+  const point = g => g.site && coordinates(g.site,map,league);
   const mapped = games.filter(point).length;
   heading.append(node("strong","","Season map"),node("span","",mapped+" of "+games.length+" games mapped"));
   const legend = node("div","season-legend");
@@ -89,7 +90,7 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
     pin.onclick=()=>choose(g.site.id);
     svg.append(pin);
   }
-  // Frame short trips more closely, without moving the camera between stops.
+  // Fit the initial route before following individual stops.
   if (teamId && points.length) {
     const frame = [...points,...markets.values()];
     const xs = frame.map(p=>p[0]), ys = frame.map(p=>p[1]);
@@ -128,7 +129,7 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
     const card=document.getElementById("game-"+g.id);
     card.open=true;
     card.querySelector("summary").focus({preventScroll:true});
-    (teamId?panel:card).scrollIntoView({block:"center"});
+    panel.scrollIntoView({block:"center"});
   });
   const play=node("button","season-play","▶︎ Play season");
   const prev=node("button","season-prev","‹");
@@ -139,7 +140,7 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
   if (teamId && games.length) {
     controls.append(prev,play,next);
     info.append(controls,stop,node("small","","Lines connect consecutive game sites. Actual travel routes are unknown."));
-  } else if (games.length) info.append(node("small","","Choose one team to play its season."));
+  } else if (games.length) info.append(node("small","","Choose one team to play its season."),stop);
   const layer=svgNode("g",{"pointer-events":"none"});
   svg.append(layer);
   const overview=svg.getAttribute("viewBox").split(" ").map(Number);
@@ -161,6 +162,7 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
   }
   function show(i) {
     for (const c of cells.get(games[index]?.id)??[]) c.classList.remove("selected");
+    closeTrack?.();
     index=i;
     const g=games[i], xy=point(g);
     const selected=cells.get(g.id);
@@ -171,9 +173,22 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
     next.disabled=i===games.length-1;
     stop.replaceChildren(node("strong","",(i+1)+" / "+games.length+" · "+shortDate(g.date)),
       node("span","",name(g.away)+" "+g.as+" – "+g.hs+" "+name(g.home)),
-      node("span","",g.site ? g.site.name+(xy?"":" · unmapped") : "Venue unknown"));
+      venueCard(g.site,facts,league,seasonGames));
+    if(g.site&&!xy)stop.append(node("small","","Location unmapped"));
+    const details=node("button","pchip game-return","Game details ↓");
+    details.onclick=()=>{
+      pause();
+      const card=document.getElementById("game-"+g.id);
+      if(!card)return;
+      card.dataset.fromMap="true";
+      if(card.open)delete card.dataset.fromMap;
+      card.open=true;
+      card.querySelector("summary").focus({preventScroll:true});
+      card.scrollIntoView({block:"center"});
+    };
+    stop.append(details);
     layer.replaceChildren();
-    if(teamId)follow(xy);
+    follow(xy);
     const before=games[i-1];
     if (xy) {
       const last=before && point(before);
@@ -203,7 +218,11 @@ export function seasonTravel(root,{games,teams,name,teamId,map,league,markets,ch
   };
   function focusGame(game){
     const i=games.indexOf(game);
-    if(teamId && i>=0 && i!==index){pause();show(i);}
+    if(i<0)return;
+    pause();
+    if(i!==index)show(i);
+    else closeTrack?.();
+    panel.scrollIntoView({block:"center"});
   }
-  return Object.assign(()=>{pause();cancelAnimationFrame(motion);},{focusGame});
+  return Object.assign(()=>{pause();cancelAnimationFrame(motion);},{focusGame,pause});
 }
