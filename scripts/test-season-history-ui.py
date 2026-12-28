@@ -1,0 +1,63 @@
+"""Local Chromium with synthetic Firebase. Serve repository root on port 8124."""
+import os
+from playwright.sync_api import sync_playwright
+from history_fixture import mock_account
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    for width in (375,1280):
+        page = browser.new_page(viewport={"width":width,"height":820}, reduced_motion="reduce")
+        page.set_default_timeout(6000)
+        errors=[]
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.route("https://**", lambda r:r.abort())
+        mock_account(page)
+        page.goto("http://localhost:8124/#season=1926")
+        q=page.locator
+        q("#past-team").wait_for()
+        assert q("#past .timeline button.cell").count()==232
+        assert q(".season-map svg").is_visible()
+        assert "0 of 116" in q(".season-map").inner_text()
+        q("#past-team").select_option("CHI")
+        q(".season-play").click()
+        assert "Venue unknown" in q(".season-stop").inner_text()
+        assert not q(".season-leg").count()
+        q(".season-play").click()
+        q("#past button.cell").first.click()
+        assert q(".past-game[open]").count()==1
+        q("#season").select_option("1921")
+        q("#past-team").wait_for()
+        assert "Decatur → Chicago" in q(".season-history").inner_text()
+        page.evaluate("location.hash='season=1994&archiveTeam=CHI'")
+        page.wait_for_function("document.querySelector('#past-year')?.value==='1994'")
+        q("#past-team").select_option("GB")
+        q(".season-play").click()
+        q(".season-next").click()
+        assert "2 / " in q(".season-stop").inner_text()
+        assert q(".season-leg").count()==1
+        page.screenshot(path=f"/tmp/season{width}.png")
+        q(".season-next").click()
+        assert q(".season-leg").count()==0
+        assert q("#past .cell.selected").count()==1
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        q(".brand a").press("Enter")
+        q("#tm-map svg").wait_for()
+        assert q("#tm-year").input_value()=="1994"
+        page.get_by_role("button", name="Schedule", exact=True).click()
+        q("#past-team").wait_for()
+        assert q("#past-team").input_value()=="GB"
+        q("#season").select_option("2002")
+        q("#past-conference").select_option("NFC")
+        assert q("#past-team option").count()==17
+        q("#past-division").select_option("NFC-N")
+        assert q("#past-team option").count()==5
+        page.evaluate("location.hash='season=2026&teams=CHI'")
+        q("#season-context summary").click()
+        assert "Chicago Bears" in q("#season-context").inner_text()
+        assert "entity=CHI" in q(".brand a").get_attribute("href")
+        page.evaluate("window.testAccount(null)")
+        assert not q("#season-context summary,.brand a").count()
+        assert not errors, errors
+        print("Season history passed",width)
+        page.close()
+    browser.close()
