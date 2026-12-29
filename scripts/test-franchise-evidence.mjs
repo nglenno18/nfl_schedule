@@ -23,6 +23,14 @@ assert(events.some(e=>e.date==="1959-11-22"&&e.participants.includes("NE")&&e.te
 assert(!events.some(e=>e.date==="1944-04-21"||e.date==="1944-04-22"));
 assert(!events.some(e=>e.type==="franchise"&&["cle23","kc24","CIN"].includes(e.participants[0])));
 assert.equal(events.filter(e=>e.type==="first-league-game").length,21);
+for(const [id,date,phrase] of [
+  ["GB","1923","Green Bay Football Corporation"],["GB","1935","Packers, Inc."],
+  ["LAR","1946-01-11","Reeves"],["LAR","1946-03-21","Washington"],["LAR","1948","Gehrke"],
+  ["KC","1963-02-08","conditional"],["IND","1984-03-28","March 29"]
+]){
+  const row=events.find(e=>e.date===date&&e.participants.includes(id)&&e.text.includes(phrase));
+  assert(row?.sources.length>=2,id+" "+date);
+}
 const keys=new Set();
 for(const item of [...events,...absences,...departures]){
   assert(item.text&&item.sources.length);

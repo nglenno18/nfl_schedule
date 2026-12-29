@@ -1,3 +1,5 @@
+import {reviewedPhotos} from "./period-photos.js";
+
 // Only separately reviewed embeds. The archive's period-media links and site
 // articles are references, never permission to fetch their lead images.
 // See docs/stadium-history.md and docs/history-review-5.md.
@@ -33,14 +35,24 @@ const photos={
   }
 };
 
-// Games always use their own season. When browsing a different tenure the
-// dated image must belong to that tenure, including the selected name.
-export function periodPhoto(id,year,a,b){
-  const image=photos[id];
-  if(!image)return;
-  if(a==null)return image.year===year?image:undefined;
-  if(image.year<a||image.year>b)return;
-  if(image.year===year||((year<a||year>b)&&!image.exactSeason))return image;
+// A window is a cataloged issue range, never a tolerance around a single
+// photo. Named games only match their saved ID, including January finals.
+const bySite=new Map(Object.entries(photos).map(([id,image])=>[id,[image]]));
+for(const photo of reviewedPhotos){
+  if(!bySite.has(photo.id))bySite.set(photo.id,[]);
+  bySite.get(photo.id).push(photo);
+}
+
+export function periodPhoto(id,year,a,b,gameId){
+  const list=bySite.get(id);
+  if(!list)return;
+  if(a!=null&&(year<a||year>b)){
+    return list.find(p=>!p.gameId&&!p.exactSeason&&p.year<=b&&(p.endYear??p.year)>=a);
+  }
+  const matches=list.filter(p=>p.year<=year&&year<=(p.endYear??p.year));
+  return matches.find(p=>p.gameId&&p.gameId===gameId)
+    ?? matches.find(p=>!p.gameId&&!p.endYear)
+    ?? matches.find(p=>!p.gameId);
 }
 
 const packers="https://www.packers.com/news/";

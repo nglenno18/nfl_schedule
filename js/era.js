@@ -17,17 +17,42 @@ export function sharedSeasons(periods,a,b) {
   return merged;
 }
 
-// Public-domain Wikimedia Commons files. See docs/stadium-history.md.
-const marks={
-  "Card-Pitt":"8/88/Card-Pitt_logo.gif",
-  "Canton Bulldogs":"3/37/Bulldogs.png",
-  "Chicago Cardinals":"4/4d/Chicago_Cardinals_logo.png",
-  "Dayton Triangles":"6/65/Dayton_Triangles_(AFPA)_logo.png",
-  "Frankford Yellow Jackets":"6/66/FrankfordYellowjackets27a.gif",
-  "Portsmouth Spartans":"2/29/Portsmouth-Spartans-Logo-1929-1933.png",
-  "Rock Island Independents":"f/f0/RockIslandIndependants18.png",
-  "Houston Oilers":"b/b0/Houston_oilers_wordmark_1980-1996.gif"
-};
+// ID, team name, start, exclusive end, kind and Commons path. See docs/historical-marks-6.json.
+// Null kind identifies legacy team references with only affiliation dates (docs/stadium-history.md).
+const marks=[
+  ["ARI","Chicago Cardinals",1920,1935,"Primary logo","4/4d/Chicago_Cardinals_logo.png"],
+  ["ATL","Atlanta Falcons",1998,2003,"Wordmark","7/74/Atlanta_Falcons_1990s_wordmark.png"],
+  ["BUF","Buffalo Bills",1970,1974,"Primary logo","thumb/7/77/Buffalo_Bills_classic_logo.svg/250px-Buffalo_Bills_classic_logo.svg.png"],
+  ["CAR","Carolina Panthers",1996,2012,"Wordmark","a/a8/Carolina_Panthers_wordmark_%281996_-_2011%29.png"],
+  ["CHI","Chicago Bears",1962,1973,"Helmet mark","9/99/Chicago_Bears_white_logo.png"],
+  ["CHI","Chicago Bears",1974,2027,"Wordmark","2/2f/Chicago_Bears_blue_wordmark.png"],
+  ["CIN","Cincinnati Bengals",1970,1971,"Wordmark","c/c8/Cincinnati_Bengals_wordmark_%281968-1970%29.png"],
+  ["CIN","Cincinnati Bengals",1997,2004,"Wordmark","8/8b/Cincinnati_Bengals_orange_wordmark_%281997-2003%29.png"],
+  ["DEN","Denver Broncos",1970,1997,"Wordmark","1/1f/Denver_Broncos_wordmark_%281968_-_1996%29.png"],
+  ["DET","Detroit Lions",1970,2009,"Wordmark","2/28/Detroit_Lions_old_wordmark.png"],
+  ["GB","Green Bay Packers",1959,1970,"Wordmark","3/35/Green_Bay_Packers_green_wordmark.png"],
+  ["GB","Green Bay Packers",1970,1980,"Primary logo","d/db/Green_Bay_Packers_old_logo.png"],
+  ["IND","Baltimore Colts",1979,1984,"Primary logo","1/17/Indianapolis_Colts_old_logo.png"],
+  ["IND","Indianapolis Colts",1984,1997,"Primary logo","1/17/Indianapolis_Colts_old_logo.png"],
+  ["JAX","Jacksonville Jaguars",1995,1999,"Wordmark","f/f5/Jacksonville_Jaguars_first_wordmark.png"],
+  ["MIA","Miami Dolphins",1980,1997,"Wordmark","b/b4/Miami_Dolphins_wordmark_%281980_-_1996%29.png"],
+  ["MIA","Miami Dolphins",1997,2013,"Wordmark","c/c9/Miami_Dolphins_first_1997_wordmark.png"],
+  ["MIN","Minnesota Vikings",1961,1982,"Wordmark","d/d7/Minnesota_Vikings_wordmark_%281961_-_1981%29.png"],
+  ["MIN","Minnesota Vikings",1982,2004,"Wordmark","7/71/Minnesota_Vikings_wordmark_%281982_-_2003%29.png"],
+  ["NE","New England Patriots",1971,1993,"Wordmark","4/4b/New_England_Patriots_wordmark_%281960_-_1992%29.png"],
+  ["NE","New England Patriots",1993,2000,"Wordmark","c/c9/New_England_Patriots_wordmark_%281993_-_1999%29.png"],
+  ["NO","New Orleans Saints",1967,2000,"Primary logo","9/94/New_Orleans_Saints_%281967_-_1999%29.png"],
+  ["NYG","New York Giants",1961,1975,"Primary logo","7/71/Giants_1961-1974.png"],
+  ["NYG","New York Giants",1976,2000,"Primary logo","5/5a/Giants_1976-1999.png"],
+  ["NYJ","New York Jets",1978,1998,"Primary logo","1/11/New_York_Jets_Logo_1978-1997.png"],
+  ["TEN","Houston Oilers",1980,1997,"Wordmark","b/b0/Houston_oilers_wordmark_1980-1996.gif"],
+  ["joint44","Card-Pitt",1944,1945,"Primary logo","8/88/Card-Pitt_logo.gif"],
+  ["canton","Canton Bulldogs",1922,1923,"Championship graphic","3/37/Bulldogs.png"],
+  ["dayton","Dayton Triangles",1920,1930,null,"6/65/Dayton_Triangles_(AFPA)_logo.png"],
+  ["frankford","Frankford Yellow Jackets",1924,1932,null,"6/66/FrankfordYellowjackets27a.gif"],
+  ["DET","Portsmouth Spartans",1930,1934,null,"2/29/Portsmouth-Spartans-Logo-1929-1933.png"],
+  ["rock","Rock Island Independents",1920,1926,null,"f/f0/RockIslandIndependants18.png"]
+];
 
 export function teamMark(id,name,league,{year,periodOnly=false}={}){
   const badge=document.createElement("span");
@@ -42,7 +67,8 @@ export function teamMark(id,name,league,{year,periodOnly=false}={}){
     badge.title="Staleys · illustrated monogram";
   }
   const akron=name==="Akron Pros";
-  const archive=periodOnly && name==="Houston Oilers" && year<1980?null:marks[name];
+  const archive=Number.isInteger(year)&&marks.find(([club,identity,start,end])=>
+    club===id&&identity===name&&start<=year&&year<end);
   if(archive || akron || (team&&!periodOnly&&!name.endsWith(" Staleys"))){
     const image=new Image();
     image.loading="lazy";
@@ -52,11 +78,12 @@ export function teamMark(id,name,league,{year,periodOnly=false}={}){
     image.onload=()=>{
       image.classList.remove("pending-media");
       badge.replaceChildren(image);
-      badge.title=archive?"Historical team mark · Wikimedia Commons":akron?"Akron Pros · illustrated badge":"Current franchise logo (not a verified period mark)";
+      badge.title=archive?name+" · "+(archive[4]?archive[4]+" · "+year:"Team reference · use dates unknown")+" · Wikimedia Commons"
+        :akron?"Akron Pros · illustrated badge":"Current franchise logo (not a verified period mark)";
     };
     image.onerror=()=>image.remove();
     badge.append(image);
-    image.src=archive?"https://upload.wikimedia.org/wikipedia/commons/"+archive:akron?new URL("../akron-pros.svg",import.meta.url):
+    image.src=archive?"https://upload.wikimedia.org/wikipedia/commons/"+archive[5]:akron?new URL("../akron-pros.svg",import.meta.url):
       "https://a.espncdn.com/i/teamlogos/nfl/500/"+id.toLowerCase()+".png";
   }
   return badge;
@@ -71,11 +98,12 @@ export function lineage(rows,year,league){
     const name=[p.market,p.nickname].filter(Boolean).join(" ");
     const label=document.createElement("b");
     label.textContent=p.start+(p.end>p.start+1?"–"+(p.end-1):"");
-    if(year>=p.start && year<p.end)item.setAttribute("aria-current","date");
+    const active=year>=p.start && year<p.end;
+    if(active)item.setAttribute("aria-current","date");
     const dot=document.createElement("button");
     dot.type="button";dot.className="franchise-dot";dot.period=p;
     dot.setAttribute("aria-expanded","false");
-    dot.append(teamMark(p.id,name,league),label,name);
+    dot.append(teamMark(p.id,name,league,{year:active?year:p.start}),label,name);
     item.append(dot);
     if(p.dispute)item.append(" (also recorded as "+p.dispute.alternative+(p.disputeUntil?" through "+p.disputeUntil:"")+")");
     list.append(item);

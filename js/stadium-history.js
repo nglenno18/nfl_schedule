@@ -37,7 +37,7 @@ function enlarge(card,photo,img){
   dialog.setAttribute("aria-label",photo.caption);
   const description=el("p","",photo.credit+" ");
   if(photo.license)description.append(link(...photo.license),". ");
-  const source=link("Image record ↗︎",imageRecord(photo.file));
+  const source=link("Image record ↗︎",photo.sourcePage??imageRecord(photo.file));
   description.append("Thumbnail cropped to fit. ",source);
   const close=action("Close",()=>dialog.close());
   dialog.append(close,el("b","",photo.caption),img.cloneNode(),description);
@@ -85,7 +85,7 @@ function showPhoto(card,body,foot,photo){
     foot.prepend(credit);
   };
   const file=photo.file;
-  img.src=commons+(photo.thumb?"thumb/"+file+"/960px-"+file.split("/").pop():file);
+  img.src=photo.previewUrl??commons+(photo.thumb?"thumb/"+file+"/960px-"+file.split("/").pop():file);
 }
 
 function historyFacts(record,year,count,seats){
@@ -141,7 +141,7 @@ function venueStats(record,{a,b,year,curated},count,seats){
   return stats;
 }
 
-export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated}={}){
+export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated,gameId}={}){
   if(!site)return el("small","","Venue unknown · no location recorded");
   const timeline=a!=null;
   const card=el("article","venue-card sf-card");
@@ -182,7 +182,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     if(record.sources.length)foot.append(link("Source ↗︎",record.sources[0]));
   }
   render();
-  let started=false,photo=periodPhoto(site.id,year,a,b);
+  let started=false,photo=periodPhoto(site.id,year,a,b,gameId);
   async function load(){
     if(!card.isConnected||started)return;
     started=true;

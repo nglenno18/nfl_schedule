@@ -404,3 +404,19 @@ Local verification for 106–109 covers 13 Chromium scripts at 375 and 1280 px, 
 2. Scroll the calendar or select a game. Verify the map follows without recentering the calendar during a swipe. In 2022 all-team view also scroll vertically.
 3. Select Nov 20, 1960. Milwaukee County Stadium shows its credited photo if available. Expand the information button for stats. Advance to Briggs Stadium and check that the previous image clears. External images were simulated in tests.
 4. Check 1940 and 1994 for open, collapsible brackets. The 1920 season has no playoff games.
+
+#### Historical research and asset integration • December 29, 2026
+Owner requested continued research and integration across the six open areas. [Batch plan and checkpoint](docs/superpowers/plans/2026-12-29-archive-research.md). Keep the separate feedback and introductory tour branches intact.
+
+- [x] Verify dated stadium images, rights, direct delivery and facility matching in stadium and game cards.
+- [x] Verify and integrate additional dated team marks with season-specific fallbacks.
+- [x] Recheck game-specific venue conflicts and leads, without assuming home sites.
+- [x] Extend facility history and investigate unpinned grounds.
+- [x] Review franchise gaps and add supported milestones.
+- [x] Reconcile 2023–26 site proposals against the current schedule. Preserve explicit overrides.
+
+[Batch report and manual checks](docs/archive-research-6.md). Added 51 venue images and 23 team designs. The 76 new game locations leave 25 unknown, and 121 more have names but no usable map point. Added 12 facility profiles, two supplemental coordinates and seven franchise events. Reconciled all 1,029 proposals with no changes to the modern schedule. Retained the 1927 and 1934 notices. This research branch includes #130 and #131. PR publication authorized. Merge and deployment pending.
+
+- [ ] Continue period image and primary emblem research, starting with defunct clubs and the 1920s. Recheck held files and the two legacy GIFs. Test live delivery on a physical phone.
+- [ ] Pursue the 25 open locations, particularly 1938 Chicago and 1950 Philadelphia. Check remaining domestic ground footprints and disputed inactivity or ownership records.
+- [ ] Independently corroborate modern venue proposals, preserve international overrides, and resolve the two Buffalo buildings before applying any new map coordinates.

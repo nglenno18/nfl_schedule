@@ -349,7 +349,7 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
       button("game-return","ⓘ","Game details",()=>openGame(g,true)));
     positionText.textContent=(i+1)+" / "+games.length;
     line.setAttribute("aria-label",position+" · "+name(g.away)+" "+g.as+versus+name(g.home)+" "+g.hs+qualifier);
-    stop.append(line,venueCard(g.site,facts,league,seasonGames,{year,teamId}));
+    stop.append(line,venueCard(g.site,facts,league,seasonGames,{year,teamId,gameId:g.id}));
     const xy=point(g),before=games[i-1],last=point(before);
     if(g.site&&!xy)stop.querySelector(".venue-body strong").append(" · unmapped");
     const consecutive=teamId&&last&&xy&&before.date!==g.date&&fullSeason.indexOf(g)===fullSeason.indexOf(before)+1;
