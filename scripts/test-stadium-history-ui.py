@@ -21,32 +21,33 @@ with sync_playwright() as pw:
         assert q("#past-team").input_value()=="GB"
         assert not q(".era-track").count()
         assert q(".venue-track [aria-current]").count()==2
-        q(".venue-head button").click()
         q(".venue-track button").nth(6).click()
-        assert "County Stadium" in q(".venue-path").inner_text()
+        assert "County Stadium" in q(".season-stop").inner_text()
         page.get_by_role("button",name="Next stadium").click()
-        assert q(".venue-path svg path[stroke-dasharray]").count()>=1
-        assert "1957" in q(".venue-path").inner_text()
+        assert q(".season-map svg path[stroke-dasharray]").count()>=1
+        assert "1957" in q(".season-stop").inner_text()
         page.screenshot(path=f"/tmp/stadium-{width}.png")
-        q(".past-game summary").first.click()
-        q(".season-stop img").wait_for()
-        assert q(".venue-path").is_hidden()
+        q(".archive-game-list > summary").click()
+        q(".archive-game-list .past-game summary").first.click()
+        q(".season-stop img:not(.pending-media)").wait_for()
+        assert not q(".venue-path").count()
         assert "Lambeau Field" in q(".season-stop").inner_text()
-        q(".past-game summary").nth(1).click()
+        q(".archive-game-list .past-game summary").first.click()
         q(".season-stop").get_by_text("Milwaukee County Stadium").wait_for()
-        assert not q(".season-stop img").count()
+        assert not q(".season-stop img:not(.pending-media)").count()
         page.get_by_role("button",name="Next season",exact=True).click()
         assert q("#past-team").input_value()=="GB" and q("#past-year").input_value()=="1995"
         q("#page-season").select_option("1994")
         q("#chosen-teams .removable").first.click()
-        q(".past-game summary").filter(has_text="Lambeau Field").first.click()
-        q(".season-stop img").wait_for()
+        q(".archive-game-list > summary").click()
+        q(".archive-game-list .past-game summary").filter(has_text="Lambeau Field").first.click()
+        q(".season-stop img:not(.pending-media)").wait_for()
         assert q(".season-map svg").get_attribute("viewBox")!="0 0 960 600"
-        q(".season-evidence summary").click()
+        q(".season-evidence > summary").click()
         assert q(".era-match time").count()==11
         q(".era-match").first.click()
         q(".season-stop").get_by_text("Venue unknown",exact=False).wait_for()
-        assert not q(".season-stop img").count()
+        assert not q(".season-stop img:not(.pending-media)").count()
         page.goto("http://localhost:8124/#season=2022-2024&teams=CHI")
         page.wait_for_function("document.querySelector('#past-year')?.value==='2022'")
         q("#page-season").select_option("2023")
@@ -67,8 +68,8 @@ with sync_playwright() as pw:
         assert q("#past-team").input_value()=="GB"
         page.evaluate("location.hash='season=1920&archiveTeam=akron'")
         q(".era-track").get_by_text("Akron Pros",exact=False).first.wait_for()
-        q(".season-next").click()
         q(".season-stop").get_by_text("Akron League Park",exact=True).wait_for()
+        q(".venue-more summary").click()
         assert "5,000" in q(".season-stop").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors

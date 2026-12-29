@@ -29,7 +29,7 @@ with sync_playwright() as pw:
         page.locator("#past button.cell").first.wait_for()
         assert page.locator("#past-team").input_value()=="CHI"
         assert not page.locator(".tm-card-link, .season-history, .brand a").count()
-        page.locator(".season-play").click()
+        page.locator(".season-next").click()
         assert page.locator(".season-stop").is_visible()
         assert not any("ownership.json" in u or "playback-index" in u for u in archive)
         page.close()
@@ -56,7 +56,7 @@ with sync_playwright() as pw:
         page.evaluate("window.testAccount('owner')")
         page.locator("#history-open").wait_for()
         page.locator("#season").select_option("1920")
-        page.locator(".past-game").first.wait_for()
+        page.locator(".past-game").first.wait_for(state="attached")
         page.evaluate("window.testAccount(null)")
         page.locator("#past button.cell").first.wait_for()
         assert page.locator("#history-nav").is_hidden()

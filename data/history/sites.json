@@ -274,7 +274,7 @@
       "city": "San Diego",
       "map": null
     },
-    "San Diego–Jack Murphy Stadium": {
+    "San Diego\u2013Jack Murphy Stadium": {
       "id": "qualcomm-stadium",
       "city": "San Diego",
       "map": null
@@ -811,6 +811,101 @@
       "id": "hard-rock-stadium",
       "city": "Miami Gardens, FL",
       "map": "MIA"
+    },
+    "Original City Stadium": {
+      "id": "original-city-stadium",
+      "city": "Green Bay, WI",
+      "map": null
+    },
+    "Ebbets Field": {
+      "id": "ebbets-field",
+      "city": "Brooklyn, NY",
+      "map": null,
+      "point": [
+        854.2,
+        209.0
+      ],
+      "coordinates": [
+        40.665,
+        -73.95806
+      ],
+      "source": "https://en.wikipedia.org/wiki/Ebbets_Field",
+      "opened": 1913
+    },
+    "Forbes Field": {
+      "id": "forbes-field",
+      "city": "Pittsburgh, PA",
+      "map": null,
+      "point": [
+        757.1,
+        233.9
+      ],
+      "coordinates": [
+        40.4385,
+        -79.9525
+      ],
+      "source": "https://en.wikipedia.org/wiki/Forbes_Field",
+      "opened": 1909
+    },
+    "Civic Stadium (Buffalo)": {
+      "id": "civic-stadium-buffalo",
+      "city": "Buffalo, NY",
+      "map": null,
+      "point": [
+        765.3,
+        176.5
+      ],
+      "coordinates": [
+        42.905,
+        -78.856
+      ],
+      "source": "https://en.wikipedia.org/wiki/War_Memorial_Stadium_(Buffalo,_New_York)",
+      "opened": 1937
+    },
+    "Rubber Bowl": {
+      "id": "rubber-bowl",
+      "city": "Akron, OH",
+      "map": null,
+      "point": [
+        730.3,
+        224.6
+      ],
+      "coordinates": [
+        41.03944,
+        -81.45611
+      ],
+      "source": "https://en.wikipedia.org/wiki/Rubber_Bowl",
+      "opened": 1940
+    },
+    "Grant Field": {
+      "id": "grant-field",
+      "city": "Atlanta, GA",
+      "map": null,
+      "point": [
+        701.8,
+        392.7
+      ],
+      "coordinates": [
+        33.7725,
+        -84.39278
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bobby_Dodd_Stadium",
+      "opened": 1913
+    },
+    "Memorial Stadium (Minneapolis)": {
+      "id": "memorial-stadium-minneapolis",
+      "city": "Minneapolis, MN",
+      "map": null,
+      "point": [
+        533.4,
+        154.7
+      ],
+      "coordinates": [
+        44.975535,
+        -93.229192
+      ],
+      "source": "https://en.wikipedia.org/wiki/Memorial_Stadium_(University_of_Minnesota)",
+      "opened": 1924
     }
   },
   "events": {
@@ -918,7 +1013,7 @@
     "1985-01-20-MIA-SF": "Stanford Stadium",
     "1986-01-26-CHI-NE": "Louisiana Superdome",
     "1987-01-25-DEN-NYG": "Rose Bowl",
-    "1988-01-31-DEN-WAS": "San Diego–Jack Murphy Stadium",
+    "1988-01-31-DEN-WAS": "San Diego\u2013Jack Murphy Stadium",
     "1989-01-22-CIN-SF": "Joe Robbie Stadium",
     "1990-01-28-DEN-SF": "Louisiana Superdome",
     "1991-01-27-BUF-NYG": "Tampa Stadium",
@@ -929,6 +1024,136 @@
     "1996-01-28-DAL-PIT": "Sun Devil Stadium",
     "1997-01-26-GB-NE": "Louisiana Superdome",
     "1998-01-25-DEN-GB": "Qualcomm Stadium",
-    "1999-01-31-ATL-DEN": "Pro Player Stadium"
+    "1999-01-31-ATL-DEN": "Pro Player Stadium",
+    "1940-09-15-PHI-GB": "Original City Stadium",
+    "1940-09-22-CHI-GB": "Original City Stadium",
+    "1940-10-13-LAR-GB": "Original City Stadium",
+    "1940-10-20-DET-GB": "Original City Stadium",
+    "1940-09-29-ARI-GB": "State Fair Park",
+    "1940-10-27-PIT-GB": "State Fair Park",
+    "1940-10-13-DET-CHI": "Wrigley Field",
+    "1940-10-20-brooklyn-CHI": "Wrigley Field",
+    "1940-11-03-GB-CHI": "Wrigley Field",
+    "1940-11-24-LAR-CHI": "Wrigley Field",
+    "1940-12-01-ARI-CHI": "Wrigley Field",
+    "1940-09-25-CHI-ARI": "Comiskey Park",
+    "1940-10-27-LAR-ARI": "Comiskey Park",
+    "1940-11-10-GB-ARI": "Comiskey Park",
+    "1940-09-22-PIT-DET": "University of Detroit Stadium",
+    "1940-09-29-LAR-DET": "University of Detroit Stadium",
+    "1940-10-05-ARI-DET": "University of Detroit Stadium",
+    "1940-10-27-WAS-DET": "University of Detroit Stadium",
+    "1940-11-10-CHI-DET": "University of Detroit Stadium",
+    "1940-11-24-GB-DET": "University of Detroit Stadium",
+    "1940-09-22-PHI-LAR": "Cleveland Stadium",
+    "1940-10-06-CHI-LAR": "Cleveland Stadium",
+    "1940-10-20-ARI-LAR": "Cleveland Stadium",
+    "1940-11-03-DET-LAR": "Cleveland Stadium",
+    "1940-12-01-GB-LAR": "Cleveland Stadium",
+    "1940-09-15-brooklyn-WAS": "Griffith Stadium",
+    "1940-09-22-NYG-WAS": "Griffith Stadium",
+    "1940-10-13-ARI-WAS": "Griffith Stadium",
+    "1940-11-03-PIT-WAS": "Griffith Stadium",
+    "1940-11-17-CHI-WAS": "Griffith Stadium",
+    "1940-12-01-PHI-WAS": "Griffith Stadium",
+    "1940-09-08-ARI-PIT": "Forbes Field",
+    "1940-09-15-NYG-PIT": "Forbes Field",
+    "1940-09-29-brooklyn-PIT": "Forbes Field",
+    "1940-10-06-WAS-PIT": "Forbes Field",
+    "1940-11-10-PHI-PIT": "Forbes Field",
+    "1940-10-04-PHI-brooklyn": "Ebbets Field",
+    "1940-10-13-PIT-brooklyn": "Ebbets Field",
+    "1940-11-03-NYG-brooklyn": "Ebbets Field",
+    "1940-11-10-WAS-brooklyn": "Ebbets Field",
+    "1940-11-17-LAR-brooklyn": "Ebbets Field",
+    "1940-11-24-ARI-brooklyn": "Ebbets Field",
+    "1940-09-28-NYG-PHI": "Shibe Park",
+    "1940-10-20-WAS-PHI": "Shibe Park",
+    "1940-10-26-brooklyn-PHI": "Shibe Park",
+    "1940-11-17-DET-PHI": "Shibe Park",
+    "1940-11-28-PIT-PHI": "Shibe Park",
+    "1940-10-13-PHI-NYG": "Polo Grounds",
+    "1940-10-20-PIT-NYG": "Polo Grounds",
+    "1940-10-27-CHI-NYG": "Polo Grounds",
+    "1940-11-10-LAR-NYG": "Polo Grounds",
+    "1940-11-17-GB-NYG": "Polo Grounds",
+    "1940-11-24-WAS-NYG": "Polo Grounds",
+    "1940-12-01-brooklyn-NYG": "Polo Grounds",
+    "1940-09-15-DET-ARI": "Civic Stadium (Buffalo)",
+    "1941-12-14-GB-CHI": "Wrigley Field",
+    "1952-11-27-CHI-texans": "Rubber Bowl",
+    "1957-12-08-CHI-ARI": "Comiskey Park",
+    "1959-12-06-PIT-CHI": "Wrigley Field",
+    "1960-11-20-DET-CHI": "Wrigley Field",
+    "1962-12-16-MIN-IND": "Memorial Stadium",
+    "1969-10-05-IND-ATL": "Grant Field",
+    "1969-10-05-GB-MIN": "Memorial Stadium (Minneapolis)"
+  },
+  "eventSources": {
+    "1940-09-15-PHI-GB": "https://www.profootballarchives.com/1940nflgb.html",
+    "1940-09-22-CHI-GB": "https://www.profootballarchives.com/1940nflgb.html",
+    "1940-10-13-LAR-GB": "https://www.profootballarchives.com/1940nflgb.html",
+    "1940-10-20-DET-GB": "https://www.profootballarchives.com/1940nflgb.html",
+    "1940-09-29-ARI-GB": "https://www.profootballarchives.com/1940nflgb.html",
+    "1940-10-27-PIT-GB": "https://www.profootballarchives.com/1940nflgb.html",
+    "1940-10-13-DET-CHI": "https://www.profootballarchives.com/1940nflchib.html",
+    "1940-10-20-brooklyn-CHI": "https://www.profootballarchives.com/nflboxscores1/1940nfl024.html",
+    "1940-11-03-GB-CHI": "https://www.profootballarchives.com/1940nflchib.html",
+    "1940-11-24-LAR-CHI": "https://www.profootballarchives.com/1940nflchib.html",
+    "1940-12-01-ARI-CHI": "https://www.profootballarchives.com/1940nflchib.html",
+    "1940-09-25-CHI-ARI": "https://www.profootballarchives.com/1940nflchic.html",
+    "1940-10-27-LAR-ARI": "https://www.profootballarchives.com/1940nflchic.html",
+    "1940-11-10-GB-ARI": "https://www.profootballarchives.com/1940nflchic.html",
+    "1940-09-22-PIT-DET": "https://www.profootballarchives.com/1940nfldet.html",
+    "1940-09-29-LAR-DET": "https://www.profootballarchives.com/1940nfldet.html",
+    "1940-10-05-ARI-DET": "https://www.profootballarchives.com/1940nfldet.html",
+    "1940-10-27-WAS-DET": "https://www.profootballarchives.com/1940nfldet.html",
+    "1940-11-10-CHI-DET": "https://www.profootballarchives.com/1940nfldet.html",
+    "1940-11-24-GB-DET": "https://www.profootballarchives.com/1940nfldet.html",
+    "1940-09-22-PHI-LAR": "https://www.profootballarchives.com/1940nflcle.html",
+    "1940-10-06-CHI-LAR": "https://www.profootballarchives.com/1940nflcle.html",
+    "1940-10-20-ARI-LAR": "https://www.profootballarchives.com/1940nflcle.html",
+    "1940-11-03-DET-LAR": "https://www.profootballarchives.com/1940nflcle.html",
+    "1940-12-01-GB-LAR": "https://www.profootballarchives.com/1940nflcle.html",
+    "1940-09-15-brooklyn-WAS": "https://www.profootballarchives.com/1940nflwas.html",
+    "1940-09-22-NYG-WAS": "https://www.profootballarchives.com/1940nflwas.html",
+    "1940-10-13-ARI-WAS": "https://www.profootballarchives.com/1940nflwas.html",
+    "1940-11-03-PIT-WAS": "https://www.profootballarchives.com/1940nflwas.html",
+    "1940-11-17-CHI-WAS": "https://www.chicagobears.com/news/bears-crushed-redskins-73-0-to-win-1940-title",
+    "1940-12-01-PHI-WAS": "https://www.profootballarchives.com/1940nflwas.html",
+    "1940-12-08-CHI-WAS": "https://www.chicagobears.com/news/bears-crushed-redskins-73-0-to-win-1940-title",
+    "1940-09-08-ARI-PIT": "https://www.profootballarchives.com/1940nflpit.html",
+    "1940-09-15-NYG-PIT": "https://www.profootballarchives.com/1940nflpit.html",
+    "1940-09-29-brooklyn-PIT": "https://www.profootballarchives.com/1940nflpit.html",
+    "1940-10-06-WAS-PIT": "https://www.profootballarchives.com/1940nflpit.html",
+    "1940-11-10-PHI-PIT": "https://www.profootballarchives.com/1940nflpit.html",
+    "1940-10-04-PHI-brooklyn": "https://www.profootballarchives.com/1940nflbkn.html",
+    "1940-10-13-PIT-brooklyn": "https://www.profootballarchives.com/1940nflbkn.html",
+    "1940-11-03-NYG-brooklyn": "https://www.profootballarchives.com/1940nflbkn.html",
+    "1940-11-10-WAS-brooklyn": "https://www.profootballarchives.com/1940nflbkn.html",
+    "1940-11-17-LAR-brooklyn": "https://www.profootballarchives.com/1940nflbkn.html",
+    "1940-11-24-ARI-brooklyn": "https://www.profootballarchives.com/1940nflbkn.html",
+    "1940-09-28-NYG-PHI": "https://www.profootballarchives.com/1940nflphi.html",
+    "1940-10-20-WAS-PHI": "https://www.profootballarchives.com/1940nflphi.html",
+    "1940-10-26-brooklyn-PHI": "https://www.profootballarchives.com/1940nflphi.html",
+    "1940-11-17-DET-PHI": "https://www.profootballarchives.com/1940nflphi.html",
+    "1940-11-28-PIT-PHI": "https://www.profootballarchives.com/1940nflphi.html",
+    "1940-10-13-PHI-NYG": "https://www.profootballarchives.com/1940nflnyg.html",
+    "1940-10-20-PIT-NYG": "https://www.profootballarchives.com/1940nflnyg.html",
+    "1940-10-27-CHI-NYG": "https://www.profootballarchives.com/1940nflnyg.html",
+    "1940-11-10-LAR-NYG": "https://www.profootballarchives.com/1940nflnyg.html",
+    "1940-11-17-GB-NYG": "https://www.profootballarchives.com/1940nflnyg.html",
+    "1940-11-24-WAS-NYG": "https://www.profootballarchives.com/1940nflnyg.html",
+    "1940-12-01-brooklyn-NYG": "https://www.profootballarchives.com/1940nflnyg.html",
+    "1940-09-15-DET-ARI": "https://www.profootballarchives.com/1940nfldet.html",
+    "1941-12-14-GB-CHI": "https://static.clubs.nfl.com/image/upload/packers/bkyqxjwniji7xsyoyhuf.pdf#page=464",
+    "1941-12-21-NYG-CHI": "https://static.www.nfl.com/league/apps/league-site/media-guides/2025/CHI.pdf#page=521",
+    "1952-11-27-CHI-texans": "https://www.profootballhof.com/football-history/thanksgiving-day-game-results",
+    "1957-12-08-CHI-ARI": "https://www.profootballarchives.com/nflboxscores1/1957nfl061.html",
+    "1959-12-06-PIT-CHI": "https://www.profootballarchives.com/nflboxscores1/1959nfl062.html",
+    "1960-11-20-DET-CHI": "https://www.profootballarchives.com/nflboxscores1/1960nfl049.html",
+    "1962-12-16-MIN-IND": "https://www.profootballarchives.com/nflboxscores1/1962nfl093.html",
+    "1969-10-05-IND-ATL": "https://www.profootballarchives.com/nflboxscores1/1969nfl017.html",
+    "1969-10-05-GB-MIN": "https://www.profootballarchives.com/nflboxscores1/1969nfl022.html"
   }
 }

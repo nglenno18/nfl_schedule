@@ -1,0 +1,88 @@
+// These event descriptions refer to the historical model; branches are not
+// franchise continuity or transfers of wins, records, or championships.
+import {teamMark} from "./era.js";
+const node=(tag,text="",cls="")=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
+const factbook="https://static.www.nfl.com/image/upload/league/apps/league-site/media-guides/2022/2022_NFL_Record_and_Fact_Book.pdf";
+const types={
+  combined:["Temporary combination","Teams fielded a shared club during wartime; their independent identities and records remain distinct."],
+  operations:["Operations transfer","Baltimore began a separate franchise; Cleveland retained its identity and historical records."],
+  "possible-continuity":["Disputed continuity","Sources disagree about whether the clubs were the same franchise."],
+  purchase:["Franchise purchase","A documented purchase links distinct historical clubs; the records remain separate."],
+  transfer:["Transfer","A documented transfer connects separately recorded clubs."],
+  assets:["Asset transfer","Assets were transferred; this is not the same as franchise continuity."],
+  "successive-owner":["Shared owner","The same owner held these franchises successively; the clubs remain distinct."]
+};
+export function absenceReason(id,year,rows,links){
+  const first=rows[0].start,last=rows.at(-1).end-1;
+  if(year<first)return {title:"Not yet in the league",text:"Joined the league in "+first+".",sources:rows[0].sources};
+  const combined=links.find(l=>l.type==="combined"&&l.from===id&&l.year===year);
+  if(combined)return {title:"Temporary wartime combination",text:"The franchise did not field an independent team in "+year+". Its games belong to the combined club.",sources:combined.sources,related:combined.to};
+  if(id==="canton"&&year===1924)return {title:"Franchise held inactive",text:"Canton's franchise was purchased by the Cleveland club's owner and kept inactive for 1924. Canton returned as a separate club in 1925.",urls:["https://www.profootballhof.com/news/from-the-vault-canton-bulldogs"],related:"cle23"};
+  if(id==="frankford"&&year>1931)return {title:"Franchise folded",text:"Frankford ceased league operations during the 1931 season. The archive does not establish a more specific cause.",urls:["https://www.profootballhof.com/news/1876"]};
+  if(id==="LAR"&&year===1943)return {title:"Wartime suspension",text:"The Cleveland Rams suspended operations for the 1943 season during World War II and returned in 1944.",urls:[factbook]};
+  if(id==="CLE"&&year>=1996&&year<=1998)return {title:"1996–98 league hiatus",text:"Cleveland retained the Browns identity and records while football operations moved to Baltimore. The Browns returned in 1999.",sources:["cle"],related:"BAL"};
+  if(year>last)return {title:"No longer listed as an active league team",text:"Last documented independent league season: "+last+". The reason for its departure is not established here.",sources:rows.at(-1).sources};
+  return {title:"Inactive · reason not established",text:"No independent league season is recorded for "+year+". The archive does not establish why."};
+}
+export function sourceLinks(root,event,sources){
+  for(const key of event.sources??[]){
+    const s=sources[key]; if(!s)continue;
+    root.append(Object.assign(node("a",s.credit,"franchise-source"),{href:s.url,target:"_blank",rel:"noopener noreferrer"}));
+  }
+  for(const url of event.urls??[])root.append(Object.assign(node("a",url===factbook?"NFL Record and Fact Book":"Historical source","franchise-source"),{href:url,target:"_blank",rel:"noopener noreferrer"}));
+}
+export function franchiseHighlights(root,{id,rows,year,links,sources,league,name,navigate,track}){
+  const card=node("article","","franchise-event-card");
+  card.hidden=true;
+  card.setAttribute("aria-live","polite");
+  let active;
+  const button=(label,fn)=>Object.assign(node("button",label,"pchip"),{type:"button",onclick:fn});
+  function show(b,event){
+    if(active===b&&!card.hidden){card.hidden=true;b.setAttribute("aria-expanded","false");return;}
+    active?.setAttribute("aria-expanded","false");
+    active=b;b.setAttribute("aria-expanded","true");card.hidden=false;
+    card.replaceChildren(node("small",String(event.year),"muted"),node("strong",event.title),node("p",event.text));
+    card.prepend(teamMark(id,event.period?[event.period.market,event.period.nickname].filter(Boolean).join(" "):name(id,event.year),league));
+    for(const related of event.related??[]){
+      const branch=node("div","","franchise-branch");
+      branch.append(teamMark(related,name(related,event.year),league),button("Explore "+name(related,event.year),()=>navigate(related)));
+      card.append(branch);
+    }
+    sourceLinks(card,event,sources);
+  }
+  if(track){
+    const buttons=[...track.querySelectorAll("button")];
+    for(const [i,b] of buttons.entries()){
+      const p=b.period,prev=buttons[i-1]?.period;
+      const title=[p.market,p.nickname].filter(Boolean).join(" ");
+      const text=!prev?"First documented identity in this timeline.":prev.end<p.start?
+        "Returned to independent league play in "+p.start+" as "+title+". See the documented inactivity and relationship evidence.":
+        "The franchise changed its "+(prev.market!==p.market?"market or location":"name")+" to "+title+" in "+p.start+". Records remain with the same franchise.";
+      b.onclick=()=>show(b,{year:p.start,title,text,sources:p.sources,period:p});
+    }
+  }
+  const events=links.filter(l=>l.from===id||l.to===id).map(l=>{
+    const other=l.from===id?l.to:l.from;
+    const [title,text]=types[l.type]??["Related franchise","Documented relationship between separately recorded clubs."];
+    return {year:l.year,title,text:l.reason??text,related:[other],sources:l.sources};
+  });
+  if(id==="GB")events.push({year:1921,title:"Joined the APFA",text:"Green Bay entered the league in 1921, after its inaugural season in 1920.",sources:["hall"]},
+    {year:1929,title:"Three consecutive titles",text:"Green Bay won league championships by standings in 1929, 1930 and 1931.",urls:["https://www.packers.com/history/championship-seasons"]},
+    {year:1967,title:"Three consecutive titles again",text:"The Packers won the 1965, 1966 and 1967 NFL championships.",urls:["https://www.packers.com/history/championship-seasons"]});
+  if(id==="canton")events.push({year:1924,title:"Inactive after purchase",text:"The Cleveland owner acquired Canton and kept the franchise inactive for the 1924 season. The clubs retain separate records.",related:["cle23"],urls:["https://www.profootballhof.com/news/from-the-vault-canton-bulldogs"]});
+  if(id==="LAR")events.push({year:1943,title:"Wartime suspension",text:"Cleveland suspended operations for one season and returned in 1944.",urls:[factbook]});
+  if(id==="CLE")events.push({year:1999,title:"Returned to the NFL",text:"The Browns resumed league play after the 1996–98 hiatus.",sources:["cle","hall"]});
+  if(events.length){
+    const line=node("div","","franchise-highlights");
+    for(const e of events.sort((a,b)=>a.year-b.year)){
+      const b=button("",()=>show(b,e));
+      b.className="franchise-dot";
+      b.append(node("span","","milestone-dot"),node("b",String(e.year)),node("span",e.title));
+      b.setAttribute("aria-expanded","false");
+      if(e.year===year)b.setAttribute("aria-current","date");
+      line.append(b);
+    }
+    root.append(node("strong","Franchise highlights"),line);
+  }
+  if(track||events.length)root.append(card);
+}

@@ -12,11 +12,16 @@ export function supplement(sites,venueFacts){
   for(const site of Object.values(sites))Object.assign(site,venueFacts[site.id]??{});
   for(const [name,[x,y,title]] of Object.entries(additional)){
     const site=sites[name]??={id:title};
+    site.city??=["Hagemeister Park","Bellevue Park","Original City Stadium"].includes(name)?"Green Bay, WI":"Milwaukee, WI";
     site.point=[x,y];
     site.source="https://en.wikipedia.org/wiki/"+title;
   }
 }
 const photos={
+ "wrigley-field":["1/1b/Wrigley_Field,_Chicago.jpg","Curt Teich · circa 1950 postcard · public domain"],
+ "griffith-stadium":["5/50/Griffith_Stadium_during_1925_World_Series.jpg","Library of Congress · 1925 · public domain"],
+ "original-city-stadium":["a/a8/City_Stadium.jpg","Chad Davis · modern site photograph","2.0"],
+
  "lambeau-field":["7/78/LambeaufieldGreenbay.jpg","Schreibkraft · 2003","3.0"],
  "soldier-field":["5/5c/Soldier_Field_aerial.jpg","NASA"],
  "milwaukee-county-stadium":["3/39/06CountyStadium09-24-2000.jpg","Jwhouk · 2000"]
@@ -24,11 +29,6 @@ const photos={
 const el=(tag,cls,text="")=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const link=(text,href)=>Object.assign(el("a","",text),{href,target:"_blank",rel:"noopener noreferrer"});
 const action=(label,fn)=>Object.assign(el("button","pchip",label),{type:"button",onclick:fn});
-const svg=(type,attrs)=>{
-  const e=document.createElementNS("http://www.w3.org/2000/svg",type);
-  for(const [key,value] of Object.entries(attrs))e.setAttribute(key,value);
-  return e;
-};
 export const coordinates=(site,map,league)=>site?.point??map.stadiums[league.teamById.get(site?.map)?.stadium.name];
 
 const cached=new Map();
@@ -49,17 +49,22 @@ async function showPhoto(card,site,title){
   const box=el("div","venue-photo","Photo unavailable");
   card.append(box);
   const known=photos[site.id];
-  const result=known?["https://upload.wikimedia.org/wikipedia/commons/"+known[0],known[0].split("/").pop()]:
+  const result=known?["https://upload.wikimedia.org/wikipedia/commons/"+(["wrigley-field","original-city-stadium","griffith-stadium"].includes(site.id)?"thumb/"+known[0]+"/960px-"+known[0].split("/").pop():known[0]),known[0].split("/").pop()]:
     title?await photoFor(title):null;
-  if(!result)return;
+  if(!result||!card.isConnected)return;
   const img=new Image();
   img.alt=site.name+" · venue photograph";
   img.referrerPolicy="no-referrer";
+  img.loading="lazy";
+  img.className="pending-media";
   img.onload=()=>{
     const credit=link(known?known[1]:"Photo credits & license","https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(result[1]));
+    img.classList.remove("pending-media");
     box.replaceChildren(img,credit);
-    if(known?.[2])box.append(" · ",link("CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"));
+    if(known?.[2])box.append(" · ",link("CC BY-SA "+known[2],"https://creativecommons.org/licenses/by-sa/"+known[2]+"/"));
   };
+  img.onerror=()=>img.remove();
+  box.append(img);
   img.src=result[0];
 }
 
@@ -82,109 +87,95 @@ export function venueCard(site,facts,league,games){
     site.capacity?site.capacity.toLocaleString("en-US")+" seats (reference capacity)":"Capacity unknown"
   ].join(" · ")));
   else body.append(el("small","","Opening year and capacity unverified"));
-  if(title)body.append(link("Venue source","https://en.wikipedia.org/wiki/"+title.replaceAll(" ","_")));
+  if(site.source||title)body.append(link("Venue source",site.source??"https://en.wikipedia.org/wiki/"+title.replaceAll(" ","_")));
+  const more=el("details","venue-more");
+  more.append(el("summary","","Venue facts"));
+  while(body.children.length>2)more.append(body.children[2]);
+  body.append(more);
   card.append(body);
-  showPhoto(card,site,title);
+  // Avoid starting remote image requests for discarded slider positions.
+  requestAnimationFrame(()=>{if(card.isConnected)showPhoto(card,site,title);});
   return card;
 }
 
-export function stadiumTrack(root,{rows,sites,year,map,league,facts,curated,pauseGame}){
-  const bar=el("div","venue-head");
-  bar.append(el("b","","Stadiums"));
-  root.append(bar);
-  if(!rows.length){
-    root.append(el("small","muted","No documented home venues in this archive."));
-    return;
-  }
+// Identities and milestones share the upper lane. The two lanes scroll together.
+export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus}){
+  const rail=el("div","history-rail");
+  const upper=el("div","history-events");
+  const track=el("div","venue-track");
+  for(const title of root.querySelectorAll(":scope > strong"))title.remove();
+  for(const line of root.querySelectorAll(".era-track,.franchise-highlights"))upper.append(line);
   const stops=rows.map(([a,b,name])=>{
     const site={...sites[name],name};
     return {a,b,site,point:coordinates(site,map,league)};
   });
-  const track=el("div","venue-track");
-  const panel=el("div","venue-path");
-  panel.hidden=true;
-  const toggle=action("Show on map",()=>panel.hidden?open(0,true):close());
-  toggle.setAttribute("aria-expanded","false");
-  bar.append(toggle);
-  root.append(track,el("small","muted",curated?"Home venues · dates may overlap":"Recorded home games only · includes alternate sites. Gaps reflect missing records."),panel);
+  const caption=el("small","muted",curated?"Home venues · dates may overlap":"Recorded home games only · gaps possible");
+  if(!rows.length)caption.textContent="No documented home venues in this archive.";
+  if(upper.children.length)rail.append(upper);
+  rail.append(track);
+  root.prepend(rail,caption);
+  let index=-1,timer;
+  const tour=action("Stadium tour",()=>{
+    if(timer){pause();return;}
+    if(index<0||index===stops.length-1)open(0);
+    tour.textContent="Pause";
+    timer=setInterval(()=>open(index+1,true),2400);
+  });
+  tour.className="venue-tour";
+  if(stops.length>1)caption.after(tour);
+  function pause(){
+    clearInterval(timer);
+    timer=null;
+    tour.textContent="Stadium tour";
+  }
   const items=stops.map(({a,b,site},i)=>{
-    const item=action("",()=>open(i,false));
+    const item=action("",()=>open(i));
     item.append(el("b","",a===b?a:a+"–"+b),el("span","",site.name));
     if(a<=year&&year<=b)item.setAttribute("aria-current","date");
+    item.setAttribute("aria-pressed","false");
     track.append(item);
     return item;
   });
-  const current=items.find(item=>item.hasAttribute("aria-current"));
-  if(current)requestAnimationFrame(()=>{if(track.isConnected)track.scrollLeft=Math.max(0,current.offsetLeft-items[0].offsetLeft-15);});
-  const chart=svg("svg",{role:"img","aria-label":"Dated home stadium locations"});
-  const pts=stops.map(s=>s.point).filter(Boolean);
-  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
-  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
-  const width=pts.length?Math.max(40,(right-left)*1.45,(bottom-top)*2.5):960;
-  const scale=width/960;
-  chart.setAttribute("viewBox",pts.length?[(left+right-width)/2,(top+bottom-width*.625)/2,width,width*.625].join(" "):"0 0 960 600");
-  chart.append(svg("path",{d:map.land,fill:"#24496d"}),svg("path",{d:map.borders,fill:"none",stroke:"#83a1b9","stroke-width":scale}));
-  const layer=svg("g",{});
-  chart.append(layer);
-  const side=el("div","venue-side"),status=el("strong",""),card=el("div","");
-  status.setAttribute("aria-live","polite");
-  const controls=el("div","quick");
-  const back=action("‹",()=>open(index-1,false)),next=action("›",()=>open(index+1,false));
-  back.setAttribute("aria-label","Previous stadium");
-  next.setAttribute("aria-label","Next stadium");
-  const play=action("Play",()=>timer?pause():open(index===stops.length-1?0:index,true,true));
-  controls.append(back,play,next);
-  side.append(status,controls,card);
-  panel.append(chart,side);
-  let timer,index=0;
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-  function pause(){clearInterval(timer);timer=null;play.textContent=index===stops.length-1?"Replay":"Play";}
-  function close(){pause();panel.hidden=true;toggle.setAttribute("aria-expanded","false");toggle.textContent="Show on map";items.forEach(b=>b.classList.remove("active"));}
-  function open(i,auto,explicit=false){
-    pauseGame();
-    pause();
-    panel.hidden=false;
-    toggle.setAttribute("aria-expanded","true");
-    toggle.textContent="Hide map";
-    draw(i);
-    if(auto && (!reduce.matches||explicit) && !next.disabled){
-      play.textContent="Pause";
-      timer=setInterval(()=>draw(index+1),2400);
+  // Give events with the same start year a shared column, including ties.
+  const columns=new Map();
+  for(const [lane,entries] of [
+    [1,upper.querySelectorAll("li,.franchise-highlights button")],[2,items]
+  ]){
+    for(const item of entries){
+      const start=parseInt(item.querySelector("b").textContent,10);
+      if(!columns.has(start))columns.set(start,[[],[]]);
+      columns.get(start)[lane-1].push(item);
+      item.style.gridRow=lane;
     }
   }
-  function draw(i){
+  let column=1;
+  for(const y of [...columns.keys()].sort((a,b)=>a-b)){
+    const lanes=columns.get(y);
+    for(const lane of lanes)lane.forEach((item,n)=>item.style.gridColumn=column+n);
+    column+=Math.max(...lanes.map(lane=>lane.length));
+  }
+  function center(item){
+    if(!item||!rail.isConnected)return;
+    rail.scrollLeft+=item.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-item.offsetWidth)/2;
+  }
+  requestAnimationFrame(()=>{if(index<0)center(rail.querySelector("[aria-current]"));});
+  function close(){
+    pause();
+    deselect();
+  }
+  function deselect(){
+    items[index]?.classList.remove("active");
+    items[index]?.setAttribute("aria-pressed","false");
+    index=-1;
+  }
+  function open(i,playing=false){
+    if(!playing||i===stops.length-1)pause();
+    deselect();
     index=i;
-    back.disabled=i===0;
-    next.disabled=i===stops.length-1;
-    if(next.disabled)pause();
-    items.forEach((item,j)=>item.classList.toggle("active",i===j));
-    track.scrollLeft+=items[i].getBoundingClientRect().left-track.getBoundingClientRect().left-track.clientWidth/2+items[i].offsetWidth/2;
-    const {a,site,point}=stops[i];
-    status.textContent=a+" · "+(i+1)+" / "+stops.length+(point?"":" · Location unknown");
-    card.replaceChildren(venueCard(site,facts,league));
-    layer.replaceChildren();
-    for(let j=0;j<=i;j++){
-      const p=stops[j].point,q=stops[j-1]?.point;
-      if(!p)continue;
-      if(q && (curated||stops[j].a<=stops[j-1].b+1) && (p[0]!==q[0]||p[1]!==q[1])){
-        const path=svg("path",{d:"M"+q.join(" ")+" L"+p.join(" "),fill:"none",stroke:"#ffcb57","stroke-width":5*scale,"stroke-dasharray":2*scale+" "+11*scale,"stroke-linecap":"round"});
-        if(i===j&&!reduce.matches){
-          const reveal=svg("animate",{attributeName:"d",from:"M"+q.join(" ")+" L"+q.join(" "),to:path.getAttribute("d"),dur:"0.85s",begin:"indefinite",fill:"freeze"});
-          path.append(reveal);
-          layer.append(path);
-          reveal.beginElement?.();
-        }else layer.append(path);
-      }
-      layer.append(svg("circle",{cx:p[0],cy:p[1],r:(j===i?13:7)*scale,fill:j===i?"#ffc34b":"#fff",stroke:"#10294b","stroke-width":3*scale}));
-    }
-    if(point){
-      const label=svg("text",{x:point[0],y:point[1]-24*scale,fill:"white","text-anchor":"middle","font-size":36*scale,"font-weight":700});
-      label.textContent=a;
-      label.setAttribute("paint-order","stroke");
-      label.setAttribute("stroke","#0b2440");
-      label.setAttribute("stroke-width",6*scale);
-      layer.append(label);
-    }
+    items[i].classList.add("active");
+    items[i].setAttribute("aria-pressed","true");
+    center(items[i]);
+    focus(stops,i,open,curated);
   }
   return close;
 }

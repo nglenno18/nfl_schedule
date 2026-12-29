@@ -67,3 +67,9 @@ Before integration, compare existing links, saved data and current/future schedu
 ## Approval status
 
 Phases 1–3 were authorized and merged in PRs #109, #111 and #112. The owner authorized the Phase 4 ownership implementation and review plan; merge and deployment require separate approval. Phases 5–6 and global navigation redesign (PR #115 backlog) remain deferred.
+
+## Owner refinement round 2 — feedback 81–86
+
+Approved local implementation after #121, base cd69940. Ordinary public schedules from 1920 retain contextual franchise identity, sourced inactive notices, related franchise links, qualification evidence and chronology; these contextual archive cards are not the owner-only History dashboard, ownership network or Time Machine. The latter remain account-gated. Branch exploration changes selected franchise temporarily without assigning wins, titles or records across separately modeled identities. Back restores the original year and filters. Inactivity is explained only where evidence supports it; unknown causes remain explicitly unknown.
+
+The existing calendar is primary; a selected game detail is synchronized with the map/season stepping, playoff bracket and accessible collapsed list. The pre-1967 title presentation distinguishes qualifying division/conference records from actual postseason games. Early qualifying ties do not become fictional games. Additional dated venue annotations and attributed media follow the evidence limits in stadium-history.md. Phases 5–6, global navigation, remaining historical site/media research, physical phone and real sign-in review remain deferred or open. Publication, merge and deployment require explicit approval.

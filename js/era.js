@@ -19,6 +19,7 @@ export function sharedSeasons(periods,a,b) {
 
 // Public-domain Wikimedia Commons files. See docs/stadium-history.md.
 const marks={
+  "Card-Pitt":"8/88/Card-Pitt_logo.gif",
   "Canton Bulldogs":"3/37/Bulldogs.png",
   "Chicago Cardinals":"4/4d/Chicago_Cardinals_logo.png",
   "Dayton Triangles":"6/65/Dayton_Triangles_(AFPA)_logo.png",
@@ -28,7 +29,7 @@ const marks={
   "Houston Oilers":"b/b0/Houston_oilers_wordmark_1980-1996.gif"
 };
 
-export function teamMark(id,name,league){
+export function teamMark(id,name,league,{year,periodOnly=false}={}){
   const badge=document.createElement("span");
   badge.className="era-mark";
   badge.setAttribute("aria-hidden","true");
@@ -41,15 +42,20 @@ export function teamMark(id,name,league){
     badge.title="Staleys · illustrated monogram";
   }
   const akron=name==="Akron Pros";
-  const archive=marks[name];
-  if(archive || akron || (team && team.location+" "+team.name===name)){
+  const archive=periodOnly && name==="Houston Oilers" && year<1980?null:marks[name];
+  if(archive || akron || (team&&!periodOnly&&!name.endsWith(" Staleys"))){
     const image=new Image();
+    image.loading="lazy";
+    image.className="pending-media";
     image.alt="";
     image.referrerPolicy="no-referrer";
     image.onload=()=>{
+      image.classList.remove("pending-media");
       badge.replaceChildren(image);
-      badge.title=archive?"Historical team mark · Wikimedia Commons":akron?"Akron Pros · illustrated badge":"Current franchise logo";
+      badge.title=archive?"Historical team mark · Wikimedia Commons":akron?"Akron Pros · illustrated badge":"Current franchise logo (not a verified period mark)";
     };
+    image.onerror=()=>image.remove();
+    badge.append(image);
     image.src=archive?"https://upload.wikimedia.org/wikipedia/commons/"+archive:akron?new URL("../akron-pros.svg",import.meta.url):
       "https://a.espncdn.com/i/teamlogos/nfl/500/"+id.toLowerCase()+".png";
   }
@@ -66,7 +72,11 @@ export function lineage(rows,year,league){
     const label=document.createElement("b");
     label.textContent=p.start+(p.end>p.start+1?"–"+(p.end-1):"");
     if(year>=p.start && year<p.end)item.setAttribute("aria-current","date");
-    item.append(teamMark(p.id,name,league),label,name);
+    const dot=document.createElement("button");
+    dot.type="button";dot.className="franchise-dot";dot.period=p;
+    dot.setAttribute("aria-expanded","false");
+    dot.append(teamMark(p.id,name,league),label,name);
+    item.append(dot);
     if(p.dispute)item.append(" (also recorded as "+p.dispute.alternative+(p.disputeUntil?" through "+p.disputeUntil:"")+")");
     list.append(item);
   }
@@ -79,19 +89,21 @@ export function connectRounds(details,bracket){
   const columns=Array.from(bracket.querySelectorAll("section"));
   const links=[];
   for(let i=columns.length-2;i>=0;i--){
-    const next=columns[i+1];
-    for(const target of next.querySelectorAll(".era-match,.era-mark")){
-      if(!target.matches(".era-match") && !next.matches(".era-trophy"))continue;
-      for(const match of columns[i].querySelectorAll(".era-match")){
-        if(!match.dataset.winner || !target.dataset.teams?.split(",").includes(match.dataset.winner))continue;
-        columns[i].append(match);
-        const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-        svg.setAttribute("aria-hidden","true");
-        const path=document.createElementNS(svg.namespaceURI,"path");
-        svg.append(path);
-        columns[i].append(svg);
-        links.push({match,target,svg,path});
-      }
+    const col=columns[i];
+    const targets=columns.slice(i+1).flatMap(next=>Array.from(next.querySelectorAll(".era-match,.era-trophy .era-mark")));
+    const matches=Array.from(col.querySelectorAll(".era-match,.era-qualifier"));
+    matches.sort((a,b)=>targets.findIndex(t=>t.dataset.teams?.split(",").includes(a.dataset.winner))-targets.findIndex(t=>t.dataset.teams?.split(",").includes(b.dataset.winner)));
+    for(const match of matches){
+      col.append(match);
+      if(!match.dataset.winner)continue;
+      const target=targets.find(t=>t.dataset.teams?.split(",").includes(match.dataset.winner));
+      if(!target)continue;
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("aria-hidden","true");
+      const path=document.createElementNS(svg.namespaceURI,"path");
+      svg.append(path);
+      col.append(svg);
+      links.push({match,target,svg,path});
     }
   }
   function draw(){
@@ -101,7 +113,8 @@ export function connectRounds(details,bracket){
       const b=target.offsetTop+target.offsetHeight/2;
       const width=target.offsetParent.offsetLeft-match.offsetParent.offsetLeft-match.offsetWidth;
       svg.style.width=width+"px";
-      path.setAttribute("d","M0 "+a+"H"+width/2+"V"+b+"H"+width);
+      const bend=width>70?width-12:width/2; // direct qualifiers bypass skipped-round cards
+      path.setAttribute("d","M0 "+a+"H"+bend+"V"+b+"H"+width);
     }
   }
   const observer=new ResizeObserver(draw);
