@@ -18,11 +18,15 @@ with sync_playwright() as pw:
         q("#past .archive-refine summary").wait_for()
         assert q("#past .timeline button.cell").count()==232
         assert q(".season-map svg").is_visible()
-        assert "0 of 116" in q(".season-map").inner_text()
+        assert "98 of 116 games mapped" in q(".season-map").inner_text()
         expand_team_filters(page)
         q("#past-team").select_option("CHI")
+        q('.cell[data-game="1926-10-10-NYG-CHI"]').first.click()
+        assert "Cubs Park" in q(".season-stop").inner_text()
+        assert q(".active-site").count()==1
+        q('.cell[data-game="1926-10-17-CHI-ARI"]').first.click()
         assert "Venue unknown" in q(".season-stop").inner_text()
-        assert not q(".season-leg").count()
+        assert not q(".active-site,.season-leg").count()
         q("#past button.cell").first.click()
         assert q(".past-game[open]").count()==1
         q("#season").select_option("1921")
