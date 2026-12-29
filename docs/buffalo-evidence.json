@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-29",
+  "scope": "Research only. Facts and links. No overrides.",
+  "venueHolds": {
+    "1923-11-04-buffalo-cle23": {
+      "selected": null,
+      "confidence": "low",
+      "issues": [
+        "Conflicting game locations"
+      ],
+      "candidates": [
+        {
+          "name": "Buffalo Baseball Park",
+          "source": "https://www.profootballarchives.com/1923nflbuf.html"
+        },
+        {
+          "name": "Dunn Field",
+          "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130043/1923.pdf#page=4"
+        }
+      ]
+    },
+    "1923-11-25-toledo-buffalo": {
+      "selected": null,
+      "confidence": "low",
+      "issues": [
+        "Conflicting game locations"
+      ],
+      "candidates": [
+        {
+          "name": "Canisius Villa",
+          "source": "https://www.profootballarchives.com/1923nflbuf.html"
+        },
+        {
+          "name": "Buffalo Baseball Park",
+          "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130043/1923.pdf#page=5"
+        }
+      ]
+    }
+  },
+  "pointHold": {
+    "siteId": "canisius-field",
+    "coordinates": null,
+    "confidence": "low",
+    "games": [
+      "1920-10-31-roch-buffalo",
+      "1920-11-14-columbus-buffalo",
+      "1920-11-21-canton-buffalo",
+      "1921-10-02-hammond-buffalo",
+      "1921-10-09-columbus-buffalo",
+      "1921-10-16-ny21-buffalo",
+      "1921-10-23-roch-buffalo",
+      "1921-10-30-det21-buffalo",
+      "1921-11-06-cle20-buffalo",
+      "1921-11-13-akron-buffalo",
+      "1921-11-20-canton-buffalo",
+      "1921-11-27-dayton-buffalo",
+      "1921-12-03-akron-buffalo"
+    ],
+    "note": "The 1925 stands do not establish the 1920–21 playing surface. Do not import the VenueStats pin or backdate the enlarged capacity.",
+    "sources": [
+      "https://www.venuestats.com/canisius-field/",
+      "https://profootballarchives.com/1920apfabuf.html",
+      "https://web.bc.edu/jsdc/jsl/wlet_19260201.pdf#page=128"
+    ]
+  },
+  "facilities": {
+    "orchard-park-1973": {
+      "opened": "1973",
+      "renovations": [
+        2014
+      ],
+      "note": "Erie County estimates roughly 80,000 seats at opening. Renovations were unveiled in August 2014. The Jets game closed the 2025 regular season here.",
+      "capacity": [],
+      "approximateSeats": {
+        "year": 1973,
+        "seats": 80000
+      },
+      "confidence": "high",
+      "sources": [
+        "https://www3.erie.gov/environment/sites/www3.erie.gov.environment/files/2024-06/final-revised-technical-addendum-11.2023.pdf#page=5",
+        "https://www.buffalobills.com/news/stadium-renovations-unveiled-at-the-ralph-13544184",
+        "https://www.buffalobills.com/news/bills-35-jets-8-final-score-recap-highlights"
+      ]
+    },
+    "research-newhighmarkstadium": {
+      "capacity": [
+        {
+          "year": 2026,
+          "seats": 60108,
+          "configuration": "football"
+        }
+      ],
+      "note": "New York State acquired the new complex through Erie County Stadium Corporation following substantial completion in June 2026. The Bills lease it for 30 years. The Detroit game was its first regular-season game.",
+      "confidence": "high",
+      "sources": [
+        "https://esd.ny.gov/erie-county-stadium-corporation",
+        "https://www.buffalobills.com/news/how-to-watch-the-bills-ribbon-cutting-ceremony-at-highmark-stadium",
+        "https://www.statmuse.com/nfl/game/9-17-2026-buf-vs-det-19057"
+      ]
+    }
+  },
+  "facilityHold": {
+    "name": "Canisius Villa",
+    "renovations": [
+      1925
+    ],
+    "capacity": [
+      {
+        "year": 1925,
+        "seats": 10000,
+        "configuration": "football"
+      }
+    ],
+    "confidence": "medium",
+    "note": "Two full-length stands of 27 tiers each. Keep separate pending footprint verification.",
+    "sources": [
+      "https://web.bc.edu/jsdc/jsl/wlet_19260201.pdf#page=128"
+    ]
+  },
+  "absences": [
+    {
+      "id": "buffalo",
+      "start": 1928,
+      "end": 1929,
+      "title": "Inactive season and conditional return",
+      "text": "No Buffalo team played in 1928 after talks involving Duluth. A February 2, 1929 forfeiture led to a hearing. Creditors agreed to waive claims if Buffalo played in 1929, and management accepted a doubled guarantee. This was separate from the 1930 forfeiture.",
+      "related": null,
+      "confidence": "medium",
+      "sources": [
+        "franchise:buf",
+        "franchise:pfra",
+        "buf:hearing"
+      ]
+    }
+  ],
+  "sources": {
+    "buf:hearing": {
+      "credit": "PFRA, The Coffin Corner, 1982 Annual",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/04-An-121.pdf#page=10",
+      "locator": "1929, note 3",
+      "use": "Facts only",
+      "license": "No redistribution assumed",
+      "retrieved": "2026-12-29"
+    }
+  },
+  "games": [
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "BAL",
+      "home": "BUF",
+      "date": "2025-09-07",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1757303150/gamecenter/f61dee18-311e-11f0-b670-ae1250fadad1.pdf#page=4"
+      ],
+      "id": "2025-REG-BAL-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "MIA",
+      "home": "BUF",
+      "date": "2025-09-18",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1758282172/gamecenter/f665e5fd-311e-11f0-b670-ae1250fadad1.pdf#page=1"
+      ],
+      "id": "2025-REG-MIA-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "NO",
+      "home": "BUF",
+      "date": "2025-09-28",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1759145120/gamecenter/f6aa26a6-311e-11f0-b670-ae1250fadad1.pdf#page=1"
+      ],
+      "id": "2025-REG-NO-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "NE",
+      "home": "BUF",
+      "date": "2025-10-05",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1759721619/gamecenter/f6efba4d-311e-11f0-b670-ae1250fadad1.pdf#page=5"
+      ],
+      "id": "2025-REG-NE-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "KC",
+      "home": "BUF",
+      "date": "2025-11-02",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1762130016/gamecenter/f7b5118c-311e-11f0-b670-ae1250fadad1.pdf#page=4"
+      ],
+      "id": "2025-REG-KC-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "TB",
+      "home": "BUF",
+      "date": "2025-11-16",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1763379404/gamecenter/f7f5c331-311e-11f0-b670-ae1250fadad1.pdf#page=1"
+      ],
+      "id": "2025-REG-TB-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "CIN",
+      "home": "BUF",
+      "date": "2025-12-07",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1765182504/gamecenter/f89837cc-311e-11f0-b670-ae1250fadad1.pdf#page=1"
+      ],
+      "id": "2025-REG-CIN-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "PHI",
+      "home": "BUF",
+      "date": "2025-12-28",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1767008425/gamecenter/f93ac30f-311e-11f0-b670-ae1250fadad1.pdf#page=1"
+      ],
+      "id": "2025-REG-PHI-BUF"
+    },
+    {
+      "season": 2025,
+      "round": "REG",
+      "away": "NYJ",
+      "home": "BUF",
+      "date": "2026-01-04",
+      "siteId": "orchard-park-1973",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1767601575/gamecenter/f93ad484-311e-11f0-b670-ae1250fadad1.pdf#page=1",
+        "https://www.buffalobills.com/news/bills-35-jets-8-final-score-recap-highlights"
+      ],
+      "id": "2025-REG-NYJ-BUF"
+    },
+    {
+      "season": 2026,
+      "round": "REG",
+      "away": "DET",
+      "home": "BUF",
+      "date": "2026-09-17",
+      "siteId": "research-newhighmarkstadium",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://www.statmuse.com/nfl/game/9-17-2026-buf-vs-det-19057"
+      ],
+      "id": "2026-REG-DET-BUF"
+    }
+  ]
+}

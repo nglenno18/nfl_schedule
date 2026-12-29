@@ -442,3 +442,12 @@ Local verification for 110–112 passed 13 Chromium scripts and ten Node scripts
 1. Open the 1960 Packers as owner. Verify stadium icons, the 1923 ownership key and dated marks for 1959 and 1970. Offline marks fall back to a shield. Inspect a milestone and return to the selected game.
 2. Check that the archive skips the standalone History card and retains owner access to Time Machine.
 3. Compare City Stadium and the November 20 game in Milwaukee. Both closed rows measured about 47 px at 375 and 1280 px. The modern title size, padding, minimum summary height and arrow dimensions matched. Expand to check dated facts and any available credited image. External media and account responses were simulated.
+
+- [x] [Buffalo evidence review](docs/buffalo-checkpoint.md) — independently checked 10 regular-season venues, recorded building and franchise evidence and retained two disputes and 13 missing points. Research only.
+- [ ] For Buffalo, seek November 1923 postgame reports and a 1920–21 Villa field plan. Compare the ten IDs with the private proposal export before integration.
+
+- [x] [Philadelphia review](docs/philadelphia-checkpoint.md) — eight 2025 gamebooks, Broadmoor name and relocation, stadium improvements and Frankford evidence recorded. No venue or pin changes.
+- [ ] Seek a pre-1976 stadium plan at Broadmoor West and an October 8, 1950 Philadelphia or Los Angeles postgame account. Compare eight Philadelphia IDs to private proposals before import. The two batches leave 1,011 other assignments to check.
+
+- [x] [Why They Play research](docs/why-checkpoint.md) — documented regular and postseason eras for 1920–2026, checked season patterns and reconstructed modern matchup categories. Research only.
+- [ ] Continue Why They Play in this research thread. Prioritize annual opponent matrices before 2002, expansion and rank exceptions, postseason seeds and source-backed explanations for individual games. Preserve the distinction between a recorded meeting and a documented selection rule.
