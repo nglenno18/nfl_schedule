@@ -1,5 +1,5 @@
 import {paintTeam} from "./colors.js";
-import {facilityEvidence,periodPhoto,venueRecord} from "./venue-evidence.js";
+import {facilityEvidence,periodViews,venueRecord} from "./venue-evidence.js";
 
 // Extra coordinates use the same Albers projection as scripts/build-history-map.py.
 // Distinguish the original Green Bay building from the name used in 1957–64.
@@ -32,30 +32,45 @@ export const coordinates=(site,map,league)=>site?.point??map.stadiums[league.tea
 const commons="https://upload.wikimedia.org/wikipedia/commons/";
 const imageRecord=file=>"https://commons.wikimedia.org/wiki/File:"+file.split("/").pop();
 
-function enlarge(card,photo,img){
+function imageUrl({file,previewUrl,thumb}){
+  return previewUrl??commons+(thumb?"thumb/"+file+"/960px-"+file.split("/").pop():file);
+}
+
+function enlarge(card,photos,img){
   const dialog=el("dialog","venue-viewer");
-  dialog.setAttribute("aria-label",photo.caption);
-  const description=el("p","",photo.credit+" ");
-  if(photo.license)description.append(link(...photo.license),". ");
-  const source=link("Image record ↗︎",photo.sourcePage??imageRecord(photo.file));
-  description.append("Thumbnail cropped to fit. ",source);
+  const heading=el("b","");
+  heading.setAttribute("aria-live","polite");
+  const description=el("p","");
   const close=action("Close",()=>dialog.close());
-  dialog.append(close,el("b","",photo.caption),img.cloneNode(),description);
-  if(photo.alternate){
-    const next=action("Second view",()=>{
-      const file=source.href===imageRecord(photo.file)?photo.alternate:photo.file;
+  dialog.append(close,heading,img.cloneNode(),description);
+  const views=photos.flatMap(p=>p.alternate?[p,{...p,file:p.alternate}]:[p]);
+  let index=0;
+  function credit(photo){
+    dialog.setAttribute("aria-label",photo.caption);
+    heading.textContent=photo.caption;
+    description.replaceChildren(photo.credit+" ");
+    if(photo.license)description.append(link(...photo.license),". ");
+    description.append("Thumbnail cropped to fit. ",link("Image record ↗︎",photo.sourcePage??imageRecord(photo.file)));
+  }
+  credit(views[0]);
+  if(views.length>1){
+    const label=i=>views[i].kind==="program"?"Game program":views.length>2?"Next image":
+      views.some(v=>v.kind==="program")?"Stadium view":i?"Second view":"First view";
+    const next=action(label(1),()=>{
+      const target=(index+1)%views.length,photo=views[target];
       const view=new Image();
-      view.alt=img.alt;
+      view.alt=photo.alt;
       view.referrerPolicy="no-referrer";
       next.disabled=true;
       view.onload=()=>{
         dialog.querySelector("img").replaceWith(view);
-        source.href=imageRecord(file);
-        next.textContent=file===photo.file?"Second view":"First view";
+        credit(photo);
+        index=target;
+        next.textContent=label((index+1)%views.length);
         next.disabled=false;
       };
-      view.onerror=()=>next.replaceWith(link(next.textContent+" ↗︎",imageRecord(file)));
-      view.src=commons+file;
+      view.onerror=()=>next.replaceWith(link(next.textContent+" ↗︎",photo.sourcePage??imageRecord(photo.file)));
+      view.src=imageUrl(photo);
     });
     dialog.append(next);
   }
@@ -65,7 +80,8 @@ function enlarge(card,photo,img){
 }
 
 // Insert the figure and credit together only after the image loads.
-function showPhoto(card,body,foot,photo){
+function showPhoto(card,body,foot,photos){
+  const [photo]=photos;
   if(!card.isConnected||!photo)return;
   const img=new Image();
   img.alt=photo.alt;
@@ -73,7 +89,7 @@ function showPhoto(card,body,foot,photo){
   img.onload=()=>{
     if(!card.isConnected)return;
     const figure=el("figure","venue-photo");
-    const view=()=>enlarge(card,photo,img);
+    const view=()=>enlarge(card,photos,img);
     const button=action("",view);
     button.className="venue-enlarge";
     button.setAttribute("aria-label","Enlarge archived image · "+photo.caption);
@@ -84,8 +100,8 @@ function showPhoto(card,body,foot,photo){
     credit.className="venue-credit";
     foot.prepend(credit);
   };
-  const file=photo.file;
-  img.src=photo.previewUrl??commons+(photo.thumb?"thumb/"+file+"/960px-"+file.split("/").pop():file);
+  img.onerror=()=>showPhoto(card,body,foot,photos.slice(1));
+  img.src=imageUrl(photo);
 }
 
 function historyFacts(record,year,count,seats){
@@ -178,12 +194,12 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     period.append(stats);
   }
   render();
-  let started=false,photo=periodPhoto(site.id,year,a,b,gameId);
+  let started=false,photos=periodViews(site.id,year,a,b,gameId);
   async function load(){
     if(!card.isConnected||started)return;
     started=true;
-    showPhoto(card,period,foot,photo);
-    photo=null;
+    showPhoto(card,period,foot,photos);
+    photos=[];
     const register=await facilityEvidence();
     if(register&&card.isConnected)render(register);
     else started=false;

@@ -1038,5 +1038,2985 @@
       "checked": "2026-12-29",
       "method": "960px JPEG returned and visually confirmed. Full resolution unavailable on this check. Use only the verified preview."
     }
+  },
+  {
+    "id": "douglas-park",
+    "year": 1920,
+    "file": "d/d7/Douglas_Park_-_Historical_Society.jpg",
+    "caption": "Baseball · c. 1920",
+    "alt": "A baseball game at Rock Island’s Douglas Park, seen from behind home plate with the grandstand at left.",
+    "byline": "Rock Island Historical Society",
+    "credit": "Rock Island Historical Society, circa 1920 via Wikimedia Commons. US public domain per Commons. First publication date unknown.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Douglas_Park_-_Historical_Society.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Douglas_Park_-_Historical_Society.jpg",
+    "rights": "US public domain per Commons. First publication date unknown.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "789 × 474 pixels, file size: 33 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "exactSeason": true,
+    "periodNote": "The photo documents the baseball layout circa 1920. No APFA game is claimed.",
+    "confidence": "medium"
+  },
+  {
+    "id": "dunn-field",
+    "year": 1921,
+    "file": "f/f2/1921_Cleveland_Old_Timers_Day.jpg",
+    "caption": "Baseball · Jul 1921",
+    "alt": "A baseball team poses before the stands at Dunn Field (League Park) in Cleveland for Old Timers’ Day.",
+    "byline": "Photographer unknown",
+    "credit": "Unknown photographer, Old Timers’ Day, Cleveland, July 29, 1921 via Wikimedia Commons. US public domain per Commons. First publication date unconfirmed.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1921_Cleveland_Old_Timers_Day.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/1921_Cleveland_Old_Timers_Day.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/1921_Cleveland_Old_Timers_Day.jpg/960px-1921_Cleveland_Old_Timers_Day.jpg",
+    "rights": "US public domain per Commons. First publication date unconfirmed.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "4,000 × 1,318 pixels, file size: 1.03 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "exactSeason": true,
+    "confidence": "medium"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1922,
+    "file": "3/35/Cubs_Park_Rendering_1922.jpg",
+    "caption": "Cubs Park proposal · c. 1922",
+    "alt": "Illustration of the proposed Cubs Park expansion in Chicago, with baseball stands surrounding the diamond.",
+    "byline": "Chicago Daily News",
+    "credit": "Chicago Daily News rendering, c. 1922, printed in the Chicago Tribune on February 4, 1923, p. 22 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cubs_Park_Rendering_1922.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cubs_Park_Rendering_1922.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Cubs_Park_Rendering_1922.jpg/960px-Cubs_Park_Rendering_1922.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "1,422 × 714 pixels, file size: 368 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "periodNote": "Proposed expansion drawing. The source dates the design to 1922 and reports publication in 1923.",
+    "exactSeason": true,
+    "kind": "illustration",
+    "confidence": "medium"
+  },
+  {
+    "id": "comiskey-park",
+    "year": 1923,
+    "file": "6/67/Cardinals_Defeat_Dayton_Team%2C_October_28%2C_1923.jpg",
+    "caption": "Cardinals–Dayton · 10/28/1923",
+    "alt": "Paddy Driscoll of the Cardinals is tackled by Dayton at Comiskey Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 29, 1923, p. 38 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cardinals_Defeat_Dayton_Team,_October_28,_1923.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Cardinals_Defeat_Dayton_Team%2C_October_28%2C_1923.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cardinals_Defeat_Dayton_Team%2C_October_28%2C_1923.jpg/960px-Cardinals_Defeat_Dayton_Team%2C_October_28%2C_1923.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,051 × 1,924 pixels, file size: 1.11 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1923-10-28-dayton-ARI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-cardinals-defeat-dayton/134508417/",
+    "confidence": "high"
+  },
+  {
+    "id": "comiskey-park",
+    "year": 1923,
+    "file": "8/81/Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg",
+    "caption": "Racine touchdown · 11/25/1923",
+    "alt": "Shorty Barr leaves his feet to score for Racine against the Cardinals at Comiskey Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, November 26, 1923, p. 32 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Touchdown_that_won_game_for_Racine_Legion,_Nov._25,_1923.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg/960px-Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg/960px-Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1923-11-25-racine-ARI",
+    "additionalSource": "https://www.newspapers.com/image/354983950/?clipping_id=133963619",
+    "confidence": "high"
+  },
+  {
+    "id": "normal-park",
+    "year": 1923,
+    "file": "f/f3/Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg",
+    "caption": "Cardinals–Buffalo · 9/30/1923",
+    "alt": "Paddy Driscoll carries the ball against Buffalo with spectators alongside the field at Normal Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 1, 1923, p. 38 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_defeat_Buffalo_All-Americans,_September_30,_1923.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg/960px-Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg/960px-Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1923-09-30-buffalo-ARI",
+    "additionalSource": "https://www.newspapers.com/image/355025867/?clipping_id=53563559",
+    "confidence": "high"
+  },
+  {
+    "id": "normal-park",
+    "year": 1923,
+    "file": "e/e2/Cardinals_Have_Easy_Time_Defeating_Rochester.jpg",
+    "caption": "Cardinals–Rochester · 10/7/1923",
+    "alt": "Cardinals runner Paddy Driscoll approaches the end zone against Rochester at Normal Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 8, 1923, p. 36 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cardinals_Have_Easy_Time_Defeating_Rochester.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Cardinals_Have_Easy_Time_Defeating_Rochester.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cardinals_Have_Easy_Time_Defeating_Rochester.jpg/960px-Cardinals_Have_Easy_Time_Defeating_Rochester.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,316 × 1,964 pixels, file size: 878 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1923-10-07-roch-ARI",
+    "additionalSource": "https://www.newspapers.com/image/355028674/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1923,
+    "file": "0/00/Canton_Bulldogs_Defeat_Chicago_Bears%2C_October_21%2C_1923.jpg",
+    "caption": "Bears–Bulldogs · 10/21/1923",
+    "alt": "Dutch Sternaman attempts a place kick for the Bears against Canton at Cubs Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 22, 1923, p. 40 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Canton_Bulldogs_Defeat_Chicago_Bears,_October_21,_1923.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Canton_Bulldogs_Defeat_Chicago_Bears%2C_October_21%2C_1923.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Canton_Bulldogs_Defeat_Chicago_Bears%2C_October_21%2C_1923.jpg/960px-Canton_Bulldogs_Defeat_Chicago_Bears%2C_October_21%2C_1923.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,108 × 1,777 pixels, file size: 1.26 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1923-10-21-canton-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-canton-bulldogs-defeat-c/134117653/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1923,
+    "file": "1/1e/Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg",
+    "caption": "Bears–Rock Island · 11/18/1923",
+    "alt": "A Bears runner meets a Rock Island tackler in front of the Cubs Park stands.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, November 19, 1923, p. 32 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_Turn_Tables_on_Rock_Island,_November_18,_1923.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg/960px-Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg/960px-Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1923-11-18-rock-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-chicago-bears-turn-table/135748775/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1923,
+    "file": "0/02/One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg",
+    "caption": "Bears–Cardinals · 11/29/1923",
+    "alt": "The Cardinals stop the Bears near the goal line at Cubs Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, November 30, 1923, p. 25 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:One_Time_The_Cards_Pulled_The_Bears'_Claws,_Nov._29,_1923.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg/960px-One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg/960px-One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1923-11-29-ARI-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-one-time-the-cards-pulle/136214099/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-frankfordstadium",
+    "year": 1924,
+    "file": "e/ed/Frankford_Stadium.jpg",
+    "caption": "Aerial · 1920s",
+    "alt": "Aerial view of Frankford Stadium with the end-zone stands and football field visible.",
+    "byline": "Frankford Historical Society",
+    "credit": "Unknown photographer, Frankford Historical Society, 1920s via Wikimedia Commons. US public domain per Commons. First publication date unknown.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Frankford_Stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Frankford_Stadium.jpg",
+    "rights": "US public domain per Commons. First publication date unknown.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "300 × 202 pixels, file size: 48 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "endYear": 1929,
+    "periodNote": "Commons reports only the 1920s. The display interval starts with Frankford’s first NFL season, without identifying the capture year.",
+    "confidence": "medium"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1924,
+    "file": "9/9b/Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg",
+    "caption": "Bears–Cardinals · 10/19/1924",
+    "alt": "Chicago Cardinals runner Paddy Driscoll meets the Bears defense at Cubs Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 20, 1924, p. 36 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bears_Defeat_Cardinals,_Oct.19,_1924.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg/960px-Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg/960px-Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1924-10-19-ARI-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-bears-defeat-cardinals/159485614/",
+    "confidence": "high"
+  },
+  {
+    "id": "braves-field",
+    "year": 1925,
+    "file": "7/76/Providence_Steam_Roller_%28football_team%29_1925.jpg",
+    "caption": "Bears–Providence · Dec 9, 1925",
+    "alt": "Players pose in front of the crowd at the Bears–Providence game at Braves Field in Boston.",
+    "byline": "Rhode Island Historical Society",
+    "credit": "Unknown photographer, December 9, 1925, Rhode Island Historical Society via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Providence_Steam_Roller_(football_team)_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Providence_Steam_Roller_%28football_team%29_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Providence_Steam_Roller_%28football_team%29_1925.jpg/960px-Providence_Steam_Roller_%28football_team%29_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,048 × 1,133 pixels, file size: 371 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-12-09-CHI-providence",
+    "additionalSource": "https://navigator.rihs.org/rhode-island-a-bibliography-of-its-history/the-steam-roller-story/",
+    "confidence": "high"
+  },
+  {
+    "id": "comiskey-park",
+    "year": 1925,
+    "file": "d/da/Cardinals_23_Bisons_6%2C_Nov._15%2C_1925.jpg",
+    "caption": "Cardinals–Buffalo · 11/15/1925",
+    "alt": "A Cardinals runner gains ground against Buffalo at Comiskey Park.",
+    "byline": "Chicago Tribune",
+    "credit": "The Chicago Tribune, November 16, 1925, p. 25 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cardinals_23_Bisons_6,_Nov._15,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Cardinals_23_Bisons_6%2C_Nov._15%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Cardinals_23_Bisons_6%2C_Nov._15%2C_1925.jpg/960px-Cardinals_23_Bisons_6%2C_Nov._15%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,996 × 1,542 pixels, file size: 1.09 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-11-15-buffalo-ARI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-cardinals-23-bisons/190538712/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1925,
+    "file": "7/7e/Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants%2C_Oct._18%2C_1925.jpg",
+    "caption": "Thorpe tackles Hamer · 10/18/1925",
+    "alt": "A New York Daily News clipping identifies Jim Thorpe tackling Frankford’s Tex Hamer at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, October 19, 1925, p. 28 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants,_Oct._18,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants%2C_Oct._18%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants%2C_Oct._18%2C_1925.jpg/960px-Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants%2C_Oct._18%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,004 × 1,099 pixels, file size: 465 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-10-18-frankford-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-tex-hamer-of-frankford-tackle/189440494/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1925,
+    "file": "6/61/Lynn_Bomar_gaining_20_yards_vs._Rochester%2C_Nov._11%2C_1925.jpg",
+    "caption": "Giants–Rochester · 11/11/1925",
+    "alt": "Lynn Bomar of the Giants gains ground against Rochester at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, November 12, 1925, p. 48 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lynn_Bomar_gaining_20_yards_vs._Rochester,_Nov._11,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Lynn_Bomar_gaining_20_yards_vs._Rochester%2C_Nov._11%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Lynn_Bomar_gaining_20_yards_vs._Rochester%2C_Nov._11%2C_1925.jpg/960px-Lynn_Bomar_gaining_20_yards_vs._Rochester%2C_Nov._11%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,149 × 1,291 pixels, file size: 488 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-11-11-roch-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-lynn-bomar-gaining-20-yards-v/193332933/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1925,
+    "file": "9/9a/Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards%2C_Nov._22%2C_1925.jpg",
+    "caption": "Giants–Cowboys · 11/22/1925",
+    "alt": "New York’s Hinkey Haines breaks away from Kansas City at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, November 23, 1925, p. 32 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards,_Nov._22,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards%2C_Nov._22%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards%2C_Nov._22%2C_1925.jpg/960px-Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards%2C_Nov._22%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,285 × 959 pixels, file size: 665 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-11-22-kc24-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-hinkey-haines-of-ny-giants-te/196125435/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1925,
+    "file": "3/31/Grid_Giants_Take_Another%2C_23_to_0%2C_Nov._29%2C_1925.jpg",
+    "caption": "Giants–Dayton · 11/29/1925",
+    "alt": "Heinie Benkert carries the ball for the Giants against Dayton at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, November 30, 1925, p. 30 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Grid_Giants_Take_Another,_23_to_0,_Nov._29,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Grid_Giants_Take_Another%2C_23_to_0%2C_Nov._29%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Grid_Giants_Take_Another%2C_23_to_0%2C_Nov._29%2C_1925.jpg/960px-Grid_Giants_Take_Another%2C_23_to_0%2C_Nov._29%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,390 × 1,157 pixels, file size: 750 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-11-29-dayton-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news/132562211/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-depaulfield",
+    "year": 1925,
+    "file": "2/2e/Joe_Sternaman_getting_around_Hammond_players%2C_Oct._11%2C_1925.jpg",
+    "caption": "Bears–Hammond · 10/11/1925",
+    "alt": "Joe Sternaman eludes Hammond defenders during a 50-yard run at Chicago’s DePaul Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 12, 1925, p. 42 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Joe_Sternaman_getting_around_Hammond_players,_Oct._11,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Joe_Sternaman_getting_around_Hammond_players%2C_Oct._11%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joe_Sternaman_getting_around_Hammond_players%2C_Oct._11%2C_1925.jpg/960px-Joe_Sternaman_getting_around_Hammond_players%2C_Oct._11%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,178 × 1,748 pixels, file size: 1,014 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-10-11-hammond-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune/137332442/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-frankfordstadium",
+    "year": 1925,
+    "file": "7/7f/Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton%2C_Oct._10%2C_1925.jpg",
+    "caption": "Hamer kicks · 10/10/1925",
+    "alt": "Tex Hamer kicks for Frankford against Canton at Frankford Stadium.",
+    "byline": "The Philadelphia Inquirer",
+    "credit": "The Philadelphia Inquirer, October 11, 1925, p. 72 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton,_Oct._10,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton%2C_Oct._10%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton%2C_Oct._10%2C_1925.jpg/960px-Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton%2C_Oct._10%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,811 × 1,698 pixels, file size: 1.33 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-10-10-canton-frankford",
+    "additionalSource": "https://www.newspapers.com/article/the-philadelphia-inquirer-tex-hamer-of-f/187599952/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-frankfordstadium",
+    "year": 1925,
+    "file": "7/76/Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford%2C_Oct._17%2C_1925.jpg",
+    "caption": "Thorpe runs · 10/17/1925",
+    "alt": "Jim Thorpe of the Giants carries the ball against Frankford at Frankford Stadium.",
+    "byline": "The Philadelphia Inquirer",
+    "credit": "The Philadelphia Inquirer, October 18, 1925, p. 84 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford,_Oct._17,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford%2C_Oct._17%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford%2C_Oct._17%2C_1925.jpg/960px-Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford%2C_Oct._17%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,467 × 2,221 pixels, file size: 1.82 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-10-17-NYG-frankford",
+    "additionalSource": "https://www.newspapers.com/article/the-philadelphia-inquirer-jim-thorpe-of/188431497/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1925,
+    "file": "a/a8/Chicago_Bears_Take_Lessons_In_Forming_Interference%2C_Nov._1925.jpg",
+    "caption": "Bears practice · Nov 1925",
+    "alt": "Red Grange, George Trafton and Chicago teammates practice before the empty Cubs Park stands.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, November 24, 1925, p. 46 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_Take_Lessons_In_Forming_Interference,_Nov._1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Chicago_Bears_Take_Lessons_In_Forming_Interference%2C_Nov._1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chicago_Bears_Take_Lessons_In_Forming_Interference%2C_Nov._1925.jpg/960px-Chicago_Bears_Take_Lessons_In_Forming_Interference%2C_Nov._1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,009 × 1,814 pixels, file size: 1 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-chicago-bears-take-lesso/195989360/",
+    "periodNote": "Practice photograph at Cubs Park. No game depicted.",
+    "exactSeason": true,
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1925,
+    "file": "3/39/Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland%2C_Oct._18%2C_1925.jpg",
+    "caption": "Bears–Cleveland · 10/18/1925",
+    "alt": "Joe Sternaman carries the ball against Cleveland at Cubs Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 19, 1925, p. 40 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland,_Oct._18,_1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland%2C_Oct._18%2C_1925.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland%2C_Oct._18%2C_1925.jpg/960px-Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland%2C_Oct._18%2C_1925.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,120 × 1,789 pixels, file size: 1,011 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1925-10-18-cle23-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune/137392401/",
+    "confidence": "high"
+  },
+  {
+    "id": "soldier-field",
+    "year": 1926,
+    "file": "b/bf/Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg",
+    "caption": "Army–Navy · Nov 1926",
+    "alt": "Army and Navy formations on the field below Soldier Field’s colonnade before the 1926 college football game.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, November 28, 1926, p. 3 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27,_1926.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg/960px-Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,770 × 2,021 pixels, file size: 2.43 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "additionalSource": "https://www.newspapers.com/image/355211763/",
+    "periodNote": "College pregame drill on November 27, printed November 28.",
+    "exactSeason": true,
+    "confidence": "high"
+  },
+  {
+    "id": "soldier-field",
+    "year": 1926,
+    "file": "d/d0/Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_%28first_professional_game_at_stadium%29_November_11%2C_1926.jpg",
+    "caption": "Bears–Cardinals · 11/11/1926",
+    "alt": "Paddy Driscoll runs against the Cardinals as spectators watch from the stands at Soldier Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, Bears–Cardinals game of November 11, 1926 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_(first_professional_game_at_stadium)_November_11,_1926.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_%28first_professional_game_at_stadium%29_November_11%2C_1926.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_%28first_professional_game_at_stadium%29_November_11%2C_1926.jpg/960px-Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_%28first_professional_game_at_stadium%29_November_11%2C_1926.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "1,024 × 828 pixels, file size: 194 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1926-11-11-ARI-CHI",
+    "additionalSource": "https://www.chicagotribune.com/sports/bears/ct-cb-chicago-bears-soldier-field-timeline-20211001-5n7rs4s555dkpitlws5jzhtuy4-story.html",
+    "confidence": "high"
+  },
+  {
+    "id": "soldier-field",
+    "year": 1926,
+    "file": "5/5f/Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_%28December_19%2C_1926%29.jpg",
+    "caption": "Bears–Packers · 12/19/1926",
+    "alt": "Paddy Driscoll runs off tackle for the Bears against Green Bay on a snowy Soldier Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, December 20, 1926 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_(December_19,_1926).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_%28December_19%2C_1926%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_%28December_19%2C_1926%29.jpg/960px-Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_%28December_19%2C_1926%29.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "1,024 × 761 pixels, file size: 142 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1926-12-19-CHI-GB",
+    "additionalSource": "https://www.chicagotribune.com/sports/bears/ct-cb-chicago-bears-soldier-field-timeline-20211001-5n7rs4s555dkpitlws5jzhtuy4-story.html",
+    "confidence": "high"
+  },
+  {
+    "id": "research-cycledrome",
+    "year": 1927,
+    "gameId": "1927-10-23-dayton-providence",
+    "kind": "program",
+    "file": "a/a7/Providence_Steam_Roller_program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Providence_Steam_Roller_program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Providence_Steam_Roller_program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Oct 23, 1927",
+    "alt": "A punter in a striped uniform on the green Providence Steam Roller program.",
+    "byline": "Providence Steam Roller Club",
+    "credit": "Providence Steam Roller Club · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published before 1931.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived regular-season game. The Providence Journal attribution identifies the date and opponent. Do not treat the illustrated punter as a verified team logo.",
+    "confidence": "high"
+  },
+  {
+    "id": "soldier-field",
+    "year": 1927,
+    "file": "0/0a/Soldier_field_chicago_elgrafico_1927.jpg",
+    "caption": "El Gráfico · 1927 issue",
+    "alt": "A packed Soldier Field under its two colonnades in a football panorama printed in El Gráfico.",
+    "byline": "El Gráfico",
+    "credit": "Unknown photographer, El Gráfico, no. 407, 1927 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Soldier_field_chicago_elgrafico_1927.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Soldier_field_chicago_elgrafico_1927.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Soldier_field_chicago_elgrafico_1927.jpg/960px-Soldier_field_chicago_elgrafico_1927.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,415 × 852 pixels, file size: 243 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "periodNote": "1927 is the issue year. The game and capture date are unconfirmed.",
+    "exactSeason": true,
+    "confidence": "medium"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1927,
+    "file": "a/a2/Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16%2C_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg",
+    "caption": "Yankees–Bears · 10/16/1927",
+    "alt": "Red Grange runs for the New York Yankees through the Bears line at Wrigley Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 17, 1927, p. 25 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16,_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16%2C_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16%2C_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg/960px-Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16%2C_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,898 × 1,984 pixels, file size: 1.23 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1927-10-16-yankees-CHI",
+    "additionalSource": "https://www.newspapers.com/image/355128631",
+    "confidence": "high"
+  },
+  {
+    "id": "normal-park",
+    "year": 1928,
+    "file": "9/93/Joie_Sternaman_on_a_touchdown_run_vs._Cardinals%2C_Sept._23%2C_1928.jpg",
+    "caption": "Bears–Cardinals · 9/23/1928",
+    "alt": "Joe Sternaman scores for the Bears against the Cardinals at Normal Park.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, September 24, 1928, p. 25 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Joie_Sternaman_on_a_touchdown_run_vs._Cardinals,_Sept._23,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Joie_Sternaman_on_a_touchdown_run_vs._Cardinals%2C_Sept._23%2C_1928.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Joie_Sternaman_on_a_touchdown_run_vs._Cardinals%2C_Sept._23%2C_1928.jpg/960px-Joie_Sternaman_on_a_touchdown_run_vs._Cardinals%2C_Sept._23%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,313 × 1,902 pixels, file size: 699 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-09-23-CHI-ARI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-joie-sternaman-on-a-touc/157687735/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1928,
+    "file": "4/49/Verne_Lewellen_with_pass_caught%2C_Nov._18%2C_1928.jpg",
+    "caption": "Packers–Giants · 11/18/1928",
+    "alt": "Green Bay’s Verne Lewellen after a catch, pursued by Jack McBride of the Giants at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, November 19, 1928, p. 30 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Verne_Lewellen_with_pass_caught,_Nov._18,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Verne_Lewellen_with_pass_caught%2C_Nov._18%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "1,260 × 1,495 pixels, file size: 414 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-11-18-GB-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-verne-lewellen-with-pass-caug/162586357/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-cycledrome",
+    "year": 1928,
+    "file": "b/ba/Football_game_at_Providence_Cycledrome_1928.jpg",
+    "caption": "Cycledrome · Nov 1928",
+    "alt": "The Providence Steam Roller play on the football field inside the banked cycling track of the Providence Cycledrome.",
+    "byline": "The Providence Journal-USA TODAY NETWORK",
+    "credit": "The Providence Journal-USA TODAY NETWORK, photographer unknown, file date November 26, 1928 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Football_game_at_Providence_Cycledrome_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Football_game_at_Providence_Cycledrome_1928.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Football_game_at_Providence_Cycledrome_1928.jpg/960px-Football_game_at_Providence_Cycledrome_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Image visually checked at preview size.",
+      "original": "2,356 × 1,135 pixels, file size: 1.75 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Retain the newspaper’s requested credit, The Providence Journal-USA TODAY NETWORK. Review any separate marks and non-US reuse. No endorsement implied.",
+    "additionalSource": "https://www.providencejournal.com/story/sports/2024/12/24/in-the-leather-helmet-era-a-providence-team-got-to-the-top-of-the-nfl/77068011007/",
+    "periodNote": "November 26, 1928 is the newspaper file date. The nearby Giants game was November 25. No exact date or opponent assigned.",
+    "exactSeason": true,
+    "confidence": "medium"
+  },
+  {
+    "id": "research-frankfordstadium",
+    "year": 1928,
+    "file": "2/28/Wally_Diehl_running_against_Dayton_Triangles%2C_Sept._29%2C_1928.jpg",
+    "caption": "Frankford–Dayton · 9/29/1928",
+    "alt": "Wally Diehl of Frankford carries the ball against the Dayton Triangles at Frankford Stadium.",
+    "byline": "The Philadelphia Inquirer",
+    "credit": "The Philadelphia Inquirer, September 30, 1928, p. 45 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wally_Diehl_running_against_Dayton_Triangles,_Sept._29,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Wally_Diehl_running_against_Dayton_Triangles%2C_Sept._29%2C_1928.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Wally_Diehl_running_against_Dayton_Triangles%2C_Sept._29%2C_1928.jpg/960px-Wally_Diehl_running_against_Dayton_Triangles%2C_Sept._29%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,208 × 706 pixels, file size: 300 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-09-29-dayton-frankford",
+    "additionalSource": "https://www.newspapers.com/article/the-philadelphia-inquirer-wally-diehl-ru/157873579/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-frankfordstadium",
+    "year": 1928,
+    "file": "e/eb/Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets%2C_Oct._13%2C_1928.jpg",
+    "caption": "Yankees–Frankford · 10/13/1928",
+    "alt": "Bill Kelly of the New York Yankees runs against the Yellow Jackets at Frankford Stadium.",
+    "byline": "The Philadelphia Inquirer",
+    "credit": "The Philadelphia Inquirer, October 14, 1928, p. 42 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets,_Oct._13,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets%2C_Oct._13%2C_1928.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets%2C_Oct._13%2C_1928.jpg/960px-Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets%2C_Oct._13%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,168 × 1,073 pixels, file size: 500 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-10-13-yankees-frankford",
+    "additionalSource": "https://www.newspapers.com/article/the-philadelphia-inquirer-bill-kelly-of/159179554/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1928,
+    "file": "f/f9/Chicago_Bears_defeat_New_York_Giants%2C_Oct.14%2C_1928.jpg",
+    "caption": "Bears–Giants · 10/14/1928",
+    "alt": "A Bears defender stops a Giants runner at the line of scrimmage at Wrigley Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 15, 1928, p. 25 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_defeat_New_York_Giants,_Oct.14,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Chicago_Bears_defeat_New_York_Giants%2C_Oct.14%2C_1928.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Chicago_Bears_defeat_New_York_Giants%2C_Oct.14%2C_1928.jpg/960px-Chicago_Bears_defeat_New_York_Giants%2C_Oct.14%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,022 × 2,146 pixels, file size: 1.27 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-10-14-NYG-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-chicago-bears-defeat-new/159489683/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1928,
+    "file": "8/8f/George_Trafton_intercepts_a_pass%2C_Oct._28%2C_1928.jpg",
+    "caption": "Bears–Wolverines · 10/28/1928",
+    "alt": "George Trafton intercepts a Detroit pass for the Bears at Wrigley Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 29, 1928, p. 23 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:George_Trafton_intercepts_a_pass,_Oct._28,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/George_Trafton_intercepts_a_pass%2C_Oct._28%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "1,522 × 1,306 pixels, file size: 359 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-10-28-wolverines-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-george-trafton-intercept/160839817/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1928,
+    "file": "a/a3/When_the_Yellow_Jacket_Lost_Its_Sting%2C_Dec._2%2C_1928.jpg",
+    "caption": "Bears–Frankford · 12/2/1928",
+    "alt": "Bill Senn of Chicago drives at the Frankford line at Wrigley Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, December 3, 1928, p. 29 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:When_the_Yellow_Jacket_Lost_Its_Sting,_Dec._2,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/When_the_Yellow_Jacket_Lost_Its_Sting%2C_Dec._2%2C_1928.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/When_the_Yellow_Jacket_Lost_Its_Sting%2C_Dec._2%2C_1928.jpg/960px-When_the_Yellow_Jacket_Lost_Its_Sting%2C_Dec._2%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,056 × 1,583 pixels, file size: 802 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-12-02-frankford-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune-when-the-yellow-jacket-l/163843186/",
+    "confidence": "high"
+  },
+  {
+    "id": "yankee-stadium",
+    "year": 1928,
+    "file": "b/bd/Bruce_Caldwell_kicks_winning_field_goal%2C_Oct._28%2C_1928.jpg",
+    "caption": "Giants–Yankees · 10/28/1928",
+    "alt": "Bruce Caldwell kicks the winning field goal for the Giants against the Yankees at Yankee Stadium.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, October 29, 1928, p. 32 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bruce_Caldwell_kicks_winning_field_goal,_Oct._28,_1928.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Bruce_Caldwell_kicks_winning_field_goal%2C_Oct._28%2C_1928.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Bruce_Caldwell_kicks_winning_field_goal%2C_Oct._28%2C_1928.jpg/960px-Bruce_Caldwell_kicks_winning_field_goal%2C_Oct._28%2C_1928.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "3,273 × 1,021 pixels, file size: 651 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1928-10-28-NYG-yankees",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-bruce-caldwell-kicks-winning/160863207/",
+    "confidence": "high"
+  },
+  {
+    "id": "comiskey-park",
+    "year": 1929,
+    "file": "6/6b/Red_Faber_follows_through%2C_1929.jpg",
+    "caption": "Baseball · 1929",
+    "alt": "White Sox pitcher Red Faber follows through against the grandstand at Comiskey Park.",
+    "byline": "Chicago Daily News",
+    "credit": "Chicago Daily News, Library of Congress, American Memory ichicdn.s068986 via Wikimedia Commons. US public domain per Commons, copyright not renewed.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:S068986.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Red_Faber_follows_through%2C_1929.jpg",
+    "rights": "US public domain per Commons, copyright not renewed.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "347 × 311 pixels, file size: 61 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "periodNote": "1929 is the described scene. The digital file is dated 2014.",
+    "exactSeason": true,
+    "confidence": "high"
+  },
+  {
+    "id": "comiskey-park",
+    "year": 1929,
+    "file": "7/77/Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg",
+    "caption": "Cardinals–Bears · 11/28/1929",
+    "alt": "Ernie Nevers runs through the Bears line on Thanksgiving Day, when he scored all 40 Cardinals points.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, November 29, 1929, p. 22 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ernie_Nevers_Strolls_against_Da_Bears,_Nov._28,_1929.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg/960px-Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg/960px-Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-11-28-ARI-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune/104581404/",
+    "periodNote": "Retain the existing game ID despite the disputed home designation. The NFL Kickoff Guide names Comiskey Park. The alternative season account names Wrigley Field. This photo is not independent proof of the site.",
+    "evidence": [
+      "https://www.nfl.info/download/2012MediaGuides/2014%20NFL%20Kickoff%20Guide.pdf#page=98",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132233/1929.pdf#page=11"
+    ],
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1929,
+    "file": "8/83/Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg",
+    "caption": "Giants–Stapletons · 10/13/1929",
+    "alt": "A pileup after Doug Wycoff of Staten Island tackles Giants punt returner Benny Friedman at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, October 14, 1929, p. 28 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island,_Oct._13,_1929.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg/960px-Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg/960px-Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-10-13-staten-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-collision-between-bed-friedma/189443045/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1929,
+    "file": "9/94/Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford%2C_Oct._20%2C_1929.jpg",
+    "caption": "Giants–Frankford · 10/20/1929",
+    "alt": "Gerald Snyder carries for the Giants against Frankford at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, October 21, 1929, p. 34 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford,_Oct._20,_1929.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford%2C_Oct._20%2C_1929.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford%2C_Oct._20%2C_1929.jpg/960px-Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford%2C_Oct._20%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "1,876 × 1,021 pixels, file size: 357 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-10-20-frankford-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-gerald-snyder-of-the-ny-giant/190540228/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1929,
+    "file": "f/f6/Ray_Flaherty_intercepting_a_Providence_pass%2C_Oct._27%2C_1929.jpg",
+    "caption": "Giants–Providence · 10/27/1929",
+    "alt": "Ray Flaherty of the Giants intercepts a Providence pass at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, October 28, 1929, p. 36 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ray_Flaherty_intercepting_a_Providence_pass,_Oct._27,_1929.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Ray_Flaherty_intercepting_a_Providence_pass%2C_Oct._27%2C_1929.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Ray_Flaherty_intercepting_a_Providence_pass%2C_Oct._27%2C_1929.jpg/960px-Ray_Flaherty_intercepting_a_Providence_pass%2C_Oct._27%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "1,634 × 1,261 pixels, file size: 401 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-10-27-providence-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-ray-flaherty-intercepting-a-p/191119222/",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1929,
+    "file": "b/bd/Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes%2C_Nov._10%2C_1929.jpg",
+    "caption": "Giants–Orange · 11/10/1929",
+    "alt": "A Giants runner heads for the first touchdown against the Orange Tornadoes at the Polo Grounds.",
+    "byline": "Times Wide World Photos",
+    "credit": "Times Wide World Photos, The New York Times, November 11, 1929 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes,_Nov._10,_1929.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes%2C_Nov._10%2C_1929.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes%2C_Nov._10%2C_1929.jpg/960px-Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes%2C_Nov._10%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,896 × 1,383 pixels, file size: 2.24 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-11-10-orange-NYG",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1929,
+    "file": "9/9e/Green_Bay_Packers_vs._New_York_Giants_game_November_24%2C_1929_page_311_%28Canadiens_vs._Americans_hockey%2C_Packers_vs._Giants_football_%28Daily_News%29.jpg",
+    "caption": "Packers–Giants · 11/24/1929",
+    "alt": "The Packers and the Giants in a newspaper photograph of their November game at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, November 25, 1929 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Green_Bay_Packers_vs._New_York_Giants_game_November_24,_1929_page_311_(Canadiens_vs._Americans_hockey,_Packers_vs._Giants_football_(Daily_News).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Green_Bay_Packers_vs._New_York_Giants_game_November_24%2C_1929_page_311_%28Canadiens_vs._Americans_hockey%2C_Packers_vs._Giants_football_%28Daily_News%29.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "917 × 641 pixels, file size: 132 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-11-24-GB-NYG",
+    "additionalSource": "https://www.newspapers.com/image/431447131",
+    "periodNote": "Commons file title and credit list different page numbers. The teams, date and issue agree.",
+    "confidence": "high"
+  },
+  {
+    "id": "polo-grounds",
+    "year": 1929,
+    "file": "6/6f/Feather_Floats_Through%2C_Dec._8%2C_1929.jpg",
+    "caption": "Giants–Frankford · 12/8/1929",
+    "alt": "A Giants runner breaks through the Frankford line for a second-quarter gain at the Polo Grounds.",
+    "byline": "New York Daily News",
+    "credit": "New York Daily News, December 9, 1929, p. 40 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Feather_Floats_Through,_Dec._8,_1929.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Feather_Floats_Through%2C_Dec._8%2C_1929.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Feather_Floats_Through%2C_Dec._8%2C_1929.jpg/960px-Feather_Floats_Through%2C_Dec._8%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Visual check of image content.",
+      "original": "2,631 × 1,268 pixels, file size: 650 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-12-08-frankford-NYG",
+    "additionalSource": "https://www.newspapers.com/article/daily-news-feather-floats-through-dec/200951784/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-frankfordstadium",
+    "year": 1929,
+    "file": "2/20/Bull_Behman_of_Frankford_Yellow_Jackets_intercepts_Dayton_pass%2C_Sept._28%2C_1929.jpg",
+    "caption": "Behman interception · 9/28/1929",
+    "alt": "Frankford’s Bull Behman intercepts a Dayton pass at Frankford Stadium.",
+    "byline": "The Philadelphia Inquirer",
+    "credit": "The Philadelphia Inquirer, September 29, 1929, p. 55 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bull_Behman_of_Frankford_Yellow_Jackets_intercepts_Dayton_pass,_Sept._28,_1929.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Bull_Behman_of_Frankford_Yellow_Jackets_intercepts_Dayton_pass%2C_Sept._28%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "1,129 × 1,857 pixels, file size: 443 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-09-28-dayton-frankford",
+    "additionalSource": "https://www.newspapers.com/article/the-philadelphia-inquirer-bull-behman-of/186488890/",
+    "confidence": "high"
+  },
+  {
+    "id": "research-offermannstadium",
+    "year": 1929,
+    "file": "d/d5/Sternaman-Joe-291013.jpg",
+    "caption": "Bears–Bisons · 10/13/1929",
+    "alt": "Joe Sternaman runs behind Chicago blockers against Buffalo at Bison Stadium.",
+    "byline": "Buffalo Evening News",
+    "credit": "Buffalo Evening News, October 14, 1929, p. 24, digital editing by Tim Davenport via Wikimedia Commons. US public domain per Commons, published in 1929. Tim Davenport released the digital edit into the public domain.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sternaman-Joe-291013.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Sternaman-Joe-291013.jpg",
+    "rights": "US public domain per Commons, published in 1929. Tim Davenport released the digital edit into the public domain.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "1,625 × 1,168 pixels, file size: 804 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-10-13-CHI-buffalo",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1929,
+    "file": "7/74/CubsDugout1929WS.jpg",
+    "caption": "World Series · Oct 1929",
+    "alt": "Side-by-side stereograph of the Cubs dugout during the 1929 World Series at Wrigley Field.",
+    "byline": "Keystone View Co.",
+    "credit": "Keystone View Company, Library of Congress, item 92508756 via Wikimedia Commons. US public domain per Commons, copyright not renewed.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:CubsDugout1929WS.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/CubsDugout1929WS.jpg",
+    "rights": "US public domain per Commons, copyright not renewed.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. Visual check of image content.",
+      "original": "616 × 285 pixels, file size: 70 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "additionalSource": "https://www.loc.gov/pictures/item/92508756/",
+    "periodNote": "October 1929 dates the event. Commons reports later publication.",
+    "exactSeason": true,
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1929,
+    "file": "d/d7/Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg",
+    "caption": "Nevers carries · 10/20/1929",
+    "alt": "Ernie Nevers breaks through the Bears line for the Cardinals during their scoreless tie at Wrigley Field.",
+    "byline": "Chicago Tribune",
+    "credit": "Chicago Tribune, October 21, 1929, p. 21 via Wikimedia Commons. US public domain per Commons, published before 1931.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line,_Oct._20,_1929.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg/960px-Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg/960px-Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Visual check of image content."
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US, including separate marks. No endorsement implied.",
+    "gameId": "1929-10-20-ARI-CHI",
+    "additionalSource": "https://www.newspapers.com/article/chicago-tribune/104579460/",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1933,
+    "gameId": "1933-12-17-NYG-CHI",
+    "kind": "program",
+    "file": "0/0c/1933_NFL_Championship_Program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1933_NFL_Championship_Program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/1933_NFL_Championship_Program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 17, 1933",
+    "alt": "A pair of bears flank the Wrigley Field heading above the Bears–Giants title game announcement.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "university-of-detroit-stadium",
+    "year": 1935,
+    "gameId": "1935-12-15-NYG-DET",
+    "kind": "program",
+    "file": "f/ff/1935_NFL_Championship.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1935_NFL_Championship.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/1935_NFL_Championship.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 15, 1935",
+    "alt": "A player surrounded by footballs on the yellow Giants–Lions championship program.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Uncredited designer. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived championship game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "griffith-stadium",
+    "year": 1937,
+    "file": "9/93/FDRBallScrambleAt37ASGame.jpg",
+    "caption": "Baseball All-Stars · 1937",
+    "alt": "Players reach for the first pitch in front of the crowded grandstand at Griffith Stadium.",
+    "byline": "Harris & Ewing",
+    "credit": "Library of Congress, Prints & Photographs Division, photograph by Harris & Ewing, hec2009009683, July 7, 1937. No known copyright restrictions.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:FDRBallScrambleAt37ASGame.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/FDRBallScrambleAt37ASGame.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/FDRBallScrambleAt37ASGame.jpg/960px-FDRBallScrambleAt37ASGame.jpg",
+    "rights": "No known copyright restrictions per Library of Congress, Harris & Ewing Collection.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "4,627 × 3,560 pixels, file size: 4.42 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "additionalSource": "https://www.loc.gov/pictures/item/hec2009009683/",
+    "rightsSource": "https://wwws.loc.gov/rr/print/res/140_harr.html",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1937,
+    "gameId": "1937-12-12-WAS-CHI",
+    "kind": "program",
+    "file": "9/94/1937_NFL_Championship.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1937_NFL_Championship.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/1937_NFL_Championship.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 12, 1937",
+    "alt": "Chicago Bears and Washington championship program with a blue and orange Wrigley Field masthead.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Scan credited to Heritage Auctions. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "briggs-stadium",
+    "year": 1938,
+    "gameId": "1938-10-16-WAS-DET",
+    "kind": "program",
+    "file": "1/14/381016-Lions-Redskins-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:381016-Lions-Redskins-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/381016-Lions-Redskins-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Oct 16, 1938",
+    "alt": "Player-coach Dutch Clark on the Detroit–Washington program at Briggs Stadium.",
+    "byline": "Detroit Lions",
+    "credit": "Detroit Lions · Uncredited artist. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1939,
+    "gameId": "1939-11-05-GB-CHI",
+    "kind": "program",
+    "file": "2/27/Bears-Packers-program-391105.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bears-Packers-program-391105.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Bears-Packers-program-391105.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Nov 5, 1939",
+    "alt": "Number 11 carries the ball against a gold background on the Packers–Bears program.",
+    "byline": "Chicago Bears",
+    "credit": "Chicago Bears · Uncredited artist. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "griffith-stadium",
+    "year": 1942,
+    "gameId": "1942-12-13-CHI-WAS",
+    "kind": "program",
+    "file": "c/c7/1942NFLChampionshipGameProgram.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1942NFLChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/1942NFLChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 13, 1942",
+    "alt": "Stars frame the number 310 on the Chicago–Washington championship program at Griffith Stadium.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1942,
+    "gameId": "1942-11-15-GB-CHI",
+    "kind": "program",
+    "file": "1/14/421115-Bears-Packers-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:421115-Bears-Packers-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/421115-Bears-Packers-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Nov 15, 1942",
+    "alt": "A number 86 player stands between two uniformed figures on the Bears–Packers program.",
+    "byline": "Chicago Bears",
+    "credit": "Chicago Bears · Unsigned stock art. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "ebbets-field",
+    "year": 1943,
+    "gameId": "1943-10-31-WAS-brooklyn",
+    "kind": "program",
+    "file": "0/00/431031-Dodgers-Redskins-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:431031-Dodgers-Redskins-program.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/431031-Dodgers-Redskins-program.jpg/250px-431031-Dodgers-Redskins-program.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/431031-Dodgers-Redskins-program.jpg/250px-431031-Dodgers-Redskins-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "250px preview returned and visually checked."
+    },
+    "caption": "Program · Oct 31, 1943",
+    "alt": "Brooklyn Dodgers number 33 on the violet program for the Washington game at Ebbets Field.",
+    "byline": "Brooklyn Dodgers",
+    "credit": "Brooklyn Dodgers · Uncredited artist. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1944,
+    "gameId": "1944-11-05-GB-CHI",
+    "kind": "program",
+    "file": "d/de/441105-Bears-Packers-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:441105-Bears-Packers-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/de/441105-Bears-Packers-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Nov 5, 1944",
+    "alt": "Portraits and the coaching staff on the orange and gray Packers–Bears program.",
+    "byline": "Chicago Bears",
+    "credit": "Chicago Bears · Uncredited photographer and designer. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "comiskey-park",
+    "year": 1947,
+    "gameId": "1947-12-28-PHI-ARI",
+    "file": "f/f3/Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg/960px-Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg/960px-Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "NFL championship · Dec 1947",
+    "alt": "Philadelphia’s Steve Van Buren carries the ball against the Chicago Cardinals at Comiskey Park.",
+    "byline": "Los Angeles Daily News",
+    "credit": "Los Angeles Daily News · photographer unknown, via Wikimedia Commons. US public domain per Commons. Published without a copyright notice, 1931–77.",
+    "rights": "US public domain per Commons. Published without a copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction and trademarks separately. No endorsement implied.",
+    "additionalSource": "https://www.philadelphiaeagles.com/schedule/1947/",
+    "confidence": "high"
+  },
+  {
+    "id": "briggs-stadium",
+    "year": 1948,
+    "gameId": "1948-10-31-GB-DET",
+    "kind": "program",
+    "file": "2/2f/481031-Lions-Packers-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:481031-Lions-Packers-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/481031-Lions-Packers-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Oct 31, 1948",
+    "alt": "Bill Dudley on the cover of Lion Gridiron News for Detroit’s game with Green Bay.",
+    "byline": "Detroit Football Company",
+    "credit": "Detroit Football Company · Uncredited designer. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "griffith-stadium",
+    "year": 1948,
+    "file": "6/63/President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington%2C_D._C._The_game_is..._-_NARA_-_199752.jpg",
+    "caption": "Baseball opener · 1948",
+    "alt": "President Truman and other spectators in the bunting-draped front row at Griffith Stadium.",
+    "byline": "Abbie Rowe",
+    "credit": "Abbie Rowe, Truman Library, National Archives 199752, April 19, 1948 via Wikimedia Commons. US public domain per Commons, official federal photograph.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington,_D._C._The_game_is..._-_NARA_-_199752.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington%2C_D._C._The_game_is..._-_NARA_-_199752.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington%2C_D._C._The_game_is..._-_NARA_-_199752.jpg/960px-President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington%2C_D._C._The_game_is..._-_NARA_-_199752.jpg",
+    "rights": "US public domain per Commons, official federal photograph.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,000 × 2,416 pixels, file size: 1.52 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "additionalSource": "https://catalog.archives.gov/id/199752",
+    "confidence": "high"
+  },
+  {
+    "id": "shibe-park",
+    "year": 1948,
+    "gameId": "1948-12-19-ARI-PHI",
+    "kind": "program",
+    "file": "c/cd/1948ChampionshipGameProgram.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1948ChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/1948ChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 19, 1948",
+    "alt": "Eagles–Cardinals title game program with an NFL shield above a team photograph.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Uncredited designer. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived championship game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1948,
+    "gameId": "1948-11-14-GB-CHI",
+    "kind": "program",
+    "file": "8/8a/481114-Bears-Packers-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:481114-Bears-Packers-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/481114-Bears-Packers-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Nov 14, 1948",
+    "alt": "A cartoon bear raises its paws on the Packers–Bears program at Wrigley Field.",
+    "byline": "Jerry Keefe",
+    "credit": "Chicago Bears · Jerry Keefe. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "los-angeles-memorial-coliseum",
+    "year": 1949,
+    "gameId": "1949-12-18-PHI-LAR",
+    "kind": "program",
+    "file": "b/b8/1949NFLChampionshipProgram.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1949NFLChampionshipProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/1949NFLChampionshipProgram.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 18, 1949",
+    "alt": "A helmet on a globe on the Rams–Eagles championship program at the Los Angeles Coliseum.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "griffith-stadium",
+    "year": 1952,
+    "file": "a/a5/Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season%2C_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg",
+    "caption": "Baseball opener · 1952",
+    "alt": "President Truman throws the first pitch from the covered grandstand at Griffith Stadium.",
+    "byline": "Abbie Rowe",
+    "credit": "Abbie Rowe, Truman Library, National Archives 200367, April 15, 1952 via Wikimedia Commons. US public domain per Commons, official federal photograph.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season,_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season%2C_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season%2C_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg/960px-Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season%2C_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg",
+    "rights": "US public domain per Commons, official federal photograph.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,000 × 2,413 pixels, file size: 1.62 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "additionalSource": "https://catalog.archives.gov/id/200367",
+    "confidence": "high"
+  },
+  {
+    "id": "briggs-stadium",
+    "year": 1953,
+    "gameId": "1953-12-27-CLE-DET",
+    "kind": "program",
+    "file": "6/65/1953_NFL_championship_game_program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1953_NFL_championship_game_program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/1953_NFL_championship_game_program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 27, 1953",
+    "alt": "A cartoon lion and a small Browns mascot beside a TV on the Detroit championship program.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "cleveland-stadium",
+    "year": 1954,
+    "gameId": "1954-12-26-DET-CLE",
+    "kind": "program",
+    "file": "4/44/1954-Browns-Lions-championship-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1954-Browns-Lions-championship-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/1954-Browns-Lions-championship-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 26, 1954",
+    "alt": "Two players leap for the football on the Browns–Lions championship program.",
+    "byline": "Lon Keller",
+    "credit": "Cleveland Browns · Lon Keller. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "memorial-stadium",
+    "year": 1954,
+    "file": "4/4d/1954_Baltimore_Orioles_opening_day.jpg",
+    "caption": "Orioles opener · 1954",
+    "alt": "Baltimore’s crowded Memorial Stadium as the Orioles host the White Sox.",
+    "byline": "Los Angeles Daily News",
+    "credit": "Photographer unidentified, Los Angeles Daily News, April 15, 1954 via Wikimedia Commons. US public domain per Commons, published without copyright notice.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1954_Baltimore_Orioles_opening_day.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/1954_Baltimore_Orioles_opening_day.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/1954_Baltimore_Orioles_opening_day.jpg/960px-1954_Baltimore_Orioles_opening_day.jpg",
+    "rights": "US public domain per Commons, published without copyright notice.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,559 × 1,944 pixels, file size: 1.3 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1954,
+    "gameId": "1954-12-12-DET-CHI",
+    "kind": "program",
+    "file": "6/60/Bears-Lions-program-541212.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bears-Lions-program-541212.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Bears-Lions-program-541212.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 12, 1954",
+    "alt": "A crowned lion and a bear on the December Lions–Bears program at Wrigley Field.",
+    "byline": "Jerry Keefe",
+    "credit": "Chicago Bears · Jerry Keefe. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "briggs-stadium",
+    "year": 1955,
+    "file": "8/8c/1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg",
+    "caption": "Baseball · 1955",
+    "alt": "Ned Garver pitches in front of nearly empty tiers at Briggs Stadium in Detroit.",
+    "byline": "Detroit Free Press",
+    "credit": "Photographer unidentified, Detroit Free Press Archives, April 27, 1955 via Wikimedia Commons. US public domain per Commons, published without copyright notice.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg/960px-1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg",
+    "rights": "US public domain per Commons, published without copyright notice.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,600 × 1,776 pixels, file size: 694 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "los-angeles-memorial-coliseum",
+    "year": 1955,
+    "gameId": "1955-12-26-CLE-LAR",
+    "kind": "program",
+    "file": "f/f7/1955ChampionshipGameProgram.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1955ChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/1955ChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 26, 1955",
+    "alt": "Number 35 in a red jersey on the Los Angeles–Cleveland championship program.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "original-city-stadium",
+    "year": 1955,
+    "gameId": "1955-09-25-DET-GB",
+    "kind": "program",
+    "file": "d/dc/Packers-Lions-program-550925.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Packers-Lions-program-550925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Packers-Lions-program-550925.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Sep 25, 1955",
+    "alt": "Green and yellow Packers–Lions program for Green Bay’s original City Stadium.",
+    "byline": "Bill Schafer",
+    "credit": "Green Bay Packers · Bill Schafer. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "comiskey-park",
+    "year": 1956,
+    "gameId": "1956-10-28-WAS-ARI",
+    "kind": "program",
+    "file": "f/f8/561028-Cardinals-Redskins-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:561028-Cardinals-Redskins-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/561028-Cardinals-Redskins-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Oct 28, 1956",
+    "alt": "Chicago Cardinals–Washington program with a runner in red above the Comiskey Park date.",
+    "byline": "After a Lon Keller drawing",
+    "credit": "Chicago Cardinals · After a Lon Keller drawing. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1956,
+    "gameId": "1956-10-14-SF-CHI",
+    "kind": "program",
+    "file": "8/85/561014-Bears-49ers-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:561014-Bears-49ers-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/561014-Bears-49ers-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Oct 14, 1956",
+    "alt": "Number 14 reaches for a pass on the orange Bears–49ers program.",
+    "byline": "B. E. Burroughs",
+    "credit": "Chicago Bears · B. E. Burroughs. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived regular-season game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "yankee-stadium",
+    "year": 1958,
+    "gameId": "1958-12-28-IND-NYG",
+    "kind": "program",
+    "file": "6/6b/1958ChampionshipGameProgram.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1958ChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6b/1958ChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 28, 1958",
+    "alt": "An illustration from the stands on the Giants–Colts championship program.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. The file page reports non-renewal of copyright.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "briggs-stadium",
+    "year": 1961,
+    "file": "7/7e/Tiger_Stadium_1961.jpeg",
+    "caption": "Baseball · 1961",
+    "alt": "A view over Tiger Stadium’s outfield wall toward the diamond and roofed stands in Detroit.",
+    "byline": "Tony Spina",
+    "credit": "Tony Spina, Detroit Free Press, 1961 via Wikimedia Commons. US public domain per Commons, published without copyright notice.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tiger_Stadium_1961.jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Tiger_Stadium_1961.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tiger_Stadium_1961.jpeg/960px-Tiger_Stadium_1961.jpeg",
+    "rights": "US public domain per Commons, published without copyright notice.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,907 × 1,305 pixels, file size: 669 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1961,
+    "gameId": "1961-12-10-CLE-CHI",
+    "kind": "program",
+    "file": "f/f2/611210-Bears-Browns-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:611210-Bears-Browns-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/611210-Bears-Browns-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 10, 1961",
+    "alt": "A Bears player in blue and a Browns player in red reach for the ball on the Chicago Bears Football Review.",
+    "byline": "Chicago Bears",
+    "credit": "Chicago Bears · Unknown artist. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived regular-season game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "wrigley-field",
+    "year": 1963,
+    "gameId": "1963-12-29-NYG-CHI",
+    "kind": "program",
+    "file": "8/8d/1963ChampionshipGameProgram.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1963ChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/1963ChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 29, 1963",
+    "alt": "A pair of footballs commemorating the 1933 and 1963 Bears–Giants championship games.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Unknown artist. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction, reproduction terms and trademarks separately. No endorsement implied.",
+    "periodNote": "Program cover for the archived championship game. Use only for the named event.",
+    "confidence": "high"
+  },
+  {
+    "id": "cleveland-stadium",
+    "year": 1964,
+    "gameId": "1964-12-27-IND-CLE",
+    "kind": "program",
+    "file": "6/6e/641227-browns-colts-program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:641227-browns-colts-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/641227-browns-colts-program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 27, 1964",
+    "alt": "Number 32 runs with the ball on the Cleveland–Baltimore NFL championship program.",
+    "byline": "Cleveland Browns",
+    "credit": "Cleveland Browns · Uncredited photographer. Digital editing by Tim Davenport (Carrite). Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived championship game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 1965,
+    "gameId": "1966-01-02-CLE-GB",
+    "kind": "program",
+    "file": "6/69/1965_NFL_Championship_program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1965_NFL_Championship_program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/1965_NFL_Championship_program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Jan 2, 1966",
+    "alt": "Team helmets frame the Cleveland–Green Bay championship program for the 1965 season.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Uncredited designer. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived championship game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "busch-memorial-stadium",
+    "year": 1966,
+    "file": "8/86/Busch_Memorial_Stadium_1966.jpg",
+    "caption": "Baseball · 1966",
+    "alt": "St. Louis hosts Philadelphia at Busch Memorial Stadium under the scalloped roof.",
+    "byline": "Ralph Walker",
+    "credit": "Ralph Walker, courtesy of Missouri State Archives, CID_B133F19, 1966 via Wikimedia Commons. Public domain per Missouri State Archives, as reported on Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Busch_Memorial_Stadium_1966.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Busch_Memorial_Stadium_1966.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Busch_Memorial_Stadium_1966.jpg/960px-Busch_Memorial_Stadium_1966.jpg",
+    "rights": "Public domain per Missouri State Archives, as reported on Commons.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,016 × 810 pixels, file size: 319 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "evidence": "Commons dates the photo June 19, 1966. The archive description gives the 1960s and names the clubs. A doubleheader at Busch that day corroborates the matchup. No individual game is claimed.",
+    "additionalSource": "https://www.baseball-almanac.com/box-scores/boxscore.php?boxid=196606192SLN",
+    "confidence": "high"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 1967,
+    "gameId": "1967-12-31-DAL-GB",
+    "kind": "program",
+    "file": "d/d4/1967_NFL_Championship_Game_Program.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1967_NFL_Championship_Game_Program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/1967_NFL_Championship_Game_Program.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Program · Dec 31, 1967",
+    "alt": "Packers–Cowboys Ice Bowl program with knitted red, white and blue NFL lettering.",
+    "byline": "NFL championship",
+    "credit": "NFL championship · Uncredited designer. Via Wikimedia Commons. US public domain per Commons.",
+    "rights": "US public domain per Commons. Published in the US without copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Team and league marks remain subject to trademark restrictions. Review rights outside the US.",
+    "periodNote": "Original game-day program cover. Date and opponents matched to the archived championship game. No facility depiction inferred.",
+    "confidence": "high"
+  },
+  {
+    "id": "candlestick-park",
+    "year": 1971,
+    "file": "0/00/Candlestick_Park_-_7-24-1971.jpg",
+    "caption": "Baseball · 1971",
+    "alt": "Outfield stands and exposed framework beside the completed seating at Candlestick Park.",
+    "byline": "Blake Bolinger · CC BY 2.0",
+    "credit": "Blake Bolinger, July 24, 1971 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Candlestick_Park_-_7-24-1971.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Candlestick_Park_-_7-24-1971.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Candlestick_Park_-_7-24-1971.jpg/960px-Candlestick_Park_-_7-24-1971.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,920 × 2,290 pixels, file size: 2.27 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "cinergy-field",
+    "year": 1974,
+    "file": "4/40/Riverfront_Stadium_Cincinnati_Ohio_1974.jpg",
+    "caption": "Baseball · 1974",
+    "alt": "Riverfront Stadium in Cincinnati from high behind home plate, looking across the diamond.",
+    "byline": "Blake Bolinger · CC BY 2.0",
+    "credit": "Blake Bolinger, July 1974 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Riverfront_Stadium_Cincinnati_Ohio_1974.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Riverfront_Stadium_Cincinnati_Ohio_1974.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Riverfront_Stadium_Cincinnati_Ohio_1974.jpg/960px-Riverfront_Stadium_Cincinnati_Ohio_1974.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,799 × 1,191 pixels, file size: 329 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "caesars-superdome",
+    "year": 1975,
+    "endYear": 1976,
+    "file": "c/c0/Louisiana_Superdome_postcard_1970s.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Louisiana_Superdome_postcard_1970s.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Louisiana_Superdome_postcard_1970s.png",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Louisiana_Superdome_postcard_1970s.png/960px-Louisiana_Superdome_postcard_1970s.png",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Postcard · 1975–76",
+    "alt": "A New Orleans postcard showing the Louisiana Superdome across the street.",
+    "byline": "Don Cappi",
+    "credit": "Don Cappi · Express Publishing Co., via Wikimedia Commons. US public domain per Commons. Published without a copyright notice, 1931–77.",
+    "rights": "US public domain per Commons. Published without a copyright notice, 1931–77.",
+    "restrictions": "Keep attribution. Check jurisdiction and trademarks separately. No endorsement implied.",
+    "periodNote": "The catalog dates the card to 1975–76 and identifies another copy postmarked in 1976.",
+    "additionalSource": null,
+    "confidence": "medium"
+  },
+  {
+    "id": "busch-memorial-stadium",
+    "year": 1977,
+    "gameId": "1977-09-25-CHI-ARI",
+    "file": "f/f8/Chicago_Bears_at_St_Louis_Cardinals_9_25_77.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_at_St_Louis_Cardinals_9_25_77.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Chicago_Bears_at_St_Louis_Cardinals_9_25_77.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Bears at Cardinals · Sep 1977",
+    "alt": "View across the field during Chicago’s visit to the St. Louis Cardinals at Busch Memorial Stadium.",
+    "byline": "Baseball Bugs · CC BY-SA 3.0",
+    "credit": "Baseball Bugs, via Wikimedia Commons.",
+    "rights": "CC BY-SA 3.0",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "The file describes the September 25, 1977 game. The 2010 metadata date is later than the depicted event. Pro Football Archives confirms the date, opponents and venue.",
+    "additionalSource": "https://www.profootballarchives.com/nflboxscores1/1977nfl025.html",
+    "confidence": "medium"
+  },
+  {
+    "id": "research-angelstadium",
+    "year": 1980,
+    "file": "b/bc/Anaheim_Stadium%2C_Anaheim%2C_July_1980.jpg",
+    "caption": "Exterior · 1980",
+    "alt": "Fans approach the ramps at Anaheim Stadium across the parking lot.",
+    "byline": "Orange County Archives · CC BY 2.0",
+    "credit": "Photo courtesy Orange County Archives. July 1980 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Anaheim_Stadium,_Anaheim,_July_1980.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Anaheim_Stadium%2C_Anaheim%2C_July_1980.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Anaheim_Stadium%2C_Anaheim%2C_July_1980.jpg/960px-Anaheim_Stadium%2C_Anaheim%2C_July_1980.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,326 × 916 pixels, file size: 738 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "oakland-alameda-county-coliseum",
+    "year": 1981,
+    "file": "5/56/Oakland_Coliseum_panorama_1981.jpg",
+    "caption": "Baseball panorama · 1981",
+    "alt": "A wide view of Oakland Coliseum with the open outfield during an Athletics–Rangers game.",
+    "byline": "Nathan Hughes Hamilton · CC BY 2.0",
+    "credit": "Nathan Hughes Hamilton, panorama from September 7, 1981 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Oakland_Coliseum_panorama_1981.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Oakland_Coliseum_panorama_1981.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Oakland_Coliseum_panorama_1981.jpg/960px-Oakland_Coliseum_panorama_1981.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,965 × 595 pixels, file size: 529 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "evidence": "Commons dates the assembled panorama to 1981. The component filenames retain an older label.",
+    "confidence": "high"
+  },
+  {
+    "id": "seattle-kingdome",
+    "year": 1981,
+    "file": "c/c4/Downtown_skyline_with_Kingdome%2C_circa_1981_%283795224211%29.jpg",
+    "caption": "Skyline · c. 1981",
+    "alt": "The Kingdome on the left below the downtown Seattle skyline.",
+    "byline": "Seattle Municipal Archives · CC BY 2.0",
+    "credit": "Courtesy of the Seattle Municipal Archives, item 102328, Water Department Slides, circa 1981 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Downtown_skyline_with_Kingdome,_circa_1981_(3795224211).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Downtown_skyline_with_Kingdome%2C_circa_1981_%283795224211%29.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Direct image returned and visually checked.",
+      "original": "420 × 288 pixels, file size: 28 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "medium"
+  },
+  {
+    "id": "los-angeles-memorial-coliseum",
+    "year": 1984,
+    "file": "c/cb/Exterior_during_1984_Olympics.jpg",
+    "caption": "Olympics · 1984",
+    "alt": "Flags, spectators and Olympic rings outside the Los Angeles Memorial Coliseum.",
+    "byline": "Gmasonoz · CC BY-SA 4.0",
+    "credit": "Gmasonoz, August 11, 1984 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Exterior_during_1984_Olympics.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Exterior_during_1984_Olympics.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Exterior_during_1984_Olympics.jpg/960px-Exterior_during_1984_Olympics.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,510 × 1,054 pixels, file size: 680 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "seattle-kingdome",
+    "year": 1984,
+    "file": "9/98/Kingdome_-_1984.jpg",
+    "caption": "Exterior · c. 1984",
+    "alt": "A high view of the Kingdome’s ribbed roof, ramps and neighboring industrial buildings.",
+    "byline": "Harold Hollingsworth · CC BY-SA 2.0",
+    "credit": "Harold Hollingsworth, circa 1984 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kingdome_-_1984.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Kingdome_-_1984.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Kingdome_-_1984.jpg/960px-Kingdome_-_1984.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,022 × 748 pixels, file size: 231 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "confidence": "medium"
+  },
+  {
+    "id": "seattle-kingdome",
+    "year": 1985,
+    "file": "1/1f/Kingdome_and_skyline%2C_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg",
+    "caption": "Aerial · c. 1985",
+    "alt": "The Kingdome with Seattle’s waterfront and downtown skyline beyond it.",
+    "byline": "Seattle Municipal Archives · CC BY 2.0",
+    "credit": "Courtesy of the Seattle Municipal Archives, item 205761, Historic Building Survey Photograph Collection, circa 1985 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kingdome_and_skyline,_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Kingdome_and_skyline%2C_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kingdome_and_skyline%2C_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg/960px-Kingdome_and_skyline%2C_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,820 × 1,884 pixels, file size: 3.26 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "medium"
+  },
+  {
+    "id": "los-angeles-memorial-coliseum",
+    "year": 1987,
+    "file": "0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg",
+    "caption": "Aerial · 1987",
+    "alt": "The Los Angeles Memorial Coliseum from above, with the peristyle at the far end.",
+    "byline": "Thomas Kelsey · CC BY 4.0",
+    "credit": "Thomas Kelsey, Los Angeles Times, UCLA Library, March 22, 1987 via Wikimedia Commons.",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Los_Angeles_Memorial_Coliseum,_1987.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg/960px-Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg",
+    "rights": "CC BY 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,930 × 2,604 pixels, file size: 4.7 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "additionalSource": "https://digital.library.ucla.edu/catalog/ark:/21198/zz0002q783",
+    "confidence": "high"
+  },
+  {
+    "id": "rfk-stadium",
+    "year": 1988,
+    "file": "a/a4/RFK_Stadium_aerial_photo%2C_looking_towards_Capitol%2C_1988.jpg",
+    "caption": "Aerial · 1988",
+    "alt": "RFK Stadium and surrounding parking lots seen from the air looking toward central Washington.",
+    "byline": "Ken Hammond",
+    "credit": "MSgt Ken Hammond, US Department of Defense, DF-ST-88-09966, March 1988 via Wikimedia Commons. US public domain per Commons, official federal photograph.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RFK_Stadium_aerial_photo,_looking_towards_Capitol,_1988.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a4/RFK_Stadium_aerial_photo%2C_looking_towards_Capitol%2C_1988.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/RFK_Stadium_aerial_photo%2C_looking_towards_Capitol%2C_1988.jpg/960px-RFK_Stadium_aerial_photo%2C_looking_towards_Capitol%2C_1988.jpg",
+    "rights": "US public domain per Commons, official federal photograph.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,000 × 1,979 pixels, file size: 1.52 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "qualcomm-stadium",
+    "year": 1990,
+    "file": "a/a1/Jack_Murphy_Stadium_1990.jpeg",
+    "caption": "Baseball · 1990",
+    "alt": "The Padres play the Mets at Jack Murphy Stadium in San Diego.",
+    "byline": "Keith Last · CC BY 2.0",
+    "credit": "Keith Last, 1990, scanned in 2007 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Jack_Murphy_Stadium_1990.jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Jack_Murphy_Stadium_1990.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Jack_Murphy_Stadium_1990.jpeg/960px-Jack_Murphy_Stadium_1990.jpeg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,521 × 1,790 pixels, file size: 527 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "research-angelstadium",
+    "year": 1991,
+    "file": "6/63/Anaheim_Stadium_1991.jpg",
+    "caption": "Baseball · 1991",
+    "alt": "The diamond and multiple decks of Anaheim Stadium during a Brewers–Angels game.",
+    "byline": "Jerry Reuss · CC BY-SA 2.0",
+    "credit": "Jerry Reuss, June 12, 1991 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Anaheim_Stadium_1991.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Anaheim_Stadium_1991.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Anaheim_Stadium_1991.jpg/960px-Anaheim_Stadium_1991.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,400 × 1,600 pixels, file size: 4.87 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "research-angelstadium",
+    "year": 1991,
+    "file": "3/3e/Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg",
+    "caption": "Falcons at Rams · 1991",
+    "alt": "Atlanta huddles near the end zone during a Rams home game at Anaheim Stadium.",
+    "byline": "Amin Eshaiker · CC BY-SA 3.0",
+    "credit": "Amin Eshaiker, December 8, 1991 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg/960px-Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,437 × 975 pixels, file size: 321 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "gameId": "1991-12-08-ATL-LAR",
+    "additionalSource": "https://www.therams.com/schedule/1991/",
+    "evidence": "The photographer names both teams, date and field. The Rams schedule confirms the matchup at Anaheim Stadium.",
+    "confidence": "high"
+  },
+  {
+    "id": "cleveland-stadium",
+    "year": 1993,
+    "file": "0/00/ClevelandMunicipalStadium1993Interior.jpg",
+    "caption": "Baseball · 1993",
+    "alt": "A field-level view of the stands at Cleveland Municipal Stadium during a game against Milwaukee.",
+    "byline": "Wasted Time R · CC BY 3.0",
+    "credit": "Wasted Time R, September 25, 1993 via Wikimedia Commons.",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:ClevelandMunicipalStadium1993Interior.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/ClevelandMunicipalStadium1993Interior.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/ClevelandMunicipalStadium1993Interior.jpg/960px-ClevelandMunicipalStadium1993Interior.jpg",
+    "rights": "CC BY 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,703 × 1,139 pixels, file size: 181 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "cleveland-stadium",
+    "year": 1994,
+    "file": "e/e3/Graham_Crusade.JPG",
+    "caption": "Billy Graham rally · 1994",
+    "alt": "The field and grandstands at Cleveland Municipal Stadium during a Billy Graham gathering.",
+    "byline": "Paul M. Walsh · CC BY-SA 3.0",
+    "credit": "Paul M. Walsh (Escapedtowisconsin), June 11, 1994 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Graham_Crusade.JPG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Graham_Crusade.JPG",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Direct image returned and visually checked.",
+      "original": "500 × 338 pixels, file size: 206 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "additionalSource": "https://www.news5cleveland.com/news/news-archives/video-vault-remembering-billy-grahams-visits-to-cleveland",
+    "evidence": "WEWS identifies the June 1994 Cleveland gathering as held at Municipal Stadium.",
+    "confidence": "high"
+  },
+  {
+    "id": "mile-high-stadium",
+    "year": 1994,
+    "file": "2/27/Mile_High_Stadium_1994.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mile_High_Stadium_1994.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/27/Mile_High_Stadium_1994.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Mile_High_Stadium_1994.jpg/960px-Mile_High_Stadium_1994.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Exterior · 1994",
+    "alt": "Exterior of Denver’s original Mile High Stadium with the Broncos sign above the end stands.",
+    "byline": "Drive-In Mike · CC BY 2.0",
+    "credit": "Drive-In Mike, via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "The photographer’s caption dates the scene to 1994. The digital record says 2009. No day or game asserted.",
+    "additionalSource": null,
+    "confidence": "medium"
+  },
+  {
+    "id": "qualcomm-stadium",
+    "year": 1994,
+    "file": "f/f7/1994_Seahawks_Chargers.jpg",
+    "caption": "Seahawks at Chargers · 1994",
+    "alt": "San Diego faces Seattle near the end zone at Jack Murphy Stadium.",
+    "byline": "Harper J. Cole · CC BY-SA 4.0",
+    "credit": "Harper J. Cole, October 30, 1994 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1994_Seahawks_Chargers.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/1994_Seahawks_Chargers.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Direct image returned and visually checked.",
+      "original": "800 × 512 pixels, file size: 86 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "gameId": "1994-10-30-SEA-LAC",
+    "additionalSource": "https://www.chargers.com/schedule/1994/",
+    "evidence": "The photographer names both teams and Jack Murphy Stadium. The Chargers schedule confirms October 30 but uses a later stadium name.",
+    "confidence": "high"
+  },
+  {
+    "id": "seattle-kingdome",
+    "year": 1994,
+    "file": "a/a8/1994-07-14_Waterfront_mit_Kingdome.jpg",
+    "caption": "Waterfront · 1994",
+    "alt": "The white Kingdome roof behind the Alaskan Way Viaduct on the Seattle waterfront.",
+    "byline": "H005",
+    "credit": "H005, July 14, 1994 via Wikimedia Commons. Public domain dedication by H005 on Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1994-07-14_Waterfront_mit_Kingdome.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/1994-07-14_Waterfront_mit_Kingdome.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/1994-07-14_Waterfront_mit_Kingdome.jpg/960px-1994-07-14_Waterfront_mit_Kingdome.jpg",
+    "rights": "Public domain dedication by H005 on Commons.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "4,726 × 3,061 pixels, file size: 1.8 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Review rights outside the US. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "cinergy-field",
+    "year": 1995,
+    "file": "d/da/RedsOpeningDay1995.jpg",
+    "caption": "Reds opener · 1995",
+    "alt": "The teams line up on the diamond at Cincinnati’s Riverfront Stadium.",
+    "byline": "Doctorindy · CC BY-SA 4.0",
+    "credit": "Doctorindy, April 26, 1995 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RedsOpeningDay1995.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/RedsOpeningDay1995.jpg/960px-RedsOpeningDay1995.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/RedsOpeningDay1995.jpg/960px-RedsOpeningDay1995.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked. Original unavailable during review.",
+      "original": "3,485 × 2,226 pixels, file size: 3.93 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "cleveland-stadium",
+    "year": 1995,
+    "file": "b/bf/Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17%2C_1995.jpg",
+    "caption": "Bengals at Browns · 1995",
+    "alt": "An aerial view of Cleveland Stadium during its final Browns game against Cincinnati.",
+    "byline": "Paul M. Walsh · CC BY-SA 2.0",
+    "credit": "Paul M. Walsh (Escapedtowisconsin), December 17, 1995 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17,_1995.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17%2C_1995.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17%2C_1995.jpg/960px-Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17%2C_1995.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,000 × 1,324 pixels, file size: 1.93 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "gameId": "1995-12-17-CIN-CLE",
+    "additionalSource": "https://www.clevelandbrowns.com/schedule/1995/",
+    "evidence": "The photographer identifies the final home game. The Browns schedule confirms Cincinnati at Cleveland Municipal Stadium on December 17.",
+    "confidence": "high"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 1995,
+    "gameId": "1995-11-12-CHI-GB",
+    "file": "4/4b/19951112_05_Lambeau_Field%2C_Green_Bay%2C_WI_%285380992968%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:19951112_05_Lambeau_Field,_Green_Bay,_WI_(5380992968).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/19951112_05_Lambeau_Field%2C_Green_Bay%2C_WI_%285380992968%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/19951112_05_Lambeau_Field%2C_Green_Bay%2C_WI_%285380992968%29.jpg/960px-19951112_05_Lambeau_Field%2C_Green_Bay%2C_WI_%285380992968%29.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Bears at Packers · Nov 1995",
+    "alt": "Lambeau Field stands and scoreboard seen from the crowd during the Bears’ visit.",
+    "byline": "David Wilson · CC BY 2.0",
+    "credit": "David Wilson, via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "additionalSource": "https://www.packers.com/schedule/1995/",
+    "confidence": "high"
+  },
+  {
+    "id": "mile-high-stadium",
+    "year": 1995,
+    "file": "8/81/Mile_High_Stadium_on_July_13%2C_1995.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mile_High_Stadium_on_July_13,_1995.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Mile_High_Stadium_on_July_13%2C_1995.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Mile_High_Stadium_on_July_13%2C_1995.jpg/960px-Mile_High_Stadium_on_July_13%2C_1995.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Exterior · 1995",
+    "alt": "A view of the stands and scoreboard at the original Mile High Stadium in Denver.",
+    "byline": "Abdulmakesfonts",
+    "credit": "Abdulmakesfonts, via Wikimedia Commons. Author released the photograph into the public domain.",
+    "rights": "Author released the photograph into the public domain.",
+    "restrictions": "Keep attribution. Check jurisdiction and trademarks separately. No endorsement implied.",
+    "periodNote": "The source text gives September, while file metadata gives July. Both identify 1995. Use the year alone.",
+    "additionalSource": null,
+    "confidence": "high"
+  },
+  {
+    "id": "mile-high-stadium",
+    "year": 1996,
+    "gameId": "1996-09-15-TB-DEN",
+    "file": "d/d2/Mile_High_Stadium_during_a_Broncos_game_on_September_15%2C_1996.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mile_High_Stadium_during_a_Broncos_game_on_September_15,_1996.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Mile_High_Stadium_during_a_Broncos_game_on_September_15%2C_1996.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Buccaneers at Broncos · 1996",
+    "alt": "The Broncos host Tampa Bay under the lights at Mile High Stadium in Denver.",
+    "byline": "hokoglowko · CC BY 2.0",
+    "credit": "hokoglowko, via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "confidence": "high"
+  },
+  {
+    "id": "seattle-kingdome",
+    "year": 1996,
+    "file": "b/bb/10_inside_kindome.jpg",
+    "caption": "Baseball · 1996",
+    "alt": "The Royals face the Mariners under the Kingdome roof in Seattle.",
+    "byline": "marbla123 · CC BY 2.0",
+    "credit": "marbla123, 1996 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:10_inside_kindome.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/10_inside_kindome.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/10_inside_kindome.jpg/960px-10_inside_kindome.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "1,711 × 1,155 pixels, file size: 314 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "texas-stadium",
+    "year": 1996,
+    "file": "d/df/TexasStadiuminterior.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:TexasStadiuminterior.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/TexasStadiuminterior.jpg/960px-TexasStadiuminterior.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/TexasStadiuminterior.jpg/960px-TexasStadiuminterior.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Interior · Aug 1996",
+    "alt": "Inside Texas Stadium in Irving, looking past the Cowboys end zone.",
+    "byline": "Father of Nehrams2020 · CC BY-SA 3.0",
+    "credit": "Father of Nehrams2020, via Wikimedia Commons.",
+    "rights": "CC BY-SA 3.0",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "oakland-alameda-county-coliseum",
+    "year": 2004,
+    "file": "9/97/Oakland_Alameda_Coliseum_Baseball_game_September_30%2C_2004.jpg",
+    "caption": "Baseball · 2004",
+    "alt": "An Oakland Coliseum baseball game under the lights, looking across home plate.",
+    "byline": "Ted Johnson · CC BY 2.0",
+    "credit": "Ted Johnson, September 2004 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Oakland_Alameda_Coliseum_Baseball_game_September_30,_2004.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Oakland_Alameda_Coliseum_Baseball_game_September_30%2C_2004.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Direct image returned and visually checked.",
+      "original": "800 × 600 pixels, file size: 84 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "evidence": "The creator says September 29 and the file title gives September 30. Only the month and year are used.",
+    "confidence": "high"
+  },
+  {
+    "id": "gillette-stadium",
+    "year": 2005,
+    "file": "5/55/Gillette_Stadium_Foxboro_MA.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Gillette_Stadium_Foxboro_MA.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Gillette_Stadium_Foxboro_MA.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gillette_Stadium_Foxboro_MA.jpg/960px-Gillette_Stadium_Foxboro_MA.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Exterior · Sep 2005",
+    "alt": "Gillette Stadium in Foxborough seen across the road.",
+    "byline": "James (monkeyatlarge) · CC BY 2.0",
+    "credit": "James (monkeyatlarge), via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "confidence": "high"
+  },
+  {
+    "id": "huntington-bank-field",
+    "year": 2005,
+    "file": "a/a8/Cleveland_Browns_Stadium.jpg",
+    "caption": "Exterior · 2005",
+    "alt": "Cleveland Browns Stadium beyond the railroad tracks beside Lake Erie.",
+    "byline": "Heather McLaughlin · CC BY 2.0",
+    "credit": "Heather McLaughlin, September 24, 2005 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cleveland_Browns_Stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Cleveland_Browns_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Cleveland_Browns_Stadium.jpg/960px-Cleveland_Browns_Stadium.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,072 × 2,304 pixels, file size: 3.08 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "soldier-field",
+    "year": 2005,
+    "file": "b/b2/Soldier_Field_-_Home_of_the_Bears_%28326301112%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Soldier_Field_-_Home_of_the_Bears_(326301112).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Soldier_Field_-_Home_of_the_Bears_%28326301112%29.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "caption": "Memorial · Aug 2005",
+    "alt": "Soldier Field’s dedication to the armed services and commemorative plaques.",
+    "byline": "Claus-Peter Fröhlich · CC BY-SA 2.0",
+    "credit": "Claus-Peter Fröhlich, via Wikimedia Commons.",
+    "rights": "CC BY-SA 2.0",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "exactSeason": true,
+    "confidence": "high"
+  },
+  {
+    "id": "texas-stadium",
+    "year": 2005,
+    "file": "d/db/Texas_Stadiumexte.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Texas_Stadiumexte.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Texas_Stadiumexte.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Texas_Stadiumexte.jpg/960px-Texas_Stadiumexte.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Exterior · Mar 2005",
+    "alt": "Texas Stadium entrance and upper ring viewed from the parking lot in Irving.",
+    "byline": "David Herrera · CC BY 2.0",
+    "credit": "David Herrera, via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "confidence": "high"
+  },
+  {
+    "id": "geha-field-at-arrowhead-stadium",
+    "year": 2006,
+    "gameId": "2006-11-23-DEN-KC",
+    "file": "e/e2/Arrowhead_Stadium.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Arrowhead_Stadium.jpg/960px-Arrowhead_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Arrowhead_Stadium.jpg/960px-Arrowhead_Stadium.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Broncos at Chiefs · Nov 2006",
+    "alt": "Floodlights over Arrowhead Stadium on Thanksgiving night in Kansas City.",
+    "byline": "Conman33 · CC BY 3.0",
+    "credit": "Conman33, via Wikimedia Commons.",
+    "rights": "CC BY 3.0",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "additionalSource": "https://www.chiefs.com/schedule/2006/",
+    "confidence": "high"
+  },
+  {
+    "id": "texas-stadium",
+    "year": 2007,
+    "file": "8/85/Texas_Stadium_outside.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Texas_Stadium_outside.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/Texas_Stadium_outside.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Texas_Stadium_outside.jpg/960px-Texas_Stadium_outside.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Exterior · Sep 2007",
+    "alt": "Roadside sign and Texas Stadium in Irving.",
+    "byline": "Kat · CC BY 2.0",
+    "credit": "Kat, via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "confidence": "high"
+  },
+  {
+    "id": "candlestick-park",
+    "year": 2008,
+    "file": "a/ac/Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG",
+    "caption": "Rams at 49ers · 2008",
+    "alt": "The Rams play the 49ers at Candlestick Park as seen from behind the end zone.",
+    "byline": "BrokenSphere · CC BY-SA 3.0",
+    "credit": "© BrokenSphere / Wikimedia Commons, November 16, 2008.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG/960px-Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,264 × 2,448 pixels, file size: 1.49 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. The author requests a courtesy notice. Marks may have separate rights. No endorsement implied.",
+    "gameId": "2008-11-16-LAR-SF",
+    "additionalSource": "https://www.49ers.com/schedule/2008/",
+    "evidence": "The photographer identifies the St. Louis Rams game. San Francisco’s schedule confirms the matchup at Candlestick Park and the 35–16 score.",
+    "confidence": "high"
+  },
+  {
+    "id": "geha-field-at-arrowhead-stadium",
+    "year": 2008,
+    "file": "9/96/Truman_Sports_Complex.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Truman_Sports_Complex.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Truman_Sports_Complex.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Truman_Sports_Complex.jpg/960px-Truman_Sports_Complex.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Sports complex · Jul 2008",
+    "alt": "View across the parking lot toward Arrowhead and Kauffman stadiums in Kansas City.",
+    "byline": "Charvex",
+    "credit": "Charvex, via Wikimedia Commons. Author released the photograph into the public domain.",
+    "rights": "Author released the photograph into the public domain.",
+    "restrictions": "Keep attribution. Check jurisdiction and trademarks separately. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "huntington-bank-field",
+    "year": 2008,
+    "file": "1/15/Pre-game_at_Browns_Stadium.JPG",
+    "caption": "Cowboys at Browns · 2008",
+    "alt": "An American flag covers the field before the Dallas game at Cleveland Browns Stadium.",
+    "byline": "Crash Underride · CC BY-SA 3.0",
+    "credit": "Crash Underride, September 7, 2008 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pre-game_at_Browns_Stadium.JPG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/Pre-game_at_Browns_Stadium.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pre-game_at_Browns_Stadium.JPG/960px-Pre-game_at_Browns_Stadium.JPG",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,304 × 1,728 pixels, file size: 1.35 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "gameId": "2008-09-07-DAL-CLE",
+    "additionalSource": "https://www.clevelandbrowns.com/schedule/2008/",
+    "evidence": "The photographer identifies the stadium and date. Cleveland hosted Dallas that day. The team schedule uses the later stadium name.",
+    "confidence": "high"
+  },
+  {
+    "id": "oakland-alameda-county-coliseum",
+    "year": 2008,
+    "file": "4/49/Oakland_Coliseum_field_from_NE.JPG",
+    "caption": "Falcons at Raiders · 2008",
+    "alt": "View from the northeast stands across Oakland’s football field before the Atlanta game.",
+    "byline": "BrokenSphere · CC BY-SA 3.0",
+    "credit": "© BrokenSphere / Wikimedia Commons, November 2, 2008.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Oakland_Coliseum_field_from_NE.JPG",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Oakland_Coliseum_field_from_NE.JPG/960px-Oakland_Coliseum_field_from_NE.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Oakland_Coliseum_field_from_NE.JPG/960px-Oakland_Coliseum_field_from_NE.JPG",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked. Original unavailable during review.",
+      "original": "2,272 × 1,704 pixels, file size: 828 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. The author requests a courtesy notice. Marks may have separate rights. No endorsement implied.",
+    "gameId": "2008-11-02-ATL-LV",
+    "additionalSource": "https://www.raiders.com/schedule/2008/",
+    "evidence": "The dated photograph shows the Oakland field. The Raiders schedule confirms the Atlanta home game on November 2.",
+    "confidence": "high"
+  },
+  {
+    "id": "oakland-alameda-county-coliseum",
+    "year": 2008,
+    "file": "b/b6/Oakland_Coliseum_field_from_Mt._Davis.JPG",
+    "caption": "Patriots at Raiders · 2008",
+    "alt": "Oakland’s field from the high eastern stands with the arena visible beyond the opposite stands.",
+    "byline": "BrokenSphere · CC BY-SA 3.0",
+    "credit": "© BrokenSphere / Wikimedia Commons, December 14, 2008.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Oakland_Coliseum_field_from_Mt._Davis.JPG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Oakland_Coliseum_field_from_Mt._Davis.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Oakland_Coliseum_field_from_Mt._Davis.JPG/960px-Oakland_Coliseum_field_from_Mt._Davis.JPG",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,264 × 2,448 pixels, file size: 1.64 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. The author requests a courtesy notice. Marks may have separate rights. No endorsement implied.",
+    "gameId": "2008-12-14-NE-LV",
+    "additionalSource": "https://www.raiders.com/schedule/2008/",
+    "evidence": "The dated photograph identifies the stadium. The Raiders schedule confirms the New England game at Oakland on December 14.",
+    "confidence": "high"
+  },
+  {
+    "id": "texas-stadium",
+    "year": 2008,
+    "file": "6/6e/Texas_Stadium.jpeg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Texas_Stadium.jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Texas_Stadium.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Texas_Stadium.jpeg/960px-Texas_Stadium.jpeg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Aerial · 2008",
+    "alt": "Overhead view of the open center in the roof of Texas Stadium.",
+    "byline": "Allspamme · CC BY-SA 4.0",
+    "credit": "Allspamme, via Wikimedia Commons.",
+    "rights": "CC BY-SA 4.0",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "candlestick-park",
+    "year": 2009,
+    "file": "b/b1/Candlestick_Park_during_49ers_Family_Day_2009_1.JPG",
+    "caption": "49ers Family Day · 2009",
+    "alt": "Fans walk on the field at Candlestick Park during the 49ers’ Family Day.",
+    "byline": "BrokenSphere · CC BY-SA 3.0",
+    "credit": "© BrokenSphere / Wikimedia Commons, June 13, 2009.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Candlestick_Park_during_49ers_Family_Day_2009_1.JPG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Candlestick_Park_during_49ers_Family_Day_2009_1.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Candlestick_Park_during_49ers_Family_Day_2009_1.JPG/960px-Candlestick_Park_during_49ers_Family_Day_2009_1.JPG",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,264 × 2,448 pixels, file size: 1.57 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. The author requests a courtesy notice. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "oakland-alameda-county-coliseum",
+    "year": 2010,
+    "file": "4/4e/Oakland_Coliseum_side_1.JPG",
+    "caption": "Exterior · 2010",
+    "alt": "The concrete facade and a championship banner at Oakland Coliseum.",
+    "byline": "BrokenSphere · CC BY 3.0",
+    "credit": "© BrokenSphere / Wikimedia Commons, July 21, 2010.",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Oakland_Coliseum_side_1.JPG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Oakland_Coliseum_side_1.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Oakland_Coliseum_side_1.JPG/960px-Oakland_Coliseum_side_1.JPG",
+    "rights": "CC BY 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,000 × 4,000 pixels, file size: 855 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. The author requests a courtesy notice. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "caesars-superdome",
+    "year": 2011,
+    "file": "9/91/New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:New_Orleans,_LA_(Central_Business_District)_-_Superdome.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg/960px-New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Before renaming · Feb 2011",
+    "alt": "The Louisiana Superdome from the street in New Orleans in February 2011.",
+    "byline": "JasonParis · CC BY 2.0",
+    "credit": "JasonParis, via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "exactSeason": true,
+    "periodNote": "The image predates the October Mercedes-Benz naming agreement.",
+    "additionalSource": "https://www.neworleanssaints.com/news/governor-jindal-saints-announce-new-superdome-name-to-be-mercedes-benz-s-5983535",
+    "confidence": "high"
+  },
+  {
+    "id": "candlestick-park",
+    "year": 2011,
+    "file": "3/34/CandlestickCFB.jpg",
+    "caption": "College football · 2011",
+    "alt": "California and Fresno State play at Candlestick Park, with California lettering in the end zone.",
+    "byline": "CASportsFan · CC BY-SA 3.0",
+    "credit": "CASportsFan, September 3, 2011 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:CandlestickCFB.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/CandlestickCFB.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/CandlestickCFB.jpg/960px-CandlestickCFB.jpg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "2,592 × 1,936 pixels, file size: 1.84 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2011,
+    "file": "e/e3/Lambeau_Field.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lambeau_Field.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Lambeau_Field.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lambeau_Field.jpg/960px-Lambeau_Field.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Exterior · Apr 2011",
+    "alt": "Lambeau Field’s brick exterior, flags and green facade in Green Bay.",
+    "byline": "JL1Row · CC BY-SA 3.0",
+    "credit": "JL1Row, via Wikimedia Commons.",
+    "rights": "CC BY-SA 3.0",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "exactSeason": true,
+    "confidence": "high"
+  },
+  {
+    "id": "geha-field-at-arrowhead-stadium",
+    "year": 2013,
+    "file": "f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium,_Kansas_City,_Missouri,_US.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg/960px-Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Aerial · Aug 2013",
+    "alt": "Arrowhead Stadium’s red bowl and green field from the air.",
+    "byline": "Ichabod · CC BY-SA 3.0",
+    "credit": "Ichabod, via Wikimedia Commons.",
+    "rights": "CC BY-SA 3.0",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "soldier-field",
+    "year": 2014,
+    "file": "a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Soldier_Field,_Chicago,_Illinois.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg/960px-Soldier_Field%2C_Chicago%2C_Illinois.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Aerial · May 2014",
+    "alt": "Soldier Field and the museum campus along Chicago’s lakefront seen from above.",
+    "byline": "Ken Lund · CC BY-SA 2.0",
+    "credit": "Ken Lund, via Wikimedia Commons.",
+    "rights": "CC BY-SA 2.0",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "exactSeason": true,
+    "confidence": "high"
+  },
+  {
+    "id": "geha-field-at-arrowhead-stadium",
+    "year": 2017,
+    "file": "b/b2/Truman_Sports_Complex_Aerial.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Truman_Sports_Complex_Aerial.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Truman_Sports_Complex_Aerial.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Truman_Sports_Complex_Aerial.jpg/960px-Truman_Sports_Complex_Aerial.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "caption": "Flyover · Jun 2017",
+    "alt": "An A-10 aircraft flies over the paired stadiums of the Truman Sports Complex.",
+    "byline": "Staff Sgt. Patrick Evenson",
+    "credit": "Staff Sgt. Patrick Evenson · US Air National Guard, via Wikimedia Commons. US public domain per Commons as an official US Air National Guard work.",
+    "rights": "US public domain per Commons as an official US Air National Guard work.",
+    "restrictions": "Keep attribution. Check jurisdiction and trademarks separately. No endorsement implied.",
+    "periodNote": "The caption gives June 2 and the metadata June 1. Only the month is used.",
+    "additionalSource": "https://www.dvidshub.net/image/3455387/10-formation-fly-over-missouri",
+    "confidence": "high"
+  },
+  {
+    "id": "los-angeles-memorial-coliseum",
+    "year": 2017,
+    "file": "6/64/LA_Memorial_Coliseum_aerial_view%2C_August_2017.jpg",
+    "caption": "Aerial · 2017",
+    "alt": "The Los Angeles Memorial Coliseum and green football field viewed from above.",
+    "byline": "Ron Reiring · CC BY 2.0",
+    "credit": "Ron Reiring, August 11, 2017 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:LA_Memorial_Coliseum_aerial_view,_August_2017.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/LA_Memorial_Coliseum_aerial_view%2C_August_2017.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/LA_Memorial_Coliseum_aerial_view%2C_August_2017.jpg/960px-LA_Memorial_Coliseum_aerial_view%2C_August_2017.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Content visually checked.",
+      "original": "3,600 × 2,474 pixels, file size: 8.14 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "evidence": "The caption and camera metadata agree on August 11, 2017. No specific contest is attributed.",
+    "confidence": "high"
   }
 ]

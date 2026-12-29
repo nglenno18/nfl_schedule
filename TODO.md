@@ -442,3 +442,16 @@ Local verification for 110–112 passed 13 Chromium scripts and ten Node scripts
 1. Open the 1960 Packers as owner. Verify stadium icons, the 1923 ownership key and dated marks for 1959 and 1970. Offline marks fall back to a shield. Inspect a milestone and return to the selected game.
 2. Check that the archive skips the standalone History card and retains owner access to Time Machine.
 3. Compare City Stadium and the November 20 game in Milwaukee. Both closed rows measured about 47 px at 375 and 1280 px. The modern title size, padding, minimum summary height and arrow dimensions matched. Expand to check dated facts and any available credited image. External media and account responses were simulated.
+
+#### Batch 7 • Historical images and team marks • December 29, 2026
+[Research plan and checkpoint](docs/superpowers/plans/2026-12-29-archive-7.md). The preceding batch shipped in #132. Preserve the separate map refinements, tour and supporting venue research.
+
+- [x] Add independently checked stadium images and game-specific artifacts to the period register. Keep dates and reuse conditions visible.
+- [x] Verify and integrate historical primary team and helmet marks with source, rights and date evidence.
+- [x] Prioritize APFA and NFL images from 1920–29, including defunct teams. Record holds and the exact reason a candidate cannot be used.
+- [x] Recount game and franchise coverage, test cards and logo fallbacks on phone and desktop layouts, and review against latest main.
+
+[Batch 7 results](docs/archive-research-7.md) · [Coverage by season, decade and franchise](docs/verified-coverage.json). 1,188 cards can show an image, including 149 in the 1920s. The dated mark catalog now covers 798 team-seasons through 2026.
+
+- [ ] Venue workstream — review the Normal Park newspaper caption for `1925-10-04-milwaukee-ARI` and associated [held photo](docs/period-photo-holds-7.json). Preserve the 1929 Thanksgiving discrepancy.
+- [ ] Continue the 617 unillustrated 1920s games and the 1960s. Seek period evidence for defunct-club emblems, 1940s–60s primary marks and the [nine unresolved designs](docs/historical-marks-7.json). Revisit Kezar rights and the Candlestick aerial date.

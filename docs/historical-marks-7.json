@@ -1,0 +1,450 @@
+{
+  "checked": "2026-12-29",
+  "scope": "Batch 7. Start seasons are inclusive and end seasons exclusive. The 2027 endpoint caps current records at the 2026 season. Modern digital representations identify only the matching design period. No claims about every game uniform are implied.",
+  "method": "Visually inspect the Commons original PNG or the exact linked PNG preview. Match design details and date bounds against team accounts and specialist design records. A Commons source link may point to the same SportsLogos entry that establishes the date. Credit is taken from the file page. Logos are linked remotely, with no files copied into the project.",
+  "availability": {
+    "viewed": "The original PNG opened and was visually checked. Later requests can fail.",
+    "viewedPreview": "The linked 250, 330 or 500 px PNG preview opened and was visually checked. No SVG is embedded."
+  },
+  "rights": {
+    "PD-textlogo": "Commons identifies simple shapes or lettering below the copyright originality threshold.",
+    "PD-US-no-notice": "Commons reports US publication without notice from 1931 through 1977. The published symbol can predate the specific palette and primary use listed here.",
+    "PD-shape": "Commons identifies the Dallas star as simple geometry.",
+    "PD-ineligible": "Commons identifies the Indianapolis horseshoe as common property without original authorship."
+  },
+  "restrictions": "These are source assessments. Trademark rights remain separate. Limit display to historical identification, avoid implying endorsement and check rights before redistribution or reuse in another jurisdiction.",
+  "marks": [
+    {
+      "id": "ARI",
+      "subject": "Arizona Cardinals",
+      "start": 1994,
+      "end": 2005,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Arizona_Cardnals_logo_(1994-2004).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Arizona_Cardnals_logo_%281994-2004%29.png",
+      "credit": "Moe Epsilon",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/292/Arizona-Cardinals-Logo/1994/Wordmark-Logo"
+      ],
+      "note": "The stacked red capitals begin with the Arizona name. The misspelling in the file path is part of the Commons filename."
+    },
+    {
+      "id": "ARI",
+      "subject": "Arizona Cardinals",
+      "start": 2005,
+      "end": 2027,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Arizona_Cardinals_logo_(2005).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Arizona_Cardinals_logo_%282005%29.png",
+      "credit": "Moe Epsilon",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/4609/Arizona-Cardinals-Logo/2005/Wordmark-Logo"
+      ],
+      "note": "Small, widely spaced ARIZONA above the revised CARDINALS lettering."
+    },
+    {
+      "id": "CHI",
+      "subject": "Chicago Bears",
+      "start": 2002,
+      "end": 2027,
+      "kind": "Helmet mark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Chicago_Bears_logo.svg/330px-Chicago_Bears_logo.svg.png",
+      "credit": "Chicago Bears",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/16936092002/Chicago-Bears-Logo/2002/Primary-Logo",
+        "https://news.sportslogos.net/2023/08/16/chicago-bears-promote-bear-head-to-sole-primary-logo-for-2023/football/"
+      ],
+      "note": "Orange wishbone C with white and navy trim. Use the 2002 shade. The club retained this helmet design when it became secondary in 2023."
+    },
+    {
+      "id": "CIN",
+      "subject": "Cincinnati Bengals",
+      "start": 1971,
+      "end": 1997,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cincinnati_Bengals_wordmark_(1971-1996).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Cincinnati_Bengals_wordmark_%281971-1996%29.png",
+      "credit": "Cincinnati Bengals",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/378/Cincinnati-Bengals-Logo/1971/Wordmark-Logo"
+      ],
+      "note": "Orange block letters with black outlines. The original PNG opened from the Commons file page in this batch."
+    },
+    {
+      "id": "CIN",
+      "subject": "Cincinnati Bengals",
+      "start": 2004,
+      "end": 2021,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cincinnati_Bengals_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Cincinnati_Bengals_logo.svg/330px-Cincinnati_Bengals_logo.svg.png",
+      "credit": "Cincinnati Bengals",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/403/Cincinnati-Bengals-Logo/2004/Primary-Logo",
+        "https://www.sportslogos.net/logos/view/15420492021/Cincinnati-Bengals-Logo/2021/Primary-Logo"
+      ],
+      "note": "The bright orange striped B matches the earlier design. Stop before the 2021 darkening of the orange."
+    },
+    {
+      "id": "CLE",
+      "subject": "Cleveland Browns",
+      "start": 2003,
+      "end": 2015,
+      "kind": "Alternate logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cleveland_Browns_B.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Cleveland_Browns_B.svg/330px-Cleveland_Browns_B.svg.png",
+      "credit": "Moe Epsilon",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/2tgfj27mexxtg6gt2mhwax6wr/Cleveland-Browns-Logo/2003/Alternate-Logo"
+      ],
+      "note": "Striped football with a brown B. This is an alternate team logo, distinct from the proposed 1965 helmet."
+    },
+    {
+      "id": "DAL",
+      "subject": "Dallas Cowboys",
+      "start": 2002,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dallas_Cowboys.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Dallas_Cowboys.svg/250px-Dallas_Cowboys.svg.png",
+      "credit": "Opertinicy",
+      "rightsId": "PD-shape",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/406/Dallas-Cowboys-Logo/2002/Primary-Logo"
+      ],
+      "note": "Double outline and dark navy star. Earlier stars had different outlines or shades of blue."
+    },
+    {
+      "id": "DET",
+      "subject": "Detroit Lions",
+      "start": 2009,
+      "end": 2017,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Detroit_Lions_new_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Detroit_Lions_new_wordmark.png",
+      "credit": "Detroit Lions",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/wwdjkfegovzbmzsddf5ll2u3t/Detroit-Lions-Logo/2009/Wordmark-Logo",
+        "https://www.sportslogos.net/logos/view/17036152017/Detroit-Lions-Logo/2017/Wordmark-Logo"
+      ],
+      "note": "The sweeping italic script preceded the 2017 lettering change."
+    },
+    {
+      "id": "DET",
+      "subject": "Detroit Lions",
+      "start": 2017,
+      "end": 2027,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Detroit_Lions_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Detroit_Lions_wordmark.png",
+      "credit": "Detroit Lions",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/17036152017/Detroit-Lions-Logo/2017/Wordmark-Logo"
+      ],
+      "note": "Blue, slanted block letters with angled details."
+    },
+    {
+      "id": "GB",
+      "subject": "Green Bay Packers",
+      "start": 1980,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Green_Bay_Packers_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Green_Bay_Packers_logo.svg/250px-Green_Bay_Packers_logo.svg.png",
+      "credit": "Daris Bayliss and Green Bay Packers",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/dcy03myfhffbki5d7il3/Green-Bay-Packers-Logo/1980/Primary-Logo",
+        "https://www.packers.com/news/pick-a-logo-any-logo-7539875"
+      ],
+      "note": "The yellow outside border distinguishes this primary logo from the earlier green oval. The club’s 1961 account concerns the helmet G."
+    },
+    {
+      "id": "IND",
+      "subject": "Indianapolis Colts",
+      "start": 2004,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Indianapolis_Colts_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Indianapolis_Colts_logo.svg/250px-Indianapolis_Colts_logo.svg.png",
+      "credit": "Indianapolis Colts",
+      "rightsId": "PD-ineligible",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/593/Indianapolis-Colts-Logo/2004/Primary-Logo"
+      ],
+      "note": "Use the darker blue seven-hole horseshoe in Indianapolis. Commons gives an approximate 2002 date and mentions Baltimore, but cites the current IND file. The design archive dates this blue to 2004."
+    },
+    {
+      "id": "KC",
+      "subject": "Kansas City Chiefs",
+      "start": 1972,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Kansas_City_Chiefs_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Kansas_City_Chiefs_logo.svg/500px-Kansas_City_Chiefs_logo.svg.png",
+      "credit": "Kansas City Chiefs",
+      "rightsId": "PD-US-no-notice",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/857/Kansas-City-Chiefs-Logo/1972/Primary-Logo"
+      ],
+      "note": "Interlocked red KC with black shadow on a white arrowhead. The 1972 change to the C distinguishes this primary logo from the helmet artwork."
+    },
+    {
+      "id": "LAR",
+      "subject": "Los Angeles Rams",
+      "start": 2016,
+      "end": 2017,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Rams_textlogo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Los_Angeles_Rams_textlogo.png/330px-Los_Angeles_Rams_textlogo.png",
+      "credit": "Los Angeles Rams",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/594172712016/Los-Angeles-Rams-Logo/2016/Wordmark-Logo"
+      ],
+      "note": "The navy and gold Los Angeles lettering appears here only for the first season back from St. Louis."
+    },
+    {
+      "id": "MIN",
+      "subject": "Minnesota Vikings",
+      "start": 1998,
+      "end": 2027,
+      "kind": "Alternate logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Minnesota_Vikings_V_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Minnesota_Vikings_V_logo.png",
+      "credit": "Minnesota Vikings",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/4qsdfvqw9p4aqiy79ebr/Minnesota-Vikings-Logo/1998/Alternate-Logo"
+      ],
+      "note": "Purple V with a gold outline and horn-shaped upper stroke."
+    },
+    {
+      "id": "NO",
+      "subject": "New Orleans Saints",
+      "start": 2017,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_Orleans_Saints_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/New_Orleans_Saints_logo.svg/250px-New_Orleans_Saints_logo.svg.png",
+      "credit": "New Orleans Saints",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/907/New-Orleans-Saints-Logo/2017/Primary-Logo"
+      ],
+      "note": "Old gold fleur-de-lis. The Commons May 2017 revision records the revised gold."
+    },
+    {
+      "id": "NYG",
+      "subject": "New York Giants",
+      "start": 2000,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_York_Giants_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/New_York_Giants_logo.svg/250px-New_York_Giants_logo.svg.png",
+      "credit": "Opertinicy",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/919/New-York-Giants-Logo/2000/Primary-Logo"
+      ],
+      "note": "The red trim distinguishes this blue ny from its helmet equivalent."
+    },
+    {
+      "id": "NYJ",
+      "subject": "New York Jets",
+      "start": 2024,
+      "end": 2027,
+      "kind": "Alternate logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_York_Jets_2024.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/New_York_Jets_2024.svg/330px-New_York_Jets_2024.svg.png",
+      "credit": "New York Jets",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/15292812024/New-York-Jets-Logo/2024/Alternate-Logo",
+        "https://www.sportslogos.net/logos/view/15274172024/New-York-Jets-Logo/2024/Primary-Logo"
+      ],
+      "note": "White JETS lettering and aircraft on the green oval identify the alternate version. Use only from the 2024 redesign."
+    },
+    {
+      "id": "PIT",
+      "subject": "Pittsburgh Steelers",
+      "start": 2012,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Steelers_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Pittsburgh_Steelers_logo.svg/250px-Pittsburgh_Steelers_logo.svg.png",
+      "credit": "Brighterorange",
+      "rightsId": "PD-US-no-notice",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/970/Pittsburgh-Steelers-Logo/2012/Primary-Logo"
+      ],
+      "note": "The Steelmark predates this particular gray ring, black outline and gold, red and blue palette."
+    },
+    {
+      "id": "SF",
+      "subject": "San Francisco 49ers",
+      "start": 2009,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:San_Francisco_49ers_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/San_Francisco_49ers_logo.svg/330px-San_Francisco_49ers_logo.svg.png",
+      "credit": "San Francisco 49ers and Stepshep",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/17994552009/San-Francisco-49ers-Logo/2009/Primary-Logo"
+      ],
+      "note": "Overlapping white SF inside a scarlet oval with gold and black trim."
+    },
+    {
+      "id": "TEN",
+      "subject": "Houston Oilers",
+      "start": 1980,
+      "end": 1997,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Houston_Oilers_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Houston_Oilers_logo.png",
+      "credit": "Unknown artist",
+      "rightsId": "PD-US-no-notice",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/581/Houston-Oilers-Logo/1980/Primary-Logo",
+        "https://news.sportslogos.net/2026/03/11/taking-a-look-at-the-tennessee-titans-logo-uniform-history/football/",
+        "https://www.tennesseetitans.com/news/the-story-behind-the-titans-unveiling-oilers-throwback-uniforms"
+      ],
+      "note": "The source link on Commons resolves to SportsLogos record 581 for the blue derrick with white and red borders. The design appeared on helmets by 1975. Limit primary-logo use to the documented 1980–96 Houston period."
+    },
+    {
+      "id": "TEN",
+      "subject": "Tennessee Oilers",
+      "start": 1997,
+      "end": 1999,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Houston_Oilers_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Houston_Oilers_logo.png",
+      "credit": "Unknown artist",
+      "rightsId": "PD-US-no-notice",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/1054/Tennessee-Oilers-Logo/1997/Primary-Logo",
+        "https://www.sportslogos.net/logos/view/581/Houston-Oilers-Logo/1980/Primary-Logo",
+        "https://www.tennesseetitans.com/news/the-story-behind-the-titans-unveiling-oilers-throwback-uniforms"
+      ],
+      "note": "Tennessee retained the light blue derrick with white and red borders during its two Oilers seasons. The Titans name starts in 1999."
+    },
+    {
+      "id": "WAS",
+      "subject": "Washington Football Team",
+      "start": 2020,
+      "end": 2022,
+      "kind": "Alternate logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Washington_football_team_wlogo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Washington_football_team_wlogo.svg/500px-Washington_football_team_wlogo.svg.png",
+      "credit": "Unknown artist",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/674193932020/Washington-Football-Team-Logo/2020/Alternate-Logo"
+      ],
+      "note": "Gold W on burgundy, specific to the interim name."
+    },
+    {
+      "id": "WAS",
+      "subject": "Washington Commanders",
+      "start": 2022,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Washington_Commanders_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Washington_Commanders_logo.svg/330px-Washington_Commanders_logo.svg.png",
+      "credit": "Washington Commanders",
+      "rightsId": "PD-textlogo",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/683260482022/Washington-Commanders-Logo/2022/Primary-Logo"
+      ],
+      "note": "The outlined burgundy and gold W debuted with the Commanders name."
+    }
+  ],
+  "holds": [
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1952%E2%80%931960).png",
+      "reason": "The 1952–60 caption cites an archived composite of uniform history. The original PNG did not open and the design archive splits the Lions’ primary marks in 1956.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/471/Detroit-Lions-Logo/1948/Primary-Logo"
+      ]
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ToledoT.svg",
+      "reason": "The Toledo Maroons T is a 2016 vectorization based on a retrospective history. Locate a 1922 or 1923 application before displaying it."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:00-logo-nfl-chicago-tigers-preview-rev-1.png",
+      "reason": "Commons traces the tiger head to a retrospective team page. Heritage describes a screened tiger on a Chicago pennant attributed to 1920, but an exact match between the designs remains unverified.",
+      "dating": [
+        "https://sports.ha.com/itm/football-collectibles/others/1920-chicago-tigers-pennant-from-inaugural-american-professional-football-association-nfl-season-/a/7190-81549.s",
+        "https://www.retroseasons.com/teams/chicago-tigers/"
+      ]
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_football_logo.png",
+      "reason": "The St. Louis Cardinals lettering is extracted from a composite. The circular arrangement is not proof of a standalone 1966 wordmark."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_England_Patriots_NE_logo.png",
+      "reason": "The NE monogram is attributed to merchandise and lacks official team use in the design archive.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/yel4gpyykcebgvtqz02x2fkes/New-England-Patriots-Logo/2000/Misc-Logo"
+      ]
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Steelers_(2025)_Logo.svg",
+      "reason": "The separate Steelers 2025 file is an uploader’s own work. The dated primary-logo record continues the 2012 design.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/970/Pittsburgh-Steelers-Logo/2012/Primary-Logo"
+      ]
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:LA_Rams_Logo.png",
+      "reason": "The LA mark uploaded in 2026 claims own work. An authoritative source for the exact design and a reliable rights assessment are still needed."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Lq3c-AAK-preview-rev-1.png",
+      "reason": "The Buffalo Bisons file dates the bison to 1925 but cites an Imgur upload. No contemporary football use or artist was established."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:ProvidenceSteamRoller1922.gif",
+      "reason": "The Providence GIF credits a secondary logo collection. Its filename predates the team’s 1925 NFL entrance. The 1927 game program shows a punter, and the 1928 championship pennant uses lettering. Neither establishes a display window for this GIF.",
+      "dating": [
+        "https://commons.wikimedia.org/wiki/File:Providence_Steam_Roller_program.jpg",
+        "https://commons.wikimedia.org/wiki/File:Steam_Roller_1928_World_Champions_pennant.jpg"
+      ]
+    }
+  ]
+}
