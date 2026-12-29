@@ -1,5 +1,11 @@
 # Stadium Season backlog
 
+## Tour refinements after PR #127
+
+- [ ] Slide 1. Move Miami up and left over Oklahoma, clear of Tennessee. Place the Mahomes bubble below the prior Miami position. Keep the pins visible and move “Well, now you know!” above the Bears stadium card.
+- [ ] Slide 3. Spotlight the Same-conference standings two-game explanation in Division Rotation.
+- [ ] Slide 8. Rename Possible destinations to View Game Plan, keeping its current action and eight-slide progress.
+
 ## Guided tour — eight slides
 
 - [x] Keep Playoff Picture and Cheer Chart together on slide 4. Start at the picture. Allow manual scrolling within the preview or Next to scroll to the same team's chart without advancing progress. Once reached by either route, Next opens Game Day (5). Preserve the no-chart fallback and reset on return.
