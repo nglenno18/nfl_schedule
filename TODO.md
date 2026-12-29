@@ -337,7 +337,7 @@ Owner feedback following the approved local 81–86 build (implementation commit
 - Local evidence batch 2 adds 9,289 corroborated locations. Added evidence links, corrected the playback map lookup, and retained the 1950 Rams–Eagles conflict without a pin. The two existing record notices still work on ranged selections. Review also corrected duplicate and misordered franchise cards, bringing the event count to 116. A newly registered venue brings the linked period collection to 159.
 
 - Local evidence batch 3 brings the total to 9,490 added venue annotations, including all 66 games in 1921. The original 1934 Brooklyn–Detroit record now displays the verified Monday game and both dates. All 12 games in the separate 1960 Green Bay route agree. See the [integration checkpoint](docs/verified-archive.md), [coverage and open IDs](docs/verified-coverage.json) and [competing accounts](docs/venue-decisions.json).
-- [ ] Continue work on 402 unnamed locations, 107 named games without map points, 1,029 separate modern schedule proposals, period assets and source permissions. Prioritize the 1950 Rams–Eagles conflict, 1927 field, 1926 and 1924.
+- [x] Audit the 402 unnamed game locations from the preceding release. See the venue follow-up below for the remaining work.
 - Passed 12 Chromium suites at 375 and 1280 px, 10 Node suites, validation, coverage and asset freshness, and baseline checks on earlier annotations, game rows and identity keys. Browser checks used local fixtures. Physical devices, live identity providers, public media permissions and production delivery remain unverified.
 
 #### 93–97 — Round 4 feedback on deployed PR #122
@@ -361,4 +361,10 @@ PR #122 merged and deployed as 05af108. GitHub Pages and archive checks succeede
 
 - [x] Owner authorized merging and deploying the verified research at local checkpoint 755c9df. The release also disables automatic image lookup for the new annotations and 81 new venue labels. Only previously curated images are eligible to appear for them. The release preserves the Round 4 interface merged in PR #123 and adds the remaining 201 annotations. The counts above for that earlier build are superseded by 15,983 mapped, 107 named without a usable pin and 402 without a verified venue.
 - [x] [PR #124](https://github.com/nglenno18/nfl_schedule/pull/124) merged as d9b6307. [Pages run 134](https://github.com/nglenno18/nfl_schedule/actions/runs/52432290882) succeeded. The live browser loaded the new 1934 explanation with the older field registry. Apply the existing asset versioning to the three linked venue files and verify the live date and field together.
-- [ ] Keep 1924, 1926 and later follow-up evidence separate pending review. Continue the two named disputes for 1927 and 1950.
+- [x] [PR #125](https://github.com/nglenno18/nfl_schedule/pull/125) merged as 13b5949. [Pages run 135](https://github.com/nglenno18/nfl_schedule/actions/runs/52433105306) deployed the versioned archive. Live verification confirmed both notices, the Monday result and venue for 1934, no pin for 1927 and 50 of 66 mapped for 1921 after refresh.
+
+#### Verified venue follow-up • December 28, 2026
+
+- [x] Audit all 402 unknown venues at 13b5949. Review the owner-approved 301-game batch in an isolated worktree on `research/verified-venues-301-c047`. The [archive checkpoint](docs/verified-archive.md) records scope and reproduction. Keep the private research ledgers and image files outside the release.
+- [x] Add 286 mapped games and 15 venue names without coordinates. Rebuild the registry, home spans, playback and [coverage reports](docs/verified-coverage.json). The four outstanding postseason games now have sites. All 16,492 results retain their identities. Both discrepancy notices retain their behavior.
+- [ ] Investigate the 76 flagged leads and 25 holds, especially Philadelphia in 1950, Detroit in 1927 and the remaining 1924 and 1926 conflicts. Confirm the disputed Chicago sites using contemporary accounts. Locate precise points for the 122 named games without usable pins, starting with Lakeside Park in Canton. Continue the separate 1,029 modern proposals, period media and permissions research.
