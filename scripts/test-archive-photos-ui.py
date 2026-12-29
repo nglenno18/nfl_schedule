@@ -44,6 +44,7 @@ with sync_playwright() as pw:
                 q(".season-slider").evaluate("s=>{s.value=s.max;s.dispatchEvent(new Event('input'))}")
                 q('.season-map[data-game="1950-12-24-LAR-CLE"]').wait_for()
                 assert not card.locator("details").evaluate("d=>d.open")
+            card.locator("summary").click()
             image = card.locator(".venue-photo img")
             image.wait_for()
             assert image.get_attribute("src") == row["previewUrl"]

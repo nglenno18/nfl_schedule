@@ -28,6 +28,8 @@ def check(browser, origin, width):
     def visit(name):
         q(".venue-track button").filter(has_text=name).first.tap()
         card.get_by_text(name, exact=True).first.wait_for()
+        assert card.locator("details:not([open])").count()
+        card.locator("summary").click()
         assert card.locator(".sf-stats").count(), f"No historical statistics for {name}"
         assert card.evaluate("c=>c.getBoundingClientRect().top >= document.querySelector('.atlas-canvas').getBoundingClientRect().bottom")
         assert card.evaluate("c=>c.scrollWidth<=c.clientWidth+1")
@@ -44,7 +46,7 @@ def check(browser, origin, width):
     assert "Sep 1960" in card.inner_text() and "Jahnke" in card.inner_text()
     assert "36,011" not in card.text_content()
     assert stat("Games · 1960") == "2" and stat("Opened") == "1953"
-    assert card.evaluate("c=>getComputedStyle(c).borderLeftColor==='rgb(32, 55, 49)'")
+    assert card.locator("details").evaluate("c=>getComputedStyle(c).borderLeftColor==='rgb(32, 55, 49)'")
     card.locator(".venue-photo button").press("Enter")
     dialog = page.get_by_role("dialog")
     assert "cropped" in dialog.inner_text() and "Robert Jahnke" in dialog.inner_text()
@@ -65,10 +67,10 @@ def check(browser, origin, width):
     assert not card.locator(".venue-photo").count()
 
     q(".venue-track button").filter(has_text="City Stadium").last.tap()
+    card.locator("summary").press("Enter")
     card.get_by_text("City Stadium", exact=True).wait_for()
     assert stat("Seats · 1960") == "32,154" and stat("Games · 1960") == "4"
     assert stat("Renamed") == "1965" and not card.locator(".venue-photo").count()
-    card.locator("summary").press("Enter")
     assert card.locator('.venue-more a[href*="lambeaus-return-to-green-bay"]').is_visible()
     visit("Lambeau Field")
     assert stat("Former name") == "City Stadium"
@@ -77,7 +79,7 @@ def check(browser, origin, width):
 
     page.get_by_role("button", name="Return to selected game").click()
     q(".season-slider").evaluate("s=>{s.value=8;s.dispatchEvent(new Event('input'))}")
-    image.wait_for()
+    assert not image.is_visible()
     assert not card.locator(".sf-stats").is_visible()
     card.locator("summary").tap()
     image.wait_for()
@@ -95,7 +97,6 @@ def check(browser, origin, width):
     q(".route-pin.selected").wait_for()
     before = len(requests)
     visit("Milwaukee County Stadium")
-    card.locator("summary").press("Enter")
     assert "1994" in card.inner_text() and not card.locator(".venue-photo").count()
     assert not any("Milwaukee_Braves" in url for url in requests[before:])
     assert not errors, errors

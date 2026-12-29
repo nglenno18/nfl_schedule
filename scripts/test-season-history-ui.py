@@ -31,7 +31,7 @@ with sync_playwright() as pw:
         assert q(".past-game[open]").count()==1
         q("#season").select_option("1921")
         q("#past .archive-refine summary").wait_for()
-        assert "Decatur → Chicago" in q(".season-history").inner_text()
+        assert not q("#past .season-history").count()
         page.evaluate("location.hash='season=1994&archiveTeam=CHI'")
         page.wait_for_function("document.querySelector('#past-year')?.value==='1994'")
         expand_team_filters(page)

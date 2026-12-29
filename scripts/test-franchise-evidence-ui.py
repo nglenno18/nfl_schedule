@@ -27,8 +27,8 @@ with sync_playwright() as pw:
         q(".franchise-highlights button").filter(has_text="1934").click()
         assert "1934-11-06" in q(".franchise-event-card").inner_text()
         select(1944,"joint44")
-        assert q(".franchise-highlights button span:last-child").all_text_contents()==["Wartime partnership","Partnership ends"]
-        q(".franchise-highlights button").first.click()
+        assert q(".franchise-highlights button:not([data-kind]) > span:last-child").all_text_contents()==["Wartime partnership","Partnership ends"]
+        q(".franchise-highlights button").filter(has_text="Wartime partnership").click()
         assert q(".franchise-event-card .franchise-branch").count()==2
         select(1921,"GB")
         dates=q(".franchise-highlights button").filter(has_text="1921").all_text_contents()
