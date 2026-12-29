@@ -21,9 +21,10 @@ with sync_playwright() as pw:
         controls = q(".season-controls")
         assert controls.evaluate("""c=>c.scrollWidth<=c.clientWidth+1 && c.offsetHeight<=50 &&
           new Set([...c.querySelectorAll('button')].map(b=>b.getBoundingClientRect().top)).size===1""")
-        expect(q(".route-pin")).to_have_count(2)
+        assert q(".route-pin").count() >= 2
         expect(q(".route-pin.selected")).to_have_attribute("aria-label",re.compile("Green Bay"))
-        assert not q(".route-pin text,.atlas-canvas svg line").count()
+        expect(q(".route-pin.selected .pin-number")).to_have_text("8")
+        assert not q(".atlas-canvas svg line").count()
         expect(q(".venue-body .st-hosts")).to_contain_text("Green Bay Packers")
         expect(q(".venue-body .sf-toggle-sub")).to_contain_text("1957")
         assert q(".venue-card").bounding_box()["height"]<85

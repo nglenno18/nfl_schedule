@@ -87,7 +87,7 @@ with sync_playwright() as pw:
             q(".atlas-fit").tap()
         q(".venue-track button").filter(has_text="Milwaukee County").tap()
         pins=q(".route-pin")
-        assert pins.count()==2
+        assert pins.count()>=2
         assert q(".route-pin.selected").get_attribute("data-number")=="7"
         assert q(".stadium-leg").count()>=1
         assert q(".season-stop .sf-stats").count()
@@ -109,12 +109,15 @@ with sync_playwright() as pw:
             q(".atlas-zoom button").first.tap()
             page.wait_for_function("w=>+document.querySelector('.atlas-canvas svg').getAttribute('viewBox').split(' ')[2]<w/1.45",arg=pinched)
             cdp.detach()
-            q(".atlas-fit").tap()
+        q(".atlas-fit").tap()
+        page.wait_for_function("""document.querySelectorAll('.route-pin').length===2 && document.querySelector('.route-pin[data-number="1"]')""")
         q(".route-pin:not(.selected)").tap()
         assert "Hagemeister Park" in q(".season-stop").inner_text()
-        q(".route-pin.selected").press("Enter")
+        # The two parks sharing a map point remain keyboard accessible.
         q(".route-pin.selected").press("Enter")
         assert "Original City Stadium" in q(".season-stop").inner_text()
+        q(".atlas-fit").tap()
+        page.wait_for_function("document.querySelectorAll('.route-pin').length===2")
         q(".route-pin.selected").press("Enter")
         assert "City Stadium" in q(".season-stop").inner_text()
         q(".venue-track button").filter(has_text="Lambeau Field").tap()

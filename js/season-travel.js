@@ -1,5 +1,5 @@
 import {atlasControls} from "./atlas-controls.js";
-import {stadiumRoute,drawStadiumRoute} from "./stadium-route.js";
+import {stadiumRoute,drawStadiumRoute,routeFrame} from "./stadium-route.js";
 import {teamMark} from "./era.js";
 import {coordinates,venueCard} from "./stadium-history.js";
 // Dates are the common unit across the archive. Empty dates do not imply byes.
@@ -71,44 +71,111 @@ function seasonAtlas(svg,map,sites,markets,choose){
   const base=svgNode("g",{}), layer=svgNode("g",{"pointer-events":"none"});
   svg.append(svgNode("path",{d:map.land,fill:"var(--land)"}),
     svgNode("path",{d:map.borders,stroke:"var(--border)",fill:"none","vector-effect":"non-scaling-stroke"}),base,layer);
-  let current,gameZoom=1;
-  const controls=atlasControls(svg,draw,()=>{current.fit=true;},{maxZoom:()=>current?.route?64:8,stepZoom});
+  let current,gameZoom=1,animation;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const controls=atlasControls(svg,draw,()=>{current.fit=true;current.local=false;},
+    {maxZoom:()=>current?.route?Math.max(8,current.extent/.0015):8,stepZoom,
+      onInput(){
+        // Stop synchronously. A queued settle frame could overwrite Fit,
+        // pan or pinch before the next controls redraw.
+        cancelAnimationFrame(animation);
+        current.manual=true;
+      }});
   function stepZoom(factor){
     const {value,x,y}=controls.view;
-    // The first step out of Fit follows the selected venue. After a drag
+    // Button zoom follows the selected venue. After a drag
     // or pinch, retain the user's projection center and magnification.
-    if(current.route&&current.xy&&factor>1&&current.fit&&value===1&&!x&&!y)current.fit=false;
-    if(current.route&&factor<1&&value*factor<=1){controls.fit();return;}
+    if(current.route&&current.xy&&factor>1&&!x&&!y){
+      current.fit=false;
+      current.center=current.xy;
+    }
+    if(current.route&&factor<1&&value>=1&&value*factor<=1){controls.fit();return;}
     controls.zoom(factor);
   }
+  function drawRoute(w,h){
+    const {route,open,xy,origin}=current;
+    const overview=routeFrame(route.pins,w,h);
+    current.extent=overview.scale;
+    function paint(frame,from,settling=false){
+      if(frame){
+        controls.center(overview.scale/frame.scale);
+        current.center=[frame.cx,frame.cy];
+      }
+      const {x,y,value}=controls.view;
+      const scale=overview.scale/value;
+      const [cx,cy]=current.fit?[overview.cx,overview.cy]:current.center;
+      const left=cx-(w/2+x)*scale,top=cy-(h/2+y)*scale;
+      const focused=layer.contains(document.activeElement);
+      layer.replaceChildren();
+      svg.setAttribute("viewBox",[left,top,w*scale,h*scale].join(" "));
+      const travel=drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin:from,settling});
+      if(focused)layer.querySelector(".route-pin.selected")?.focus({preventScroll:true});
+      return travel;
+    }
+    const target=current.local?routeFrame(route.pins,w,h,xy):null;
+    current.local=false;
+    current.origin=null;
+    if(!origin||reduced.matches)return paint(target);
+
+    // Fit only this pair. Even a very short leg needs space between tap targets.
+    const start=routeFrame([origin,{point:xy}],w,h);
+    const [a,b]=origin.point;
+    const separation=Math.hypot(a-xy[0],b-xy[1]);
+    if(separation/start.scale<100){
+      start.scale=separation/100;
+      start.cx=(a+xy[0])/2;
+      start.cy=(b+xy[1])/2-10*start.scale;
+    }
+    const advance=paint(start,origin);
+    advance(0);
+    const began=performance.now();
+    function tick(now){
+      const elapsed=Math.max(0,now-began);
+      if(elapsed>=1440||reduced.matches){
+        paint(target);
+        return;
+      }
+      if(elapsed<=1050){
+        advance(Math.min(1,elapsed/900));
+      }else{
+        // Ease back to the local view about the destination. Interpolate
+        // in screen space so large changes of scale never lose the star.
+        const t=(elapsed-1050)/390;
+        const f=t*t*(3-2*t);
+        const scale=start.scale*(target.scale/start.scale)**f;
+        const center=(p,u,v)=>p+scale*((1-f)*(u-p)/start.scale+f*(v-p)/target.scale);
+        paint({scale,cx:center(xy[0],start.cx,target.cx),cy:center(xy[1],start.cy,target.cy)},null,true);
+      }
+      animation=requestAnimationFrame(tick);
+    }
+    animation=requestAnimationFrame(tick);
+  }
   function draw(){
+    cancelAnimationFrame(animation);
     if(!current||!svg.clientWidth)return;
-    const {site,xy,paths,route,context,open,fit}=current;
+    const {site,xy,paths,route,context,fit}=current;
+    base.replaceChildren();
+    if(route)return drawRoute(svg.clientWidth,svg.clientHeight);
+    layer.replaceChildren();
     const {x,y,value:zoom}=controls.view;
     const visibleMarkets=xy?markets:context;
     const fitTrip=fit&&paths.length;
-    const points=route?route.pins.map(pin=>pin.point):fitTrip?paths.flat():[...visibleMarkets.values()];
+    const points=fitTrip?paths.flat():[...visibleMarkets.values()];
     const bounds=k=>[Math.min(...points.map(p=>p[k])),Math.max(...points.map(p=>p[k]))];
     const [west,east]=bounds(0),[north,south]=bounds(1);
     const w=svg.clientWidth,h=svg.clientHeight;
     const overview=points.length?[(east+west)/2,(north+south)/2]:[480,300];
-    const extent=(route||fitTrip)&&points.length?
-      Math.max(route?.pins.length>1 ? .08 : Math.max(.32,200/w),
+    const extent=fitTrip&&points.length?
+      Math.max(.32,200/w,
         (east-west)/Math.max(1,w-120),(south-north)/Math.max(1,h-116)):
       xy?Math.max(.32,200/w):points.length?
         Math.max(160/w,(east-west)*1.6/w,(south-north)*1.85/h):Math.max(960/w,600/h);
     const scale=extent/zoom;
     // Keep the same projection center during a pinch, even as it crosses 1x.
     // Only an explicit selection or Fit changes the center.
-    const [cx,cy]=fit&&(route||fitTrip)?overview:xy??overview;
+    const [cx,cy]=fitTrip?overview:xy??overview;
     const left=cx-(w/2+x)*scale,top=cy-(h/2+y)*scale;
     svg.setAttribute("viewBox",[left,top,w*scale,h*scale].join(" "));
-    base.replaceChildren();
-    layer.replaceChildren();
-    if(route){
-      drawStadiumRoute(layer,route,{left,top,scale,w,h,open});
-      return;
-    }
     // Exclude the zoom buttons and legend as well as previously placed text.
     const occupied=[[0,112,22],[0,112,39]];
     function dot(p,r,fill,stroke,parent=base){
@@ -174,21 +241,28 @@ function seasonAtlas(svg,map,sites,markets,choose){
     }
     for(const [city,p] of visibleMarkets)if(!named.has(city))label(p,city);
   }
-  const observer=new ResizeObserver(draw);
+  const observer=new ResizeObserver(()=>{
+    if(current?.route&&!current.manual&&!current.fit)current.local=true;
+    draw();
+  });
   observer.observe(svg);
   return {
-    select(site,xy,{paths=[],route,context=new Map(),open}={}){
-      // Switching to a stadium fits the sequence. Going back restores the
+    select(site,xy,{paths=[],route,context=new Map(),open,initial}={}){
+      // Initial load fits the sequence. Going back restores the
       // user's game scale, including after a game with no verified point.
       if(current?.xy&&!current.route)gameZoom=controls.view.value;
-      if(route)controls.center(current?.route?controls.view.value:1);
+      if(route)controls.center(1);
       else controls.center(xy?gameZoom:1);
-      current={site,xy,paths,route,context,open,fit:!!route&&controls.view.value<=1};
+      const local=!!(route&&xy&&!initial);
+      const last=current?.route?.pins.find(p=>p.selected);
+      const origin=local&&last&&route.pins.find(p=>p.number===last.number&&!p.selected&&
+        (p.point[0]!==xy[0]||p.point[1]!==xy[1]));
+      current={site,xy,paths,route,context,open,local,origin,fit:!!route&&!local};
       draw();
     },
     zoom:stepZoom,
     fit:controls.fit,
-    destroy(){observer.disconnect();controls.destroy();}
+    destroy(){cancelAnimationFrame(animation);observer.disconnect();controls.destroy();}
   };
 }
 
@@ -409,10 +483,14 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
       positionText.setAttribute("aria-description",positionText.title);
     }
     const route=stadiumRoute(stops,i,curated);
-    const number=route.pins.find(pin=>pin.selected)?.number;
-    coverage.textContent=number?"Stadium "+number+" of "+route.pins.length:"Location unmapped";
+    const {number,total}=route;
+    const shared=point&&route.pins.some(pin=>!pin.selected&&String(pin.point)===String(point));
+    coverage.textContent=number?"Stadium "+number+" of "+total:"Location unmapped";
+    if(number&&!point)coverage.textContent+=" · Unmapped";
+    else if(shared)coverage.textContent+=" · Shared point";
+    else if(site.precision&&site.precision!=="facility")coverage.textContent+=" · Approx.";
     coverage.title="Dotted lines follow first use. Home dates may overlap. Unmapped stadiums stay on the timeline.";
-    atlas.select(site,point,{route,open});
+    atlas.select(site,point,{route,open,initial});
     if(!initial)panel.scrollIntoView({block:"nearest"});
   }
   function focusGame(game){
