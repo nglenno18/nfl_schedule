@@ -1,0 +1,75 @@
+{
+  "checked": "2026-12-29",
+  "method": "Web rendered original+published preview for four standard records and circa-1995 Soldier Field; rendered two mirror direct previews. No local network endpoint testing or production browser request verified. Exclusion and actual display selection assessed independently.",
+  "samples": [
+    {
+      "file": "c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+      "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg/960px-Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+      "originalRendered": true,
+      "previewRendered": true,
+      "productionDelivery": "not tested"
+    },
+    {
+      "file": "c/c5/MetLife_Stadium_2022.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_2022.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MetLife_Stadium_2022.jpg",
+      "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/MetLife_Stadium_2022.jpg/960px-MetLife_Stadium_2022.jpg",
+      "originalRendered": true,
+      "previewRendered": true,
+      "productionDelivery": "not tested"
+    },
+    {
+      "file": "f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+      "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg/960px-2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+      "originalRendered": true,
+      "previewRendered": true,
+      "productionDelivery": "not tested"
+    },
+    {
+      "file": "0/0a/Jets-Cowboys_Pregame.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jets-Cowboys_Pregame.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Jets-Cowboys_Pregame.jpg",
+      "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jets-Cowboys_Pregame.jpg/960px-Jets-Cowboys_Pregame.jpg",
+      "originalRendered": true,
+      "previewRendered": true,
+      "productionDelivery": "not tested"
+    },
+    {
+      "file": "b/b1/1995_Airport_Meigs_Field_KB_102-21.jpg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:1995_Airport_Meigs_Field_KB_102-21.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/1995_Airport_Meigs_Field_KB_102-21.jpg",
+      "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/1995_Airport_Meigs_Field_KB_102-21.jpg/960px-1995_Airport_Meigs_Field_KB_102-21.jpg",
+      "originalRendered": true,
+      "previewRendered": true,
+      "productionDelivery": "not tested"
+    },
+    {
+      "file": "nara-mirror/giants-stadium-1986-aa564d.jpg",
+      "sourcePage": "https://nara.getarchive.net/media/spectators-at-giants-stadium-stand-as-performers-create-an-american-flag-on-aa564d",
+      "url": "https://cache.getarchive.net/Prod/thumb/cdn10/L3Bob3RvLzE5ODYvMDcvMDQvc3BlY3RhdG9ycy1hdC1naWFudHMtc3RhZGl1bS1zdGFuZC1hcy1wZXJmb3JtZXJzLWNyZWF0ZS1hbi1hbWVyaWNhbi1mbGFnLW9uLWFhNTY0ZC0xMDI0LmpwZw==/320/216/jpg",
+      "previewRendered": true,
+      "originalRendered": false,
+      "productionDelivery": "requires exact endpoint pin and primary agency verification"
+    },
+    {
+      "file": "dvids-mirror/giants-stadium-2000-buf-nyj-385632.jpg",
+      "sourcePage": "https://nara.getarchive.net/media/military-appreciation-game-385632",
+      "url": "https://cache.getarchive.net/Prod/thumb/cdn2/L3Bob3RvLzIwMDAvMDkvMTcvbWlsaXRhcnktYXBwcmVjaWF0aW9uLWdhbWUtMzg1NjMyLTEwMjQuanBn/320/418/jpg",
+      "previewRendered": true,
+      "originalRendered": false,
+      "productionDelivery": "requires exact endpoint pin and primary agency verification"
+    },
+    {
+      "file": "clinton-library/42-WHPO-P16964-05A.jpg",
+      "sourcePage": "https://www.clintonlibrary.gov/galleries/1994-fifa-world-cup-photo-gallery",
+      "url": "https://www.clintonlibrary.gov/sites/default/files/catalog/42-WHPO-P16964-05A.jpg",
+      "originalRendered": true,
+      "previewRendered": true,
+      "productionDelivery": "requires exact source and endpoint pin and live browser check"
+    }
+  ]
+}

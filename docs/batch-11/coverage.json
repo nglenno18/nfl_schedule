@@ -1,0 +1,3685 @@
+{
+  "base": "2da3c9c0cf8ee94e54246e04f264c53235d1d0a6",
+  "scope": "1920–2022 unique actual games; franchise appearances count both participants separately, joint participants retain their own IDs. No modern images added. Projection only.",
+  "baseline": {
+    "totals": {
+      "games": 16492,
+      "mapped": 16346,
+      "illustratedCards": 2018,
+      "photoEligible": 1991,
+      "datedMarkAppearances": 14016,
+      "namedWithoutPoint": 121,
+      "highAdditions": 9448,
+      "illustrationEligible": 8,
+      "mediumAdditions": 419,
+      "unknown": 25,
+      "eventPhotos": 69,
+      "programEligible": 27
+    },
+    "display": {
+      "scheduledVenues": 167,
+      "venuesWithGeneralView": 89,
+      "venuesWithoutGeneralView": 78,
+      "eligibleVenueFiles": 280,
+      "eligibleProgramFiles": 27,
+      "eligibleIllustrations": 1,
+      "facilityIds": 93,
+      "gameWindow": {
+        "datedDesigns": 52,
+        "datedTeamSeasons": 873
+      },
+      "datedDesigns": {
+        "Primary logo": 21,
+        "Wordmark": 24,
+        "Helmet mark": 2,
+        "Championship graphic": 1,
+        "Alternate logo": 4,
+        "Program graphic": 1
+      },
+      "datedTeamSeasons": 932
+    }
+  },
+  "exact": {
+    "name": "Current builder / existing allowed sources",
+    "totals": {
+      "games": 16492,
+      "mapped": 16346,
+      "illustratedCards": 2070,
+      "photoEligible": 2043,
+      "datedMarkAppearances": 14016,
+      "namedWithoutPoint": 121,
+      "highAdditions": 9448,
+      "illustrationEligible": 8,
+      "mediumAdditions": 419,
+      "unknown": 25,
+      "eventPhotos": 70,
+      "programEligible": 27
+    },
+    "display": {
+      "scheduledVenues": 167,
+      "venuesWithGeneralView": 89,
+      "venuesWithoutGeneralView": 78,
+      "eligibleVenueFiles": 284,
+      "eligibleProgramFiles": 27,
+      "eligibleIllustrations": 1,
+      "facilityIds": 93,
+      "gameWindow": {
+        "datedDesigns": 52,
+        "datedTeamSeasons": 873
+      },
+      "datedDesigns": {
+        "Primary logo": 21,
+        "Wordmark": 24,
+        "Helmet mark": 2,
+        "Championship graphic": 1,
+        "Alternate logo": 4,
+        "Program graphic": 1
+      },
+      "datedTeamSeasons": 932
+    },
+    "newlyIllustrated": 52,
+    "newGameIds": [
+      "2011-09-11-DAL-NYJ",
+      "2013-09-08-TB-NYJ",
+      "2013-09-15-DEN-NYG",
+      "2013-09-22-BUF-NYJ",
+      "2013-10-06-PHI-NYG",
+      "2013-10-13-PIT-NYJ",
+      "2013-10-20-NE-NYJ",
+      "2013-10-21-MIN-NYG",
+      "2013-11-03-NO-NYJ",
+      "2013-11-10-LV-NYG",
+      "2013-11-17-GB-NYG",
+      "2013-11-24-DAL-NYG",
+      "2013-12-01-MIA-NYJ",
+      "2013-12-08-LV-NYJ",
+      "2013-12-15-SEA-NYG",
+      "2013-12-22-CLE-NYJ",
+      "2013-12-29-WAS-NYG",
+      "2014-02-02-SEA-DEN",
+      "2022-09-08-BUF-LAR",
+      "2022-09-11-BAL-NYJ",
+      "2022-09-11-LV-LAC",
+      "2022-09-18-ATL-LAR",
+      "2022-09-18-CAR-NYG",
+      "2022-09-25-CIN-NYJ",
+      "2022-09-25-JAX-LAC",
+      "2022-09-26-DAL-NYG",
+      "2022-10-02-CHI-NYG",
+      "2022-10-09-DAL-LAR",
+      "2022-10-09-MIA-NYJ",
+      "2022-10-16-BAL-NYG",
+      "2022-10-16-CAR-LAR",
+      "2022-10-17-DEN-LAC",
+      "2022-10-23-SEA-LAC",
+      "2022-10-30-NE-NYJ",
+      "2022-10-30-SF-LAR",
+      "2022-11-06-BUF-NYJ",
+      "2022-11-13-ARI-LAR",
+      "2022-11-13-HOU-NYG",
+      "2022-11-20-DET-NYG",
+      "2022-11-20-KC-LAC",
+      "2022-11-27-CHI-NYJ",
+      "2022-12-04-SEA-LAR",
+      "2022-12-04-WAS-NYG",
+      "2022-12-08-LV-LAR",
+      "2022-12-11-MIA-LAC",
+      "2022-12-11-PHI-NYG",
+      "2022-12-18-DET-NYJ",
+      "2022-12-18-TEN-LAC",
+      "2022-12-22-JAX-NYJ",
+      "2022-12-25-DEN-LAR",
+      "2023-01-01-IND-NYG",
+      "2023-01-01-LAR-LAC"
+    ],
+    "matchedGameIds": {
+      "0/0a/Jets-Cowboys_Pregame.jpg": [
+        "2011-09-11-DAL-NYJ"
+      ],
+      "c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg": [
+        "2013-09-08-TB-NYJ",
+        "2013-09-15-DEN-NYG",
+        "2013-09-22-BUF-NYJ",
+        "2013-10-06-PHI-NYG",
+        "2013-10-13-PIT-NYJ",
+        "2013-10-20-NE-NYJ",
+        "2013-10-21-MIN-NYG",
+        "2013-11-03-NO-NYJ",
+        "2013-11-10-LV-NYG",
+        "2013-11-17-GB-NYG",
+        "2013-11-24-DAL-NYG",
+        "2013-12-01-MIA-NYJ",
+        "2013-12-08-LV-NYJ",
+        "2013-12-15-SEA-NYG",
+        "2013-12-22-CLE-NYJ",
+        "2013-12-29-WAS-NYG",
+        "2014-02-02-SEA-DEN"
+      ],
+      "f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg": [
+        "2022-09-08-BUF-LAR",
+        "2022-09-11-LV-LAC",
+        "2022-09-18-ATL-LAR",
+        "2022-09-25-JAX-LAC",
+        "2022-10-09-DAL-LAR",
+        "2022-10-16-CAR-LAR",
+        "2022-10-17-DEN-LAC",
+        "2022-10-23-SEA-LAC",
+        "2022-10-30-SF-LAR",
+        "2022-11-13-ARI-LAR",
+        "2022-11-20-KC-LAC",
+        "2022-12-04-SEA-LAR",
+        "2022-12-08-LV-LAR",
+        "2022-12-11-MIA-LAC",
+        "2022-12-18-TEN-LAC",
+        "2022-12-25-DEN-LAR",
+        "2023-01-01-LAR-LAC"
+      ],
+      "c/c5/MetLife_Stadium_2022.jpg": [
+        "2022-09-11-BAL-NYJ",
+        "2022-09-18-CAR-NYG",
+        "2022-09-25-CIN-NYJ",
+        "2022-09-26-DAL-NYG",
+        "2022-10-02-CHI-NYG",
+        "2022-10-09-MIA-NYJ",
+        "2022-10-16-BAL-NYG",
+        "2022-10-30-NE-NYJ",
+        "2022-11-06-BUF-NYJ",
+        "2022-11-13-HOU-NYG",
+        "2022-11-20-DET-NYG",
+        "2022-11-27-CHI-NYJ",
+        "2022-12-04-WAS-NYG",
+        "2022-12-11-PHI-NYG",
+        "2022-12-18-DET-NYJ",
+        "2022-12-22-JAX-NYJ",
+        "2023-01-01-IND-NYG"
+      ]
+    },
+    "soldierField1995": [],
+    "bySeason": {
+      "2011": {
+        "before": {
+          "games": 267,
+          "illustratedCards": 46,
+          "photoEligible": 46,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 267,
+          "illustratedCards": 47,
+          "photoEligible": 47,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "2013": {
+        "before": {
+          "games": 267,
+          "illustratedCards": 45,
+          "photoEligible": 45,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 267,
+          "illustratedCards": 62,
+          "photoEligible": 62,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "2022": {
+        "before": {
+          "games": 284,
+          "illustratedCards": 33,
+          "photoEligible": 33,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 284,
+          "illustratedCards": 67,
+          "photoEligible": 67,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 34
+      }
+    },
+    "byVenue": {
+      "metlife-stadium": {
+        "before": {
+          "games": 212,
+          "illustratedCards": 16,
+          "photoEligible": 16,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 212,
+          "illustratedCards": 51,
+          "photoEligible": 51,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 35
+      },
+      "sofi-stadium": {
+        "before": {
+          "games": 53,
+          "illustratedCards": 20,
+          "photoEligible": 20,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 53,
+          "illustratedCards": 37,
+          "photoEligible": 37,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      }
+    },
+    "byFranchise": {
+      "ARI": {
+        "before": {
+          "games": 1415,
+          "illustratedCards": 194,
+          "photoEligible": 192,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 14
+        },
+        "after": {
+          "games": 1415,
+          "illustratedCards": 195,
+          "photoEligible": 193,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 14
+        },
+        "gain": 1
+      },
+      "CHI": {
+        "before": {
+          "games": 1484,
+          "illustratedCards": 395,
+          "photoEligible": 382,
+          "illustrationEligible": 8,
+          "programEligible": 11,
+          "eventPhotos": 20
+        },
+        "after": {
+          "games": 1484,
+          "illustratedCards": 397,
+          "photoEligible": 384,
+          "illustrationEligible": 8,
+          "programEligible": 11,
+          "eventPhotos": 20
+        },
+        "gain": 2
+      },
+      "GB": {
+        "before": {
+          "games": 1477,
+          "illustratedCards": 231,
+          "photoEligible": 226,
+          "illustrationEligible": 0,
+          "programEligible": 8,
+          "eventPhotos": 7
+        },
+        "after": {
+          "games": 1477,
+          "illustratedCards": 232,
+          "photoEligible": 227,
+          "illustrationEligible": 0,
+          "programEligible": 8,
+          "eventPhotos": 7
+        },
+        "gain": 1
+      },
+      "NYG": {
+        "before": {
+          "games": 1438,
+          "illustratedCards": 235,
+          "photoEligible": 232,
+          "illustrationEligible": 0,
+          "programEligible": 4,
+          "eventPhotos": 17
+        },
+        "after": {
+          "games": 1438,
+          "illustratedCards": 252,
+          "photoEligible": 249,
+          "illustrationEligible": 0,
+          "programEligible": 4,
+          "eventPhotos": 17
+        },
+        "gain": 17
+      },
+      "DET": {
+        "before": {
+          "games": 1335,
+          "illustratedCards": 161,
+          "photoEligible": 156,
+          "illustrationEligible": 0,
+          "programEligible": 7,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 1335,
+          "illustratedCards": 163,
+          "photoEligible": 158,
+          "illustrationEligible": 0,
+          "programEligible": 7,
+          "eventPhotos": 0
+        },
+        "gain": 2
+      },
+      "WAS": {
+        "before": {
+          "games": 1327,
+          "illustratedCards": 143,
+          "photoEligible": 141,
+          "illustrationEligible": 0,
+          "programEligible": 5,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1327,
+          "illustratedCards": 145,
+          "photoEligible": 143,
+          "illustrationEligible": 0,
+          "programEligible": 5,
+          "eventPhotos": 1
+        },
+        "gain": 2
+      },
+      "PIT": {
+        "before": {
+          "games": 1317,
+          "illustratedCards": 168,
+          "photoEligible": 168,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 1317,
+          "illustratedCards": 169,
+          "photoEligible": 169,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 1
+      },
+      "PHI": {
+        "before": {
+          "games": 1310,
+          "illustratedCards": 163,
+          "photoEligible": 161,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1310,
+          "illustratedCards": 165,
+          "photoEligible": 163,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 3
+        },
+        "gain": 2
+      },
+      "LAR": {
+        "before": {
+          "games": 1270,
+          "illustratedCards": 128,
+          "photoEligible": 126,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 4
+        },
+        "after": {
+          "games": 1270,
+          "illustratedCards": 138,
+          "photoEligible": 136,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 4
+        },
+        "gain": 10
+      },
+      "CLE": {
+        "before": {
+          "games": 1069,
+          "illustratedCards": 93,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 6,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1069,
+          "illustratedCards": 94,
+          "photoEligible": 88,
+          "illustrationEligible": 0,
+          "programEligible": 6,
+          "eventPhotos": 3
+        },
+        "gain": 1
+      },
+      "SF": {
+        "before": {
+          "games": 1143,
+          "illustratedCards": 105,
+          "photoEligible": 104,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1143,
+          "illustratedCards": 106,
+          "photoEligible": 105,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "IND": {
+        "before": {
+          "games": 1095,
+          "illustratedCards": 72,
+          "photoEligible": 70,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1095,
+          "illustratedCards": 73,
+          "photoEligible": 71,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "DAL": {
+        "before": {
+          "games": 1030,
+          "illustratedCards": 99,
+          "photoEligible": 98,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1030,
+          "illustratedCards": 103,
+          "photoEligible": 102,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 4
+        },
+        "gain": 4
+      },
+      "MIN": {
+        "before": {
+          "games": 1003,
+          "illustratedCards": 96,
+          "photoEligible": 96,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 1003,
+          "illustratedCards": 97,
+          "photoEligible": 97,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 1
+      },
+      "ATL": {
+        "before": {
+          "games": 906,
+          "illustratedCards": 86,
+          "photoEligible": 86,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 906,
+          "illustratedCards": 87,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 1
+      },
+      "NO": {
+        "before": {
+          "games": 891,
+          "illustratedCards": 79,
+          "photoEligible": 79,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 891,
+          "illustratedCards": 80,
+          "photoEligible": 80,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "LAC": {
+        "before": {
+          "games": 852,
+          "illustratedCards": 76,
+          "photoEligible": 76,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 852,
+          "illustratedCards": 84,
+          "photoEligible": 84,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 8
+      },
+      "LV": {
+        "before": {
+          "games": 865,
+          "illustratedCards": 103,
+          "photoEligible": 103,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 865,
+          "illustratedCards": 107,
+          "photoEligible": 107,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 4
+      },
+      "CIN": {
+        "before": {
+          "games": 851,
+          "illustratedCards": 74,
+          "photoEligible": 74,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 851,
+          "illustratedCards": 75,
+          "photoEligible": 75,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "DEN": {
+        "before": {
+          "games": 868,
+          "illustratedCards": 72,
+          "photoEligible": 72,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 4
+        },
+        "after": {
+          "games": 868,
+          "illustratedCards": 76,
+          "photoEligible": 76,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 4
+        },
+        "gain": 4
+      },
+      "BUF": {
+        "before": {
+          "games": 859,
+          "illustratedCards": 87,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 859,
+          "illustratedCards": 90,
+          "photoEligible": 90,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 3
+      },
+      "KC": {
+        "before": {
+          "games": 860,
+          "illustratedCards": 113,
+          "photoEligible": 113,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 6
+        },
+        "after": {
+          "games": 860,
+          "illustratedCards": 114,
+          "photoEligible": 114,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 6
+        },
+        "gain": 1
+      },
+      "MIA": {
+        "before": {
+          "games": 868,
+          "illustratedCards": 61,
+          "photoEligible": 61,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 868,
+          "illustratedCards": 64,
+          "photoEligible": 64,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 3
+      },
+      "NE": {
+        "before": {
+          "games": 883,
+          "illustratedCards": 78,
+          "photoEligible": 78,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 883,
+          "illustratedCards": 80,
+          "photoEligible": 80,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 2
+      },
+      "TEN": {
+        "before": {
+          "games": 861,
+          "illustratedCards": 108,
+          "photoEligible": 108,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 861,
+          "illustratedCards": 109,
+          "photoEligible": 109,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "NYJ": {
+        "before": {
+          "games": 848,
+          "illustratedCards": 119,
+          "photoEligible": 119,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 848,
+          "illustratedCards": 136,
+          "photoEligible": 136,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 17
+      },
+      "SEA": {
+        "before": {
+          "games": 778,
+          "illustratedCards": 101,
+          "photoEligible": 101,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 778,
+          "illustratedCards": 105,
+          "photoEligible": 105,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 4
+      },
+      "TB": {
+        "before": {
+          "games": 764,
+          "illustratedCards": 83,
+          "photoEligible": 83,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 764,
+          "illustratedCards": 84,
+          "photoEligible": 84,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "CAR": {
+        "before": {
+          "games": 467,
+          "illustratedCards": 30,
+          "photoEligible": 30,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 467,
+          "illustratedCards": 32,
+          "photoEligible": 32,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 2
+      },
+      "JAX": {
+        "before": {
+          "games": 466,
+          "illustratedCards": 44,
+          "photoEligible": 44,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 466,
+          "illustratedCards": 46,
+          "photoEligible": 46,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 2
+      },
+      "BAL": {
+        "before": {
+          "games": 462,
+          "illustratedCards": 34,
+          "photoEligible": 34,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 462,
+          "illustratedCards": 36,
+          "photoEligible": 36,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 2
+      },
+      "HOU": {
+        "before": {
+          "games": 348,
+          "illustratedCards": 31,
+          "photoEligible": 31,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 348,
+          "illustratedCards": 32,
+          "photoEligible": 32,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 1
+      }
+    },
+    "byVenueSeason": {
+      "metlife-stadium|2011": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 1,
+          "photoEligible": 1,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "metlife-stadium|2013": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "sofi-stadium|2022": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "metlife-stadium|2022": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      }
+    },
+    "modernChecks": 1305
+  },
+  "withExternal": {
+    "name": "Separate precise external-endpoint approval; exact exposure years only",
+    "totals": {
+      "games": 16492,
+      "mapped": 16346,
+      "illustratedCards": 2098,
+      "photoEligible": 2071,
+      "datedMarkAppearances": 14016,
+      "namedWithoutPoint": 121,
+      "highAdditions": 9448,
+      "illustrationEligible": 8,
+      "mediumAdditions": 419,
+      "unknown": 25,
+      "eventPhotos": 71,
+      "programEligible": 27
+    },
+    "display": {
+      "scheduledVenues": 167,
+      "venuesWithGeneralView": 89,
+      "venuesWithoutGeneralView": 78,
+      "eligibleVenueFiles": 287,
+      "eligibleProgramFiles": 27,
+      "eligibleIllustrations": 1,
+      "facilityIds": 93,
+      "gameWindow": {
+        "datedDesigns": 52,
+        "datedTeamSeasons": 873
+      },
+      "datedDesigns": {
+        "Primary logo": 21,
+        "Wordmark": 24,
+        "Helmet mark": 2,
+        "Championship graphic": 1,
+        "Alternate logo": 4,
+        "Program graphic": 1
+      },
+      "datedTeamSeasons": 932
+    },
+    "newlyIllustrated": 80,
+    "newGameIds": [
+      "1986-09-11-NE-NYJ",
+      "1986-09-14-LAC-NYG",
+      "1986-09-21-MIA-NYJ",
+      "1986-09-28-NO-NYG",
+      "1986-10-05-BUF-NYJ",
+      "1986-10-12-PHI-NYG",
+      "1986-10-20-DEN-NYJ",
+      "1986-10-26-NO-NYJ",
+      "1986-10-27-WAS-NYG",
+      "1986-11-02-DAL-NYG",
+      "1986-11-16-IND-NYJ",
+      "1986-11-23-DEN-NYG",
+      "1986-11-30-LAR-NYJ",
+      "1986-12-13-PIT-NYJ",
+      "1986-12-14-ARI-NYG",
+      "1986-12-20-GB-NYG",
+      "1986-12-28-KC-NYJ",
+      "1987-01-04-SF-NYG",
+      "1987-01-11-WAS-NYG",
+      "1994-09-04-TB-CHI",
+      "1994-09-18-MIN-CHI",
+      "1994-10-02-BUF-CHI",
+      "1994-10-09-NO-CHI",
+      "1994-10-31-GB-CHI",
+      "1994-11-20-DET-CHI",
+      "1994-12-18-LAR-CHI",
+      "1994-12-24-NE-CHI",
+      "2000-09-17-BUF-NYJ",
+      "2011-09-11-DAL-NYJ",
+      "2013-09-08-TB-NYJ",
+      "2013-09-15-DEN-NYG",
+      "2013-09-22-BUF-NYJ",
+      "2013-10-06-PHI-NYG",
+      "2013-10-13-PIT-NYJ",
+      "2013-10-20-NE-NYJ",
+      "2013-10-21-MIN-NYG",
+      "2013-11-03-NO-NYJ",
+      "2013-11-10-LV-NYG",
+      "2013-11-17-GB-NYG",
+      "2013-11-24-DAL-NYG",
+      "2013-12-01-MIA-NYJ",
+      "2013-12-08-LV-NYJ",
+      "2013-12-15-SEA-NYG",
+      "2013-12-22-CLE-NYJ",
+      "2013-12-29-WAS-NYG",
+      "2014-02-02-SEA-DEN",
+      "2022-09-08-BUF-LAR",
+      "2022-09-11-BAL-NYJ",
+      "2022-09-11-LV-LAC",
+      "2022-09-18-ATL-LAR",
+      "2022-09-18-CAR-NYG",
+      "2022-09-25-CIN-NYJ",
+      "2022-09-25-JAX-LAC",
+      "2022-09-26-DAL-NYG",
+      "2022-10-02-CHI-NYG",
+      "2022-10-09-DAL-LAR",
+      "2022-10-09-MIA-NYJ",
+      "2022-10-16-BAL-NYG",
+      "2022-10-16-CAR-LAR",
+      "2022-10-17-DEN-LAC",
+      "2022-10-23-SEA-LAC",
+      "2022-10-30-NE-NYJ",
+      "2022-10-30-SF-LAR",
+      "2022-11-06-BUF-NYJ",
+      "2022-11-13-ARI-LAR",
+      "2022-11-13-HOU-NYG",
+      "2022-11-20-DET-NYG",
+      "2022-11-20-KC-LAC",
+      "2022-11-27-CHI-NYJ",
+      "2022-12-04-SEA-LAR",
+      "2022-12-04-WAS-NYG",
+      "2022-12-08-LV-LAR",
+      "2022-12-11-MIA-LAC",
+      "2022-12-11-PHI-NYG",
+      "2022-12-18-DET-NYJ",
+      "2022-12-18-TEN-LAC",
+      "2022-12-22-JAX-NYJ",
+      "2022-12-25-DEN-LAR",
+      "2023-01-01-IND-NYG",
+      "2023-01-01-LAR-LAC"
+    ],
+    "matchedGameIds": {
+      "nara-mirror/giants-stadium-1986-aa564d.jpg": [
+        "1986-09-11-NE-NYJ",
+        "1986-09-14-LAC-NYG",
+        "1986-09-21-MIA-NYJ",
+        "1986-09-28-NO-NYG",
+        "1986-10-05-BUF-NYJ",
+        "1986-10-12-PHI-NYG",
+        "1986-10-20-DEN-NYJ",
+        "1986-10-26-NO-NYJ",
+        "1986-10-27-WAS-NYG",
+        "1986-11-02-DAL-NYG",
+        "1986-11-16-IND-NYJ",
+        "1986-11-23-DEN-NYG",
+        "1986-11-30-LAR-NYJ",
+        "1986-12-13-PIT-NYJ",
+        "1986-12-14-ARI-NYG",
+        "1986-12-20-GB-NYG",
+        "1986-12-28-KC-NYJ",
+        "1987-01-04-SF-NYG",
+        "1987-01-11-WAS-NYG"
+      ],
+      "clinton-library/42-WHPO-P16964-05A.jpg": [
+        "1994-09-04-TB-CHI",
+        "1994-09-18-MIN-CHI",
+        "1994-10-02-BUF-CHI",
+        "1994-10-09-NO-CHI",
+        "1994-10-31-GB-CHI",
+        "1994-11-20-DET-CHI",
+        "1994-12-18-LAR-CHI",
+        "1994-12-24-NE-CHI"
+      ],
+      "dvids-mirror/giants-stadium-2000-buf-nyj-385632.jpg": [
+        "2000-09-17-BUF-NYJ"
+      ],
+      "0/0a/Jets-Cowboys_Pregame.jpg": [
+        "2011-09-11-DAL-NYJ"
+      ],
+      "c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg": [
+        "2013-09-08-TB-NYJ",
+        "2013-09-15-DEN-NYG",
+        "2013-09-22-BUF-NYJ",
+        "2013-10-06-PHI-NYG",
+        "2013-10-13-PIT-NYJ",
+        "2013-10-20-NE-NYJ",
+        "2013-10-21-MIN-NYG",
+        "2013-11-03-NO-NYJ",
+        "2013-11-10-LV-NYG",
+        "2013-11-17-GB-NYG",
+        "2013-11-24-DAL-NYG",
+        "2013-12-01-MIA-NYJ",
+        "2013-12-08-LV-NYJ",
+        "2013-12-15-SEA-NYG",
+        "2013-12-22-CLE-NYJ",
+        "2013-12-29-WAS-NYG",
+        "2014-02-02-SEA-DEN"
+      ],
+      "f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg": [
+        "2022-09-08-BUF-LAR",
+        "2022-09-11-LV-LAC",
+        "2022-09-18-ATL-LAR",
+        "2022-09-25-JAX-LAC",
+        "2022-10-09-DAL-LAR",
+        "2022-10-16-CAR-LAR",
+        "2022-10-17-DEN-LAC",
+        "2022-10-23-SEA-LAC",
+        "2022-10-30-SF-LAR",
+        "2022-11-13-ARI-LAR",
+        "2022-11-20-KC-LAC",
+        "2022-12-04-SEA-LAR",
+        "2022-12-08-LV-LAR",
+        "2022-12-11-MIA-LAC",
+        "2022-12-18-TEN-LAC",
+        "2022-12-25-DEN-LAR",
+        "2023-01-01-LAR-LAC"
+      ],
+      "c/c5/MetLife_Stadium_2022.jpg": [
+        "2022-09-11-BAL-NYJ",
+        "2022-09-18-CAR-NYG",
+        "2022-09-25-CIN-NYJ",
+        "2022-09-26-DAL-NYG",
+        "2022-10-02-CHI-NYG",
+        "2022-10-09-MIA-NYJ",
+        "2022-10-16-BAL-NYG",
+        "2022-10-30-NE-NYJ",
+        "2022-11-06-BUF-NYJ",
+        "2022-11-13-HOU-NYG",
+        "2022-11-20-DET-NYG",
+        "2022-11-27-CHI-NYJ",
+        "2022-12-04-WAS-NYG",
+        "2022-12-11-PHI-NYG",
+        "2022-12-18-DET-NYJ",
+        "2022-12-22-JAX-NYJ",
+        "2023-01-01-IND-NYG"
+      ]
+    },
+    "soldierField1995": [],
+    "bySeason": {
+      "1986": {
+        "before": {
+          "games": 233,
+          "illustratedCards": 1,
+          "photoEligible": 1,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 233,
+          "illustratedCards": 20,
+          "photoEligible": 20,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 19
+      },
+      "1994": {
+        "before": {
+          "games": 235,
+          "illustratedCards": 47,
+          "photoEligible": 47,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 235,
+          "illustratedCards": 55,
+          "photoEligible": 55,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 8
+      },
+      "2000": {
+        "before": {
+          "games": 259,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 259,
+          "illustratedCards": 9,
+          "photoEligible": 9,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "2011": {
+        "before": {
+          "games": 267,
+          "illustratedCards": 46,
+          "photoEligible": 46,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 267,
+          "illustratedCards": 47,
+          "photoEligible": 47,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "2013": {
+        "before": {
+          "games": 267,
+          "illustratedCards": 45,
+          "photoEligible": 45,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 267,
+          "illustratedCards": 62,
+          "photoEligible": 62,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "2022": {
+        "before": {
+          "games": 284,
+          "illustratedCards": 33,
+          "photoEligible": 33,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 284,
+          "illustratedCards": 67,
+          "photoEligible": 67,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 34
+      }
+    },
+    "byVenue": {
+      "soldier-field": {
+        "before": {
+          "games": 426,
+          "illustratedCards": 157,
+          "photoEligible": 157,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 426,
+          "illustratedCards": 165,
+          "photoEligible": 165,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 8
+      },
+      "giants-stadium": {
+        "before": {
+          "games": 492,
+          "illustratedCards": 133,
+          "photoEligible": 133,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 492,
+          "illustratedCards": 153,
+          "photoEligible": 153,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 20
+      },
+      "metlife-stadium": {
+        "before": {
+          "games": 212,
+          "illustratedCards": 16,
+          "photoEligible": 16,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 212,
+          "illustratedCards": 51,
+          "photoEligible": 51,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 35
+      },
+      "sofi-stadium": {
+        "before": {
+          "games": 53,
+          "illustratedCards": 20,
+          "photoEligible": 20,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 53,
+          "illustratedCards": 37,
+          "photoEligible": 37,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      }
+    },
+    "byFranchise": {
+      "ARI": {
+        "before": {
+          "games": 1415,
+          "illustratedCards": 194,
+          "photoEligible": 192,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 14
+        },
+        "after": {
+          "games": 1415,
+          "illustratedCards": 196,
+          "photoEligible": 194,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 14
+        },
+        "gain": 2
+      },
+      "CHI": {
+        "before": {
+          "games": 1484,
+          "illustratedCards": 395,
+          "photoEligible": 382,
+          "illustrationEligible": 8,
+          "programEligible": 11,
+          "eventPhotos": 20
+        },
+        "after": {
+          "games": 1484,
+          "illustratedCards": 405,
+          "photoEligible": 392,
+          "illustrationEligible": 8,
+          "programEligible": 11,
+          "eventPhotos": 20
+        },
+        "gain": 10
+      },
+      "GB": {
+        "before": {
+          "games": 1477,
+          "illustratedCards": 231,
+          "photoEligible": 226,
+          "illustrationEligible": 0,
+          "programEligible": 8,
+          "eventPhotos": 7
+        },
+        "after": {
+          "games": 1477,
+          "illustratedCards": 234,
+          "photoEligible": 229,
+          "illustrationEligible": 0,
+          "programEligible": 8,
+          "eventPhotos": 7
+        },
+        "gain": 3
+      },
+      "NYG": {
+        "before": {
+          "games": 1438,
+          "illustratedCards": 235,
+          "photoEligible": 232,
+          "illustrationEligible": 0,
+          "programEligible": 4,
+          "eventPhotos": 17
+        },
+        "after": {
+          "games": 1438,
+          "illustratedCards": 262,
+          "photoEligible": 259,
+          "illustrationEligible": 0,
+          "programEligible": 4,
+          "eventPhotos": 17
+        },
+        "gain": 27
+      },
+      "DET": {
+        "before": {
+          "games": 1335,
+          "illustratedCards": 161,
+          "photoEligible": 156,
+          "illustrationEligible": 0,
+          "programEligible": 7,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 1335,
+          "illustratedCards": 164,
+          "photoEligible": 159,
+          "illustrationEligible": 0,
+          "programEligible": 7,
+          "eventPhotos": 0
+        },
+        "gain": 3
+      },
+      "WAS": {
+        "before": {
+          "games": 1327,
+          "illustratedCards": 143,
+          "photoEligible": 141,
+          "illustrationEligible": 0,
+          "programEligible": 5,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1327,
+          "illustratedCards": 147,
+          "photoEligible": 145,
+          "illustrationEligible": 0,
+          "programEligible": 5,
+          "eventPhotos": 1
+        },
+        "gain": 4
+      },
+      "PIT": {
+        "before": {
+          "games": 1317,
+          "illustratedCards": 168,
+          "photoEligible": 168,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 1317,
+          "illustratedCards": 170,
+          "photoEligible": 170,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 2
+      },
+      "PHI": {
+        "before": {
+          "games": 1310,
+          "illustratedCards": 163,
+          "photoEligible": 161,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1310,
+          "illustratedCards": 166,
+          "photoEligible": 164,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 3
+        },
+        "gain": 3
+      },
+      "LAR": {
+        "before": {
+          "games": 1270,
+          "illustratedCards": 128,
+          "photoEligible": 126,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 4
+        },
+        "after": {
+          "games": 1270,
+          "illustratedCards": 140,
+          "photoEligible": 138,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 4
+        },
+        "gain": 12
+      },
+      "CLE": {
+        "before": {
+          "games": 1069,
+          "illustratedCards": 93,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 6,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1069,
+          "illustratedCards": 94,
+          "photoEligible": 88,
+          "illustrationEligible": 0,
+          "programEligible": 6,
+          "eventPhotos": 3
+        },
+        "gain": 1
+      },
+      "SF": {
+        "before": {
+          "games": 1143,
+          "illustratedCards": 105,
+          "photoEligible": 104,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1143,
+          "illustratedCards": 107,
+          "photoEligible": 106,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 1
+        },
+        "gain": 2
+      },
+      "IND": {
+        "before": {
+          "games": 1095,
+          "illustratedCards": 72,
+          "photoEligible": 70,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1095,
+          "illustratedCards": 74,
+          "photoEligible": 72,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 1
+        },
+        "gain": 2
+      },
+      "DAL": {
+        "before": {
+          "games": 1030,
+          "illustratedCards": 99,
+          "photoEligible": 98,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1030,
+          "illustratedCards": 104,
+          "photoEligible": 103,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 4
+        },
+        "gain": 5
+      },
+      "MIN": {
+        "before": {
+          "games": 1003,
+          "illustratedCards": 96,
+          "photoEligible": 96,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 1003,
+          "illustratedCards": 98,
+          "photoEligible": 98,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 2
+      },
+      "ATL": {
+        "before": {
+          "games": 906,
+          "illustratedCards": 86,
+          "photoEligible": 86,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 906,
+          "illustratedCards": 87,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 1
+      },
+      "NO": {
+        "before": {
+          "games": 891,
+          "illustratedCards": 79,
+          "photoEligible": 79,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 891,
+          "illustratedCards": 83,
+          "photoEligible": 83,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 4
+      },
+      "LAC": {
+        "before": {
+          "games": 852,
+          "illustratedCards": 76,
+          "photoEligible": 76,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 852,
+          "illustratedCards": 85,
+          "photoEligible": 85,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 9
+      },
+      "LV": {
+        "before": {
+          "games": 865,
+          "illustratedCards": 103,
+          "photoEligible": 103,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 865,
+          "illustratedCards": 107,
+          "photoEligible": 107,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 4
+      },
+      "CIN": {
+        "before": {
+          "games": 851,
+          "illustratedCards": 74,
+          "photoEligible": 74,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 851,
+          "illustratedCards": 75,
+          "photoEligible": 75,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "DEN": {
+        "before": {
+          "games": 868,
+          "illustratedCards": 72,
+          "photoEligible": 72,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 4
+        },
+        "after": {
+          "games": 868,
+          "illustratedCards": 78,
+          "photoEligible": 78,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 4
+        },
+        "gain": 6
+      },
+      "BUF": {
+        "before": {
+          "games": 859,
+          "illustratedCards": 87,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 859,
+          "illustratedCards": 93,
+          "photoEligible": 93,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 6
+      },
+      "KC": {
+        "before": {
+          "games": 860,
+          "illustratedCards": 113,
+          "photoEligible": 113,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 6
+        },
+        "after": {
+          "games": 860,
+          "illustratedCards": 115,
+          "photoEligible": 115,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 6
+        },
+        "gain": 2
+      },
+      "MIA": {
+        "before": {
+          "games": 868,
+          "illustratedCards": 61,
+          "photoEligible": 61,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 868,
+          "illustratedCards": 65,
+          "photoEligible": 65,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 4
+      },
+      "NE": {
+        "before": {
+          "games": 883,
+          "illustratedCards": 78,
+          "photoEligible": 78,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 883,
+          "illustratedCards": 82,
+          "photoEligible": 82,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 4
+      },
+      "TEN": {
+        "before": {
+          "games": 861,
+          "illustratedCards": 108,
+          "photoEligible": 108,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 861,
+          "illustratedCards": 109,
+          "photoEligible": 109,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "NYJ": {
+        "before": {
+          "games": 848,
+          "illustratedCards": 119,
+          "photoEligible": 119,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 848,
+          "illustratedCards": 146,
+          "photoEligible": 146,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 27
+      },
+      "SEA": {
+        "before": {
+          "games": 778,
+          "illustratedCards": 101,
+          "photoEligible": 101,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 778,
+          "illustratedCards": 105,
+          "photoEligible": 105,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 4
+      },
+      "TB": {
+        "before": {
+          "games": 764,
+          "illustratedCards": 83,
+          "photoEligible": 83,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 764,
+          "illustratedCards": 85,
+          "photoEligible": 85,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 2
+      },
+      "CAR": {
+        "before": {
+          "games": 467,
+          "illustratedCards": 30,
+          "photoEligible": 30,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 467,
+          "illustratedCards": 32,
+          "photoEligible": 32,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 2
+      },
+      "JAX": {
+        "before": {
+          "games": 466,
+          "illustratedCards": 44,
+          "photoEligible": 44,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 466,
+          "illustratedCards": 46,
+          "photoEligible": 46,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 2
+      },
+      "BAL": {
+        "before": {
+          "games": 462,
+          "illustratedCards": 34,
+          "photoEligible": 34,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 462,
+          "illustratedCards": 36,
+          "photoEligible": 36,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 2
+      },
+      "HOU": {
+        "before": {
+          "games": 348,
+          "illustratedCards": 31,
+          "photoEligible": 31,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 348,
+          "illustratedCards": 32,
+          "photoEligible": 32,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 1
+      }
+    },
+    "byVenueSeason": {
+      "giants-stadium|1986": {
+        "before": {
+          "games": 19,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 19,
+          "illustratedCards": 19,
+          "photoEligible": 19,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 19
+      },
+      "soldier-field|1994": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "giants-stadium|2000": {
+        "before": {
+          "games": 18,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 18,
+          "illustratedCards": 1,
+          "photoEligible": 1,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "metlife-stadium|2011": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 1,
+          "photoEligible": 1,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "metlife-stadium|2013": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "sofi-stadium|2022": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "metlife-stadium|2022": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      }
+    },
+    "modernChecks": 1305
+  },
+  "era": {
+    "name": "Conditional documented Soldier Field 1994–2001 applicability",
+    "totals": {
+      "games": 16492,
+      "mapped": 16346,
+      "illustratedCards": 2155,
+      "photoEligible": 2128,
+      "datedMarkAppearances": 14016,
+      "namedWithoutPoint": 121,
+      "highAdditions": 9448,
+      "illustrationEligible": 8,
+      "mediumAdditions": 419,
+      "unknown": 25,
+      "eventPhotos": 71,
+      "programEligible": 27
+    },
+    "display": {
+      "scheduledVenues": 167,
+      "venuesWithGeneralView": 89,
+      "venuesWithoutGeneralView": 78,
+      "eligibleVenueFiles": 287,
+      "eligibleProgramFiles": 27,
+      "eligibleIllustrations": 1,
+      "facilityIds": 93,
+      "gameWindow": {
+        "datedDesigns": 52,
+        "datedTeamSeasons": 873
+      },
+      "datedDesigns": {
+        "Primary logo": 21,
+        "Wordmark": 24,
+        "Helmet mark": 2,
+        "Championship graphic": 1,
+        "Alternate logo": 4,
+        "Program graphic": 1
+      },
+      "datedTeamSeasons": 932
+    },
+    "newlyIllustrated": 137,
+    "newGameIds": [
+      "1986-09-11-NE-NYJ",
+      "1986-09-14-LAC-NYG",
+      "1986-09-21-MIA-NYJ",
+      "1986-09-28-NO-NYG",
+      "1986-10-05-BUF-NYJ",
+      "1986-10-12-PHI-NYG",
+      "1986-10-20-DEN-NYJ",
+      "1986-10-26-NO-NYJ",
+      "1986-10-27-WAS-NYG",
+      "1986-11-02-DAL-NYG",
+      "1986-11-16-IND-NYJ",
+      "1986-11-23-DEN-NYG",
+      "1986-11-30-LAR-NYJ",
+      "1986-12-13-PIT-NYJ",
+      "1986-12-14-ARI-NYG",
+      "1986-12-20-GB-NYG",
+      "1986-12-28-KC-NYJ",
+      "1987-01-04-SF-NYG",
+      "1987-01-11-WAS-NYG",
+      "1994-09-04-TB-CHI",
+      "1994-09-18-MIN-CHI",
+      "1994-10-02-BUF-CHI",
+      "1994-10-09-NO-CHI",
+      "1994-10-31-GB-CHI",
+      "1994-11-20-DET-CHI",
+      "1994-12-18-LAR-CHI",
+      "1994-12-24-NE-CHI",
+      "1995-09-03-MIN-CHI",
+      "1995-09-11-GB-CHI",
+      "1995-10-08-CAR-CHI",
+      "1995-10-22-TEN-CHI",
+      "1995-11-05-PIT-CHI",
+      "1995-11-19-DET-CHI",
+      "1995-12-17-TB-CHI",
+      "1995-12-24-PHI-CHI",
+      "1996-09-02-DAL-CHI",
+      "1996-09-15-MIN-CHI",
+      "1996-09-29-LV-CHI",
+      "1996-10-06-GB-CHI",
+      "1996-11-03-TB-CHI",
+      "1996-11-24-DET-CHI",
+      "1996-12-08-LAR-CHI",
+      "1996-12-14-LAC-CHI",
+      "1997-09-07-MIN-CHI",
+      "1997-09-14-DET-CHI",
+      "1997-10-05-NO-CHI",
+      "1997-10-12-GB-CHI",
+      "1997-11-02-WAS-CHI",
+      "1997-11-16-NYJ-CHI",
+      "1997-11-23-TB-CHI",
+      "1997-12-07-BUF-CHI",
+      "1998-09-06-JAX-CHI",
+      "1998-09-27-MIN-CHI",
+      "1998-10-04-DET-CHI",
+      "1998-10-18-DAL-CHI",
+      "1998-11-08-LAR-CHI",
+      "1998-11-29-TB-CHI",
+      "1998-12-20-BAL-CHI",
+      "1998-12-27-GB-CHI",
+      "1999-09-12-KC-CHI",
+      "1999-09-19-SEA-CHI",
+      "1999-10-03-NO-CHI",
+      "1999-10-17-PHI-CHI",
+      "1999-11-14-MIN-CHI",
+      "1999-12-05-GB-CHI",
+      "1999-12-19-DET-CHI",
+      "2000-01-02-TB-CHI",
+      "2000-09-17-BUF-NYJ",
+      "2000-09-17-NYG-CHI",
+      "2000-09-24-DET-CHI",
+      "2000-10-08-NO-CHI",
+      "2000-10-15-MIN-CHI",
+      "2000-11-05-IND-CHI",
+      "2000-11-19-TB-CHI",
+      "2000-12-03-GB-CHI",
+      "2000-12-10-NE-CHI",
+      "2001-09-23-MIN-CHI",
+      "2001-10-14-ARI-CHI",
+      "2001-10-28-SF-CHI",
+      "2001-11-04-CLE-CHI",
+      "2001-11-11-GB-CHI",
+      "2001-12-02-DET-CHI",
+      "2001-12-16-TB-CHI",
+      "2002-01-06-JAX-CHI",
+      "2002-01-19-PHI-CHI",
+      "2011-09-11-DAL-NYJ",
+      "2013-09-08-TB-NYJ",
+      "2013-09-15-DEN-NYG",
+      "2013-09-22-BUF-NYJ",
+      "2013-10-06-PHI-NYG",
+      "2013-10-13-PIT-NYJ",
+      "2013-10-20-NE-NYJ",
+      "2013-10-21-MIN-NYG",
+      "2013-11-03-NO-NYJ",
+      "2013-11-10-LV-NYG",
+      "2013-11-17-GB-NYG",
+      "2013-11-24-DAL-NYG",
+      "2013-12-01-MIA-NYJ",
+      "2013-12-08-LV-NYJ",
+      "2013-12-15-SEA-NYG",
+      "2013-12-22-CLE-NYJ",
+      "2013-12-29-WAS-NYG",
+      "2014-02-02-SEA-DEN",
+      "2022-09-08-BUF-LAR",
+      "2022-09-11-BAL-NYJ",
+      "2022-09-11-LV-LAC",
+      "2022-09-18-ATL-LAR",
+      "2022-09-18-CAR-NYG",
+      "2022-09-25-CIN-NYJ",
+      "2022-09-25-JAX-LAC",
+      "2022-09-26-DAL-NYG",
+      "2022-10-02-CHI-NYG",
+      "2022-10-09-DAL-LAR",
+      "2022-10-09-MIA-NYJ",
+      "2022-10-16-BAL-NYG",
+      "2022-10-16-CAR-LAR",
+      "2022-10-17-DEN-LAC",
+      "2022-10-23-SEA-LAC",
+      "2022-10-30-NE-NYJ",
+      "2022-10-30-SF-LAR",
+      "2022-11-06-BUF-NYJ",
+      "2022-11-13-ARI-LAR",
+      "2022-11-13-HOU-NYG",
+      "2022-11-20-DET-NYG",
+      "2022-11-20-KC-LAC",
+      "2022-11-27-CHI-NYJ",
+      "2022-12-04-SEA-LAR",
+      "2022-12-04-WAS-NYG",
+      "2022-12-08-LV-LAR",
+      "2022-12-11-MIA-LAC",
+      "2022-12-11-PHI-NYG",
+      "2022-12-18-DET-NYJ",
+      "2022-12-18-TEN-LAC",
+      "2022-12-22-JAX-NYJ",
+      "2022-12-25-DEN-LAR",
+      "2023-01-01-IND-NYG",
+      "2023-01-01-LAR-LAC"
+    ],
+    "matchedGameIds": {
+      "nara-mirror/giants-stadium-1986-aa564d.jpg": [
+        "1986-09-11-NE-NYJ",
+        "1986-09-14-LAC-NYG",
+        "1986-09-21-MIA-NYJ",
+        "1986-09-28-NO-NYG",
+        "1986-10-05-BUF-NYJ",
+        "1986-10-12-PHI-NYG",
+        "1986-10-20-DEN-NYJ",
+        "1986-10-26-NO-NYJ",
+        "1986-10-27-WAS-NYG",
+        "1986-11-02-DAL-NYG",
+        "1986-11-16-IND-NYJ",
+        "1986-11-23-DEN-NYG",
+        "1986-11-30-LAR-NYJ",
+        "1986-12-13-PIT-NYJ",
+        "1986-12-14-ARI-NYG",
+        "1986-12-20-GB-NYG",
+        "1986-12-28-KC-NYJ",
+        "1987-01-04-SF-NYG",
+        "1987-01-11-WAS-NYG"
+      ],
+      "clinton-library/42-WHPO-P16964-05A.jpg": [
+        "1994-09-04-TB-CHI",
+        "1994-09-18-MIN-CHI",
+        "1994-10-02-BUF-CHI",
+        "1994-10-09-NO-CHI",
+        "1994-10-31-GB-CHI",
+        "1994-11-20-DET-CHI",
+        "1994-12-18-LAR-CHI",
+        "1994-12-24-NE-CHI",
+        "1995-09-03-MIN-CHI",
+        "1995-09-11-GB-CHI",
+        "1995-10-08-CAR-CHI",
+        "1995-10-22-TEN-CHI",
+        "1995-11-05-PIT-CHI",
+        "1995-11-19-DET-CHI",
+        "1995-12-17-TB-CHI",
+        "1995-12-24-PHI-CHI",
+        "1996-09-02-DAL-CHI",
+        "1996-09-15-MIN-CHI",
+        "1996-09-29-LV-CHI",
+        "1996-10-06-GB-CHI",
+        "1996-11-03-TB-CHI",
+        "1996-11-24-DET-CHI",
+        "1996-12-08-LAR-CHI",
+        "1996-12-14-LAC-CHI",
+        "1997-09-07-MIN-CHI",
+        "1997-09-14-DET-CHI",
+        "1997-10-05-NO-CHI",
+        "1997-10-12-GB-CHI",
+        "1997-11-02-WAS-CHI",
+        "1997-11-16-NYJ-CHI",
+        "1997-11-23-TB-CHI",
+        "1997-12-07-BUF-CHI",
+        "1998-09-06-JAX-CHI",
+        "1998-09-27-MIN-CHI",
+        "1998-10-04-DET-CHI",
+        "1998-10-18-DAL-CHI",
+        "1998-11-08-LAR-CHI",
+        "1998-11-29-TB-CHI",
+        "1998-12-20-BAL-CHI",
+        "1998-12-27-GB-CHI",
+        "1999-09-12-KC-CHI",
+        "1999-09-19-SEA-CHI",
+        "1999-10-03-NO-CHI",
+        "1999-10-17-PHI-CHI",
+        "1999-11-14-MIN-CHI",
+        "1999-12-05-GB-CHI",
+        "1999-12-19-DET-CHI",
+        "2000-01-02-TB-CHI",
+        "2000-09-17-NYG-CHI",
+        "2000-09-24-DET-CHI",
+        "2000-10-08-NO-CHI",
+        "2000-10-15-MIN-CHI",
+        "2000-11-05-IND-CHI",
+        "2000-11-19-TB-CHI",
+        "2000-12-03-GB-CHI",
+        "2000-12-10-NE-CHI",
+        "2001-09-23-MIN-CHI",
+        "2001-10-14-ARI-CHI",
+        "2001-10-28-SF-CHI",
+        "2001-11-04-CLE-CHI",
+        "2001-11-11-GB-CHI",
+        "2001-12-02-DET-CHI",
+        "2001-12-16-TB-CHI",
+        "2002-01-06-JAX-CHI",
+        "2002-01-19-PHI-CHI"
+      ],
+      "dvids-mirror/giants-stadium-2000-buf-nyj-385632.jpg": [
+        "2000-09-17-BUF-NYJ"
+      ],
+      "0/0a/Jets-Cowboys_Pregame.jpg": [
+        "2011-09-11-DAL-NYJ"
+      ],
+      "c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg": [
+        "2013-09-08-TB-NYJ",
+        "2013-09-15-DEN-NYG",
+        "2013-09-22-BUF-NYJ",
+        "2013-10-06-PHI-NYG",
+        "2013-10-13-PIT-NYJ",
+        "2013-10-20-NE-NYJ",
+        "2013-10-21-MIN-NYG",
+        "2013-11-03-NO-NYJ",
+        "2013-11-10-LV-NYG",
+        "2013-11-17-GB-NYG",
+        "2013-11-24-DAL-NYG",
+        "2013-12-01-MIA-NYJ",
+        "2013-12-08-LV-NYJ",
+        "2013-12-15-SEA-NYG",
+        "2013-12-22-CLE-NYJ",
+        "2013-12-29-WAS-NYG",
+        "2014-02-02-SEA-DEN"
+      ],
+      "f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg": [
+        "2022-09-08-BUF-LAR",
+        "2022-09-11-LV-LAC",
+        "2022-09-18-ATL-LAR",
+        "2022-09-25-JAX-LAC",
+        "2022-10-09-DAL-LAR",
+        "2022-10-16-CAR-LAR",
+        "2022-10-17-DEN-LAC",
+        "2022-10-23-SEA-LAC",
+        "2022-10-30-SF-LAR",
+        "2022-11-13-ARI-LAR",
+        "2022-11-20-KC-LAC",
+        "2022-12-04-SEA-LAR",
+        "2022-12-08-LV-LAR",
+        "2022-12-11-MIA-LAC",
+        "2022-12-18-TEN-LAC",
+        "2022-12-25-DEN-LAR",
+        "2023-01-01-LAR-LAC"
+      ],
+      "c/c5/MetLife_Stadium_2022.jpg": [
+        "2022-09-11-BAL-NYJ",
+        "2022-09-18-CAR-NYG",
+        "2022-09-25-CIN-NYJ",
+        "2022-09-26-DAL-NYG",
+        "2022-10-02-CHI-NYG",
+        "2022-10-09-MIA-NYJ",
+        "2022-10-16-BAL-NYG",
+        "2022-10-30-NE-NYJ",
+        "2022-11-06-BUF-NYJ",
+        "2022-11-13-HOU-NYG",
+        "2022-11-20-DET-NYG",
+        "2022-11-27-CHI-NYJ",
+        "2022-12-04-WAS-NYG",
+        "2022-12-11-PHI-NYG",
+        "2022-12-18-DET-NYJ",
+        "2022-12-22-JAX-NYJ",
+        "2023-01-01-IND-NYG"
+      ]
+    },
+    "soldierField1995": [
+      "1995-09-03-MIN-CHI",
+      "1995-09-11-GB-CHI",
+      "1995-10-08-CAR-CHI",
+      "1995-10-22-TEN-CHI",
+      "1995-11-05-PIT-CHI",
+      "1995-11-19-DET-CHI",
+      "1995-12-17-TB-CHI",
+      "1995-12-24-PHI-CHI"
+    ],
+    "bySeason": {
+      "1986": {
+        "before": {
+          "games": 233,
+          "illustratedCards": 1,
+          "photoEligible": 1,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 233,
+          "illustratedCards": 20,
+          "photoEligible": 20,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 19
+      },
+      "1994": {
+        "before": {
+          "games": 235,
+          "illustratedCards": 47,
+          "photoEligible": 47,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 235,
+          "illustratedCards": 55,
+          "photoEligible": 55,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 8
+      },
+      "1995": {
+        "before": {
+          "games": 251,
+          "illustratedCards": 18,
+          "photoEligible": 18,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 251,
+          "illustratedCards": 26,
+          "photoEligible": 26,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 8
+      },
+      "1996": {
+        "before": {
+          "games": 251,
+          "illustratedCards": 27,
+          "photoEligible": 27,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 251,
+          "illustratedCards": 35,
+          "photoEligible": 35,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 8
+      },
+      "1997": {
+        "before": {
+          "games": 251,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 251,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "1998": {
+        "before": {
+          "games": 251,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 251,
+          "illustratedCards": 16,
+          "photoEligible": 16,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "1999": {
+        "before": {
+          "games": 259,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 259,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "2000": {
+        "before": {
+          "games": 259,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 259,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 9
+      },
+      "2001": {
+        "before": {
+          "games": 259,
+          "illustratedCards": 10,
+          "photoEligible": 10,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 259,
+          "illustratedCards": 19,
+          "photoEligible": 19,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 9
+      },
+      "2011": {
+        "before": {
+          "games": 267,
+          "illustratedCards": 46,
+          "photoEligible": 46,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 267,
+          "illustratedCards": 47,
+          "photoEligible": 47,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "2013": {
+        "before": {
+          "games": 267,
+          "illustratedCards": 45,
+          "photoEligible": 45,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 267,
+          "illustratedCards": 62,
+          "photoEligible": 62,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "2022": {
+        "before": {
+          "games": 284,
+          "illustratedCards": 33,
+          "photoEligible": 33,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 284,
+          "illustratedCards": 67,
+          "photoEligible": 67,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 34
+      }
+    },
+    "byVenue": {
+      "soldier-field": {
+        "before": {
+          "games": 426,
+          "illustratedCards": 157,
+          "photoEligible": 157,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 426,
+          "illustratedCards": 222,
+          "photoEligible": 222,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 65
+      },
+      "giants-stadium": {
+        "before": {
+          "games": 492,
+          "illustratedCards": 133,
+          "photoEligible": 133,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 492,
+          "illustratedCards": 153,
+          "photoEligible": 153,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 20
+      },
+      "metlife-stadium": {
+        "before": {
+          "games": 212,
+          "illustratedCards": 16,
+          "photoEligible": 16,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 212,
+          "illustratedCards": 51,
+          "photoEligible": 51,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 35
+      },
+      "sofi-stadium": {
+        "before": {
+          "games": 53,
+          "illustratedCards": 20,
+          "photoEligible": 20,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 53,
+          "illustratedCards": 37,
+          "photoEligible": 37,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      }
+    },
+    "byFranchise": {
+      "ARI": {
+        "before": {
+          "games": 1415,
+          "illustratedCards": 194,
+          "photoEligible": 192,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 14
+        },
+        "after": {
+          "games": 1415,
+          "illustratedCards": 197,
+          "photoEligible": 195,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 14
+        },
+        "gain": 3
+      },
+      "CHI": {
+        "before": {
+          "games": 1484,
+          "illustratedCards": 395,
+          "photoEligible": 382,
+          "illustrationEligible": 8,
+          "programEligible": 11,
+          "eventPhotos": 20
+        },
+        "after": {
+          "games": 1484,
+          "illustratedCards": 462,
+          "photoEligible": 449,
+          "illustrationEligible": 8,
+          "programEligible": 11,
+          "eventPhotos": 20
+        },
+        "gain": 67
+      },
+      "GB": {
+        "before": {
+          "games": 1477,
+          "illustratedCards": 231,
+          "photoEligible": 226,
+          "illustrationEligible": 0,
+          "programEligible": 8,
+          "eventPhotos": 7
+        },
+        "after": {
+          "games": 1477,
+          "illustratedCards": 241,
+          "photoEligible": 236,
+          "illustrationEligible": 0,
+          "programEligible": 8,
+          "eventPhotos": 7
+        },
+        "gain": 10
+      },
+      "NYG": {
+        "before": {
+          "games": 1438,
+          "illustratedCards": 235,
+          "photoEligible": 232,
+          "illustrationEligible": 0,
+          "programEligible": 4,
+          "eventPhotos": 17
+        },
+        "after": {
+          "games": 1438,
+          "illustratedCards": 263,
+          "photoEligible": 260,
+          "illustrationEligible": 0,
+          "programEligible": 4,
+          "eventPhotos": 17
+        },
+        "gain": 28
+      },
+      "DET": {
+        "before": {
+          "games": 1335,
+          "illustratedCards": 161,
+          "photoEligible": 156,
+          "illustrationEligible": 0,
+          "programEligible": 7,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 1335,
+          "illustratedCards": 171,
+          "photoEligible": 166,
+          "illustrationEligible": 0,
+          "programEligible": 7,
+          "eventPhotos": 0
+        },
+        "gain": 10
+      },
+      "WAS": {
+        "before": {
+          "games": 1327,
+          "illustratedCards": 143,
+          "photoEligible": 141,
+          "illustrationEligible": 0,
+          "programEligible": 5,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1327,
+          "illustratedCards": 148,
+          "photoEligible": 146,
+          "illustrationEligible": 0,
+          "programEligible": 5,
+          "eventPhotos": 1
+        },
+        "gain": 5
+      },
+      "PIT": {
+        "before": {
+          "games": 1317,
+          "illustratedCards": 168,
+          "photoEligible": 168,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 1317,
+          "illustratedCards": 171,
+          "photoEligible": 171,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 3
+      },
+      "PHI": {
+        "before": {
+          "games": 1310,
+          "illustratedCards": 163,
+          "photoEligible": 161,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1310,
+          "illustratedCards": 169,
+          "photoEligible": 167,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 3
+        },
+        "gain": 6
+      },
+      "LAR": {
+        "before": {
+          "games": 1270,
+          "illustratedCards": 128,
+          "photoEligible": 126,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 4
+        },
+        "after": {
+          "games": 1270,
+          "illustratedCards": 142,
+          "photoEligible": 140,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 4
+        },
+        "gain": 14
+      },
+      "CLE": {
+        "before": {
+          "games": 1069,
+          "illustratedCards": 93,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 6,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1069,
+          "illustratedCards": 95,
+          "photoEligible": 89,
+          "illustrationEligible": 0,
+          "programEligible": 6,
+          "eventPhotos": 3
+        },
+        "gain": 2
+      },
+      "SF": {
+        "before": {
+          "games": 1143,
+          "illustratedCards": 105,
+          "photoEligible": 104,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1143,
+          "illustratedCards": 108,
+          "photoEligible": 107,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 1
+        },
+        "gain": 3
+      },
+      "IND": {
+        "before": {
+          "games": 1095,
+          "illustratedCards": 72,
+          "photoEligible": 70,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 1095,
+          "illustratedCards": 75,
+          "photoEligible": 73,
+          "illustrationEligible": 0,
+          "programEligible": 2,
+          "eventPhotos": 1
+        },
+        "gain": 3
+      },
+      "DAL": {
+        "before": {
+          "games": 1030,
+          "illustratedCards": 99,
+          "photoEligible": 98,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 1030,
+          "illustratedCards": 106,
+          "photoEligible": 105,
+          "illustrationEligible": 0,
+          "programEligible": 1,
+          "eventPhotos": 4
+        },
+        "gain": 7
+      },
+      "MIN": {
+        "before": {
+          "games": 1003,
+          "illustratedCards": 96,
+          "photoEligible": 96,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 1003,
+          "illustratedCards": 105,
+          "photoEligible": 105,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 9
+      },
+      "ATL": {
+        "before": {
+          "games": 906,
+          "illustratedCards": 86,
+          "photoEligible": 86,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 906,
+          "illustratedCards": 87,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 1
+      },
+      "NO": {
+        "before": {
+          "games": 891,
+          "illustratedCards": 79,
+          "photoEligible": 79,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 891,
+          "illustratedCards": 86,
+          "photoEligible": 86,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 7
+      },
+      "LAC": {
+        "before": {
+          "games": 852,
+          "illustratedCards": 76,
+          "photoEligible": 76,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 852,
+          "illustratedCards": 86,
+          "photoEligible": 86,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 10
+      },
+      "LV": {
+        "before": {
+          "games": 865,
+          "illustratedCards": 103,
+          "photoEligible": 103,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "after": {
+          "games": 865,
+          "illustratedCards": 108,
+          "photoEligible": 108,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 2
+        },
+        "gain": 5
+      },
+      "CIN": {
+        "before": {
+          "games": 851,
+          "illustratedCards": 74,
+          "photoEligible": 74,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 851,
+          "illustratedCards": 75,
+          "photoEligible": 75,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "DEN": {
+        "before": {
+          "games": 868,
+          "illustratedCards": 72,
+          "photoEligible": 72,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 4
+        },
+        "after": {
+          "games": 868,
+          "illustratedCards": 78,
+          "photoEligible": 78,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 4
+        },
+        "gain": 6
+      },
+      "BUF": {
+        "before": {
+          "games": 859,
+          "illustratedCards": 87,
+          "photoEligible": 87,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 859,
+          "illustratedCards": 94,
+          "photoEligible": 94,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 7
+      },
+      "KC": {
+        "before": {
+          "games": 860,
+          "illustratedCards": 113,
+          "photoEligible": 113,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 6
+        },
+        "after": {
+          "games": 860,
+          "illustratedCards": 116,
+          "photoEligible": 116,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 6
+        },
+        "gain": 3
+      },
+      "MIA": {
+        "before": {
+          "games": 868,
+          "illustratedCards": 61,
+          "photoEligible": 61,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 868,
+          "illustratedCards": 65,
+          "photoEligible": 65,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 4
+      },
+      "NE": {
+        "before": {
+          "games": 883,
+          "illustratedCards": 78,
+          "photoEligible": 78,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 883,
+          "illustratedCards": 83,
+          "photoEligible": 83,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 5
+      },
+      "TEN": {
+        "before": {
+          "games": 861,
+          "illustratedCards": 108,
+          "photoEligible": 108,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 861,
+          "illustratedCards": 110,
+          "photoEligible": 110,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 2
+      },
+      "NYJ": {
+        "before": {
+          "games": 848,
+          "illustratedCards": 119,
+          "photoEligible": 119,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 848,
+          "illustratedCards": 147,
+          "photoEligible": 147,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 28
+      },
+      "SEA": {
+        "before": {
+          "games": 778,
+          "illustratedCards": 101,
+          "photoEligible": 101,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "after": {
+          "games": 778,
+          "illustratedCards": 106,
+          "photoEligible": 106,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 3
+        },
+        "gain": 5
+      },
+      "TB": {
+        "before": {
+          "games": 764,
+          "illustratedCards": 83,
+          "photoEligible": 83,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 764,
+          "illustratedCards": 92,
+          "photoEligible": 92,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 9
+      },
+      "CAR": {
+        "before": {
+          "games": 467,
+          "illustratedCards": 30,
+          "photoEligible": 30,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 467,
+          "illustratedCards": 33,
+          "photoEligible": 33,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 3
+      },
+      "JAX": {
+        "before": {
+          "games": 466,
+          "illustratedCards": 44,
+          "photoEligible": 44,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 466,
+          "illustratedCards": 48,
+          "photoEligible": 48,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 4
+      },
+      "BAL": {
+        "before": {
+          "games": 462,
+          "illustratedCards": 34,
+          "photoEligible": 34,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "after": {
+          "games": 462,
+          "illustratedCards": 37,
+          "photoEligible": 37,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 3
+      },
+      "HOU": {
+        "before": {
+          "games": 348,
+          "illustratedCards": 31,
+          "photoEligible": 31,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 348,
+          "illustratedCards": 32,
+          "photoEligible": 32,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 1
+      }
+    },
+    "byVenueSeason": {
+      "giants-stadium|1986": {
+        "before": {
+          "games": 19,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 19,
+          "illustratedCards": 19,
+          "photoEligible": 19,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 19
+      },
+      "soldier-field|1994": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "soldier-field|1995": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "soldier-field|1996": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "soldier-field|1997": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "soldier-field|1998": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "soldier-field|1999": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "giants-stadium|2000": {
+        "before": {
+          "games": 18,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 18,
+          "illustratedCards": 1,
+          "photoEligible": 1,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "soldier-field|2000": {
+        "before": {
+          "games": 8,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 8,
+          "illustratedCards": 8,
+          "photoEligible": 8,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 8
+      },
+      "soldier-field|2001": {
+        "before": {
+          "games": 9,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 9,
+          "illustratedCards": 9,
+          "photoEligible": 9,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 9
+      },
+      "metlife-stadium|2011": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 1,
+          "photoEligible": 1,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 1
+        },
+        "gain": 1
+      },
+      "metlife-stadium|2013": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "sofi-stadium|2022": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      },
+      "metlife-stadium|2022": {
+        "before": {
+          "games": 17,
+          "illustratedCards": 0,
+          "photoEligible": 0,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "after": {
+          "games": 17,
+          "illustratedCards": 17,
+          "photoEligible": 17,
+          "illustrationEligible": 0,
+          "programEligible": 0,
+          "eventPhotos": 0
+        },
+        "gain": 17
+      }
+    },
+    "modernChecks": 1305
+  },
+  "modern": {
+    "regularFixtures": 1088,
+    "checks": 1305,
+    "changedChoices": 0
+  },
+  "held": {
+    "priorDisputedMarks": 7,
+    "newDatedDesigns": 0,
+    "backupSoldierField": 1
+  }
+}

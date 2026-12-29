@@ -1,0 +1,307 @@
+{
+  "checked": "2026-12-29",
+  "marks": [],
+  "reviewedDisputes": [
+    {
+      "subject": "Detroit Lions",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1952%E2%80%931960).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Logo_of_the_Detroit_Lions_%281952%E2%80%931960%29.png",
+      "status": "hold",
+      "previousEvidence": {
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1952%E2%80%931960).png",
+        "reason": "The 156 × 104 PNG shows an orange lion with a dark red jersey and blue helmet on the runner. SportsLogos.Net associates those colors with 1948–55 and gives the 1956 design a blue jersey and silver helmet. The 1949, 1952 and 1955 club covers show a lion head, a player photograph and a crowned cartoon lion respectively. A December 1954 Chicago game program depicts a crowned lion without a rider. None identifies the source of the crop, which Commons traces to an archived uniform composite.",
+        "dating": [
+          "https://www.sportslogos.net/logos/view/471/Detroit-Lions-Logo/1948/Primary-Logo",
+          "https://www.sportslogos.net/logos/view/17038301956/Detroit-Lions-Logo/1956/Primary-Logo",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1952-detroit-lions-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1955-detroit-lions-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1949-detroit-lions-media-guide.pdf",
+          "https://commons.wikimedia.org/wiki/File:Bears-Lions-program-541212.jpg"
+        ],
+        "subject": "Detroit Lions",
+        "claimedPeriod": "1952–60",
+        "credit": "Artist unidentified",
+        "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Logo_of_the_Detroit_Lions_%281952%E2%80%931960%29.png",
+        "rights": "Commons claims US nonrenewal. The original publication and renewal status of this crop remain unverified.",
+        "availability": "Original inspected",
+        "creator": "Artist unidentified",
+        "checked": "2026-12-29",
+        "confidence": "Low for dated display",
+        "status": "hold",
+        "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+      },
+      "additionalEvidence": "https://www.sportslogos.net/logos/list_by_team/170/Detroit_Lions/",
+      "finding": "Differing red versus blue jerseys in corrected dating; no original exact artwork.",
+      "checked": "2026-12-29"
+    },
+    {
+      "subject": "Detroit Lions",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1961%E2%80%931969).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Logo_of_the_Detroit_Lions_%281961%E2%80%931969%29.png",
+      "status": "hold",
+      "previousEvidence": {
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1961%E2%80%931969).png",
+        "reason": "The 1963 club guide has a lion head and horizontal name bars. The 1964–66 covers show the leaping white lion on blue and silver vertical bars, consistent with the 1964 date in SportsLogos.Net. The 1964 guide uses a black outline. The 149 × 104 Commons PNG uses blue. Neither the 1961 label nor the rights claim is established for this rendering.",
+        "dating": [
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1963-detroit-lions-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1964-detroit-lions-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1965-detroit-lions-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1966-detroit-lions-media-guide.pdf",
+          "https://www.sportslogos.net/logos/view/472/Detroit-Lions-Logo/1964/Primary-Logo",
+          "https://www.sportslogos.net/logos/view/17058521961/Detroit-Lions-Logo/1961/Primary-Logo"
+        ],
+        "subject": "Detroit Lions",
+        "claimedPeriod": "1961–69",
+        "credit": "Artist unidentified",
+        "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Logo_of_the_Detroit_Lions_%281961%E2%80%931969%29.png",
+        "rights": "Commons claims nonrenewal under the 1931–63 US publication rule. The verified 1964 cover falls outside that period and the PNG lacks an original publication source.",
+        "availability": "Original inspected",
+        "creator": "Artist unidentified",
+        "checked": "2026-12-29",
+        "confidence": "Low for dated display",
+        "status": "hold",
+        "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+      },
+      "additionalEvidence": "https://www.detroitlions.com/photos/tbt-lions-uniforms-through-the-years-18733536",
+      "finding": "Official helmet history dates leaping-lion concept to 1961, not disputed standalone bar logo.",
+      "checked": "2026-12-29"
+    },
+    {
+      "subject": "St. Louis Cardinals",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_(NFL)_script_logo.gif",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/St._Louis_Cardinals_%28NFL%29_script_logo.gif",
+      "status": "hold",
+      "previousEvidence": {
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_(NFL)_script_logo.gif",
+        "reason": "The 375 × 108 GIF stacks two heavy red lines. The 1961 guide has thin red CARDINALS below dark St. Louis Football. The 1968 guide sets the name vertically, the 1970 guide across the bottom and the 1974 and 1976 guides in one italic line. Neither the 1977 and 1981 covers with Football in the name nor the 1987 locker scene supplies a matching example. The GIF remains undated.",
+        "dating": [
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1961-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1968-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1970-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1974-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1976-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1977-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1981-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1987-arizona-cardinals-media-guide.pdf",
+          "https://www.sportslogos.net/logos/view/18738071960/St-Louis-Cardinals-Logo/1960/Wordmark-Logo"
+        ],
+        "subject": "St. Louis Cardinals",
+        "claimedPeriod": "undated NFL script",
+        "credit": "Sports E-Cyclopedia via Commons, artist unidentified",
+        "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/St._Louis_Cardinals_%28NFL%29_script_logo.gif",
+        "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+        "availability": "Original inspected",
+        "creator": "Artist unidentified",
+        "checked": "2026-12-29",
+        "confidence": "Low for dated display",
+        "status": "hold",
+        "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+      },
+      "additionalEvidence": "https://americanamemories.com/piece/AM-01770",
+      "finding": "1967 pennant is cream flowing script on red felt, not the stacked block GIF.",
+      "checked": "2026-12-29"
+    },
+    {
+      "subject": "San Francisco 49ers",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:San_Francisco_49ers_Saloon_Wordmark.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/San_Francisco_49ers_Saloon_Wordmark.svg",
+      "status": "hold",
+      "previousEvidence": {
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:San_Francisco_49ers_Saloon_Wordmark.svg",
+        "reason": "The red and white lettering has a black shadow outlined in gold. The 1984 cover uses the saloon lettering in red, while the 2002 cover uses a different typeface. The 1972, 1994 and 1998 covers also fail to show this multicolor version. The club documents the 2022 saloon uniform update, and Commons identifies the 2022 guide as its source. No earlier display window is established. The 2022 season already has a verified primary mark.",
+        "dating": [
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1972-san-francisco-49ers-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1984-san-francisco-49ers-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1994-san-francisco-49ers-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1998-san-francisco-49ers-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-2002-san-francisco-49ers-media-guide.pdf",
+          "https://www.49ers.com/news/49ers-unveil-classic-updates-to-standard-home-and-away-uniforms",
+          "https://www.sportslogos.net/logos/view/1008/San-Francisco-49ers-Logo/1972/Wordmark-Logo",
+          "https://www.sportslogos.net/logos/view/17957421972/San-Francisco-49ers-Logo/1972/Wordmark-Logo"
+        ],
+        "subject": "San Francisco 49ers",
+        "claimedPeriod": "1972 design label, 2022 source",
+        "credit": "San Francisco 49ers",
+        "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/San_Francisco_49ers_Saloon_Wordmark.svg",
+        "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+        "availability": "Original SVG retrieved and 330 px PNG preview inspected",
+        "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/San_Francisco_49ers_Saloon_Wordmark.svg/330px-San_Francisco_49ers_Saloon_Wordmark.svg.png",
+        "creator": "San Francisco 49ers",
+        "checked": "2026-12-29",
+        "confidence": "Low for dated display",
+        "status": "hold",
+        "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+      },
+      "additionalEvidence": "https://www.49ers.com/news/49ers-unveil-classic-updates-to-standard-home-and-away-uniforms",
+      "finding": "1972 Saloon concept and 2022 revival confirmed, earlier exact multicolor rendering not established.",
+      "checked": "2026-12-29"
+    },
+    {
+      "subject": "Chicago Cardinals",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Chicago_Cardinals_wordmark.png",
+      "status": "hold",
+      "previousEvidence": {
+        "creator": "Artist unidentified",
+        "checked": "2026-12-29",
+        "confidence": "Low for dated display",
+        "availability": "Original inspected",
+        "subject": "Chicago Cardinals",
+        "claimedPeriod": "circa 1958",
+        "credit": "Chicago Cardinals per Commons, digital adaptation",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_wordmark.png",
+        "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Chicago_Cardinals_wordmark.png",
+        "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+        "dating": [
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1940-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1946-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1953-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1954-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1955-arizona-cardinals-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1956-arizona-cardinals-media-guide.pdf",
+          "https://www.sportslogos.net/logos/view/0jbgmeh5zoj3l07idwli/Chicago-Cardinals-Logo/1958/Alternate-Logo"
+        ],
+        "reason": "The Commons adaptation arches red block CHICAGO above a straight CARDINALS. The 1940 club cover uses diagonal lettering. The 1947 guide, filed as 1946 by the archive, and the 1953–56 covers use script. The source cited by Commons, the 1958 alternate logo on SportsLogos.Net, places a running bird between the words and 1958 below. That composite does not establish a standalone wordmark.",
+        "status": "hold",
+        "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+      },
+      "additionalEvidence": "https://www.sportslogos.net/logos/view/0jbgmeh5zoj3l07idwli/Chicago-Cardinals-Logo/1958/Alternate-Logo",
+      "finding": "1958 alternate is composite bird plus text, not independent mark.",
+      "checked": "2026-12-29"
+    },
+    {
+      "subject": "Baltimore Colts",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baltimore_Colts_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Baltimore_Colts_wordmark.png",
+      "status": "hold",
+      "previousEvidence": {
+        "creator": "Artist unidentified",
+        "checked": "2026-12-29",
+        "confidence": "Low for dated display",
+        "availability": "Original inspected",
+        "subject": "Baltimore Colts",
+        "claimedPeriod": "1953–60",
+        "credit": "Baltimore Colts per Commons, digital adaptation",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Baltimore_Colts_wordmark.png",
+        "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Baltimore_Colts_wordmark.png",
+        "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+        "dating": [
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1953-indianapolis-colts-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1954-indianapolis-colts-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1956-indianapolis-colts-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1958-indianapolis-colts-media-guide.pdf",
+          "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1960-indianapolis-colts-media-guide.pdf"
+        ],
+        "reason": "The 1953, 1954 and 1956 covers curve the first letters of Baltimore up from the left above the bucking horse. The 1958 cover has separate lettering on a nearly straight line and the 1960 cover includes a horse on a pennant. The standalone Commons rendering instead arches Baltimore symmetrically in gray with blue outlines. Keep the separate 1950 Baltimore club outside this comparison.",
+        "status": "hold",
+        "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+      },
+      "additionalEvidence": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1953-indianapolis-colts-media-guide.pdf#page=12",
+      "finding": "Guide shows lettering as part of player/goalpost composition; no standalone rendering.",
+      "checked": "2026-12-29"
+    },
+    {
+      "subject": "Frankford Yellow Jackets",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:FrankfordYellowjackets27a.gif",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/FrankfordYellowjackets27a.gif",
+      "status": "hold",
+      "previousEvidence": {
+        "creator": "Artist unidentified",
+        "checked": "2026-12-29",
+        "confidence": "Low for dated display",
+        "availability": "Original inspected",
+        "subject": "Frankford Yellow Jackets",
+        "claimedPeriod": "Undated. Filename suggests 1927.",
+        "credit": "Frankford Yellow Jackets per Commons, artist unidentified",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:FrankfordYellowjackets27a.gif",
+        "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/FrankfordYellowjackets27a.gif",
+        "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+        "dating": [
+          "https://huntauctions.com/live/imageviewer.cfm?BP=&auction_num=97&lot_num=278&lot_qual=",
+          "https://huntauctions.com/live/img97/278.jpg",
+          "https://huntauctions.com/live/imageviewer.cfm?BP=&auction_num=70&lot_num=131&lot_qual=",
+          "https://huntauctions.com/live/img70/131.jpg",
+          "https://hapmoran.org/Other/PereMarquetteatFrankford281006.pdf"
+        ],
+        "reason": "The GIF surrounds a gold F and white Y and J with script Frankford above and curved Yellow Jackets below. The 1924 and 1927 program covers use player illustrations. The 1928 program depicts a related jersey monogram, but the full composition and colors remain undated.",
+        "status": "hold",
+        "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+      },
+      "additionalEvidence": "https://hapmoran.org/Other/The1926.pdf",
+      "finding": "Pages 3–5 show F jersey mark and generic program, not full GIF composition.",
+      "checked": "2026-12-29"
+    }
+  ],
+  "additionalLeads": [
+    {
+      "subject": "Providence Steam Roller 1927 program",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Providence_Steam_Roller_program.jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Providence_Steam_Roller_program.jpg",
+      "creator": "Unknown period program artist",
+      "rights": "Public domain pre-1931 publication",
+      "finding": "Original decoded; generic punter cover, no isolated official logo; already active exact game 1927-10-23-dayton-providence.",
+      "status": "existing-program-not-mark"
+    },
+    {
+      "subject": "Rock Island Independents",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:RockIslandIndependants18.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/RockIslandIndependants18.png",
+      "creator": "Unknown; LogoServer provenance",
+      "rights": "Commons license claim does not prove original artwork rights",
+      "finding": "Original decoded; black rectangle with white lettering and stripes. 1920/22 uniforms show sleeve stripes, not standalone composition.",
+      "status": "hold"
+    },
+    {
+      "subject": "1944 Eagles pennant",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:1944_Eagles_pennant_(3818214195)_(cropped).jpg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/1944_Eagles_pennant_%283818214195%29_%28cropped%29.jpg",
+      "creator": "John Seb Barber (2009 photograph); artist unknown",
+      "rights": "CC BY 2.0 for photo; underlying pennant artwork rights unresolved",
+      "finding": "Original decoded; roster glare and obstructions, no isolated mark. Auction and NFL roster corroborate 1944 printed artifact.",
+      "evidence": [
+        "https://huntauctions.com/live/imageviewer_online.cfm?auction_num=12&lot_num=408&lot_qual=",
+        "https://www.nfl.com/sitemap/html/rosters/1944/philadelphia-eagles"
+      ],
+      "status": "hold"
+    },
+    {
+      "subject": "1962 Steelers Steelmark",
+      "creator": "AISI concept; Commons vector reconstruction creator not established",
+      "rights": "Exact reconstruction rights and fidelity not established",
+      "finding": "Club and AISI confirm concept; vector differs in colors and typography. Original SVG unavailable.",
+      "status": "hold"
+    },
+    {
+      "subject": "Rochester Jeffersons script",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rochester_Jeffersons_Logo.webp",
+      "creator": "Unknown modern StatMuse rendering",
+      "rights": "Uploader CC0 claim unproven for original",
+      "finding": "Uniform research dates script to 1914–19; 2019 Sentinel caption conflicts by dating photo 1920. Do not choose an NFL window from disputed captions.",
+      "evidence": [
+        "https://gud-updates.blogspot.com/2012/07/1920-24-rochester-jeffersons.html",
+        "https://mhflsentinel.com/wp-content/uploads/2019/11/2019.11.14.indd-pages-1-16-color.pdf#page=16"
+      ],
+      "status": "hold"
+    },
+    {
+      "subject": "Chicago Tigers tiger-headed pennant",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:00-logo-nfl-chicago-tigers-preview-rev-1.png",
+      "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/00-logo-nfl-chicago-tigers-preview-rev-1.png/250px-00-logo-nfl-chicago-tigers-preview-rev-1.png",
+      "creator": "Unknown exact design artist",
+      "rights": "Underlying design rights unresolved",
+      "finding": "Preview decoded; modern rendering resembles photographed pennant, but precise period item unavailable for comparison.",
+      "status": "hold"
+    },
+    {
+      "subject": "Toledo Maroons and Cincinnati Celts",
+      "creator": "Unknown",
+      "rights": "Unverified original artwork rights",
+      "finding": "1906 Toledo team photograph predates NFL tenure; no original evidence for Celts reconstruction.",
+      "evidence": [
+        "https://hapmoran.org/Other/HOFDedication630907.pdf#page=59"
+      ],
+      "status": "hold"
+    }
+  ],
+  "note": "No promoted designs; preserve Dayton 1922 as Program graphic and all prior disputed windows. Direct URLs are only recorded when identified; incomplete leads are holds, not displayable."
+}

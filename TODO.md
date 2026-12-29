@@ -580,3 +580,13 @@ The research-only checkpoint merged in #144 at `820aab6`.
 
 - [x] Remove the remaining standalone owner-only History card from modern schedule views as well as archive views (supersedes the contextual bar in 64). Preserve the Time Machine dashboard/brand shortcut, public season archive, Playoff Picture, and planning filters. Source regression and history, Time Machine and playoff model tests passed; mobile/desktop browser retest pending because Chromium is unavailable.
 - [ ] Review the schedule with Bears selected and a stadium filter; confirm no History card, Playoff Picture when applicable, multi-year planning and owner Time Machine return. Publication, merge and deployment pending. Local branch `fix/remove-context-history-card-1229` from `3a77839`.
+
+#### Batch 11 • Period imagery research • December 29, 2026
+
+- [ ] **Priority:** Resolve the eight unillustrated 1995 Soldier Field games with an authentic pre-2002-rebuild view, dated 1995 or a documented applicable interval. Verify display eligibility and delivery separately. Never use the rebuilt venue or imply a view of the selected event.
+- [ ] Independently clear Giants Stadium 1986 (19), 2000 and 2005 (18 each), then ranked venue-season gaps. Exclude the 1986 partner-only NJ collection and held Pontiac aerials; preserve exact game IDs and modern-building identities.
+- [ ] Resolve the seven disputed Batch 10 marks with period evidence; prioritize early/defunct clubs and 1940s–50s designs. Keep Dayton's 1922 program graphic distinct from an official logo.
+- [x] Staged [Batch 11 research](docs/archive-research-11.md), four current-builder photo records, three conditional external records, held/source-only records, seven disputed mark re-reviews and [three tested projections](docs/batch-11/coverage.json). Current main: 2,018 illustrated; proposed 2,070 / 2,098 / 2,155 depending on endpoint and Soldier Field range approval. No new dated marks.
+- [ ] Review the primary public-domain 1994 Soldier Field photo as a documented 1994–2001 structural-era reference, with actual 1994 capture caption and exact endpoint pin. This would cover all eight 1995 games and 65 total games; do not misdate the image. Exact-year fallback covers eight 1994 games only. Check live browser delivery before any activation.
+- [ ] Resolve the original agency catalog links and stable direct delivery for 1986 Giants Stadium and the exact 2000 Bills–Jets photo. Keep 2005, partner-only 1986 imagery and Pontiac aerials held.
+- [ ] Reconcile before any separate publication/activation approval; merge and deployment separately authorized. Research branch `research/batch11-imagery-4e03d4ee` at verified base `2da3c9c0`; no app behavior or active data changed.

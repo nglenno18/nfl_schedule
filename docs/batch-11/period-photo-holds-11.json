@@ -1,0 +1,146 @@
+[
+  {
+    "id": "giants-stadium",
+    "status": "hold",
+    "subject": "Colombia v England field-level view",
+    "date": "31 May 2005 match; 1 June EXIF",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Colombia_vs_England.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Colombia_vs_England.jpg",
+    "creator": "Sarah Quinn Armitt (Sarah Q)",
+    "credit": "Sarah Quinn Armitt (Sarah Q); see source page.",
+    "rights": "CC BY-SA 2.0; Flickr review in 2009",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "One lower deck, fencing and match action; insufficient characteristic venue detail. No NFL event ID.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original rendered and visually inspected by independent reviewer."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "giants-stadium",
+    "status": "hold",
+    "subject": "Al Toon portrait on 1988 ticket",
+    "date": "1986 game claimed; 1988 publication",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:New_York_Jets_at_Cleveland_Browns_1988-09-11_(ticket)_(crop).jpg",
+    "directUrl": null,
+    "creator": "Unknown photographer",
+    "credit": "Unknown photographer; see source page.",
+    "rights": "Commons PD-no-notice claim; source image rights unclear",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "No distinctive stadium structure and not a game photograph for the ticketed fixture.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Image rendered by independent reviewer."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "soldier-field",
+    "status": "hold",
+    "subject": "CMAP imagery explorer",
+    "date": "through 1995",
+    "sourcePage": "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+    "directUrl": null,
+    "creator": "Chicago Metropolitan Agency for Planning",
+    "credit": "Chicago Metropolitan Agency for Planning; see source page.",
+    "rights": "Site © CMAP unless otherwise noted; individual aerial reuse rights unverified",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Actual tile/date/rights unavailable. No image downloaded.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Collection page checked; interactive item not exposed."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "soldier-field",
+    "status": "hold",
+    "subject": "Chicago Department of City Planning aerial prints",
+    "date": "1994",
+    "sourcePage": "https://researchguides.uic.edu/aerials/uic",
+    "directUrl": null,
+    "creator": "Chicago Department of City Planning",
+    "credit": "Chicago Department of City Planning; see source page.",
+    "rights": "Unknown individual image rights",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "UIC series G4104 .C6A4 .S3 .K8; no direct image, no verified Soldier Field print.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Catalog lead only."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "soldier-field",
+    "status": "hold",
+    "subject": "Park District headquarters photographic survey",
+    "date": "Undetermined within HABS survey",
+    "sourcePage": "https://www.loc.gov/resource/hhh.il0894.photos",
+    "directUrl": null,
+    "creator": "HABS; individual photographer not confirmed",
+    "credit": "HABS; individual photographer not confirmed; see source page.",
+    "rights": "Individual rights not reviewed",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Stadium obscured behind main building; no exact date.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Survey inspected by independent reviewer."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "soldier-field",
+    "status": "hold",
+    "subject": "Chicago Park District archival photographs",
+    "date": "1994 World Cup; Burnham Park c.1995",
+    "sourcePage": "https://www.chipublib.org/fa-chicago-park-district-records-photographs/",
+    "directUrl": null,
+    "creator": "Chicago Park District Archives",
+    "credit": "Chicago Park District Archives; see source page.",
+    "rights": "https://www.chipublib.org/digital-collections-copyright-and-takedown-policy/; item rights unknown",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Box 9 folder 3 and box 139 folder 21 are candidate holdings, not item-level evidence.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Finding aid reviewed."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "metlife-stadium",
+    "status": "hold",
+    "subject": "Navy march-on",
+    "date": "11 Dec 2021",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:211211-N-BD231-0276_(51739755631).jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/211211-N-BD231-0276_%2851739755631%29.jpg/960px-211211-N-BD231-0276_%2851739755631%29.jpg",
+    "creator": "Stacy Godfrey / U.S. Navy",
+    "credit": "Stacy Godfrey / U.S. Navy; see source page.",
+    "rights": "Released U.S. Navy photo; item license to confirm before any future use",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Go Navy signs and people foreground, limited stadium architecture; not an NFL game.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Preview rendered and visually inspected."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "metlife-stadium",
+    "status": "hold",
+    "subject": "Army-Navy attendance photos 35 and 22",
+    "date": "Dec 2021",
+    "sourcePage": "https://www.dvidshub.net/image/7042147/10th-combat-aviation-brigade-attends-army-navy-game",
+    "directUrl": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2202/7042147/1000w_q95.jpg",
+    "creator": "Sgt. Michael Wilson",
+    "credit": "Sgt. Michael Wilson; see source page.",
+    "rights": "DVIDS public domain, use limitations",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Group portraits rather than stadium; photo 7042130 likewise.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Both direct previews rendered and inspected."
+    },
+    "confidence": "insufficient for display"
+  }
+]
