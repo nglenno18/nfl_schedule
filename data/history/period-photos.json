@@ -5730,5 +5730,161 @@
     "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
     "periodNote": "31 July 2022. The Commons date matches the camera timestamp.",
     "confidence": "high"
+  },
+  {
+    "id": "research-minersvillepark",
+    "year": 1925,
+    "exactSeason": true,
+    "file": "pottsville-maroons-minersville-park.jpg",
+    "caption": "Minersville Park · Sep 1925",
+    "alt": "The Pottsville Maroons on the field beneath the goalposts at Minersville Park.",
+    "byline": "Pottsville Republican · 1925",
+    "credit": "Pottsville Republican, September 1925, photographer unidentified. Reproduced by Jake Wynn, Wynning History.",
+    "sourcePage": "https://wynninghistory.com/2021/02/07/maroons-championship-party/",
+    "directUrl": "https://wynninghistory.com/wp-content/uploads/2021/02/pottsville-maroons-minersville-park.jpg",
+    "previewUrl": "https://i0.wp.com/wynninghistory.com/wp-content/uploads/2021/02/pottsville-maroons-minersville-park.jpg?resize=700%2C437&ssl=1",
+    "rights": "US public domain on the basis of the credited 1925 newspaper publication. This concerns the historical press image only.",
+    "restrictions": "Retain the newspaper and scan credit. Do not copy the accompanying article. Review other jurisdictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original 6337 × 3960 and 700 × 437 JPEG returned. Visually inspected the scan."
+    },
+    "confidence": "medium",
+    "periodNote": "Both reproductions identify the month, paper, club and field. Neither identifies an opponent. No event assignment.",
+    "additionalSource": "https://wynninghistory.com/2025/12/12/breaker-boys-book-100th-anniversary/",
+    "rightsSource": "https://www.copyright.gov/circs/circ22.pdf"
+  },
+  {
+    "id": "tampa-stadium",
+    "alt": "Aerial view of Tampa Stadium with enclosed end zones and an adjacent ballpark.",
+    "byline": "George Skip Gandy IV · CC BY 3.0",
+    "credit": "George Skip Gandy IV, Tampa Stadium, USF Libraries G34-00240, Gandy Photographs 163.",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "sourcePage": "https://digitalcommons.usf.edu/gandy/163/",
+    "directUrl": "https://digitalcommons.usf.edu/gandy/1162/preview.jpg",
+    "year": 1976,
+    "endYear": 1979,
+    "exactSeason": true,
+    "file": "usf-gandy-g34-00240.jpg",
+    "caption": "Aerial · c. 1976–79",
+    "previewUrl": "https://digitalcommons.usf.edu/gandy/1162/preview.jpg",
+    "rights": "CC BY 3.0 per the USF item’s written grant and both license links.",
+    "restrictions": "Preserve title, creator, USF source and license link. Indicate cropping or other changes. No endorsement implied.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "USF record, linked license and 400 × 319 Medium JPEG verified. Both web and direct HTTP requests returned the image. Preview visually checked."
+    },
+    "confidence": "medium",
+    "periodNote": "USF dates the aerial to circa the 1970s. The nominal 1970 creation date conflicts with the enclosed end zones visible here. The Westshore District dates their enclosure to the 1976 inaugural season. The Buccaneers’ 1979 media guide, printed p. 83, confirms the change. Use only the overlap with the catalog decade, 1976–79. Exact exposure and event unknown.",
+    "additionalSource": "https://www.choosewestshore.com/news/kick-off-football-season-with-a-history-of-raymond-james-stadium/",
+    "corroboration": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1979-tampa-bay-buccaneers-media-guide.pdf#page=84"
+  },
+  {
+    "id": "foxboro-stadium",
+    "year": 1984,
+    "exactSeason": true,
+    "gameId": "1984-12-02-ARI-NE",
+    "file": "5/5c/1986_Jeno%27s_Pizza_-_08_-_Roy_Green.jpg",
+    "caption": "Cardinals at Patriots · Dec 1984",
+    "alt": "Roy Green carries the ball past New England defenders at Sullivan Stadium in Foxborough.",
+    "byline": "Jeno’s · 1986 card",
+    "credit": "Jeno’s Pizza football card no. 8, Roy Green, 1986, via Wikimedia Commons. Photographer unidentified. US public domain per Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1986_Jeno's_Pizza_-_08_-_Roy_Green.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5c/1986_Jeno%27s_Pizza_-_08_-_Roy_Green.jpg",
+    "rights": "US public domain per Commons, published without notice in 1986 and no registration within five years.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually inspected.",
+      "original": "350 × 250 pixels, JPEG"
+    },
+    "restrictions": "Preserve the publisher and source. Review rights outside the US. Separate rights in marks are not granted.",
+    "periodNote": "Commons identifies the 2 December 1984 game in Foxborough, corroborated by the box score and archive schedule. The card was issued in 1986. Use only for this St. Louis Cardinals visit to New England.",
+    "additionalSource": "https://profootballarchives.com/nflboxscores1/1984nfl193.html",
+    "confidence": "high"
+  },
+  {
+    "id": "foxboro-stadium",
+    "year": 2001,
+    "exactSeason": true,
+    "file": "9/99/Foxborostade.png",
+    "caption": "Foxboro from above · Apr 2001",
+    "alt": "Foxboro Stadium’s two curved grandstands flank the grass field. A section of the new stadium is under construction at lower right.",
+    "byline": "MassGIS · Public domain",
+    "credit": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS. Photography by Keystone Aerial Surveys Inc., April 2001. NASA World Wind 1.3.5 screenshot via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Foxborostade.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Foxborostade.png",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Foxborostade.png/960px-Foxborostade.png",
+    "rights": "MassGIS identifies its data as public domain. Commons identifies the NASA World Wind screenshot as public domain.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually inspected. Compared with six adjoining MassGIS orthophoto tiles.",
+      "original": "992 × 653 pixels, PNG"
+    },
+    "restrictions": "Preserve the full MassGIS credit, screenshot source and links. No endorsement implied.",
+    "periodNote": "The mainland MassGIS flight dates to April 2001. The Commons date in October 2006 is the upload date. The west parking lot, field wear, vehicles in the northeast lot and construction of the neighboring stadium match the April aerial.",
+    "additionalSource": "https://www.mass.gov/info-details/massgis-data-2001-2003-aerial-imagery",
+    "rightsSource": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+    "evidence": "MassGIS orthophoto layer at zoom 17, rows 48610–48611, columns 39587–39589. Of 996 image feature matches passing a 0.65 SIFT ratio test, 968 aligned within two pixels under a single similarity transform. Median error was 0.23 pixels.",
+    "tileSource": "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/orthos_2001_tile_package/MapServer/tile/17/48610/39588",
+    "confidence": "high"
+  },
+  {
+    "id": "twickenham-stadium",
+    "year": 2017,
+    "exactSeason": true,
+    "file": "5/5b/The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg",
+    "caption": "Rugby crowd outside · Nov 2017",
+    "alt": "Spectators gather around a lineout sculpture beneath the England Rugby signs on Twickenham Stadium’s curved facade.",
+    "byline": "The Carlisle Kid · CC BY-SA 2.0",
+    "credit": "The approach to Twickenham stadium - November 2017 by The Carlisle Kid, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg/960px-The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "The original JPEG matched the Commons checksum. The 960 px preview returned and was visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "November 2017 only. Geograph records 13 November as both the exposure and submission date. Its description identifies a crowd arriving for Barbarians v New Zealand, played at Twickenham on 4 November. The file lacks an exposure timestamp. Both sources support the month and year. Use as a venue exterior only.",
+    "dating": [
+      "https://www.geograph.org.uk/photo/5599018",
+      "https://www.barbarianfc.co.uk/results-fixtures/barbarians-vs-new-zealand-xv-non-cap-11-4-2017/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "id": "azteca-stadium",
+    "year": 2019,
+    "gameId": "2019-11-18-KC-LAC",
+    "exactSeason": true,
+    "file": "6/6e/Partido_de_NFL_en_M%C3%A9xico_2019.jpg",
+    "caption": "Chiefs vs. Chargers · Nov 2019",
+    "alt": "The Mexican and US flags stretch across the field at Estadio Azteca before Kansas City and Los Angeles play.",
+    "byline": "Alejandro Villalvazo Castillo · CC BY-SA 4.0",
+    "credit": "Alejandro Villalvazo Castillo, Partido de NFL en México 2019, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Partido_de_NFL_en_M%C3%A9xico_2019.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Partido_de_NFL_en_M%C3%A9xico_2019.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Partido_de_NFL_en_M%C3%A9xico_2019.jpg/960px-Partido_de_NFL_en_M%C3%A9xico_2019.jpg",
+    "rights": "CC BY-SA 4.0 per the photographer.",
+    "restrictions": "Retain credit, license, source and crop disclosure. Share adaptations alike.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px JPEG returned. Preview visually inspected."
+    },
+    "confidence": "high",
+    "periodNote": "The Commons summary lists April 1, 2020. Its description names the 2019 NFL game and the camera timestamp is November 18, 2019 at 19:07. The Chiefs game report corroborates the date, teams and venue.",
+    "additionalSource": "https://www.chiefs.com/news/chiefs-defeat-chargers-24-17-on-monday-night-football"
   }
 ]

@@ -37,7 +37,7 @@ const bills=["BUF","Buffalo Bills"];
 assert.equal(src(...bills,1969),undefined);
 assert.match(src(...bills,1970),/Buffalo_Bills_classic_logo/);
 assert.match(src(...bills,1973),/Buffalo_Bills_classic_logo/);
-assert.equal(src(...bills,1974),undefined);
+assert.match(src(...bills,1974),/Buffalo_Bills_logo_1974-present/);
 const bulldogs=["canton","Canton Bulldogs"];
 assert.match(src(...bulldogs,1922),/Bulldogs.png/);
 for(const year of [1920,1921,1923,1924,1925,1926])assert.equal(src(...bulldogs,year),undefined);

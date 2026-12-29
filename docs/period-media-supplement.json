@@ -887,5 +887,228 @@
     "credit": "Photographer unknown",
     "note": "Scanned newspaper team portrait. Use only as a team reference.",
     "id": "media-58b7d7601d7f"
+  },
+  {
+    "sourcePage": "https://www.digitalcommonwealth.org/search/commonwealth:x346ds669",
+    "directUrl": "https://bpldcassets.blob.core.windows.net/derivatives/images/commonwealth:x346ds67k/image_access_800.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive catalog and access copy returned. Visually inspected.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-314dc12807dd",
+    "rightsId": "REF",
+    "licenseStatus": "CC BY-NC-ND 4.0 per Boston Public Library. The underlying rights status is listed as unevaluated.",
+    "reuse": "reference-only",
+    "confidence": "high",
+    "tags": [],
+    "teams": [
+      "NYG",
+      "WAS"
+    ],
+    "subject": "Giants at Boston crowd at Fenway",
+    "dateOrPeriod": "1934-10-07",
+    "credit": "Boston Evening American staff photographer, Brearley Collection, Boston Public Library, 18_11_000062.",
+    "category": "game-photo",
+    "note": "Source link only. No copying or embedding. This crowd portrait is specific to the Giants’ 16–13 victory, matched to 1934-10-07-NYG-WAS. Commercial and adaptation rights remain unresolved.",
+    "gameId": "1934-10-07-NYG-WAS",
+    "gameDate": "1934-10-07",
+    "season": 1934
+  },
+  {
+    "sourcePage": "https://www.detroithistorical.org/learn/online-research/collection/photo/negative-film-844",
+    "directUrl": "https://wwwfiles.detroithistorical.org/sites/default/files/styles/gallery_full_1x/public/artifact-media/123/2012044186.JPG.webp?itok=8dX9Chue",
+    "availability": {
+      "method": "Catalog and panoramic WebP preview opened and visually checked.",
+      "checked": "2026-12-29",
+      "mime": "image/webp"
+    },
+    "id": "media-a34c9ceda9e3",
+    "rightsId": "REF",
+    "licenseStatus": "Museum record, all rights reserved.",
+    "reuse": "reference-only",
+    "confidence": "high",
+    "tags": [],
+    "teams": [
+      "CHI",
+      "DET"
+    ],
+    "subject": "Thanksgiving at University of Detroit Stadium",
+    "dateOrPeriod": "1934-11-29",
+    "credit": "Detroit Historical Society, 2012.044.186",
+    "category": "game-photo",
+    "note": "Source link only. No copying or embedding.",
+    "gameId": "1934-11-29-CHI-DET",
+    "gameDate": "1934-11-29",
+    "season": 1934
+  },
+  {
+    "sourcePage": "https://www.packers.com/news/part-ii-from-state-fair-park-to-county-stadium",
+    "directUrl": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_12_desktop/packers/yur3oummof35svnfwxmh.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Verified the full landscape JPEG from the article metadata. The lazy placeholder remains excluded.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-ce1afc540e85",
+    "rightsId": "REF",
+    "licenseStatus": "No open license established.",
+    "reuse": "reference-only",
+    "confidence": "high",
+    "tags": [],
+    "teams": [
+      "NYG",
+      "GB"
+    ],
+    "subject": "State Fair Park championship crowd",
+    "dateOrPeriod": "1939-12-10",
+    "credit": "The Milwaukee Journal via Green Bay Packers.",
+    "category": "game-photo",
+    "note": "The full newspaper page and caption identify the game. Link to the official article only.",
+    "gameId": "1939-12-10-NYG-GB",
+    "gameDate": "1939-12-10",
+    "season": 1939
+  },
+  {
+    "sourcePage": "https://www.digitalcommonwealth.org/search/commonwealth:pk02gc811",
+    "directUrl": "https://bpldcassets.blob.core.windows.net/derivatives/images/commonwealth:3t948s10m/image_access_800.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive catalog and 800px access copy returned. Visually inspected.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-b832c7daec6b",
+    "rightsId": "REF",
+    "licenseStatus": "CC BY-NC-ND 4.0 per Boston Public Library. The underlying rights status is listed as unevaluated.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [],
+    "subject": "Snow at Fenway Park",
+    "dateOrPeriod": "circa January 1947",
+    "credit": "Boston Herald-Traveler Photo Morgue, Boston Public Library, 22_10_000956_0008. Photographer unidentified.",
+    "category": "stadium-photo",
+    "note": "Source link only. No copying or embedding. The field, stands and left-field advertisements are clear. The catalog does not establish a grant covering commercial use or adaptation.",
+    "siteId": "fenway-park"
+  },
+  {
+    "sourcePage": "https://www.opensfhistory.org/Display/wnp14.2833.jpg",
+    "directUrl": "https://www.opensfhistory.org/Download/wnp14.2833.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive record and direct image preview returned and visually checked.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-38e592f928eb",
+    "rightsId": "REF",
+    "licenseStatus": "Watermarked download offered for websites. No verified PD or Creative Commons grant.",
+    "reuse": "reference-only",
+    "confidence": "high",
+    "tags": [],
+    "teams": [
+      "GB",
+      "SF"
+    ],
+    "subject": "Joe Perry at Kezar Stadium",
+    "dateOrPeriod": "1952-12-14",
+    "credit": "OpenSFHistory / wnp14.2833, private collector, December 14, 1952.",
+    "category": "game-photo",
+    "note": "Source link only. No copying or embedding. OpenSFHistory places copyright clearance on the user. These action photos are game-specific.",
+    "gameId": "1952-12-14-GB-SF",
+    "gameDate": "1952-12-14",
+    "season": 1952
+  },
+  {
+    "sourcePage": "https://www.philageohistory.org/rdic-images/view-image.cfm/DVRPC1959.PhilaMetroAerials.0279.11_680",
+    "directUrl": "https://www.philageohistory.org/rdic-images/common/get-jpeg-thumb.cfm/DVRPC1959.PhilaMetroAerials.0279.11_680.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive page, thumbnail and all 12 viewer tiles at zoom 2 returned. Visually checked the sheet against city imagery. PASDA’s georeferenced index identifies sheet 11_680 at Franklin Field.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-123e2830e452",
+    "rightsId": "REF",
+    "licenseStatus": "The Athenaeum of Philadelphia requires permission to duplicate or publish material from its site.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [],
+    "subject": "Franklin Field aerial, sheet 11-680",
+    "dateOrPeriod": "1959",
+    "credit": "Delaware Valley Regional Planning Commission, Aerial Photographs of the Delaware Valley, sheet 11-680, via Greater Philadelphia GeoHistory Network.",
+    "category": "stadium-photo",
+    "note": "Viewer only. The field is in the lower right, west of the river. Permission is required to publish the sheet.",
+    "siteId": "franklin-field"
+  },
+  {
+    "sourcePage": "https://www.opensfhistory.org/Display/wnp14.2558.jpg",
+    "directUrl": "https://www.opensfhistory.org/Download/wnp14.2558.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive record and direct image preview returned and visually checked.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-cbb1db8e8ca3",
+    "rightsId": "REF",
+    "licenseStatus": "Watermarked download offered for websites. No verified PD or Creative Commons grant.",
+    "reuse": "reference-only",
+    "confidence": "high",
+    "tags": [],
+    "teams": [
+      "GB",
+      "SF"
+    ],
+    "subject": "49ers bench at Kezar Stadium",
+    "dateOrPeriod": "1960-12-10",
+    "credit": "OpenSFHistory / wnp14.2558, private collector, December 10, 1960.",
+    "category": "game-photo",
+    "note": "Source link only. No copying or embedding. OpenSFHistory places copyright clearance on the user. These action photos are game-specific.",
+    "gameId": "1960-12-10-GB-SF",
+    "gameDate": "1960-12-10",
+    "season": 1960
+  },
+  {
+    "sourcePage": "https://www.philadelphiaeagles.com/photos/franklin-field-through-the-years-13250293",
+    "directUrl": "https://static.clubs.nfl.com/image/private/t_new_photo_album/f_auto/eagles/ngc1oyc66qs4x8otpkd4.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Gallery and full-size 1280 × 720 JPEG returned. Visually inspected photo 2 and neighboring championship photos.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-aa082a2a7be9",
+    "rightsId": "REF",
+    "licenseStatus": "Associated Press. No public-domain or Creative Commons grant located.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [],
+    "subject": "Franklin Field, gallery picture 2",
+    "dateOrPeriod": "1960 season",
+    "credit": "Associated Press, via Philadelphia Eagles, Franklin Field Through The Years, photo 2 of 12.",
+    "category": "stadium-photo",
+    "note": "Source link only. No copying or embedding. Photo 2 gives a wide view of both decks, the track and the field. The gallery connects it to the 1960 championship season without individually dating the exposure. Photos 3–5 explicitly identify the 1960 championship game.",
+    "siteId": "franklin-field"
+  },
+  {
+    "sourcePage": "https://digitalcommons.usf.edu/usf_photos/132/",
+    "directUrl": "https://digitalcommons.usf.edu/usf_photos/1131/preview.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "USF record, rights badge and 400 × 319 JPEG verified visually.",
+      "mime": "image/jpeg"
+    },
+    "id": "media-8adc1d5ce195",
+    "rightsId": "REF",
+    "licenseStatus": "USF item marked In Copyright. No open grant.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [],
+    "subject": "College football at Tampa Stadium",
+    "dateOrPeriod": "September 1997",
+    "credit": "University of South Florida, USF Photograph Collection 132, U10-00136.",
+    "category": "stadium-photo",
+    "note": "Source link only. No copying or embedding. Wide view of the stands and press box during USF vs. Kentucky Wesleyan. Rights prevent display.",
+    "siteId": "tampa-stadium"
   }
 ]

@@ -1,7 +1,9 @@
 // Source pages only. Never treat a logo as a helmet, a program as venue
 // evidence or a stadium photograph as an image of the game.
 const sources=new Set(["commons.wikimedia.org","www.profootballhof.com",
-  "www.chicagobears.com","www.packers.com","www.sportslogos.net"]);
+  "www.chicagobears.com","www.packers.com","www.sportslogos.net","www.opensfhistory.org",
+  "www.digitalcommonwealth.org","www.detroithistorical.org","www.philageohistory.org",
+  "www.philadelphiaeagles.com","digitalcommons.usf.edu"]);
 
 function sourcePage(url){
   try{

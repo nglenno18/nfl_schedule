@@ -1,0 +1,220 @@
+[
+  {
+    "id": "pontiac-silverdome",
+    "status": "hold",
+    "caption": "Silverdome roof and sideline in NASA Spinoff",
+    "date": "Published 1978, exposure dates unverified",
+    "sourcePage": "https://ntrs.nasa.gov/citations/20070018930",
+    "directUrl": "https://archive.org/download/NASA_NTRS_Archive_20070018930/page/n1.jpg",
+    "credit": "Du Pont Company, reproduced in NASA Spinoff 1978, p. 37, NTRS 20070018930. Scan via Internet Archive.",
+    "rights": "NTRS labels the article a US government work open to public use. The photo credit names a private company. No separate photo grant established.",
+    "restrictions": "Keep out of display pending verification.",
+    "reason": "The scan shows an aerial and an unidentified football play. Publication establishes neither an exposure year nor independent rights to the photographs.",
+    "nextStep": "Check the original Du Pont image release and dated negatives.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "NTRS record and PDF page 2 compared with the direct 5,088 × 6,592 JPEG. Both visually checked."
+    },
+    "additionalSource": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "pontiac-silverdome",
+    "status": "hold",
+    "caption": "Traverse City students in the stands",
+    "date": "1988",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:TCSHS_Students_1988.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/TCSHS_Students_1988.jpg",
+    "credit": "Phoenix-Five via Wikimedia Commons.",
+    "rights": "CC BY-SA 4.0 per Commons.",
+    "restrictions": "Keep out of display pending verification.",
+    "reason": "The tight view of a high school crowd and banner lacks a recognizable view of the stadium.",
+    "nextStep": "Seek a wide shot from the Class A final.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Record and original image visually checked."
+    },
+    "additionalSource": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "tampa-stadium",
+    "status": "hold",
+    "caption": "Tampa Stadium",
+    "date": "1976",
+    "sourcePage": "https://floridamemory.com/items/show/89005",
+    "directUrl": "https://floridamemory.com/fpc/commerce/c685269.jpg",
+    "credit": "Marv Sloben. State Archives of Florida, Department of Commerce collection, C685269.",
+    "rights": "Florida Memory FAQ §9 gives the Public Domain Mark 1.0 for its images.",
+    "restrictions": "Keep out of display pending verification.",
+    "reason": "The catalog includes a date but the host returned an access challenge. Framing and subject remain unverified.",
+    "nextStep": "Inspect the original and confirm public delivery. If the photograph documents a game, verify the event before assignment.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Indexed archive record checked. HTTP 403 on direct JPEG. No pixels available."
+    },
+    "additionalSource": "https://floridamemory.com/share/order-info/faq.php"
+  },
+  {
+    "id": "tampa-stadium",
+    "status": "hold",
+    "caption": "Football game in Tampa Stadium",
+    "date": "August 1989",
+    "sourcePage": "https://floridamemory.com/items/show/298878",
+    "directUrl": "https://floridamemory.com/fpc/commerce/K025242.jpg",
+    "credit": "Tampa/Hillsborough Convention and Visitors Association, contributor. State Archives of Florida, Department of Commerce collection, K025242.",
+    "rights": "Florida Memory FAQ §9 gives the Public Domain Mark 1.0 for its images.",
+    "restrictions": "Keep out of display pending verification.",
+    "reason": "The catalog includes a date but the host returned an access challenge. Framing and subject remain unverified.",
+    "nextStep": "Inspect the original and confirm public delivery. If the photograph documents a game, verify the event before assignment.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Indexed archive record checked. HTTP 403 on direct JPEG. No pixels available."
+    },
+    "additionalSource": "https://floridamemory.com/share/order-info/faq.php"
+  },
+  {
+    "id": "pontiac-silverdome",
+    "year": 1980,
+    "exactSeason": true,
+    "file": "oakland/pontiac-silverdome-1980.jpg",
+    "caption": "Aerial · 1980",
+    "alt": "The Silverdome’s inflated roof, entrance ramps and sparsely occupied lots in Pontiac.",
+    "byline": "Oakland County, Michigan",
+    "credit": "Oakland County, Michigan. OC 1980 BW Image Service. Aerial photograph cropped to the Pontiac Silverdome.",
+    "license": [
+      "Oakland County Open Data",
+      "https://www.oaklandcountymi.gov/government/terms-of-use"
+    ],
+    "sourcePage": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1980ImageService/ImageServer",
+    "directUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1980ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "previewUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1980ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "rights": "Oakland County Open Data Terms of Use §3 permits reuse and adaptation for lawful purposes. The county’s ArcGIS item contains the agreement.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "County service and item metadata verified. Direct 992 × 653 JPEG returned HTTP 200 and was visually inspected."
+    },
+    "restrictions": "Retain county credit and terms link. Reproduction of trademarks and service marks requires written permission. County indemnification, disclaimer and Michigan venue provisions apply. No endorsement implied.",
+    "periodNote": "The 1980 flight negatives were digitized using elevation data from 1997. No event identified.",
+    "confidence": "high",
+    "additionalSource": "https://www.arcgis.com/sharing/rest/content/items/bae4bba05a8344fc9ea62a79c0a955a3?f=pjson",
+    "status": "hold",
+    "reason": "The county permits reuse but requires indemnification, defense and trademark clearance. Hold for owner review of the agreement.",
+    "nextStep": "Review sections 3 and 4 before activating any county image."
+  },
+  {
+    "id": "pontiac-silverdome",
+    "year": 1990,
+    "exactSeason": true,
+    "file": "oakland/pontiac-silverdome-1990.jpg",
+    "caption": "Aerial · 1990",
+    "alt": "The rectangular panels of the Silverdome roof above striped parking lots and entrance plazas.",
+    "byline": "Oakland County, Michigan",
+    "credit": "Oakland County, Michigan. OC 1990 BW Image Service. Aerial photograph cropped to the Pontiac Silverdome.",
+    "license": [
+      "Oakland County Open Data",
+      "https://www.oaklandcountymi.gov/government/terms-of-use"
+    ],
+    "sourcePage": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1990ImageService/ImageServer",
+    "directUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1990ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "previewUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1990ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "rights": "Oakland County Open Data Terms of Use §3 permits reuse and adaptation for lawful purposes. The county’s ArcGIS item contains the agreement.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "County service and item metadata verified. Direct 992 × 653 JPEG returned HTTP 200 and was visually inspected."
+    },
+    "restrictions": "Retain county credit and terms link. Reproduction of trademarks and service marks requires written permission. County indemnification, disclaimer and Michigan venue provisions apply. No endorsement implied.",
+    "periodNote": "The 1990 flight negatives were digitized using elevation data from 1997. A mosaic seam offsets part of the northeast roof edge. No event identified.",
+    "confidence": "high",
+    "additionalSource": "https://www.arcgis.com/sharing/rest/content/items/37d708fc1beb44e68adc5f1ab6163a38?f=pjson",
+    "status": "hold",
+    "reason": "The county permits reuse but requires indemnification, defense and trademark clearance. Hold for owner review of the agreement.",
+    "nextStep": "Review sections 3 and 4 before activating any county image."
+  },
+  {
+    "id": "pontiac-silverdome",
+    "year": 1997,
+    "exactSeason": true,
+    "file": "oakland/pontiac-silverdome-1997.jpg",
+    "caption": "Aerial · Apr 1997",
+    "alt": "A bright white Silverdome roof between dark shadows and broad entrance walks.",
+    "byline": "Oakland County, Michigan",
+    "credit": "Oakland County, Michigan. OC 1997 BW Image Service. Aerial photograph cropped to the Pontiac Silverdome.",
+    "license": [
+      "Oakland County Open Data",
+      "https://www.oaklandcountymi.gov/government/terms-of-use"
+    ],
+    "sourcePage": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1997ImageService/ImageServer",
+    "directUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1997ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "previewUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW1997ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "rights": "Oakland County Open Data Terms of Use §3 permits reuse and adaptation for lawful purposes. The county’s ArcGIS item contains the agreement.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "County service and item metadata verified. Direct 992 × 653 JPEG returned HTTP 200 and was visually inspected."
+    },
+    "restrictions": "Retain county credit and terms link. Reproduction of trademarks and service marks requires written permission. County indemnification, disclaimer and Michigan venue provisions apply. No endorsement implied.",
+    "periodNote": "The county dates this flight to April 1997. No event identified.",
+    "confidence": "high",
+    "additionalSource": "https://www.arcgis.com/sharing/rest/content/items/27e59b52f9de4236bc17ceac5fdc425f?f=pjson",
+    "status": "hold",
+    "reason": "The county permits reuse but requires indemnification, defense and trademark clearance. Hold for owner review of the agreement.",
+    "nextStep": "Review sections 3 and 4 before activating any county image."
+  },
+  {
+    "id": "pontiac-silverdome",
+    "year": 2000,
+    "exactSeason": true,
+    "file": "oakland/pontiac-silverdome-2000.jpg",
+    "caption": "Aerial · 2000",
+    "alt": "The Silverdome and a smaller covered structure linked to its east side, with vehicles northwest of the stadium.",
+    "byline": "Oakland County, Michigan",
+    "credit": "Oakland County, Michigan. OC 2000 BW Image Service. Aerial photograph cropped to the Pontiac Silverdome.",
+    "license": [
+      "Oakland County Open Data",
+      "https://www.oaklandcountymi.gov/government/terms-of-use"
+    ],
+    "sourcePage": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW2000ImageService/ImageServer",
+    "directUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW2000ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "previewUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoBW2000ImageService/ImageServer/exportImage?bbox=-83.2580%2C42.64425%2C-83.2514%2C42.64745&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image",
+    "rights": "Oakland County Open Data Terms of Use §3 permits reuse and adaptation for lawful purposes. The county’s ArcGIS item contains the agreement.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "County service and item metadata verified. Direct 992 × 653 JPEG returned HTTP 200 and was visually inspected."
+    },
+    "restrictions": "Retain county credit and terms link. Reproduction of trademarks and service marks requires written permission. County indemnification, disclaimer and Michigan venue provisions apply. No endorsement implied.",
+    "periodNote": "The county identifies this black-and-white flight as 2000. No event identified.",
+    "confidence": "high",
+    "additionalSource": "https://www.arcgis.com/sharing/rest/content/items/a57b9276b32f4d658be13b97aff26136?f=pjson",
+    "status": "hold",
+    "reason": "The county permits reuse but requires indemnification, defense and trademark clearance. Hold for owner review of the agreement.",
+    "nextStep": "Review sections 3 and 4 before activating any county image."
+  },
+  {
+    "id": "foxboro-stadium",
+    "year": 1997,
+    "exactSeason": true,
+    "file": "d/d6/1997_USA_v_Mexico_-_John_Harkes_%283898356480%29.jpg",
+    "caption": "Soccer at Foxboro · Apr 1997",
+    "alt": "John Harkes and other players on the grass at Foxboro Stadium during a US–Mexico World Cup qualifier.",
+    "byline": "murphman61 · CC BY-SA 2.0",
+    "credit": "1997 USA v Mexico - John Harkes by murphman61, via Flickr and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1997_USA_v_Mexico_-_John_Harkes_(3898356480).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/1997_USA_v_Mexico_-_John_Harkes_%283898356480%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/1997_USA_v_Mexico_-_John_Harkes_%283898356480%29.jpg/960px-1997_USA_v_Mexico_-_John_Harkes_%283898356480%29.jpg",
+    "rights": "CC BY-SA 2.0. Commons verified the Flickr license on 21 July 2016.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Original visually inspected.",
+      "original": "1176 × 1744 pixels, JPEG"
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike. No rights in advertising marks are granted.",
+    "periodNote": "20 April 1997. Commons names Foxboro Stadium and the World Cup qualifier. A field-level view of the soccer pitch and players, with no grandstands in frame.",
+    "additionalSource": "https://flickr.com/photos/13877445@N06/3898356480",
+    "confidence": "high",
+    "status": "hold",
+    "reason": "The photograph shows a soccer player and the pitch. Too little of the building is visible to identify the facility.",
+    "nextStep": "Look for a wider exterior or stands photograph from 1997."
+  }
+]
