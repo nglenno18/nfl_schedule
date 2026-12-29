@@ -12,6 +12,9 @@ for(let y=1920;y<1999;y++){
   for(const g of normalize(read("history/results/"+y),registry))games.set(g.id,g);
 }
 const game=id=>games.get(id);
+assert.equal(game("1921-12-11-cle20-senators").site?.id,"griffith-stadium");
+assert.equal(game("1921-11-20-columbus-roch").site?.name,"Bay Street Park");
+assert.equal(game("1921-11-27-GB-CHI").site?.name,"Cubs Park");
 assert.equal(game("1941-09-07-PIT-LAR").site?.id,"rubber-bowl");
 assert.equal(game("1941-09-07-PIT-LAR").neutral,null);
 assert(game("1941-09-07-PIT-LAR").venueEvidence.alternateHomeSource);
@@ -23,7 +26,14 @@ assert.equal(game("1965-11-14-LAR-GB").site.id,"milwaukee-county-stadium");
 assert.equal(game("1964-10-12-IND-ARI").site.city.split(",")[0],"Baltimore");
 assert.equal(game("1964-10-12-IND-ARI").home,"ARI");
 assert.equal(game("1939-12-03-PHI-LAR").neutral,true);
-for(const id of ["1927-10-09-yankees-cle23","1934-10-21-brooklyn-DET","1950-10-07-LAR-PHI"]){
+const postponed=game("1934-10-21-brooklyn-DET");
+assert.equal(postponed.date,"1934-10-22");
+assert.equal(postponed.scheduledDate,"1934-10-21");
+assert.equal(postponed.site.name,"University of Detroit Stadium");
+assert.equal(postponed.as,0);
+assert.equal(postponed.hs,28);
+assert(!game("1934-10-22-brooklyn-DET"));
+for(const id of ["1927-10-09-yankees-cle23","1950-10-07-LAR-PHI"]){
   assert.equal(game(id).site,null);
   assert.equal(game(id).venueSource,null);
 }
@@ -34,6 +44,7 @@ for(const [id,e] of verified){
   assert(g?.site?.city && !g.site.id.startsWith("unlisted:"),id);
   assert(["high","medium"].includes(e.confidence),id);
   assert.equal(g.venueEvidence,e,id);
+  assert.equal(g.site.referenceOnly,true,id);
   const links=[g.venueSource,...e.confirmations].map(h=>new URL(h));
   assert(links.every(l=>l.protocol==="https:"),id);
   assert(new Set(links.map(l=>l.hostname.replace(/^www\./,""))).size>=2,id);

@@ -89,7 +89,18 @@
     "Buffalo Baseball Park": {
       "id": "buffalo-baseball-park",
       "city": "Buffalo",
-      "map": null
+      "map": null,
+      "coordinates": [
+        42.91472,
+        -78.86111
+      ],
+      "precision": "facility",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Buffalo_Baseball_Park",
+      "point": [
+        765.2,
+        176.3
+      ],
+      "source": "https://en.wikipedia.org/wiki/Buffalo_Baseball_Park"
     },
     "Normal Park": {
       "id": "normal-park",
@@ -132,7 +143,13 @@
     "State Fair Park": {
       "id": "state-fair-park",
       "city": "West Allis",
-      "map": null
+      "map": null,
+      "coordinates": [
+        43.02,
+        -88.01
+      ],
+      "precision": "racetrack complex",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Milwaukee_Mile"
     },
     "Griffith Stadium": {
       "id": "griffith-stadium",
@@ -445,7 +462,13 @@
     "Azteca Stadium": {
       "id": "azteca-stadium",
       "city": "Mexico City",
-      "map": null
+      "map": null,
+      "coordinates": [
+        19.303,
+        -99.1505
+      ],
+      "precision": "facility",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Estadio_Azteca"
     },
     "Tiger Stadium (LSU)": {
       "id": "tiger-stadium-(lsu)",
@@ -455,7 +478,13 @@
     "Wembley Stadium": {
       "id": "wembley-stadium",
       "city": "London",
-      "map": null
+      "map": null,
+      "coordinates": [
+        51.5556,
+        -0.2794
+      ],
+      "precision": "facility",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Wembley_Stadium"
     },
     "Rogers Centre": {
       "id": "rogers-centre",
@@ -470,7 +499,13 @@
     "Twickenham Stadium": {
       "id": "twickenham-stadium",
       "city": "London",
-      "map": null
+      "map": null,
+      "coordinates": [
+        51.45583,
+        -0.34139
+      ],
+      "precision": "facility",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Twickenham_Stadium"
     },
     "StubHub Center": {
       "id": "stubhub-center",
@@ -480,12 +515,24 @@
     "Tottenham Stadium": {
       "id": "tottenham-stadium",
       "city": "London",
-      "map": null
+      "map": null,
+      "coordinates": [
+        51.6044,
+        -0.0664
+      ],
+      "precision": "facility",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium"
     },
     "Allianz Arena": {
       "id": "allianz-arena",
       "city": "Munich",
-      "map": null
+      "map": null,
+      "coordinates": [
+        48.218775,
+        11.624752777778
+      ],
+      "precision": "facility",
+      "coordinateSource": "https://en.wikipedia.org/wiki/Allianz_Arena"
     },
     "Soldier Field": {
       "id": "soldier-field",
@@ -815,7 +862,13 @@
     "Original City Stadium": {
       "id": "original-city-stadium",
       "city": "Green Bay, WI",
-      "map": null
+      "map": null,
+      "coordinates": [
+        44.5075,
+        -87.9925
+      ],
+      "precision": "facility",
+      "coordinateSource": "https://en.wikipedia.org/wiki/City_Stadium_(Green_Bay)"
     },
     "Ebbets Field": {
       "id": "ebbets-field",
@@ -907,215 +960,22 @@
       "source": "https://en.wikipedia.org/wiki/Memorial_Stadium_(University_of_Minnesota)",
       "opened": 1924
     },
-    "Elk's Field": {
-      "id": "research-elksfield",
-      "city": "Akron, OH",
-      "coordinates": null,
-      "precision": "unknown",
-      "confidence": "unknown",
-      "map": null
-    },
-    "Horlick Athletic Field": {
-      "id": "research-horlickathleticfield",
-      "city": "Racine, WI",
+    "Bosse Field": {
+      "id": "research-bossefield",
+      "city": "Evansville, IN",
       "coordinates": [
-        42.74155,
-        -87.80096
+        37.99278,
+        -87.56222
       ],
-      "source": "https://en.wikipedia.org/wiki/Horlick_Athletic_Field",
+      "source": "https://en.wikipedia.org/wiki/Bosse_Field",
       "precision": "facility",
       "confidence": "medium",
       "map": null,
       "point": [
-        622.5,
-        199.3
-      ]
-    },
-    "Swayne Field": {
-      "id": "research-swaynefield",
-      "city": "Toledo, OH",
-      "coordinates": [
-        41.6656,
-        -83.5708
+        635.8,
+        304.7
       ],
-      "source": "https://en.wikipedia.org/wiki/Swayne_Field",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        693.7,
-        215.7
-      ]
-    },
-    "Lincoln Park": {
-      "id": "research-lincolnpark",
-      "city": "Marion, OH",
-      "coordinates": null,
-      "precision": "unknown",
-      "confidence": "unknown",
-      "map": null
-    },
-    "Hagemeister Park": {
-      "id": "research-hagemeisterpark",
-      "city": "Green Bay, WI",
-      "coordinates": [
-        44.50694,
-        -87.992583
-      ],
-      "source": "https://en.wikipedia.org/wiki/Hagemeister_Park",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        616.1,
-        160.4
-      ]
-    },
-    "Athletic Park (Milwaukee)": {
-      "id": "research-borchertfield",
-      "city": "Milwaukee, WI",
-      "coordinates": [
-        43.074,
-        -87.9205
-      ],
-      "source": "https://en.wikipedia.org/wiki/Borchert_Field",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        620.0,
-        192.1
-      ]
-    },
-    "Nicollet Park": {
-      "id": "research-nicolletpark",
-      "city": "Minneapolis, MN",
-      "coordinates": [
-        44.9475,
-        -93.27861
-      ],
-      "source": "https://en.wikipedia.org/wiki/Nicollet_Park",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        532.6,
-        155.3
-      ]
-    },
-    "Neil Park": {
-      "id": "research-neilpark",
-      "city": "Columbus, OH",
-      "coordinates": [
-        39.972917,
-        -82.991028
-      ],
-      "source": "https://en.wikipedia.org/wiki/Neil_Park_%28Columbus%2C_Ohio%29",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        708.3,
-        251.9
-      ]
-    },
-    "Athletic Park (Duluth)": {
-      "id": "research-athleticparkduluth",
-      "city": "Duluth, MN",
-      "coordinates": [
-        46.756083,
-        -92.145889
-      ],
-      "source": "https://en.wikipedia.org/wiki/Athletic_Park_(Duluth)",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        548.8,
-        114.7
-      ]
-    },
-    "Bellevue Field": {
-      "id": "research-bellevueparkstadium",
-      "city": "Green Bay, WI",
-      "coordinates": [
-        44.50417,
-        -87.98389
-      ],
-      "source": "https://en.wikipedia.org/wiki/Bellevue_Park_(stadium)",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        616.3,
-        160.5
-      ]
-    },
-    "Armory Park": {
-      "id": "research-armorypark",
-      "city": "Toledo, OH",
-      "coordinates": [
-        41.656297,
-        -83.5362
-      ],
-      "source": "https://en.wikipedia.org/wiki/Armory_Park",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        694.3,
-        215.8
-      ]
-    },
-    "Sportsman's Park": {
-      "id": "busch-stadium-1902",
-      "city": "St. Louis, MO",
-      "coordinates": [
-        38.658,
-        -90.22
-      ],
-      "source": "https://en.wikipedia.org/wiki/Sportsman's_Park",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        589.0,
-        293.3
-      ]
-    },
-    "Edgerton Park": {
-      "id": "research-edgertonpark",
-      "city": "Rochester, NY",
-      "coordinates": null,
-      "source": "https://www.wgpfoundation.org/historic-markers/nfl-played-here/",
-      "precision": "historic marker",
-      "confidence": "medium",
-      "map": null,
-      "point": null
-    },
-    "Wooster Avenue Stadium": {
-      "id": "research-woosteravenuestadium",
-      "city": "Akron, OH",
-      "coordinates": null,
-      "precision": "unknown",
-      "confidence": "unknown",
-      "map": null
-    },
-    "Frankford Stadium": {
-      "id": "research-frankfordstadium",
-      "city": "Philadelphia, PA",
-      "coordinates": [
-        40.0269,
-        -75.0638
-      ],
-      "source": "https://en.wikipedia.org/wiki/Frankford_Stadium",
-      "precision": "facility",
-      "confidence": "medium",
-      "map": null,
-      "point": [
-        839.4,
-        227.0
-      ]
+      "referenceOnly": true
     },
     "Navin Field": {
       "id": "briggs-stadium",
@@ -1131,7 +991,286 @@
       "point": [
         699.9,
         199.9
-      ]
+      ],
+      "referenceOnly": true
+    },
+    "Walnut Street Stadium": {
+      "id": "research-walnutstreetstadium",
+      "city": "Muncie, IN",
+      "coordinates": null,
+      "precision": "unknown",
+      "confidence": "unknown",
+      "map": null,
+      "referenceOnly": true
+    },
+    "Hagemeister Park": {
+      "id": "research-hagemeisterpark",
+      "city": "Green Bay, WI",
+      "coordinates": [
+        44.50694,
+        -87.992583
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hagemeister_Park",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        616.1,
+        160.4
+      ],
+      "referenceOnly": true
+    },
+    "Nicollet Park": {
+      "id": "research-nicolletpark",
+      "city": "Minneapolis, MN",
+      "coordinates": [
+        44.9475,
+        -93.27861
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nicollet_Park",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        532.6,
+        155.3
+      ],
+      "referenceOnly": true
+    },
+    "Bay Street Park": {
+      "id": "research-baystreetpark",
+      "city": "Rochester, NY",
+      "coordinates": null,
+      "precision": "unknown",
+      "confidence": "unknown",
+      "map": null,
+      "source": "https://rochesterbaseballhistory.org/wp-content/uploads/2013/09/bielewicz-rochester-ballparks-9-30-13.pdf#page=13",
+      "referenceOnly": true
+    },
+    "Neil Park": {
+      "id": "research-neilpark",
+      "city": "Columbus, OH",
+      "coordinates": [
+        39.972917,
+        -82.991028
+      ],
+      "source": "https://en.wikipedia.org/wiki/Neil_Park_%28Columbus%2C_Ohio%29",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        708.3,
+        251.9
+      ],
+      "referenceOnly": true
+    },
+    "National Park": {
+      "id": "griffith-stadium",
+      "city": "Washington, DC",
+      "coordinates": [
+        38.9175,
+        -77.02028
+      ],
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "source": "https://ballparkmuseum.com/griffith-stadium/",
+      "point": [
+        812.1,
+        258.2
+      ],
+      "referenceOnly": true
+    },
+    "Eclipse Park": {
+      "id": "research-eclipsepark",
+      "city": "Louisville, KY",
+      "coordinates": [
+        38.2405,
+        -85.76496
+      ],
+      "source": "https://en.wikipedia.org/wiki/Eclipse_Park",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        666.2,
+        296.2
+      ],
+      "referenceOnly": true
+    },
+    "Elk's Field": {
+      "id": "research-elksfield",
+      "city": "Akron, OH",
+      "coordinates": null,
+      "precision": "unknown",
+      "confidence": "unknown",
+      "map": null,
+      "referenceOnly": true
+    },
+    "Horlick Athletic Field": {
+      "id": "research-horlickathleticfield",
+      "city": "Racine, WI",
+      "coordinates": [
+        42.74155,
+        -87.80096
+      ],
+      "source": "https://en.wikipedia.org/wiki/Horlick_Athletic_Field",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        622.5,
+        199.3
+      ],
+      "referenceOnly": true
+    },
+    "Swayne Field": {
+      "id": "research-swaynefield",
+      "city": "Toledo, OH",
+      "coordinates": [
+        41.6656,
+        -83.5708
+      ],
+      "source": "https://en.wikipedia.org/wiki/Swayne_Field",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        693.7,
+        215.7
+      ],
+      "referenceOnly": true
+    },
+    "Lincoln Park": {
+      "id": "research-lincolnpark",
+      "city": "Marion, OH",
+      "coordinates": null,
+      "precision": "unknown",
+      "confidence": "unknown",
+      "map": null,
+      "referenceOnly": true
+    },
+    "Athletic Park (Milwaukee)": {
+      "id": "research-borchertfield",
+      "city": "Milwaukee, WI",
+      "coordinates": [
+        43.074,
+        -87.9205
+      ],
+      "source": "https://en.wikipedia.org/wiki/Borchert_Field",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        620.0,
+        192.1
+      ],
+      "referenceOnly": true
+    },
+    "Athletic Park (Duluth)": {
+      "id": "research-athleticparkduluth",
+      "city": "Duluth, MN",
+      "coordinates": [
+        46.756083,
+        -92.145889
+      ],
+      "source": "https://en.wikipedia.org/wiki/Athletic_Park_(Duluth)",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        548.8,
+        114.7
+      ],
+      "referenceOnly": true
+    },
+    "Bellevue Field": {
+      "id": "research-bellevueparkstadium",
+      "city": "Green Bay, WI",
+      "coordinates": [
+        44.50417,
+        -87.98389
+      ],
+      "source": "https://en.wikipedia.org/wiki/Bellevue_Park_(stadium)",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        616.3,
+        160.5
+      ],
+      "referenceOnly": true
+    },
+    "Armory Park": {
+      "id": "research-armorypark",
+      "city": "Toledo, OH",
+      "coordinates": [
+        41.656297,
+        -83.5362
+      ],
+      "source": "https://en.wikipedia.org/wiki/Armory_Park",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        694.3,
+        215.8
+      ],
+      "referenceOnly": true
+    },
+    "Sportsman's Park": {
+      "id": "busch-stadium-1902",
+      "city": "St. Louis, MO",
+      "coordinates": [
+        38.658,
+        -90.22
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sportsman's_Park",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        589.0,
+        293.3
+      ],
+      "referenceOnly": true
+    },
+    "Edgerton Park": {
+      "id": "research-edgertonpark",
+      "city": "Rochester, NY",
+      "coordinates": null,
+      "source": "https://www.wgpfoundation.org/historic-markers/nfl-played-here/",
+      "precision": "historic marker",
+      "confidence": "medium",
+      "map": null,
+      "point": null,
+      "referenceOnly": true
+    },
+    "Wooster Avenue Stadium": {
+      "id": "research-woosteravenuestadium",
+      "city": "Akron, OH",
+      "coordinates": null,
+      "precision": "unknown",
+      "confidence": "unknown",
+      "map": null,
+      "referenceOnly": true
+    },
+    "Frankford Stadium": {
+      "id": "research-frankfordstadium",
+      "city": "Philadelphia, PA",
+      "coordinates": [
+        40.0269,
+        -75.0638
+      ],
+      "source": "https://en.wikipedia.org/wiki/Frankford_Stadium",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        839.4,
+        227.0
+      ],
+      "referenceOnly": true
     },
     "Minersville Park": {
       "id": "research-minersvillepark",
@@ -1147,7 +1286,8 @@
       "point": [
         816.8,
         217.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "General Field": {
       "id": "research-generalfield",
@@ -1155,7 +1295,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Bison Stadium": {
       "id": "research-offermannstadium",
@@ -1171,7 +1312,8 @@
       "point": [
         765.2,
         176.3
-      ]
+      ],
+      "referenceOnly": true
     },
     "Providence Cycledrome": {
       "id": "research-cycledrome",
@@ -1187,7 +1329,8 @@
       "point": [
         888.7,
         172.9
-      ]
+      ],
+      "referenceOnly": true
     },
     "DePaul Field": {
       "id": "research-depaulfield",
@@ -1195,7 +1338,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Clarkin Field": {
       "id": "research-clarkinfield",
@@ -1211,7 +1355,8 @@
       "point": [
         869.2,
         180.8
-      ]
+      ],
+      "referenceOnly": true
     },
     "Braves Field": {
       "id": "braves-field",
@@ -1227,7 +1372,8 @@
       "point": [
         890.3,
         161.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "Luna Bowl": {
       "id": "research-lunabowl",
@@ -1235,7 +1381,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Archbold Stadium": {
       "id": "research-archboldstadium",
@@ -1251,7 +1398,8 @@
       "point": [
         807.8,
         165.1
-      ]
+      ],
+      "referenceOnly": true
     },
     "Breese Stevens Field": {
       "id": "research-breesestevensfield",
@@ -1267,7 +1415,8 @@
       "point": [
         596.6,
         193.7
-      ]
+      ],
+      "referenceOnly": true
     },
     "Knights of Columbus Field": {
       "id": "research-knightsofcolumbusfield",
@@ -1275,7 +1424,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Thompson's Stadium": {
       "id": "research-thompsonstadiumstatenisland",
@@ -1291,7 +1441,8 @@
       "point": [
         852.5,
         210.4
-      ]
+      ],
+      "referenceOnly": true
     },
     "Kinsley Park": {
       "id": "research-kinsleypark",
@@ -1299,7 +1450,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Universal Stadium": {
       "id": "research-spartanmunicipalstadium",
@@ -1315,7 +1467,8 @@
       "point": [
         712.3,
         279.5
-      ]
+      ],
+      "referenceOnly": true
     },
     "Newark Schools Stadium": {
       "id": "research-newarkschoolsstadium",
@@ -1331,7 +1484,8 @@
         850.0,
         207.6
       ],
-      "source": "https://en.wikipedia.org/wiki/Newark_Schools_Stadium"
+      "source": "https://en.wikipedia.org/wiki/Newark_Schools_Stadium",
+      "referenceOnly": true
     },
     "Mills Stadium": {
       "id": "research-millsstadium",
@@ -1339,7 +1493,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Newark Velodrome": {
       "id": "research-newarkvelodrome",
@@ -1355,7 +1510,8 @@
       "point": [
         849.6,
         208.2
-      ]
+      ],
+      "referenceOnly": true
     },
     "Fenway Park": {
       "id": "fenway-park",
@@ -1371,7 +1527,8 @@
       "point": [
         890.7,
         161.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "Redland Field": {
       "id": "research-crosleyfield",
@@ -1387,7 +1544,8 @@
       "point": [
         684.9,
         274.3
-      ]
+      ],
+      "referenceOnly": true
     },
     "Baker Bowl": {
       "id": "research-bakerbowl",
@@ -1403,7 +1561,25 @@
       "point": [
         838.0,
         228.1
-      ]
+      ],
+      "referenceOnly": true
+    },
+    "Crosley Field": {
+      "id": "research-crosleyfield",
+      "city": "Cincinnati, OH",
+      "coordinates": [
+        39.11667,
+        -84.53528
+      ],
+      "source": "https://en.wikipedia.org/wiki/Crosley_Field",
+      "precision": "facility",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        684.9,
+        274.3
+      ],
+      "referenceOnly": true
     },
     "Corcoran Field": {
       "id": "research-corcoranfield",
@@ -1411,7 +1587,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Temple Stadium": {
       "id": "research-templestadium",
@@ -1427,7 +1604,8 @@
       "point": [
         837.4,
         226.3
-      ]
+      ],
+      "referenceOnly": true
     },
     "Municipal Stadium (Philadelphia)": {
       "id": "municipal-stadium-philadelphia",
@@ -1443,7 +1621,25 @@
       "point": [
         838.2,
         230.2
-      ]
+      ],
+      "referenceOnly": true
+    },
+    "Point Stadium": {
+      "id": "research-pointstadium",
+      "city": "Johnstown, PA",
+      "coordinates": [
+        40.329,
+        -78.925
+      ],
+      "precision": "facility site, later rebuilt",
+      "confidence": "medium",
+      "map": null,
+      "point": [
+        774.5,
+        233.3
+      ],
+      "source": "https://en.wikipedia.org/wiki/Point_Stadium",
+      "referenceOnly": true
     },
     "League Park": {
       "id": "dunn-field",
@@ -1459,7 +1655,8 @@
       "point": [
         725.6,
         214.7
-      ]
+      ],
+      "referenceOnly": true
     },
     "Shaw Stadium": {
       "id": "research-shawstadium",
@@ -1475,7 +1672,8 @@
       "point": [
         726.5,
         213.9
-      ]
+      ],
+      "referenceOnly": true
     },
     "Erie Stadium": {
       "id": "research-eriestadium",
@@ -1483,7 +1681,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Laidley Field": {
       "id": "research-laidleyfield",
@@ -1499,7 +1698,8 @@
         736.8,
         284.6
       ],
-      "source": "https://en.wikipedia.org/wiki/Laidley_Field"
+      "source": "https://en.wikipedia.org/wiki/Laidley_Field",
+      "referenceOnly": true
     },
     "Broadmoor Stadium": {
       "id": "research-broadmoorstadium",
@@ -1507,7 +1707,8 @@
       "coordinates": null,
       "precision": "unknown",
       "confidence": "unknown",
-      "map": null
+      "map": null,
+      "referenceOnly": true
     },
     "Kezar Stadium": {
       "id": "kezar-stadium",
@@ -1523,7 +1724,8 @@
       "point": [
         36.8,
         252.8
-      ]
+      ],
+      "referenceOnly": true
     },
     "Marquette Stadium": {
       "id": "Marquette_Stadium",
@@ -1539,7 +1741,8 @@
       "point": [
         619.4,
         193.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "Connie Mack Stadium": {
       "id": "shibe-park",
@@ -1555,7 +1758,8 @@
       "point": [
         837.9,
         228.1
-      ]
+      ],
+      "referenceOnly": true
     },
     "Pitt Stadium": {
       "id": "pitt-stadium",
@@ -1571,7 +1775,8 @@
       "point": [
         757.0,
         233.8
-      ]
+      ],
+      "referenceOnly": true
     },
     "Busch Stadium": {
       "id": "busch-stadium-1902",
@@ -1587,7 +1792,8 @@
       "point": [
         589.0,
         293.3
-      ]
+      ],
+      "referenceOnly": true
     },
     "Tiger Stadium": {
       "id": "briggs-stadium",
@@ -1603,7 +1809,8 @@
       "point": [
         699.9,
         199.9
-      ]
+      ],
+      "referenceOnly": true
     },
     "District of Columbia Stadium": {
       "id": "rfk-stadium",
@@ -1619,7 +1826,8 @@
       "point": [
         813.0,
         258.7
-      ]
+      ],
+      "referenceOnly": true
     },
     "Atlanta Stadium": {
       "id": "atlanta-stadium",
@@ -1635,7 +1843,8 @@
       "point": [
         702.0,
         393.4
-      ]
+      ],
+      "referenceOnly": true
     },
     "Busch Memorial Stadium": {
       "id": "busch-memorial-stadium",
@@ -1651,7 +1860,8 @@
       "point": [
         589.6,
         294.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "RFK Stadium": {
       "id": "rfk-stadium",
@@ -1667,7 +1877,8 @@
       "point": [
         813.0,
         258.7
-      ]
+      ],
+      "referenceOnly": true
     },
     "San Diego Stadium": {
       "id": "qualcomm-stadium",
@@ -1683,7 +1894,8 @@
       "point": [
         101.9,
         384.4
-      ]
+      ],
+      "referenceOnly": true
     },
     "Riverfront Stadium": {
       "id": "cinergy-field",
@@ -1699,7 +1911,8 @@
       "point": [
         685.4,
         274.7
-      ]
+      ],
+      "referenceOnly": true
     },
     "War Memorial Stadium": {
       "id": "civic-stadium-buffalo",
@@ -1715,7 +1928,8 @@
       "point": [
         765.3,
         176.5
-      ]
+      ],
+      "referenceOnly": true
     },
     "Harvard Stadium": {
       "id": "research-harvardstadium",
@@ -1731,7 +1945,8 @@
       "point": [
         890.1,
         160.7
-      ]
+      ],
+      "referenceOnly": true
     },
     "Dyche Stadium": {
       "id": "research-ryanfield1926",
@@ -1747,7 +1962,8 @@
       "point": [
         625.6,
         214.2
-      ]
+      ],
+      "referenceOnly": true
     },
     "Astrodome": {
       "id": "research-astrodome",
@@ -1763,7 +1979,8 @@
       "point": [
         501.4,
         496.6
-      ]
+      ],
+      "referenceOnly": true
     },
     "Shea Stadium": {
       "id": "research-sheastadium",
@@ -1779,7 +1996,8 @@
       "point": [
         855.5,
         206.6
-      ]
+      ],
+      "referenceOnly": true
     },
     "Municipal Stadium (Kansas City, Missouri)": {
       "id": "research-municipalstadiumkansascitymissouri",
@@ -1795,7 +2013,8 @@
       "point": [
         514.6,
         286.5
-      ]
+      ],
+      "referenceOnly": true
     },
     "Schaefer Stadium": {
       "id": "foxboro-stadium",
@@ -1811,7 +2030,8 @@
       "point": [
         889.5,
         167.2
-      ]
+      ],
+      "referenceOnly": true
     },
     "Memorial Stadium (Berkeley)": {
       "id": "research-californiamemorialstadium",
@@ -1827,7 +2047,8 @@
       "point": [
         40.8,
         251.5
-      ]
+      ],
+      "referenceOnly": true
     },
     "Rich Stadium": {
       "id": "orchard-park-1973",
@@ -1843,7 +2064,8 @@
       "point": [
         766.9,
         179.2
-      ]
+      ],
+      "referenceOnly": true
     },
     "Yale Bowl": {
       "id": "research-yalebowl",
@@ -1859,7 +2081,8 @@
       "point": [
         866.9,
         191.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "Atlanta-Fulton County Stadium": {
       "id": "atlanta-stadium",
@@ -1875,7 +2098,8 @@
       "point": [
         702.0,
         393.4
-      ]
+      ],
+      "referenceOnly": true
     },
     "Anaheim Stadium": {
       "id": "research-angelstadium",
@@ -1891,7 +2115,8 @@
       "point": [
         93.3,
         359.1
-      ]
+      ],
+      "referenceOnly": true
     },
     "Sullivan Stadium": {
       "id": "foxboro-stadium",
@@ -1907,7 +2132,8 @@
       "point": [
         889.5,
         167.2
-      ]
+      ],
+      "referenceOnly": true
     },
     "Hoosier Dome": {
       "id": "rca-dome",
@@ -1923,7 +2149,8 @@
       "point": [
         655.8,
         263.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "Memorial Stadium (Clemson)": {
       "id": "research-memorialstadiumclemson",
@@ -1939,7 +2166,8 @@
       "point": [
         727.2,
         368.9
-      ]
+      ],
+      "referenceOnly": true
     },
     "Houlihan's Stadium": {
       "id": "tampa-stadium",
@@ -1955,7 +2183,8 @@
       "point": [
         754.3,
         515.6
-      ]
+      ],
+      "referenceOnly": true
     },
     "Liberty Bowl": {
       "id": "research-simmonsbanklibertystadium",
@@ -1971,7 +2200,8 @@
       "point": [
         598.2,
         372.0
-      ]
+      ],
+      "referenceOnly": true
     },
     "Vanderbilt Stadium": {
       "id": "research-firstbankstadium",
@@ -1987,7 +2217,8 @@
       "point": [
         652.8,
         344.7
-      ]
+      ],
+      "referenceOnly": true
     }
   },
   "events": {
@@ -2170,6 +2401,72 @@
     "1962-12-16-MIN-IND": "Memorial Stadium",
     "1969-10-05-IND-ATL": "Grant Field",
     "1969-10-05-GB-MIN": "Memorial Stadium (Minneapolis)",
+    "1921-09-25-columbus-akron": "Akron League Park",
+    "1921-10-02-celts-akron": "Akron League Park",
+    "1921-10-02-louisville-evansville": "Bosse Field",
+    "1921-10-02-minn-ARI": "Normal Park",
+    "1921-10-02-hammond-buffalo": "Canisius Field",
+    "1921-10-02-det21-rock": "Douglas Park",
+    "1921-10-02-columbus-dayton": "Triangle Park",
+    "1921-10-09-muncie-evansville": "Bosse Field",
+    "1921-10-09-hammond-canton": "Lakeside Park",
+    "1921-10-09-dayton-det21": "Navin Field",
+    "1921-10-09-columbus-buffalo": "Canisius Field",
+    "1921-10-09-akron-ARI": "Normal Park",
+    "1921-10-10-rock-CHI": "Staley Field",
+    "1921-10-16-roch-CHI": "Cubs Park",
+    "1921-10-16-hammond-evansville": "Bosse Field",
+    "1921-10-16-columbus-cle20": "Dunn Field",
+    "1921-10-16-celts-muncie": "Walnut Street Stadium",
+    "1921-10-16-canton-dayton": "Triangle Park",
+    "1921-10-16-akron-det21": "Navin Field",
+    "1921-10-16-rock-ARI": "Normal Park",
+    "1921-10-16-ny21-buffalo": "Canisius Field",
+    "1921-10-23-rock-det21": "Navin Field",
+    "1921-10-23-roch-buffalo": "Canisius Field",
+    "1921-10-23-akron-canton": "Lakeside Park",
+    "1921-10-23-celts-cle20": "Dunn Field",
+    "1921-10-23-columbus-ARI": "Normal Park",
+    "1921-10-23-dayton-CHI": "Cubs Park",
+    "1921-10-23-minn-GB": "Hagemeister Park",
+    "1921-10-30-rock-GB": "Hagemeister Park",
+    "1921-10-30-roch-akron": "Akron League Park",
+    "1921-10-30-det21-buffalo": "Canisius Field",
+    "1921-10-30-cle20-dayton": "Triangle Park",
+    "1921-10-30-columbus-minn": "Nicollet Park",
+    "1921-11-06-det21-CHI": "Cubs Park",
+    "1921-11-06-dayton-canton": "Lakeside Park",
+    "1921-11-06-cle20-buffalo": "Canisius Field",
+    "1921-11-06-tonawanda-roch": "Bay Street Park",
+    "1921-11-06-akron-columbus": "Neil Park",
+    "1921-11-06-minn-rock": "Douglas Park",
+    "1921-11-06-hammond-ARI": "Normal Park",
+    "1921-11-06-evansville-GB": "Hagemeister Park",
+    "1921-11-13-hammond-GB": "Hagemeister Park",
+    "1921-11-13-akron-buffalo": "Canisius Field",
+    "1921-11-13-canton-cle20": "Dunn Field",
+    "1921-11-13-rock-CHI": "Cubs Park",
+    "1921-11-13-det21-dayton": "Triangle Park",
+    "1921-11-20-GB-ARI": "Normal Park",
+    "1921-11-20-cle20-CHI": "Cubs Park",
+    "1921-11-20-canton-buffalo": "Canisius Field",
+    "1921-11-20-akron-dayton": "Triangle Park",
+    "1921-11-20-columbus-roch": "Bay Street Park",
+    "1921-11-24-canton-akron": "Akron League Park",
+    "1921-11-24-buffalo-CHI": "Cubs Park",
+    "1921-11-27-celts-evansville": "Bosse Field",
+    "1921-11-27-canton-senators": "National Park",
+    "1921-11-27-GB-CHI": "Cubs Park",
+    "1921-11-27-dayton-buffalo": "Canisius Field",
+    "1921-12-03-akron-buffalo": "Canisius Field",
+    "1921-12-03-cle20-ny21": "Polo Grounds",
+    "1921-12-04-columbus-louisville": "Eclipse Park",
+    "1921-12-04-buffalo-CHI": "Cubs Park",
+    "1921-12-04-akron-ARI": "Normal Park",
+    "1921-12-11-cle20-senators": "National Park",
+    "1921-12-11-canton-CHI": "Cubs Park",
+    "1921-12-18-ARI-CHI": "Cubs Park",
+    "1921-12-18-canton-senators": "National Park",
     "1922-10-01-columbus-akron": "Elk's Field",
     "1922-10-01-CHI-racine": "Horlick Athletic Field",
     "1922-10-01-evansville-toledo": "Swayne Field",
@@ -2646,6 +2943,47 @@
     "1930-12-07-GB-CHI": "Wrigley Field",
     "1930-12-07-NYG-brooklyn": "Ebbets Field",
     "1930-12-14-GB-DET": "Universal Stadium",
+    "1931-09-13-brooklyn-DET": "Universal Stadium",
+    "1931-09-13-cle31-GB": "Original City Stadium",
+    "1931-09-20-brooklyn-GB": "Original City Stadium",
+    "1931-09-23-ARI-DET": "Universal Stadium",
+    "1931-09-26-brooklyn-cle31": "Cleveland Stadium",
+    "1931-09-27-CHI-GB": "Original City Stadium",
+    "1931-09-30-NYG-DET": "Universal Stadium",
+    "1931-10-04-NYG-GB": "Original City Stadium",
+    "1931-10-04-brooklyn-staten": "Thompson's Stadium",
+    "1931-10-11-staten-brooklyn": "Ebbets Field",
+    "1931-10-11-ARI-GB": "Original City Stadium",
+    "1931-10-11-NYG-CHI": "Wrigley Field",
+    "1931-10-18-DET-brooklyn": "Ebbets Field",
+    "1931-10-18-staten-NYG": "Polo Grounds",
+    "1931-10-18-frankford-GB": "Original City Stadium",
+    "1931-10-18-ARI-CHI": "Wrigley Field",
+    "1931-10-25-brooklyn-NYG": "Polo Grounds",
+    "1931-10-25-providence-GB": "Original City Stadium",
+    "1931-10-25-frankford-CHI": "Wrigley Field",
+    "1931-11-01-DET-NYG": "Polo Grounds",
+    "1931-11-01-GB-CHI": "Wrigley Field",
+    "1931-11-01-ARI-brooklyn": "Ebbets Field",
+    "1931-11-04-brooklyn-staten": "Thompson's Stadium",
+    "1931-11-08-ARI-cle31": "Cleveland Stadium",
+    "1931-11-08-DET-CHI": "Wrigley Field",
+    "1931-11-08-frankford-NYG": "Polo Grounds",
+    "1931-11-08-staten-GB": "Original City Stadium",
+    "1931-11-15-CHI-NYG": "Polo Grounds",
+    "1931-11-15-GB-ARI": "Wrigley Field",
+    "1931-11-22-CHI-brooklyn": "Ebbets Field",
+    "1931-11-22-GB-NYG": "Polo Grounds",
+    "1931-11-22-DET-ARI": "Wrigley Field",
+    "1931-11-26-ARI-CHI": "Wrigley Field",
+    "1931-11-26-NYG-staten": "Thompson's Stadium",
+    "1931-11-28-cle31-ARI": "Wrigley Field",
+    "1931-11-29-GB-brooklyn": "Ebbets Field",
+    "1931-11-29-providence-NYG": "Polo Grounds",
+    "1931-11-29-CHI-DET": "Universal Stadium",
+    "1931-12-06-GB-CHI": "Wrigley Field",
+    "1931-12-06-NYG-brooklyn": "Ebbets Field",
+    "1931-12-13-NYG-CHI": "Wrigley Field",
     "1932-09-18-ARI-GB": "Original City Stadium",
     "1932-09-25-brooklyn-staten": "Thompson's Stadium",
     "1932-09-25-CHI-GB": "Original City Stadium",
@@ -2744,7 +3082,59 @@
     "1933-12-03-brooklyn-reds": "Redland Field",
     "1933-12-10-GB-CHI": "Wrigley Field",
     "1933-12-10-NYG-PHI": "Baker Bowl",
+    "1934-09-09-reds-PIT": "Forbes Field",
+    "1934-09-16-WAS-PIT": "Forbes Field",
+    "1934-09-23-CHI-GB": "Original City Stadium",
+    "1934-09-23-NYG-DET": "University of Detroit Stadium",
+    "1934-09-26-PHI-PIT": "Forbes Field",
+    "1934-09-30-ARI-DET": "University of Detroit Stadium",
+    "1934-09-30-WAS-brooklyn": "Ebbets Field",
+    "1934-09-30-NYG-GB": "State Fair Park",
+    "1934-09-30-CHI-reds": "Crosley Field",
+    "1934-10-03-NYG-PIT": "Forbes Field",
+    "1934-10-07-PIT-PHI": "Baker Bowl",
+    "1934-10-07-CHI-brooklyn": "Ebbets Field",
+    "1934-10-07-DET-GB": "Original City Stadium",
+    "1934-10-07-NYG-WAS": "Fenway Park",
     "1934-10-07-ARI-reds": "Corcoran Field",
+    "1934-10-10-CHI-PIT": "Forbes Field",
+    "1934-10-14-DET-PHI": "Baker Bowl",
+    "1934-10-14-brooklyn-NYG": "Polo Grounds",
+    "1934-10-14-PIT-WAS": "Fenway Park",
+    "1934-10-14-reds-GB": "Original City Stadium",
+    "1934-10-17-WAS-DET": "University of Detroit Stadium",
+    "1934-10-21-PIT-NYG": "Polo Grounds",
+    "1934-10-21-ARI-GB": "Original City Stadium",
+    "1934-10-21-reds-CHI": "Wrigley Field",
+    "1934-10-21-PHI-WAS": "Fenway Park",
+    "1934-10-28-PHI-NYG": "Polo Grounds",
+    "1934-10-28-ARI-WAS": "Fenway Park",
+    "1934-10-28-GB-CHI": "Wrigley Field",
+    "1934-10-28-DET-reds": "Universal Stadium",
+    "1934-10-28-PIT-brooklyn": "Ebbets Field",
+    "1934-11-04-PIT-DET": "University of Detroit Stadium",
+    "1934-11-04-GB-WAS": "Fenway Park",
+    "1934-11-04-NYG-CHI": "Wrigley Field",
+    "1934-11-06-ARI-brooklyn": "Ebbets Field",
+    "1934-11-11-CHI-WAS": "Fenway Park",
+    "1934-11-11-GB-NYG": "Polo Grounds",
+    "1934-11-11-PIT-gunners": "Sportsman's Park",
+    "1934-11-11-brooklyn-PHI": "Baker Bowl",
+    "1934-11-18-WAS-PHI": "Baker Bowl",
+    "1934-11-18-CHI-NYG": "Polo Grounds",
+    "1934-11-18-ARI-GB": "State Fair Park",
+    "1934-11-18-gunners-DET": "University of Detroit Stadium",
+    "1934-11-18-brooklyn-PIT": "Forbes Field",
+    "1934-11-25-WAS-NYG": "Polo Grounds",
+    "1934-11-25-GB-DET": "University of Detroit Stadium",
+    "1934-11-25-ARI-CHI": "Wrigley Field",
+    "1934-11-25-PHI-brooklyn": "Ebbets Field",
+    "1934-11-29-NYG-brooklyn": "Ebbets Field",
+    "1934-11-29-CHI-DET": "University of Detroit Stadium",
+    "1934-12-02-DET-CHI": "Wrigley Field",
+    "1934-12-02-NYG-PHI": "Baker Bowl",
+    "1934-12-02-GB-gunners": "Sportsman's Park",
+    "1934-12-02-brooklyn-WAS": "Fenway Park",
     "1935-09-13-PIT-PHI": "Temple Stadium",
     "1935-09-15-ARI-GB": "Original City Stadium",
     "1935-09-20-PHI-DET": "University of Detroit Stadium",
@@ -2803,6 +3193,7 @@
     "1936-09-28-ARI-DET": "University of Detroit Stadium",
     "1936-10-04-ARI-GB": "State Fair Park",
     "1936-10-04-NYG-WAS": "Fenway Park",
+    "1936-10-04-PHI-brooklyn": "Ebbets Field",
     "1936-10-04-CHI-PIT": "Forbes Field",
     "1936-10-11-DET-PHI": "Municipal Stadium (Philadelphia)",
     "1936-10-11-brooklyn-NYG": "Polo Grounds",
@@ -2822,20 +3213,27 @@
     "1936-11-01-brooklyn-PIT": "Forbes Field",
     "1936-11-01-ARI-WAS": "Fenway Park",
     "1936-11-01-DET-NYG": "Polo Grounds",
+    "1936-11-05-PIT-PHI": "Point Stadium",
     "1936-11-08-CHI-NYG": "Polo Grounds",
     "1936-11-08-GB-WAS": "Fenway Park",
+    "1936-11-08-PIT-DET": "University of Detroit Stadium",
+    "1936-11-08-PHI-ARI": "Wrigley Field",
     "1936-11-15-GB-brooklyn": "Ebbets Field",
     "1936-11-15-CHI-WAS": "Fenway Park",
     "1936-11-15-NYG-DET": "University of Detroit Stadium",
+    "1936-11-15-PIT-ARI": "Wrigley Field",
     "1936-11-22-GB-NYG": "Polo Grounds",
+    "1936-11-22-DET-ARI": "Wrigley Field",
     "1936-11-22-CHI-PHI": "Municipal Stadium (Philadelphia)",
     "1936-11-22-brooklyn-WAS": "Fenway Park",
     "1936-11-26-NYG-brooklyn": "Ebbets Field",
     "1936-11-26-CHI-DET": "University of Detroit Stadium",
     "1936-11-29-PIT-WAS": "Fenway Park",
     "1936-11-29-GB-DET": "University of Detroit Stadium",
+    "1936-11-29-CHI-ARI": "Wrigley Field",
     "1936-11-29-brooklyn-PHI": "Municipal Stadium (Philadelphia)",
     "1936-12-06-WAS-NYG": "Polo Grounds",
+    "1936-12-06-GB-ARI": "Wrigley Field",
     "1936-12-06-brooklyn-DET": "University of Detroit Stadium",
     "1937-09-05-PHI-PIT": "Forbes Field",
     "1937-09-10-DET-LAR": "League Park",
@@ -5262,6 +5660,7 @@
     "1970-10-11-NO-ARI": "Busch Memorial Stadium",
     "1970-10-11-CIN-CLE": "Cleveland Stadium",
     "1970-10-11-MIN-CHI": "Wrigley Field",
+    "1970-10-11-DEN-LV": "Oakland-Alameda County Coliseum",
     "1970-10-12-GB-LAC": "San Diego Stadium",
     "1970-10-18-NO-SF": "Kezar Stadium",
     "1970-10-18-ARI-PHI": "Franklin Field",
@@ -5275,6 +5674,7 @@
     "1970-10-18-MIA-BUF": "War Memorial Stadium",
     "1970-10-18-LAR-GB": "Lambeau Field",
     "1970-10-18-LAC-CHI": "Wrigley Field",
+    "1970-10-19-WAS-LV": "Oakland-Alameda County Coliseum",
     "1970-10-25-ARI-NYG": "Yankee Stadium",
     "1970-10-25-CLE-MIA": "Miami Orange Bowl",
     "1970-10-25-DAL-KC": "Municipal Stadium (Kansas City, Missouri)",
@@ -5284,6 +5684,7 @@
     "1970-10-25-CIN-WAS": "RFK Stadium",
     "1970-10-25-TEN-LAC": "San Diego Stadium",
     "1970-10-25-DEN-SF": "Kezar Stadium",
+    "1970-10-25-PIT-LV": "Oakland-Alameda County Coliseum",
     "1970-10-26-LAR-MIN": "Metropolitan Stadium",
     "1970-11-01-PHI-DAL": "Cotton Bowl",
     "1970-11-01-LAC-CLE": "Cleveland Stadium",
@@ -5333,6 +5734,7 @@
     "1970-11-22-PIT-CIN": "Riverfront Stadium",
     "1970-11-22-DAL-WAS": "RFK Stadium",
     "1970-11-22-LAR-ATL": "Atlanta Stadium",
+    "1970-11-22-LAC-LV": "Oakland-Alameda County Coliseum",
     "1970-11-22-BUF-CHI": "Wrigley Field",
     "1970-11-23-NYG-PHI": "Franklin Field",
     "1970-11-26-LV-DET": "Tiger Stadium",
@@ -5362,6 +5764,7 @@
     "1970-12-06-GB-PIT": "Three Rivers Stadium",
     "1970-12-07-CLE-TEN": "Astrodome",
     "1970-12-12-DAL-CLE": "Cleveland Stadium",
+    "1970-12-12-KC-LV": "Oakland-Alameda County Coliseum",
     "1970-12-13-LAC-DEN": "Mile High Stadium",
     "1970-12-13-CIN-TEN": "Astrodome",
     "1970-12-13-MIN-NE": "Harvard Stadium",
@@ -5380,6 +5783,7 @@
     "1970-12-20-BUF-MIA": "Miami Orange Bowl",
     "1970-12-20-CHI-NO": "Tulane Stadium",
     "1970-12-20-PIT-PHI": "Franklin Field",
+    "1970-12-20-SF-LV": "Oakland-Alameda County Coliseum",
     "1970-12-20-KC-LAC": "San Diego Stadium",
     "1970-12-20-ARI-WAS": "RFK Stadium",
     "1970-12-20-TEN-DAL": "Cotton Bowl",
@@ -5387,6 +5791,7 @@
     "1970-12-26-CIN-IND": "Memorial Stadium",
     "1970-12-26-DET-DAL": "Cotton Bowl",
     "1970-12-27-SF-MIN": "Metropolitan Stadium",
+    "1970-12-27-MIA-LV": "Oakland-Alameda County Coliseum",
     "1971-01-03-DAL-SF": "Kezar Stadium",
     "1971-01-03-LV-IND": "Memorial Stadium",
     "1971-09-19-SF-ATL": "Atlanta Stadium",
@@ -5447,6 +5852,7 @@
     "1971-10-17-IND-NYG": "Yankee Stadium",
     "1971-10-17-BUF-NYJ": "Shea Stadium",
     "1971-10-17-DET-TEN": "Astrodome",
+    "1971-10-17-PHI-LV": "Oakland-Alameda County Coliseum",
     "1971-10-17-LAR-ATL": "Atlanta Stadium",
     "1971-10-17-CHI-SF": "Candlestick Park",
     "1971-10-17-NE-MIA": "Miami Orange Bowl",
@@ -5455,6 +5861,7 @@
     "1971-10-23-BUF-LAC": "San Diego Stadium",
     "1971-10-24-SF-ARI": "Busch Memorial Stadium",
     "1971-10-24-GB-LAR": "Los Angeles Memorial Coliseum",
+    "1971-10-24-CIN-LV": "Oakland-Alameda County Coliseum",
     "1971-10-24-TEN-PIT": "Three Rivers Stadium",
     "1971-10-24-NYG-PHI": "Veterans Stadium",
     "1971-10-24-WAS-KC": "Municipal Stadium (Kansas City, Missouri)",
@@ -5469,6 +5876,7 @@
     "1971-10-31-DAL-CHI": "Soldier Field",
     "1971-10-31-MIN-NYG": "Yankee Stadium",
     "1971-10-31-ATL-CLE": "Cleveland Stadium",
+    "1971-10-31-KC-LV": "Oakland-Alameda County Coliseum",
     "1971-10-31-ARI-BUF": "War Memorial Stadium",
     "1971-10-31-PIT-IND": "Memorial Stadium",
     "1971-10-31-DEN-PHI": "Veterans Stadium",
@@ -5495,6 +5903,7 @@
     "1971-11-14-WAS-CHI": "Soldier Field",
     "1971-11-14-CIN-DEN": "Mile High Stadium",
     "1971-11-14-LAR-DET": "Tiger Stadium",
+    "1971-11-14-TEN-LV": "Oakland-Alameda County Coliseum",
     "1971-11-14-PIT-MIA": "Miami Orange Bowl",
     "1971-11-14-IND-NYJ": "Shea Stadium",
     "1971-11-14-NO-SF": "Candlestick Park",
@@ -5510,10 +5919,12 @@
     "1971-11-21-PHI-ARI": "Busch Memorial Stadium",
     "1971-11-21-DEN-KC": "Municipal Stadium (Kansas City, Missouri)",
     "1971-11-21-DAL-WAS": "RFK Stadium",
+    "1971-11-21-LAC-LV": "Oakland-Alameda County Coliseum",
     "1971-11-22-GB-ATL": "Atlanta Stadium",
     "1971-11-25-KC-DET": "Tiger Stadium",
     "1971-11-25-LAR-DAL": "Texas Stadium",
     "1971-11-28-SF-NYJ": "Shea Stadium",
+    "1971-11-28-IND-LV": "Oakland-Alameda County Coliseum",
     "1971-11-28-DEN-PIT": "Three Rivers Stadium",
     "1971-11-28-WAS-PHI": "Veterans Stadium",
     "1971-11-28-ARI-NYG": "Yankee Stadium",
@@ -5549,6 +5960,7 @@
     "1971-12-12-NE-NYJ": "Shea Stadium",
     "1971-12-12-ATL-SF": "Candlestick Park",
     "1971-12-13-WAS-LAR": "Los Angeles Memorial Coliseum",
+    "1971-12-19-DEN-LV": "Oakland-Alameda County Coliseum",
     "1971-12-19-ATL-NO": "Tulane Stadium",
     "1971-12-19-LAR-PIT": "Three Rivers Stadium",
     "1971-12-19-GB-MIA": "Miami Orange Bowl",
@@ -5924,6 +6336,7 @@
     "1973-12-16-LAC-KC": "Arrowhead Stadium",
     "1973-12-16-CLE-LAR": "Los Angeles Memorial Coliseum",
     "1973-12-16-PHI-WAS": "RFK Stadium",
+    "1973-12-16-DEN-LV": "Oakland-Alameda County Coliseum",
     "1973-12-16-CIN-TEN": "Astrodome",
     "1973-12-16-BUF-NYJ": "Shea Stadium",
     "1973-12-16-MIN-NYG": "Yale Bowl",
@@ -6502,6 +6915,8 @@
     "1976-12-19-LAR-DAL": "Texas Stadium",
     "1976-12-26-LAR-MIN": "Metropolitan Stadium",
     "1976-12-26-PIT-LV": "Oakland-Alameda County Coliseum",
+    "1977-09-18-LAC-LV": "Oakland-Alameda County Coliseum",
+    "1977-09-18-LAR-ATL": "Atlanta-Fulton County Stadium",
     "1977-09-18-DET-CHI": "Soldier Field",
     "1977-09-18-IND-SEA": "Seattle Kingdome",
     "1977-09-18-TB-PHI": "Veterans Stadium",
@@ -6534,6 +6949,7 @@
     "1977-10-02-TEN-MIA": "Miami Orange Bowl",
     "1977-10-02-PHI-DET": "Pontiac Silverdome",
     "1977-10-02-NO-CHI": "Soldier Field",
+    "1977-10-02-NYG-ATL": "Atlanta-Fulton County Stadium",
     "1977-10-02-TB-DAL": "Texas Stadium",
     "1977-10-02-CIN-LAC": "San Diego Stadium",
     "1977-10-02-PIT-CLE": "Cleveland Stadium",
@@ -6594,11 +7010,13 @@
     "1977-10-30-PIT-IND": "Memorial Stadium",
     "1977-10-30-KC-CLE": "Cleveland Stadium",
     "1977-10-30-TEN-CIN": "Riverfront Stadium",
+    "1977-10-30-MIN-ATL": "Atlanta-Fulton County Stadium",
     "1977-10-30-LAR-NO": "Louisiana Superdome",
     "1977-10-31-NYG-ARI": "Busch Memorial Stadium",
     "1977-11-06-NO-PHI": "Veterans Stadium",
     "1977-11-06-BUF-NE": "Schaefer Stadium",
     "1977-11-06-LAC-DET": "Pontiac Silverdome",
+    "1977-11-06-SEA-LV": "Oakland-Alameda County Coliseum",
     "1977-11-06-CIN-CLE": "Cleveland Stadium",
     "1977-11-06-ARI-MIN": "Metropolitan Stadium",
     "1977-11-06-GB-KC": "Arrowhead Stadium",
@@ -6607,11 +7025,14 @@
     "1977-11-06-MIA-NYJ": "Shea Stadium",
     "1977-11-06-DAL-NYG": "Giants Stadium",
     "1977-11-06-CHI-TEN": "Astrodome",
+    "1977-11-06-SF-ATL": "Atlanta-Fulton County Stadium",
     "1977-11-07-WAS-IND": "Memorial Stadium",
+    "1977-11-13-DET-ATL": "Atlanta-Fulton County Stadium",
     "1977-11-13-LAR-GB": "Milwaukee County Stadium",
     "1977-11-13-DEN-LAC": "San Diego Stadium",
     "1977-11-13-SEA-NYJ": "Shea Stadium",
     "1977-11-13-NYG-TB": "Tampa Stadium",
+    "1977-11-13-TEN-LV": "Oakland-Alameda County Coliseum",
     "1977-11-13-CLE-PIT": "Three Rivers Stadium",
     "1977-11-13-WAS-PHI": "Veterans Stadium",
     "1977-11-13-SF-NO": "Louisiana Superdome",
@@ -6647,6 +7068,8 @@
     "1977-11-27-NO-SF": "Candlestick Park",
     "1977-11-27-KC-TEN": "Astrodome",
     "1977-11-27-PIT-NYJ": "Shea Stadium",
+    "1977-11-28-BUF-LV": "Oakland-Alameda County Coliseum",
+    "1977-12-04-NE-ATL": "Atlanta-Fulton County Stadium",
     "1977-12-04-LV-LAR": "Los Angeles Memorial Coliseum",
     "1977-12-04-NYJ-NO": "Louisiana Superdome",
     "1977-12-04-DEN-TEN": "Astrodome",
@@ -6655,6 +7078,7 @@
     "1977-12-04-ARI-NYG": "Giants Stadium",
     "1977-12-04-SF-MIN": "Metropolitan Stadium",
     "1977-12-04-CIN-KC": "Arrowhead Stadium",
+    "1977-12-04-DET-GB": "Lambeau Field",
     "1977-12-04-CLE-LAC": "San Diego Stadium",
     "1977-12-04-PHI-DAL": "Texas Stadium",
     "1977-12-04-WAS-BUF": "Rich Stadium",
@@ -6664,6 +7088,7 @@
     "1977-12-11-ATL-LAR": "Los Angeles Memorial Coliseum",
     "1977-12-11-MIA-NE": "Schaefer Stadium",
     "1977-12-11-BUF-NYJ": "Shea Stadium",
+    "1977-12-11-MIN-LV": "Oakland-Alameda County Coliseum",
     "1977-12-11-LAC-DEN": "Mile High Stadium",
     "1977-12-11-TEN-CLE": "Cleveland Stadium",
     "1977-12-11-SEA-KC": "Arrowhead Stadium",
@@ -6677,12 +7102,14 @@
     "1977-12-17-LAR-WAS": "RFK Stadium",
     "1977-12-18-CLE-SEA": "Seattle Kingdome",
     "1977-12-18-PIT-LAC": "San Diego Stadium",
+    "1977-12-18-KC-LV": "Oakland-Alameda County Coliseum",
     "1977-12-18-NYJ-PHI": "Veterans Stadium",
     "1977-12-18-CIN-TEN": "Astrodome",
     "1977-12-18-CHI-NYG": "Giants Stadium",
     "1977-12-18-SF-GB": "Milwaukee County Stadium",
     "1977-12-18-DEN-DAL": "Texas Stadium",
     "1977-12-18-NE-IND": "Memorial Stadium",
+    "1977-12-18-NO-ATL": "Atlanta-Fulton County Stadium",
     "1977-12-18-ARI-TB": "Tampa Stadium",
     "1977-12-24-LV-IND": "Memorial Stadium",
     "1977-12-24-PIT-DEN": "Mile High Stadium",
@@ -6882,6 +7309,7 @@
     "1978-12-03-MIA-WAS": "RFK Stadium",
     "1978-12-03-DEN-LV": "Oakland-Alameda County Coliseum",
     "1978-12-04-CHI-LAC": "San Diego Stadium",
+    "1978-12-09-MIN-DET": "Pontiac Silverdome",
     "1978-12-09-IND-PIT": "Three Rivers Stadium",
     "1978-12-10-TEN-NO": "Louisiana Superdome",
     "1978-12-10-TB-SF": "Candlestick Park",
@@ -7133,6 +7561,7 @@
     "1979-12-16-WAS-DAL": "Texas Stadium",
     "1979-12-16-MIN-NE": "Schaefer Stadium",
     "1979-12-16-CLE-CIN": "Riverfront Stadium",
+    "1979-12-16-SEA-LV": "Oakland-Alameda County Coliseum",
     "1979-12-16-KC-TB": "Tampa Stadium",
     "1979-12-16-IND-NYG": "Giants Stadium",
     "1979-12-16-ARI-CHI": "Soldier Field",
@@ -7224,6 +7653,7 @@
     "1980-10-12-SF-DAL": "Texas Stadium",
     "1980-10-12-IND-BUF": "Rich Stadium",
     "1980-10-12-TEN-KC": "Arrowhead Stadium",
+    "1980-10-12-LAC-LV": "Oakland-Alameda County Coliseum",
     "1980-10-12-NYJ-ATL": "Atlanta-Fulton County Stadium",
     "1980-10-12-LAR-ARI": "Busch Memorial Stadium",
     "1980-10-13-WAS-DEN": "Mile High Stadium",
@@ -7401,6 +7831,7 @@
     "1981-09-13-CHI-SF": "Candlestick Park",
     "1981-09-13-DEN-SEA": "Seattle Kingdome",
     "1981-09-13-NE-PHI": "Veterans Stadium",
+    "1981-09-14-LV-MIN": "Metropolitan Stadium",
     "1981-09-17-PHI-BUF": "Rich Stadium",
     "1981-09-20-SF-ATL": "Atlanta-Fulton County Stadium",
     "1981-09-20-DET-MIN": "Metropolitan Stadium",
@@ -11458,7 +11889,8 @@
     "1999-01-10-ARI-MIN": "Metrodome",
     "1999-01-10-JAX-NYJ": "Giants Stadium",
     "1999-01-17-NYJ-DEN": "Mile High Stadium",
-    "1999-01-17-ATL-MIN": "Metrodome"
+    "1999-01-17-ATL-MIN": "Metrodome",
+    "1934-10-21-brooklyn-DET": "University of Detroit Stadium"
   },
   "eventSources": {
     "1940-09-15-PHI-GB": "https://www.profootballarchives.com/1940nflgb.html",
@@ -11526,6 +11958,72 @@
     "1962-12-16-MIN-IND": "https://www.profootballarchives.com/nflboxscores1/1962nfl093.html",
     "1969-10-05-IND-ATL": "https://www.profootballarchives.com/nflboxscores1/1969nfl017.html",
     "1969-10-05-GB-MIN": "https://www.profootballarchives.com/nflboxscores1/1969nfl022.html",
+    "1921-09-25-columbus-akron": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-02-celts-akron": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-02-louisville-evansville": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-02-minn-ARI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-02-hammond-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-02-det21-rock": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-02-columbus-dayton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-09-muncie-evansville": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-09-hammond-canton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-09-dayton-det21": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-09-columbus-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-09-akron-ARI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-10-rock-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-roch-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-hammond-evansville": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-columbus-cle20": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-celts-muncie": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-canton-dayton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-akron-det21": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-rock-ARI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-16-ny21-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-23-rock-det21": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-23-roch-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-23-akron-canton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-23-celts-cle20": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-23-columbus-ARI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-23-dayton-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-23-minn-GB": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-30-rock-GB": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-30-roch-akron": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-30-det21-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-30-cle20-dayton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-10-30-columbus-minn": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-det21-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-dayton-canton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-cle20-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-tonawanda-roch": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-akron-columbus": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-minn-rock": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-hammond-ARI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-06-evansville-GB": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-13-hammond-GB": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-13-akron-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-13-canton-cle20": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-13-rock-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-13-det21-dayton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-20-GB-ARI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-20-cle20-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-20-canton-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-20-akron-dayton": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-20-columbus-roch": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-24-canton-akron": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-24-buffalo-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-27-celts-evansville": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-27-canton-senators": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-27-GB-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-11-27-dayton-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-03-akron-buffalo": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-03-cle20-ny21": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-04-columbus-louisville": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-04-buffalo-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-04-akron-ARI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-11-cle20-senators": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-11-canton-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-18-ARI-CHI": "https://www.profootballarchives.com/1921apfa-boxscores.html",
+    "1921-12-18-canton-senators": "https://www.profootballarchives.com/1921apfa-boxscores.html",
     "1922-10-01-columbus-akron": "https://www.profootballarchives.com/1922nfl-boxscores.html",
     "1922-10-01-CHI-racine": "https://www.profootballarchives.com/1922nfl-boxscores.html",
     "1922-10-01-evansville-toledo": "https://www.profootballarchives.com/1922nfl-boxscores.html",
@@ -12002,6 +12500,47 @@
     "1930-12-07-GB-CHI": "https://www.profootballarchives.com/1930nfl-boxscores.html",
     "1930-12-07-NYG-brooklyn": "https://www.profootballarchives.com/1930nfl-boxscores.html",
     "1930-12-14-GB-DET": "https://www.profootballarchives.com/1930nfl-boxscores.html",
+    "1931-09-13-brooklyn-DET": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-09-13-cle31-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-09-20-brooklyn-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-09-23-ARI-DET": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-09-26-brooklyn-cle31": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-09-27-CHI-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-09-30-NYG-DET": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-04-NYG-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-04-brooklyn-staten": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-11-staten-brooklyn": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-11-ARI-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-11-NYG-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-18-DET-brooklyn": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-18-staten-NYG": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-18-frankford-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-18-ARI-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-25-brooklyn-NYG": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-25-providence-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-10-25-frankford-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-01-DET-NYG": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-01-GB-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-01-ARI-brooklyn": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-04-brooklyn-staten": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-08-ARI-cle31": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-08-DET-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-08-frankford-NYG": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-08-staten-GB": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-15-CHI-NYG": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-15-GB-ARI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-22-CHI-brooklyn": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-22-GB-NYG": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-22-DET-ARI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-26-ARI-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-26-NYG-staten": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-28-cle31-ARI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-29-GB-brooklyn": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-29-providence-NYG": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-11-29-CHI-DET": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-12-06-GB-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-12-06-NYG-brooklyn": "https://www.profootballarchives.com/1931nfl-boxscores.html",
+    "1931-12-13-NYG-CHI": "https://www.profootballarchives.com/1931nfl-boxscores.html",
     "1932-09-18-ARI-GB": "https://www.profootballarchives.com/1932nfl-boxscores.html",
     "1932-09-25-brooklyn-staten": "https://www.profootballarchives.com/1932nfl-boxscores.html",
     "1932-09-25-CHI-GB": "https://www.profootballarchives.com/1932nfl-boxscores.html",
@@ -12100,7 +12639,59 @@
     "1933-12-03-brooklyn-reds": "https://www.profootballarchives.com/1933nfl-boxscores.html",
     "1933-12-10-GB-CHI": "https://www.profootballarchives.com/1933nfl-boxscores.html",
     "1933-12-10-NYG-PHI": "https://www.profootballarchives.com/1933nfl-boxscores.html",
+    "1934-09-09-reds-PIT": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-16-WAS-PIT": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-23-CHI-GB": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-23-NYG-DET": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-26-PHI-PIT": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-30-ARI-DET": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-30-WAS-brooklyn": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-30-NYG-GB": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-09-30-CHI-reds": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-03-NYG-PIT": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-07-PIT-PHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-07-CHI-brooklyn": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-07-DET-GB": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-07-NYG-WAS": "https://www.profootballarchives.com/1934nfl-boxscores.html",
     "1934-10-07-ARI-reds": "https://www.pro-football-reference.com/teams/crd/1934_travel.htm",
+    "1934-10-10-CHI-PIT": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-14-DET-PHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-14-brooklyn-NYG": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-14-PIT-WAS": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-14-reds-GB": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-17-WAS-DET": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-21-PIT-NYG": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-21-ARI-GB": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-21-reds-CHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-21-PHI-WAS": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-28-PHI-NYG": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-28-ARI-WAS": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-28-GB-CHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-28-DET-reds": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-10-28-PIT-brooklyn": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-04-PIT-DET": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-04-GB-WAS": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-04-NYG-CHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-06-ARI-brooklyn": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-11-CHI-WAS": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-11-GB-NYG": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-11-PIT-gunners": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-11-brooklyn-PHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-18-WAS-PHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-18-CHI-NYG": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-18-ARI-GB": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-18-gunners-DET": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-18-brooklyn-PIT": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-25-WAS-NYG": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-25-GB-DET": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-25-ARI-CHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-25-PHI-brooklyn": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-29-NYG-brooklyn": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-11-29-CHI-DET": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-12-02-DET-CHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-12-02-NYG-PHI": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-12-02-GB-gunners": "https://www.profootballarchives.com/1934nfl-boxscores.html",
+    "1934-12-02-brooklyn-WAS": "https://www.profootballarchives.com/1934nfl-boxscores.html",
     "1935-09-13-PIT-PHI": "https://www.profootballarchives.com/1935nfl-boxscores.html",
     "1935-09-15-ARI-GB": "https://www.profootballarchives.com/1935nfl-boxscores.html",
     "1935-09-20-PHI-DET": "https://www.profootballarchives.com/1935nfl-boxscores.html",
@@ -12159,6 +12750,7 @@
     "1936-09-28-ARI-DET": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-10-04-ARI-GB": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-10-04-NYG-WAS": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-10-04-PHI-brooklyn": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-10-04-CHI-PIT": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-10-11-DET-PHI": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-10-11-brooklyn-NYG": "https://www.profootballarchives.com/1936nfl-boxscores.html",
@@ -12178,20 +12770,27 @@
     "1936-11-01-brooklyn-PIT": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-01-ARI-WAS": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-01-DET-NYG": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-11-05-PIT-PHI": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-08-CHI-NYG": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-08-GB-WAS": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-11-08-PIT-DET": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-11-08-PHI-ARI": "https://www.pro-football-reference.com/boxscores/193611080crd.htm",
     "1936-11-15-GB-brooklyn": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-15-CHI-WAS": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-15-NYG-DET": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-11-15-PIT-ARI": "https://www.pro-football-reference.com/boxscores/193611150crd.htm",
     "1936-11-22-GB-NYG": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-11-22-DET-ARI": "https://www.pro-football-reference.com/teams/det/1936_travel.htm",
     "1936-11-22-CHI-PHI": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-22-brooklyn-WAS": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-26-NYG-brooklyn": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-26-CHI-DET": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-29-PIT-WAS": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-11-29-GB-DET": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-11-29-CHI-ARI": "https://www.pro-football-reference.com/boxscores/193611290crd.htm",
     "1936-11-29-brooklyn-PHI": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1936-12-06-WAS-NYG": "https://www.profootballarchives.com/1936nfl-boxscores.html",
+    "1936-12-06-GB-ARI": "https://www.pro-football-reference.com/teams/gnb/1936_travel.htm",
     "1936-12-06-brooklyn-DET": "https://www.profootballarchives.com/1936nfl-boxscores.html",
     "1937-09-05-PHI-PIT": "https://www.profootballarchives.com/1937nfl-boxscores.html",
     "1937-09-10-DET-LAR": "https://www.profootballarchives.com/1937nfl-boxscores.html",
@@ -14618,6 +15217,7 @@
     "1970-10-11-NO-ARI": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-11-CIN-CLE": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-11-MIN-CHI": "https://www.profootballarchives.com/1970nfl-boxscores.html",
+    "1970-10-11-DEN-LV": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-12-GB-LAC": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-18-NO-SF": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-18-ARI-PHI": "https://www.profootballarchives.com/1970nfl-boxscores.html",
@@ -14631,6 +15231,7 @@
     "1970-10-18-MIA-BUF": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-18-LAR-GB": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-18-LAC-CHI": "https://www.profootballarchives.com/1970nfl-boxscores.html",
+    "1970-10-19-WAS-LV": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-25-ARI-NYG": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-25-CLE-MIA": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-25-DAL-KC": "https://www.profootballarchives.com/1970nfl-boxscores.html",
@@ -14640,6 +15241,7 @@
     "1970-10-25-CIN-WAS": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-25-TEN-LAC": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-25-DEN-SF": "https://www.profootballarchives.com/1970nfl-boxscores.html",
+    "1970-10-25-PIT-LV": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-10-26-LAR-MIN": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-11-01-PHI-DAL": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-11-01-LAC-CLE": "https://www.profootballarchives.com/1970nfl-boxscores.html",
@@ -14689,6 +15291,7 @@
     "1970-11-22-PIT-CIN": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-11-22-DAL-WAS": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-11-22-LAR-ATL": "https://www.profootballarchives.com/1970nfl-boxscores.html",
+    "1970-11-22-LAC-LV": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-11-22-BUF-CHI": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-11-23-NYG-PHI": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-11-26-LV-DET": "https://www.profootballarchives.com/1970nfl-boxscores.html",
@@ -14718,6 +15321,7 @@
     "1970-12-06-GB-PIT": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-07-CLE-TEN": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-12-DAL-CLE": "https://www.profootballarchives.com/1970nfl-boxscores.html",
+    "1970-12-12-KC-LV": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-13-LAC-DEN": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-13-CIN-TEN": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-13-MIN-NE": "https://www.profootballarchives.com/1970nfl-boxscores.html",
@@ -14736,6 +15340,7 @@
     "1970-12-20-BUF-MIA": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-20-CHI-NO": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-20-PIT-PHI": "https://www.profootballarchives.com/1970nfl-boxscores.html",
+    "1970-12-20-SF-LV": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-20-KC-LAC": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-20-ARI-WAS": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-20-TEN-DAL": "https://www.profootballarchives.com/1970nfl-boxscores.html",
@@ -14743,6 +15348,7 @@
     "1970-12-26-CIN-IND": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-26-DET-DAL": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1970-12-27-SF-MIN": "https://www.profootballarchives.com/1970nfl-boxscores.html",
+    "1970-12-27-MIA-LV": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1971-01-03-DAL-SF": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1971-01-03-LV-IND": "https://www.profootballarchives.com/1970nfl-boxscores.html",
     "1971-09-19-SF-ATL": "https://www.profootballarchives.com/1971nfl-boxscores.html",
@@ -14803,6 +15409,7 @@
     "1971-10-17-IND-NYG": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-17-BUF-NYJ": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-17-DET-TEN": "https://www.profootballarchives.com/1971nfl-boxscores.html",
+    "1971-10-17-PHI-LV": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-17-LAR-ATL": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-17-CHI-SF": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-17-NE-MIA": "https://www.profootballarchives.com/1971nfl-boxscores.html",
@@ -14811,6 +15418,7 @@
     "1971-10-23-BUF-LAC": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-24-SF-ARI": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-24-GB-LAR": "https://www.profootballarchives.com/1971nfl-boxscores.html",
+    "1971-10-24-CIN-LV": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-24-TEN-PIT": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-24-NYG-PHI": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-24-WAS-KC": "https://www.profootballarchives.com/1971nfl-boxscores.html",
@@ -14825,6 +15433,7 @@
     "1971-10-31-DAL-CHI": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-31-MIN-NYG": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-31-ATL-CLE": "https://www.profootballarchives.com/1971nfl-boxscores.html",
+    "1971-10-31-KC-LV": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-31-ARI-BUF": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-31-PIT-IND": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-10-31-DEN-PHI": "https://www.profootballarchives.com/1971nfl-boxscores.html",
@@ -14851,6 +15460,7 @@
     "1971-11-14-WAS-CHI": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-14-CIN-DEN": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-14-LAR-DET": "https://www.profootballarchives.com/1971nfl-boxscores.html",
+    "1971-11-14-TEN-LV": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-14-PIT-MIA": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-14-IND-NYJ": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-14-NO-SF": "https://www.profootballarchives.com/1971nfl-boxscores.html",
@@ -14866,10 +15476,12 @@
     "1971-11-21-PHI-ARI": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-21-DEN-KC": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-21-DAL-WAS": "https://www.profootballarchives.com/1971nfl-boxscores.html",
+    "1971-11-21-LAC-LV": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-22-GB-ATL": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-25-KC-DET": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-25-LAR-DAL": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-28-SF-NYJ": "https://www.profootballarchives.com/1971nfl-boxscores.html",
+    "1971-11-28-IND-LV": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-28-DEN-PIT": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-28-WAS-PHI": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-11-28-ARI-NYG": "https://www.profootballarchives.com/1971nfl-boxscores.html",
@@ -14905,6 +15517,7 @@
     "1971-12-12-NE-NYJ": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-12-12-ATL-SF": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-12-13-WAS-LAR": "https://www.profootballarchives.com/1971nfl-boxscores.html",
+    "1971-12-19-DEN-LV": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-12-19-ATL-NO": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-12-19-LAR-PIT": "https://www.profootballarchives.com/1971nfl-boxscores.html",
     "1971-12-19-GB-MIA": "https://www.profootballarchives.com/1971nfl-boxscores.html",
@@ -15280,6 +15893,7 @@
     "1973-12-16-LAC-KC": "https://www.profootballarchives.com/1973nfl-boxscores.html",
     "1973-12-16-CLE-LAR": "https://www.profootballarchives.com/1973nfl-boxscores.html",
     "1973-12-16-PHI-WAS": "https://www.profootballarchives.com/1973nfl-boxscores.html",
+    "1973-12-16-DEN-LV": "https://www.profootballarchives.com/1973nfl-boxscores.html",
     "1973-12-16-CIN-TEN": "https://www.profootballarchives.com/1973nfl-boxscores.html",
     "1973-12-16-BUF-NYJ": "https://www.profootballarchives.com/1973nfl-boxscores.html",
     "1973-12-16-MIN-NYG": "https://www.profootballarchives.com/1973nfl-boxscores.html",
@@ -15858,6 +16472,8 @@
     "1976-12-19-LAR-DAL": "https://www.profootballarchives.com/1976nfl-boxscores.html",
     "1976-12-26-LAR-MIN": "https://www.profootballarchives.com/1976nfl-boxscores.html",
     "1976-12-26-PIT-LV": "https://www.profootballarchives.com/1976nfl-boxscores.html",
+    "1977-09-18-LAC-LV": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-09-18-LAR-ATL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-09-18-DET-CHI": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-09-18-IND-SEA": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-09-18-TB-PHI": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -15890,6 +16506,7 @@
     "1977-10-02-TEN-MIA": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-02-PHI-DET": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-02-NO-CHI": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-10-02-NYG-ATL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-02-TB-DAL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-02-CIN-LAC": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-02-PIT-CLE": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -15950,11 +16567,13 @@
     "1977-10-30-PIT-IND": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-30-KC-CLE": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-30-TEN-CIN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-10-30-MIN-ATL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-30-LAR-NO": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-10-31-NYG-ARI": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-NO-PHI": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-BUF-NE": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-LAC-DET": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-11-06-SEA-LV": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-CIN-CLE": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-ARI-MIN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-GB-KC": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -15963,11 +16582,14 @@
     "1977-11-06-MIA-NYJ": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-DAL-NYG": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-06-CHI-TEN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-11-06-SF-ATL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-07-WAS-IND": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-11-13-DET-ATL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-13-LAR-GB": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-13-DEN-LAC": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-13-SEA-NYJ": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-13-NYG-TB": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-11-13-TEN-LV": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-13-CLE-PIT": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-13-WAS-PHI": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-13-SF-NO": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -16003,6 +16625,8 @@
     "1977-11-27-NO-SF": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-27-KC-TEN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-11-27-PIT-NYJ": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-11-28-BUF-LV": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-12-04-NE-ATL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-LV-LAR": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-NYJ-NO": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-DEN-TEN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -16011,6 +16635,7 @@
     "1977-12-04-ARI-NYG": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-SF-MIN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-CIN-KC": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-12-04-DET-GB": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-CLE-LAC": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-PHI-DAL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-04-WAS-BUF": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -16020,6 +16645,7 @@
     "1977-12-11-ATL-LAR": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-11-MIA-NE": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-11-BUF-NYJ": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-12-11-MIN-LV": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-11-LAC-DEN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-11-TEN-CLE": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-11-SEA-KC": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -16033,12 +16659,14 @@
     "1977-12-17-LAR-WAS": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-CLE-SEA": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-PIT-LAC": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-12-18-KC-LV": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-NYJ-PHI": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-CIN-TEN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-CHI-NYG": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-SF-GB": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-DEN-DAL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-NE-IND": "https://www.profootballarchives.com/1977nfl-boxscores.html",
+    "1977-12-18-NO-ATL": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-18-ARI-TB": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-24-LV-IND": "https://www.profootballarchives.com/1977nfl-boxscores.html",
     "1977-12-24-PIT-DEN": "https://www.profootballarchives.com/1977nfl-boxscores.html",
@@ -16238,6 +16866,7 @@
     "1978-12-03-MIA-WAS": "https://www.profootballarchives.com/1978nfl-boxscores.html",
     "1978-12-03-DEN-LV": "https://www.profootballarchives.com/1978nfl-boxscores.html",
     "1978-12-04-CHI-LAC": "https://www.profootballarchives.com/1978nfl-boxscores.html",
+    "1978-12-09-MIN-DET": "https://www.profootballarchives.com/1978nfl-boxscores.html",
     "1978-12-09-IND-PIT": "https://www.profootballarchives.com/1978nfl-boxscores.html",
     "1978-12-10-TEN-NO": "https://www.profootballarchives.com/1978nfl-boxscores.html",
     "1978-12-10-TB-SF": "https://www.profootballarchives.com/1978nfl-boxscores.html",
@@ -16489,6 +17118,7 @@
     "1979-12-16-WAS-DAL": "https://www.profootballarchives.com/1979nfl-boxscores.html",
     "1979-12-16-MIN-NE": "https://www.profootballarchives.com/1979nfl-boxscores.html",
     "1979-12-16-CLE-CIN": "https://www.profootballarchives.com/1979nfl-boxscores.html",
+    "1979-12-16-SEA-LV": "https://www.profootballarchives.com/1979nfl-boxscores.html",
     "1979-12-16-KC-TB": "https://www.profootballarchives.com/1979nfl-boxscores.html",
     "1979-12-16-IND-NYG": "https://www.profootballarchives.com/1979nfl-boxscores.html",
     "1979-12-16-ARI-CHI": "https://www.profootballarchives.com/1979nfl-boxscores.html",
@@ -16580,6 +17210,7 @@
     "1980-10-12-SF-DAL": "https://www.profootballarchives.com/1980nfl-boxscores.html",
     "1980-10-12-IND-BUF": "https://www.profootballarchives.com/1980nfl-boxscores.html",
     "1980-10-12-TEN-KC": "https://www.profootballarchives.com/1980nfl-boxscores.html",
+    "1980-10-12-LAC-LV": "https://www.profootballarchives.com/1980nfl-boxscores.html",
     "1980-10-12-NYJ-ATL": "https://www.profootballarchives.com/1980nfl-boxscores.html",
     "1980-10-12-LAR-ARI": "https://www.profootballarchives.com/1980nfl-boxscores.html",
     "1980-10-13-WAS-DEN": "https://www.profootballarchives.com/1980nfl-boxscores.html",
@@ -16757,6 +17388,7 @@
     "1981-09-13-CHI-SF": "https://www.profootballarchives.com/1981nfl-boxscores.html",
     "1981-09-13-DEN-SEA": "https://www.profootballarchives.com/1981nfl-boxscores.html",
     "1981-09-13-NE-PHI": "https://www.profootballarchives.com/1981nfl-boxscores.html",
+    "1981-09-14-LV-MIN": "https://www.profootballarchives.com/1981nfl-boxscores.html",
     "1981-09-17-PHI-BUF": "https://www.profootballarchives.com/1981nfl-boxscores.html",
     "1981-09-20-SF-ATL": "https://www.profootballarchives.com/1981nfl-boxscores.html",
     "1981-09-20-DET-MIN": "https://www.profootballarchives.com/1981nfl-boxscores.html",
@@ -20814,9 +21446,76 @@
     "1999-01-10-ARI-MIN": "https://www.profootballarchives.com/1998nfl-boxscores.html",
     "1999-01-10-JAX-NYJ": "https://www.profootballarchives.com/1998nfl-boxscores.html",
     "1999-01-17-NYJ-DEN": "https://www.profootballarchives.com/1998nfl-boxscores.html",
-    "1999-01-17-ATL-MIN": "https://www.profootballarchives.com/1998nfl-boxscores.html"
+    "1999-01-17-ATL-MIN": "https://www.profootballarchives.com/1998nfl-boxscores.html",
+    "1934-10-21-brooklyn-DET": "https://www.profootballarchives.com/1934nfldet.html"
   },
   "eventEvidence": {
+    "1921-09-25-columbus-akron": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"],"historicalName":"League Park"},
+    "1921-10-02-celts-akron": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"],"historicalName":"League Park"},
+    "1921-10-02-louisville-evansville": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-02-minn-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-02-hammond-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-02-det21-rock": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-02-columbus-dayton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-09-muncie-evansville": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-09-hammond-canton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-09-dayton-det21": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-09-columbus-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-09-akron-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"]},
+    "1921-10-10-rock-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-roch-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-hammond-evansville": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-columbus-cle20": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-celts-muncie": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-canton-dayton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-akron-det21": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-rock-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-16-ny21-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-23-rock-det21": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-23-roch-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-23-akron-canton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-23-celts-cle20": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-23-columbus-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"]},
+    "1921-10-23-dayton-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-23-minn-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-30-rock-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-30-roch-akron": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"],"historicalName":"League Park"},
+    "1921-10-30-det21-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-30-cle20-dayton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-10-30-columbus-minn": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-11-06-det21-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-11-06-dayton-canton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-06-cle20-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-11-06-tonawanda-roch": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-06-akron-columbus": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-11-06-minn-rock": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-06-hammond-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=3"]},
+    "1921-11-06-evansville-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-13-hammond-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-13-akron-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-13-canton-cle20": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-13-rock-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-13-det21-dayton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-20-GB-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-20-cle20-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-20-canton-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-20-akron-dayton": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-20-columbus-roch": {"confidence":"high","confirmations":["https://www.pro-football-reference.com/boxscores/192111200rch.htm","https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=4"]},
+    "1921-11-24-canton-akron": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"],"historicalName":"League Park"},
+    "1921-11-24-buffalo-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-11-27-celts-evansville": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-11-27-canton-senators": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-11-27-GB-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-11-27-dayton-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-03-akron-buffalo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-03-cle20-ny21": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-04-columbus-louisville": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-04-buffalo-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-04-akron-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-11-cle20-senators": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-11-canton-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-18-ARI-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
+    "1921-12-18-canton-senators": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=5"]},
     "1922-10-01-columbus-akron": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130008/1922.pdf#page=1"]},
     "1922-10-01-CHI-racine": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130008/1922.pdf#page=1"]},
     "1922-10-01-evansville-toledo": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130008/1922.pdf#page=1"]},
@@ -21293,6 +21992,47 @@
     "1930-12-07-GB-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132307/1930.pdf#page=6"]},
     "1930-12-07-NYG-brooklyn": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132307/1930.pdf#page=6"]},
     "1930-12-14-GB-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132307/1930.pdf#page=6"]},
+    "1931-09-13-brooklyn-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-09-13-cle31-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"],"historicalName":"City Stadium"},
+    "1931-09-20-brooklyn-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"],"historicalName":"City Stadium"},
+    "1931-09-23-ARI-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"]},
+    "1931-09-26-brooklyn-cle31": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-09-27-CHI-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"],"historicalName":"City Stadium"},
+    "1931-09-30-NYG-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-10-04-NYG-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"],"historicalName":"City Stadium"},
+    "1931-10-04-brooklyn-staten": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-10-11-staten-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-10-11-ARI-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"],"historicalName":"City Stadium"},
+    "1931-10-11-NYG-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-10-18-DET-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-10-18-staten-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-10-18-frankford-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"],"historicalName":"City Stadium"},
+    "1931-10-18-ARI-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"]},
+    "1931-10-25-brooklyn-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-10-25-providence-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"],"historicalName":"City Stadium"},
+    "1931-10-25-frankford-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHI&year=1931"]},
+    "1931-11-01-DET-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-11-01-GB-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"]},
+    "1931-11-01-ARI-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-11-04-brooklyn-staten": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-11-08-ARI-cle31": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"]},
+    "1931-11-08-DET-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHI&year=1931"]},
+    "1931-11-08-frankford-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-11-08-staten-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"],"historicalName":"City Stadium"},
+    "1931-11-15-CHI-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-11-15-GB-ARI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"]},
+    "1931-11-22-CHI-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-11-22-GB-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-11-22-DET-ARI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"]},
+    "1931-11-26-ARI-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"]},
+    "1931-11-26-NYG-staten": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-11-28-cle31-ARI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1931"]},
+    "1931-11-29-GB-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-11-29-providence-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
+    "1931-11-29-CHI-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHI&year=1931"]},
+    "1931-12-06-GB-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"]},
+    "1931-12-06-NYG-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1931"]},
+    "1931-12-13-NYG-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1931"]},
     "1932-09-18-ARI-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132425/1932.pdf#page=1"],"historicalName":"City Stadium"},
     "1932-09-25-brooklyn-staten": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132425/1932.pdf#page=1"]},
     "1932-09-25-CHI-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132425/1932.pdf#page=1"],"historicalName":"City Stadium"},
@@ -21391,7 +22131,59 @@
     "1933-12-03-brooklyn-reds": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132459/1933.pdf#page=5"]},
     "1933-12-10-GB-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132459/1933.pdf#page=5"]},
     "1933-12-10-NYG-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132459/1933.pdf#page=5"]},
+    "1934-09-09-reds-PIT": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PGH&year=1934"]},
+    "1934-09-16-WAS-PIT": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BR&year=1934"]},
+    "1934-09-23-CHI-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1934"],"historicalName":"City Stadium"},
+    "1934-09-23-NYG-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-09-26-PHI-PIT": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1934"]},
+    "1934-09-30-ARI-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1934"]},
+    "1934-09-30-WAS-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-09-30-NYG-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1934"],"alternateHomeSource":"https://www.packers.com/news/could-the-ice-bowl-have-been-played-inside"},
+    "1934-09-30-CHI-reds": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHI&year=1934"]},
+    "1934-10-03-NYG-PIT": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-10-07-PIT-PHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1934"]},
+    "1934-10-07-CHI-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-10-07-DET-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"],"historicalName":"City Stadium"},
+    "1934-10-07-NYG-WAS": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
     "1934-10-07-ARI-reds": {"confidence":"high","confirmations":["https://www.profootballarchives.com/1934nfl-boxscores.html"]},
+    "1934-10-10-CHI-PIT": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHI&year=1934"]},
+    "1934-10-14-DET-PHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1934"]},
+    "1934-10-14-brooklyn-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-10-14-PIT-WAS": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BR&year=1934"]},
+    "1934-10-14-reds-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1934"],"historicalName":"City Stadium"},
+    "1934-10-17-WAS-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]},
+    "1934-10-21-PIT-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-10-21-ARI-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1934"],"historicalName":"City Stadium"},
+    "1934-10-21-reds-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHI&year=1934"]},
+    "1934-10-21-PHI-WAS": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1934"]},
+    "1934-10-28-PHI-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-10-28-ARI-WAS": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1934"]},
+    "1934-10-28-GB-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1934"]},
+    "1934-10-28-DET-reds": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]},
+    "1934-10-28-PIT-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-11-04-PIT-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]},
+    "1934-11-04-GB-WAS": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1934"]},
+    "1934-11-04-NYG-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-11-06-ARI-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-11-11-CHI-WAS": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHI&year=1934"]},
+    "1934-11-11-GB-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-11-11-PIT-gunners": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PGH&year=1934"]},
+    "1934-11-11-brooklyn-PHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-11-18-WAS-PHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1934"]},
+    "1934-11-18-CHI-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-11-18-ARI-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1934"],"alternateHomeSource":"https://www.packers.com/news/could-the-ice-bowl-have-been-played-inside"},
+    "1934-11-18-gunners-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]},
+    "1934-11-18-brooklyn-PIT": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-11-25-WAS-NYG": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-11-25-GB-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]},
+    "1934-11-25-ARI-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1934"]},
+    "1934-11-25-PHI-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-11-29-NYG-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
+    "1934-11-29-CHI-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]},
+    "1934-12-02-DET-CHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]},
+    "1934-12-02-NYG-PHI": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=NYG&year=1934"]},
+    "1934-12-02-GB-gunners": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1934"]},
+    "1934-12-02-brooklyn-WAS": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1934"]},
     "1935-09-13-PIT-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132625/1935.pdf#page=1"]},
     "1935-09-15-ARI-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132625/1935.pdf#page=1"],"historicalName":"City Stadium"},
     "1935-09-20-PHI-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132625/1935.pdf#page=1"]},
@@ -21450,6 +22242,7 @@
     "1936-09-28-ARI-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=1"]},
     "1936-10-04-ARI-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=2"],"alternateHomeSource":"https://www.packers.com/news/could-the-ice-bowl-have-been-played-inside"},
     "1936-10-04-NYG-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=2"]},
+    "1936-10-04-PHI-brooklyn": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=BKN&year=1936"]},
     "1936-10-04-CHI-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=2"]},
     "1936-10-11-DET-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=2"],"historicalName":"Philadelphia Municipal Stadium"},
     "1936-10-11-brooklyn-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=2"]},
@@ -21469,20 +22262,27 @@
     "1936-11-01-brooklyn-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=3"]},
     "1936-11-01-ARI-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=3"]},
     "1936-11-01-DET-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=3"]},
+    "1936-11-05-PIT-PHI": {"confidence":"medium","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=3","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1936"],"designationDisputed":true},
     "1936-11-08-CHI-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=3"]},
     "1936-11-08-GB-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
+    "1936-11-08-PIT-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PGH&year=1936"]},
+    "1936-11-08-PHI-ARI": {"confidence":"medium","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=3","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1936"]},
     "1936-11-15-GB-brooklyn": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
     "1936-11-15-CHI-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
     "1936-11-15-NYG-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
+    "1936-11-15-PIT-ARI": {"confidence":"medium","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1936"]},
     "1936-11-22-GB-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
+    "1936-11-22-DET-ARI": {"confidence":"medium","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1936"]},
     "1936-11-22-CHI-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"],"historicalName":"Philadelphia Municipal Stadium"},
     "1936-11-22-brooklyn-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
     "1936-11-26-NYG-brooklyn": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
     "1936-11-26-CHI-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
     "1936-11-29-PIT-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=4"]},
     "1936-11-29-GB-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=5"]},
+    "1936-11-29-CHI-ARI": {"confidence":"medium","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=5","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1936"]},
     "1936-11-29-brooklyn-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=5"],"historicalName":"Philadelphia Municipal Stadium"},
     "1936-12-06-WAS-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=5"]},
+    "1936-12-06-GB-ARI": {"confidence":"medium","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=5","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CHC&year=1936"]},
     "1936-12-06-brooklyn-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132713/1936.pdf#page=5"]},
     "1937-09-05-PHI-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132809/1937.pdf#page=1"]},
     "1937-09-10-DET-LAR": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132809/1937.pdf#page=1"]},
@@ -23909,6 +24709,7 @@
     "1970-10-11-NO-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=7"],"historicalName":"Civic Center Busch Memorial Stadium"},
     "1970-10-11-CIN-CLE": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CLE&year=1970"]},
     "1970-10-11-MIN-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=7"]},
+    "1970-10-11-DEN-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1970"]},
     "1970-10-12-GB-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=8"]},
     "1970-10-18-NO-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=9"]},
     "1970-10-18-ARI-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=9"]},
@@ -23922,6 +24723,7 @@
     "1970-10-18-MIA-BUF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=9"]},
     "1970-10-18-LAR-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=9"]},
     "1970-10-18-LAC-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=9"]},
+    "1970-10-19-WAS-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1970"]},
     "1970-10-25-ARI-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=11"]},
     "1970-10-25-CLE-MIA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=10"],"historicalName":"Orange Bowl Stadium"},
     "1970-10-25-DAL-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=10"],"historicalName":"Municipal Stadium"},
@@ -23931,6 +24733,7 @@
     "1970-10-25-CIN-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=10"],"historicalName":"Robert F. Kennedy Memorial Stadium"},
     "1970-10-25-TEN-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=10"]},
     "1970-10-25-DEN-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=10"]},
+    "1970-10-25-PIT-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1970"]},
     "1970-10-26-LAR-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=11"]},
     "1970-11-01-PHI-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=12"]},
     "1970-11-01-LAC-CLE": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CLE&year=1970"]},
@@ -23980,6 +24783,7 @@
     "1970-11-22-PIT-CIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=17"]},
     "1970-11-22-DAL-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=17"],"historicalName":"Robert F. Kennedy Memorial Stadium"},
     "1970-11-22-LAR-ATL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=17"]},
+    "1970-11-22-LAC-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1970"]},
     "1970-11-22-BUF-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=17"]},
     "1970-11-23-NYG-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=18"]},
     "1970-11-26-LV-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=18"]},
@@ -24009,6 +24813,7 @@
     "1970-12-06-GB-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=21"]},
     "1970-12-07-CLE-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=21"]},
     "1970-12-12-DAL-CLE": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=CLE&year=1970"]},
+    "1970-12-12-KC-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1970"]},
     "1970-12-13-LAC-DEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=23"]},
     "1970-12-13-CIN-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=22"]},
     "1970-12-13-MIN-NE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=22"]},
@@ -24027,6 +24832,7 @@
     "1970-12-20-BUF-MIA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=24"],"historicalName":"Orange Bowl Stadium"},
     "1970-12-20-CHI-NO": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=24"]},
     "1970-12-20-PIT-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=25"]},
+    "1970-12-20-SF-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1970"]},
     "1970-12-20-KC-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=24"]},
     "1970-12-20-ARI-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=25"],"historicalName":"Robert F. Kennedy Memorial Stadium"},
     "1970-12-20-TEN-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=24"]},
@@ -24034,6 +24840,7 @@
     "1970-12-26-CIN-IND": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=25"]},
     "1970-12-26-DET-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=25"]},
     "1970-12-27-SF-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=25"]},
+    "1970-12-27-MIA-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1970"]},
     "1971-01-03-DAL-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=26"]},
     "1971-01-03-LV-IND": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145216/1970.pdf#page=26"]},
     "1971-09-19-SF-ATL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=2"]},
@@ -24094,6 +24901,7 @@
     "1971-10-17-IND-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=8"]},
     "1971-10-17-BUF-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=8"]},
     "1971-10-17-DET-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=9"]},
+    "1971-10-17-PHI-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1971"]},
     "1971-10-17-LAR-ATL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=9"]},
     "1971-10-17-CHI-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=8"]},
     "1971-10-17-NE-MIA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=9"],"historicalName":"Orange Bowl Stadium"},
@@ -24102,6 +24910,7 @@
     "1971-10-23-BUF-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=10"]},
     "1971-10-24-SF-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=11"],"historicalName":"Civic Center Busch Memorial Stadium"},
     "1971-10-24-GB-LAR": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=10"]},
+    "1971-10-24-CIN-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1971"]},
     "1971-10-24-TEN-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=10"]},
     "1971-10-24-NYG-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=11"]},
     "1971-10-24-WAS-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=11"],"historicalName":"Municipal Stadium"},
@@ -24116,6 +24925,7 @@
     "1971-10-31-DAL-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=12"]},
     "1971-10-31-MIN-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=12"]},
     "1971-10-31-ATL-CLE": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1971"]},
+    "1971-10-31-KC-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1971"]},
     "1971-10-31-ARI-BUF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=13"]},
     "1971-10-31-PIT-IND": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=13"]},
     "1971-10-31-DEN-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=12"]},
@@ -24142,6 +24952,7 @@
     "1971-11-14-WAS-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=16"]},
     "1971-11-14-CIN-DEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=15"]},
     "1971-11-14-LAR-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=16"]},
+    "1971-11-14-TEN-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1971"]},
     "1971-11-14-PIT-MIA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=16"],"historicalName":"Orange Bowl Stadium"},
     "1971-11-14-IND-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=15"]},
     "1971-11-14-NO-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=16"]},
@@ -24157,10 +24968,12 @@
     "1971-11-21-PHI-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=18"],"historicalName":"Civic Center Busch Memorial Stadium"},
     "1971-11-21-DEN-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=17"],"historicalName":"Municipal Stadium"},
     "1971-11-21-DAL-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=17"],"historicalName":"Robert F. Kennedy Memorial Stadium"},
+    "1971-11-21-LAC-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1971"]},
     "1971-11-22-GB-ATL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=18"]},
     "1971-11-25-KC-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=18"]},
     "1971-11-25-LAR-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=18"]},
     "1971-11-28-SF-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=20"]},
+    "1971-11-28-IND-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1971"]},
     "1971-11-28-DEN-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=19"]},
     "1971-11-28-WAS-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=20"]},
     "1971-11-28-ARI-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=19"]},
@@ -24196,6 +25009,7 @@
     "1971-12-12-NE-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=23"]},
     "1971-12-12-ATL-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=22"]},
     "1971-12-13-WAS-LAR": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=23"]},
+    "1971-12-19-DEN-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1971"]},
     "1971-12-19-ATL-NO": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=24"]},
     "1971-12-19-LAR-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=25"]},
     "1971-12-19-GB-MIA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145600/1971.pdf#page=24"],"historicalName":"Orange Bowl Stadium"},
@@ -24571,6 +25385,7 @@
     "1973-12-16-LAC-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145729/1973.pdf#page=27"]},
     "1973-12-16-CLE-LAR": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145729/1973.pdf#page=26"]},
     "1973-12-16-PHI-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145729/1973.pdf#page=27"],"historicalName":"Robert F. Kennedy Memorial Stadium"},
+    "1973-12-16-DEN-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1973"]},
     "1973-12-16-CIN-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145729/1973.pdf#page=26"]},
     "1973-12-16-BUF-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145729/1973.pdf#page=25"]},
     "1973-12-16-MIN-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28145729/1973.pdf#page=26"]},
@@ -25149,6 +25964,8 @@
     "1976-12-19-LAR-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150027/1976.pdf#page=31"]},
     "1976-12-26-LAR-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150027/1976.pdf#page=31"]},
     "1976-12-26-PIT-LV": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150027/1976.pdf#page=31"]},
+    "1977-09-18-LAC-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1977"]},
+    "1977-09-18-LAR-ATL": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1977"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1977-09-18-DET-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=1"]},
     "1977-09-18-IND-SEA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=1"]},
     "1977-09-18-TB-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=2"]},
@@ -25181,6 +25998,7 @@
     "1977-10-02-TEN-MIA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=6"],"historicalName":"Orange Bowl Stadium"},
     "1977-10-02-PHI-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=6"]},
     "1977-10-02-NO-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=6"]},
+    "1977-10-02-NYG-ATL": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1977"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1977-10-02-TB-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=7"]},
     "1977-10-02-CIN-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=5"]},
     "1977-10-02-PIT-CLE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=6"]},
@@ -25241,11 +26059,13 @@
     "1977-10-30-PIT-IND": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=15"]},
     "1977-10-30-KC-CLE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=14"]},
     "1977-10-30-TEN-CIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=14"]},
+    "1977-10-30-MIN-ATL": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1977"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1977-10-30-LAR-NO": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=15"]},
     "1977-10-31-NYG-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=16"],"historicalName":"Civic Center Busch Memorial Stadium"},
     "1977-11-06-NO-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=17"]},
     "1977-11-06-BUF-NE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=16"]},
     "1977-11-06-LAC-DET": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=17"]},
+    "1977-11-06-SEA-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1977"]},
     "1977-11-06-CIN-CLE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=16"]},
     "1977-11-06-ARI-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=17"]},
     "1977-11-06-GB-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=16"]},
@@ -25254,11 +26074,14 @@
     "1977-11-06-MIA-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=17"]},
     "1977-11-06-DAL-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=16"]},
     "1977-11-06-CHI-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=16"]},
+    "1977-11-06-SF-ATL": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1977"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1977-11-07-WAS-IND": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=18"]},
+    "1977-11-13-DET-ATL": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1977"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1977-11-13-LAR-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=19"],"alternateHomeSource":"https://www.packers.com/news/could-the-ice-bowl-have-been-played-inside"},
     "1977-11-13-DEN-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=18"]},
     "1977-11-13-SEA-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=19"]},
     "1977-11-13-NYG-TB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=19"]},
+    "1977-11-13-TEN-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1977"]},
     "1977-11-13-CLE-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=18"]},
     "1977-11-13-WAS-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=19"]},
     "1977-11-13-SF-NO": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=19"]},
@@ -25294,6 +26117,8 @@
     "1977-11-27-NO-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=23"]},
     "1977-11-27-KC-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=22"]},
     "1977-11-27-PIT-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=23"]},
+    "1977-11-28-BUF-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1977"]},
+    "1977-12-04-NE-ATL": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1977"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1977-12-04-LV-LAR": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=25"]},
     "1977-12-04-NYJ-NO": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=24"]},
     "1977-12-04-DEN-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=24"]},
@@ -25302,6 +26127,7 @@
     "1977-12-04-ARI-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=25"]},
     "1977-12-04-SF-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=25"]},
     "1977-12-04-CIN-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=24"]},
+    "1977-12-04-DET-GB": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1977"]},
     "1977-12-04-CLE-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=24"]},
     "1977-12-04-PHI-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=24"]},
     "1977-12-04-WAS-BUF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=25"]},
@@ -25311,6 +26137,7 @@
     "1977-12-11-ATL-LAR": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=26"]},
     "1977-12-11-MIA-NE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=26"]},
     "1977-12-11-BUF-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=26"]},
+    "1977-12-11-MIN-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1977"]},
     "1977-12-11-LAC-DEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=27"]},
     "1977-12-11-TEN-CLE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=26"]},
     "1977-12-11-SEA-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=27"]},
@@ -25324,12 +26151,14 @@
     "1977-12-17-LAR-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=27"],"historicalName":"Robert F. Kennedy Memorial Stadium"},
     "1977-12-18-CLE-SEA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=28"]},
     "1977-12-18-PIT-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=29"]},
+    "1977-12-18-KC-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1977"]},
     "1977-12-18-NYJ-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=29"]},
     "1977-12-18-CIN-TEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=28"]},
     "1977-12-18-CHI-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=28"]},
     "1977-12-18-SF-GB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=29"],"alternateHomeSource":"https://www.packers.com/news/could-the-ice-bowl-have-been-played-inside"},
     "1977-12-18-DEN-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=28"]},
     "1977-12-18-NE-IND": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=28"]},
+    "1977-12-18-NO-ATL": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=ATL&year=1977"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1977-12-18-ARI-TB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=29"]},
     "1977-12-24-LV-IND": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=29"]},
     "1977-12-24-PIT-DEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150108/1977.pdf#page=29"]},
@@ -25529,6 +26358,7 @@
     "1978-12-03-MIA-WAS": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150149/1978.pdf#page=29"],"historicalName":"Robert F. Kennedy Memorial Stadium"},
     "1978-12-03-DEN-LV": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150149/1978.pdf#page=29"]},
     "1978-12-04-CHI-LAC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150149/1978.pdf#page=30"]},
+    "1978-12-09-MIN-DET": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1978"]},
     "1978-12-09-IND-PIT": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150149/1978.pdf#page=30"]},
     "1978-12-10-TEN-NO": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150149/1978.pdf#page=31"]},
     "1978-12-10-TB-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150149/1978.pdf#page=32"]},
@@ -25780,6 +26610,7 @@
     "1979-12-16-WAS-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150229/1979.pdf#page=33"]},
     "1979-12-16-MIN-NE": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150229/1979.pdf#page=32"]},
     "1979-12-16-CLE-CIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150229/1979.pdf#page=32"]},
+    "1979-12-16-SEA-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1979"]},
     "1979-12-16-KC-TB": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150229/1979.pdf#page=32"]},
     "1979-12-16-IND-NYG": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150229/1979.pdf#page=32"]},
     "1979-12-16-ARI-CHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150229/1979.pdf#page=32"]},
@@ -25871,6 +26702,7 @@
     "1980-10-12-SF-DAL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150309/1980.pdf#page=9"]},
     "1980-10-12-IND-BUF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150309/1980.pdf#page=8"]},
     "1980-10-12-TEN-KC": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150309/1980.pdf#page=8"]},
+    "1980-10-12-LAC-LV": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1980"]},
     "1980-10-12-NYJ-ATL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150309/1980.pdf#page=8"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1980-10-12-LAR-ARI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150309/1980.pdf#page=8"],"historicalName":"Civic Center Busch Memorial Stadium"},
     "1980-10-13-WAS-DEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150309/1980.pdf#page=9"]},
@@ -26048,6 +26880,7 @@
     "1981-09-13-CHI-SF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150347/1981.pdf#page=3"]},
     "1981-09-13-DEN-SEA": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150347/1981.pdf#page=3"]},
     "1981-09-13-NE-PHI": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150347/1981.pdf#page=3"]},
+    "1981-09-14-LV-MIN": {"confidence":"high","confirmations":["https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=RAI&year=1981"]},
     "1981-09-17-PHI-BUF": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150347/1981.pdf#page=4"]},
     "1981-09-20-SF-ATL": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150347/1981.pdf#page=4"],"historicalName":"Atlanta–Fulton County Stadium"},
     "1981-09-20-DET-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28150347/1981.pdf#page=4"]},
@@ -30105,6 +30938,7 @@
     "1999-01-10-ARI-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28151440/1998.pdf#page=27"]},
     "1999-01-10-JAX-NYJ": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28151440/1998.pdf#page=26"]},
     "1999-01-17-NYJ-DEN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28151440/1998.pdf#page=27"]},
-    "1999-01-17-ATL-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28151440/1998.pdf#page=27"]}
+    "1999-01-17-ATL-MIN": {"confidence":"high","confirmations":["https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28151440/1998.pdf#page=27"]},
+    "1934-10-21-brooklyn-DET": {"confidence":"high","playedDate":"1934-10-22","confirmations":["https://www.pro-football-reference.com/boxscores/193410220det.htm","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934","https://www.detroitlions.com/schedule/1934/"]}
   }
 }

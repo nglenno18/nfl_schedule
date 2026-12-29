@@ -44,11 +44,11 @@ const recordNotes = new Map([
     ]
   }],
   ["1934-10-21-brooklyn-DET", {
-    label:"Date disputed",
-    text:"This calendar lists October 21. The Lions and Pro Football Reference list October 22 at University of Detroit Stadium. We count the game once and leave it off the map until the dates are reconciled.",
+    label:"Postponed game",
+    text:"Weather postponed this game from Sunday, October 21 to Monday, October 22. Detroit beat Brooklyn 28–0 at University of Detroit Stadium. The original October 21 entry and the Monday result refer to the same game.",
     links:[
       ["Detroit Lions schedule","https://www.detroitlions.com/schedule/1934/"],
-      ["Pro Football Reference","https://www.pro-football-reference.com/boxscores/193410220det.htm"]
+      ["Postponement record","https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=DET&year=1934"]
     ]
   }]
 ]);
@@ -389,8 +389,8 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     }
     // Evaluate the whole range, even when the open season predates the teams.
     // Division and conference membership must come from the game season.
-    const flagged=siteId?[]:all.filter(g=>{
-      if(!recordNotes.has(g.id))return false;
+    const flagged=all.filter(g=>{
+      if(!recordNotes.has(g.id)||(siteId&&g.site?.id!==siteId))return false;
       const pair=[g.home,g.away];
       if(teamId)return pair.includes(teamId)&&(!opponentId||pair.includes(opponentId));
       return seasons.get(g.season).teams.some(t=>pair.includes(t.id)
@@ -559,7 +559,8 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       const date=new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
       summary.append(el("time",date),el("span",name(g.away)),el("strong",g.as+" – "+g.hs),el("span",name(g.home)));
       const recordNote=recordNotes.get(g.id);
-      const location=recordNote?recordNote.label+" · Venue unconfirmed":g.site?g.site.name+" · "+(g.site.city??"City unknown"):"Venue unknown";
+      const location=g.site?g.site.name+" · "+(g.site.city??"City unknown"):
+        recordNote?recordNote.label+" · Venue unconfirmed":"Venue unknown";
       summary.append(el("small",location+(g.neutral?" · Neutral site":"")+(g.hs===g.as?" · Tie":"")));
       const evidence=g.venueEvidence;
       const status=evidence?.designationDisputed?"Home designation disputed":

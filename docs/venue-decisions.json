@@ -1,4 +1,57 @@
 {
+  "1936-11-05-PIT-PHI": {
+    "selected": "Point Stadium",
+    "issues": [
+      "source order reversed, scores matched to participants"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1936-11-08-PHI-ARI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1936nfl-boxscores.html"
+    },
+    "note": null
+  },
+  "1936-11-15-PIT-ARI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1936nfl-boxscores.html"
+    },
+    "note": null
+  },
+  "1936-11-22-DET-ARI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1936nfl-boxscores.html"
+    },
+    "note": null
+  },
+  "1936-11-29-CHI-ARI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1936nfl-boxscores.html"
+    },
+    "note": null
+  },
+  "1936-12-06-GB-ARI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1936nfl-boxscores.html"
+    },
+    "note": null
+  },
   "1942-09-27-brooklyn-PHI": {
     "selected": "Civic Stadium (Buffalo)",
     "issues": [],
@@ -278,6 +331,10 @@
       "source": "https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1965"
     },
     "note": "Contemporary Press-Gazette coverage places the game in Milwaukee. The Rams lost 6–3."
+  },
+  "1934-10-21-brooklyn-DET": {
+    "selected": "University of Detroit Stadium",
+    "note": "The original date is the schedule key. The Gridiron Uniform Database cites the October 22 Detroit Free Press for a weather postponement. Team and game records confirm the Monday result, 28–0. Venue independently listed by PFA and PFR."
   },
   "1994-12-04-IND-SEA": {
     "selected": "Seattle Kingdome",

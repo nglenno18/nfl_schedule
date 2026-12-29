@@ -53,6 +53,19 @@ def check(browser, origin, width):
     expand()
     facts.get_by_text('Connie Mack Stadium', exact=False).first.wait_for()
     assert "33,166" not in facts.inner_text() or "baseball" in facts.inner_text()
+    # The venue source is not permission to embed any image from that page.
+    page.evaluate("""async () => {
+        const original = window.fetch
+        window.photoRequests = []
+        window.fetch = (url, ...args) => {
+            if (String(url).includes('pageimages')) window.photoRequests.push(String(url))
+            return original(url, ...args)
+        }
+        show('Bosse Field', 1921)
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+    }""")
+    assert not page.evaluate("window.photoRequests")
+    assert page.locator(".venue-photo img").count() == 0
     assert len(requests) == 1
     assert not errors, errors
     page.close()
