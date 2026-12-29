@@ -14,7 +14,7 @@ const {sites}=JSON.parse(readFileSync("data/history/sites.json"));
 const venues=JSON.parse(readFileSync("data/history/venue-facts.json"));
 const names=Object.keys(sites);
 supplement(sites,venues);
-assert.equal(names.filter(n=>sites[n].map||sites[n].point).length,131);
+assert.equal(names.filter(n=>sites[n].map||sites[n].point).length,138);
 assert.equal(sites["Ralph Wilson Stadium"].opened,1973);
 assert.deepEqual(sites["Edward Jones Dome"].point,sites["TWA Dome"].point);
 assert.notDeepEqual(sites["Original City Stadium"].id,sites["City Stadium"].id);
@@ -25,3 +25,11 @@ for(const [id,v] of Object.entries(venues)){
   assert.ok(v.source.startsWith("https://en.wikipedia.org/wiki/"));
 }
 console.log("Franchise changes, venue coverage, aliases and home periods passed");
+import {normalize} from "../js/results.js";
+const sample=["  Cubs   Park ","Wrigley Field","Original City Stadium","City Stadium",null,"Unknown Field"];
+const normalized=normalize(sample.map(v=>[1925,"1925-11-01","REG","GB",0,"CHI",0,v]),{sites,events:{}});
+assert.equal(normalized[0].site.id,normalized[1].site.id);
+assert.equal(normalized[0].site.name,"Cubs Park");
+assert.notEqual(normalized[2].site.id,normalized[3].site.id);
+assert.equal(normalized[4].site,null);
+assert.equal(normalized[5].site.city,undefined);

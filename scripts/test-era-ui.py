@@ -18,8 +18,8 @@ with sync_playwright() as pw:
         assert q("#past-team").input_value()=="GB"
         assert "Joined the league in 1921" in q(".era-selection").inner_text()
         assert not q(".past-banner,.era-selection .era-track").count()
-        q(".season-evidence summary").click()
-        q(".era-trophy img").wait_for()
+        q(".season-evidence > summary").click()
+        q(".era-trophy img:not(.pending-media)").wait_for()
         assert "league vote" in q(".season-evidence").inner_text()
         assert not q(".era-match").count()
         q("#past").screenshot(path=f"/tmp/era{width}.png")
@@ -44,13 +44,12 @@ with sync_playwright() as pw:
         assert q('#past-opponent optgroup').first.get_attribute('label')=="Played in 1994"
         assert q("#past-site option").count()>1
         svg=q(".season-map svg")
-        q(".season-next").click()
         page.wait_for_timeout(550)
         box=svg.get_attribute("viewBox")
         q(".season-next").click()
         page.wait_for_timeout(550)
         assert box!=svg.get_attribute("viewBox")
-        q(".season-evidence summary").click()
+        q(".season-evidence > summary").click()
         assert q(".era-match").count()==11
         assert q(".era-bracket section > svg path").count()==11
         q(".era-bracket").screenshot(path=f"/tmp/bracket{width}.png")

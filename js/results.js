@@ -1,11 +1,19 @@
 // The final column is neutral in the early extract and overtime in the modern archive.
-export function normalize(rows, {sites, events}) {
+export function normalize(rows, {sites, events, eventSources={}}) {
+  // Only match registered spellings, never a home team or a market.
+  const key = s => s.trim().replace(/\s+/g," ").replace(/[–—]/g,"-").replace(/’/g,"'").toLowerCase()
+  const aliases = new Map()
+  for (const label of Object.keys(sites)) {
+    const k = key(label)
+    aliases.set(k,aliases.has(k) ? null : label)
+  }
   return rows.map(([season,date,round,away,as,home,hs,venue,flag])=>{
     const id = [date,away,home].join("-")
-    const name = events[id] || venue
-    const site = name ? {name,...sites[name]} : null
+    const raw = (events[id] || venue || "").trim()
+    const name = Object.hasOwn(sites,raw) ? raw : aliases.get(key(raw)) ?? raw
+    const site = name ? {name,...(Object.hasOwn(sites,name) ? sites[name] : {id:"unlisted:"+name})} : null
     const neutral = season < 1999 ? Boolean(flag) : round === "SB" ? true : null
-    return {id,season,date,round,away,as,home,hs,site,neutral}
+    return {id,season,date,round,away,as,home,hs,site,neutral,venueSource:eventSources[id]??null}
   })
 }
 

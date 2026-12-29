@@ -22,3 +22,32 @@ Images are requested from their hosts without a referrer. The historical team fi
 ## Review
 
 Serve the root on port 8124 and set CHROMIUM to the browser executable. Run the Python stadium history, season history, results, era, access and Time Machine UI scripts. They use isolated browser contexts and blocked third-party requests. The stadium test simulates one photo response to exercise replacement on a game change. Check external images separately in a connected browser.
+
+## 2026-12-28 refinement 81–86 (local build)
+
+- **1940:** The underlying result rows had no venues and only the championship had an event annotation. Added dated, ordered-participant venue annotations for all 56 recorded league games, linked to the individual team schedules/box score or official club history in `sites.json.eventSources`. Each is a separately recorded factual game location; no new schedule, statistics, photos or text from the box-score source are redistributed. This is not a license for scraping or redistributing the source database. Each source URL returned HTTP 200 during local review. The Packers' Nov 24 Detroit game is recorded at University of Detroit Stadium, not Briggs Stadium (listed on a printed schedule). The Sept 15 Cardinals–Lions game is at Civic Stadium in Buffalo (later War Memorial Stadium). Original City Stadium is a different facility from the 1957 City Stadium/Lambeau Field. Added Ebbets Field and Forbes Field; Forbes Field coordinate evidence: [latitude.to](https://latitude.to/map/us/united-states/cities/homestead-pennsylvania/articles/10542/forbes-field).
+- **1941:** Both actual postseason games at Wrigley Field now have game-specific source annotations from the [Packers](https://static.clubs.nfl.com/image/upload/packers/bkyqxjwniji7xsyoyhuf.pdf#page=464) and [Bears](https://static.www.nfl.com/league/apps/league-site/media-guides/2025/CHI.pdf#page=521) media guides. Other seasons remain incomplete. Coverage inventory uses the same coordinate supplementation as runtime and counts 135 of 143 named records (aliases included). Never use home-period or team market information to fill missing game locations. GB and CHI remain the only curated home periods; other timelines are observations.
+- **Additional media:** [Wrigley Field postcard](https://commons.wikimedia.org/wiki/File:Wrigley_Field,_Chicago.jpg), Curt Teich & Company, c. 1950, public domain; [Griffith Stadium in 1925](https://commons.wikimedia.org/wiki/File:Griffith_Stadium_during_1925_World_Series.jpg), Library of Congress, public domain; [Original City Stadium](https://commons.wikimedia.org/wiki/File:City_Stadium.jpg), Chad Davis, CC BY-SA 2.0, **modern site** rather than period photo; [Card-Pitt mark](https://commons.wikimedia.org/wiki/File:Card-Pitt_logo.gif), public domain simple text mark (may be subject to trademark restrictions). Thumbnail/mark URLs returned HTTP 200; browser tests use the downloaded real image bytes for the three stadium images or simulate unavailable external images. Older Canton and Rock Island mark URLs encountered HTTP 429; fallback initials remain visible. Actual third-party rendering in the user's production browser and physical phone remains unverified.
+
+## Round 3 · Shared season map and venue evidence
+
+The archive uses one map. Select a game for the dated location or a stadium tenure for a separate view of the same map. Gold dots identify facilities and blue rings identify approximate markets. A game with no coordinates returns to the overview without a selection ring or travel line. Decade palettes illustrate the era on the existing map geometry. The map uses historical names and available archive marks, with monograms or initials where period marks are missing. Zoom in for additional stadium labels. The stadium tour is optional and stops when a game is selected.
+
+The December 28 research cross-checks provided seven additional regular-season locations. Each has a matching date and ordered participants in the archive. The Hall of Fame identifies the [1952 Thanksgiving game in Akron](https://www.profootballhof.com/football-history/thanksgiving-day-game-results). Individual game records identify [1957 Comiskey Park](https://www.profootballarchives.com/nflboxscores1/1957nfl061.html), [1959 Wrigley Field](https://www.profootballarchives.com/nflboxscores1/1959nfl062.html), [1960 Wrigley Field](https://www.profootballarchives.com/nflboxscores1/1960nfl049.html), [1962 Baltimore](https://www.profootballarchives.com/nflboxscores1/1962nfl093.html), [1969 Atlanta](https://www.profootballarchives.com/nflboxscores1/1969nfl017.html) and [1969 Minneapolis](https://www.profootballarchives.com/nflboxscores1/1969nfl022.html). These are individual factual annotations. No third-party tables, prose or images are bundled. The two Memorial Stadiums have separate identifiers. New facility coordinates and reference links are in sites.json. A designated home game at an alternate site does not establish tenancy. Retain disputed Chicago and Philadelphia claims for source review.
+
+Run `node scripts/test-results.mjs` for decade totals and the check against [yearly counts](../data/history/game-coverage.json). The regular-season subset excludes playoff games and uses runtime coordinates. Spacing, case, dash and apostrophe variants resolve only to unambiguous registered labels. The venue filter groups aliases by facility ID while each game retains its documented name.
+
+| Seasons | Regular games | Mapped | Named without coordinates | Unknown |
+|---|---:|---:|---:|---:|
+| 1920–29 | 766 | 32 | 8 | 726 |
+| 1930–39 | 569 | 1 | 0 | 568 |
+| 1940–49 | 540 | 55 | 0 | 485 |
+| 1950–59 | 726 | 3 | 0 | 723 |
+| 1960–69 | 1,009 | 4 | 0 | 1,005 |
+| 1970–79 | 1,932 | 0 | 0 | 1,932 |
+| 1980–89 | 2,128 | 0 | 0 | 2,128 |
+| 1990–99 | 2,328 | 256 | 0 | 2,072 |
+| 2000–09 | 2,544 | 2,540 | 4 | 0 |
+| 2010–19 | 2,560 | 2,532 | 28 | 0 |
+| 2020–22 | 799 | 792 | 7 | 0 |
+| **Archive** | **15,901** | **6,215** | **47** | **9,639** |

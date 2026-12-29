@@ -21,10 +21,8 @@ with sync_playwright() as pw:
         assert "0 of 116" in q(".season-map").inner_text()
         expand_team_filters(page)
         q("#past-team").select_option("CHI")
-        q(".season-play").click()
         assert "Venue unknown" in q(".season-stop").inner_text()
         assert not q(".season-leg").count()
-        q(".season-play").click()
         q("#past button.cell").first.click()
         assert q(".past-game[open]").count()==1
         q("#season").select_option("1921")
@@ -34,7 +32,6 @@ with sync_playwright() as pw:
         page.wait_for_function("document.querySelector('#past-year')?.value==='1994'")
         expand_team_filters(page)
         q("#past-team").select_option("GB")
-        q(".season-play").click()
         q(".season-next").click()
         assert "2 / " in q(".season-stop").inner_text()
         assert q(".season-leg").count()==1
