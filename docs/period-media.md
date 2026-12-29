@@ -24,3 +24,7 @@ CHROMIUM=/path/to/chromium python scripts/test-period-media-ui.py
 ```
 
 The browser test serves a temporary local site and blocks external HTTPS. It checks Chicago's 1940 selection, both championship links, range navigation into 1941, disclosure behavior and mobile and desktop width.
+
+## Batch 9 additions
+
+[Batch 9](archive-research-9.md) adds nine source-only references. REF identifies external records whose images are not cleared for inline display. The public projection contains the credited source page and the matching event or venue window. The direct image and restrictions stay in the research supplement.

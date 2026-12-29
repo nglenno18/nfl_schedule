@@ -2,16 +2,36 @@
 import assert from "node:assert/strict";
 import {readFileSync,writeFileSync} from "node:fs";
 const rows=JSON.parse(readFileSync("data/history/period-photos.json"));
+// External archives have different URL layouts. Pin both pages and image
+// endpoints so adding a record cannot silently introduce a new fetch target.
+const external=new Map([
+  ["usf-gandy-g34-00240.jpg",{
+    id:"tampa-stadium",source:"https://digitalcommons.usf.edu/gandy/163/",
+    image:"https://digitalcommons.usf.edu/gandy/1162/preview.jpg"}],
+  ["pottsville-maroons-minersville-park.jpg",{
+    id:"research-minersvillepark",source:"https://wynninghistory.com/2021/02/07/maroons-championship-party/",
+    image:"https://wynninghistory.com/wp-content/uploads/2021/02/pottsville-maroons-minersville-park.jpg",
+    preview:"https://i0.wp.com/wynninghistory.com/wp-content/uploads/2021/02/pottsville-maroons-minersville-park.jpg?resize=700%2C437&ssl=1"}]
+]);
 const images=rows.map(row=>{
   const {file,sourcePage,directUrl,previewUrl,license,year,endYear=year}=row;
-  assert.match(file,/^[a-f0-9]\/[a-f0-9]{2}\/[^/?#]+\.(jpe?g|png)$/i);
-  if(!previewUrl||directUrl!==previewUrl)assert.equal(directUrl,"https://upload.wikimedia.org/wikipedia/commons/"+file);
-  assert(sourcePage.startsWith("https://commons.wikimedia.org/wiki/File:"));
-  if(previewUrl){
-    const host=new URL(previewUrl).hostname;
-    assert(["thumb.wikimedia.org","upload.wikimedia.org"].includes(host));
-    const width=previewUrl.includes("/250px-")?250:960;
-    assert.equal(previewUrl,"https://"+host+"/wikipedia/commons/thumb/"+file+"/"+width+"px-"+file.split("/").pop());
+  const outside=external.get(file);
+  if(outside){
+    assert.equal(row.id,outside.id);
+    assert.equal(sourcePage,outside.source);
+    assert.equal(directUrl,outside.image);
+    assert.equal(previewUrl,outside.preview??outside.image);
+    assert.equal(row.exactSeason,true);
+  }else{
+    assert.match(file,/^[a-f0-9]\/[a-f0-9]{2}\/[^/?#]+\.(jpe?g|png)$/i);
+    if(!previewUrl||directUrl!==previewUrl)assert.equal(directUrl,"https://upload.wikimedia.org/wikipedia/commons/"+file);
+    assert(sourcePage.startsWith("https://commons.wikimedia.org/wiki/File:"));
+    if(previewUrl){
+      const host=new URL(previewUrl).hostname;
+      assert(["thumb.wikimedia.org","upload.wikimedia.org"].includes(host));
+      const width=previewUrl.includes("/250px-")?250:960;
+      assert.equal(previewUrl,"https://"+host+"/wikipedia/commons/thumb/"+file+"/"+width+"px-"+file.split("/").pop());
+    }
   }
   assert([undefined,"program","illustration"].includes(row.kind));
   if(row.kind==="program")assert(row.gameId&&year===endYear,"A program needs an exact game");

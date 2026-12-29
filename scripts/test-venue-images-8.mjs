@@ -39,8 +39,28 @@ assert.equal(coverage.display.scheduledVenues,ids.size);
 assert.equal(coverage.display.venuesWithGeneralView,covered.size);
 assert.equal(coverage.display.venuesWithoutGeneralView,ids.size-covered.size);
 assert.deepEqual(new Set(coverage.venueImageGaps.map(g=>g.id)),new Set([...ids].filter(id=>!covered.has(id))));
-for(const p of read("docs/period-photo-holds-8")){
+// Keep the original holds immutable. Any subsequent release must point
+// back to that exact asset and supply both evidence and date boundaries.
+const held=read("docs/period-photo-holds-8");
+const {reviews}=read("docs/period-photo-review-9");
+const links=read("data/history/period-media");
+assert.equal(reviews.length,held.length);
+for(const p of held){
   assert(p.status==="hold"&&p.reason&&p.sourcePage&&p.directUrl&&p.rights&&p.availability?.checked);
-  assert(!photos.some(row=>row.sourcePage===p.sourcePage||row.directUrl===p.directUrl));
+  const review=reviews.find(r=>r.id===p.id&&r.previousUrl===p.directUrl);
+  assert(review?.reason&&["hold","link-only","display"].includes(review.decision));
+  const active=photos.filter(row=>row.sourcePage===p.sourcePage||row.directUrl===p.directUrl);
+  if(review.decision==="display"){
+    assert(review.evidence&&active.length===1);
+    const [r]=active;
+    assert(r.id===p.id&&r.exactSeason&&r.sourcePage===p.sourcePage&&r.directUrl===p.directUrl);
+    assert.equal(r.year,review.first);
+    assert.equal(r.endYear??r.year,review.last);
+  }else{
+    assert.equal(active.length,0);
+    if(review.decision==="link-only"){
+      assert(links.some(r=>r.id===review.referenceId&&r.source===p.sourcePage&&r.gameId===p.gameId));
+    }
+  }
 }
 console.log(exact.length,"date-restricted views checked. Cotton Bowl guide on 7 of 86 games.",covered.size,"of",ids.size,"venues with general imagery.");

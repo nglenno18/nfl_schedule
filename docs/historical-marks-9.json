@@ -1,0 +1,155 @@
+{
+  "checked": "2026-12-29",
+  "scope": "Batch 9. Display seasons include start and exclude end. Current use is capped at the end of 2026. A design can remain in use after the catalog selects a different mark.",
+  "method": "Verify the linked artwork and check the use dates and franchise identities. Wordmarks indicate lettering, not helmet art.",
+  "availability": {
+    "viewed": "Original GIF or PNG opened and visually checked.",
+    "viewedPreview": "The 330 px PNG preview opened and was visually checked."
+  },
+  "rights": {
+    "PD-textlogo": "Commons identifies simple shapes or lettering below the copyright originality threshold.",
+    "PD-US-no-notice": "Commons reports US publication without notice from 1931 through 1977. The published symbol can predate the specific palette and primary use listed here."
+  },
+  "restrictions": "These are source assessments. Trademark rights remain separate. Limit display to historical identification, avoid implying endorsement and check rights before redistribution or reuse in another jurisdiction.",
+  "marks": [
+    {
+      "id": "BUF",
+      "subject": "Buffalo Bills",
+      "start": 1974,
+      "end": 2027,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Buffalo_Bills_logo_1974-present.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Buffalo_Bills_logo_1974-present.png/330px-Buffalo_Bills_logo_1974-present.png",
+      "credit": "Stevens Wright, NFL artwork rasterized by Based5290",
+      "rightsId": "PD-US-no-notice",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.buffalobills.com/news/how-bills-fans-can-celebrate-the-50th-season-of-the-charging-buffalo-logo",
+        "https://www.sportslogos.net/logos/view/n0fd1z6xmhigb0eej3323ebwq/Buffalo-Bills-Logo/1974/Primary-Logo"
+      ],
+      "note": "The club credits Wright and dates the charging blue buffalo with a red streak to 1974, immediately after the standing buffalo. This digital rendering uses the NFL artwork. Commons cites team guides from 1974, 1976 and 1977 and tickets as evidence of publication without notice."
+    },
+    {
+      "id": "DAL",
+      "subject": "Dallas Cowboys",
+      "start": 1960,
+      "end": 2002,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dallas_Cowboys_Wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Dallas_Cowboys_Wordmark.png",
+      "credit": "Chris Creamer, as credited on Commons",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/405/Dallas-Cowboys-Logo/1960/Wordmark-Logo"
+      ],
+      "note": "Navy COWBOYS in a single line of block lettering. Commons cites the same design record, which dates this wordmark to 1960. The digital navy shades vary slightly. Display stops when the catalog switches to the primary star in 2002. The wordmark continued in use."
+    },
+    {
+      "id": "LAR",
+      "subject": "Los Angeles Rams",
+      "start": 1972,
+      "end": 1984,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:LA_Rams_Wordmark.gif",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/LA_Rams_Wordmark.gif",
+      "credit": "Los Angeles Rams",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/867/Los-Angeles-Rams-Logo/1972/Wordmark-Logo"
+      ],
+      "note": "The two-line blue design places LOS ANGELES above tall, rounded RAMS lettering. The Commons GIF is byte-for-byte identical to the design archive’s 1972–83 file. The SVG now suggested by Commons has three lines and different lettering."
+    },
+    {
+      "id": "PHI",
+      "subject": "Philadelphia Eagles",
+      "start": 1996,
+      "end": 2022,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Eagles_wordmark.gif",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Eagles_wordmark.gif",
+      "credit": "Philadelphia Eagles",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/955/Philadelphia-Eagles-Logo/1996/Wordmark-Logo",
+        "https://www.inquirer.com/eagles/eagles-jersey-new-wordmark-2024-uniforms-20240314.html"
+      ],
+      "note": "Arched white lettering with black shadows and green and silver outlines. The 2014 Commons caption is open-ended. The team changed its public wordmark in 2022 and updated jersey lettering in 2024. Use the public design dates."
+    }
+  ],
+  "holds": [
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dayton_Triangles_(AFPA)_logo.png",
+      "reason": "The scanned illustration places a ball carrier inside a triangle above the team name. Commons gives a pre-1930 date and cites a retrospective logo collection. The dated 1920 club photograph shows plain jerseys and different lettering. Seek an original program or advertisement to date this composition and confirm publication.",
+      "dating": [
+        "https://www.retroseasons.com/teams/dayton-triangles/leagues/logos/",
+        "https://commons.wikimedia.org/wiki/File:1920DaytonTriangles.jpg"
+      ],
+      "subject": "Dayton Triangles",
+      "claimedPeriod": "before 1930",
+      "credit": "Dayton Triangles per Commons, artist unknown",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Dayton_Triangles_%28AFPA%29_logo.png",
+      "rights": "Commons lists a public-domain claim. The date and provenance have not been accepted for the dated display catalog. Trademark rights remain separate.",
+      "availability": "Original inspected"
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1952%E2%80%931960).png",
+      "reason": "The previously unavailable PNG opened. The player’s dark red jersey and blue helmet fit the 1948–55 design. The 1956–60 player wore blue with a silver helmet. The 1952 and 1955 club guides did not establish the source of this crop. Commons reports nonrenewal but its history contains a fair-use claim. Original art and publication evidence remain unresolved.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/471/Detroit-Lions-Logo/1948/Primary-Logo",
+        "https://www.sportslogos.net/logos/view/17038301956/Detroit-Lions-Logo/1956/Primary-Logo",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1952-detroit-lions-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1955-detroit-lions-media-guide.pdf"
+      ],
+      "subject": "Detroit Lions",
+      "claimedPeriod": "1952–60",
+      "credit": "Artist unidentified",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Logo_of_the_Detroit_Lions_%281952%E2%80%931960%29.png",
+      "rights": "Commons lists a public-domain claim. The date and provenance have not been accepted for the dated display catalog. Trademark rights remain separate.",
+      "availability": "Original inspected"
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1961%E2%80%931969).png",
+      "reason": "The file shows a white leaping lion outlined in blue across vertical bars. The 1961–63 primary design has a lion’s head beside two horizontal name bars. The date range is unreliable and Commons still lacks source and artist.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/17058521961/Detroit-Lions-Logo/1961/Primary-Logo"
+      ],
+      "subject": "Detroit Lions",
+      "claimedPeriod": "1961–69",
+      "credit": "Artist unidentified",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Logo_of_the_Detroit_Lions_%281961%E2%80%931969%29.png",
+      "rights": "Commons lists a public-domain claim. The date and provenance have not been accepted for the dated display catalog. Trademark rights remain separate.",
+      "availability": "Original inspected"
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_(NFL)_script_logo.gif",
+      "reason": "Both lines are red block capitals. The dated 1960–61 record reads St. Louis Football in black above thin red Cardinals lettering. The undated GIF from Sports E-Cyclopedia needs a matching period application.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/18738071960/St-Louis-Cardinals-Logo/1960/Wordmark-Logo"
+      ],
+      "subject": "St. Louis Cardinals",
+      "claimedPeriod": "undated NFL script",
+      "credit": "Sports E-Cyclopedia via Commons, artist unidentified",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/St._Louis_Cardinals_%28NFL%29_script_logo.gif",
+      "rights": "Commons lists a public-domain claim. The date and provenance have not been accepted for the dated display catalog. Trademark rights remain separate.",
+      "availability": "Original inspected"
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:San_Francisco_49ers_Saloon_Wordmark.svg",
+      "reason": "The 2022 media guide version has a black shadow and gold border. Both inspected 1972–2004 wordmarks have single-color shadows, respectively red and gold. Verify the multicolor treatment against period material before using it earlier.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/1008/San-Francisco-49ers-Logo/1972/Wordmark-Logo",
+        "https://www.sportslogos.net/logos/view/17957421972/San-Francisco-49ers-Logo/1972/Wordmark-Logo"
+      ],
+      "subject": "San Francisco 49ers",
+      "claimedPeriod": "1972 design label, 2022 source",
+      "credit": "San Francisco 49ers",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/San_Francisco_49ers_Saloon_Wordmark.svg",
+      "rights": "Commons lists a public-domain claim. The date and provenance have not been accepted for the dated display catalog. Trademark rights remain separate.",
+      "availability": "PNG preview inspected",
+      "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/San_Francisco_49ers_Saloon_Wordmark.svg/330px-San_Francisco_49ers_Saloon_Wordmark.svg.png"
+    }
+  ]
+}

@@ -6,7 +6,14 @@ const rows=read("history/period-media");
 const additions=JSON.parse(readFileSync("docs/period-media-supplement.json","utf8"));
 for(const item of additions){
   assert.equal(item.reuse,"reference-only");
-  assert(["upload.wikimedia.org","thumb.wikimedia.org"].includes(new URL(item.directUrl).host));
+  const host=new URL(item.directUrl).host;
+  const referenceHosts=["bpldcassets.blob.core.windows.net","wwwfiles.detroithistorical.org",
+    "www.opensfhistory.org","www.philageohistory.org","static.clubs.nfl.com","digitalcommons.usf.edu"];
+  assert((item.rightsId==="REF"?referenceHosts:["upload.wikimedia.org","thumb.wikimedia.org"]).includes(host));
+  if(item.rightsId==="REF"){
+    assert.equal(new URL(item.directUrl).protocol,"https:");
+    assert(rows.some(row=>row.id===item.id&&row.source===item.sourcePage&&row.rights==="REF"));
+  }
   assert(item.availability.mime.startsWith("image/"));
   assert(item.credit&&item.licenseStatus);
   if(item.confidence==="low")assert(!rows.some(r=>r.id===item.id));

@@ -479,7 +479,7 @@ PR #134 merged as 29a7299 and Pages run 144 succeeded. Local feedback on feature
 [Batch 7 results](docs/archive-research-7.md) · [Coverage by season, decade and franchise](docs/verified-coverage.json). 1,188 cards can show an image, including 149 in the 1920s. The dated mark catalog now covers 798 team-seasons through 2026.
 
 - [ ] Venue workstream — review the Normal Park newspaper caption for `1925-10-04-milwaukee-ARI` and associated [held photo](docs/period-photo-holds-7.json). Preserve the 1929 Thanksgiving discrepancy.
-- [ ] Continue the 613 unillustrated 1920s games and the 1960s. Seek period evidence for defunct-club emblems, 1940s–60s primary marks and the [nine unresolved designs](docs/historical-marks-7.json). Revisit Kezar rights and the Candlestick aerial date.
+- [ ] Continue the 604 unillustrated 1920s games and the 1960s. Seek period evidence for defunct-club emblems, 1940s–60s primary marks and the [nine unresolved designs](docs/historical-marks-7.json). Revisit Kezar rights and the Candlestick aerial date.
 
 #### Batch 8 • Dated stadium views • December 29, 2026
 
@@ -488,7 +488,7 @@ PR #134 merged as 29a7299 and Pages run 144 succeeded. Local feedback on feature
 - [x] Verify 71 additional images for 40 venues, including the first 33 from the local checkpoint. Keep event photos separate from general views and record licensing, dates and exclusions. The app now has general views for 85 of 167 venues and an image for 1,614 of 16,492 games.
 - [x] Check season and building boundaries, including the c. 1965 Cotton Bowl guide on seven 1965 Dallas games among 86 Cotton Bowl games. Added an automated date and event test plus phone and desktop checks for 1964, 1965 and 1966.
 - [x] Reconcile #135 with #133 and #136 in the isolated review checkout. Preserve the compact stadium facts and map controls. Nine Chromium suites, archive and data checks, generated files and asset stamps passed locally. See [#135](https://github.com/nglenno18/nfl_schedule/pull/135) for integration status.
-- [ ] Research the 82 grounds still lacking general views. Start with Foxboro, Pontiac, Tampa, Kezar, Franklin Field and Fenway. Keep the floodlit Fenway postcard and the undated photo on the 1987 Houston card out of display. Seek period imagery of Lakeside and Minersville. Check 2017 Twickenham and 2019 Estadio Azteca.
+- [ ] Continue the remaining general-view queue in Batch 9. Keep the floodlit Fenway postcard and the undated photo on the 1987 Houston card out of display. The Minersville, 2017 Twickenham and 2019 Estadio Azteca leads were resolved in Batch 9.
 
 #### Historical standings and franchise-change previews — backlog only • December 29, 2026
 
@@ -514,3 +514,12 @@ PR #136 merged as be5801a and Pages run 146 succeeded. Local follow-up on featur
 Local verification for 116 and 118 • `scripts/test-history-round8-ui.py` exercises the 1956 Packers at 320, 375 and 1280 px. At 375 and 1280 px it also checks the in-progress trail in both directions, timeline jumps, tour playback, rapid changes and Fit during arrival. The temporary amber trail follows selections. Teal dots denote first use, including overlapping home periods. Shared map points stay together. Town labels are modern geographic references only. Reviewed for publication through a separate map PR.
 
 Round 8 review • Count each documented stadium once, including sites outside the map. A missing position never gets a marker or animated leg. Checked Kansas City zoom and the Rams’ London and SoFi stops on phone and desktop. The archive frame test covers 1,824 overview and selection views. Local regression checks passed for stadium history, calendar follow, venue cards and map controls. No playoff or standings changes.
+
+#### Batch 9 • Period stadium photographs and dated marks • December 29, 2026
+
+[Checkpoint and manual review](docs/archive-research-9.md) · [Decisions on the 23 earlier holds](docs/period-photo-review-9.json) · [New holds](docs/period-photo-holds-9.json) · [Mark evidence](docs/historical-marks-9.json)
+
+- [x] Audit #138 and the six priority venues. Verify six photographs covering 54 more games and nine archive references covering 33 cards. Two previous holds now qualify for display, three qualify as links and 18 remain withheld.
+- [x] Add four dated designs supporting 133 more team-seasons. Keep five other designs outside the dated catalog. Preserve the earlier undated Dayton reference.
+- [x] Rebuild the display data and check team identities, game boundaries, generated files and version stamps. Verify browser behavior including period marks in expanded standings. The archive now has 88 of 167 venues with general views and 1,668 of 16,492 illustrated games.
+- [ ] Continue the 79 remaining grounds and 604 unillustrated 1920s games. Prioritize the four held Pontiac aerials and clearer licensing for Kezar, Franklin Field and Fenway. Retain the county images in research pending owner review of the license terms.

@@ -1,0 +1,163 @@
+{
+  "checked": "2026-12-29",
+  "previous": "period-photo-holds-8.json",
+  "method": "Reopened the source records and inspected the returned images. Two original requests failed and the available alternate previews are recorded. The championship placeholder was separately resolved through the source page. Reference IDs point to period-media-supplement.json. Display decisions refer to the dated image register.",
+  "reviews": [
+    {
+      "id": "Marquette_Stadium",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Marquette_Stadium_1925.jpg/330px-Marquette_Stadium_1925.jpg",
+      "decision": "hold",
+      "reason": "Marquette’s 1925 bleachers precede the documented 1952 game."
+    },
+    {
+      "id": "allegiant-stadium",
+      "previousUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Allegiantstadiumjune2020.jpg",
+      "decision": "hold",
+      "reason": "The June 2020 exterior still shows construction. Retain the dated 2021 and 2022 views.",
+      "verifiedPreview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Allegiantstadiumjune2020.jpg/960px-Allegiantstadiumjune2020.jpg"
+    },
+    {
+      "id": "chicago-stadium",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Section_of_Chicago_Stadium.png/330px-Section_of_Chicago_Stadium.png",
+      "decision": "hold",
+      "reason": "The October 1929 section is a plan. It cannot document the 1932 indoor football configuration."
+    },
+    {
+      "id": "fenway-park",
+      "previousUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Fenway_Park_--_Home_of_the_Boston_Red_Sox%2C_Boston%2C_Mass_%2878552%29.jpg",
+      "decision": "hold",
+      "reason": "The floodlight illustration conflicts with its catalog span. The item itself places lighting in 1947.",
+      "verifiedPreview": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Fenway_Park_--_Home_of_the_Boston_Red_Sox%2C_Boston%2C_Mass_%2878552%29.jpg/960px-Fenway_Park_--_Home_of_the_Boston_Red_Sox%2C_Boston%2C_Mass_%2878552%29.jpg"
+    },
+    {
+      "id": "fenway-park",
+      "previousUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Aerial_Photograph_of_Boston%2C_Massachusetts_-_NARA_-_7455642.jpg",
+      "decision": "hold",
+      "reason": "The 1936 aerial cuts off the park at the lower edge. A separate, more focused 1947 source is linked."
+    },
+    {
+      "id": "foxboro-stadium",
+      "previousUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Foxborostade.png",
+      "decision": "display",
+      "reason": "The stadium, vehicles, field wear and adjacent construction match MassGIS April 2001 orthophotography. The Commons upload date has no role in selection.",
+      "first": 2001,
+      "last": 2001,
+      "evidence": "https://www.mass.gov/info-details/massgis-data-2001-2003-aerial-imagery"
+    },
+    {
+      "id": "kezar-stadium",
+      "previousUrl": "https://www.opensfhistory.org/Download/wnp14.2833.jpg",
+      "decision": "link-only",
+      "reason": "The collector photograph identifies Joe Perry in the Packers game. The archive does not clear third-party copyright.",
+      "referenceId": "media-38e592f928eb",
+      "gameId": "1952-12-14-GB-SF",
+      "evidence": "https://opensfhistory.org/reproduction.php"
+    },
+    {
+      "id": "kezar-stadium",
+      "previousUrl": "https://www.opensfhistory.org/Download/wnp14.2558.jpg",
+      "decision": "link-only",
+      "reason": "The bench scene is specific to Green Bay’s 1960 visit. The archive does not clear third-party copyright.",
+      "referenceId": "media-cbb1db8e8ca3",
+      "gameId": "1960-12-10-GB-SF",
+      "evidence": "https://opensfhistory.org/reproduction.php"
+    },
+    {
+      "id": "pontiac-silverdome",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Pontiacdome.png/960px-Pontiacdome.png",
+      "decision": "hold",
+      "reason": "The same two groups of parked cars southwest of the stadium, the angled shadows northwest, cracks in the east entrance pavement and the smaller inflated structure match the county’s 2002 imagery. This postdates the final 2001 Lions season.",
+      "evidence": "https://www.arcgis.com/sharing/rest/content/items/b19cf4cdc20b43f9985e49ca93d923a6?f=pjson",
+      "comparisonUrl": "https://gisservices.oakgov.com/arcgis/rest/services/ImageServices/EnterpriseOrthoTC2002ImageService/ImageServer/exportImage?bbox=-83.2596%2C42.6437%2C-83.2504%2C42.6481&bboxSR=4326&imageSR=3857&size=992%2C653&format=jpg&f=image"
+    },
+    {
+      "id": "pontiac-silverdome",
+      "previousUrl": "https://wwwfiles.detroithistorical.org/sites/default/files/styles/gallery_full_1x/public/artifact-media/156/2012022646.jpg.webp?itok=qhl-_xAc",
+      "decision": "hold",
+      "reason": "The Motor News reproduction was in July 1980. No capture date or reuse license was found."
+    },
+    {
+      "id": "research-archboldstadium",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Syracuse-university_Archbold.jpg/330px-Syracuse-university_Archbold.jpg",
+      "decision": "hold",
+      "reason": "The postcard’s broad catalog span cannot establish the 1927 stadium configuration."
+    },
+    {
+      "id": "research-bakerbowl",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shibe_Park_and_Baker_Bowl_aerial%2C_September_1929.jpg/250px-Shibe_Park_and_Baker_Bowl_aerial%2C_September_1929.jpg",
+      "decision": "hold",
+      "reason": "The 1929 aerial predates the indexed Baker Bowl seasons and primarily depicts Shibe Park."
+    },
+    {
+      "id": "research-borchertfield",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/BorchertField_1911.jpg/330px-BorchertField_1911.jpg",
+      "decision": "hold",
+      "reason": "The Borchert Field postcard postmark still predates all relevant games."
+    },
+    {
+      "id": "research-crosleyfield",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Crosley_Field_from_behind_home_plate.jpg/330px-Crosley_Field_from_behind_home_plate.jpg",
+      "decision": "hold",
+      "reason": "The floodlights and the upper limit of 1951 give no support for the 1931–34 games."
+    },
+    {
+      "id": "research-neilpark",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Neil_Park_-_DPLA_-_691f36ed55297bc1729faca4a21b9659.jpg/330px-Neil_Park_-_DPLA_-_691f36ed55297bc1729faca4a21b9659.jpg",
+      "decision": "hold",
+      "reason": "The 1919 grandstand predates the 1921–23 games."
+    },
+    {
+      "id": "rubber-bowl",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Soap_box_derby_crowd_-_DPLA_-_4742da7931b3b393378d605d15b10ca3.jpg/330px-Soap_box_derby_crowd_-_DPLA_-_4742da7931b3b393378d605d15b10ca3.jpg",
+      "decision": "hold",
+      "reason": "Spectators fill most of the photograph. No new rights evidence establishes permission for reuse."
+    },
+    {
+      "id": "staley-field",
+      "previousUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/1915-Staley-Field-postcard.jpg/330px-1915-Staley-Field-postcard.jpg",
+      "decision": "hold",
+      "reason": "The c. 1915 Staley Field postcard predates the Decatur seasons."
+    },
+    {
+      "id": "state-fair-park",
+      "previousUrl": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_mobile/f_auto/packers/p7dxkdta9yctomhnadma.jpg",
+      "decision": "hold",
+      "reason": "The undated State Fair Park frame remains separate from the championship material."
+    },
+    {
+      "id": "state-fair-park",
+      "previousUrl": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_mobile/t_lazy/f_auto/packers/yur3oummof35svnfwxmh.jpg",
+      "decision": "link-only",
+      "reason": "The official article’s full landscape image resolves the placeholder. The newspaper page identifies the title game. Link the article and leave the image unembedded.",
+      "referenceId": "media-ce1afc540e85",
+      "gameId": "1939-12-10-NYG-GB"
+    },
+    {
+      "id": "tampa-stadium",
+      "previousUrl": "https://digitalcommons.usf.edu/gandy/1162/preview.jpg",
+      "decision": "display",
+      "reason": "Both the USF written license and its license metadata specify CC BY 3.0 despite the badge filename. The enclosed ends and catalog decade support a qualified 1976–79 window.",
+      "first": 1976,
+      "last": 1979,
+      "evidence": "https://www.choosewestshore.com/news/kick-off-football-season-with-a-history-of-raymond-james-stadium/"
+    },
+    {
+      "id": "tampa-stadium",
+      "previousUrl": "https://digitalcommons.usf.edu/gandy_street/5575/preview.jpg",
+      "decision": "hold",
+      "reason": "The parking lot view has no matching construction milestone to narrow the 1970s–80s range."
+    },
+    {
+      "id": "university-of-detroit-stadium",
+      "previousUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Aerial_view_of_the_University_of_Detroit_Stadium%2C_1929.png",
+      "decision": "hold",
+      "reason": "The 1929 publication remains between active seasons. A separate Thanksgiving 1934 panorama is linked."
+    },
+    {
+      "id": "wembley-stadium",
+      "previousUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Wembley_Stadium%2C_illuminated.jpg",
+      "decision": "hold",
+      "reason": "The credited link request remains unsatisfied by the card. The alternate October 2010 image is retained."
+    }
+  ]
+}
