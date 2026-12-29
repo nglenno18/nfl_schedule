@@ -1,7 +1,7 @@
 import {periodMedia} from "./period-media.js";
-import {absenceReason,sourceLinks,franchiseHighlights} from "./franchise-highlights.js";
+import {timelineEvents,absenceReason,sourceLinks,franchiseHighlights} from "./franchise-highlights.js";
 import {archivePicker} from "./archive-picker.js";
-import {stadiumTrack,supplement} from "./stadium-history.js";
+import {timelineIcon,stadiumTrack,supplement} from "./stadium-history.js";
 import {changes,sharedSeasons,teamMark,lineage,connectRounds} from "./era.js";
 import {canShowHistory} from "./history-access.js";
 import {journey} from "./season-context.js";
@@ -447,7 +447,8 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       evidence.append(context);
     }
     for(const t of teams)if(t.alternative)content.append(el("p","* Disputed name: "+t.name+" / "+t.alternative,"muted"));
-    const table=el("details","","past-box");
+    const table=el("details","","past-box archive-ranks");
+    table.open=true;
     table.append(el("summary",year===1920?"Documented records · unofficial":"Standings · W–L–T"));
     const stats=records(games);
     const rankingGroup=t=>year===1982?t.division.slice(0,3):t.division;
@@ -457,9 +458,55 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       if(div)table.append(el("h4",div));
       for(const t of sorted.filter(t=>rankingGroup(t)===div).sort((a,b)=>year===1920?0:(pct(b)??-1)-(pct(a)??-1))){
         const r=stats[t.id];
-        const row=el("div","","past-bar");
-        row.append(button(t.name,()=>{teamId=t.id;conferenceId=divisionId=opponentId=siteId="";render();}),
-          el("strong",r?[r.w,r.l,r.t].join("–")+(year>1920&&pct(t)!=null?" · "+pct(t).toFixed(3):""):"Unknown"));
+        const row=el("div","","rank-row");
+        const teamLink=button(t.name,()=>{teamId=t.id;conferenceId=divisionId=opponentId=siteId="";render();});
+        teamLink.prepend(teamMark(t.id,t.name,league,{year,periodOnly:true}));
+        row.append(teamLink,el("strong",r?[r.w,r.l,r.t].join("–")+(year>1920&&pct(t)!=null?" · "+pct(t).toFixed(3):""):"Unknown"));
+        if(canShowHistory()){
+          const panel=el("div","","rank-events");
+          panel.hidden=true;
+          panel.id="rank-events-"+t.id;
+          const toggle=button("⌄",()=>{
+            panel.hidden=!panel.hidden;
+            toggle.setAttribute("aria-expanded",String(!panel.hidden));
+            if(panel.hidden||panel.childElementCount)return;
+            const events=timelineEvents(t.id,historyLinks,franchiseEvidence,ownership)
+              .filter(e=>e.category||e.type==="relocation");
+            const periods=changes(identities.get(t.id)??[]);
+            for(const [i,p] of periods.entries()){
+              if(!i)continue;
+              const prev=periods[i-1];
+              if(prev.market===p.market&&prev.nickname===p.nickname)continue;
+              events.push({year:p.start,title:(p.dispute?"Disputed · ":"")+periodName(prev)+" → "+periodName(p)});
+            }
+            for(const [start,,venue] of historySites.teams[t.id]??[]){
+              events.push({year:Number(start),category:"stadium",title:"Home venue · "+venue});
+            }
+            for(const [label,items] of nearbyChanges(events,year)){
+              panel.append(el("b",label));
+              if(!items.length)panel.append(el("small","No documented change"));
+              for(const e of items){
+                const line=el("div","","rank-change");
+                const date=e.date??e.ownershipRecord?.date??String(e.year);
+                line.append(el("span",date+" · "+e.title));
+                if(e.category){
+                  line.dataset.kind=e.category;
+                  timelineIcon(line);
+                }
+                if(!e.category||e.category==="logo"){
+                  line.prepend(teamMark(t.id,e.identity??periodName(periodAt(t.id,e.year)),league,{year:e.year,periodOnly:true}));
+                }
+                panel.append(line);
+              }
+            }
+            if(!ownership)panel.append(el("small","Ownership archive unavailable"));
+          });
+          toggle.classList.add("rank-toggle");
+          toggle.setAttribute("aria-label","Franchise changes for "+t.name);
+          toggle.setAttribute("aria-controls",panel.id);
+          toggle.setAttribute("aria-expanded","false");
+          row.append(toggle,panel);
+        }
         table.append(row);
       }
     }
@@ -659,4 +706,14 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       if(card && all.some(g=>g.id===focusGame))revealGame(focusGame,true);
     }
   }
+}
+
+// Keep same-year events together when finer date precision is unavailable.
+export function nearbyChanges(events,year){
+  const years=events.map(e=>e.year).filter(Number.isInteger);
+  const before=Math.max(...years.filter(y=>y<year));
+  const after=Math.min(...years.filter(y=>y>year));
+  return [["Previous",before],[String(year),year],["Next",after]]
+    .map(([label,y])=>[label,events.filter(e=>e.year===y)])
+    .filter(([label,items])=>label!==String(year)||items.length);
 }
