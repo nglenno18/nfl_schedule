@@ -115,8 +115,8 @@ for (const [viewport, pin, size] of [
 }
 assert.equal(placeThoughtBubble({width:320,height:510},null,{width:300,height:250}),null);
 assert.equal(placeThoughtBubble({width:320,height:260},{x:160,y:125,width:12,height:12},{width:250,height:160}),null,"never cap or clip a bubble to fit an impossible placement");
-assert.equal(TOUR_STEPS.length, 11, "four personal planning stops become one final slide");
-assert.deepEqual(TOUR_STEPS.slice(-2).map(s=>s.preview),["stadium-list","game"],"Stadium List remains separate before the combined finish");
+assert.equal(TOUR_STEPS.length, 8, "paired views share their slide");
+assert.deepEqual(TOUR_STEPS.slice(-2).map(s=>s.preview),["stadium","game"]);
 const clearPin = {x:420,y:230,width:12,height:12};
 const priorPin={x:480,y:242,width:18,height:18};
 const clearBubble=placeThoughtBubble({width:1000,height:480},clearPin,{width:248,height:84},[priorPin]);
@@ -134,7 +134,7 @@ assert.deepEqual(TOUR_STEPS[0].text, [
 ], "keep the original pitch verbatim except the approved Miami substitution");
 assert.equal(TOUR_STEPS.filter(s => s.preview.startsWith("rotation")).length, 1);
 assert.equal(TOUR_STEPS.at(-1).title, "Make it yours");
-assert.deepEqual(TOUR_STEPS.slice(3,7).map(s=>s.preview),["picture","cheer","gameday-sort","teams"],"the Game Day timeline is its own current-season stop before the road-trip example");
+assert.deepEqual(TOUR_STEPS.slice(3,7).map(s=>s.preview),["picture","gameday-sort","teams","stadium"],"the Game Day timeline is its own current-season stop before the road-trip example");
 assert.match(TOUR_STEPS.find(s=>s.preview==="gameday-sort").text.join(" "), /turn.*Game Day.*kickoff time.*division.grouped/i);
 assert.match(HEADER_GUIDE.find(s=>s.id==="gameday").detail,/upcoming/i);
 assert.match(TOUR_STEPS.find(s => s.preview === "rotation").text.join(" "), /division matchups.*Swipe or click the arrows/i);
@@ -212,7 +212,7 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   const msg = frame.contentWindow.messages.findLast(m => m.data.type === "stadium-tour-step").data;
   assert.equal(msg.step, "welcome");
   assert.equal(msg.example, team);
-  assert.equal(dialog().querySelector(".intro-counter").textContent, "1 of 11");
+  assert.equal(dialog().querySelector(".intro-counter").textContent, "1 of 8");
   assert.equal(dialog().querySelector(".intro-stop-count").textContent, `Stadium ${i+1} of 3`);
   assert.equal(dialog().querySelector(".intro-stop-count").hidden, false);
   assert.ok(!script().textContent.includes("Welcome to Stadium Season!"), "heading does not repeat on a stadium stop");
@@ -306,7 +306,43 @@ assert.equal(frame.contentWindow.messages.at(-1).data.example, "CHI");
 for (let i=1; i<TOUR_STEPS.length; i++) {
   click(i === 1 ? "Start tour" : "Next");
   if (i === 1) { assert.equal(script().querySelector("h2").textContent, TOUR_STEPS[i].title); assert.ok(script().textContent.includes(TOUR_STEPS[i].text[0])); }
-  else if (i === TOUR_STEPS.length-1) {
+  else if (i === 3) {
+    const request = frame.contentWindow.messages.at(-1).data.request;
+    message(frame.contentWindow, {type:"stadium-tour-result", request, chart:true});
+    click("Next");
+    assert.equal(frame.contentWindow.messages.at(-1).data.type, "stadium-tour-chart");
+    assert.equal(dialog().querySelector(".intro-counter").textContent,"4 of 8");
+    message(frame.contentWindow, {type:"stadium-tour-chart-shown", request});
+    assert.match(script().textContent,/Who should you root for/);
+    click("Next");
+    assert.equal(dialog().querySelector(".intro-counter").textContent,"5 of 8");
+    click("Back");
+    const revisit = frame.contentWindow.messages.at(-1).data.request;
+    assert.match(script().textContent,/Your Playoff Picture/);
+    message(frame.contentWindow, {type:"stadium-tour-result", request:revisit, chart:true});
+    message(frame.contentWindow, {type:"stadium-tour-chart-shown", request:revisit});
+    assert.match(script().textContent,/Who should you root for/);
+    click("Next");
+    assert.equal(dialog().querySelector(".intro-counter").textContent,"5 of 8","manual scroll needs no extra Next");
+    click("Back");
+    const early = frame.contentWindow.messages.at(-1).data.request;
+    click("Next");
+    message(frame.contentWindow, {type:"stadium-tour-result", request:early, chart:true});
+    assert.equal(frame.contentWindow.messages.at(-1).data.type,"stadium-tour-chart","early Next scrolls once data arrives without recentering");
+    click("Back");
+    message(frame.contentWindow, {type:"stadium-tour-chart-shown", request:early});
+    assert.equal(dialog().querySelector(".intro-counter").textContent,"3 of 8");
+    click("Next");
+    message(frame.contentWindow, {type:"stadium-tour-result", request:frame.contentWindow.messages.at(-1).data.request, chart:false});
+    continue;
+  } else if (i === 5 || i === 6) {
+    const actions = script().querySelectorAll(".intro-plan-action");
+    assert.equal(actions.length,2);
+    actions[1].click();
+    assert.equal(frame.contentWindow.messages.at(-1).data.step,i === 5 ? "map" : "stadium-list");
+    assert.equal(dialog().querySelector(".intro-counter").textContent,`${i+1} of 8`);
+    actions[0].click();
+  } else if (i === TOUR_STEPS.length-1) {
     assert.equal(script().querySelector("h2").textContent,"Make it yours");
     const actions=script().querySelectorAll(".intro-plan-action");
     assert.equal(actions.length,4,"all four features accessible in one slide");
@@ -323,7 +359,7 @@ for (let i=1; i<TOUR_STEPS.length; i++) {
   assert.equal(frame.className.includes("intro-preview-locked"), i === 1);
   if (TOUR_STEPS[i].preview) assert.equal(frame.contentWindow.messages.at(-1).data.step, TOUR_STEPS[i].preview);
 }
-click("Back"); assert.equal(frame.contentWindow.messages.at(-1).data.step, "stadium-list");
+click("Back"); assert.equal(frame.contentWindow.messages.at(-1).data.step, "stadium");
 click("Next"); click("Start exploring");
 assert.equal(dialog(), null);
 assert.equal(frame.isConnected, false);
@@ -360,7 +396,7 @@ assert.match(price.textContent, /Nov 26, 2026/);
 console.log("Tour transcript, sharing, navigation, isolation, and stadium ticket prices passed.");
 // Check that the real preview module and its imports resolve.
 const { TOUR_COMMANDS, selectTourTeam, upcomingDenverGames, gamePlanTourText, welcomeExampleView, chooseTourPlayoffTeam, welcomeMatchupSummary, gameDayTourView } = await import("../js/tour-preview.js");
-assert.deepEqual([...TOUR_COMMANDS], [...TOUR_STEPS.map(s => s.preview).filter(Boolean),"plan","share","visits"]);
+assert.deepEqual([...TOUR_COMMANDS], TOUR_STEPS.flatMap(s => s.actions?.map(a => a.command) ?? [s.preview]));
 // The decorative pass must use the new map's actual pin positions instead
 // of previous viewport coordinates; a missing pin must never create a fake one.
 const { presentWelcomeFootball } = await import("../js/tour-preview.js");

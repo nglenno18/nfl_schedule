@@ -2,8 +2,10 @@
 
 ## Guided tour — eight slides
 
-- [ ] Keep Playoff Picture and Cheer Chart together on slide 4. Start at the picture. Allow manual scrolling within the preview or Next to scroll to the same team's chart without advancing progress. Once reached by either route, Next opens Game Day (5). Preserve the no-chart fallback and reset on return.
-- [ ] Combine original 7–8 (trip planning and destination) into slide 6 and 9–10 (stadium details and Stadium List changes) into slide 7. Preserve both views per pair and Make it yours as 8. Verify progress, Back/Next and preview isolation on mobile and desktop. Build pending approval.
+- [x] Keep Playoff Picture and Cheer Chart together on slide 4. Start at the picture. Allow manual scrolling within the preview or Next to scroll to the same team's chart without advancing progress. Once reached by either route, Next opens Game Day (5). Preserve the no-chart fallback and reset on return.
+- [x] Combine original 7–8 (trip planning and destination) into slide 6 and 9–10 (stadium details and Stadium List changes) into slide 7. Preserve both views per pair and Make it yours as 8. Verify progress, Back/Next and preview isolation on mobile and desktop.
+
+Verified on `feature/tour-eight-9276636` from `9276636` in an isolated partial checkout. The Node introduction suite passed, including navigation, fallback, rapid Next, Back and storage isolation. Chromium walkthroughs passed at 360×720, 390×844, 1280×800 and 1440×900, including wheel scrolling, fast scrolling, Next and paired views. Pending integration and deployment.
 
 ## Desktop experience — analysis and design review
 

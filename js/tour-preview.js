@@ -10,7 +10,7 @@ import { sessionStorage, tourPreview } from "./storage.js";
 import { HEADER_GUIDE } from "./intro.js";
 
 export const TOUR_BASE_TEAM = "GB";
-export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "picture", "cheer", "gameday-sort", "teams", "map", "stadium", "stadium-list", "game", "plan", "share", "visits"]);
+export const TOUR_COMMANDS = new Set(["welcome", "signin", "rotation", "picture", "gameday-sort", "teams", "map", "stadium", "stadium-list", "game", "plan", "share", "visits"]);
 const $ = selector => document.querySelector(selector);
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 export function upcomingDenverGames(league, all) {
@@ -204,13 +204,16 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
   }
   const mutations = new MutationObserver(scheduleRect);
   mutations.observe(document.body, { subtree: true, childList: true, attributes: true });
-  document.addEventListener("scroll", scheduleRect, { capture: true, passive: true });
+  document.addEventListener("scroll", e => {
+    if (tracking?.chart && e.target.scrollTop > 0 && e.target.contains?.(tracking.chart())) showChart(e.target);
+    scheduleRect();
+  }, { capture: true, passive: true });
   window.addEventListener("resize", scheduleRect);
   const resize = new ResizeObserver(scheduleRect);
   resize.observe(document.documentElement);
 
   let playoffDemo;
-  async function openPlayoffs(step, token) {
+  async function openPlayoffs(token) {
     // Reuse the selection on both slides and on back navigation. The
     // production league odds and Playoff Picture share the season cache.
     playoffDemo ??= (async () => {
@@ -223,28 +226,50 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
     })().catch(error => { playoffDemo = null; throw error; });
     const {entries, latest, odds, contender} = await playoffDemo;
     if (token !== active) return {};
-    if (!latest) return { message: "Playoff standings aren't available for this season yet." };
+    if (!latest) return { text: "Playoff standings and the Cheer Chart are not available for this season yet." };
     const team = contender ?? TOUR_BASE_TEAM;
     const dialog = await openLeaguePlayoffs(league, entries, latest.season, new Set([team]),
       { initialTeam: odds ? team : null });
     if (token !== active) return {};
     if (!odds) {
       return target(() => dialog.open ? dialog.querySelector(".pl-grid") : $("#playoffs-open"), {
-        text: step === "picture" ? "Swipe between seasons to explore past playoff brackets and final seeds. During the active playoff race, select a team to see its Playoff Picture." : "The Cheer Chart shows which other matchups will impact your team's playoff chances during the active playoff race. There is no active regular-season playoff race to demonstrate right now.",
+        text: "Swipe between seasons to explore past playoff brackets and final seeds. The Playoff Picture and Cheer Chart are available during an active playoff race.",
         message: "Showing real standings from the most recent available season."
       });
     }
     const name = league.teamById.get(team)?.name ?? team;
     const message = contender ? `Showing the ${name} — still in the playoff hunt in the current model. Tour changes are not saved.`
       : `No unsettled playoff probability in the current model. Showing the ${name}' actual playoff picture.`;
-    if (step === "picture") return target(() => dialog.open ? [dialog.querySelector(".sec-playoffs summary"), dialog.querySelector(".pp-top")] : $("#playoffs-open"), {
-      message, scrollTo: () => dialog.querySelector(".sec-playoffs summary")
-    });
-    for (let i = 0; i < 80 && token === active && dialog.open; i++) {
-      if (dialog.querySelector(".pp-root")) return target(() => dialog.open ? dialog.querySelector(".pp-root") : null, { message, scrollTo: () => dialog.querySelector(".pp-root h3") });
+    // Keep the same dialog and team, including any what-if picks.
+    const chart = () => dialog.open ? dialog.querySelector(".pp-root") : null;
+    for (let i = 0; i < 80 && token === active && dialog.open && !chart(); i++) {
+      if (!dialog.querySelector(".sec-playoffs")) break;
       await pause(150);
     }
-    return { message: "Cheer Chart is available during an active playoff race. If it isn't showing yet, explore the standings and try a team." };
+    return target(() => dialog.open ? [dialog.querySelector(".sec-playoffs summary"), dialog.querySelector(".pp-top")] : $("#playoffs-open"), {
+      message, scrollTo: () => dialog.querySelector(".sec-playoffs summary"),
+      chart: chart() ? chart : null,
+      text: chart() ? undefined : "Explore the standings. The Cheer Chart is unavailable for this team right now."
+    });
+  }
+
+  function showChart(scrollPane = null) {
+    const current = tracking;
+    const card = current?.chart?.();
+    if (!card?.getClientRects().length) {
+      if (!scrollPane) reply("stadium-tour-chart-shown", {request: current.request, unavailable:true});
+      return;
+    }
+    const heading = card.querySelector("h3");
+    // A fast swipe can carry the heading past the top in a single frame.
+    if (scrollPane && heading.getBoundingClientRect().top >= scrollPane.getBoundingClientRect().bottom) return;
+    current.resolve = current.chart;
+    current.scrollTo = () => current.resolve()?.querySelector("h3");
+    current.scrollBlock = "start";
+    current.chart = null;
+    if (!scrollPane) heading.scrollIntoView({block:"start", behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+    reply("stadium-tour-chart-shown", {request:current.request});
+    scheduleRect();
   }
 
   async function navigate(step, token, example) {
@@ -287,7 +312,7 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       await openRotation(league, currentYear, league.teamById.get(TOUR_BASE_TEAM)?.division);
       return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
     }
-    if (["picture", "cheer"].includes(step)) return openPlayoffs(step, token);
+    if (step === "picture") return openPlayoffs(token);
     if (step === "gameday-sort") {
       // Start with the actual division-grouped grid and let the user operate
       // the real timeline switch. Both the filter and sort state are isolated.
@@ -369,6 +394,10 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
 
   window.addEventListener("message", e => {
     if (e.source !== window.parent || e.origin !== location.origin) return;
+    if (e.data?.type === "stadium-tour-chart") {
+      if (tracking?.chart && tracking.request === e.data.request && tracking.token === active) showChart();
+      return;
+    }
     if (e.data?.type === "stadium-tour-recenter") {
       if (tracking && tracking.request === e.data.request && tracking.token === active) {
         const current = tracking;
@@ -400,13 +429,13 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
             window.matchMedia("(prefers-reduced-motion: reduce)").matches);
           lastWelcomeKey = ball ? result.welcomeKey : null;
         }
-        tracking = { request, token, resolve: result?.resolve, scrollTo: result?.scrollTo, scrollBlock: result?.scrollBlock, anchor: result?.anchor, highlights: result?.highlights, protectedPins: result?.protectedPins };
+        tracking = { request, token, chart: result?.chart, resolve: result?.resolve, scrollTo: result?.scrollTo, scrollBlock: result?.scrollBlock, anchor: result?.anchor, highlights: result?.highlights, protectedPins: result?.protectedPins };
         const rect = visibleRect(result?.resolve?.());
         const anchorRect = visibleRect(result?.anchor?.());
         const highlights = result?.highlights?.().map(({id,node}) => ({id, rect:visibleRect(node)}));
         const protectedRects = result?.protectedPins?.().map(visibleRect).filter(Boolean) ?? [];
         lastRect = JSON.stringify([rect, anchorRect, highlights, protectedRects]);
-        reply("stadium-tour-result", { request, rect, anchorRect, highlights, protectedRects, message: result?.message, text: result?.text, matchup: result?.matchup });
+        reply("stadium-tour-result", { request, chart: Boolean(result?.chart), rect, anchorRect, highlights, protectedRects, message: result?.message, text: result?.text, matchup: result?.matchup });
         scheduleRect();
       } catch {
         if (token === active) reply("stadium-tour-result", { request, rect: null, message: "This view couldn't open automatically. You can still explore the actual app." });

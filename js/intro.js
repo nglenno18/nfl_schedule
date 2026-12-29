@@ -35,6 +35,14 @@ const WELCOME_PANELS = [
   { team: "CHI", start: 4, end: 5 }
 ];
 
+// Four optional focus controls on one slide, not additional tour stops.
+const PLAN_GUIDE = [
+  {command:"game", label:"Add a matchup"},
+  {command:"plan", label:"Possible destinations", detail:"Some future opponents depend on where teams finish. Highlight a conditional matchup to see the four possible stadiums on the map."},
+  {command:"share", label:"Share Game Plan", detail:"Send your Game Plan to friends. They can explore your games and choose which to save to their own Game Plan."},
+  {command:"visits", label:"My Visits", detail:"Keep track of the stadiums you've visited. It's never too early to start your own Game Plan!"}
+];
+
 // Approved narration; review-only wording changes live in the design document.
 export const TOUR_STEPS = [
   {
@@ -67,14 +75,7 @@ export const TOUR_STEPS = [
     "preview": "picture",
     "title": "Your Playoff Picture",
     "text": [
-      "Select any team in Playoff Standings to see what it needs to make the playoffs, win its division or earn the number one seed. Return to All teams and swipe between seasons to see past playoff brackets."
-    ]
-  },
-  {
-    "preview": "cheer",
-    "title": "Who should you root for?",
-    "text": [
-      "The Cheer Chart shows which other matchups will impact your team's playoff chances. Pick a winner and see what changes!"
+      "Select any team in Playoff Standings to see what it needs to make the playoffs, win its division or earn the number one seed. Scroll down or tap Next to see how other games affect your team in the Cheer Chart."
     ]
   },
   {
@@ -86,34 +87,29 @@ export const TOUR_STEPS = [
   },
   {
     "preview": "teams",
+    actions: [
+      {command:"teams", label:"Choose a team"},
+      {command:"map", label:"Find Denver", detail:"Tap Denver on the map to find future games at Mile High. Switch to Games vs this team to include home games against the Broncos, too."}
+    ],
     "title": "Let's plan a trip",
     "text": [
       "Back on the home page, let's select the Bears and find out when they're next traveling to Denver."
     ]
   },
   {
-    "preview": "map",
-    "title": "Pick a destination",
-    "text": [
-      "Tap Denver on the map to find future games at Mile High. Switch to Games vs this team to include home games against the Broncos, too."
-    ]
-  },
-  {
     "preview": "stadium",
+    actions: [
+      {command:"stadium", label:"Stadium details"},
+      {command:"stadium-list", label:"Stadium changes", detail:"Explore the stadiums and filter for upcoming renovations and replacements. Don't miss your chance to visit a stadium before it changes."}
+    ],
     "title": "Get to know the stadium",
     "text": [
       "Explore the stadium's capacity, ratings, field material, roof, average ticket price estimates and planned renovations or replacements."
     ]
   },
   {
-    "preview": "stadium-list",
-    "title": "See what's changing",
-    "text": [
-      "Explore the stadiums and filter for upcoming renovations and replacements. Don't miss your chance to visit a stadium before it changes."
-    ]
-  },
-  {
     "preview": "game",
+    actions: PLAN_GUIDE,
     "title": "Make it yours",
     "text": [
       "The Bears are projected to travel to Denver in 2027 and 2035. Tap a matchup in the timeline to see why they play and how the NFL's scheduling rotation works. With a new Denver stadium planned for 2031, let's catch a game at the current Mile High. Favorite the Bears and add the 2027 game to your Game Plan."
@@ -121,13 +117,6 @@ export const TOUR_STEPS = [
   }
 ];
 
-// Four optional focus controls on one slide, not additional tour stops.
-const PLAN_GUIDE = [
-  {command:"game", label:"Add a matchup"},
-  {command:"plan", label:"Possible destinations", detail:"Some future opponents depend on where teams finish. Highlight a conditional matchup to see the four possible stadiums on the map."},
-  {command:"share", label:"Share Game Plan", detail:"Send your Game Plan to friends. They can explore your games and choose which to save to their own Game Plan."},
-  {command:"visits", label:"My Visits", detail:"Keep track of the stadiums you've visited. It's never too early to start your own Game Plan!"}
-];
 function setThoughtText(node, text) {
   node.replaceChildren(...text.split(/(“[^”]*”)/g).filter(Boolean).map(part =>
     part.startsWith("“") && part.endsWith("”") ? el("em","intro-quote",part) : part));
@@ -244,7 +233,8 @@ export function openIntroduction(trigger) {
   dlg.setAttribute("aria-label", "Take the Tour");
   let step = 0, request = 0, ready = false, started = false, targetRect = null, docked = false;
   let welcomePanel = 0, anchorRect = null, guideHighlights = [], protectedRects = [];
-  let activePlanAction = 0;
+  let activeAction = 0;
+  let chartState = "none";
   const count = el("span", "intro-counter");
   const title = el("strong", "intro-title", "Take the Tour");
   const progress = el("progress", "intro-progress");
@@ -287,8 +277,12 @@ export function openIntroduction(trigger) {
   }, "intro-secondary");
   const next = button("Next", () => {
     if (step === 0 && welcomePanel < WELCOME_PANELS.length - 1) show(0, welcomePanel + 1);
-    else if (step === TOUR_STEPS.length - 1) dlg.close();
-    else show(step + 1);
+    else if (chartState === "loading") chartState = "queued";
+    else if (chartState === "available") requestChart();
+    else if (chartState !== "queued" && chartState !== "scrolling") {
+      if (step === TOUR_STEPS.length - 1) dlg.close();
+      else show(step + 1);
+    }
   }, "intro-primary");
 
   const copiedStatus = el("p", "intro-copy-status");
@@ -452,8 +446,12 @@ export function openIntroduction(trigger) {
       if (dlg.open && token === request) slot.textContent = "Stadium facts could not load.";
     }
   }
+  function requestChart() {
+    chartState = "scrolling";
+    frame.contentWindow.postMessage({type:"stadium-tour-chart", request}, location.origin);
+  }
   function sendStep() {
-    const command = TOUR_STEPS[step].preview === "game" ? PLAN_GUIDE[activePlanAction].command : TOUR_STEPS[step].preview;
+    const command = TOUR_STEPS[step].actions?.[activeAction].command ?? TOUR_STEPS[step].preview;
     if (!command || !ready) return;
     frameStatus.textContent = "Opening the actual app…";
     const example = command === "welcome" ? WELCOME_PANELS[welcomePanel].team : undefined;
@@ -463,7 +461,22 @@ export function openIntroduction(trigger) {
     if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
     if (e.data?.type === "stadium-tour-ready") { ready = true; sendStep(); }
     if (e.data?.request !== request) return;
+    if (e.data.type === "stadium-tour-chart-shown" && chartState !== "none") {
+      chartState = "none";
+      if (e.data.unavailable) { show(step + 1); return; }
+      script.replaceChildren(el("h2", null, "Who should you root for?"),
+        el("p", null, "The Cheer Chart shows which other matchups will impact your team's playoff chances. Pick a winner and see what changes!"));
+      script.scrollTop = 0;
+      layout();
+      return;
+    }
     if (e.data.type === "stadium-tour-result") {
+      if (TOUR_STEPS[step].preview === "picture") {
+        const queued = chartState === "queued";
+        chartState = e.data.chart ? "available" : "none";
+        if (queued && !e.data.chart) { show(step + 1); return; }
+        if (queued) requestChart();
+      }
       frameStatus.textContent = e.data.message || "Tour changes are not saved.";
       if (step === 0 && welcomePanel > 0) {
         const result = script.querySelector(".intro-matchup");
@@ -471,7 +484,7 @@ export function openIntroduction(trigger) {
           ? e.data.matchup : "Upcoming matchups could not load.";
       }
       if (step !== 0 && TOUR_STEPS[step].preview !== "signin" && typeof e.data.text === "string" && e.data.text.length < 1000) {
-        if (TOUR_STEPS[step].preview === "game") {
+        if (TOUR_STEPS[step].actions) {
           const detail = script.querySelector(".intro-plan-detail");
           if (detail) detail.textContent = e.data.text;
         } else script.replaceChildren(el("h2", null, TOUR_STEPS[step].title), el("p", null, e.data.text));
@@ -484,16 +497,16 @@ export function openIntroduction(trigger) {
       protectedRects = Array.isArray(e.data.protectedRects) ? e.data.protectedRects : [];
       // The initial loading dock may become a floating callout once the
       // frame supplies a real target. Later scroll events keep docking stable.
-      if (e.data.type === "stadium-tour-result" && !(step === 0 && welcomePanel > 0)) docked = false;
+      if (e.data.type === "stadium-tour-result" && !(step === 0 && welcomePanel > 0) && TOUR_STEPS[step].preview !== "picture") docked = false;
       layout();
-      if (e.data.type === "stadium-tour-result") recenter();
+      if (e.data.type === "stadium-tour-result" && chartState !== "scrolling") recenter();
     }
   }
   window.addEventListener("message", receive);
 
-  function choosePlanAction(index) {
-    activePlanAction = index;
-    const guide = PLAN_GUIDE[index];
+  function chooseAction(index) {
+    activeAction = index;
+    const guide = TOUR_STEPS[step].actions[index];
     for (const [i,b] of [...script.querySelectorAll(".intro-plan-action")].entries()) b.setAttribute("aria-pressed",String(i===index));
     const detail = script.querySelector(".intro-plan-detail");
     if (detail) detail.textContent = guide.detail ?? TOUR_STEPS[step].text[0];
@@ -528,7 +541,8 @@ export function openIntroduction(trigger) {
     thoughtBubble.hidden = !stadiumStop;
     thoughtBubble.textContent = "";
     thoughtBubble.style.maxWidth = "";
-    activePlanAction = 0;
+    activeAction = 0;
+    chartState = item.preview === "picture" ? "loading" : "none";
     popup.classList.toggle("intro-header-guide", item.preview === "signin");
     if (step === 0) {
       const { team, start, end } = WELCOME_PANELS[welcomePanel];
@@ -554,9 +568,9 @@ export function openIntroduction(trigger) {
           el("div", null, el("strong", null, entry.label), el("span", "intro-guide-detail", entry.detail ?? item.text[0])));
       });
       script.replaceChildren(el("h2", null, item.title), el("ol", "intro-guide-list", ...items));
-    } else if (item.preview === "game") {
-      const actions = PLAN_GUIDE.map((entry,i)=>{
-        const b = button(entry.label,()=>choosePlanAction(i),"intro-plan-action");
+    } else if (item.actions) {
+      const actions = item.actions.map((entry,i)=>{
+        const b = button(entry.label,()=>chooseAction(i),"intro-plan-action");
         b.setAttribute("aria-pressed",String(i===0));
         return b;
       });
