@@ -41,6 +41,14 @@ assert.match(src(...bills,1974),/Buffalo_Bills_logo_1974-present/);
 const bulldogs=["canton","Canton Bulldogs"];
 assert.match(src(...bulldogs,1922),/Bulldogs.png/);
 for(const year of [1920,1921,1923,1924,1925,1926])assert.equal(src(...bulldogs,year),undefined);
+const dayton=["dayton","Dayton Triangles"];
+const program=mark(...dayton,1922);
+assert.match(program.children[0].src,/Dayton_Triangles_%28AFPA%29_logo\.png$/);
+program.children[0].onload();
+assert.equal(program.title,"Dayton Triangles · Program graphic · 1922 · Wikimedia Commons");
+for(const year of [undefined,1920,1921,1923,1924,1925,1926,1927,1928,1929,1930]){
+  for(const periodOnly of [true,false])assert.equal(src(...dayton,year,periodOnly),undefined);
+}
 const failed=mark(...gb,1962);
 failed.children[0].onerror();
 assert.equal(failed.children[0].removed,true);
@@ -60,7 +68,7 @@ for(const {id,subject,start,end,kind,directUrl,sourcePage,dating,credit,rightsId
   for(const y of [start-1,end,undefined])assert.notEqual(src(id,subject,y),directUrl);
   assert.equal(src("wrong",subject,start),undefined);
   assert.equal(src(id,"Other club",start),undefined);
-  if(kind!=="Championship graphic"){
+  if(!["Championship graphic","Program graphic"].includes(kind)){
     const event=markEvents(id).find(e=>e.year<=start&&end<=e.end&&e.names.includes(subject));
     assert.equal(event?.kind,kind);
     assert.equal(decodeURIComponent(event.urls[0]),decodeURIComponent(sourcePage));

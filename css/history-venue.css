@@ -146,8 +146,6 @@
   color:var(--ink); background:var(--land); font:700 10px/1.2 system-ui,sans-serif;
   padding:3px 5px; border-radius:3px; overflow-wrap:anywhere; pointer-events:none; }
 .atlas-context[hidden] { display:none; }
-.modern-construction-thumb { grid-row:1/5; display:grid; gap:2px; font-size:.62rem; line-height:1; }
-.sf-toggle[open] .modern-construction-thumb { display:none; }
 .atlas-context { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .modern-game-media:empty { display:none; }
 .tile:not(.sheet) { max-height:calc(100dvh - 24px); overflow-y:auto; }

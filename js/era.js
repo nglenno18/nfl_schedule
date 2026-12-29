@@ -23,7 +23,6 @@ export function sharedSeasons(periods,a,b) {
 // Undated legacy references use team affiliation years only.
 const marks=[
   ...datedMarks,
-  ["dayton","Dayton Triangles",1920,1930,null,"6/65/Dayton_Triangles_(AFPA)_logo.png"],
   ["frankford","Frankford Yellow Jackets",1924,1932,null,"6/66/FrankfordYellowjackets27a.gif"],
   ["DET","Portsmouth Spartans",1930,1934,null,"2/29/Portsmouth-Spartans-Logo-1929-1933.png"],
   ["rock","Rock Island Independents",1920,1926,null,"f/f0/RockIslandIndependants18.png"]
@@ -33,7 +32,8 @@ const marks=[
 export function markEvents(id){
   const events=[];
   for(const [club,identity,year,end,kind,file] of marks){
-    if(club!==id||!kind||kind==="Championship graphic")continue;
+    // A printed illustration documents its use without establishing a logo change.
+    if(club!==id||!kind||kind==="Championship graphic"||kind==="Program graphic")continue;
     const previous=events.at(-1);
     if(previous?.file===file&&previous.end===year){
       previous.end=end;
