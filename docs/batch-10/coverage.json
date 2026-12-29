@@ -1,0 +1,2399 @@
+{
+  "base": "df42b3c0f1a90c535632ba6315f01e15add4c228",
+  "reproducedAt": "c23086dae9a98afaba8f6a59348265efd90ed2ec",
+  "games": 16492,
+  "venues": 167,
+  "before": {
+    "missing": 14824,
+    "otherYearsWithGeneralView": 13685,
+    "namedNoGeneralView": 1114,
+    "unknownVenue": 25,
+    "illustrated": 1668,
+    "venuesWithGeneralView": 88,
+    "missingVenueSeasons": 2047
+  },
+  "standardOnly": {
+    "missing": 14492,
+    "otherYearsWithGeneralView": 13491,
+    "namedNoGeneralView": 976,
+    "unknownVenue": 25,
+    "newPhotos": 41,
+    "newGames": 332,
+    "illustrated": 2000,
+    "photoEligible": 1973,
+    "eventPhotos": 69,
+    "venuesWithGeneralView": 89,
+    "missingVenueSeasons": 2012
+  },
+  "withExternal": {
+    "newPhotos": 1,
+    "additionalGames": 18,
+    "illustrated": 2018,
+    "missing": 14474,
+    "otherYearsWithGeneralView": 13473,
+    "namedNoGeneralView": 976,
+    "unknownVenue": 25,
+    "missingVenueSeasons": 2011
+  },
+  "marks": {
+    "distinctBefore": 52,
+    "distinctProposed": 53,
+    "teamSeasonsProposed": 932,
+    "addedAppearances": 8,
+    "appearancesProposed": 14016
+  },
+  "linkAudit": [
+    {
+      "id": "media-9ef3f8c0608d",
+      "qualifiedIds": [
+        "1950-09-17-bulldogs-SF",
+        "1950-09-24-CHI-SF",
+        "1950-10-01-LAR-SF",
+        "1950-10-22-DET-SF",
+        "1950-10-29-colts50-SF",
+        "1950-12-10-GB-SF"
+      ],
+      "supportedBySelector": true
+    },
+    {
+      "id": "media-b96ff39b20a7",
+      "qualifiedIds": [
+        "1957-12-08-IND-SF"
+      ],
+      "supportedBySelector": true
+    },
+    {
+      "id": "media-bf5a197a3964",
+      "qualifiedIds": [
+        "1960-12-26-GB-PHI"
+      ],
+      "supportedBySelector": true
+    },
+    {
+      "id": "media-3122adffb583",
+      "qualifiedIds": [
+        "1994-09-04-ATL-DET",
+        "1994-09-25-NE-DET",
+        "1994-10-09-SF-DET",
+        "1994-10-23-CHI-DET",
+        "1994-11-13-TB-DET",
+        "1994-11-24-BUF-DET",
+        "1994-12-04-GB-DET",
+        "1994-12-17-MIN-DET"
+      ],
+      "supportedBySelector": false
+    },
+    {
+      "id": "media-503680b56e71",
+      "qualifiedIds": [
+        "1933-10-08-NYG-WAS",
+        "1933-10-15-DET-WAS",
+        "1933-10-22-ARI-WAS",
+        "1933-10-29-PIT-WAS",
+        "1933-11-05-CHI-WAS",
+        "1933-11-19-GB-WAS"
+      ],
+      "supportedBySelector": false
+    },
+    {
+      "id": "media-2b63426092fd",
+      "qualifiedIds": [
+        "1925-10-11-NYG-providence"
+      ],
+      "supportedBySelector": false
+    },
+    {
+      "id": "media-24fa04c1e1cf",
+      "qualifiedIds": [
+        "1925-11-01-cle23-NYG"
+      ],
+      "supportedBySelector": false
+    },
+    {
+      "id": "media-f41e97dd927f",
+      "qualifiedIds": [
+        "1925-11-15-providence-NYG"
+      ],
+      "supportedBySelector": false
+    },
+    {
+      "id": "media-e4c982c00abd",
+      "qualifiedIds": [
+        "1925-12-06-CHI-NYG"
+      ],
+      "supportedBySelector": false
+    },
+    {
+      "id": "media-23877296e169",
+      "qualifiedIds": [
+        "1953-09-27-NYG-LAR"
+      ],
+      "supportedBySelector": true
+    }
+  ],
+  "byVenue": [
+    {
+      "id": "giants-stadium",
+      "games": 492,
+      "missing": 443,
+      "staged": 66,
+      "conditional": 18,
+      "names": [
+        "Giants Stadium"
+      ],
+      "remaining": 359
+    },
+    {
+      "id": "orchard-park-1973",
+      "games": 400,
+      "missing": 392,
+      "staged": 33,
+      "conditional": 0,
+      "names": [
+        "New Era Field",
+        "Ralph Wilson Stadium",
+        "Rich Stadium"
+      ],
+      "remaining": 359
+    },
+    {
+      "id": "geha-field-at-arrowhead-stadium",
+      "games": 416,
+      "missing": 390,
+      "staged": 39,
+      "conditional": 0,
+      "names": [
+        "Arrowhead Stadium",
+        "GEHA Field at Arrowhead Stadium"
+      ],
+      "remaining": 351
+    },
+    {
+      "id": "soldier-field",
+      "games": 426,
+      "missing": 386,
+      "staged": 117,
+      "conditional": 0,
+      "names": [
+        "Soldier Field"
+      ],
+      "remaining": 269
+    },
+    {
+      "id": "lambeau-field",
+      "games": 412,
+      "missing": 383,
+      "staged": 71,
+      "conditional": 0,
+      "names": [
+        "City Stadium",
+        "Lambeau Field"
+      ],
+      "remaining": 312
+    },
+    {
+      "id": "caesars-superdome",
+      "games": 388,
+      "missing": 365,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Louisiana Superdome",
+        "Mercedes-Benz Superdome"
+      ],
+      "remaining": 365
+    },
+    {
+      "id": "qualcomm-stadium",
+      "games": 376,
+      "missing": 359,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Jack Murphy Stadium",
+        "Qualcomm Stadium",
+        "San Diego Stadium",
+        "San Diego–Jack Murphy Stadium"
+      ],
+      "remaining": 359
+    },
+    {
+      "id": "los-angeles-memorial-coliseum",
+      "games": 374,
+      "missing": 347,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Los Angeles Memorial Coliseum"
+      ],
+      "remaining": 347
+    },
+    {
+      "id": "candlestick-park",
+      "games": 358,
+      "missing": 331,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "3Com Park",
+        "Candlestick Park",
+        "Monster Park"
+      ],
+      "remaining": 331
+    },
+    {
+      "id": "cleveland-stadium",
+      "games": 356,
+      "missing": 329,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Cleveland Municipal Stadium",
+        "Cleveland Stadium"
+      ],
+      "remaining": 329
+    },
+    {
+      "id": "hard-rock-stadium",
+      "games": 299,
+      "missing": 292,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Dolphin Stadium",
+        "Hard Rock Stadium",
+        "Joe Robbie Stadium",
+        "Pro Player Stadium",
+        "Sun Life Stadium"
+      ],
+      "remaining": 292
+    },
+    {
+      "id": "texas-stadium",
+      "games": 313,
+      "missing": 279,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Texas Stadium"
+      ],
+      "remaining": 279
+    },
+    {
+      "id": "rfk-stadium",
+      "games": 278,
+      "missing": 270,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "District of Columbia Stadium",
+        "Robert F. Kennedy Memorial Stadium"
+      ],
+      "remaining": 270
+    },
+    {
+      "id": "oakland-alameda-county-coliseum",
+      "games": 295,
+      "missing": 269,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "McAfee Coliseum",
+        "Network Associates Coliseum",
+        "O.co Coliseum",
+        "Oakland-Alameda County Coliseum",
+        "Ring Central Coliseum"
+      ],
+      "remaining": 269
+    },
+    {
+      "id": "hubert-h.-humphrey-metrodome",
+      "games": 261,
+      "missing": 253,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Hubert H. Humphrey Metrodome",
+        "Mall of America Field",
+        "Metrodome"
+      ],
+      "remaining": 253
+    },
+    {
+      "id": "three-rivers-stadium",
+      "games": 254,
+      "missing": 237,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Three Rivers Stadium"
+      ],
+      "remaining": 237
+    },
+    {
+      "id": "mile-high-stadium",
+      "games": 250,
+      "missing": 233,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Mile High Stadium"
+      ],
+      "remaining": 233
+    },
+    {
+      "id": "foxboro-stadium",
+      "games": 242,
+      "missing": 232,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Foxboro Stadium",
+        "Schaefer Stadium",
+        "Sullivan Stadium"
+      ],
+      "remaining": 232
+    },
+    {
+      "id": "veterans-stadium",
+      "games": 257,
+      "missing": 231,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Veterans Stadium"
+      ],
+      "remaining": 231
+    },
+    {
+      "id": "memorial-stadium",
+      "games": 240,
+      "missing": 228,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Memorial Stadium"
+      ],
+      "remaining": 228
+    },
+    {
+      "id": "cinergy-field",
+      "games": 234,
+      "missing": 219,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Cinergy Field",
+        "Riverfront Stadium"
+      ],
+      "remaining": 219
+    },
+    {
+      "id": "bank-of-america-stadium",
+      "games": 224,
+      "missing": 216,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Bank of America Stadium",
+        "Ericsson Stadium"
+      ],
+      "remaining": 216
+    },
+    {
+      "id": "everbank-stadium",
+      "games": 223,
+      "missing": 215,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Alltel Stadium",
+        "EverBank Field",
+        "Jacksonville Municipal Stadium",
+        "TIAA Bank Stadium"
+      ],
+      "remaining": 215
+    },
+    {
+      "id": "pontiac-silverdome",
+      "games": 212,
+      "missing": 212,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Pontiac Silverdome",
+        "Pontiac Stadium"
+      ],
+      "remaining": 212
+    },
+    {
+      "id": "northwest-stadium",
+      "games": 213,
+      "missing": 205,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "FedExField",
+        "Jack Kent Cooke Stadium"
+      ],
+      "remaining": 205
+    },
+    {
+      "id": "briggs-stadium",
+      "games": 254,
+      "missing": 201,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Briggs Stadium",
+        "Navin Field",
+        "Tiger Stadium"
+      ],
+      "remaining": 201
+    },
+    {
+      "id": "m&t-bank-stadium",
+      "games": 208,
+      "missing": 199,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "M&T Bank Stadium",
+        "PSINet Stadium",
+        "Ravens Stadium",
+        "Ravens Stadium at Camden Yards"
+      ],
+      "remaining": 199
+    },
+    {
+      "id": "polo-grounds",
+      "games": 218,
+      "missing": 199,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Polo Grounds"
+      ],
+      "remaining": 199
+    },
+    {
+      "id": "wrigley-field",
+      "games": 366,
+      "missing": 199,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Cubs Park",
+        "Wrigley Field"
+      ],
+      "remaining": 199
+    },
+    {
+      "id": "raymond-james-stadium",
+      "games": 207,
+      "missing": 197,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Raymond James Stadium"
+      ],
+      "remaining": 197
+    },
+    {
+      "id": "metlife-stadium",
+      "games": 212,
+      "missing": 196,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "MetLife Stadium",
+        "New Meadowlands Stadium"
+      ],
+      "remaining": 196
+    },
+    {
+      "id": "nissan-stadium",
+      "games": 199,
+      "missing": 191,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Adelphia Coliseum",
+        "LP Field",
+        "Nissan Stadium",
+        "The Coliseum"
+      ],
+      "remaining": 191
+    },
+    {
+      "id": "rca-dome",
+      "games": 199,
+      "missing": 190,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Hoosier Dome",
+        "RCA Dome"
+      ],
+      "remaining": 190
+    },
+    {
+      "id": "georgia-dome",
+      "games": 208,
+      "missing": 184,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Georgia Dome"
+      ],
+      "remaining": 184
+    },
+    {
+      "id": "huntington-bank-field",
+      "games": 192,
+      "missing": 183,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Cleveland Browns Stadium",
+        "FirstEnergy Stadium"
+      ],
+      "remaining": 183
+    },
+    {
+      "id": "paycor-stadium",
+      "games": 189,
+      "missing": 180,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Paul Brown Stadium",
+        "Paycor Stadium"
+      ],
+      "remaining": 180
+    },
+    {
+      "id": "empower-field-at-mile-high",
+      "games": 186,
+      "missing": 178,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Empower Field at Mile High",
+        "Invesco Field at Mile High",
+        "Sports Authority Field at Mile High"
+      ],
+      "remaining": 178
+    },
+    {
+      "id": "atlanta-stadium",
+      "games": 194,
+      "missing": 177,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Atlanta Stadium",
+        "Atlanta–Fulton County Stadium"
+      ],
+      "remaining": 177
+    },
+    {
+      "id": "acrisure-stadium",
+      "games": 191,
+      "missing": 174,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Acrisure Stadium",
+        "Heinz Field"
+      ],
+      "remaining": 174
+    },
+    {
+      "id": "gillette-stadium",
+      "games": 192,
+      "missing": 174,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Gillette Stadium"
+      ],
+      "remaining": 174
+    },
+    {
+      "id": "lumen-field",
+      "games": 181,
+      "missing": 171,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "CenturyLink Field",
+        "Lumen Field",
+        "Qwest Field",
+        "Seahawks Stadium"
+      ],
+      "remaining": 171
+    },
+    {
+      "id": "nrg-stadium",
+      "games": 177,
+      "missing": 169,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "NRG Stadium",
+        "Reliant Stadium"
+      ],
+      "remaining": 169
+    },
+    {
+      "id": "ford-field",
+      "games": 173,
+      "missing": 165,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Ford Field"
+      ],
+      "remaining": 165
+    },
+    {
+      "id": "lincoln-financial-field",
+      "games": 173,
+      "missing": 162,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Lincoln Financial Field"
+      ],
+      "remaining": 162
+    },
+    {
+      "id": "twa-dome",
+      "games": 168,
+      "missing": 160,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Dome at America's Center",
+        "Edward Jones Dome",
+        "TWA Dome",
+        "Trans World Dome"
+      ],
+      "remaining": 160
+    },
+    {
+      "id": "busch-memorial-stadium",
+      "games": 163,
+      "missing": 155,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Busch Stadium",
+        "Civic Center Busch Memorial Stadium"
+      ],
+      "remaining": 155
+    },
+    {
+      "id": "metropolitan-stadium",
+      "games": 162,
+      "missing": 155,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Metropolitan Stadium"
+      ],
+      "remaining": 155
+    },
+    {
+      "id": "research-astrodome",
+      "games": 209,
+      "missing": 149,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Astrodome"
+      ],
+      "remaining": 149
+    },
+    {
+      "id": "seattle-kingdome",
+      "games": 187,
+      "missing": 149,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Seattle Kingdome"
+      ],
+      "remaining": 149
+    },
+    {
+      "id": "tampa-stadium",
+      "games": 175,
+      "missing": 143,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Houlihan's Stadium",
+        "Tampa Stadium"
+      ],
+      "remaining": 143
+    },
+    {
+      "id": "kezar-stadium",
+      "games": 138,
+      "missing": 138,
+      "staged": 6,
+      "conditional": 0,
+      "names": [
+        "Kezar Stadium"
+      ],
+      "remaining": 132
+    },
+    {
+      "id": "miami-orange-bowl",
+      "games": 141,
+      "missing": 133,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Miami Orange Bowl",
+        "Orange Bowl Stadium"
+      ],
+      "remaining": 133
+    },
+    {
+      "id": "original-city-stadium",
+      "games": 136,
+      "missing": 132,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "City Stadium",
+        "Original City Stadium"
+      ],
+      "remaining": 132
+    },
+    {
+      "id": "sun-devil-stadium",
+      "games": 145,
+      "missing": 129,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Sun Devil Stadium"
+      ],
+      "remaining": 129
+    },
+    {
+      "id": "state-farm-stadium",
+      "games": 146,
+      "missing": 128,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "State Farm Stadium",
+        "University of Phoenix Stadium"
+      ],
+      "remaining": 128
+    },
+    {
+      "id": "milwaukee-county-stadium",
+      "games": 125,
+      "missing": 123,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Milwaukee County Stadium"
+      ],
+      "remaining": 123
+    },
+    {
+      "id": "lucas-oil-stadium",
+      "games": 127,
+      "missing": 119,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Lucas Oil Stadium"
+      ],
+      "remaining": 119
+    },
+    {
+      "id": "griffith-stadium",
+      "games": 148,
+      "missing": 117,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Griffith Stadium",
+        "National Park"
+      ],
+      "remaining": 117
+    },
+    {
+      "id": "comiskey-park",
+      "games": 132,
+      "missing": 116,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Comiskey Park"
+      ],
+      "remaining": 116
+    },
+    {
+      "id": "yankee-stadium",
+      "games": 141,
+      "missing": 115,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Yankee Stadium"
+      ],
+      "remaining": 115
+    },
+    {
+      "id": "at&t-stadium",
+      "games": 119,
+      "missing": 110,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "AT&T Stadium",
+        "Cowboys Stadium"
+      ],
+      "remaining": 110
+    },
+    {
+      "id": "research-angelstadium",
+      "games": 118,
+      "missing": 102,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Anaheim Stadium"
+      ],
+      "remaining": 102
+    },
+    {
+      "id": "forbes-field",
+      "games": 161,
+      "missing": 98,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Forbes Field"
+      ],
+      "remaining": 98
+    },
+    {
+      "id": "research-sheastadium",
+      "games": 106,
+      "missing": 91,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Shea Stadium"
+      ],
+      "remaining": 91
+    },
+    {
+      "id": "franklin-field",
+      "games": 89,
+      "missing": 89,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Franklin Field"
+      ],
+      "remaining": 89
+    },
+    {
+      "id": "shibe-park",
+      "games": 101,
+      "missing": 86,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Connie Mack Stadium",
+        "Shibe Park"
+      ],
+      "remaining": 86
+    },
+    {
+      "id": "cotton-bowl",
+      "games": 86,
+      "missing": 79,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Cotton Bowl"
+      ],
+      "remaining": 79
+    },
+    {
+      "id": "levi's-stadium",
+      "games": 75,
+      "missing": 67,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Levi's Stadium"
+      ],
+      "remaining": 67
+    },
+    {
+      "id": "fenway-park",
+      "games": 52,
+      "missing": 52,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Fenway Park"
+      ],
+      "remaining": 52
+    },
+    {
+      "id": "u.s.-bank-stadium",
+      "games": 60,
+      "missing": 52,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "U.S. Bank Stadium"
+      ],
+      "remaining": 52
+    },
+    {
+      "id": "pitt-stadium",
+      "games": 55,
+      "missing": 49,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Pitt Stadium"
+      ],
+      "remaining": 49
+    },
+    {
+      "id": "research-cycledrome",
+      "games": 57,
+      "missing": 48,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Providence Cycledrome"
+      ],
+      "remaining": 48
+    },
+    {
+      "id": "tulane-stadium",
+      "games": 59,
+      "missing": 45,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Tulane Stadium"
+      ],
+      "remaining": 45
+    },
+    {
+      "id": "busch-stadium-1902",
+      "games": 46,
+      "missing": 42,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Busch Stadium",
+        "Sportsman's Park"
+      ],
+      "remaining": 42
+    },
+    {
+      "id": "state-fair-park",
+      "games": 42,
+      "missing": 42,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "State Fair Park",
+        "Wisconsin State Fair Park"
+      ],
+      "remaining": 42
+    },
+    {
+      "id": "mercedes-benz-stadium",
+      "games": 49,
+      "missing": 40,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Mercedes-Benz Stadium"
+      ],
+      "remaining": 40
+    },
+    {
+      "id": "university-of-detroit-stadium",
+      "games": 39,
+      "missing": 38,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "University of Detroit Stadium"
+      ],
+      "remaining": 38
+    },
+    {
+      "id": "dunn-field",
+      "games": 36,
+      "missing": 33,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Dunn Field",
+        "League Park"
+      ],
+      "remaining": 33
+    },
+    {
+      "id": "sofi-stadium",
+      "games": 53,
+      "missing": 33,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "SoFi Stadium"
+      ],
+      "remaining": 33
+    },
+    {
+      "id": "lakeside-park",
+      "games": 31,
+      "missing": 31,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Lakeside Park"
+      ],
+      "remaining": 31
+    },
+    {
+      "id": "civic-stadium-buffalo",
+      "games": 28,
+      "missing": 28,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Civic Stadium",
+        "Civic Stadium (Buffalo)",
+        "War Memorial Stadium"
+      ],
+      "remaining": 28
+    },
+    {
+      "id": "research-spartanmunicipalstadium",
+      "games": 26,
+      "missing": 26,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Universal Stadium"
+      ],
+      "remaining": 26
+    },
+    {
+      "id": "research-thompsonstadiumstatenisland",
+      "games": 26,
+      "missing": 26,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Thompson's Stadium"
+      ],
+      "remaining": 26
+    },
+    {
+      "id": "douglas-park",
+      "games": 31,
+      "missing": 24,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Douglas Park"
+      ],
+      "remaining": 24
+    },
+    {
+      "id": "research-borchertfield",
+      "games": 24,
+      "missing": 24,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Athletic Park"
+      ],
+      "remaining": 24
+    },
+    {
+      "id": "research-offermannstadium",
+      "games": 24,
+      "missing": 23,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Bison Stadium"
+      ],
+      "remaining": 23
+    },
+    {
+      "id": "research-minersvillepark",
+      "games": 31,
+      "missing": 22,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Minersville Park"
+      ],
+      "remaining": 22
+    },
+    {
+      "id": "stubhub-center",
+      "games": 22,
+      "missing": 22,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "StubHub Center"
+      ],
+      "remaining": 22
+    },
+    {
+      "id": "normal-park",
+      "games": 24,
+      "missing": 21,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Normal Park"
+      ],
+      "remaining": 21
+    },
+    {
+      "id": "research-horlickathleticfield",
+      "games": 21,
+      "missing": 21,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Horlick Athletic Field",
+        "Horlick Legion Field"
+      ],
+      "remaining": 21
+    },
+    {
+      "id": "research-municipalstadiumkansascitymissouri",
+      "games": 21,
+      "missing": 21,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Muehlebach Field",
+        "Municipal Stadium"
+      ],
+      "remaining": 21
+    },
+    {
+      "id": "triangle-park",
+      "games": 21,
+      "missing": 21,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Triangle Park"
+      ],
+      "remaining": 21
+    },
+    {
+      "id": "husky-stadium",
+      "games": 19,
+      "missing": 19,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Husky Stadium"
+      ],
+      "remaining": 19
+    },
+    {
+      "id": "research-bakerbowl",
+      "games": 17,
+      "missing": 17,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Baker Bowl"
+      ],
+      "remaining": 17
+    },
+    {
+      "id": "research-nicolletpark",
+      "games": 14,
+      "missing": 14,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Nicollet Park"
+      ],
+      "remaining": 14
+    },
+    {
+      "id": "canisius-field",
+      "games": 13,
+      "missing": 13,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Canisius Field"
+      ],
+      "remaining": 13
+    },
+    {
+      "id": "research-bellevueparkstadium",
+      "games": 12,
+      "missing": 12,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Bellevue Field"
+      ],
+      "remaining": 12
+    },
+    {
+      "id": "research-yalebowl",
+      "games": 12,
+      "missing": 12,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Yale Bowl"
+      ],
+      "remaining": 12
+    },
+    {
+      "id": "buffalo-baseball-park",
+      "games": 11,
+      "missing": 11,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Buffalo Baseball Park"
+      ],
+      "remaining": 11
+    },
+    {
+      "id": "braves-field",
+      "games": 11,
+      "missing": 9,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Braves Field"
+      ],
+      "remaining": 9
+    },
+    {
+      "id": "research-frankfordstadium",
+      "games": 75,
+      "missing": 9,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Frankford Stadium"
+      ],
+      "remaining": 9
+    },
+    {
+      "id": "research-hagemeisterpark",
+      "games": 9,
+      "missing": 9,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Hagemeister Park"
+      ],
+      "remaining": 9
+    },
+    {
+      "id": "tcf-bank-stadium",
+      "games": 18,
+      "missing": 9,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "TCF Bank Stadium"
+      ],
+      "remaining": 9
+    },
+    {
+      "id": "akron-league-park",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Akron League Park",
+        "League Park"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "allegiant-stadium",
+      "games": 25,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Allegiant Stadium"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "memorial-stadium-(champaign)",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Memorial Stadium (Champaign)"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "research-athleticparkduluth",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Athletic Park"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "research-easthartfordvelodrome",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "East Hartford Velodrome"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "research-firstbankstadium",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Vanderbilt Stadium"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "research-memorialstadiumclemson",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Memorial Stadium"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "research-neilpark",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Neil Park"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "research-simmonsbanklibertystadium",
+      "games": 8,
+      "missing": 8,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Liberty Bowl"
+      ],
+      "remaining": 8
+    },
+    {
+      "id": "ebbets-field",
+      "games": 94,
+      "missing": 7,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Ebbets Field"
+      ],
+      "remaining": 7
+    },
+    {
+      "id": "research-crosleyfield",
+      "games": 7,
+      "missing": 7,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Crosley Field",
+        "Redland Field"
+      ],
+      "remaining": 7
+    },
+    {
+      "id": "research-harvardstadium",
+      "games": 7,
+      "missing": 7,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Harvard Stadium"
+      ],
+      "remaining": 7
+    },
+    {
+      "id": "research-edgertonpark",
+      "games": 6,
+      "missing": 6,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Edgerton Park"
+      ],
+      "remaining": 6
+    },
+    {
+      "id": "research-swaynefield",
+      "games": 6,
+      "missing": 6,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Swayne Field"
+      ],
+      "remaining": 6
+    },
+    {
+      "id": "research-elksfield",
+      "games": 5,
+      "missing": 5,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Elk's Field"
+      ],
+      "remaining": 5
+    },
+    {
+      "id": "research-generalfield",
+      "games": 5,
+      "missing": 5,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "General Field"
+      ],
+      "remaining": 5
+    },
+    {
+      "id": "research-knightsofcolumbusfield",
+      "games": 5,
+      "missing": 5,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Knights of Columbus Field"
+      ],
+      "remaining": 5
+    },
+    {
+      "id": "research-lunabowl",
+      "games": 5,
+      "missing": 5,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Luna Bowl"
+      ],
+      "remaining": 5
+    },
+    {
+      "id": "research-bossefield",
+      "games": 4,
+      "missing": 4,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Bosse Field"
+      ],
+      "remaining": 4
+    },
+    {
+      "id": "research-newarkschoolsstadium",
+      "games": 4,
+      "missing": 4,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Newark Schools Stadium"
+      ],
+      "remaining": 4
+    },
+    {
+      "id": "research-shawstadium",
+      "games": 4,
+      "missing": 4,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Shaw Stadium"
+      ],
+      "remaining": 4
+    },
+    {
+      "id": "alamo-dome",
+      "games": 3,
+      "missing": 3,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Alamo Dome"
+      ],
+      "remaining": 3
+    },
+    {
+      "id": "Marquette_Stadium",
+      "games": 3,
+      "missing": 3,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Marquette Stadium"
+      ],
+      "remaining": 3
+    },
+    {
+      "id": "municipal-stadium-philadelphia",
+      "games": 25,
+      "missing": 3,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Philadelphia Municipal Stadium"
+      ],
+      "remaining": 3
+    },
+    {
+      "id": "research-armorypark",
+      "games": 3,
+      "missing": 3,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Armory Park"
+      ],
+      "remaining": 3
+    },
+    {
+      "id": "rose-bowl",
+      "games": 5,
+      "missing": 3,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Rose Bowl"
+      ],
+      "remaining": 3
+    },
+    {
+      "id": "rubber-bowl",
+      "games": 3,
+      "missing": 3,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Rubber Bowl"
+      ],
+      "remaining": 3
+    },
+    {
+      "id": "tiger-stadium-(lsu)",
+      "games": 4,
+      "missing": 3,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Tiger Stadium (LSU)"
+      ],
+      "remaining": 3
+    },
+    {
+      "id": "research-baystreetpark",
+      "games": 2,
+      "missing": 2,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Bay Street Park"
+      ],
+      "remaining": 2
+    },
+    {
+      "id": "research-newarkvelodrome",
+      "games": 2,
+      "missing": 2,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Newark Velodrome"
+      ],
+      "remaining": 2
+    },
+    {
+      "id": "research-templestadium",
+      "games": 2,
+      "missing": 2,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Temple Stadium"
+      ],
+      "remaining": 2
+    },
+    {
+      "id": "research-westsideathleticclub",
+      "games": 2,
+      "missing": 2,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "West Side Athletic Club"
+      ],
+      "remaining": 2
+    },
+    {
+      "id": "staley-field",
+      "games": 2,
+      "missing": 2,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Staley Field"
+      ],
+      "remaining": 2
+    },
+    {
+      "id": "stanford-stadium",
+      "games": 2,
+      "missing": 2,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Stanford Stadium"
+      ],
+      "remaining": 2
+    },
+    {
+      "id": "chicago-stadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Chicago Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "grant-field",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Grant Field"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "mack-park",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Mack Park"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "memorial-stadium-minneapolis",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Memorial Stadium (Minneapolis)"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-archboldstadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Archbold Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-breesestevensfield",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Breese Stevens Field"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-broadmoorstadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Broadmoor Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-californiamemorialstadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "California Memorial Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-clarkinfield",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Clarkin Field"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-corcoranfield",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Corcoran Field"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-eclipsepark",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Eclipse Park"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-eriestadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Erie Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-kinsleypark",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Kinsley Park"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-laidleyfield",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Laidley Field"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-lincolnpark",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Lincoln Park"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-loyolastadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Loyola Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-millsstadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Mills Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-parkwayfield",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Parkway Field"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-pointstadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Point Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-ryanfield1926",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Dyche Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-walnutstreetstadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Walnut Street Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "research-woosteravenuestadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Wooster Avenue Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "rice-stadium",
+      "games": 1,
+      "missing": 1,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Rice Stadium"
+      ],
+      "remaining": 1
+    },
+    {
+      "id": "allianz-arena",
+      "games": 1,
+      "missing": 0,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Allianz Arena"
+      ],
+      "remaining": 0
+    },
+    {
+      "id": "azteca-stadium",
+      "games": 5,
+      "missing": 0,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Azteca Stadium"
+      ],
+      "remaining": 0
+    },
+    {
+      "id": "research-depaulfield",
+      "games": 1,
+      "missing": 0,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "DePaul Field"
+      ],
+      "remaining": 0
+    },
+    {
+      "id": "rogers-centre",
+      "games": 6,
+      "missing": 0,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Rogers Centre"
+      ],
+      "remaining": 0
+    },
+    {
+      "id": "tottenham-stadium",
+      "games": 6,
+      "missing": 0,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Tottenham Stadium"
+      ],
+      "remaining": 0
+    },
+    {
+      "id": "twickenham-stadium",
+      "games": 3,
+      "missing": 0,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Twickenham Stadium"
+      ],
+      "remaining": 0
+    },
+    {
+      "id": "wembley-stadium",
+      "games": 24,
+      "missing": 0,
+      "staged": 0,
+      "conditional": 0,
+      "names": [
+        "Wembley Stadium"
+      ],
+      "remaining": 0
+    }
+  ],
+  "newGameIds": [
+    "1955-09-25-LAR-SF",
+    "1955-10-02-CLE-SF",
+    "1955-10-23-CHI-SF",
+    "1955-10-30-DET-SF",
+    "1955-12-04-GB-SF",
+    "1955-12-11-IND-SF",
+    "1994-09-04-PHI-NYG",
+    "1994-09-11-DEN-NYJ",
+    "1994-09-18-WAS-NYG",
+    "1994-09-25-CHI-NYJ",
+    "1994-10-09-IND-NYJ",
+    "1994-10-10-MIN-NYG",
+    "1994-10-16-NE-NYJ",
+    "1994-10-23-PIT-NYG",
+    "1994-10-30-DET-NYG",
+    "1994-11-06-BUF-NYJ",
+    "1994-11-13-ARI-NYG",
+    "1994-11-27-MIA-NYJ",
+    "1994-12-10-DET-NYJ",
+    "1994-12-11-CIN-NYG",
+    "1994-12-18-LAC-NYJ",
+    "1994-12-24-DAL-NYG",
+    "2001-11-11-KC-NYJ",
+    "2002-09-05-SF-NYG",
+    "2002-09-15-NE-NYJ",
+    "2002-09-22-SEA-NYG",
+    "2002-10-06-KC-NYJ",
+    "2002-10-13-ATL-NYG",
+    "2002-10-20-MIN-NYJ",
+    "2002-10-27-CLE-NYJ",
+    "2002-11-03-JAX-NYG",
+    "2002-11-10-MIA-NYJ",
+    "2002-11-17-WAS-NYG",
+    "2002-11-24-BUF-NYJ",
+    "2002-12-01-TEN-NYG",
+    "2002-12-08-DEN-NYJ",
+    "2002-12-15-DAL-NYG",
+    "2002-12-28-PHI-NYG",
+    "2002-12-29-GB-NYJ",
+    "2003-01-04-IND-NYJ",
+    "2003-09-29-GB-CHI",
+    "2003-10-05-LV-CHI",
+    "2003-10-26-DET-CHI",
+    "2003-11-02-LAC-CHI",
+    "2003-11-16-LAR-CHI",
+    "2003-11-30-ARI-CHI",
+    "2003-12-14-MIN-CHI",
+    "2003-12-21-WAS-CHI",
+    "2004-09-12-DET-CHI",
+    "2004-10-03-PHI-CHI",
+    "2004-10-03-NYG-GB",
+    "2004-10-17-WAS-CHI",
+    "2004-10-31-SF-CHI",
+    "2004-11-21-IND-CHI",
+    "2004-12-05-MIN-CHI",
+    "2004-12-19-HOU-CHI",
+    "2005-01-02-GB-CHI",
+    "2006-09-10-CIN-KC",
+    "2006-09-17-DET-CHI",
+    "2006-10-01-SF-KC",
+    "2006-10-01-SEA-CHI",
+    "2006-10-08-BUF-CHI",
+    "2006-10-22-LAC-KC",
+    "2006-10-29-SF-CHI",
+    "2006-10-29-SEA-KC",
+    "2006-11-05-MIA-CHI",
+    "2006-11-19-LV-KC",
+    "2006-12-03-MIN-CHI",
+    "2006-12-10-BAL-KC",
+    "2006-12-17-TB-CHI",
+    "2006-12-31-JAX-KC",
+    "2006-12-31-GB-CHI",
+    "2007-01-14-SEA-CHI",
+    "2007-01-21-NO-CHI",
+    "2007-09-09-DEN-BUF",
+    "2007-09-09-PHI-GB",
+    "2007-09-09-NE-NYJ",
+    "2007-09-16-GB-NYG",
+    "2007-09-16-KC-CHI",
+    "2007-09-23-LAC-GB",
+    "2007-09-23-MIN-KC",
+    "2007-09-23-MIA-NYJ",
+    "2007-09-23-DAL-CHI",
+    "2007-09-30-NYJ-BUF",
+    "2007-09-30-PHI-NYG",
+    "2007-10-07-JAX-KC",
+    "2007-10-07-NYJ-NYG",
+    "2007-10-07-CHI-GB",
+    "2007-10-08-DAL-BUF",
+    "2007-10-14-MIN-CHI",
+    "2007-10-14-WAS-GB",
+    "2007-10-14-CIN-KC",
+    "2007-10-14-PHI-NYJ",
+    "2007-10-21-BAL-BUF",
+    "2007-10-21-SF-NYG",
+    "2007-10-28-DET-CHI",
+    "2007-10-28-BUF-NYJ",
+    "2007-11-04-CIN-BUF",
+    "2007-11-04-GB-KC",
+    "2007-11-04-WAS-NYJ",
+    "2007-11-11-MIN-GB",
+    "2007-11-11-DEN-KC",
+    "2007-11-11-DAL-NYG",
+    "2007-11-18-CAR-GB",
+    "2007-11-18-PIT-NYJ",
+    "2007-11-18-NE-BUF",
+    "2007-11-25-LV-KC",
+    "2007-11-25-MIN-NYG",
+    "2007-11-25-DEN-CHI",
+    "2007-12-02-LAC-KC",
+    "2007-12-02-NYG-CHI",
+    "2007-12-09-MIA-BUF",
+    "2007-12-09-LV-GB",
+    "2007-12-09-CLE-NYJ",
+    "2007-12-16-TEN-KC",
+    "2007-12-16-WAS-NYG",
+    "2007-12-23-NYG-BUF",
+    "2007-12-23-GB-CHI",
+    "2007-12-29-NE-NYG",
+    "2007-12-30-NO-CHI",
+    "2007-12-30-DET-GB",
+    "2007-12-30-KC-NYJ",
+    "2008-01-12-SEA-GB",
+    "2008-01-20-NYG-GB",
+    "2009-09-13-WAS-NYG",
+    "2009-09-13-CHI-GB",
+    "2009-09-20-CIN-GB",
+    "2009-09-20-NE-NYJ",
+    "2009-09-20-PIT-CHI",
+    "2009-09-27-TEN-NYJ",
+    "2009-10-04-DET-CHI",
+    "2009-10-11-LV-NYG",
+    "2009-10-18-DET-GB",
+    "2009-10-18-BUF-NYJ",
+    "2009-10-25-ARI-NYG",
+    "2009-11-01-CLE-CHI",
+    "2009-11-01-MIA-NYJ",
+    "2009-11-01-MIN-GB",
+    "2009-11-08-ARI-CHI",
+    "2009-11-08-LAC-NYG",
+    "2009-11-15-JAX-NYJ",
+    "2009-11-15-DAL-GB",
+    "2009-11-22-SF-GB",
+    "2009-11-22-ATL-NYG",
+    "2009-11-22-PHI-CHI",
+    "2009-11-29-CAR-NYJ",
+    "2009-12-06-LAR-CHI",
+    "2009-12-06-DAL-NYG",
+    "2009-12-07-BAL-GB",
+    "2009-12-13-GB-CHI",
+    "2009-12-13-PHI-NYG",
+    "2009-12-20-ATL-NYJ",
+    "2009-12-27-SEA-GB",
+    "2009-12-27-CAR-NYG",
+    "2009-12-28-MIN-CHI",
+    "2010-01-03-CIN-NYJ",
+    "2010-09-12-DET-CHI",
+    "2010-09-13-LAC-KC",
+    "2010-09-26-SF-KC",
+    "2010-09-27-GB-CHI",
+    "2010-10-17-SEA-CHI",
+    "2010-10-24-WAS-CHI",
+    "2010-10-24-JAX-KC",
+    "2010-10-31-BUF-KC",
+    "2010-11-14-MIN-CHI",
+    "2010-11-21-ARI-KC",
+    "2010-11-28-PHI-CHI",
+    "2010-12-05-DEN-KC",
+    "2010-12-12-NE-CHI",
+    "2010-12-26-NYJ-CHI",
+    "2010-12-26-TEN-KC",
+    "2011-01-02-LV-KC",
+    "2011-01-09-BAL-KC",
+    "2011-01-16-SEA-CHI",
+    "2011-01-23-GB-CHI",
+    "2011-09-11-ATL-CHI",
+    "2011-09-25-GB-CHI",
+    "2011-10-02-CAR-CHI",
+    "2011-10-16-MIN-CHI",
+    "2011-11-13-DET-CHI",
+    "2011-11-20-LAC-CHI",
+    "2011-12-04-KC-CHI",
+    "2011-12-18-SEA-CHI",
+    "2012-09-09-IND-CHI",
+    "2012-09-09-SF-GB",
+    "2012-09-13-CHI-GB",
+    "2012-09-23-LAR-CHI",
+    "2012-09-30-NO-GB",
+    "2012-10-22-DET-CHI",
+    "2012-10-28-CAR-CHI",
+    "2012-10-28-JAX-GB",
+    "2012-11-04-ARI-GB",
+    "2012-11-11-HOU-CHI",
+    "2012-11-25-MIN-CHI",
+    "2012-12-02-SEA-CHI",
+    "2012-12-02-MIN-GB",
+    "2012-12-09-DET-GB",
+    "2012-12-16-GB-CHI",
+    "2012-12-23-TEN-GB",
+    "2013-01-05-MIN-GB",
+    "2013-09-08-CIN-CHI",
+    "2013-09-15-MIN-CHI",
+    "2013-09-15-WAS-GB",
+    "2013-10-06-NO-CHI",
+    "2013-10-06-DET-GB",
+    "2013-10-10-NYG-CHI",
+    "2013-10-20-CLE-GB",
+    "2013-11-04-CHI-GB",
+    "2013-11-10-DET-CHI",
+    "2013-11-10-PHI-GB",
+    "2013-11-17-BAL-CHI",
+    "2013-11-24-MIN-GB",
+    "2013-12-08-ATL-GB",
+    "2013-12-09-DAL-CHI",
+    "2013-12-22-PIT-GB",
+    "2013-12-29-GB-CHI",
+    "2014-01-05-SF-GB",
+    "2015-09-13-IND-BUF",
+    "2015-09-20-NE-BUF",
+    "2015-09-20-SEA-GB",
+    "2015-09-28-KC-GB",
+    "2015-10-04-NYG-BUF",
+    "2015-10-11-LAR-GB",
+    "2015-10-18-CIN-BUF",
+    "2015-10-18-LAC-GB",
+    "2015-11-08-MIA-BUF",
+    "2015-11-15-DET-GB",
+    "2015-11-26-CHI-GB",
+    "2015-12-06-HOU-BUF",
+    "2015-12-13-DAL-GB",
+    "2015-12-27-DAL-BUF",
+    "2016-01-03-NYJ-BUF",
+    "2016-01-03-MIN-GB",
+    "2016-09-15-NYJ-BUF",
+    "2016-09-19-PHI-CHI",
+    "2016-09-25-ARI-BUF",
+    "2016-09-25-DET-GB",
+    "2016-10-02-DET-CHI",
+    "2016-10-09-NYG-GB",
+    "2016-10-16-SF-BUF",
+    "2016-10-16-JAX-CHI",
+    "2016-10-16-DAL-GB",
+    "2016-10-20-CHI-GB",
+    "2016-10-30-NE-BUF",
+    "2016-10-31-MIN-CHI",
+    "2016-11-06-IND-GB",
+    "2016-11-27-JAX-BUF",
+    "2016-11-27-TEN-CHI",
+    "2016-12-04-SF-CHI",
+    "2016-12-04-HOU-GB",
+    "2016-12-11-PIT-BUF",
+    "2016-12-11-SEA-GB",
+    "2016-12-18-CLE-BUF",
+    "2016-12-18-GB-CHI",
+    "2016-12-24-MIA-BUF",
+    "2016-12-24-WAS-CHI",
+    "2016-12-24-MIN-GB",
+    "2017-01-08-NYG-GB",
+    "2017-09-10-ATL-CHI",
+    "2017-09-10-SEA-GB",
+    "2017-09-24-PIT-CHI",
+    "2017-09-24-CIN-GB",
+    "2017-09-28-CHI-GB",
+    "2017-10-09-MIN-CHI",
+    "2017-10-22-CAR-CHI",
+    "2017-10-22-NO-GB",
+    "2017-11-06-DET-GB",
+    "2017-11-12-GB-CHI",
+    "2017-11-19-DET-CHI",
+    "2017-11-19-BAL-GB",
+    "2017-12-03-SF-CHI",
+    "2017-12-03-TB-GB",
+    "2017-12-23-MIN-GB",
+    "2017-12-24-CLE-CHI",
+    "2019-09-15-MIN-GB",
+    "2019-09-22-DEN-GB",
+    "2019-09-26-PHI-GB",
+    "2019-10-14-DET-GB",
+    "2019-10-20-LV-GB",
+    "2019-11-10-CAR-GB",
+    "2019-12-08-WAS-GB",
+    "2019-12-15-CHI-GB",
+    "2020-01-12-SEA-GB",
+    "2020-01-19-TEN-KC",
+    "2020-09-20-NYG-CHI",
+    "2020-10-04-IND-CHI",
+    "2020-10-08-TB-CHI",
+    "2020-11-01-NO-CHI",
+    "2020-11-16-MIN-CHI",
+    "2020-12-06-DET-CHI",
+    "2020-12-13-HOU-CHI",
+    "2021-01-03-GB-CHI",
+    "2021-09-12-CLE-KC",
+    "2021-09-19-CIN-CHI",
+    "2021-09-26-LAC-KC",
+    "2021-10-03-DET-CHI",
+    "2021-10-10-BUF-KC",
+    "2021-10-17-GB-CHI",
+    "2021-10-31-SF-CHI",
+    "2021-11-01-NYG-KC",
+    "2021-11-07-GB-KC",
+    "2021-11-21-BAL-CHI",
+    "2021-11-21-DAL-KC",
+    "2021-12-05-ARI-CHI",
+    "2021-12-05-DEN-KC",
+    "2021-12-12-LV-KC",
+    "2021-12-20-MIN-CHI",
+    "2021-12-26-PIT-KC",
+    "2022-01-02-NYG-CHI",
+    "2022-01-16-PIT-KC",
+    "2022-01-23-BUF-KC",
+    "2022-01-30-CIN-KC",
+    "2022-09-11-SF-CHI",
+    "2022-09-15-LAC-KC",
+    "2022-09-19-TEN-BUF",
+    "2022-09-25-HOU-CHI",
+    "2022-10-09-PIT-BUF",
+    "2022-10-13-WAS-CHI",
+    "2022-10-30-GB-BUF",
+    "2022-11-06-MIA-CHI",
+    "2022-11-13-MIN-BUF",
+    "2022-11-13-DET-CHI",
+    "2022-12-04-GB-CHI",
+    "2022-12-11-NYJ-BUF",
+    "2022-12-17-MIA-BUF",
+    "2022-12-18-PHI-CHI",
+    "2022-12-24-BUF-CHI",
+    "2023-01-01-DEN-KC",
+    "2023-01-08-NE-BUF",
+    "2023-01-08-MIN-CHI",
+    "2023-01-15-MIA-BUF",
+    "2023-01-22-CIN-BUF"
+  ],
+  "additionalExternalGameIds": [
+    "1985-09-08-PHI-NYG",
+    "1985-09-15-BUF-NYJ",
+    "1985-09-22-ARI-NYG",
+    "1985-09-29-IND-NYJ",
+    "1985-10-06-DAL-NYG",
+    "1985-10-14-MIA-NYJ",
+    "1985-10-20-WAS-NYG",
+    "1985-10-27-SEA-NYJ",
+    "1985-11-03-TB-NYG",
+    "1985-11-10-LAR-NYG",
+    "1985-11-17-TB-NYJ",
+    "1985-11-24-NE-NYJ",
+    "1985-12-01-CLE-NYG",
+    "1985-12-14-CHI-NYJ",
+    "1985-12-21-PIT-NYG",
+    "1985-12-22-CLE-NYJ",
+    "1985-12-28-NE-NYJ",
+    "1985-12-29-SF-NYG"
+  ]
+}

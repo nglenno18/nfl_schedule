@@ -1,0 +1,570 @@
+{
+  "checked": "2026-12-29",
+  "commit": "df42b3c0f1a90c535632ba6315f01e15add4c228",
+  "method": "The 43 unique image URLs selected for regular-season cards by the modern building reference path. Used the previous delivery check where identical, otherwise one no-referrer HTTPS retrieval per image with local decoding. Games are selection counts including incomplete schedules. This sample is client-specific and does not measure live user availability or verify game venues.",
+  "samples": [
+    {
+      "id": "geha-field-at-arrowhead-stadium",
+      "year": 2017,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Truman_Sports_Complex_Aerial.jpg/960px-Truman_Sports_Complex_Aerial.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        485
+      ]
+    },
+    {
+      "id": "u.s.-bank-stadium",
+      "year": 2016,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg/960px-US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        545
+      ],
+      "sha256": "fa2a4657cfe180dd32f0e7cbce2c1f22bcdbfe11e09b8bf4fa7a693b5afa680c"
+    },
+    {
+      "id": "caesars-superdome",
+      "year": 2011,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg/960px-New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "8d2b4fccbec6870a7d34fc16a6c4c13becba349fc764b42ad4161ac025bebf15"
+    },
+    {
+      "id": "northwest-stadium",
+      "year": 2004,
+      "games": 33,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/FedEx_Field.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        640,
+        334
+      ],
+      "sha256": "b30a4ee6458d52dc3b157643dc2a3c5fde2a23bebf72051822fba0138372deee"
+    },
+    {
+      "id": "mercedes-benz-stadium",
+      "year": 2018,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Mercedes-Benz_Stadium%2C_Jan_2018.jpg/960px-Mercedes-Benz_Stadium%2C_Jan_2018.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "c19e7366264d164ea086e0d910c5913f08fa5e1cd392679749837cd4367dc5d2"
+    },
+    {
+      "id": "huntington-bank-field",
+      "year": 2005,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Cleveland_Browns_Stadium.jpg/960px-Cleveland_Browns_Stadium.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "d922deaacc552396dbe59f3017df852bec69239a6d29f565ff99afaa26618105"
+    },
+    {
+      "id": "m&t-bank-stadium",
+      "year": 2021,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/M%26T_Bank_Stadium_Exterior_at_Night.jpg/960px-M%26T_Bank_Stadium_Exterior_at_Night.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "7d0da285ce65db4e9abde59f19d4846350506e574f633c4475f2b6744ce9f06e"
+    },
+    {
+      "id": "lucas-oil-stadium",
+      "year": 2008,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/LucasOilStadiumTheLuke.jpg/960px-LucasOilStadiumTheLuke.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        639
+      ],
+      "sha256": "35df42ef08370826c9287d773f3dba821d69ba533bc588d6b27f5c3f55b1cd18"
+    },
+    {
+      "id": "acrisure-stadium",
+      "year": 2006,
+      "games": 33,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Heinz_Field_-_2006.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        1280,
+        856
+      ],
+      "sha256": "3a2698587db56463b348dd24be81f28da4386171e0b2bbe62020fb51e431a6eb"
+    },
+    {
+      "id": "lumen-field",
+      "year": 2005,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Seattle_Stadiums.jpg/960px-Seattle_Stadiums.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "bdc5ec6edb5dcc9436d5990fb87ddee8b2021a31ce8bd8d80051564887df1265"
+    },
+    {
+      "id": "sofi-stadium",
+      "year": 2021,
+      "games": 66,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/SoFi_Stadium.jpg/960px-SoFi_Stadium.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "eb77543b05d676f5576283fd16c3d253a8d3966d0672e5eb21e8e229ca6e5627"
+    },
+    {
+      "id": "empower-field-at-mile-high",
+      "year": 2006,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Invesco_Field_at_Mile_High_Stadium.jpg/960px-Invesco_Field_at_Mile_High_Stadium.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "b83f2aff66fb8f0e3fb817983f4ee35f19b8b245829700cf2c41256ea0a59432"
+    },
+    {
+      "id": "soldier-field",
+      "year": 2014,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg/960px-Soldier_Field%2C_Chicago%2C_Illinois.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ]
+    },
+    {
+      "id": "gillette-stadium",
+      "year": 2008,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gillette_Dec_08.jpg/960px-Gillette_Dec_08.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "3a44f0eceaec710f9720d91a257d9498dd7b31186c9c62c29aebe6a47c81cfec"
+    },
+    {
+      "id": "metlife-stadium",
+      "year": 2010,
+      "games": 67,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/New_Meadowlands_Stadium.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        512,
+        384
+      ],
+      "sha256": "34e7aaa38219a1e9b996095bee5cd236771bf643c078079079d24a47b5a1e8ce"
+    },
+    {
+      "id": "lincoln-financial-field",
+      "year": 2003,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/US_Navy_031206-N-9693M-002_U.S._Naval_Academy%27s_Midshipman_march_into_the_stadium_at_Lincoln_Financial_Field%2C_Philadelphia%2C_Pa.jpg/960px-US_Navy_031206-N-9693M-002_U.S._Naval_Academy%27s_Midshipman_march_into_the_stadium_at_Lincoln_Financial_Field%2C_Philadelphia%2C_Pa.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        625
+      ],
+      "sha256": "0489270cedc79d121a420ee292028c84be81c341c08c4e31767b1fb923cc2a84"
+    },
+    {
+      "id": "nrg-stadium",
+      "year": 2009,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Reliant_Stadium_Aerial.JPG/960px-Reliant_Stadium_Aerial.JPG",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        638
+      ],
+      "sha256": "016160de1371d0c93fdc280805e4395b65eccad444ec868ea26a3dcb41dcddbf"
+    },
+    {
+      "id": "nissan-stadium",
+      "year": 2013,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/LP_Field.jpg/960px-LP_Field.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        339
+      ],
+      "sha256": "1f151d74395dc4fa56c43c7dbd9413f9417ffc15bade74ec6b153df39ef3d08a"
+    },
+    {
+      "id": "paycor-stadium",
+      "year": 2013,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Paul_Brown_Stadium.jpeg/960px-Paul_Brown_Stadium.jpeg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "6f183db1c6bb453a6ecdcbddccd9a210c9718d402be8a2c93d557d385c9c9d89"
+    },
+    {
+      "id": "raymond-james-stadium",
+      "year": 2021,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Raymond_James_Stadium_Aerial_%282%29.jpg/960px-Raymond_James_Stadium_Aerial_%282%29.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        510
+      ],
+      "sha256": "c0305988018ea96e197e0ac0655a661013639b79c3fa67a1c3445d1f57187d06"
+    },
+    {
+      "id": "everbank-stadium",
+      "year": 2006,
+      "games": 29,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jacksonville_Municipal_Stadium.jpg/960px-Jacksonville_Municipal_Stadium.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        467
+      ],
+      "sha256": "7199f7bc23b1a982e3a22ab748a4091173988fbc9c39ee6625a807dc139eb688"
+    },
+    {
+      "id": "orchard-park-1973",
+      "year": 2006,
+      "games": 25,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ralph_Wilson_Stadium.jpg",
+      "response": "429 text/html; charset=utf-8",
+      "decoded": false,
+      "independentRequest": "The same URL returned a JPEG via the web viewer.",
+      "alternatePreview": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ralph_Wilson_Stadium.jpg/960px-Ralph_Wilson_Stadium.jpg",
+        "response": "200 image/jpeg",
+        "checked": "2026-12-29",
+        "method": "Received image, decoded and visually checked against source.",
+        "mime": "image/jpeg",
+        "size": "960 × 638",
+        "sha256": "2cc21f7e3765c60da972199e0edfdcbcf9caa7bdf3bfd95d969fbbb27be918ca"
+      }
+    },
+    {
+      "id": "ford-field",
+      "year": 2006,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ford_Field.jpg/960px-Ford_Field.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        1284
+      ],
+      "sha256": "5ecfe61b2827de13db4abfc4c19dc7f397485e49de5746a5bcd621da409db6c9"
+    },
+    {
+      "id": "state-farm-stadium",
+      "year": 2008,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/University_of_Phoenix_Stadium_aerial.jpg/960px-University_of_Phoenix_Stadium_aerial.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "4d5b3e58d0286fc9b203ffd2f39d818e73e1ed68e6ee74178587097dc347e297"
+    },
+    {
+      "id": "at&t-stadium",
+      "year": 2009,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cowboys_stadium.JPG/960px-Cowboys_stadium.JPG",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "c47e935919ba6c8553af8f5cfea97eb9614eff467c0da0b1a6913ed326df1677"
+    },
+    {
+      "id": "bank-of-america-stadium",
+      "year": 2019,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg/960px-Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "d5f9023be63b8d2885e4fe7d851fd891398a3e3c3efcb7ced2df63d265032e35"
+    },
+    {
+      "id": "levi's-stadium",
+      "year": 2014,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Panoramic_view_of_Levi%27s_Stadium.jpg/960px-Panoramic_view_of_Levi%27s_Stadium.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        384
+      ],
+      "sha256": "c20504cd3aef4912e64df9a8bf66cc0935fc49386f8b4a2cb413cf51fee528e9"
+    },
+    {
+      "id": "lambeau-field",
+      "year": 2011,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lambeau_Field.jpg/960px-Lambeau_Field.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "hard-rock-stadium",
+      "year": 2007,
+      "games": 33,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Dolphin_Stadium.jpg/960px-Dolphin_Stadium.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        639
+      ],
+      "sha256": "096fab1235863ff56930ac60c834c4dc255cb17af678d2d27716670ad8642332"
+    },
+    {
+      "id": "allegiant-stadium",
+      "year": 2022,
+      "games": 34,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg/960px-Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        571
+      ],
+      "sha256": "1d48a88288eaed9e03af8714e9ad0d4e682723e56cad6fdd2ff79820f4fc7724"
+    },
+    {
+      "id": "wembley-stadium",
+      "year": 2022,
+      "games": 4,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Wembley_Stadium_Post_Women%27s_Euro_2022_final_-_geograph.org.uk_-_7395348.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        4032,
+        2268
+      ],
+      "sha256": "f19368db9a64696577ea3dcd202ba3406bb9f1476538963ad63838dd8e931d3f"
+    },
+    {
+      "id": "tottenham-stadium",
+      "year": 2022,
+      "games": 8,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg/960px-Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        384
+      ],
+      "sha256": "66301dd2eb62715db491fc8d9dece7522c561b3bc8f0a7bd8ea53d8271c7b373"
+    },
+    {
+      "id": "deutsche-bank-park",
+      "year": 2006,
+      "games": 2,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/MJL_Waldstadion_2006_3.jpg/960px-MJL_Waldstadion_2006_3.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        350
+      ],
+      "sha256": "10ddb8fc33c59bb62be736313a53baf2af2a542993fea7f0bf623505bf686759"
+    },
+    {
+      "id": "arena-corinthians",
+      "year": 2018,
+      "games": 2,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Arena_Corinthians_2.jpg/960px-Arena_Corinthians_2.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "595a3953e72e37d3b4a6b38b2a894038419f673fb178304166e0b04b5577cc05"
+    },
+    {
+      "id": "allianz-arena",
+      "year": 2022,
+      "games": 2,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/20220908_Fr%C3%B6ttmaning_01.jpg/960px-20220908_Fr%C3%B6ttmaning_01.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        641
+      ],
+      "sha256": "9f06c9d26a1a25b6ca4b8a01d3d3426535a784fc37a30e291ccdf692f0142b56"
+    },
+    {
+      "id": "croke-park",
+      "year": 2018,
+      "games": 1,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Croke_Park_2018.jpg/960px-Croke_Park_2018.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        274
+      ],
+      "sha256": "fd3582bcb90df0af97c8c000734b462fe6a929fedaadc1d07179a2e8abf388f6"
+    },
+    {
+      "id": "olympiastadion-berlin",
+      "year": 2011,
+      "games": 1,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Olympiastadion_Berlin_-_panorama.JPG/960px-Olympiastadion_Berlin_-_panorama.JPG",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        355
+      ],
+      "sha256": "d8eccd342c91cf676bb0aeb82b499fb24af4929444da190d1a2c1fecacb70581"
+    },
+    {
+      "id": "santiago-bernabeu",
+      "year": 2024,
+      "games": 2,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/M-estadio-santiago-bernabeu-diciembre-2024-a.jpg/960px-M-estadio-santiago-bernabeu-diciembre-2024-a.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "f1357b9ea90e078d1610b549da64103e0a938e3744f715ac5101c4bd41da76c5"
+    },
+    {
+      "id": "melbourne-cricket-ground",
+      "year": 2023,
+      "games": 1,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/AUS_Melbourne%2C_Melbourne%2C_Melbourne_Cricket_Ground_009.jpg/960px-AUS_Melbourne%2C_Melbourne%2C_Melbourne_Cricket_Ground_009.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        960
+      ],
+      "sha256": "18c8672205b06682dddd069f9ffbfa37624f61e2cf1c52c0d5cf6cde188c1318",
+      "visualReview": "The selected 2023 preview shows an acknowledgment plaque only. This is a subject mismatch despite HTTP 200. A verified 2026 exterior appears in modern-photos.json."
+    },
+    {
+      "id": "orchard-park-2026",
+      "year": 2025,
+      "games": 8,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/New_Highmark_Stadium_construction%2C_2025.webp/960px-New_Highmark_Stadium_construction%2C_2025.webp",
+      "response": "200 image/webp",
+      "decoded": true,
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "1714833a3dec0151206cd2be7c040a68fa22076d993c4fa9d7492c006fbb57e0",
+      "visualReview": "This is a labeled construction reference. The separate 2026 views show the opened building."
+    },
+    {
+      "id": "maracana-stadium",
+      "year": 2016,
+      "games": 1,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Est%C3%A1dio_Maracan%C3%A3.jpg/960px-Est%C3%A1dio_Maracan%C3%A3.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        640
+      ],
+      "sha256": "cd92622aee417bea73c0b5bf19d85c8db70dc6cd9b92d91d6f32ecf1485570a7"
+    },
+    {
+      "id": "stade-de-france",
+      "year": 2024,
+      "games": 1,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Stade_de_France_5_August_2024.jpg/960px-Stade_de_France_5_August_2024.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "c6b4d9feeed9b19e36addecf9770815354481ec91bf805643b325802de89ae2f"
+    },
+    {
+      "id": "azteca-stadium",
+      "year": 2022,
+      "games": 1,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Panorama_oeste_Estadio_Azteca.jpg/960px-Panorama_oeste_Estadio_Azteca.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ],
+      "sha256": "f0acb6f4f65c2c02dcae56fecd007d2c5fc2f6727aef72c9a8f0e4b7ce365420"
+    }
+  ]
+}
