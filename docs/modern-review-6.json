@@ -1,0 +1,131 @@
+{
+  "scope": "2023–26 completed games at f4551e6. Research only. Count each candidate once.",
+  "source": "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+  "feedBlob": "b6a06f52ad57609e251faf91d0942f7a2cc1d4c6",
+  "names": "modern-names-6.json",
+  "bySeason": {
+    "2023": {
+      "scoresMatched": 285,
+      "postseason": 13,
+      "candidates": 267,
+      "matchingLabels": 234,
+      "proposalPreferredToFeed": 25,
+      "proposalNameCorrected": 8,
+      "existingOverridesPreserved": 5
+    },
+    "2024": {
+      "scoresMatched": 285,
+      "postseason": 13,
+      "candidates": 267,
+      "matchingLabels": 226,
+      "existingOverridesPreserved": 5,
+      "proposalPreferredToFeed": 41
+    },
+    "2025": {
+      "scoresMatched": 285,
+      "postseason": 13,
+      "candidates": 265,
+      "matchingLabels": 224,
+      "existingOverridesPreserved": 7,
+      "proposalPreferredToFeed": 41
+    },
+    "2026": {
+      "scoresMatched": 239,
+      "candidates": 230,
+      "matchingLabels": 230,
+      "localDateExceptions": 1,
+      "existingOverridesPreserved": 9,
+      "newBuffaloBuilding": 7
+    }
+  },
+  "totals": {
+    "scoresMatched": 1094,
+    "postseason": 39,
+    "candidates": 1029,
+    "matchingLabels": 914,
+    "proposalPreferredToFeed": 107,
+    "proposalNameCorrected": 8,
+    "existingOverridesPreserved": 26,
+    "localDateExceptions": 1,
+    "newBuffaloBuilding": 7
+  },
+  "regularNameCorrections": {
+    "2023-REG-KC-JAX": "EverBank Stadium",
+    "2023-REG-HOU-JAX": "EverBank Stadium",
+    "2023-REG-IND-JAX": "EverBank Stadium",
+    "2023-REG-SF-JAX": "EverBank Stadium",
+    "2023-REG-TEN-JAX": "EverBank Stadium",
+    "2023-REG-CIN-JAX": "EverBank Stadium",
+    "2023-REG-BAL-JAX": "EverBank Stadium",
+    "2023-REG-CAR-JAX": "EverBank Stadium"
+  },
+  "postseasonNameCorrections": {
+    "2024-01-15-PIT-BUF": "Highmark Stadium",
+    "2024-01-21-KC-BUF": "Highmark Stadium",
+    "2025-01-12-DEN-BUF": "Highmark Stadium",
+    "2025-01-19-BAL-BUF": "Highmark Stadium",
+    "2025-02-09-KC-PHI": "Caesars Superdome",
+    "2026-01-11-BUF-JAX": "EverBank Stadium"
+  },
+  "existingDifferences": {
+    "2023-REG-JAX-BUF": [
+      "Tottenham Hotspur Stadium",
+      "Tottenham Stadium"
+    ],
+    "2023-REG-BAL-TEN": [
+      "Tottenham Hotspur Stadium",
+      "Tottenham Stadium"
+    ],
+    "2024-REG-NYJ-MIN": [
+      "Tottenham Hotspur Stadium",
+      "Tottenham Stadium"
+    ],
+    "2024-REG-JAX-CHI": [
+      "Tottenham Hotspur Stadium",
+      "Tottenham Stadium"
+    ],
+    "2025-REG-KC-LAC": [
+      "Arena Corinthians",
+      "SoFi Stadium"
+    ],
+    "2025-REG-MIN-PIT": [
+      "Croke Park",
+      "Acrisure Stadium"
+    ],
+    "2025-REG-MIN-CLE": [
+      "Tottenham Hotspur Stadium",
+      "FirstEnergy Stadium"
+    ],
+    "2025-REG-DEN-NYJ": [
+      "Tottenham Hotspur Stadium",
+      "MetLife Stadium"
+    ],
+    "2025-REG-LAR-JAX": [
+      "Wembley Stadium",
+      "TIAA Bank Stadium"
+    ],
+    "2025-REG-ATL-IND": [
+      "Olympiastadion",
+      "Lucas Oil Stadium"
+    ],
+    "2025-REG-WAS-MIA": [
+      "Santiago Bernabéu",
+      "Hard Rock Stadium"
+    ],
+    "2026-REG-BAL-DAL": [
+      "Maracanã Stadium",
+      "Maracana Stadium"
+    ],
+    "2026-REG-CIN-ATL": [
+      "Santiago Bernabéu",
+      "Bernabeu"
+    ],
+    "2026-REG-NE-DET": [
+      "Allianz Arena (FC Bayern Munich Stadium)",
+      "FC Bayern Munich Stadium"
+    ]
+  },
+  "feedOnlyCompleted": [
+    "2026_16_NYG_DET"
+  ]
+}

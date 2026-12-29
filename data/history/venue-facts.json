@@ -31,6 +31,8 @@
   "pontiac-silverdome": {"point": [695.9, 193.3], "source": "https://en.wikipedia.org/wiki/Pontiac_Silverdome", "coordinates": [42.64583, -83.255]},
   "qualcomm-stadium": {"point": [101.9, 384.4], "source": "https://en.wikipedia.org/wiki/San_Diego_Stadium", "coordinates": [32.78306, -117.11944], "opened": 1967, "capacity": 70561},
   "rca-dome": {"point": [655.8, 263.0], "source": "https://en.wikipedia.org/wiki/RCA_Dome", "coordinates": [39.7636583, -86.1633194], "opened": 1984},
+  "research-corcoranfield": {"point": [685.7, 273.5], "source": "https://en.wikipedia.org/wiki/Corcoran_Stadium", "coordinates": [39.148542, -84.478504], "precision": "facility", "confidence": "medium"},
+  "research-eriestadium": {"point": [748.9, 197.3], "source": "https://en.wikipedia.org/wiki/Erie_Veterans_Memorial_Stadium", "coordinates": [42.11139, -80.07222], "precision": "facility", "confidence": "medium", "opened": 1924},
   "rice-stadium": {"point": [501.4, 495.9], "source": "https://en.wikipedia.org/wiki/Rice_Stadium_(Rice_University)", "coordinates": [29.71639, -95.40917], "opened": 1950},
   "rogers-centre": {"point": [754.0, 161.8], "source": "https://en.wikipedia.org/wiki/Rogers_Centre", "coordinates": [43.64139, -79.38917], "opened": 1989},
   "rose-bowl": {"point": [90.1, 350.1], "source": "https://en.wikipedia.org/wiki/Rose_Bowl_(stadium)", "coordinates": [34.161, -118.168], "opened": 1922},

@@ -1,0 +1,514 @@
+{
+  "checked": "2026-12-29",
+  "scope": "Display seasons are inclusive at start and exclusive at end, matching data/history/periods.json. These are digital representations of dated designs. A wordmark is not evidence of what appeared on a uniform. Windows may be shorter than the life of a mark.",
+  "method": "Inspect the linked Commons image or the specified Commons preview. Compare its credit, description and visual design with club accounts or SportsLogos.net entries. Commons often cites SportsLogos.net, so the latter is a design and dating reference, not always independent corroboration. The app uses only Commons URLs. No image files are redistributed.",
+  "availability": {
+    "viewed": "Original PNG opened and visually inspected on the check date. This is a point-in-time check. Remote loading may fail.",
+    "previouslyDecoded": "Existing GIF decoded on 2026-12-28. Metadata reviewed again, but direct access via the research tool was unavailable on the check date. No use expansion.",
+    "viewedPreview": "The 250 px PNG preview was opened and visually checked. The research tool did not expose the original SVG. The app requests only the checked PNG."
+  },
+  "rights": {
+    "PD-textlogo": "Commons identifies these files as simple lettering or shapes below the copyright originality threshold.",
+    "PD-US": "Commons lists the 1920 Chicago Cardinals and 1922 Canton Bulldogs graphics as public domain in the United States.",
+    "PD-US-no-notice": "Commons reports US publication without a copyright notice between 1931 and 1977. Check other jurisdictions separately."
+  },
+  "restrictions": "Credits follow Commons. The source assessments do not grant trademark rights. Use for historical team identification only. Avoid endorsement claims. Review rights before reuse in other contexts or jurisdictions.",
+  "marks": [
+    {
+      "id": "ARI",
+      "subject": "Chicago Cardinals",
+      "start": 1920,
+      "end": 1935,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Chicago_Cardinals_logo.png",
+      "credit": "Unknown artist",
+      "rightsId": "PD-US",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/4629/Chicago-Cardinals-Logo/1920/Primary-Logo"
+      ],
+      "note": "The 1920–34 double C was already in use in the app. Exclude the later Chicago years."
+    },
+    {
+      "id": "ATL",
+      "subject": "Atlanta Falcons",
+      "start": 1998,
+      "end": 2003,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Atlanta_Falcons_1990s_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Atlanta_Falcons_1990s_wordmark.png",
+      "credit": "Atlanta Falcons",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/303/Atlanta-Falcons-Logo/1998/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "BUF",
+      "subject": "Buffalo Bills",
+      "start": 1970,
+      "end": 1974,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Buffalo_Bills_classic_logo.svg",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Buffalo_Bills_classic_logo.svg/250px-Buffalo_Bills_classic_logo.svg.png",
+      "credit": "Buffalo Bills via NFL Communications",
+      "rightsId": "PD-US-no-notice",
+      "availability": "viewedPreview",
+      "dating": [
+        "https://www.buffalobills.com/news/april-5-in-bills-history-charging-buffalo-introduced-as-bills-logo-15104242",
+        "https://www.buffalobills.com/photos/photos-buffalo-bills-uniforms-through-the-years"
+      ],
+      "note": "The standing red buffalo debuted in 1962 in the AFL. Use from the 1970 NFL merger through the 1973 season, before the April 1974 replacement. This is a digital reproduction."
+    },
+    {
+      "id": "CAR",
+      "subject": "Carolina Panthers",
+      "start": 1996,
+      "end": 2012,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carolina_Panthers_wordmark_(1996_-_2011).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Carolina_Panthers_wordmark_%281996_-_2011%29.png",
+      "credit": "Carolina Panthers",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/351/Carolina-Panthers-Logo/1996/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "CHI",
+      "subject": "Chicago Bears",
+      "start": 1962,
+      "end": 1973,
+      "kind": "Helmet mark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_white_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Chicago_Bears_white_logo.png",
+      "credit": "Chicago Bears",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.chicagobears.com/news/bears-to-wear-white-c-on-helmets-sunday",
+        "https://www.sportslogos.net/logos/view/4611/Chicago-Bears-Logo/1962/Helmet-Logo"
+      ],
+      "note": "The club dates its white C to 1962–72. Do not infer the 1973 trim."
+    },
+    {
+      "id": "CHI",
+      "subject": "Chicago Bears",
+      "start": 1974,
+      "end": 2027,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_blue_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Chicago_Bears_blue_wordmark.png",
+      "credit": "Chicago Bears",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/365/Chicago-Bears-Logo/1974/Wordmark-Logo"
+      ],
+      "note": "The blue wordmark continues in use. Display through the archive cutoff."
+    },
+    {
+      "id": "CIN",
+      "subject": "Cincinnati Bengals",
+      "start": 1970,
+      "end": 1971,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cincinnati_Bengals_wordmark_(1968-1970).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Cincinnati_Bengals_wordmark_%281968-1970%29.png",
+      "credit": "Cincinnati Bengals",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/jp1nmu464mcbgnuoy43l/Cincinnati-Bengals-Logo/1968/Wordmark-Logo"
+      ],
+      "note": "Introduced in the AFL in 1968. NFL scope begins in 1970."
+    },
+    {
+      "id": "CIN",
+      "subject": "Cincinnati Bengals",
+      "start": 1997,
+      "end": 2004,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cincinnati_Bengals_orange_wordmark_(1997-2003).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Cincinnati_Bengals_orange_wordmark_%281997-2003%29.png",
+      "credit": "Cincinnati Bengals",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/380/Cincinnati-Bengals-Logo/1997/Wordmark-Logo"
+      ],
+      "note": "Orange arched version."
+    },
+    {
+      "id": "DEN",
+      "subject": "Denver Broncos",
+      "start": 1970,
+      "end": 1997,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Denver_Broncos_wordmark_(1968_-_1996).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Denver_Broncos_wordmark_%281968_-_1996%29.png",
+      "credit": "Denver Broncos",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/463/Denver-Broncos-Logo/1968/Wordmark-Logo"
+      ],
+      "note": "Introduced in the AFL in 1968. NFL scope begins in 1970."
+    },
+    {
+      "id": "DET",
+      "subject": "Detroit Lions",
+      "start": 1970,
+      "end": 2009,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Detroit_Lions_old_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Detroit_Lions_old_wordmark.png",
+      "credit": "Detroit Lions",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/475/Detroit-Lions-Logo/1970/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "GB",
+      "subject": "Green Bay Packers",
+      "start": 1959,
+      "end": 1970,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Green_Bay_Packers_green_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/35/Green_Bay_Packers_green_wordmark.png",
+      "credit": "Green Bay Packers",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/565/Green-Bay-Packers-Logo/1959/Wordmark-Logo"
+      ],
+      "note": "The green wordmark continued after 1969. Here it covers seasons before the oval G."
+    },
+    {
+      "id": "GB",
+      "subject": "Green Bay Packers",
+      "start": 1970,
+      "end": 1980,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Green_Bay_Packers_old_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Green_Bay_Packers_old_logo.png",
+      "credit": "Green Bay Packers",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/560/Green-Bay-Packers-Logo/1961/Primary-Logo",
+        "https://www.packers.com/news/the-g-stands-for-green-bay-15940711"
+      ],
+      "note": "The club historian dates the transition from football to oval shape to before the 1970 season. Restrict the older oval to 1970–79. This does not establish what every player wore."
+    },
+    {
+      "id": "IND",
+      "subject": "Baltimore Colts",
+      "start": 1979,
+      "end": 1984,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Indianapolis_Colts_old_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Indianapolis_Colts_old_logo.png",
+      "credit": "Indianapolis Colts",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/329/Baltimore-Colts-Logo/1979/Primary-Logo"
+      ],
+      "note": "Royal blue horseshoe for the 1953 franchise. Exclude the earlier Baltimore club."
+    },
+    {
+      "id": "IND",
+      "subject": "Indianapolis Colts",
+      "start": 1984,
+      "end": 1997,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Indianapolis_Colts_old_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Indianapolis_Colts_old_logo.png",
+      "credit": "Indianapolis Colts",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/gqyhjnz1p9jgdec4g6x2o0u1o/Indianapolis-Colts-Logo/1984/Primary-Logo",
+        "https://www.sportslogos.net/logos/view/329/Baltimore-Colts-Logo/1979/Primary-Logo"
+      ],
+      "note": "The archive describes the 1984 Indianapolis logo as the same as Baltimore. Hold the 1997 revision for a separate color comparison."
+    },
+    {
+      "id": "JAX",
+      "subject": "Jacksonville Jaguars",
+      "start": 1995,
+      "end": 1999,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Jacksonville_Jaguars_first_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Jacksonville_Jaguars_first_wordmark.png",
+      "credit": "Jacksonville Jaguars",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/609/Jacksonville-Jaguars-Logo/1995/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "MIA",
+      "subject": "Miami Dolphins",
+      "start": 1980,
+      "end": 1997,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Miami_Dolphins_wordmark_(1980_-_1996).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Miami_Dolphins_wordmark_%281980_-_1996%29.png",
+      "credit": "Miami Dolphins",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/868/Miami-Dolphins-Logo/1980/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "MIA",
+      "subject": "Miami Dolphins",
+      "start": 1997,
+      "end": 2013,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Miami_Dolphins_first_1997_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Miami_Dolphins_first_1997_wordmark.png",
+      "credit": "Miami Dolphins",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/873/Miami-Dolphins-Logo/1997/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "MIN",
+      "subject": "Minnesota Vikings",
+      "start": 1961,
+      "end": 1982,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Minnesota_Vikings_wordmark_(1961_-_1981).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Minnesota_Vikings_wordmark_%281961_-_1981%29.png",
+      "credit": "Minnesota Vikings",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/l7kw5ehvekpse7cpir8g/Minnesota-Vikings-Logo/1961/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "MIN",
+      "subject": "Minnesota Vikings",
+      "start": 1982,
+      "end": 2004,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Minnesota_Vikings_wordmark_(1982_-_2003).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Minnesota_Vikings_wordmark_%281982_-_2003%29.png",
+      "credit": "Minnesota Vikings",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/884/Minnesota-Vikings-Logo/1982/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "NE",
+      "subject": "New England Patriots",
+      "start": 1971,
+      "end": 1993,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_England_Patriots_wordmark_(1960_-_1992).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/New_England_Patriots_wordmark_%281960_-_1992%29.png",
+      "credit": "New England Patriots",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/893/New-England-Patriots-Logo/1971/Wordmark-Logo"
+      ],
+      "note": "New England identity only. Exclude the Boston years."
+    },
+    {
+      "id": "NE",
+      "subject": "New England Patriots",
+      "start": 1993,
+      "end": 2000,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_England_Patriots_wordmark_(1993_-_1999).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/New_England_Patriots_wordmark_%281993_-_1999%29.png",
+      "credit": "New England Patriots",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/577ntvm19v52fe8nthrw3k2fi/New-England-Patriots-Logo/1993/Wordmark-Logo"
+      ]
+    },
+    {
+      "id": "NO",
+      "subject": "New Orleans Saints",
+      "start": 1967,
+      "end": 2000,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_Orleans_Saints_(1967_-_1999).png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/New_Orleans_Saints_%281967_-_1999%29.png",
+      "credit": "New Orleans Saints",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/909/New-Orleans-Saints-Logo/1967/Primary-Logo"
+      ]
+    },
+    {
+      "id": "NYG",
+      "subject": "New York Giants",
+      "start": 1961,
+      "end": 1975,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Giants_1961-1974.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Giants_1961-1974.png",
+      "credit": "New York Giants",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/ea3128090ktaafqne5s0/New-York-Giants-Logo/1961/Primary-Logo",
+        "https://www.giants.com/photos/new-york-giants-team-photos-11252839"
+      ],
+      "note": "Lowercase ny. Exclude the 1975 interlocking NY."
+    },
+    {
+      "id": "NYG",
+      "subject": "New York Giants",
+      "start": 1976,
+      "end": 2000,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Giants_1976-1999.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Giants_1976-1999.png",
+      "credit": "New York Giants",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/nafrv1dliq98g46e9ksl/New-York-Giants-Logo/1976/Primary-Logo"
+      ]
+    },
+    {
+      "id": "NYJ",
+      "subject": "New York Jets",
+      "start": 1978,
+      "end": 1998,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:New_York_Jets_Logo_1978-1997.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/New_York_Jets_Logo_1978-1997.png",
+      "credit": "New York Jets",
+      "rightsId": "PD-textlogo",
+      "availability": "viewed",
+      "dating": [
+        "https://sportslogos.net/logos/view/5gtfjeljv9kf52bdv9otg3fhf/New-York-Jets-Logo/1978/Primary-Logo"
+      ]
+    },
+    {
+      "id": "TEN",
+      "subject": "Houston Oilers",
+      "start": 1980,
+      "end": 1997,
+      "kind": "Wordmark",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Houston_oilers_wordmark_1980-1996.gif",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Houston_oilers_wordmark_1980-1996.gif",
+      "credit": "Unknown artist",
+      "rightsId": "PD-textlogo",
+      "availability": "previouslyDecoded",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/585/Houston-Oilers-Logo/1980/Wordmark-Logo"
+      ],
+      "note": "Existing file. Keep outside the Tennessee period."
+    },
+    {
+      "id": "joint44",
+      "subject": "Card-Pitt",
+      "start": 1944,
+      "end": 1945,
+      "kind": "Primary logo",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Card-Pitt_logo.gif",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Card-Pitt_logo.gif",
+      "credit": "Pittsburgh Steelers and the Cardinals franchise",
+      "rightsId": "PD-textlogo",
+      "availability": "previouslyDecoded",
+      "dating": [
+        "https://sportslogos.net/logos/view/493369031944/Card-Pitt-Logo/1944/Primary-Logo"
+      ],
+      "note": "Existing file. The combination has its own identity and is distinct from either parent club."
+    },
+    {
+      "id": "canton",
+      "subject": "Canton Bulldogs",
+      "start": 1922,
+      "end": 1923,
+      "kind": "Championship graphic",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bulldogs.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Bulldogs.png",
+      "credit": "Unknown artist",
+      "rightsId": "PD-US",
+      "availability": "viewed",
+      "dating": [
+        "https://www.profootballhof.com/football-history/decade-by-decade-the-1920s-and-providence"
+      ],
+      "note": "The existing graphic commemorates the 1922 championship. The Hall of Fame confirms the title. Restrict to that season, including when viewing individual games as season context. No evidence of a general team badge or its use at any specific game."
+    }
+  ],
+  "holds": [
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tornadoeslogo.gif",
+      "reason": "Modern own-work image. Contemporary evidence of the Tornadoes design is missing."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cincinnati_Celts_team_logo.svg",
+      "reason": "A 2024 reconstruction needs contemporary Cincinnati Celts corroboration."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1961–1969).png",
+      "reason": "Commons lacks the original artist and source for this Lions design."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cincinnati_Bengals_wordmark_(1971-1996).png",
+      "reason": "The Cincinnati wordmark could not be opened in the direct check. Recheck the original before integration."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:1999-2002_Browns_Script.png",
+      "reason": "Conflicting Browns script dates. Confirm against contemporary game programs."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Houston_Oilers_logo.png",
+      "reason": "The source dates this Oilers drawing to the 1970s. The publication and color version need confirmation."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_wordmark.png",
+      "reason": "The Chicago Cardinals lettering is an adaptation. Seek a period application."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_orange_logo.png",
+      "reason": "This plain orange C lacks the trim shown in dated Bears logos."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baltimore_Colts_wordmark.png",
+      "reason": "The modern lettering adaptation differs from the full horse motif reproduced in the 1958 Colts guide. See https://commons.wikimedia.org/wiki/File:Baltimore_Memorial_Stadium_1958.jpeg."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dallas_Cowboys_old_logo.svg",
+      "reason": "The 2012 redraw uses a dark star derived from a modern file. The design archive identifies the original as royal blue. Confirm the hue and 1964 transition before selecting a version.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/4612/Dallas-Cowboys-Logo/1960/Primary-Logo",
+        "https://www.dallascowboys.com/news/nfl-to-allow-alternate-helmets-in-2022",
+        "https://www.dallascowboys.com/news/cowboys-unveil-alternate-helmet-for-2022-season"
+      ]
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Rochester_Jeffersons_Logo.webp",
+      "reason": "The script image cites a modern StatMuse page. The uploader’s CC0 claim and a circa 1920 date need verification against period material."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Cleveland_Browns_Temporary_Helmet_Logo_1965.PNG",
+      "reason": "Contributor reconstruction of a proposed CB helmet design. An actual game appearance has not been verified."
+    }
+  ]
+}

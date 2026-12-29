@@ -16,7 +16,7 @@ const names=Object.keys(sites);
 supplement(sites,venues);
 assert.equal(sites["Bellevue Field"].id,"research-bellevueparkstadium");
 assert.equal(sites["Bellevue Park"].id,sites["Bellevue Field"].id);
-assert.equal(names.filter(n=>sites[n].map||sites[n].point).length,207);
+assert.equal(names.filter(n=>sites[n].map||sites[n].point).length,210);
 const kc=sites["Municipal Stadium (Kansas City, Missouri)"];
 assert.equal(sites["Muehlebach Field"].id,kc.id);
 assert.deepEqual(sites["Muehlebach Field"].point,kc.point);

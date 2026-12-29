@@ -2,7 +2,7 @@ import {paintTeam} from "./colors.js";
 import {teamMark} from "./era.js";
 
 // Use the schedule's existing trigger, search, Done button and chip tray.
-export function archivePicker({league,teams,conf,team,conference,division,opponent,venue,clear}){
+export function archivePicker({league,year,teams,conf,team,conference,division,opponent,venue,clear}){
   const get=id=>document.getElementById(id);
   const active=team.value||division.value||conference.value;
   const name=team.value?team.selectedOptions[0].text:active;
@@ -59,7 +59,7 @@ export function archivePicker({league,teams,conf,team,conference,division,oppone
       b.dataset.search=(t.id+" "+t.name).toLowerCase();
       b.setAttribute("aria-pressed",String(t.id===team.value));
       paintTeam(b,league.teamById.get(t.id));
-      b.prepend(teamMark(t.id,t.name,league));
+      b.prepend(teamMark(t.id,t.name,league,{year}));
       list.append(b);
     }
     grid.append(section);

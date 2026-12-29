@@ -184,7 +184,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     const {games,teams,names}=seasons.get(year);
     const periodAt=(id,y)=>{const rs=identities.get(id)??[];return rs.find(p=>p.start<=y&&y<p.end)??rs.filter(p=>p.start<=y).at(-1)??rs[0]??{};};
     const name=id=>names.get(id)??periodName(periodAt(id,year));
-    const mark=id=>teamMark(id,name(id),league);
+    const mark=id=>teamMark(id,name(id),league,{year});
     function openRange(start,end=start,opponent=""){
       if(start===end && seasons.has(start)){
         range.value=start;
@@ -359,7 +359,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     content.replaceChildren(filters,secondary);
     if(!root.hidden)pages.selected?.(teamId,opponentId,divisionId||conferenceId?eligible.map(t=>t.id):[]);
     const clear=()=>{branchStack.length=0;conferenceId=divisionId=teamId=opponentId=siteId="";render();};
-    pages.restorePicker=()=>archivePicker({league,teams:sorted,conf,team,conference,division,opponent,venue,clear});
+    pages.restorePicker=()=>archivePicker({league,year,teams:sorted,conf,team,conference,division,opponent,venue,clear});
     if(!root.hidden)pages.restorePicker();
     if(pages.year!==year && !root.hidden)pages.show(year);
     const logo=document.querySelector(".brand a");
