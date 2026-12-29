@@ -113,14 +113,15 @@ export function seasonBody(league, season, mine, history = null) {
       }
       list.append(row);
     }
-    body.append(el("div", "pr-group", el("h4", null, title), el("p", "muted", host ? `${note} The ${host} hosts in ${season.season}.` : note), list));
+    const description = kind === "conference_standings" ? "muted rot-standings-description" : "muted";
+    body.append(el("div", "pr-group", el("h4", null, title), el("p", description, host ? `${note} The ${host} hosts in ${season.season}.` : note), list));
   }
   return body;
 }
 
 let open = null;
 
-export async function openRotation(league, year, mine) {
+export async function openRotation(league, year, mine, { focusStandings = false } = {}) {
   open?.close();
   const index = await loadSeasonIndex();
   let i = Math.max(0, index.findIndex((e) => e.season === year));
@@ -160,12 +161,15 @@ export async function openRotation(league, year, mine) {
     const b = seasonBody(league, season, mine, history);
     if (dir) b.classList.add(dir > 0 ? "from-right" : "from-left");
     body.replaceChildren(b);
+    const focusDescription = () => body.querySelector(".rot-standings-description")?.scrollIntoView({block:"center"});
     body.scrollTop = 0;
+    if (focusStandings) focusDescription();
     if (!history) getHistory().then(h => {
       if (t !== token || !dlg.open) return;
       const scroll = body.scrollTop;
       body.replaceChildren(seasonBody(league, season, mine, h));
-      body.scrollTop = scroll;
+      if (focusStandings) focusDescription();
+      else body.scrollTop = scroll;
     });
   }
   prev.addEventListener("click", () => show(i - 1, -1));

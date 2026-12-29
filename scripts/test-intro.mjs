@@ -117,6 +117,11 @@ assert.equal(placeThoughtBubble({width:320,height:510},null,{width:300,height:25
 assert.equal(placeThoughtBubble({width:320,height:260},{x:160,y:125,width:12,height:12},{width:250,height:160}),null,"never cap or clip a bubble to fit an impossible placement");
 assert.equal(TOUR_STEPS.length, 8, "paired views share their slide");
 assert.deepEqual(TOUR_STEPS.slice(-2).map(s=>s.preview),["stadium","game"]);
+const storyPins = [{x:196,y:241,width:22,height:22},{x:298,y:336,width:22,height:22}];
+const miami = placeThoughtBubble({width:390,height:608},storyPins[1],{width:184,height:135},storyPins,false,"MIA");
+assert.ok(miami.x < 190 && miami.x+miami.width >= 190 && miami.x+miami.width < 230 && miami.y < 283 && miami.y+miami.height > 283,"cover Oklahoma and clear Tennessee");
+const mahomes = placeThoughtBubble({width:390,height:606},storyPins[0],{width:248,height:80},storyPins,false,"KC");
+assert.ok(mahomes.y > 298,"lower than the old Miami bubble");
 const clearPin = {x:420,y:230,width:12,height:12};
 const priorPin={x:480,y:242,width:18,height:18};
 const clearBubble=placeThoughtBubble({width:1000,height:480},clearPin,{width:248,height:84},[priorPin]);
@@ -227,6 +232,7 @@ for (const [i, [team, name, start, end]] of examples.entries()) {
   narration.push(bubble.textContent);
   if (team === "CHI") {
     assert.ok(script().textContent.includes(TOUR_STEPS[0].text[5]), "concluding paragraph remains in the bottom panel");
+    assert.equal(script().children[0],script().querySelector(".intro-conclusion"),"closing pitch precedes the stadium card");
     narration.push(TOUR_STEPS[0].text[5]);
   }
   const card = script().querySelector(".sf-toggle");
@@ -346,7 +352,7 @@ for (let i=1; i<TOUR_STEPS.length; i++) {
     assert.equal(script().querySelector("h2").textContent,"Make it yours");
     const actions=script().querySelectorAll(".intro-plan-action");
     assert.equal(actions.length,4,"all four features accessible in one slide");
-    assert.deepEqual(actions.map(n=>n.textContent),["Add a matchup","Possible destinations","Share Game Plan","My Visits"]);
+    assert.deepEqual(actions.map(n=>n.textContent),["Add a matchup","View Game Plan","Share Game Plan","My Visits"]);
     const finalCount=dialog().querySelector(".intro-counter").textContent;
     for (const [index,command] of ["game","plan","share","visits"].entries()) {
       actions[index].click();
@@ -530,6 +536,7 @@ assert.ok(!rotation.querySelector(".rot-formula"), "no big formula box");
 assert.match(rotation.textContent, /Division rivals · 6 games/);
 assert.ok(rotation.querySelectorAll(".pr-group").every(group => group.querySelector("p").textContent.length <= 155), "explanations are concise");
 assert.match(rotation.textContent, /Same-conference standings/);
+assert.match(rotation.querySelector(".rot-standings-description").textContent, /two remaining divisions/);
 assert.match(rotation.textContent, /one home and one away/i);
 assert.match(rotation.textContent, /2029/);
 assert.match(rotation.textContent, /AFC South hosts: 2030/);
