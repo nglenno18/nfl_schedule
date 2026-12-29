@@ -68,7 +68,7 @@ with sync_playwright() as pw:
         card=page.locator("#past .past-game[open]").first
         card.wait_for()
         card.get_by_text("Why They Play",exact=True).click()
-        card.get_by_text("documented postseason or championship context",exact=False).wait_for()
+        card.locator(".archive-explanation").filter(has_text="Portsmouth Spartans").wait_for()
         page.go_back()
         page.locator("#tm-map svg").wait_for()
         assert page.locator("#tm-year").input_value()=="1932"

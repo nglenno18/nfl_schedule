@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         assert q(".season-info").bounding_box()["height"]<=125
         counter=q(".game-position")
         q(".season-next").evaluate("b=>{for(let i=0;i<7;i++)b.click()}")
-        q(".venue-more summary").tap()
+        q(".season-stop .venue-more summary").tap()
         photo=q(".venue-photo img:not(.pending-media)")
         photo.wait_for()
         label=q(".season-map svg text").filter(has_text="Milwaukee County Stadium").first.bounding_box()

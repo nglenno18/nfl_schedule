@@ -1,0 +1,95 @@
+/* A game title is independently focusable inside a visit, plan or list. */
+button.game-open:not(.pl-bg) {
+  border:0; background:none; color:inherit; text-align:inherit; font-family:inherit;
+  font-size:inherit; max-width:100%; padding:.3rem 0; cursor:pointer;
+  text-decoration:underline; text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);
+  text-underline-offset:.18em;
+}
+button.game-open:hover, button.game-open:focus-visible { text-decoration-color:currentColor; }
+button.pl-bg { cursor:pointer; font-family:inherit; width:100%; }
+.pl-ranks summary { cursor:pointer; font-weight:700; color:var(--accent); padding:.8rem .3rem; }
+.pl-ranks[open] > summary { border-bottom:1px solid var(--line); }
+
+/* Compact scoreboard, independent of whether a result is available. */
+.game-scoreboard { gap:.3rem; padding:.45rem; }
+.game-scoreboard .score-status { font-size:.77rem; }
+.game-scoreboard .score-team {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:.18rem .45rem; padding:.3rem; min-width:0;
+}
+.game-scoreboard .score-team .era-mark { width:1.9rem; height:1.9rem; font-size:.75rem; }
+.game-scoreboard .score-team .score-club-name {
+  flex-basis:100%; font-size:.96rem; text-align:center; order:1; line-height:1.15;
+}
+.game-scoreboard .score-value { font-size:1.55rem; }
+.match-sheet .meta { font-size:.8rem; margin:.45rem 0; }
+.match-sheet .match-scroll, .match-sheet .match-detail { padding:.4rem .6rem; }
+.match-sheet .match-rotation, .archive-why .match-rotation {
+  background:var(--card); border:1px solid var(--line); border-radius:8px;
+  padding:.5rem; margin:.45rem 0; min-width:0; overflow-wrap:anywhere;
+}
+.match-rotation .match-row { padding:.35rem .22rem; }
+.match-rotation .pr-pair { flex-wrap:wrap; row-gap:.3rem; }
+.match-sheet .why, .archive-why {
+  margin:.5rem 0; padding:.5rem .65rem; border-radius:8px;
+  background:var(--chip); font-size:.87rem; line-height:1.38;
+}
+.archive-why .archive-explanation, .match-sheet .why p { margin:.2rem 0 0; }
+.archive-why .match-row { grid-template-columns:minmax(3rem,.65fr) 1fr auto 1fr; text-align:center; }
+.archive-why .archive-team { font-size:.8rem; }
+.archive-why .archive-sources { display:block; margin:.45rem 0 0; }
+.archive-why .archive-members { line-height:1.5; }
+:is(.archive-why,.match-sheet) button.why-h {
+  border:0; background:none; padding:0; cursor:pointer; color:var(--accent);
+  font-weight:750; font-size:.88rem; text-align:left; width:100%;
+}
+:is(.archive-why,.match-sheet) button.why-h::after { content:" ▾"; }
+:is(.archive-why,.match-sheet) button.why-h[aria-expanded=true]::after { content:" ▴"; }
+.archive-selected-game .past-game { padding:.25rem .6rem .6rem; }
+.archive-selected-game:not([hidden]) { max-width:44rem; margin-inline:auto; }
+.archive-selected-game .match-sources { font-size:.8rem; color:var(--muted); }
+#past .match-sources summary { display:block; padding:.45rem 0; }
+.match-sources summary::before { content:"▸ "; }
+.match-sources[open] summary::before { content:"▾ "; }
+.archive-selected-game .past-game > button { margin:.2rem .4rem .15rem 0; }
+
+.earlier-game.match-sheet { overflow:auto; }
+.tile .game.earlier-game.match-sheet { padding:2.5rem .75rem .75rem; }
+.earlier-game .game-scoreboard { flex:none; }
+.game .venue-toggle, .past-game .venue-card.sf-picked {
+  display:block; padding:.48rem; margin:.4rem 0; border:1px solid var(--line);
+  border-radius:.55rem; min-width:0; color:var(--fg); background:var(--card);
+}
+.game .venue-toggle > summary, .game .venue-toggle summary.venue-body,
+#past .past-game .venue-toggle .sf-toggle > summary {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.15rem .6rem;
+  font-size:.84rem; padding:0 2.75rem 0 0; align-items:center; text-align:left; min-height:44px;
+}
+.game .venue-toggle .sf-toggle-name, #past .past-game .venue-toggle .sf-toggle-name {
+  text-align:left; font-size:.92rem; min-width:0; overflow-wrap:anywhere;
+}
+.game .venue-toggle:not([open]) > summary:has(.modern-venue-thumb),
+.game .venue-toggle .sf-toggle:not([open]) > summary:has(.venue-thumb),
+#past .past-game .venue-toggle .sf-toggle:not([open]) > summary:has(.venue-thumb) {
+  grid-template-columns:clamp(3.8rem,16vw,6rem) minmax(0,1fr);
+}
+.venue-toggle :is(.modern-venue-thumb,.venue-thumb) { grid-row:1/4; height:3.7rem; }
+.venue-toggle .game-archive-credit { font-size:.7rem; line-height:1.25; text-align:left; }
+.venue-toggle .sf-toggle[open] .game-archive-credit { display:none; }
+.venue-toggle .sf-toggle-sub:empty { display:none; }
+.venue-toggle .sf-toggle-sub { font-size:.76rem; }
+.venue-toggle .venue-period img { max-width:100%; object-fit:cover; }
+.venue-toggle .venue-period figure { margin:0; min-width:0; }
+.venue-toggle .venue-evidence .sf-stats { width:100%; }
+.modern-game-media.muted { font-size:.8rem; }
+#past .archive-why .archive-sources {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.2rem .35rem; margin:.25rem 0 0;
+}
+#past .archive-sources a { display:inline; margin:0; padding:.3rem 0; }
+.past-game .venue-card.sf-picked { padding:0; border:none; }
+.game .venue-toggle.sf-toggle, .game .venue-toggle .sf-toggle,
+.past-game .venue-card .sf-toggle { border:1px solid var(--line); border-radius:.55rem; }
+#past .past-game .venue-card .game-archive-credit { color:var(--muted); text-align:left; }
+.match-sheet .fav-row { align-items:center; margin:0; gap:.2rem; }
+.match-sheet .fav-row .star { margin:0 0 0 auto; }
+.match-sheet .fav-row .fav-btn { padding-inline:.3rem; }

@@ -23,10 +23,10 @@ const js = fs.readdirSync(path.join(root, "js")).filter((f) => f.endsWith(".js")
 // response can otherwise pair a new postponement notice with an obsolete pin.
 const venueFiles = ["sites", "stadium-history", "playback-index"].map(name => "data/history/" + name + ".json");
 const map = Object.fromEntries([...js, ...venueFiles].map((f) => [`./${f}`, `./${f}?v=${hash(f)}`]));
+const styles = ["css/style.css", "css/history-venue.css", "css/league-atlas.css", "css/match-card.css", "css/era-atlas.css"];
 const block = [
   "<!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->",
-  `  <link rel="stylesheet" href="css/style.css?v=${hash("css/style.css")}">`,
-  `  <link rel="stylesheet" href="css/history-venue.css?v=${hash("css/history-venue.css")}">`,
+  ...styles.map(file => `  <link rel="stylesheet" href="${file}?v=${hash(file)}">`),
   `  <script type="importmap">${JSON.stringify({ imports: map })}</script>`,
   `  <script type="module" src="${map["./js/app.js"].slice(2)}"></script>`,
   "  <!-- assets:end -->",
@@ -47,5 +47,5 @@ if (process.argv.includes("--check")) {
   console.log("✓ index.html asset versions are current");
 } else {
   fs.writeFileSync(indexPath, next);
-  console.log(`✓ stamped ${js.length + venueFiles.length + 2} files into index.html`);
+  console.log(`✓ stamped ${js.length + venueFiles.length + styles.length} files into index.html`);
 }

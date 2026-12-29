@@ -1393,18 +1393,18 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 #past a { display:block; margin:.4rem 0; color:var(--accent); }
 #past svg { width:100%; display:block; }
 #past circle { cursor:pointer; }
-.past-game summary { display:grid; grid-template-columns:4rem 1fr auto 1fr; gap:.5rem; align-items:center; font-size:.91rem; }
-.past-game summary::-webkit-details-marker {display:none}
-.past-game summary span:first-of-type { text-align:right; }
-.past-game strong { font-variant-numeric:tabular-nums; border-radius:6px; background:var(--chip); padding:.4rem; white-space:nowrap; }
-.past-game small { grid-column:2/-1; text-align:center; }
-.past-game small, .past-game time { font-weight:500; color:var(--muted); }
+.past-game > summary { display:grid; grid-template-columns:4rem 1fr auto 1fr; gap:.5rem; align-items:center; font-size:.91rem; }
+.past-game > summary::-webkit-details-marker {display:none}
+.past-game > summary > span:first-of-type { text-align:right; }
+.past-game > summary strong { font-variant-numeric:tabular-nums; border-radius:6px; background:var(--chip); padding:.4rem; white-space:nowrap; }
+.past-game > summary small { grid-column:2/-1; text-align:center; }
+.past-game > summary small, .past-game > summary time { font-weight:500; color:var(--muted); }
 .past-game[open] { border-color:var(--accent); }
 @media(max-width:520px){
-  .past-game summary { font-size:.84rem; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
-  .past-game time { grid-column:1/-1; font-size:.75rem; }
-  .past-game small { grid-column:1/-1; }
-  .past-game span { overflow-wrap:anywhere; }
+  .past-game > summary { font-size:.84rem; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+  .past-game > summary time { grid-column:1/-1; font-size:.75rem; }
+  .past-game > summary small { grid-column:1/-1; }
+  .past-game > summary span { overflow-wrap:anywhere; }
   #past .past-steps .pchip { margin:0; }
   #past .past-steps { gap:.18rem; }
 }
@@ -1961,56 +1961,6 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 }
 .season-map[data-era="1980"] svg>path:nth-child(2) { stroke:#426683; stroke-dasharray:6 3; stroke-width:1px; }
 #past .season-map[data-era="1980"] .atlas-year { background:#244d77; color:#fff; border-bottom:4px solid #b63332; outline:none; transform:none; font-family:"Barlow Condensed",sans-serif; }
-/* Original 1990s arcade-football styling: CRT scan lines, ultraviolet
-   cabinet palette and punchy neon accents, not a game UI reproduction. */
-.season-map[data-era="1990"] { background:#19142f; border:2px solid #8d52e7; }
-.season-map[data-era="1990"] .atlas-canvas:after {
-  opacity:.46; background:repeating-linear-gradient(0deg,#0b0b202c 0 2px,transparent 2px 4px),
-    linear-gradient(0deg,#4de9df16 1px,transparent 1px),linear-gradient(90deg,#4de9df16 1px,transparent 1px);
-  background-size:auto,36px 36px,36px 36px; box-shadow:inset 0 0 35px #100a33aa;
-}
-.season-map[data-era="1990"] svg>path:nth-child(2) { stroke:#9367e9; stroke-dasharray:none; stroke-width:1.3px; }
-#past .season-map[data-era="1990"] .atlas-year {
-  color:#ffec5a; background:linear-gradient(140deg,#6433ad,#20133d 70%); border:2px solid #e36cfe;
-  border-radius:0; font:italic 900 17px/1 "Barlow Condensed",sans-serif; outline:none; transform:none;
-  box-shadow:3px 3px 0 #33e5d8; text-shadow:1px 2px #1c102f;
-}
-.season-map[data-era="1990"] .atlas-year small { color:#d9d8fa; font:10px system-ui; text-shadow:none; }
-.season-map[data-era="1990"] .atlas-zoom { background:#241941; color:#ffe95a; border:1px solid #e36cfe; box-shadow:2px 2px #33e5d8; border-radius:2px; }
-.season-map[data-era="1990"] :is(.route-label,.route-place) { fill:#fff; stroke:#1a103b; }
-.season-map[data-era="1990"] .route-order { fill:#ffe84d; }
-.season-map[data-era="1990"] .stadium-leg { stroke:#44e7df; }
-.season-map[data-era="1990"] .route-direction { fill:#44e7df; }
-.season-map[data-era="1990"] .return-leg { stroke:#f376df; }
-.season-map[data-era="1990"] .route-direction[fill="#6c5185"] { fill:#f376df; }
-
-/* Original early-2000s console sports broadcast styling: field-green map,
-   steel-blue water, metallic control plates and restrained striping. */
-.season-map[data-era="2000"] { background:#162b3c; border:2px solid #8d9ba6; }
-.season-map[data-era="2000"] .atlas-canvas:after {
-  opacity:.55; background:repeating-linear-gradient(90deg,#d2ecb712 0 35px,#071e2410 35px 70px),
-    repeating-linear-gradient(0deg,transparent 0 34px,#cfe9d31c 34px 35px);
-  box-shadow:inset 0 0 30px #0b263970;
-}
-.season-map[data-era="2000"] svg>path:nth-child(2) { stroke:#9db7a5; stroke-dasharray:2 2; stroke-width:1px; }
-#past .season-map[data-era="2000"] .atlas-year {
-  color:#122b3c; background:linear-gradient(#f8fafc,#a5b2bc 53%,#dbe2e8 54%,#b9c8d3);
-  border:1px solid #f0f5f6; border-bottom:3px solid #142f4b; border-radius:2px;
-  font:italic 800 17px/1 "Barlow Condensed",sans-serif; outline:none; transform:none;
-  box-shadow:2px 3px 0 #142d41;
-}
-.season-map[data-era="2000"] .atlas-zoom { background:linear-gradient(90deg,#b2bfc8,#f2f5f8 48%,#c5cfd5); color:#17344c; border:1px solid #f1f5f7; box-shadow:2px 3px #142d41; border-radius:3px; }
-.season-map[data-era="2000"] :is(.route-label,.route-place) { fill:#f6fbff; stroke:#18372d; }
-.season-map[data-era="2000"] .route-order { fill:#ffe09a; }
-.season-map[data-era="2000"] .stadium-leg { stroke:#cbeac9; }
-.season-map[data-era="2000"] .route-direction { fill:#cbeac9; }
-.season-map[data-era="2000"] .return-leg { stroke:#f5cb79; }
-.season-map[data-era="2000"] .route-direction[fill="#6c5185"] { fill:#f5cb79; }
-
-/* Keep the existing distance scale readable on dark cartographic themes. */
-.season-map:is([data-era="1990"],[data-era="2000"]) svg g[stroke="#203e43"] { stroke:#f5f7ff; }
-.season-map:is([data-era="1990"],[data-era="2000"]) svg g[stroke="#203e43"] text { fill:#f5f7ff; stroke:#14263c; }
-
 /* Compact broadcast scoreboards only for a selected matchup. */
 .game-scoreboard { display:grid; gap:.55rem; background:#102b45; color:#fff; border-radius:9px; padding:.7rem .65rem; min-width:0; text-align:center; }
 .game-scoreboard .score-status { color:#f6cf82; font:700 14px "Barlow Condensed",sans-serif; letter-spacing:.07em; text-transform:uppercase; }
@@ -2033,9 +1983,3 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .match-sheet .why { border-radius:8px; background:var(--chip); padding:.65rem .75rem; }
 .match-sheet .modern-venue-photo.compact { display:grid; grid-template-columns:1fr; }
 .match-sheet .modern-venue-photo.compact img { height:clamp(90px,25vw,150px); width:100%; object-fit:cover; }
-
-.game-archive-media:has(.game-archive-credit:empty):not(:has(.venue-photo)) { display:none; }
-#past .game-archive-media .venue-photo { margin:.35rem 0; }
-#past .game-archive-media .venue-photo img { width:100%; height:clamp(85px,30vw,180px); object-fit:cover; }
-#past .game-archive-media .venue-enlarge { width:100%; }
-#past .game-archive-credit { text-align:right; }

@@ -1,5 +1,21 @@
 # Stadium Season backlog
 
+## History and Time Machine refinement after #148
+
+Local build on `feature/era-map-cards-2193` in the isolated `stadium` checkout. Started at `2da3c9c0` and reconciled with #148 at `c3232517`. [Scope and checks](docs/superpowers/plans/2026-12-29-era-map-cards.md). PR #146 shipped at `3a778395`, followed by #147. Live Pages matched the #147 asset stamps at the start and the #148 HTML on recheck. Refinement results below are local. Publication, merge and Pages deployment each require owner approval.
+
+- [x] 1A–C Keep all ten CHI at GB opportunities for 2027–36. Show only matching years after filtering, including projected and conditional slots. CHI at BUF now shows 2032, 2034 and 2036 instead of ten headings. The 2022–24 round trip keeps both selected opponents and a single archive season.
+- [x] 2A–B Keep AFC moving left and NFC right. Collapse the standings only when below a bracket. Check 1920, 1994/95 and 2025.
+- [x] 3A–B Preserve both print eras. Apply the approved 1990s desktop football and 2000s silver console maps without a promotional header. Zoom out, select actual opponents and stadiums, return to a game or route and preserve filters.
+- [x] 4A, 4C Reuse compact score, date, venue details, evidence and rotation for selected games. Check schedule, playoffs, Game Day, map results, prior meetings, Game Plan, Visits and owner dashboard return. Saves tested only in isolated storage.
+- [x] 4B Diagnose the missing 1995 Soldier Field image. The #147 register lacked an eligible image. With #148 the combined test showed the approved June 1994 World Cup view with its actual date for all eight home games at 390 and 1280 px. No imagery or research edits here.
+- [x] 5 Reproduce and fix stretched Denver move and roof labels in a thumbnail grid. Both fit the text at 320, 375, 390 and 1280 px.
+- [x] 6A–D Verify CHI at BUF 2026, the 2030/34 rotation, actual period divisions and sourced explanations. Model checks covered 16,492 games, 1976/77 exceptions and recorded meetings separate from scheduling rules.
+- [x] 7 Diagnose the separate Round 8 Fit collision and restore both route labels at 320, 375 and 1280 px. Keep active venue dates when a cluster has room.
+- [x] 8 Public schedule, owner simulation and account transitions passed. The standalone History card remains removed.
+- [ ] After authorized deployment, verify #148 imagery and the refined UI together on Pages. Retest on physical phones, including genuine owner sign-in and private save/share flows. Preserve independent media, venue and franchise research, deferred navigation and phases 5–6.
+- [ ] Research follow-up for 6C. The 1987 strike source in `docs/why-eras.json` points to 1982. The UI uses the schedule-length evidence for 1987 pending a corrected source.
+
 ## Retro map and modern planning refinement
 
 - [x] Restore modern multi-year calendar and aggregated stadium filtering; keep archive-only paging.
@@ -9,7 +25,7 @@
 
 Verified locally at 375 and 1280 px on `feature/retro-modern-planning-2f61f43` (base `2f61f43`): ten visible 2027–2036 Bears seasons, 10 Lambeau games in both map count and filtered list/calendar, mixed archive/modern navigation, mirrored historical and modern AFC brackets, four distinct illustrative map styles, archive scoreboards with a mocked verified photo, projected matchup and Game Plan controls. Existing matchup, record notes, stadium journey, archive-photo, results-navigation, round-7 and local Node model/data checks passed. No research or schedule data changed; photo responses were mocked/offline. Publication, merge and deployment pending.
 
-- [ ] Investigate pre-existing Round 8 map Fit cluster regression: `scripts/test-history-round8-ui.py` line 49 expected two `.route-order` labels, found one on both untouched `2f61f43` and this branch. Keep separate from this four-item refinement.
+- [x] The pre-existing Round 8 Fit failure was reproduced and resolved locally in check 7 above. The previous build showed one order label instead of two.
 
 ## Historical mobile view follow-up
 

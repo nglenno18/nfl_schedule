@@ -11,7 +11,7 @@ with sync_playwright() as pw:
         page.set_default_timeout(9000)
         errors, archive = [], []
         page.on("pageerror", lambda err: errors.append(str(err)))
-        page.on("request", lambda req: archive.append(req.url) if "/data/history/" in req.url else None)
+        page.on("request", lambda req: archive.append(req.url) if "/data/history/" in req.url or "/js/archive-match.js" in req.url else None)
         page.route("https://**", lambda route: route.abort())
         def public():
             page.locator("#schedule .timeline").first.wait_for()

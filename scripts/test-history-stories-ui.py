@@ -18,6 +18,7 @@ with sync_playwright() as pw:
         assert not q(".franchise-heading,.franchise-intro,.franchise-event-card:visible").count()
         assert "★" not in q(".atlas-year").inner_text()
         expect(q(".rank-leader")).to_have_count(2)
+        q(".archive-ranks > summary").click()
         q(".rank-outcome").filter(has_text="Champion ↗").click()
         expect(q(".era-match:focus")).to_have_count(1)
         q(".rank-row > button:first-child").filter(has_text="Brooklyn").click()

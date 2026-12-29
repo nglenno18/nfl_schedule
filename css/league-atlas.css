@@ -1,0 +1,24 @@
+/* Keep the full toolbar inside the space reserved by routeFrame. */
+#past .season-map .atlas-zoom button { min-height:35px; min-width:44px; padding:0 3px; }
+#past .season-map .atlas-zoom .atlas-league { font-size:.69rem; }
+.season-map[data-league] { --atlas-height:clamp(315px,37vw,425px); }
+.season-map[data-league] :is(.atlas-key,.season-map-heading) { display:none; }
+.league-tools { background:#edf3f6; color:#152b40; font:700 .8rem system-ui,sans-serif; padding:5px 8px; }
+.league-tools > div { display:flex; justify-content:center; align-items:center; gap:4px; flex-wrap:wrap; }
+.league-tools > div:empty { display:none; }
+.league-tools > div:not(:first-child,:empty) { margin-top:4px; }
+.league-tools .league-mode { flex-wrap:nowrap; }
+.league-tools .league-mode button { flex:1; max-width:240px; }
+.league-tools .league-teams span { margin-right:3px; }
+.league-tools :is(button,select) { border:1px solid #93a8b7; background:#fff; color:#13354a; font:inherit; min-height:39px; border-radius:6px; padding:3px 7px; cursor:pointer; }
+#past .league-tools .league-more { width:78px; padding:3px 5px; font:inherit; }
+.league-tools .league-teams > select:only-child { width:auto; max-width:100%; }
+.league-tools button[aria-pressed=true] { background:#15536c; color:#fff; }
+.league-tools button:focus-visible { outline:3px solid #db7304; }
+.league-tools .league-choice:disabled { cursor:default; background:#dee7ee; color:#485662; }
+.league-pin { cursor:pointer; }
+.league-pin:focus-visible .league-target { stroke:#102b3f; stroke-width:3; }
+@media(max-width:520px){
+  .league-tools .league-teams > span { width:100%; text-align:center; }
+  .league-tools .league-club { min-width:38px; }
+}

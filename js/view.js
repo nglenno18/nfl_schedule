@@ -1,5 +1,6 @@
+import { gameButton } from "./game-open.js";
 import {gameScoreboard,teamMark} from "./era.js";
-import { attachModernVenuePhoto } from "./modern-venue-media.js";
+import { matchVenue } from "./match-venue.js";
 import { canShowHistory } from "./history-access.js";
 // Renders the schedule for a set of games. No state lives here: app.js
 // decides what is in view and calls renderSchedule() again on every change.
@@ -7,7 +8,7 @@ import { canShowHistory } from "./history-access.js";
 // The view is built per season, so a multi-year view (several seasons for one
 // team or division) only needs app.js to pass more than one season.
 
-import { prepareSheet, reason } from "./matchup.js";
+import { prepareSheet, reason, loadArchive, rotation } from "./matchup.js";
 import { tourPreview } from "./storage.js";
 import { isDecided, sideLabel, MATCHUP_LABELS, isAnnounced } from "./data.js";
 import { renderTimeline, closeTile, showTile } from "./timeline.js";
@@ -76,11 +77,12 @@ function teamName(league, side, short) {
  * focus: the team id the view is about (team scope), so the card reads
  *        "@ Texans  W 36–31"; null in multi-team views ("Bills @ Texans").
  */
-function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, historical }) {
+function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, priorSeasons }) {
   const card = el("article", "game");
   if (g.id) card.dataset.id = g.id;
 
-  const line = el("div", "matchup");
+  const detailed = (favs || priorSeasons) && !tourPreview;
+  const line = detailed || tourPreview ? el("div","matchup") : gameButton(g,"matchup");
   if (focus) {
     const home = g.home === focus;
     const opp = home ? g.away : g.home;
@@ -96,7 +98,7 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, histori
     );
   }
   if (isDecided(g.result)) line.append(resultBadge(g, focus));
-  if(favs && !tourPreview){
+  if(detailed){
     const side=(id,score)=>{
       const name=teamName(league,id);
       const team=league.teamById.get(id);
@@ -112,31 +114,23 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, histori
   }else card.append(line);
 
   const meta = el("div", "meta");
-  const w = showWhen ? whenText(g) : null;
+  const w = !showWhen ? null : g.round && g.date
+    ? new Date(g.date+"T12:00Z").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})
+    : whenText(g);
   if (w) meta.append(el("span", "when", w));
-  else if (showWhen) meta.append(el("span", "when tbd", isDecided(g.week) ? "Date TBD" : "Week and date TBD"));
+  else if (showWhen) meta.append(el("span", "when tbd", g.round ? "Date unavailable" : isDecided(g.week) ? "Date TBD" : "Week and date TBD"));
   if (isDecided(g.network)) meta.append(el("span", null, g.network));
-  if (isDecided(g.venue)) {
+  if (!detailed && isDecided(g.venue)) {
     const v = g.venue;
     meta.append(el("span", "venue", [v.name, v.city].filter(Boolean).join(", ")));
-  } else if (focus && stadiumOf(league, g)) {
+  } else if (!detailed && focus && stadiumOf(league, g)) {
     // Following one team: say where the game is, once that's decided.
     const t = league.teamById.get(g.home);
     meta.append(el("span", "venue", `${t.stadium.name}, ${t.stadium.city}`));
   }
   if (isDecided(g.matchup) && !hideChip) meta.append(el("span", `chip m-${g.matchup}`, MATCHUP_LABELS[g.matchup] ?? g.matchup));
   card.append(meta);
-  // Matchup History stores playoff dates and sides in the archive instead
-  // of regular schedule IDs. Only a named venue can qualify a playoff.
-  if ((favs || historical) && g.season>=2023 && g.season<=2026) {
-    const venue=g.type==="POST" ? g.venue?.name : stadiumOf(league,g);
-    const gameId=g.id ?? (g.date && [g.date,g.away,g.home].join("-"));
-    if(venue && gameId){
-      const media=el("div","modern-game-media");
-      card.append(media);
-      attachModernVenuePhoto(media,venue,g.season,{compact:true,gameId,exactOnly:historical});
-    }
-  }
+  if(detailed)card.append(matchVenue(league,g,{exactOnly:!!priorSeasons}));
   // The open game (favs): a quiet star for each team, to favorite it.
   if (favs) {
     const teams = [g.away, g.home].map((s) => typeof s === "string" && league.teamById.get(s)).filter(Boolean);
@@ -150,12 +144,17 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, histori
       card.append(el("div","tm-card-links",...links));
     }
   }
-  if (!historical) card.append(starButton(g));
-
-  if (isDecided(g.explanation) || favs) {
-    card.append(el("div", "why", el("span", "why-h", "Why they play"), el("p", null, reason(g))));
+  if (g.id) {
+    const actions=detailed && card.querySelector(".fav-row");
+    (actions || card).append(starButton(g));
   }
-  if (favs && !tourPreview) prepareSheet(card,league,g,old => gameCard(league,old,{historical:true}));
+
+  if (isDecided(g.explanation) || detailed) {
+    card.append(el("div", "why", el(favs && !tourPreview ? "button" : "span", "why-h", "Why They Play"), el("p", null, reason(g))));
+  }
+  if (priorSeasons) card.append(rotation(league,g,priorSeasons));
+  if (favs && !tourPreview) prepareSheet(card,league,g,(old,seasons) =>
+    old.season<=2022 ? earlierCard(league,old) : gameCard(league,old,{showWhen:true,priorSeasons:seasons}));
   return card;
 }
 
@@ -345,9 +344,11 @@ export function renderSchedule(root, summary, league, view) {
   summary.replaceChildren();
   if (view.stadiumPanel) summary.append(renderStadiumPanel(league, view.stadiumPanel));
 
-  // Keep empty pages in the selected range.
-  const seasons = view.seasons;
-  const multi = seasons.length > 1;
+  // Keep the range in the picker and URL. A conditional slot counts as a
+  // match even before its opponent, date or result has been decided.
+  const years = new Set(view.games.map(g => g.season));
+  const seasons = view.filtered ? view.seasons.filter(s => years.has(s.season)) : view.seasons;
+  const multi = view.seasons.length > 1;
   if (view.filtered && !seasons.length) root.append(el("p", "muted", "No games match the stadium and opponent filters."));
   seasons.forEach((season, i) => {
     const games = view.games.filter((g) => g.season === season.season);
@@ -362,7 +363,7 @@ export function renderSchedule(root, summary, league, view) {
     if (canGameDay) {
       gameDayToolbarHost = el("div", "tl-gameday-host");
       head.append(el("div", "season-heading-row", el("h2", null, `${season.season} season`), gameDayToolbarHost));
-    } else if (multi || view.seasons.length > 1) {
+    } else if (multi) {
       head.append(el("h2", null, `${season.season} season`));
     }
     const shortStatus = season.status === "in_progress" ? "Official schedule · Scores so far"
@@ -518,4 +519,34 @@ function record(games, focus) {
     if (us > them) w++; else if (us < them) l++; else t++;
   }
   return el("p", "record", `Record: ${w}–${l}${t ? `–${t}` : ""}`);
+}
+
+// Keep the historic media and rule registers out of modern startup.
+function earlierCard(league,meeting) {
+  const card=el("article","game earlier-game","Loading game…");
+  import("./archive-match.js")
+    .then(({fillEarlierCard})=>fillEarlierCard(card,league,meeting))
+    .catch(()=>{
+      card.textContent=meeting.date+" · "+meeting.away+" "+meeting.result.away+" – "+meeting.result.home+" "+meeting.home+
+        " · Historical details unavailable.";
+    });
+  return card;
+}
+
+export async function showMatchup(league, trigger, game) {
+  let g=game;
+  if(game.type==="POST" && !game.date){
+    try {
+      const rows=await loadArchive();
+      const record=rows.find(row=>row.season===game.season && row.round===game.round &&
+        row.away===game.away && row.home===game.home);
+      if(record)g={...game,...record};
+    } catch { /* The bracket score is still available. */ }
+    if(!trigger.isConnected)return;
+  }
+  if(g.season<=2022){
+    const sheet=earlierCard(league,g);
+    sheet.classList.add("match-sheet");
+    showTile(trigger,sheet);
+  }else showTile(trigger,gameCard(league,g,{showWhen:true,favs:true}));
 }

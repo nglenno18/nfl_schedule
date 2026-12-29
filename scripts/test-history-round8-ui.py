@@ -50,9 +50,14 @@ with sync_playwright() as pw:
         assert span() == overview
         inside()
         if width != 320:
+            # Advance Chromium's page clock explicitly to observe the moving
+            # trail and the settling transition even on a busy test host.
+            page.clock.install(time=1_700_000_000)
+            page.clock.pause_at(1_700_000_002)
             page.emulate_media(reduced_motion="no-preference")
             stroke = q(".route-travel path")
             def moving(a, b):
+                page.clock.run_for(216)
                 page.wait_for_function("""([a,b])=>{
                   const path=document.querySelector('.route-travel path')
                   if(!path||!path.getAttribute('stroke-dasharray'))return false
@@ -72,6 +77,7 @@ with sync_playwright() as pw:
             assert not stroke.count()
             previous.tap()
             moving(8,7)
+            page.clock.fast_forward(1500)
             expect(stroke).to_have_count(0)
             q(".route-label").first.wait_for()
             inside()
@@ -81,6 +87,7 @@ with sync_playwright() as pw:
             # A timeline jump interrupts the return leg.
             pick(1)
             moving(8,1)
+            page.clock.fast_forward(1500)
             expect(stroke).to_have_count(0)
             q(".route-label").first.wait_for()
             q('.route-pin[data-number="2"]').tap()
@@ -91,13 +98,14 @@ with sync_playwright() as pw:
             pick(3)
             assert not stroke.count()
             q(".venue-tour").tap()
+            page.clock.fast_forward(2400)
             moving(3,4)
             q(".venue-tour").tap()
             # Fit on the first settling frame must win over the queued zoom.
-            page.evaluate("""async()=>{
-              while(document.querySelector('.route-travel'))await new Promise(requestAnimationFrame)
-              document.querySelector('.atlas-fit').click()
-            }""")
+            page.clock.fast_forward(860)
+            expect(stroke).to_have_count(0)
+            page.evaluate("document.querySelector('.atlas-fit').click()")
+            page.clock.run_for(32)
             expect(q(".route-order")).to_have_count(2)
             assert span() == overview
             inside()
