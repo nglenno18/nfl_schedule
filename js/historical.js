@@ -131,6 +131,8 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     ["nflverse · existing results from 1999","https://github.com/nflverse/nfldata"],
     ["Pro Football Hall of Fame · champions","https://www.profootballhof.com/nfl-champions"],
     ["1932 title and early league rules","https://www.profootballhof.com/news/playoff-results-1930s"],
+    ["Wisconsin place labels · GeoNames, reprojected modern references","https://www.geonames.org/"],
+    ["CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],
     ["Venue evidence and limitations",new URL("../docs/results.md",import.meta.url)]
   ];
   for(const [label,url] of links){
