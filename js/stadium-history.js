@@ -214,7 +214,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   return card;
 }
 
-function timelineIcon(button){
+export function timelineIcon(button){
   const paths={
     stadium:"M2 9Q12 3 22 9L20 18Q12 22 4 18ZM2 9Q12 15 22 9M8 12V19M16 12V19M6 7V2L10 4H6M18 7V2L22 4H18",
     ownership:"M10 10a6 6 0 1 1 4 4L11 17H8V20H4V16ZM17 7a1 1 0 1 0 0 .1",
