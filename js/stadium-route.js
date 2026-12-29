@@ -1,7 +1,7 @@
 // Number each facility by first use. Home periods may overlap, and a
 // later visit or name change keeps the original number.
 export function stadiumRoute(stops,i,curated){
-  const pins=[],legs=[],facilities=new Map(),numbers=new Map();
+  const pins=[],legs=[],returnLegs=[],facilities=new Map(),numbers=new Map();
   let previous,number,through=-Infinity;
   const ordered=stops.map((stop,index)=>({...stop,index})).sort((p,q)=>p.a-q.a);
   for(const {a,b,site,point,index} of ordered){
@@ -21,6 +21,8 @@ export function stadiumRoute(stops,i,curated){
     const known=facilities.get(key);
     const selected=index===i;
     if(known){
+      if(previous&&previous!==known)returnLegs.push([previous,known]);
+      previous=known;
       if(selected)Object.assign(known,{a,b,point,site,index,selected});
       continue;
     }
@@ -30,7 +32,7 @@ export function stadiumRoute(stops,i,curated){
     if(previous)legs.push([previous,pin]);
     previous=pin;
   }
-  return {pins,legs,number,total:numbers.size};
+  return {pins,legs,number,total:numbers.size,...(returnLegs.length?{returnLegs}:{})};
 }
 
 // Merge overlapping touch targets at the current scale. Always anchor a
@@ -40,7 +42,7 @@ export function routeGroups(pins,left,top,scale,origin){
   const priority=p=>p.selected?2:p===origin?1:0;
   for(const pin of [...pins].sort((a,b)=>priority(b)-priority(a))){
     const x=(pin.point[0]-left)/scale,y=(pin.point[1]-top)/scale;
-    const near=groups.find(g=>Math.hypot(x-g.x,y-g.y)<44);
+    const near=groups.find(g=>Math.hypot(x-g.x,y-g.y)<(pin.selected||g.pin.selected||pin===origin||g.pin===origin?42:34));
     if(near)near.members.push(pin);
     else groups.push({x,y,pin,members:[pin]});
   }
@@ -61,6 +63,33 @@ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 export function routeFrame(pins,w,h,focus){
   const points=pins.map(p=>p.point);
   if(!points.length)return {cx:480,cy:300,scale:Math.max(960/w,600/h)};
+  if(!focus){
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+    const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+    // Fit the actual projected bounds into the usable map. The controls
+    // occupy corners, not the entire top and right edges. Pick the closest
+    // feasible zoom while keeping every anchor within the unobscured area.
+    const rectangles=[
+      [25,w-25,25,h-48], [164,w-77,25,h-48],
+      [25,w-77,100,h-48], [25,w-25,168,h-48],
+      [164,w-25,168,h-48]
+    ];
+    const candidates=[];
+    for(const [x1,x2,y1,y2] of rectangles){
+      if(x2<=x1||y2<=y1)continue;
+      const scale=Math.max((r-l)/(x2-x1),(b-t)/(y2-y1),l===r&&t===b?3/(y2-y1):.0035);
+      const dx=x2-x1-(r-l)/scale,dy=y2-y1-(b-t)/scale;
+      for(const fx of [.5,0,1])for(const fy of [.5,0,1]){
+        const left=l-(x1+fx*dx)*scale,top=t-(y1+fy*dy)*scale;
+        if(points.every(([px,py])=>{
+          const x=(px-left)/scale,y=(py-top)/scale;
+          return x>=22&&x<=w-22&&y>=22&&y<=h-45&&
+            !(x>w-75&&y<166)&&!(x<162&&y<98);
+        }))candidates.push({cx:left+w*scale/2,cy:top+h*scale/2,scale});
+      }
+    }
+    if(candidates.length)return candidates.sort((a,b)=>a.scale-b.scale)[0];
+  }
   const nearby=focus?points.filter(p=>distance(focus,p)<=2.4):points;
   const width=Math.max(1,w-116),height=Math.max(1,h-138);
   const nearest=focus?Math.min(...nearby.map(p=>distance(focus,p)||Infinity)):Infinity;
@@ -80,7 +109,37 @@ export function routeFrame(pins,w,h,focus){
     const overview=routeFrame(pins,w,h);
     if(overview.scale<=scale)return overview;
   }
-  return {cx:(l+r)/2+Math.min(23*scale,(r-l)/4),cy:(t+b)/2-10*scale,scale};
+  let cx=(l+r)/2+Math.min(23*scale,(r-l)/4),cy=(t+b)/2-10*scale;
+  if(focus){
+    const x=w/2+(focus[0]-cx)/scale,y=h/2+(focus[1]-cy)/scale;
+    if(x<162&&y<98){
+      // Keep the selected marker clear of the persistent city caption.
+      // Shift vertically rather than zooming away from its nearby venues.
+      cy-=(100-y)*scale;
+    }
+  }
+  return {cx,cy,scale};
+}
+
+// A location caption stays readable independently of collisions among SVG
+// labels. Use only recorded cities and nearby documented geographic context.
+const stateNames={WI:"Wisconsin",IL:"Illinois",NY:"New York",CA:"California",OH:"Ohio",MO:"Missouri",
+  TX:"Texas",PA:"Pennsylvania",NJ:"New Jersey",MI:"Michigan",MA:"Massachusetts",FL:"Florida",
+  MD:"Maryland",AZ:"Arizona",MN:"Minnesota",WA:"Washington",CO:"Colorado",IN:"Indiana",GA:"Georgia",
+  LA:"Louisiana",TN:"Tennessee",NV:"Nevada",NC:"North Carolina",VA:"Virginia",DC:"Washington, DC"};
+export function routeGeography(pins,{left,top,scale,w,h}){
+  const visible=pins.filter(p=>p.point[0]>=left&&p.point[0]<=left+w*scale&&p.point[1]>=top&&p.point[1]<=top+h*scale);
+  const cities=[...new Set(visible.map(p=>p.site.city).filter(Boolean))];
+  if(cities.length===1)return cities[0];
+  const state=p=>p.site.city?.includes(",")?stateNames[p.site.city.split(",").at(-1).trim()]:null;
+  const known=pins.filter(p=>state(p));
+  const region=p=>state(p)??state(known.find(q=>distance(p.point,q.point)<=3)??{site:{}});
+  const states=[...new Set(visible.map(region))];
+  if(states.length===1&&states[0])return states[0];
+  if(cities.length>1)return cities.slice(0,2).map(c=>c.split(",")[0]).join(" · ")+(cities.length>2?" +"+(cities.length-2):"");
+  const center=[left+w*scale/2,top+h*scale/2];
+  const nearest=pins.slice().sort((a,b)=>distance(a.point,center)-distance(b.point,center))[0];
+  return nearest?.site.city?"Near "+nearest.site.city:"Location unavailable";
 }
 
 // Modern place references only. GeoNames (CC BY 4.0), projected with
@@ -100,13 +159,14 @@ const references=[
 const tenure=pin=>pin.a===pin.b?String(pin.a):pin.a+"–"+pin.b;
 
 function cityLabels(plot,points,{left,top,scale,w,h}){
-  const used=new Set(),boxes=[[0,122,0,59],[w-53,w,0,147],[0,w,h-31,h]];
+  const used=new Set(),boxes=[[0,142,0,79],[w-53,w,0,147],[0,w,h-31,h]];
   for(const {x,y} of points)boxes.push([x-22,x+22,y-22,y+22]);
   function fits(l,r,t,b){
     return l>=4&&r<=w-4&&t>=4&&b<=h-4&&
       !boxes.some(([x1,x2,y1,y2])=>l<x2&&r>x1&&t<y2&&b>y1);
   }
-  for(const {x,y,pin} of points){
+  for(const {x,y,pin,members} of points){
+    if(members.length>1)continue;
     const years=tenure(pin);
     const half=years.length>4?31:17;
     for(const [cx,cy] of [[x,y+31],[x,y-31],[x+half+23,y],[x-half-23,y],[x+half,y+31],[x-half,y+31]]){
@@ -188,19 +248,28 @@ export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,set
   const groups=routeGroups(route.pins,left,top,scale,origin);
   const anchors=new Map(groups.flatMap(group=>group.members.map(pin=>[pin,group])));
   const visible=groups.filter(({x,y})=>x>=22&&x<=w-22&&y>=22&&y<=h-45&&
-    !(x>w-75&&y<166)&&!(x<134&&y<77));
-  const drawn=new Set();
-  for(const [from,to] of route.legs){
+    !(x>w-75&&y<166)&&!(x<162&&y<98));
+  const toScreen=pin=>[(pin.point[0]-left)/scale,(pin.point[1]-top)/scale];
+  for(const [from,to,returning] of [...route.legs,...(route.returnLegs??[]).map(([a,b])=>[a,b,true])]){
     const a=anchors.get(from),b=anchors.get(to);
-    const key=[a.pin.number,b.pin.number].sort().join("-");
-    if(a===b||drawn.has(key))continue;
-    // At city scale keep the selected stadium's connection to the next
-    // market, but suppress unrelated lines that just cross this viewport.
     const offscreen=!visible.includes(a)||!visible.includes(b);
     if(offscreen&&!((from.selected&&visible.includes(a))||(to.selected&&visible.includes(b))))continue;
-    drawn.add(key);
-    add(plot,"path",{class:"stadium-leg",d:`M${a.x} ${a.y}L${b.x} ${b.y}`,fill:"none",
-      opacity:origin ? .35 : offscreen ? .65 : 1,stroke:"#336c72","stroke-width":2.6,"stroke-dasharray":"1 6","stroke-linecap":"round"});
+    const [ax,ay]=toScreen(from),[bx,by]=toScreen(to);
+    const length=Math.hypot(bx-ax,by-ay);
+    if(length<.01)continue; // Coincident evidence cannot imply a move.
+    // Opposite directions follow slightly different curves, but terminate
+    // at their true geographic locations. Arrows indicate venue progression.
+    const curve=length>65?Math.min(15,length*.08):0;
+    const mx=(ax+bx)/2-(by-ay)/length*curve,my=(ay+by)/2+(bx-ax)/length*curve;
+    add(plot,"path",{class:"stadium-leg"+(returning?" return-leg":""),"data-from":from.number,"data-to":to.number,
+      d:`M${ax} ${ay}Q${mx} ${my} ${bx} ${by}`,fill:"none",
+      opacity:origin?.35:offscreen?.65:1,stroke:returning?"#6c5185":"#336c72","stroke-width":2.6,"stroke-dasharray":returning?"3 5":"1 6","stroke-linecap":"round"});
+    if(length>65){
+      const x=(ax+2*mx+bx)/4,y=(ay+2*my+by)/4;
+      const angle=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+      add(plot,"path",{class:"route-direction",d:"M-5 -4L5 0L-5 4Z",
+        transform:`translate(${x} ${y}) rotate(${angle})`,fill:returning?"#6c5185":"#336c72",opacity:origin?.35:1});
+    }
   }
   if(!settling)cityLabels(plot,visible,{left,top,scale,w,h});
   const travel=origin&&travelTrail(plot,anchors.get(origin),anchors.get(route.pins.find(p=>p.selected)));
@@ -214,7 +283,8 @@ export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,set
       class:"route-pin"+(selected?" selected":""),"data-number":number,"data-group":order,"pointer-events":"all",
       tabindex:0,"aria-pressed":selected,"aria-label":label});
     add(button,"title",{},label);
-    add(button,"circle",{class:"pin-target",r:22,fill:"transparent"});
+    const closest=Math.min(...visible.filter(g=>g.pin!==pin).map(g=>Math.hypot(g.x-x,g.y-y)),44);
+    add(button,"circle",{class:"pin-target",r:Math.min(22,closest/2),fill:"transparent"});
     if(selected){
       const d="M0 -20L6 -8L20 -6L10 4L12 18L0 12L-12 18L-10 4L-20 -6L-6 -8Z";
       add(button,"path",{d,fill:"white",stroke:"white","stroke-width":6,"stroke-linejoin":"round"});
@@ -225,6 +295,10 @@ export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,set
     add(button,"text",{class:"pin-number","text-anchor":"middle",y:selected?5.5:5,
       fill:selected?"#102b3f":"white","font-weight":800,"font-size":number>9?12:14,
       style:"font-family:system-ui,sans-serif;font-style:normal"},number);
+    if(members.length>1){
+      add(button,"circle",{cx:12,cy:-12,r:8,fill:"#fffaf0",stroke:"#17665e","stroke-width":1.4});
+      add(button,"text",{x:12,y:-9,"text-anchor":"middle","font-size":9,"font-weight":800,fill:"#123e40"},members.length);
+    }
     function choose(){
       const focused=document.activeElement===button;
       const ordered=members.slice().sort((a,b)=>a.number-b.number);
