@@ -47,7 +47,7 @@ with sync_playwright() as pw:
         assert not q(".venue-photo").count()
         assert not any("LambeaufieldGreenbay" in url for url in requests)
         assert q(".season-map svg").get_attribute("viewBox")!="0 0 960 600"
-        q(".season-evidence > summary").click()
+        q(".season-evidence[open] > summary").wait_for()
         assert q(".era-match time").count()==11
         q('.era-match[data-teams="DET,GB"]').click()
         q(".season-stop").get_by_text("Lambeau Field",exact=True).wait_for()

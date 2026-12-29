@@ -1,0 +1,54 @@
+{
+  "BUF00": {
+    "2026": [
+      "research-newhighmarkstadium",
+      "Highmark Stadium",
+      "https://www.buffalobills.com/news/bills-41-lions-31-final-score-recap-highlights"
+    ],
+    "2023-2025": [
+      "orchard-park-1973",
+      "Highmark Stadium",
+      "https://www.buffalobills.com/news/bills-highmark-blue-cross-blue-shield-of-western-new-york-stadium-naming-rights"
+    ]
+  },
+  "JAX00": {
+    "2023-2026": [
+      "everbank-stadium",
+      "EverBank Stadium",
+      "https://www.jaguars.com/news/tiaa-bank-to-become-everbank-a-brand-built-on-legacy-partnership-and-forward-loo"
+    ]
+  },
+  "NOR00": {
+    "2023-2026": [
+      "caesars-superdome",
+      "Caesars Superdome",
+      "https://www.neworleanssaints.com/news/new-orleans-saints-caesars-entertainment-partnership-caesars-superdome-rebrand"
+    ]
+  },
+  "WAS00": {
+    "2024-2026": [
+      "northwest-stadium",
+      "Northwest Stadium",
+      "https://www.commanders.com/news/washington-commanders-and-northwest-federal-credit-union-announce-stadium-naming-rights-deal"
+    ]
+  },
+  "CLE00": {
+    "2023": [
+      "huntington-bank-field",
+      "Cleveland Browns Stadium",
+      "https://www.clevelandbrowns.com/news/firstenergy-and-cleveland-browns-mutually-agree-to-end-stadium-naming-rights-agr"
+    ],
+    "2024-2026": [
+      "huntington-bank-field",
+      "Huntington Bank Field",
+      "https://www.clevelandbrowns.com/news/browns-and-huntington-bank-announce-20-year-partnership-that-includes-stadium-naming-rights&"
+    ]
+  },
+  "HOU00": {
+    "2026": [
+      "nrg-stadium",
+      "Reliant Stadium",
+      "https://www.houstontexans.com/stadium/"
+    ]
+  }
+}

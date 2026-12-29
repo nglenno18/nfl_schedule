@@ -27,8 +27,15 @@ Policy warning source: dev-skills commit de1ca32.
 - At task start, identify and read the repository's designated backlog (default root TODO.md; preserve an existing designated alternative). Create one only if none exists.
 - Capture actionable owner requests, deferred features, bugs, unresolved decisions, blockers and follow-ups as soon as identified, including during requirements interviews, design discussions, implementation, review and handoff. Do not wait for build approval to record documentation-only backlog items; respect repository write and integration authorization.
 - Before ending or handing off a task, reconcile new requests against the backlog, deduplicate, preserve constraints and mark completed only with verification evidence. Record pending branch/PR status separately from merged or deployed status.
-- For concurrent threads, fetch the latest backlog before writing, preserve others' entries and reconcile through the normal isolated branch/PR workflow. If unable to persist or integrate, explicitly report the exact uncaptured items and pending PR or blocker. Never claim that chat context automatically updates files.
+- For concurrent threads, fetch the latest backlog before publishing a batch, preserve others' entries and reconcile through the normal isolated branch/PR workflow. If unable to persist or integrate, explicitly report the exact uncaptured items and pending PR or blocker. Never claim that chat context automatically updates files.
 - Apply this policy in every project and every development phase, including interview-me, create-design, build and handoff. Backlog updates are documentation, not permission to implement deferred work.
+
+### Interview saves and GitHub updates
+- During requirements and design interviews, record each decision, correction, open question and actionable TODO in the local working copy as it arises. Update existing entries when answers change. Keep notes concise and exclude sensitive details.
+- An answer or the end of a chat turn is not a publication checkpoint. Do not fetch, commit, push, or update a GitHub issue or PR for each answer. Continue the interview without routine sync reports.
+- Batch pending changes when the interview ends, before a handoff or phase transition, or when the owner requests a push. For long interviews, an agreed milestone or a planned pause where local work may be lost can also justify a batch. Skip empty updates.
+- At a checkpoint, reconcile the latest shared documents with local changes, review the diff and publish one authorized batch through the task branch and PR. Preserve merge and deployment approval gates.
+- If local storage is unavailable, keep a short running summary in the conversation and flag its limits. If a batch cannot be published, identify what remains unsynced and include it in any handoff. Never assume a new chat can access local files.
 
 ## Policy freshness and new projects
 - At the start of a new development session or resumed handoff, check the canonical nglenno18/dev-skills main AGENTS.md revision once using lightweight metadata when available. Compare its blob SHA or revision with the last applied revision. Retrieve full policy only when changed or no cached policy exists. Do not poll per message, test or edit. If unavailable, continue with the local policy and disclose that freshness could not be verified.
@@ -36,3 +43,5 @@ Policy warning source: dev-skills commit de1ca32.
 - When initializing a new project, incorporate the current universal policy into root AGENTS.md, identify or create the designated TODO.md, record the policy revision, and verify instruction discovery. Reconcile prior actionable requests when onboarding an existing project; do not mark unverified work complete.
 
 Applied universal policy revision: 35b829798a51ce74d7e324829101c04e981035ac.
+
+Interview saves and backlog publication timing only (dev-skills PR #11, AGENTS.md blob 86b3b9e8d5e06d5a426862b766f9b648ba20307a).

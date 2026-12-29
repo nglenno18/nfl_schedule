@@ -31,6 +31,7 @@ with sync_playwright() as pw:
         assert q(".franchise-heading").count()==1
         assert q(".franchise-heading").bounding_box()["y"]<q(".rail-bar").bounding_box()["y"]
         assert "Timeline" in q(".rail-bar").inner_text()
+        q(".game-return").click()
         moment("1960-09-25-CHI-GB")
         cal=q(".season-calendar")
         assert cal.locator(".cell.home").count()==6

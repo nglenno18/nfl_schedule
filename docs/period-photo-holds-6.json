@@ -1,0 +1,41 @@
+[
+  {
+    "id": "los-angeles-memorial-coliseum",
+    "year": 1966,
+    "file": "e/ea/SuperBowl_I_-_Los_Angeles_Coliseum.jpg",
+    "caption": "Super Bowl I · Jan 1967",
+    "alt": "Bands on the field at the Los Angeles Coliseum on January 15, 1967.",
+    "byline": "Jimberg13 · CC BY-SA 4.0",
+    "credit": "Jimberg13 via Wikimedia Commons.",
+    "rights": "CC BY-SA 4.0",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:SuperBowl_I_-_Los_Angeles_Coliseum.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/SuperBowl_I_-_Los_Angeles_Coliseum.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/SuperBowl_I_-_Los_Angeles_Coliseum.jpg/960px-SuperBowl_I_-_Los_Angeles_Coliseum.jpg",
+    "restrictions": "Preserve author, source, license and crop disclosure. Share adaptations alike.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px JPEG returned. Content visually confirmed."
+    },
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "status": "hold",
+    "reason": "No corresponding January 15 game in the 1966 NFL-only archive. Never attach to the Dallas championship game."
+  },
+  {
+    "id": "mile-high-stadium",
+    "caption": "Denver postcard · 1970s to early 1980s",
+    "credit": "Mel Schieltz, G. R. Dickson Co.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Denver_Mile_High_Stadium_postcard_(c._1970s-1980s).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Denver_Mile_High_Stadium_postcard_%28c._1970s-1980s%29.jpg",
+    "rights": "US public domain per Commons, no notice or timely registration.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original JPEG returned and visually checked."
+    },
+    "restrictions": "Keep credit and recheck status before any use.",
+    "status": "hold",
+    "reason": "Issue window crosses changes to the seating bowl. Find the depicted configuration and date before showing it."
+  }
+]

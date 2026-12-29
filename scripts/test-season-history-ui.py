@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         q("#past .archive-refine summary").wait_for()
         assert q("#past .timeline button.cell").count()==232
         assert q(".season-map svg").is_visible()
-        assert "98 of 116 games mapped" in q(".season-map").inner_text()
+        assert "106 of 116 games mapped" in q(".season-map").inner_text()
         expand_team_filters(page)
         q("#past-team").select_option("CHI")
         q('.cell[data-game="1926-10-10-NYG-CHI"]').first.click()

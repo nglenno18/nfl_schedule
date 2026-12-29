@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed": "2026-12-28",
+  "reviewed": "2026-12-29",
   "events": [
     {
       "type": "organization",
@@ -307,6 +307,20 @@
       "sources": [
         "franchise:nfl100",
         "franchise:prov"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "ownership",
+      "title": "Community ownership",
+      "date": "1923",
+      "participants": [
+        "GB"
+      ],
+      "text": "Green Bay supporters bought shares in the Green Bay Football Corporation, beginning community ownership of the Packers.",
+      "sources": [
+        "franchise:gb-shares",
+        "franchise:gb-sales"
       ],
       "confidence": "high"
     },
@@ -814,6 +828,20 @@
       "confidence": "high"
     },
     {
+      "type": "ownership",
+      "title": "Shareholders reorganize",
+      "date": "1935",
+      "participants": [
+        "GB"
+      ],
+      "text": "After receivership, Green Bay reorganized as Green Bay Packers, Inc. A second stock sale helped keep the team in town.",
+      "sources": [
+        "franchise:gb-shares",
+        "franchise:gb-sales"
+      ],
+      "confidence": "high"
+    },
+    {
       "type": "relocation",
       "title": "Relocation",
       "date": "1937",
@@ -990,6 +1018,48 @@
       "sources": [
         "franchise:hof40",
         "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Move to Los Angeles",
+      "date": "1946-01-11",
+      "participants": [
+        "LAR"
+      ],
+      "text": "Owner Dan Reeves announced the defending champion Rams would leave Cleveland for Los Angeles.",
+      "sources": [
+        "franchise:reeves",
+        "franchise:hof40"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "milestone",
+      "title": "NFL reintegration",
+      "date": "1946-03-21",
+      "participants": [
+        "LAR"
+      ],
+      "text": "The Rams signed Kenny Washington, ending the NFL’s exclusion of Black players since 1933. Woody Strode signed on May 7.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:la-integration"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "milestone",
+      "title": "Horns on the helmet",
+      "date": "1948",
+      "participants": [
+        "LAR"
+      ],
+      "text": "Rams halfback Fred Gehrke painted the team’s first gold horns on its helmets.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:la-horns"
       ],
       "confidence": "high"
     },
@@ -1296,6 +1366,20 @@
       "gameId": "1961-09-17-CHI-MIN"
     },
     {
+      "type": "relocation",
+      "title": "From Dallas to Kansas City",
+      "date": "1963-02-08",
+      "participants": [
+        "KC"
+      ],
+      "text": "Lamar Hunt announced a conditional move for the AFL’s Dallas Texans. Although ticket sales fell short of his target, the club played in Kansas City as the Chiefs that season.",
+      "sources": [
+        "franchise:kc-press",
+        "franchise:hof-1963"
+      ],
+      "confidence": "high"
+    },
+    {
       "type": "franchise",
       "title": "NFL franchise",
       "date": "1965-06-30",
@@ -1456,6 +1540,20 @@
       "sources": [
         "franchise:hall",
         "franchise:team-LV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Overnight move to Indianapolis",
+      "date": "1984-03-28",
+      "participants": [
+        "IND"
+      ],
+      "text": "Robert Irsay moved the Colts out of Baltimore overnight. The moving vans arrived in Indianapolis on March 29.",
+      "sources": [
+        "franchise:ind-depart",
+        "franchise:ind-arrive"
       ],
       "confidence": "high"
     },
@@ -2436,10 +2534,10 @@
     "franchise:hof40": {
       "credit": "Pro Football Hall of Fame, league chronology 1940–59",
       "url": "https://www.profootballhof.com/football-history/general-history-chronology-1940-to-1959",
-      "locator": "Year heading and affected teams.",
+      "locator": "Year heading and affected teams. 1946 relocation, Washington and Strode signings, 1948 helmet design.",
       "use": "Independent facts and links only",
       "license": "No permission to republish source content assumed",
-      "retrieved": "2026-12-28"
+      "retrieved": "2026-12-29"
     },
     "franchise:hof60": {
       "credit": "Pro Football Hall of Fame, league chronology 1970",
@@ -2856,6 +2954,78 @@
       "retrieved": "2026-12-28",
       "use": "Independent facts and links only",
       "license": "No permission to republish source content assumed"
+    },
+    "franchise:gb-shares": {
+      "credit": "Green Bay Packers, Shareholders",
+      "url": "https://www.packers.com/community/shareholders",
+      "locator": "Corporate history and stock sales.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:gb-sales": {
+      "credit": "Green Bay Packers, Cliff Christl",
+      "url": "https://www.packers.com/news/early-stock-sales-were-lifesavers-16616049",
+      "locator": "First three stock sales and receivership.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:reeves": {
+      "credit": "Pro Football Hall of Fame, Dan Reeves",
+      "url": "https://www.profootballhof.com/players/dan-reeves",
+      "locator": "Relocation announcement on January 11, 1946.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:la-integration": {
+      "credit": "Los Angeles Rams, Kenny Washington’s legacy",
+      "url": "https://www.therams.com/news/kenny-washington-legacy-lives-on",
+      "locator": "Washington and Strode in 1946.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:la-horns": {
+      "credit": "Los Angeles Rams, uniform history",
+      "url": "https://www.therams.com/news/los-angeles-rams-unveil-new-uniforms",
+      "locator": "1948 golden horns.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:kc-press": {
+      "credit": "Kansas City Chiefs, A Cow Town No Longer",
+      "url": "https://www.chiefs.com/news/a-cow-town-no-longer",
+      "locator": "Conditional announcement and ticket campaign.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:hof-1963": {
+      "credit": "Pro Football Hall of Fame, 1963",
+      "url": "https://www.profootballhof.com/football-history/football-history/1960-1979/1963",
+      "locator": "Texans transfer to Kansas City. Consult the team history for the condition.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:ind-depart": {
+      "credit": "Indianapolis Colts, 1980s",
+      "url": "https://www.colts.com/team/history/by-the-decade/1980s",
+      "locator": "March 28 departure.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
+    },
+    "franchise:ind-arrive": {
+      "credit": "Indianapolis Colts, The Move",
+      "url": "https://www.colts.com/news/the-move-episode-4-aftermath-baltimore-indianapolis-mayflower-relocation-franchise",
+      "locator": "March 29 arrival.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-29"
     }
   }
 }

@@ -1,110 +1,868 @@
 {
   "scope": "APFA/NFL schedule results, 1920–2022. Each participant appearance counts separately in byParticipant.",
+  "imageScope": "Eligible game cards only. Includes dated venue images and postcards. Mark counts use dated catalog entries only and exclude current fallbacks and undated references. Eligibility does not measure network availability.",
   "totals": {
     "games": 16492,
-    "mapped": 16269,
-    "namedWithoutPoint": 122,
+    "mapped": 16346,
+    "datedMarkAppearances": 6732,
+    "namedWithoutPoint": 121,
     "highAdditions": 9448,
-    "mediumAdditions": 343,
-    "unknown": 101
+    "photoEligible": 650,
+    "mediumAdditions": 419,
+    "unknown": 25,
+    "eventPhotos": 8
   },
   "regular": {
     "games": 15901,
-    "mapped": 15678,
-    "namedWithoutPoint": 122,
+    "mapped": 15755,
+    "datedMarkAppearances": 6517,
+    "namedWithoutPoint": 121,
     "highAdditions": 9199,
-    "mediumAdditions": 339,
-    "unknown": 101
+    "photoEligible": 634,
+    "mediumAdditions": 415,
+    "unknown": 25,
+    "eventPhotos": 6
+  },
+  "bySeason": {
+    "1920": {
+      "games": 40,
+      "mapped": 34,
+      "datedMarkAppearances": 6,
+      "namedWithoutPoint": 6
+    },
+    "1921": {
+      "games": 66,
+      "mapped": 50,
+      "highAdditions": 66,
+      "datedMarkAppearances": 8,
+      "namedWithoutPoint": 16,
+      "photoEligible": 1
+    },
+    "1922": {
+      "games": 74,
+      "namedWithoutPoint": 14,
+      "highAdditions": 69,
+      "mapped": 59,
+      "datedMarkAppearances": 23,
+      "mediumAdditions": 4,
+      "unknown": 1
+    },
+    "1923": {
+      "games": 88,
+      "mapped": 75,
+      "highAdditions": 75,
+      "namedWithoutPoint": 10,
+      "datedMarkAppearances": 12,
+      "mediumAdditions": 10,
+      "unknown": 3
+    },
+    "1924": {
+      "games": 80,
+      "mapped": 68,
+      "mediumAdditions": 73,
+      "unknown": 6,
+      "datedMarkAppearances": 10,
+      "namedWithoutPoint": 6,
+      "highAdditions": 1
+    },
+    "1925": {
+      "games": 104,
+      "mapped": 92,
+      "highAdditions": 96,
+      "unknown": 3,
+      "datedMarkAppearances": 14,
+      "namedWithoutPoint": 9,
+      "mediumAdditions": 5
+    },
+    "1926": {
+      "games": 116,
+      "mapped": 106,
+      "mediumAdditions": 113,
+      "datedMarkAppearances": 12,
+      "namedWithoutPoint": 7,
+      "unknown": 3
+    },
+    "1927": {
+      "games": 72,
+      "mapped": 66,
+      "highAdditions": 61,
+      "datedMarkAppearances": 11,
+      "namedWithoutPoint": 5,
+      "unknown": 1,
+      "mediumAdditions": 10
+    },
+    "1928": {
+      "games": 56,
+      "mapped": 56,
+      "highAdditions": 50,
+      "datedMarkAppearances": 6,
+      "mediumAdditions": 6
+    },
+    "1929": {
+      "games": 70,
+      "mapped": 63,
+      "highAdditions": 61,
+      "mediumAdditions": 8,
+      "datedMarkAppearances": 13,
+      "namedWithoutPoint": 6,
+      "unknown": 1
+    },
+    "1930": {
+      "games": 73,
+      "mapped": 72,
+      "highAdditions": 63,
+      "datedMarkAppearances": 13,
+      "namedWithoutPoint": 1,
+      "mediumAdditions": 10,
+      "photoEligible": 12
+    },
+    "1931": {
+      "games": 59,
+      "mapped": 58,
+      "highAdditions": 41,
+      "namedWithoutPoint": 1,
+      "mediumAdditions": 18,
+      "datedMarkAppearances": 9,
+      "photoEligible": 18
+    },
+    "1932": {
+      "games": 48,
+      "mapped": 48,
+      "highAdditions": 47,
+      "datedMarkAppearances": 10,
+      "photoEligible": 17
+    },
+    "1933": {
+      "games": 58,
+      "mapped": 58,
+      "highAdditions": 51,
+      "photoEligible": 22,
+      "datedMarkAppearances": 11,
+      "mediumAdditions": 6
+    },
+    "1934": {
+      "games": 61,
+      "mapped": 60,
+      "photoEligible": 20,
+      "highAdditions": 54,
+      "mediumAdditions": 5,
+      "unknown": 1,
+      "datedMarkAppearances": 11
+    },
+    "1935": {
+      "games": 54,
+      "mapped": 54,
+      "highAdditions": 46,
+      "photoEligible": 22,
+      "mediumAdditions": 7
+    },
+    "1936": {
+      "games": 55,
+      "mapped": 55,
+      "highAdditions": 48,
+      "photoEligible": 27,
+      "mediumAdditions": 6
+    },
+    "1937": {
+      "games": 56,
+      "mapped": 55,
+      "photoEligible": 26,
+      "highAdditions": 50,
+      "mediumAdditions": 4,
+      "unknown": 1
+    },
+    "1938": {
+      "games": 56,
+      "mapped": 53,
+      "highAdditions": 51,
+      "photoEligible": 23,
+      "mediumAdditions": 1,
+      "unknown": 3
+    },
+    "1939": {
+      "games": 56,
+      "mapped": 54,
+      "highAdditions": 49,
+      "photoEligible": 26,
+      "mediumAdditions": 5,
+      "unknown": 1,
+      "namedWithoutPoint": 1
+    },
+    "1940": {
+      "games": 56,
+      "mapped": 56,
+      "photoEligible": 16
+    },
+    "1941": {
+      "games": 57,
+      "mapped": 57,
+      "mediumAdditions": 1,
+      "photoEligible": 25,
+      "highAdditions": 54
+    },
+    "1942": {
+      "games": 56,
+      "mapped": 56,
+      "mediumAdditions": 3,
+      "photoEligible": 24,
+      "highAdditions": 52
+    },
+    "1943": {
+      "games": 42,
+      "mapped": 42,
+      "photoEligible": 22,
+      "highAdditions": 41
+    },
+    "1944": {
+      "games": 51,
+      "mapped": 51,
+      "mediumAdditions": 3,
+      "highAdditions": 47,
+      "photoEligible": 18,
+      "datedMarkAppearances": 10
+    },
+    "1945": {
+      "games": 51,
+      "mapped": 51,
+      "highAdditions": 49,
+      "photoEligible": 16,
+      "eventPhotos": 1,
+      "mediumAdditions": 1
+    },
+    "1946": {
+      "games": 56,
+      "mapped": 56,
+      "highAdditions": 54,
+      "photoEligible": 1,
+      "mediumAdditions": 1
+    },
+    "1947": {
+      "games": 62,
+      "mapped": 62,
+      "highAdditions": 61
+    },
+    "1948": {
+      "games": 61,
+      "mapped": 61,
+      "highAdditions": 60,
+      "photoEligible": 3
+    },
+    "1949": {
+      "games": 61,
+      "mapped": 61,
+      "highAdditions": 60
+    },
+    "1950": {
+      "games": 81,
+      "mapped": 80,
+      "highAdditions": 78,
+      "photoEligible": 17,
+      "unknown": 1,
+      "mediumAdditions": 1,
+      "eventPhotos": 1
+    },
+    "1951": {
+      "games": 73,
+      "mapped": 73,
+      "mediumAdditions": 6,
+      "highAdditions": 66,
+      "photoEligible": 10
+    },
+    "1952": {
+      "games": 74,
+      "mapped": 74,
+      "highAdditions": 70,
+      "mediumAdditions": 2
+    },
+    "1953": {
+      "games": 73,
+      "mapped": 73,
+      "highAdditions": 71,
+      "photoEligible": 1,
+      "eventPhotos": 1,
+      "mediumAdditions": 1
+    },
+    "1954": {
+      "games": 73,
+      "mapped": 73,
+      "mediumAdditions": 1,
+      "highAdditions": 71,
+      "photoEligible": 6
+    },
+    "1955": {
+      "games": 73,
+      "mapped": 73,
+      "photoEligible": 12,
+      "highAdditions": 72
+    },
+    "1956": {
+      "games": 73,
+      "mapped": 73,
+      "highAdditions": 70,
+      "photoEligible": 7,
+      "mediumAdditions": 2
+    },
+    "1957": {
+      "games": 74,
+      "mapped": 74,
+      "highAdditions": 72,
+      "photoEligible": 6
+    },
+    "1958": {
+      "games": 74,
+      "mapped": 74,
+      "highAdditions": 71,
+      "photoEligible": 12,
+      "mediumAdditions": 2
+    },
+    "1959": {
+      "games": 73,
+      "mapped": 73,
+      "highAdditions": 69,
+      "datedMarkAppearances": 12,
+      "photoEligible": 6,
+      "mediumAdditions": 2
+    },
+    "1960": {
+      "games": 79,
+      "mapped": 79,
+      "highAdditions": 74,
+      "datedMarkAppearances": 13,
+      "mediumAdditions": 3,
+      "photoEligible": 2
+    },
+    "1961": {
+      "games": 99,
+      "mapped": 99,
+      "highAdditions": 97,
+      "datedMarkAppearances": 44,
+      "mediumAdditions": 1
+    },
+    "1962": {
+      "games": 99,
+      "mapped": 99,
+      "highAdditions": 93,
+      "datedMarkAppearances": 58,
+      "mediumAdditions": 4,
+      "photoEligible": 7
+    },
+    "1963": {
+      "games": 99,
+      "mapped": 99,
+      "highAdditions": 98,
+      "datedMarkAppearances": 58
+    },
+    "1964": {
+      "games": 99,
+      "mapped": 99,
+      "highAdditions": 97,
+      "datedMarkAppearances": 56,
+      "mediumAdditions": 1
+    },
+    "1965": {
+      "games": 100,
+      "mapped": 100,
+      "highAdditions": 98,
+      "datedMarkAppearances": 58,
+      "mediumAdditions": 1
+    },
+    "1966": {
+      "games": 106,
+      "mapped": 106,
+      "highAdditions": 105,
+      "datedMarkAppearances": 57
+    },
+    "1967": {
+      "games": 115,
+      "mapped": 115,
+      "highAdditions": 114,
+      "datedMarkAppearances": 72,
+      "photoEligible": 7
+    },
+    "1968": {
+      "games": 115,
+      "mapped": 115,
+      "highAdditions": 114,
+      "datedMarkAppearances": 71
+    },
+    "1969": {
+      "games": 115,
+      "mapped": 115,
+      "highAdditions": 112,
+      "datedMarkAppearances": 72
+    },
+    "1970": {
+      "games": 189,
+      "mapped": 189,
+      "highAdditions": 183,
+      "photoEligible": 8,
+      "datedMarkAppearances": 129,
+      "mediumAdditions": 5,
+      "eventPhotos": 1
+    },
+    "1971": {
+      "games": 189,
+      "mapped": 189,
+      "highAdditions": 184,
+      "datedMarkAppearances": 127,
+      "mediumAdditions": 4
+    },
+    "1972": {
+      "games": 189,
+      "mapped": 189,
+      "highAdditions": 186,
+      "datedMarkAppearances": 127,
+      "photoEligible": 7,
+      "mediumAdditions": 2
+    },
+    "1973": {
+      "games": 189,
+      "mapped": 189,
+      "highAdditions": 185,
+      "datedMarkAppearances": 115,
+      "mediumAdditions": 3
+    },
+    "1974": {
+      "games": 189,
+      "mapped": 189,
+      "highAdditions": 184,
+      "datedMarkAppearances": 115,
+      "mediumAdditions": 4
+    },
+    "1975": {
+      "games": 189,
+      "mapped": 189,
+      "highAdditions": 180,
+      "datedMarkAppearances": 99,
+      "mediumAdditions": 8
+    },
+    "1976": {
+      "games": 203,
+      "mapped": 203,
+      "highAdditions": 202,
+      "datedMarkAppearances": 116,
+      "photoEligible": 7
+    },
+    "1977": {
+      "games": 203,
+      "mapped": 203,
+      "highAdditions": 201,
+      "datedMarkAppearances": 118,
+      "mediumAdditions": 1
+    },
+    "1978": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 229,
+      "datedMarkAppearances": 147,
+      "mediumAdditions": 3,
+      "photoEligible": 8
+    },
+    "1979": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 228,
+      "datedMarkAppearances": 162,
+      "mediumAdditions": 4
+    },
+    "1980": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 232,
+      "datedMarkAppearances": 178
+    },
+    "1981": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 228,
+      "datedMarkAppearances": 180,
+      "mediumAdditions": 4
+    },
+    "1982": {
+      "games": 141,
+      "mapped": 141,
+      "highAdditions": 138,
+      "datedMarkAppearances": 110,
+      "mediumAdditions": 2
+    },
+    "1983": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 228,
+      "datedMarkAppearances": 179,
+      "photoEligible": 8,
+      "mediumAdditions": 4
+    },
+    "1984": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 232,
+      "datedMarkAppearances": 184
+    },
+    "1985": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 229,
+      "datedMarkAppearances": 188,
+      "mediumAdditions": 3
+    },
+    "1986": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 229,
+      "datedMarkAppearances": 186,
+      "mediumAdditions": 3
+    },
+    "1987": {
+      "games": 219,
+      "mapped": 219,
+      "highAdditions": 216,
+      "datedMarkAppearances": 176,
+      "mediumAdditions": 2
+    },
+    "1988": {
+      "games": 233,
+      "mapped": 233,
+      "photoEligible": 10,
+      "highAdditions": 231,
+      "datedMarkAppearances": 182,
+      "mediumAdditions": 1
+    },
+    "1989": {
+      "games": 233,
+      "mapped": 233,
+      "highAdditions": 231,
+      "datedMarkAppearances": 182,
+      "mediumAdditions": 1
+    },
+    "1990": {
+      "games": 235,
+      "mapped": 235,
+      "highAdditions": 231,
+      "datedMarkAppearances": 185,
+      "mediumAdditions": 3
+    },
+    "1991": {
+      "games": 235,
+      "mapped": 235,
+      "highAdditions": 232,
+      "datedMarkAppearances": 185,
+      "photoEligible": 8,
+      "mediumAdditions": 2
+    },
+    "1992": {
+      "games": 235,
+      "mapped": 235,
+      "highAdditions": 231,
+      "datedMarkAppearances": 181,
+      "mediumAdditions": 3
+    },
+    "1993": {
+      "games": 235,
+      "mapped": 235,
+      "highAdditions": 233,
+      "datedMarkAppearances": 182,
+      "mediumAdditions": 1
+    },
+    "1994": {
+      "games": 235,
+      "mapped": 235,
+      "highAdditions": 220,
+      "datedMarkAppearances": 183,
+      "photoEligible": 8,
+      "mediumAdditions": 5
+    },
+    "1995": {
+      "games": 251,
+      "mapped": 251,
+      "highAdditions": 248,
+      "datedMarkAppearances": 197,
+      "mediumAdditions": 2
+    },
+    "1996": {
+      "games": 251,
+      "mapped": 251,
+      "highAdditions": 248,
+      "datedMarkAppearances": 219,
+      "photoEligible": 1,
+      "eventPhotos": 1,
+      "mediumAdditions": 2
+    },
+    "1997": {
+      "games": 251,
+      "mapped": 251,
+      "mediumAdditions": 15,
+      "datedMarkAppearances": 184,
+      "highAdditions": 235
+    },
+    "1998": {
+      "games": 251,
+      "mapped": 251,
+      "highAdditions": 245,
+      "datedMarkAppearances": 186,
+      "photoEligible": 8,
+      "mediumAdditions": 5
+    },
+    "1999": {
+      "games": 259,
+      "mapped": 259,
+      "datedMarkAppearances": 165
+    },
+    "2000": {
+      "games": 259,
+      "mapped": 259,
+      "datedMarkAppearances": 116,
+      "photoEligible": 8
+    },
+    "2001": {
+      "games": 259,
+      "mapped": 259,
+      "datedMarkAppearances": 114
+    },
+    "2002": {
+      "games": 267,
+      "mapped": 267,
+      "datedMarkAppearances": 114,
+      "photoEligible": 10
+    },
+    "2003": {
+      "games": 267,
+      "mapped": 267,
+      "datedMarkAppearances": 100,
+      "photoEligible": 35
+    },
+    "2004": {
+      "games": 267,
+      "mapped": 267,
+      "datedMarkAppearances": 64
+    },
+    "2005": {
+      "games": 267,
+      "mapped": 266,
+      "datedMarkAppearances": 68,
+      "photoEligible": 9,
+      "namedWithoutPoint": 1,
+      "eventPhotos": 1
+    },
+    "2006": {
+      "games": 267,
+      "mapped": 267,
+      "photoEligible": 32,
+      "datedMarkAppearances": 67
+    },
+    "2007": {
+      "games": 267,
+      "mapped": 266,
+      "datedMarkAppearances": 64,
+      "namedWithoutPoint": 1,
+      "photoEligible": 1,
+      "eventPhotos": 1
+    },
+    "2008": {
+      "games": 267,
+      "mapped": 266,
+      "photoEligible": 34,
+      "datedMarkAppearances": 66,
+      "namedWithoutPoint": 1,
+      "eventPhotos": 1
+    },
+    "2009": {
+      "games": 267,
+      "mapped": 266,
+      "datedMarkAppearances": 48,
+      "namedWithoutPoint": 1
+    },
+    "2010": {
+      "games": 267,
+      "mapped": 266,
+      "datedMarkAppearances": 50,
+      "photoEligible": 16,
+      "namedWithoutPoint": 1
+    },
+    "2011": {
+      "games": 267,
+      "mapped": 266,
+      "datedMarkAppearances": 48,
+      "namedWithoutPoint": 1
+    },
+    "2012": {
+      "games": 267,
+      "mapped": 266,
+      "datedMarkAppearances": 32,
+      "namedWithoutPoint": 1
+    },
+    "2013": {
+      "games": 267,
+      "mapped": 265,
+      "datedMarkAppearances": 16,
+      "namedWithoutPoint": 2
+    },
+    "2014": {
+      "games": 267,
+      "mapped": 264,
+      "datedMarkAppearances": 16,
+      "namedWithoutPoint": 3
+    },
+    "2015": {
+      "games": 267,
+      "mapped": 264,
+      "datedMarkAppearances": 16,
+      "namedWithoutPoint": 3
+    },
+    "2016": {
+      "games": 267,
+      "mapped": 263,
+      "datedMarkAppearances": 16,
+      "namedWithoutPoint": 4
+    },
+    "2017": {
+      "games": 267,
+      "mapped": 262,
+      "datedMarkAppearances": 16,
+      "namedWithoutPoint": 5
+    },
+    "2018": {
+      "games": 267,
+      "mapped": 264,
+      "datedMarkAppearances": 17,
+      "namedWithoutPoint": 3
+    },
+    "2019": {
+      "games": 267,
+      "mapped": 262,
+      "datedMarkAppearances": 16,
+      "namedWithoutPoint": 5
+    },
+    "2020": {
+      "games": 269,
+      "mapped": 269,
+      "datedMarkAppearances": 17
+    },
+    "2021": {
+      "games": 285,
+      "mapped": 283,
+      "datedMarkAppearances": 17,
+      "namedWithoutPoint": 2
+    },
+    "2022": {
+      "games": 284,
+      "mapped": 279,
+      "datedMarkAppearances": 17,
+      "namedWithoutPoint": 5
+    }
   },
   "byDecade": {
     "1920": {
       "games": 766,
-      "mapped": 636,
+      "mapped": 669,
+      "datedMarkAppearances": 115,
       "namedWithoutPoint": 79,
       "highAdditions": 479,
-      "mediumAdditions": 196,
-      "unknown": 51
+      "photoEligible": 1,
+      "mediumAdditions": 229,
+      "unknown": 18
     },
     "1930": {
       "games": 576,
-      "mapped": 535,
+      "mapped": 567,
       "highAdditions": 500,
-      "namedWithoutPoint": 4,
-      "unknown": 37,
-      "mediumAdditions": 31
+      "datedMarkAppearances": 54,
+      "namedWithoutPoint": 3,
+      "mediumAdditions": 62,
+      "photoEligible": 213,
+      "unknown": 6
     },
     "1940": {
       "games": 553,
       "mapped": 553,
+      "photoEligible": 125,
       "mediumAdditions": 9,
-      "highAdditions": 478
+      "highAdditions": 478,
+      "datedMarkAppearances": 10,
+      "eventPhotos": 1
     },
     "1950": {
       "games": 741,
       "mapped": 740,
       "highAdditions": 710,
+      "photoEligible": 77,
       "unknown": 1,
-      "mediumAdditions": 17
+      "mediumAdditions": 17,
+      "eventPhotos": 2,
+      "datedMarkAppearances": 12
     },
     "1960": {
       "games": 1026,
       "mapped": 1026,
       "highAdditions": 1002,
-      "mediumAdditions": 10
+      "datedMarkAppearances": 559,
+      "mediumAdditions": 10,
+      "photoEligible": 16
     },
     "1970": {
       "games": 2006,
-      "mapped": 1999,
+      "mapped": 2006,
       "highAdditions": 1962,
-      "mediumAdditions": 27,
-      "unknown": 7
+      "photoEligible": 30,
+      "datedMarkAppearances": 1255,
+      "mediumAdditions": 34,
+      "eventPhotos": 1
     },
     "1980": {
       "games": 2224,
-      "mapped": 2222,
+      "mapped": 2224,
       "highAdditions": 2194,
-      "mediumAdditions": 18,
-      "unknown": 2
+      "datedMarkAppearances": 1745,
+      "mediumAdditions": 20,
+      "photoEligible": 18
     },
     "1990": {
       "games": 2438,
-      "mapped": 2435,
+      "mapped": 2438,
       "highAdditions": 2123,
-      "mediumAdditions": 35,
-      "unknown": 3
+      "datedMarkAppearances": 1867,
+      "mediumAdditions": 38,
+      "photoEligible": 25,
+      "eventPhotos": 1
     },
     "2000": {
       "games": 2654,
       "mapped": 2650,
-      "namedWithoutPoint": 4
+      "datedMarkAppearances": 821,
+      "photoEligible": 129,
+      "namedWithoutPoint": 4,
+      "eventPhotos": 3
     },
     "2010": {
       "games": 2670,
       "mapped": 2642,
+      "datedMarkAppearances": 243,
+      "photoEligible": 16,
       "namedWithoutPoint": 28
     },
     "2020": {
       "games": 838,
       "mapped": 831,
+      "datedMarkAppearances": 51,
       "namedWithoutPoint": 7
     }
   },
   "byParticipant": {
     "columbus": {
       "games": 56,
-      "mapped": 43,
+      "mapped": 44,
       "namedWithoutPoint": 10,
       "highAdditions": 34,
-      "unknown": 3,
-      "mediumAdditions": 14
+      "mediumAdditions": 15,
+      "unknown": 2
     },
     "dayton": {
       "games": 76,
-      "mapped": 69,
+      "mapped": 70,
       "highAdditions": 51,
       "namedWithoutPoint": 5,
-      "unknown": 2,
-      "mediumAdditions": 15
+      "unknown": 1,
+      "mediumAdditions": 16
     },
     "muncie": {
       "games": 3,
@@ -120,19 +878,21 @@
     },
     "akron": {
       "games": 62,
-      "mapped": 38,
+      "mapped": 39,
       "namedWithoutPoint": 21,
       "highAdditions": 35,
-      "unknown": 3,
-      "mediumAdditions": 15
+      "mediumAdditions": 16,
+      "unknown": 2
     },
     "ARI": {
       "games": 1415,
-      "mapped": 1368,
+      "mapped": 1398,
+      "datedMarkAppearances": 157,
       "highAdditions": 912,
-      "namedWithoutPoint": 8,
-      "unknown": 39,
-      "mediumAdditions": 48
+      "namedWithoutPoint": 6,
+      "mediumAdditions": 76,
+      "unknown": 11,
+      "photoEligible": 88
     },
     "tigers": {
       "games": 7,
@@ -143,7 +903,8 @@
       "games": 15,
       "mapped": 13,
       "namedWithoutPoint": 2,
-      "highAdditions": 8
+      "highAdditions": 8,
+      "photoEligible": 1
     },
     "hammond": {
       "games": 35,
@@ -155,17 +916,20 @@
     },
     "CHI": {
       "games": 1484,
-      "mapped": 1456,
+      "mapped": 1476,
       "highAdditions": 990,
-      "mediumAdditions": 38,
-      "namedWithoutPoint": 4,
-      "unknown": 24
+      "mediumAdditions": 59,
+      "namedWithoutPoint": 5,
+      "unknown": 3,
+      "photoEligible": 164,
+      "datedMarkAppearances": 950
     },
     "canton": {
       "games": 63,
       "namedWithoutPoint": 34,
       "mapped": 29,
       "highAdditions": 42,
+      "datedMarkAppearances": 12,
       "mediumAdditions": 13
     },
     "heralds": {
@@ -175,18 +939,17 @@
     "roch": {
       "games": 29,
       "namedWithoutPoint": 13,
-      "mapped": 15,
+      "mapped": 16,
       "highAdditions": 18,
-      "mediumAdditions": 9,
-      "unknown": 1
+      "mediumAdditions": 10
     },
     "buffalo": {
       "games": 84,
       "namedWithoutPoint": 19,
-      "mapped": 61,
+      "mapped": 62,
       "highAdditions": 53,
-      "mediumAdditions": 21,
-      "unknown": 4
+      "mediumAdditions": 22,
+      "unknown": 3
     },
     "celts": {
       "games": 4,
@@ -196,11 +959,11 @@
     },
     "louisville": {
       "games": 13,
-      "mapped": 8,
+      "mapped": 9,
       "highAdditions": 6,
       "namedWithoutPoint": 3,
-      "mediumAdditions": 5,
-      "unknown": 2
+      "mediumAdditions": 6,
+      "unknown": 1
     },
     "evansville": {
       "games": 8,
@@ -213,7 +976,8 @@
       "mapped": 41,
       "highAdditions": 33,
       "mediumAdditions": 8,
-      "unknown": 1
+      "unknown": 1,
+      "photoEligible": 2
     },
     "det21": {
       "games": 7,
@@ -225,14 +989,18 @@
       "games": 2,
       "namedWithoutPoint": 1,
       "highAdditions": 2,
-      "mapped": 1
+      "mapped": 1,
+      "photoEligible": 1
     },
     "GB": {
       "games": 1477,
-      "mapped": 1462,
+      "mapped": 1474,
       "highAdditions": 973,
-      "unknown": 14,
-      "mediumAdditions": 41,
+      "mediumAdditions": 53,
+      "unknown": 2,
+      "photoEligible": 82,
+      "eventPhotos": 1,
+      "datedMarkAppearances": 303,
       "namedWithoutPoint": 1
     },
     "tonawanda": {
@@ -247,41 +1015,39 @@
     },
     "racine": {
       "games": 36,
-      "mapped": 34,
+      "mapped": 36,
       "highAdditions": 18,
-      "mediumAdditions": 16,
-      "unknown": 2
+      "mediumAdditions": 18
     },
     "toledo": {
       "games": 17,
-      "mapped": 12,
+      "mapped": 13,
       "highAdditions": 14,
       "namedWithoutPoint": 3,
-      "mediumAdditions": 1,
-      "unknown": 2
-    },
-    "milwaukee": {
-      "games": 49,
-      "mapped": 43,
-      "highAdditions": 25,
-      "mediumAdditions": 20,
-      "namedWithoutPoint": 2,
-      "unknown": 4
-    },
-    "oorang": {
-      "games": 20,
-      "mapped": 15,
-      "highAdditions": 17,
-      "namedWithoutPoint": 4,
       "mediumAdditions": 2,
       "unknown": 1
     },
+    "milwaukee": {
+      "games": 49,
+      "mapped": 45,
+      "highAdditions": 25,
+      "mediumAdditions": 22,
+      "namedWithoutPoint": 2,
+      "unknown": 2
+    },
+    "oorang": {
+      "games": 20,
+      "mapped": 16,
+      "highAdditions": 17,
+      "namedWithoutPoint": 4,
+      "mediumAdditions": 3
+    },
     "duluth": {
       "games": 39,
-      "mapped": 32,
+      "mapped": 34,
       "highAdditions": 17,
-      "mediumAdditions": 18,
-      "unknown": 4,
+      "mediumAdditions": 20,
+      "unknown": 2,
       "namedWithoutPoint": 3
     },
     "stars": {
@@ -292,19 +1058,19 @@
     },
     "cle23": {
       "games": 43,
-      "mapped": 30,
-      "mediumAdditions": 9,
+      "mapped": 32,
+      "mediumAdditions": 11,
       "highAdditions": 29,
-      "unknown": 5,
+      "unknown": 3,
       "namedWithoutPoint": 8
     },
     "frankford": {
       "games": 129,
-      "mapped": 109,
-      "mediumAdditions": 33,
+      "mapped": 127,
+      "mediumAdditions": 51,
       "highAdditions": 78,
-      "unknown": 18,
-      "namedWithoutPoint": 2
+      "namedWithoutPoint": 2,
+      "photoEligible": 3
     },
     "kenosha": {
       "games": 5,
@@ -314,11 +1080,11 @@
     },
     "kc24": {
       "games": 28,
-      "mapped": 25,
-      "mediumAdditions": 18,
+      "mapped": 26,
+      "mediumAdditions": 19,
       "highAdditions": 8,
       "namedWithoutPoint": 1,
-      "unknown": 2
+      "unknown": 1
     },
     "panthers": {
       "games": 24,
@@ -328,27 +1094,29 @@
     },
     "pottsville": {
       "games": 57,
-      "mapped": 51,
+      "mapped": 55,
       "highAdditions": 38,
-      "mediumAdditions": 14,
-      "unknown": 5,
-      "namedWithoutPoint": 1
+      "mediumAdditions": 18,
+      "namedWithoutPoint": 1,
+      "unknown": 1
     },
     "providence": {
       "games": 84,
-      "mapped": 81,
+      "mapped": 83,
       "highAdditions": 61,
-      "mediumAdditions": 21,
-      "unknown": 2,
-      "namedWithoutPoint": 1
+      "mediumAdditions": 23,
+      "namedWithoutPoint": 1,
+      "photoEligible": 1
     },
     "NYG": {
       "games": 1438,
-      "mapped": 1428,
+      "mapped": 1433,
       "highAdditions": 974,
-      "unknown": 5,
-      "mediumAdditions": 28,
-      "namedWithoutPoint": 5
+      "mediumAdditions": 33,
+      "namedWithoutPoint": 5,
+      "photoEligible": 117,
+      "eventPhotos": 1,
+      "datedMarkAppearances": 587
     },
     "bucs": {
       "games": 10,
@@ -368,88 +1136,96 @@
     },
     "yankees": {
       "games": 29,
-      "mapped": 24,
+      "mapped": 27,
       "highAdditions": 23,
-      "unknown": 4,
-      "mediumAdditions": 2,
+      "unknown": 1,
+      "mediumAdditions": 5,
       "namedWithoutPoint": 1
     },
     "wolverines": {
       "games": 10,
-      "mapped": 9,
+      "mapped": 10,
       "highAdditions": 8,
-      "mediumAdditions": 1,
-      "unknown": 1
+      "mediumAdditions": 2
     },
     "orange": {
       "games": 23,
       "namedWithoutPoint": 5,
       "highAdditions": 18,
-      "mapped": 15,
-      "unknown": 3,
-      "mediumAdditions": 2
+      "mapped": 17,
+      "unknown": 1,
+      "mediumAdditions": 4,
+      "photoEligible": 1
     },
     "staten": {
       "games": 45,
-      "mapped": 43,
+      "mapped": 44,
       "highAdditions": 39,
       "namedWithoutPoint": 1,
-      "unknown": 1,
-      "mediumAdditions": 5
+      "mediumAdditions": 6,
+      "photoEligible": 4
     },
     "DET": {
       "games": 1335,
-      "mapped": 1318,
+      "mapped": 1332,
       "highAdditions": 897,
-      "unknown": 15,
-      "mediumAdditions": 13,
+      "mediumAdditions": 27,
+      "photoEligible": 79,
+      "unknown": 1,
+      "datedMarkAppearances": 610,
       "namedWithoutPoint": 2
     },
     "brooklyn": {
       "games": 169,
       "namedWithoutPoint": 1,
       "highAdditions": 149,
-      "mapped": 166,
-      "unknown": 2,
-      "mediumAdditions": 7
+      "mapped": 168,
+      "photoEligible": 112,
+      "mediumAdditions": 9
     },
     "cle31": {
       "games": 10,
-      "mapped": 8,
+      "mapped": 9,
       "highAdditions": 4,
-      "unknown": 2,
-      "mediumAdditions": 4
+      "namedWithoutPoint": 1,
+      "mediumAdditions": 6,
+      "photoEligible": 1
     },
     "WAS": {
       "games": 1327,
-      "mapped": 1324,
+      "mapped": 1326,
       "highAdditions": 898,
-      "unknown": 2,
-      "mediumAdditions": 11,
+      "photoEligible": 68,
+      "mediumAdditions": 13,
+      "eventPhotos": 1,
       "namedWithoutPoint": 1
     },
     "reds": {
       "games": 18,
-      "mapped": 15,
+      "mapped": 17,
       "highAdditions": 15,
-      "unknown": 2,
-      "namedWithoutPoint": 1,
-      "mediumAdditions": 1
+      "photoEligible": 5,
+      "mediumAdditions": 2,
+      "unknown": 1
     },
     "PIT": {
       "games": 1317,
       "mapped": 1316,
+      "photoEligible": 122,
       "highAdditions": 875,
       "mediumAdditions": 12,
+      "eventPhotos": 2,
       "namedWithoutPoint": 1
     },
     "PHI": {
       "games": 1310,
-      "mapped": 1305,
+      "mapped": 1307,
       "highAdditions": 856,
-      "mediumAdditions": 20,
-      "unknown": 2,
-      "namedWithoutPoint": 3
+      "mediumAdditions": 21,
+      "photoEligible": 117,
+      "namedWithoutPoint": 2,
+      "unknown": 1,
+      "eventPhotos": 2
     },
     "gunners": {
       "games": 3,
@@ -458,56 +1234,67 @@
     },
     "LAR": {
       "games": 1270,
-      "mapped": 1257,
+      "mapped": 1262,
       "highAdditions": 824,
-      "unknown": 8,
-      "mediumAdditions": 14,
-      "namedWithoutPoint": 5
+      "photoEligible": 38,
+      "unknown": 3,
+      "mediumAdditions": 19,
+      "namedWithoutPoint": 5,
+      "eventPhotos": 2
     },
     "joint43": {
       "games": 10,
       "mapped": 10,
+      "photoEligible": 8,
       "highAdditions": 10
     },
     "joint44": {
       "games": 10,
       "mapped": 10,
+      "photoEligible": 5,
       "highAdditions": 9,
+      "datedMarkAppearances": 10,
       "mediumAdditions": 1
     },
     "boston": {
       "games": 45,
       "mapped": 45,
-      "highAdditions": 45
+      "highAdditions": 45,
+      "photoEligible": 4
     },
     "joint45": {
       "games": 10,
       "mapped": 10,
-      "highAdditions": 10
+      "highAdditions": 10,
+      "photoEligible": 1
     },
     "bulldogs": {
       "games": 36,
       "mapped": 36,
       "highAdditions": 34,
+      "photoEligible": 6,
       "mediumAdditions": 2
     },
     "CLE": {
       "games": 1069,
-      "mapped": 1065,
+      "mapped": 1068,
       "highAdditions": 661,
-      "mediumAdditions": 5,
-      "unknown": 3,
+      "photoEligible": 21,
+      "eventPhotos": 1,
+      "mediumAdditions": 8,
       "namedWithoutPoint": 1
     },
     "colts50": {
       "games": 12,
       "mapped": 12,
-      "highAdditions": 12
+      "highAdditions": 12,
+      "photoEligible": 1
     },
     "SF": {
       "games": 1143,
       "mapped": 1139,
       "highAdditions": 726,
+      "photoEligible": 14,
       "mediumAdditions": 6,
       "namedWithoutPoint": 4
     },
@@ -519,78 +1306,91 @@
     },
     "IND": {
       "games": 1095,
-      "mapped": 1093,
+      "mapped": 1094,
       "highAdditions": 665,
-      "mediumAdditions": 8,
-      "unknown": 1,
+      "photoEligible": 14,
+      "mediumAdditions": 9,
+      "eventPhotos": 1,
+      "datedMarkAppearances": 285,
       "namedWithoutPoint": 1
     },
     "DAL": {
       "games": 1030,
-      "mapped": 1028,
+      "mapped": 1029,
       "highAdditions": 610,
-      "mediumAdditions": 9,
-      "unknown": 1,
+      "mediumAdditions": 10,
+      "photoEligible": 14,
+      "eventPhotos": 2,
       "namedWithoutPoint": 1
     },
     "MIN": {
       "games": 1003,
-      "mapped": 999,
+      "mapped": 1000,
       "highAdditions": 587,
-      "unknown": 1,
-      "mediumAdditions": 6,
+      "datedMarkAppearances": 685,
+      "photoEligible": 15,
+      "mediumAdditions": 7,
       "namedWithoutPoint": 3
     },
     "ATL": {
       "games": 906,
       "mapped": 904,
       "highAdditions": 497,
+      "photoEligible": 4,
       "mediumAdditions": 6,
+      "datedMarkAppearances": 85,
       "namedWithoutPoint": 2
     },
     "NO": {
       "games": 891,
       "mapped": 888,
+      "photoEligible": 19,
       "highAdditions": 480,
+      "datedMarkAppearances": 502,
       "mediumAdditions": 6,
       "namedWithoutPoint": 3
     },
     "LAC": {
       "games": 852,
-      "mapped": 848,
+      "mapped": 849,
       "highAdditions": 446,
-      "mediumAdditions": 5,
-      "unknown": 1,
+      "mediumAdditions": 6,
+      "photoEligible": 10,
       "namedWithoutPoint": 3
     },
     "LV": {
       "games": 865,
-      "mapped": 859,
+      "mapped": 860,
       "highAdditions": 463,
-      "unknown": 1,
-      "mediumAdditions": 3,
+      "photoEligible": 3,
+      "mediumAdditions": 4,
       "namedWithoutPoint": 5
     },
     "CIN": {
       "games": 851,
-      "mapped": 848,
+      "mapped": 849,
       "highAdditions": 446,
-      "mediumAdditions": 3,
-      "unknown": 1,
+      "datedMarkAppearances": 127,
+      "photoEligible": 9,
+      "mediumAdditions": 4,
       "namedWithoutPoint": 2
     },
     "DEN": {
       "games": 868,
       "mapped": 866,
       "highAdditions": 456,
+      "datedMarkAppearances": 428,
       "mediumAdditions": 5,
+      "photoEligible": 6,
       "namedWithoutPoint": 2
     },
     "BUF": {
       "games": 859,
       "mapped": 858,
       "highAdditions": 452,
+      "datedMarkAppearances": 56,
       "mediumAdditions": 8,
+      "photoEligible": 17,
       "namedWithoutPoint": 1
     },
     "KC": {
@@ -598,6 +1398,7 @@
       "mapped": 858,
       "highAdditions": 446,
       "mediumAdditions": 6,
+      "photoEligible": 7,
       "namedWithoutPoint": 2
     },
     "MIA": {
@@ -605,6 +1406,8 @@
       "mapped": 863,
       "highAdditions": 461,
       "mediumAdditions": 7,
+      "photoEligible": 17,
+      "datedMarkAppearances": 547,
       "namedWithoutPoint": 5
     },
     "NE": {
@@ -612,6 +1415,9 @@
       "mapped": 880,
       "highAdditions": 449,
       "mediumAdditions": 4,
+      "datedMarkAppearances": 457,
+      "photoEligible": 19,
+      "eventPhotos": 1,
       "namedWithoutPoint": 3
     },
     "TEN": {
@@ -619,6 +1425,8 @@
       "mapped": 860,
       "highAdditions": 452,
       "mediumAdditions": 5,
+      "datedMarkAppearances": 275,
+      "photoEligible": 9,
       "namedWithoutPoint": 1
     },
     "NYJ": {
@@ -626,14 +1434,17 @@
       "mapped": 846,
       "highAdditions": 440,
       "mediumAdditions": 9,
+      "photoEligible": 36,
+      "datedMarkAppearances": 320,
       "namedWithoutPoint": 2
     },
     "SEA": {
       "games": 778,
-      "mapped": 775,
+      "mapped": 776,
       "highAdditions": 357,
-      "mediumAdditions": 5,
-      "unknown": 1,
+      "mediumAdditions": 6,
+      "photoEligible": 5,
+      "eventPhotos": 1,
       "namedWithoutPoint": 2
     },
     "TB": {
@@ -641,6 +1452,7 @@
       "mapped": 760,
       "highAdditions": 355,
       "mediumAdditions": 6,
+      "photoEligible": 9,
       "namedWithoutPoint": 4
     },
     "CAR": {
@@ -648,26 +1460,32 @@
       "mapped": 466,
       "highAdditions": 62,
       "mediumAdditions": 4,
+      "datedMarkAppearances": 266,
+      "photoEligible": 4,
       "namedWithoutPoint": 1
     },
     "JAX": {
       "games": 466,
-      "mapped": 456,
+      "mapped": 457,
       "highAdditions": 68,
-      "mediumAdditions": 1,
-      "unknown": 1,
+      "datedMarkAppearances": 70,
+      "mediumAdditions": 2,
+      "photoEligible": 6,
       "namedWithoutPoint": 9
     },
     "BAL": {
       "games": 462,
       "mapped": 461,
       "highAdditions": 47,
+      "photoEligible": 7,
+      "eventPhotos": 1,
       "mediumAdditions": 1,
       "namedWithoutPoint": 1
     },
     "HOU": {
       "games": 348,
       "mapped": 346,
+      "photoEligible": 4,
       "namedWithoutPoint": 2
     }
   },
@@ -684,22 +1502,27 @@
     "Poster": 30
   },
   "venueSources": {
-    "profootballarchives.com": 9776,
-    "media.eagles.1rmg.com": 7989,
-    "pro-football-reference.com": 168,
-    "nflskybox.com": 112,
+    "profootballarchives.com": 9842,
+    "media.eagles.1rmg.com": 8054,
+    "pro-football-reference.com": 175,
+    "nflskybox.com": 113,
     "racineraiders.com": 6,
+    "packers.com": 169,
     "case.edu": 6,
-    "mlb.com": 16,
-    "packers.com": 168,
-    "gridiron-uniforms.com": 1679,
-    "frankfordyellowjacketsbook.com": 1,
-    "detroitlions.com": 2,
+    "mlb.com": 18,
+    "milwaukeemag.com": 1,
+    "bleedcubbieblue.com": 1,
+    "discover.ticketmaster.com": 3,
+    "sports.ha.com": 1,
+    "nfl.info": 1,
+    "gridiron-uniforms.com": 1707,
+    "frankfordyellowjacketsbook.com": 3,
+    "detroitlions.com": 9,
     "inquirer.com": 1,
-    "packershistory.net": 4,
+    "packershistory.net": 5,
     "library.sfo2.cdn.digitaloceanspaces.com": 5,
     "en.wikipedia.org": 1,
-    "therams.com": 2,
+    "therams.com": 3,
     "patriots.com": 1,
     "newyorkjets.com": 1,
     "azcardinals.com": 2,
@@ -709,34 +1532,31 @@
     "philadelphiaeagles.com": 1,
     "steelers.com": 1,
     "buffalobills.com": 1,
-    "chargers.com": 2,
+    "chargers.com": 3,
     "miamidolphins.com": 2,
     "admin.profootballarchives.com": 1,
     "buccaneers.com": 1,
     "sandiego.gov": 1,
     "static.clubs.nfl.com": 2,
     "neworleanssaints.com": 1,
-    "clevelandbrowns.com": 2,
+    "clevelandbrowns.com": 3,
+    "colts.com": 1,
     "49ers.com": 2,
     "latimes.com": 1,
     "vikings.com": 1,
     "raiders.com": 1,
     "seahawks.com": 1,
     "media.denverbroncos.com": 1,
-    "static.www.nfl.com": 1,
+    "static.www.nfl.com": 2,
     "archives.nd.edu": 1,
-    "upi.com": 1
+    "upi.com": 1,
+    "bengals.com": 1
   },
   "unknown": [
     "1922-11-12-evansville-louisville",
-    "1922-12-03-GB-racine",
-    "1923-10-07-roch-ARI",
     "1923-10-07-dayton-hammond",
-    "1923-10-14-akron-ARI",
-    "1923-10-28-columbus-toledo",
     "1923-11-04-buffalo-cle23",
     "1923-11-25-toledo-buffalo",
-    "1923-12-09-oorang-louisville",
     "1924-09-28-milwaukee-ARI",
     "1924-10-05-duluth-minn",
     "1924-10-05-GB-ARI",
@@ -746,89 +1566,18 @@
     "1925-09-27-hammond-ARI",
     "1925-10-04-milwaukee-ARI",
     "1925-10-11-columbus-ARI",
-    "1925-12-05-frankford-CHI",
-    "1925-12-10-milwaukee-ARI",
-    "1925-12-12-frankford-cle23",
-    "1925-12-13-CHI-NYG",
-    "1926-09-19-kc24-duluth",
     "1926-10-10-duluth-hammond",
-    "1926-10-10-milwaukee-racine",
     "1926-10-16-kc24-columbus",
     "1926-10-17-CHI-ARI",
-    "1926-11-28-buffalo-pottsville",
-    "1926-12-04-frankford-CHI",
-    "1926-12-11-frankford-providence",
-    "1926-12-12-CHI-pottsville",
-    "1926-12-18-frankford-pottsville",
-    "1926-12-19-CHI-GB",
     "1927-10-09-yankees-cle23",
-    "1927-10-30-yankees-ARI",
-    "1927-11-24-ARI-CHI",
-    "1927-11-26-frankford-duluth",
-    "1927-11-27-cle23-ARI",
-    "1927-12-03-frankford-CHI",
-    "1927-12-10-frankford-yankees",
-    "1927-12-11-yankees-NYG",
-    "1928-11-04-GB-pottsville",
-    "1928-11-25-CHI-wolverines",
-    "1928-12-08-frankford-NYG",
-    "1928-12-15-frankford-CHI",
-    "1929-09-22-dayton-GB",
-    "1929-10-20-ARI-CHI",
     "1929-10-29-orange-pottsville",
-    "1929-11-28-ARI-CHI",
-    "1929-11-28-frankford-GB",
-    "1929-12-07-frankford-NYG",
-    "1930-09-23-frankford-orange",
-    "1930-10-26-staten-orange",
-    "1930-11-15-frankford-DET",
-    "1930-11-22-frankford-CHI",
-    "1930-11-27-frankford-GB",
-    "1930-11-27-ARI-CHI",
-    "1930-11-30-NYG-brooklyn",
-    "1931-09-18-cle31-CHI",
-    "1931-10-10-providence-frankford",
-    "1931-10-31-DET-frankford",
-    "1931-11-15-cle31-DET",
-    "1933-10-01-WAS-CHI",
-    "1933-11-05-GB-ARI",
-    "1933-11-12-reds-ARI",
-    "1933-11-19-brooklyn-ARI",
-    "1933-11-30-CHI-ARI",
-    "1933-12-03-WAS-ARI",
     "1934-09-23-ARI-reds",
-    "1934-10-14-CHI-ARI",
-    "1934-11-11-DET-ARI",
-    "1934-11-29-GB-ARI",
-    "1935-10-13-GB-ARI",
-    "1935-11-03-DET-ARI",
-    "1935-11-10-PHI-ARI",
-    "1935-11-28-GB-ARI",
-    "1935-12-08-CHI-ARI",
     "1937-10-17-GB-LAR",
-    "1937-10-31-LAR-ARI",
-    "1937-11-21-DET-ARI",
-    "1937-12-05-CHI-ARI",
     "1938-10-16-CHI-ARI",
     "1938-11-20-DET-ARI",
     "1938-11-27-LAR-ARI",
-    "1939-09-15-LAR-CHI",
-    "1939-10-01-DET-ARI",
-    "1939-10-22-LAR-ARI",
     "1939-11-26-CHI-ARI",
-    "1950-10-07-LAR-PHI",
-    "1975-10-06-DAL-DET",
-    "1975-10-12-CHI-DET",
-    "1975-11-09-CLE-DET",
-    "1975-11-16-GB-DET",
-    "1975-11-27-LAR-DET",
-    "1975-12-14-MIN-DET",
-    "1975-12-21-ARI-DET",
-    "1983-10-02-SEA-CLE",
-    "1986-11-02-CLE-IND",
-    "1990-10-21-LV-LAC",
-    "1996-11-24-GB-LAR",
-    "1998-11-29-JAX-CIN"
+    "1950-10-07-LAR-PHI"
   ],
   "namedWithoutPoint": [
     "1920-10-17-cle20-canton",
@@ -911,8 +1660,7 @@
     "1929-12-01-staten-orange",
     "1929-12-08-ARI-orange",
     "1930-09-21-brooklyn-CHI",
-    "1934-10-07-ARI-reds",
-    "1938-10-26-ARI-PHI",
+    "1931-09-18-cle31-CHI",
     "1939-12-03-PHI-LAR",
     "2005-10-02-SF-ARI",
     "2007-10-28-NYG-MIA",
@@ -953,5 +1701,16 @@
     "2022-10-30-DEN-JAX",
     "2022-11-13-SEA-TB",
     "2022-11-21-SF-ARI"
-  ]
+  ],
+  "display": {
+    "eligibleVenueFiles": 56,
+    "facilityIds": 30,
+    "datedDesigns": {
+      "Primary logo": 9,
+      "Wordmark": 16,
+      "Helmet mark": 1,
+      "Championship graphic": 1
+    },
+    "datedTeamSeasons": 436
+  }
 }

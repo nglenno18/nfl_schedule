@@ -63,10 +63,10 @@
   .venue-card .sf-stat dt { font-size:.72rem; }
 }
 
-/* Keep the game heading compact. Facts and credits unfold below the slider. */
-.season-map[data-game] .venue-card { --accent:#b4e1ff; }
-.season-map[data-game] .venue-card .venue-body { display:block; position:relative; }
-.season-map[data-game] .venue-body>strong { display:block; padding-right:7rem; }
-#past .season-map[data-game] .venue-more summary { position:absolute; right:0; top:0; min-height:26px; margin:0; }
-.season-map[data-game] .venue-more[open] { padding-top:56px; }
-#past .season-map[data-game] .venue-card .venue-photo { width:100%; min-height:150px; }
+.season-map[data-game] .season-info { padding:0; }
+.season-map[data-game] .season-date { padding-inline:10px; }
+.season-map[data-game] .venue-period:empty { display:none; }
+.season-map[data-game] .venue-evidence .sf-stats { margin-bottom:6px; }
+#past .season-map[data-game] .venue-photo { width:100%; }
+.season-map[data-game] .venue-card:not(:has(.venue-photo)) { grid-template-columns:minmax(0,1fr); }
+#past .season-map[data-game] .venue-card:not(:has(.venue-photo)) .sf-more { right:6px; }
