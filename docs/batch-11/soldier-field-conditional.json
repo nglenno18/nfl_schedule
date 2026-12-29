@@ -1,0 +1,47 @@
+[
+  {
+    "id": "soldier-field",
+    "year": 1995,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "b/b1/1995_Airport_Meigs_Field_KB_102-21.jpg",
+    "caption": "Aerial · c. 1995 (pre-rebuild)",
+    "alt": "Original Soldier Field between the Field Museum and McCormick Place, with the pre-rebuild bowl and colonnades distinguishable in the cityscape.",
+    "byline": "Eckhard Henkel · CC BY-SA 3.0 DE",
+    "credit": "Photo: Eckhard Henkel / Wikimedia Commons / CC BY-SA 3.0 DE",
+    "license": [
+      "CC BY-SA 3.0 DE",
+      "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1995_Airport_Meigs_Field_KB_102-21.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/1995_Airport_Meigs_Field_KB_102-21.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/1995_Airport_Meigs_Field_KB_102-21.jpg/960px-1995_Airport_Meigs_Field_KB_102-21.jpg",
+    "rights": "CC BY-SA 3.0 DE as stated on the Commons source page.",
+    "restrictions": "Caption must contain exactly linked credit: Photo: Eckhard Henkel / Wikimedia Commons / CC BY-SA 3.0 DE, with Commons linked to original and license linked to author-specified license. If cropped, disclose crop and share derivative under same license. The stadium is small in unmodified original; verify exact crop and permissions before activation. No derivative created in research. Do not imply an exact capture date.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page, direct original and published 960px preview opened in web retrieval; both images rendered, visually inspected. No independent local HTTP status, byte hash or browser delivery test.",
+      "original": "4,755 × 2,726 pixels, 6.79 MB"
+    },
+    "confidence": "high for pre-rebuild subject; medium for circa-1995 year; conditional pending display-specific crop and exact linked credit",
+    "creator": "Eckhard Henkel",
+    "subject": "Original Soldier Field between the Field Museum and McCormick Place, with the pre-rebuild bowl and colonnades distinguishable in the cityscape.",
+    "periodNote": "The own-work source dates exposure circa 1995; 2022 digitization is not exposure. ISFA records the 1994 World Cup renovation and January 2002 demolition. Actual year is approximate; never assign to specific game or other seasons.",
+    "evidence": [
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/"
+    ],
+    "status": "hold-backup",
+    "datePrecision": "circa-year",
+    "cropLead": {
+      "approximateOriginalBounds": [
+        2640,
+        830,
+        3700,
+        1430
+      ],
+      "unit": "pixels (x1,y1,x2,y2) estimated from full image; verify on decoded original before crop",
+      "notCreated": true
+    },
+    "reason": "Better exact-year, primary public-domain 1994 stadium view identified, covering verified pre-rebuild configuration. Keep broad circa-1995 crop as a backup only; do not count both or imply exact capture."
+  }
+]

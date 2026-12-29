@@ -1,0 +1,110 @@
+[
+  {
+    "id": "giants-stadium",
+    "status": "link-only",
+    "subject": "Exterior and pedestrian tunnel",
+    "date": "6 Nov 2005",
+    "sourcePage": "https://www.flickr.com/photos/fatblast40/68918261",
+    "directUrl": null,
+    "creator": "Nicky Pallas",
+    "credit": "Nicky Pallas; see source page.",
+    "rights": "All rights reserved",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Dated source page but no reuse permission; direct endpoint not independently verified.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page checked."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "giants-stadium",
+    "status": "link-only",
+    "subject": "Two stadium views",
+    "date": "31 May 2005",
+    "sourcePage": "https://stadiumdb.com/historical/usa/giants_stadium",
+    "directUrl": null,
+    "creator": "Steve Winton",
+    "credit": "Steve Winton; see source page.",
+    "rights": "Copyright listed; no CC license",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "No reuse permission; direct image not independently verified.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page checked."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "giants-stadium",
+    "status": "link-only",
+    "subject": "Stadium annual report",
+    "date": "1998 season",
+    "sourcePage": "https://dspace.njstatelib.org/server/api/core/bitstreams/480223cf-2fc2-44b3-bb19-170634c2398f/content#page=3",
+    "directUrl": null,
+    "creator": "New Jersey Sports and Exposition Authority",
+    "credit": "New Jersey Sports and Exposition Authority; see source page.",
+    "rights": "No unrestricted photo license established",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Documents new suites in 1998 and natural-grass use, supports caution about cross-year photos. Photo and reuse not independently established.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Indexed report text checked."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "giants-stadium",
+    "status": "link-only",
+    "subject": "1995 team information guide",
+    "date": "1995 publication",
+    "sourcePage": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FNYKGMG-1995-new-york-giants-media-guide.pdf#page=1",
+    "directUrl": null,
+    "creator": "New York Giants",
+    "credit": "New York Giants; see source page.",
+    "rights": "No photograph reuse permission established",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Cover shows venue exterior, publication date not capture date.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Index description checked; image not separately retrieved."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "metlife-stadium",
+    "status": "link-only",
+    "subject": "Stadium at sunset",
+    "date": "1 Dec 2011",
+    "sourcePage": "https://www.flickr.com/photos/jeffs4653/6444371653/",
+    "directUrl": "https://live.staticflickr.com/7149/6444371653_faec047f0b.jpg",
+    "creator": "Jeffs4653",
+    "credit": "Jeffs4653; see source page.",
+    "rights": "All rights reserved",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Source dated, no reuse license.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page opened; direct image inaccessible in web retrieval."
+    },
+    "confidence": "insufficient for display"
+  },
+  {
+    "id": "metlife-stadium",
+    "status": "link-only",
+    "subject": "Jets v Dolphins",
+    "date": "17 Oct 2011",
+    "sourcePage": "https://www.flickr.com/photos/mattbritt00/6265119266/",
+    "directUrl": "https://live.staticflickr.com/6120/6265119266_06a7fc745d.jpg",
+    "creator": "Matthew D. Britt",
+    "credit": "Matthew D. Britt; see source page.",
+    "rights": "CC BY-NC-SA 2.0",
+    "restrictions": "Do not embed or copy; link to source page only if sufficiently verified.",
+    "reason": "Noncommercial restriction and unavailable direct image; no clearance.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source license opened; direct link returned inaccessible."
+    },
+    "confidence": "insufficient for display"
+  }
+]

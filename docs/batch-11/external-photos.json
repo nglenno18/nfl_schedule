@@ -1,0 +1,99 @@
+[
+  {
+    "id": "soldier-field",
+    "year": 1994,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "clinton-library/42-WHPO-P16964-05A.jpg",
+    "caption": "World Cup opening ceremony · Jun 1994 (pre-rebuild)",
+    "alt": "Pre-rebuild Soldier Field from the east stand, with full original seating bowl, colonnade, skyboxes, green field and World Cup performers.",
+    "byline": "Bob McNeely · White House Photo Office",
+    "credit": "Bob McNeely, Courtesy, William J. Clinton Presidential Library (White House Photo Office).",
+    "sourcePage": "https://www.clintonlibrary.gov/galleries/1994-fifa-world-cup-photo-gallery",
+    "directUrl": "https://www.clintonlibrary.gov/sites/default/files/catalog/42-WHPO-P16964-05A.jpg",
+    "previewUrl": "https://www.clintonlibrary.gov/sites/default/files/catalog/42-WHPO-P16964-05A.jpg",
+    "rights": "U.S. federal government public domain: official White House photographs; collection rights explicitly published by Clinton Library.",
+    "restrictions": "Credit photographer and library as requested. Identify actual date and World Cup context. Never claim an NFL event, do not imply federal endorsement. Separately approve exact source and image endpoint.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Official gallery and collection rights opened independently, direct full image rendered and visually inspected by two reviewers. No crop needed. No local browser HTTP status or byte hash."
+    },
+    "confidence": "high for 1994 date, original stadium and rights; delivery endpoint pending allowlist and browser verification",
+    "periodNote": "P16964-5a, June 17 1994. Official ISFA timeline describes the World Cup refurbishment in 1994, planning in 2000, approval in 2001 and demolition starting immediately after the January 19, 2002 (2001 season) playoff game. The illustrated structural configuration can be used as a historically supported venue reference for seasons 1994–2001; retain 1994 actual date and event context. No date reassignment. Exact 1994 is the conservative case.",
+    "creator": "Bob McNeely",
+    "subject": "Pre-rebuild Soldier Field seating bowl and field at the June 1994 World Cup opening ceremony",
+    "evidence": [
+      "https://www.clintonlibrary.gov/research/audio-visual-research",
+      "https://www.clintonlibrary.gov/research/archives/finding-aids/white-house-photos-all-photographs-6794",
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/"
+    ],
+    "status": "conditional-external",
+    "applicability": {
+      "firstSeason": 1994,
+      "lastSeason": 2001,
+      "captureDate": "1994-06-17",
+      "basis": "post-World Cup refurbishment, no further structural rebuild until conclusion of 2001 season; reference only",
+      "needsSeparateRangeApproval": true
+    }
+  },
+  {
+    "id": "giants-stadium",
+    "year": 1986,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "nara-mirror/giants-stadium-1986-aa564d.jpg",
+    "caption": "Statue of Liberty centennial · Jul 1986",
+    "alt": "Original Giants Stadium bowl, field and triple-deck seats during centennial ceremony.",
+    "byline": "JO1 Lee A. Bosco · U.S. military archive",
+    "credit": "JO1 Lee A. Bosco, U.S. military photograph, via NARA/DVIDS archival mirror. No government endorsement.",
+    "sourcePage": "https://nara.getarchive.net/media/spectators-at-giants-stadium-stand-as-performers-create-an-american-flag-on-aa564d",
+    "directUrl": "https://cache.getarchive.net/Prod/thumb/cdn10/L3Bob3RvLzE5ODYvMDcvMDQvc3BlY3RhdG9ycy1hdC1naWFudHMtc3RhZGl1bS1zdGFuZC1hcy1wZXJmb3JtZXJzLWNyZWF0ZS1hbi1hbWVyaWNhbi1mbGFnLW9uLWFhNTY0ZC0xMDI0LmpwZw==/320/216/jpg",
+    "previewUrl": "https://cache.getarchive.net/Prod/thumb/cdn10/L3Bob3RvLzE5ODYvMDcvMDQvc3BlY3RhdG9ycy1hdC1naWFudHMtc3RhZGl1bS1zdGFuZC1hcy1wZXJmb3JtZXJzLWNyZWF0ZS1hbi1hbWVyaWNhbi1mbGFnLW9uLWFhNTY0ZC0xMDI0LmpwZw==/320/216/jpg",
+    "rights": "Mirror transcription of agency finding aid: Released to Public; no known copyright restrictions. Primary item ID hidden behind mirror paywall.",
+    "restrictions": "Retain credit and source link; no government endorsement. Current third-party source is a mirror, not NARA or DVIDS. Confirm original agency item and durable delivery before activation; pin exact endpoint, not a host wildcard.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Mirror source page and direct preview opened; visual content rendered in web retrieval. Original agency download not verified; direct preview only. No local HTTP status/byte hash."
+    },
+    "confidence": "high for depicted subject and season; conditional for delivery and primary agency rights confirmation",
+    "periodNote": "4 July 1986, confirmed by mirror date and image-path date. Combined Military Service Digital Photographic Files identifies Meadowlands, New Jersey. Non-NFL venue context only; independent of the excluded state partner imagery.",
+    "creator": "JO1 Lee A. Bosco",
+    "subject": "Original Giants Stadium bowl, field and triple-deck seats during centennial ceremony.",
+    "evidence": [
+      "https://catalog.archives.gov/"
+    ],
+    "status": "conditional-external"
+  },
+  {
+    "id": "giants-stadium",
+    "year": 2000,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "dvids-mirror/giants-stadium-2000-buf-nyj-385632.jpg",
+    "caption": "Bills at Jets · Sep 17, 2000",
+    "alt": "Color guard at field level; Giants Stadium stands and BILLS/JETS scoreboard visible.",
+    "byline": "PA3 Tom Sperduto · U.S. military archive",
+    "credit": "PA3 Tom Sperduto, U.S. military photograph, via NARA/DVIDS archival mirror. No government endorsement.",
+    "sourcePage": "https://nara.getarchive.net/media/military-appreciation-game-385632",
+    "directUrl": "https://cache.getarchive.net/Prod/thumb/cdn2/L3Bob3RvLzIwMDAvMDkvMTcvbWlsaXRhcnktYXBwcmVjaWF0aW9uLWdhbWUtMzg1NjMyLTEwMjQuanBn/320/418/jpg",
+    "previewUrl": "https://cache.getarchive.net/Prod/thumb/cdn2/L3Bob3RvLzIwMDAvMDkvMTcvbWlsaXRhcnktYXBwcmVjaWF0aW9uLWdhbWUtMzg1NjMyLTEwMjQuanBn/320/418/jpg",
+    "rights": "Mirror lists DVIDS Public Domain Dedication and Public Use Notice of Limitations. Primary item URL hidden behind paywall.",
+    "restrictions": "Retain credit and source link; no government endorsement. Current third-party source is a mirror, not NARA or DVIDS. Confirm original agency item and durable delivery before activation; pin exact endpoint, not a host wildcard.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Mirror source page and direct preview opened; visual content rendered in web retrieval. Original agency download not verified; direct preview only. No local HTTP status/byte hash."
+    },
+    "confidence": "high for depicted subject and season; conditional for delivery and primary agency rights confirmation",
+    "periodNote": "17 September 2000 military appreciation game. Official Jets schedule and independent gamebook agree with archive record; exact game only.",
+    "creator": "PA3 Tom Sperduto",
+    "subject": "Color guard at field level; Giants Stadium stands and BILLS/JETS scoreboard visible.",
+    "evidence": [
+      "https://www.dvidshub.net/about/copyright",
+      "https://www.newyorkjets.com/schedule/2000/",
+      "https://www.packerstats.com/gamebooks/2/0/5/2058.pdf",
+      "https://www.pro-football-reference.com/boxscores/200009170nyj.htm"
+    ],
+    "status": "conditional-external",
+    "gameId": "2000-09-17-BUF-NYJ"
+  }
+]

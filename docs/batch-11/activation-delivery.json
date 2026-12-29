@@ -1,0 +1,65 @@
+{
+  "scope": "Actual local activation checks on 2026-12-29, not a continuing guarantee or deployed-site test. Photo bytes are not committed.",
+  "records": [
+    {
+      "file": "c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+      "checked": "2026-12-29",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg/960px-Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+      "httpStatus": 200,
+      "format": "JPEG",
+      "width": 960,
+      "height": 720,
+      "bytes": 300976,
+      "sha256": "c4192211322078773b3076bcdfb15f5f06584d5a83f9167166f1ddecd80ab167",
+      "browser": "Live HTTP 200, decoded in Chromium 141 on 375px and 1280px viewports using isolated trusted executor proxy CA; caption, source, license link (where applicable) and dialog layout checked."
+    },
+    {
+      "file": "c/c5/MetLife_Stadium_2022.jpg",
+      "checked": "2026-12-29",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/MetLife_Stadium_2022.jpg/960px-MetLife_Stadium_2022.jpg",
+      "httpStatus": 200,
+      "format": "JPEG",
+      "width": 960,
+      "height": 638,
+      "bytes": 179835,
+      "sha256": "fdb183872a0e5a2c1d5c584e320554eeeac5ef3b90f871d237ecef876c5322ac",
+      "browser": "Live HTTP 200, decoded in Chromium 141 on 375px and 1280px viewports using isolated trusted executor proxy CA; caption, source, license link (where applicable) and dialog layout checked."
+    },
+    {
+      "file": "f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+      "checked": "2026-12-29",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg/960px-2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+      "httpStatus": 200,
+      "format": "JPEG",
+      "width": 960,
+      "height": 509,
+      "bytes": 197945,
+      "sha256": "7deafe679b94e4527c63e1127c91246b9de1f4311c366b79f83dbdd09b4acc48",
+      "browser": "Live HTTP 200, decoded in Chromium 141 on 375px and 1280px viewports using isolated trusted executor proxy CA; caption, source, license link (where applicable) and dialog layout checked."
+    },
+    {
+      "file": "0/0a/Jets-Cowboys_Pregame.jpg",
+      "checked": "2026-12-29",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jets-Cowboys_Pregame.jpg/960px-Jets-Cowboys_Pregame.jpg",
+      "httpStatus": 200,
+      "format": "JPEG",
+      "width": 960,
+      "height": 540,
+      "bytes": 227865,
+      "sha256": "23a43187cf3c17d20fb7738e252a3f081252fd79f729d3d3126a83bb3082755f",
+      "browser": "Live HTTP 200, decoded in Chromium 141 on 375px and 1280px viewports using isolated trusted executor proxy CA; caption, source, license link (where applicable) and dialog layout checked."
+    },
+    {
+      "file": "clinton-library/42-WHPO-P16964-05A.jpg",
+      "checked": "2026-12-29",
+      "url": "https://www.clintonlibrary.gov/sites/default/files/catalog/42-WHPO-P16964-05A.jpg",
+      "httpStatus": 200,
+      "format": "JPEG",
+      "width": 3400,
+      "height": 2243,
+      "bytes": 2246209,
+      "sha256": "7bd34dd215c19c20baabf79d609b968f9c6249e39f6e1773b86a957e8381830d",
+      "browser": "Live HTTP 200, decoded in Chromium 141 on 375px and 1280px viewports using isolated trusted executor proxy CA; caption, source, license link (where applicable) and dialog layout checked."
+    }
+  ]
+}
