@@ -78,7 +78,7 @@
   text-align:left; white-space:normal; overflow-wrap:anywhere; min-width:0;
   background:transparent; color:var(--fg); padding:.2rem; border:0; min-height:44px;
 }
-.rank-row .era-mark { flex:0 0 26px; width:26px; height:26px; }
+.rank-row .era-mark { white-space:nowrap; font-size:10px; flex:0 0 26px; width:26px; height:26px; }
 #past .rank-toggle { width:44px; height:44px; padding:0; font-size:1.25rem; }
 .rank-toggle[aria-expanded=true] { transform:rotate(180deg); }
 .rank-events { grid-column:1/-1; padding:.3rem .8rem .8rem; border-left:3px solid #efbb52; background:var(--card); }
@@ -87,3 +87,42 @@
 .rank-change .timeline-icon { display:grid; place-items:center; flex:0 0 26px; height:26px; border-radius:50%; background:#126860; color:white; }
 .rank-change[data-kind=ownership] .timeline-icon { background:#76458a; }
 .rank-change[data-kind=logo] .timeline-icon { background:#24538a; }
+
+/* Keep the timeline inline until a reader selects a story. */
+#past .era-selection:has(.history-rail) { background:none; border:0; padding:0; margin-bottom:.35rem; }
+#past .rail-bar { border:0; }
+#past .franchise-event-card {
+  position:relative; grid-template-columns:auto minmax(0,1fr); align-items:center;
+  gap:.3rem .65rem; padding:.85rem; border:0; border-left:4px solid #efb749;
+  background:linear-gradient(110deg,#10283f,#174358); color:white;
+}
+.franchise-event-card > .era-mark { grid-area:1/1/3/2; width:44px; height:44px; background:#fff9eb; color:#10283f; }
+#past .franchise-event-card > small { grid-column:2; color:#ffcf72; letter-spacing:.09em; font-weight:800; }
+.franchise-event-card > strong { grid-column:2; padding-right:2rem; font:700 1.35rem/1.05 "Barlow Condensed",sans-serif; }
+.franchise-event-card > :is(p,div,details) { grid-column:1/-1; line-height:1.45; }
+#past .story-close { position:absolute; right:0; top:0; background:transparent; border:0; color:white; font-size:1.35rem; width:44px; height:44px; margin:0; }
+#past .franchise-branch { position:relative; margin-left:1rem; padding:.2rem 0 .2rem 1rem; border-left:2px solid #ffcb68; }
+.franchise-branch::before { content:""; position:absolute; left:0; width:.85rem; border-top:2px solid #ffcb68; }
+#past .franchise-branch button { background:#fffaf0; color:#112f46; margin:0; white-space:normal; text-align:left; }
+.story-sources summary { cursor:pointer; color:#ffcf72; padding:.4rem 0; }
+#past .story-sources a { display:block; color:white; padding:.3rem 0; }
+#past .venue-card .sf-toggle:not([open]) > summary:has(.venue-thumb) {
+  display:grid; grid-template-columns:clamp(46px,14vw,72px) minmax(0,1fr); column-gap:.55rem;
+}
+.venue-thumb { width:100%; height:48px; grid-row:1/3; object-fit:cover; border-radius:5px; }
+.venue-more[open] .venue-thumb { display:none; }
+
+.archive-ranks .rank-group { margin:.75rem 0; border-radius:9px; border:1px solid var(--line); overflow:hidden; }
+#past .archive-ranks .rank-group h4 { margin:0; padding:.4rem .7rem; color:#ffcf72; background:#102b43; font:700 1.1rem "Barlow Condensed",sans-serif; }
+.rank-group .rank-row { position:relative; padding:.3rem .3rem .3rem .65rem; gap:.1rem .25rem; }
+.rank-row > strong { text-align:right; }
+.rank-row > strong small { display:block; color:var(--muted); }
+.rank-number { flex:0 0 1.35rem; text-align:center; font:700 1.2rem "Barlow Condensed",sans-serif; }
+.rank-leader { background:color-mix(in srgb,#efbb52 15%,transparent); box-shadow:inset 4px 0 #efbb52; }
+.rank-leader .rank-number { background:#ffcd67; color:#102b43; border-radius:4px; }
+#past .rank-outcome { grid-area:2/1/3/-1; justify-self:start; margin:0 0 .15rem 1rem; padding:.2rem .55rem;
+  position:relative; border:0; border-radius:4px; font-size:.74rem; background:#103e50; color:white; white-space:normal; }
+.rank-outcome::before { content:""; position:absolute; right:100%; top:-.45rem; height:1.1rem; width:.65rem; border:solid #cb9430; border-width:0 0 2px 2px; }
+.rank-row .rank-events { grid-row:3; }
+#past .era-match:focus { outline:3px solid #e6a531; outline-offset:-3px; }
+#past .story-next { grid-column:1/-1; border:0; border-top:1px solid #ffffff40; background:none; color:white; text-align:left; white-space:normal; padding:.5rem 0; min-height:40px; }

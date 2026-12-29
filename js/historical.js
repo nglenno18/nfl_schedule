@@ -283,6 +283,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     fine.append(conference,division,team);
     secondary.append(fine);
     const total=el("div");total.id="past-total";
+    const overview=el("div","","team-evidence");
     const selection=el("section","","era-selection");
     if(teamId){
       const rows=identities.get(teamId);
@@ -306,8 +307,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
         year,map,league,curated:["GB","CHI"].includes(teamId),focus:(...args)=>stopTravel.focusVenue(...args),
         restore:()=>stopTravel.restoreGame()});
       if(!absent){
-        const heading=selection.querySelector(".franchise-heading");
-        periodMedia(heading,mediaRows,{year,teamId});
+        periodMedia(overview,mediaRows,{year,teamId});
         const counts=new Map();
         for(const g of games){
           if(g.home!==teamId||g.neutral||g.venueEvidence?.designationDisputed||g.round!=="REG")continue;
@@ -315,9 +315,9 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
           if(city)counts.set(city,(counts.get(city)??0)+1);
         }
         const cities=[...counts].map(([city,n])=>city+" ("+n+")");
-        const intro=el("p",year+" · "+name(teamId),"franchise-intro");
+        const intro=el("p",year+" · "+name(teamId),"muted");
         if(cities.length)intro.append(" · Regular-season home games in "+cities.join(", "));
-        heading.after(intro);
+        overview.prepend(intro);
       }
       if(absent){
         const reason=absenceReason(teamId,year,rows,historyLinks,franchiseEvidence);
@@ -439,6 +439,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     if(!siteId&&!opponentId&&visible.length)closeTrack?.overview(visible.filter(g=>g.home===teamId&&!g.neutral&&!g.venueEvidence?.designationDisputed));
     content.append(gameOutlet);
     const evidence=el("details","","past-box season-evidence");
+    if(overview.childElementCount)evidence.append(overview);
     content.append(evidence);
     if(year<=1925) {
       const context=el("a",year+" season evidence","muted");
@@ -453,17 +454,44 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     table.open=true;
     table.append(el("summary",year===1920?"Documented records · unofficial":"Standings · W–L–T"));
     const stats=records(games);
+    const rounds=year===1932?[{label:"Title decider · regular season",games:[last]}]:postseason(games);
+    const path=new Map(),matchLinks=new Map();
+    for(const {label,games:matches} of rounds){
+      for(const game of matches)for(const id of [game.home,game.away])path.set(id,label);
+    }
     const rankingGroup=t=>year===1982?t.division.slice(0,3):t.division;
     const pct=t=>percentage(stats[t.id],year);
     table.append(el("p",year===1920?"Only games between league members are included.":(year<1972?"Ties excluded from percentage.":"Ties count as half a win.")+" Equal percentages listed alphabetically."));
     for(const div of [...new Set(sorted.map(rankingGroup))].sort()){
-      if(div)table.append(el("h4",div));
+      const group=el("section","","rank-group");
+      group.append(el("h4",div||String(year)+" league records"));
+      table.append(group);
+      let place=0,position=0,prior;
       for(const t of sorted.filter(t=>rankingGroup(t)===div).sort((a,b)=>year===1920?0:(pct(b)??-1)-(pct(a)??-1))){
         const r=stats[t.id];
         const row=el("div","","rank-row");
         const teamLink=button(t.name,()=>{teamId=t.id;conferenceId=divisionId=opponentId=siteId="";render();});
         teamLink.prepend(teamMark(t.id,t.name,league,{year,periodOnly:true}));
-        row.append(teamLink,el("strong",r?[r.w,r.l,r.t].join("–")+(year>1920&&pct(t)!=null?" · "+pct(t).toFixed(3):""):"Unknown"));
+        position++;
+        const rate=pct(t);
+        if(year>1920&&rate!=null){
+          if(prior!==rate)place=position;
+          prior=rate;
+          teamLink.prepend(el("b",String(place),"rank-number"));
+          if(place===1)row.classList.add("rank-leader");
+        }
+        const record=el("strong",r?[r.w,r.l,r.t].join("–"):"Unknown");
+        if(year>1920&&rate!=null)record.append(el("small",rate.toFixed(3)));
+        row.append(teamLink,record);
+        const outcome=t.id===winner?"Champion":path.get(t.id);
+        if(outcome){
+          const result=button(outcome+" ↗",()=>{
+            evidence.open=true;
+            (matchLinks.get(t.id)??bracket).focus();
+          });
+          result.className="rank-outcome";
+          row.append(result);
+        }
         if(canShowHistory()){
           const panel=el("div","","rank-events");
           panel.hidden=true;
@@ -509,12 +537,11 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
           toggle.setAttribute("aria-expanded","false");
           row.append(toggle,panel);
         }
-        table.append(row);
+        group.append(row);
       }
     }
     content.append(table);
     const stages=new Map();
-    const rounds=year===1932?[{label:"Title decider · regular season",games:[last]}]:postseason(games);
     evidence.open=rounds.some(round=>round.games.length);
     evidence.prepend(el("summary",year+" season evidence · "+(year>1932?"Playoff bracket":"Championship")));
     const bracket=el("div","","era-bracket");
@@ -568,6 +595,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
           revealGame(game.id,true);
         });
         jump.className="era-match";
+        for(const id of [game.home,game.away])matchLinks.set(id,jump);
         const date=el("time",new Date(game.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}));
         date.dateTime=game.date;
         jump.append(date);

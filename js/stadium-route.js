@@ -21,10 +21,10 @@ export function stadiumRoute(stops,i,curated){
     const known=facilities.get(key);
     const selected=index===i;
     if(known){
-      if(selected)Object.assign(known,{point,site,index,selected});
+      if(selected)Object.assign(known,{a,b,point,site,index,selected});
       continue;
     }
-    const pin={point,site,index,number:numbers.get(key),selected};
+    const pin={a,b,point,site,index,number:numbers.get(key),selected};
     facilities.set(key,pin);
     pins.push(pin);
     if(previous)legs.push([previous,pin]);
@@ -97,12 +97,27 @@ const references=[
   ["Wauwatosa",618.630,192.751,5278159]
 ];
 
+const tenure=pin=>pin.a===pin.b?String(pin.a):pin.a+"–"+pin.b;
+
 function cityLabels(plot,points,{left,top,scale,w,h}){
   const used=new Set(),boxes=[[0,122,0,59],[w-53,w,0,147],[0,w,h-31,h]];
   for(const {x,y} of points)boxes.push([x-22,x+22,y-22,y+22]);
   function fits(l,r,t,b){
     return l>=4&&r<=w-4&&t>=4&&b<=h-4&&
       !boxes.some(([x1,x2,y1,y2])=>l<x2&&r>x1&&t<y2&&b>y1);
+  }
+  for(const {x,y,pin} of points){
+    const years=tenure(pin);
+    const half=years.length>4?31:17;
+    for(const [cx,cy] of [[x,y+31],[x,y-31],[x+half+23,y],[x-half-23,y],[x+half,y+31],[x-half,y+31]]){
+      if(!fits(cx-half,cx+half,cy-8,cy+8))continue;
+      boxes.push([cx-half,cx+half,cy-8,cy+8]);
+      const badge=add(plot,"g",{class:"route-years","data-number":pin.number,transform:"translate("+cx+" "+cy+")"});
+      add(badge,"rect",{x:-half,y:-8,width:half*2,height:16,rx:4,fill:pin.selected?"#102b3f":"#fffaf0"});
+      add(badge,"text",{"text-anchor":"middle",y:4,fill:pin.selected?"#ffce66":"#123e40",
+        style:"font:700 10px system-ui,sans-serif"},years);
+      break;
+    }
   }
   function label(x,y,city,order,place=false){
     const tag=add(plot,"g",{class:place?"route-place":"route-label",fill:place?"#536365":"#203e43",
@@ -193,7 +208,7 @@ export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,set
     const {number,selected,site}=pin;
     const order=members.map(p=>p.number).sort((a,b)=>a-b).join(",");
     const shared=members.some(m=>m!==pin&&distance(pin.point,m.point)===0);
-    const label=["Stadium "+number,site.name,site.city,shared?"Shared map point":null,
+    const label=["Stadium "+number,site.name,site.city,tenure(pin),shared?"Shared map point":null,
       members.length>1?"Stadiums "+order+". Select to explore.":null].filter(Boolean).join(" · ");
     const button=add(plot,"g",{transform:`translate(${x} ${y})`,role:"button",
       class:"route-pin"+(selected?" selected":""),"data-number":number,"data-group":order,"pointer-events":"all",

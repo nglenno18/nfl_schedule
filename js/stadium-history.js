@@ -201,6 +201,17 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   // A single cached local register supplies the compact facts. Photos stay lazy.
   if(hosts)facilityEvidence().then(register=>{if(register&&card.isConnected)render(register);});
   let started=false,photos=periodViews(site.id,year,a,b,gameId);
+  const preview=photos.find(p=>p.kind!=="program");
+  if(preview){
+    const thumb=el("img","venue-thumb");
+    thumb.loading="lazy";
+    thumb.referrerPolicy="no-referrer";
+    thumb.alt=preview.caption;
+    thumb.title=preview.caption+" · "+preview.byline;
+    thumb.onerror=()=>thumb.remove();
+    thumb.src=imageUrl(preview);
+    toggle.prepend(thumb);
+  }
   async function load(){
     if(!card.isConnected||started)return;
     started=true;
@@ -251,10 +262,7 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus,rest
   rail.setAttribute("aria-label","Franchise and stadium timeline");
   const bar=el("div","rail-bar");
   bar.append(el("strong","","Timeline"),caption);
-  const heading=el("div","franchise-heading");
-  heading.append(el("strong","","Franchise history"));
   const eventCard=root.querySelector(".franchise-event-card");
-  root.append(heading);
   if(eventCard)root.append(eventCard);
   root.append(bar,rail);
   let index=-1,timer;

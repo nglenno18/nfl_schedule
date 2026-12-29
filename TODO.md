@@ -1,5 +1,15 @@
 # Stadium Season backlog
 
+## Historical mobile view follow-up
+
+- [x] Remove the automatic Franchise history card on team selection and team switches, including the summary, sources and empty frame. Keep timeline, stadium tour, map and schedule visible. Show the story only on explicit request. Check 1940 Washington and the 1945 wartime partnership.
+- [x] Keep numbered map pins and label each with documented team usage years, separating nearby venues on zoom. Remove the two title stars without changing the selected pin.
+- [x] Preview available period imagery in collapsed stadium cards, including Ebbets Field. Omit the thumbnail when unavailable.
+- [x] Redesign on-demand franchise stories with branching team connections, period marks, causes, consequences and expandable sources.
+- [x] Give historical standings a bracket-style competitive layout showing leaders, records and actual qualification paths by era. Preserve team navigation and expandable updates.
+
+Verified locally on feedback/team-history-opt-in from 138b401 in the isolated stadium checkout. Chromium covered 320–1280 px, team switches, branch navigation, standings links, archive media and map travel. Ebbets thumbnail used a mocked image response. Narrative coverage follows existing evidence. Release pending.
+
 ## Tour refinements after PR #127
 
 - [x] Slide 1. Move Miami up and left over Oklahoma, clear of Tennessee. Place the Mahomes bubble below the prior Miami position. Keep the pins visible and move “Well, now you know!” above the Bears stadium card.

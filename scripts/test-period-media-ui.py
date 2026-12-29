@@ -19,10 +19,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
         p.on("pageerror", lambda e: errors.append(str(e)))
         q = p.locator
         p.goto(f"http://127.0.0.1:{server.server_port}/#season=1940&archiveTeam=CHI")
-        team = q(".era-selection").get_by_role("button", name="Archive links")
+        team = q(".team-evidence").get_by_role("button", name="Archive links")
         team.click()
-        assert "Chicago Bears" in q(".era-selection").inner_text()
-        assert q(".era-selection a[href*='sportslogos.net']").count()
+        assert "Chicago Bears" in q(".team-evidence").inner_text()
+        assert q(".team-evidence a[href*='sportslogos.net']").count()
         team.click()
         q(".archive-game-list > summary").click()
         target = q("#game-1940-12-08-CHI-WAS")

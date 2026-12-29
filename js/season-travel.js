@@ -278,7 +278,7 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
   function style(y){
     const decade=Math.floor(y/10)*10;
     panel.dataset.era=decade;
-    era.textContent="★ "+y+" "+(y<1922?"APFA":"NFL")+" ★";
+    era.textContent=y+" "+(y<1922?"APFA":"NFL");
     era.title=decade+"s · illustrated map";
     era.append(node("small",""," Illustrated map"));
     const palettes=[
