@@ -1,0 +1,1401 @@
+{
+  "scope": "2023–26 at #143. Modern regular-season building references include the UI home fallback. These do not verify a site or an exact-year photograph. Delivery counts use one sample per distinct URL. Only specific venue-evidence records are enumerated, with six proposed label corrections kept separate. Count playoff archive IDs once. The playoff tuples themselves have no venue field. No fallback from home or city in the exact-year projection.",
+  "bySeason": [
+    {
+      "year": 2023,
+      "status": "final",
+      "regular": 272,
+      "completedRegular": 272,
+      "postseason": 13,
+      "explicitRegular": 5,
+      "reviewedRegular": 0,
+      "completedWithoutSpecificSiteEvidence": 267,
+      "futureRegular": 0,
+      "namedButUnregistered": 4,
+      "display": {
+        "referenceMatches": 272,
+        "completedWithReference": 272,
+        "sameYear": 0,
+        "construction": 0,
+        "viaHomeLabel": 267,
+        "referenceURLDecoded": 264,
+        "completedReferenceURLDecoded": 264
+      },
+      "exactSeasonEligibleNow": 0,
+      "possibleWithSeparateModernData": 0
+    },
+    {
+      "year": 2024,
+      "status": "final",
+      "regular": 272,
+      "completedRegular": 272,
+      "postseason": 13,
+      "explicitRegular": 5,
+      "reviewedRegular": 0,
+      "completedWithoutSpecificSiteEvidence": 267,
+      "futureRegular": 0,
+      "namedButUnregistered": 3,
+      "display": {
+        "referenceMatches": 272,
+        "completedWithReference": 272,
+        "sameYear": 0,
+        "construction": 0,
+        "viaHomeLabel": 267,
+        "referenceURLDecoded": 264,
+        "completedReferenceURLDecoded": 264
+      },
+      "exactSeasonEligibleNow": 0,
+      "possibleWithSeparateModernData": 0
+    },
+    {
+      "year": 2025,
+      "status": "final",
+      "regular": 272,
+      "completedRegular": 272,
+      "postseason": 13,
+      "explicitRegular": 7,
+      "reviewedRegular": 17,
+      "completedWithoutSpecificSiteEvidence": 248,
+      "futureRegular": 0,
+      "namedButUnregistered": 6,
+      "display": {
+        "referenceMatches": 272,
+        "completedWithReference": 272,
+        "sameYear": 0,
+        "construction": 0,
+        "viaHomeLabel": 265,
+        "referenceURLDecoded": 263,
+        "completedReferenceURLDecoded": 263
+      },
+      "exactSeasonEligibleNow": 0,
+      "possibleWithSeparateModernData": 11
+    },
+    {
+      "year": 2026,
+      "status": "in_progress",
+      "regular": 272,
+      "completedRegular": 240,
+      "postseason": 0,
+      "explicitRegular": 9,
+      "reviewedRegular": 7,
+      "completedWithoutSpecificSiteEvidence": 224,
+      "futureRegular": 32,
+      "namedButUnregistered": 8,
+      "display": {
+        "referenceMatches": 272,
+        "completedWithReference": 240,
+        "sameYear": 0,
+        "construction": 8,
+        "viaHomeLabel": 263,
+        "referenceURLDecoded": 272,
+        "completedReferenceURLDecoded": 240
+      },
+      "exactSeasonEligibleNow": 0,
+      "possibleWithSeparateModernData": 8
+    }
+  ],
+  "records": [
+    {
+      "gameId": "2023-REG-ATL-JAX",
+      "season": 2023,
+      "date": "2023-10-01",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Wembley Stadium",
+      "siteId": "wembley-stadium",
+      "photoSiteId": "wembley-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2023-REG-JAX-BUF",
+      "season": 2023,
+      "date": "2023-10-08",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2023-REG-BAL-TEN",
+      "season": 2023,
+      "date": "2023-10-15",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2023-REG-MIA-KC",
+      "season": 2023,
+      "date": "2023-11-05",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Deutsche Bank Park",
+      "siteId": null,
+      "photoSiteId": "deutsche-bank-park",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2023-REG-IND-NE",
+      "season": 2023,
+      "date": "2023-11-12",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Deutsche Bank Park",
+      "siteId": null,
+      "photoSiteId": "deutsche-bank-park",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-13-CLE-HOU",
+      "season": 2023,
+      "date": "2024-01-13",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "NRG Stadium",
+      "siteId": "nrg-stadium",
+      "photoSiteId": "nrg-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-13-MIA-KC",
+      "season": 2023,
+      "date": "2024-01-13",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "GEHA Field at Arrowhead Stadium",
+      "siteId": "geha-field-at-arrowhead-stadium",
+      "photoSiteId": "geha-field-at-arrowhead-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-14-GB-DAL",
+      "season": 2023,
+      "date": "2024-01-14",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "AT&T Stadium",
+      "siteId": "at&t-stadium",
+      "photoSiteId": "at&t-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-14-LAR-DET",
+      "season": 2023,
+      "date": "2024-01-14",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Ford Field",
+      "siteId": "ford-field",
+      "photoSiteId": "ford-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-15-PIT-BUF",
+      "season": 2023,
+      "date": "2024-01-15",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "New Era Field",
+      "siteId": "orchard-park-1973",
+      "proposedLabel": "Highmark Stadium",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-15-PHI-TB",
+      "season": 2023,
+      "date": "2024-01-15",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Raymond James Stadium",
+      "siteId": "raymond-james-stadium",
+      "photoSiteId": "raymond-james-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-20-HOU-BAL",
+      "season": 2023,
+      "date": "2024-01-20",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "M&T Bank Stadium",
+      "siteId": "m&t-bank-stadium",
+      "photoSiteId": "m&t-bank-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-20-GB-SF",
+      "season": 2023,
+      "date": "2024-01-20",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Levi's Stadium",
+      "siteId": "levi's-stadium",
+      "photoSiteId": "levi's-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-21-TB-DET",
+      "season": 2023,
+      "date": "2024-01-21",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Ford Field",
+      "siteId": "ford-field",
+      "photoSiteId": "ford-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-21-KC-BUF",
+      "season": 2023,
+      "date": "2024-01-21",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "New Era Field",
+      "siteId": "orchard-park-1973",
+      "proposedLabel": "Highmark Stadium",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-28-KC-BAL",
+      "season": 2023,
+      "date": "2024-01-28",
+      "round": "CON",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "M&T Bank Stadium",
+      "siteId": "m&t-bank-stadium",
+      "photoSiteId": "m&t-bank-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-01-28-DET-SF",
+      "season": 2023,
+      "date": "2024-01-28",
+      "round": "CON",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Levi's Stadium",
+      "siteId": "levi's-stadium",
+      "photoSiteId": "levi's-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-02-11-SF-KC",
+      "season": 2023,
+      "date": "2024-02-11",
+      "round": "SB",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Allegiant Stadium",
+      "siteId": "allegiant-stadium",
+      "photoSiteId": "allegiant-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-REG-GB-PHI",
+      "season": 2024,
+      "date": "2024-09-06",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Arena Corinthians",
+      "siteId": null,
+      "photoSiteId": "arena-corinthians",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-REG-NYJ-MIN",
+      "season": 2024,
+      "date": "2024-10-06",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-REG-JAX-CHI",
+      "season": 2024,
+      "date": "2024-10-13",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-REG-NE-JAX",
+      "season": 2024,
+      "date": "2024-10-20",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Wembley Stadium",
+      "siteId": "wembley-stadium",
+      "photoSiteId": "wembley-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2024-REG-NYG-CAR",
+      "season": 2024,
+      "date": "2024-11-10",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Allianz Arena",
+      "siteId": "allianz-arena",
+      "photoSiteId": "allianz-arena",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-11-LAC-HOU",
+      "season": 2024,
+      "date": "2025-01-11",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "NRG Stadium",
+      "siteId": "nrg-stadium",
+      "photoSiteId": "nrg-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-11-PIT-BAL",
+      "season": 2024,
+      "date": "2025-01-11",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "M&T Bank Stadium",
+      "siteId": "m&t-bank-stadium",
+      "photoSiteId": "m&t-bank-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-12-DEN-BUF",
+      "season": 2024,
+      "date": "2025-01-12",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "New Era Field",
+      "siteId": "orchard-park-1973",
+      "proposedLabel": "Highmark Stadium",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-12-GB-PHI",
+      "season": 2024,
+      "date": "2025-01-12",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-12-WAS-TB",
+      "season": 2024,
+      "date": "2025-01-12",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Raymond James Stadium",
+      "siteId": "raymond-james-stadium",
+      "photoSiteId": "raymond-james-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-13-MIN-LAR",
+      "season": 2024,
+      "date": "2025-01-13",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "State Farm Stadium",
+      "siteId": "state-farm-stadium",
+      "photoSiteId": "state-farm-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-18-HOU-KC",
+      "season": 2024,
+      "date": "2025-01-18",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "GEHA Field at Arrowhead Stadium",
+      "siteId": "geha-field-at-arrowhead-stadium",
+      "photoSiteId": "geha-field-at-arrowhead-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-18-WAS-DET",
+      "season": 2024,
+      "date": "2025-01-18",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Ford Field",
+      "siteId": "ford-field",
+      "photoSiteId": "ford-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-19-LAR-PHI",
+      "season": 2024,
+      "date": "2025-01-19",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-19-BAL-BUF",
+      "season": 2024,
+      "date": "2025-01-19",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "New Era Field",
+      "siteId": "orchard-park-1973",
+      "proposedLabel": "Highmark Stadium",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-26-WAS-PHI",
+      "season": 2024,
+      "date": "2025-01-26",
+      "round": "CON",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-01-26-BUF-KC",
+      "season": 2024,
+      "date": "2025-01-26",
+      "round": "CON",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "GEHA Field at Arrowhead Stadium",
+      "siteId": "geha-field-at-arrowhead-stadium",
+      "photoSiteId": "geha-field-at-arrowhead-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-02-09-KC-PHI",
+      "season": 2024,
+      "date": "2025-02-09",
+      "round": "SB",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Mercedes-Benz Superdome",
+      "siteId": "caesars-superdome",
+      "proposedLabel": "Caesars Superdome",
+      "photoSiteId": "caesars-superdome",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-DAL-PHI",
+      "season": 2025,
+      "date": "2025-09-04",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-KC-LAC",
+      "season": 2025,
+      "date": "2025-09-05",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Arena Corinthians",
+      "siteId": null,
+      "photoSiteId": "arena-corinthians",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-BAL-BUF",
+      "season": 2025,
+      "date": "2025-09-07",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-MIA-BUF",
+      "season": 2025,
+      "date": "2025-09-18",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-LAR-PHI",
+      "season": 2025,
+      "date": "2025-09-21",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-NO-BUF",
+      "season": 2025,
+      "date": "2025-09-28",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-MIN-PIT",
+      "season": 2025,
+      "date": "2025-09-28",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Croke Park",
+      "siteId": null,
+      "photoSiteId": "croke-park",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-DEN-PHI",
+      "season": 2025,
+      "date": "2025-10-05",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-MIN-CLE",
+      "season": 2025,
+      "date": "2025-10-05",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-NE-BUF",
+      "season": 2025,
+      "date": "2025-10-05",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-DEN-NYJ",
+      "season": 2025,
+      "date": "2025-10-12",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-LAR-JAX",
+      "season": 2025,
+      "date": "2025-10-19",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Wembley Stadium",
+      "siteId": "wembley-stadium",
+      "photoSiteId": "wembley-stadium",
+      "possibleFiles": [
+        "d/d0/Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-NYG-PHI",
+      "season": 2025,
+      "date": "2025-10-26",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-KC-BUF",
+      "season": 2025,
+      "date": "2025-11-02",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-ATL-IND",
+      "season": 2025,
+      "date": "2025-11-09",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Olympiastadion",
+      "siteId": null,
+      "photoSiteId": "olympiastadion-berlin",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-TB-BUF",
+      "season": 2025,
+      "date": "2025-11-16",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": [
+        "b/b0/Highmark-Stadium-old-and-new-2025.jpg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-WAS-MIA",
+      "season": 2025,
+      "date": "2025-11-16",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Santiago Bernabéu",
+      "siteId": null,
+      "photoSiteId": "santiago-bernabeu",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-DET-PHI",
+      "season": 2025,
+      "date": "2025-11-16",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-CHI-PHI",
+      "season": 2025,
+      "date": "2025-11-28",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-CIN-BUF",
+      "season": 2025,
+      "date": "2025-12-07",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-LV-PHI",
+      "season": 2025,
+      "date": "2025-12-14",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2025-REG-PHI-BUF",
+      "season": 2025,
+      "date": "2025-12-28",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-NYJ-BUF",
+      "season": 2025,
+      "date": "2026-01-04",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "orchard-park-1973",
+      "photoSiteId": "orchard-park-1973",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2025-REG-WAS-PHI",
+      "season": 2025,
+      "date": "2026-01-04",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2026-01-10-LAR-CAR",
+      "season": 2025,
+      "date": "2026-01-10",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Bank of America Stadium",
+      "siteId": "bank-of-america-stadium",
+      "photoSiteId": "bank-of-america-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-10-GB-CHI",
+      "season": 2025,
+      "date": "2026-01-10",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Soldier Field",
+      "siteId": "soldier-field",
+      "photoSiteId": "soldier-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-11-BUF-JAX",
+      "season": 2025,
+      "date": "2026-01-11",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "TIAA Bank Stadium",
+      "siteId": "everbank-stadium",
+      "proposedLabel": "EverBank Stadium",
+      "photoSiteId": "everbank-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-11-SF-PHI",
+      "season": 2025,
+      "date": "2026-01-11",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Lincoln Financial Field",
+      "siteId": "lincoln-financial-field",
+      "photoSiteId": "lincoln-financial-field",
+      "possibleFiles": [
+        "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg"
+      ]
+    },
+    {
+      "gameId": "2026-01-11-LAC-NE",
+      "season": 2025,
+      "date": "2026-01-11",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Gillette Stadium",
+      "siteId": "gillette-stadium",
+      "photoSiteId": "gillette-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-12-HOU-PIT",
+      "season": 2025,
+      "date": "2026-01-12",
+      "round": "WC",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Acrisure Stadium",
+      "siteId": "acrisure-stadium",
+      "photoSiteId": "acrisure-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-17-BUF-DEN",
+      "season": 2025,
+      "date": "2026-01-17",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Empower Field at Mile High",
+      "siteId": "empower-field-at-mile-high",
+      "photoSiteId": "empower-field-at-mile-high",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-17-SF-SEA",
+      "season": 2025,
+      "date": "2026-01-17",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Lumen Field",
+      "siteId": "lumen-field",
+      "photoSiteId": "lumen-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-18-HOU-NE",
+      "season": 2025,
+      "date": "2026-01-18",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Gillette Stadium",
+      "siteId": "gillette-stadium",
+      "photoSiteId": "gillette-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-18-LAR-CHI",
+      "season": 2025,
+      "date": "2026-01-18",
+      "round": "DIV",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Soldier Field",
+      "siteId": "soldier-field",
+      "photoSiteId": "soldier-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-25-NE-DEN",
+      "season": 2025,
+      "date": "2026-01-25",
+      "round": "CON",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Empower Field at Mile High",
+      "siteId": "empower-field-at-mile-high",
+      "photoSiteId": "empower-field-at-mile-high",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-01-25-LAR-SEA",
+      "season": 2025,
+      "date": "2026-01-25",
+      "round": "CON",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Lumen Field",
+      "siteId": "lumen-field",
+      "photoSiteId": "lumen-field",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-02-08-SEA-NE",
+      "season": 2025,
+      "date": "2026-02-08",
+      "round": "SB",
+      "completed": true,
+      "basis": "matchup-history",
+      "venue": "Levi's Stadium",
+      "siteId": "levi's-stadium",
+      "photoSiteId": "levi's-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-SF-LAR",
+      "season": 2026,
+      "date": "2026-09-11",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Melbourne Cricket Ground",
+      "siteId": null,
+      "photoSiteId": "melbourne-cricket-ground",
+      "possibleFiles": [
+        "b/bb/MCG_on_2026_AFL_Grand_Final_day_1.jpg"
+      ]
+    },
+    {
+      "gameId": "2026-REG-DET-BUF",
+      "season": 2026,
+      "date": "2026-09-17",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "research-newhighmarkstadium",
+      "photoSiteId": "orchard-park-2026",
+      "possibleFiles": [
+        "4/42/HighmarkFieldLevel.jpg"
+      ]
+    },
+    {
+      "gameId": "2026-REG-LAC-BUF",
+      "season": 2026,
+      "date": "2026-09-27",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "research-newhighmarkstadium",
+      "photoSiteId": "orchard-park-2026",
+      "possibleFiles": [
+        "4/42/HighmarkFieldLevel.jpg"
+      ]
+    },
+    {
+      "gameId": "2026-REG-BAL-DAL",
+      "season": 2026,
+      "date": "2026-09-27",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Maracanã Stadium",
+      "siteId": null,
+      "photoSiteId": "maracana-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-NE-BUF",
+      "season": 2026,
+      "date": "2026-10-04",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "research-newhighmarkstadium",
+      "photoSiteId": "orchard-park-2026",
+      "possibleFiles": [
+        "c/c2/HighmarkDay.jpg",
+        "4/42/HighmarkFieldLevel.jpg"
+      ]
+    },
+    {
+      "gameId": "2026-REG-IND-WAS",
+      "season": 2026,
+      "date": "2026-10-04",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-PHI-JAX",
+      "season": 2026,
+      "date": "2026-10-11",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Tottenham Hotspur Stadium",
+      "siteId": null,
+      "photoSiteId": "tottenham-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-HOU-JAX",
+      "season": 2026,
+      "date": "2026-10-18",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Wembley Stadium",
+      "siteId": "wembley-stadium",
+      "photoSiteId": "wembley-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-PIT-NO",
+      "season": 2026,
+      "date": "2026-10-25",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Stade de France",
+      "siteId": null,
+      "photoSiteId": "stade-de-france",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-BAL-BUF",
+      "season": 2026,
+      "date": "2026-11-01",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "research-newhighmarkstadium",
+      "photoSiteId": "orchard-park-2026",
+      "possibleFiles": [
+        "4/42/HighmarkFieldLevel.jpg"
+      ]
+    },
+    {
+      "gameId": "2026-REG-CIN-ATL",
+      "season": 2026,
+      "date": "2026-11-08",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Santiago Bernabéu",
+      "siteId": null,
+      "photoSiteId": "santiago-bernabeu",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-NE-DET",
+      "season": 2026,
+      "date": "2026-11-15",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Allianz Arena (FC Bayern Munich Stadium)",
+      "siteId": null,
+      "photoSiteId": "allianz-arena",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-MIA-BUF",
+      "season": 2026,
+      "date": "2026-11-22",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "research-newhighmarkstadium",
+      "photoSiteId": "orchard-park-2026",
+      "possibleFiles": [
+        "4/42/HighmarkFieldLevel.jpg"
+      ]
+    },
+    {
+      "gameId": "2026-REG-MIN-SF",
+      "season": 2026,
+      "date": "2026-11-22",
+      "round": "REG",
+      "completed": true,
+      "basis": "explicit",
+      "venue": "Estadio Banorte",
+      "siteId": null,
+      "photoSiteId": "azteca-stadium",
+      "possibleFiles": []
+    },
+    {
+      "gameId": "2026-REG-KC-BUF",
+      "season": 2026,
+      "date": "2026-11-26",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "research-newhighmarkstadium",
+      "photoSiteId": "orchard-park-2026",
+      "possibleFiles": [
+        "4/42/HighmarkFieldLevel.jpg"
+      ]
+    },
+    {
+      "gameId": "2026-REG-CHI-BUF",
+      "season": 2026,
+      "date": "2026-12-19",
+      "round": "REG",
+      "completed": true,
+      "basis": "gamebook/review",
+      "venue": "Highmark Stadium",
+      "siteId": "research-newhighmarkstadium",
+      "photoSiteId": "orchard-park-2026",
+      "possibleFiles": [
+        "4/42/HighmarkFieldLevel.jpg"
+      ]
+    }
+  ],
+  "changedReferenceChoicesIfHistoricalRowsAppended": [
+    {
+      "venue": "GEHA Field at Arrowhead Stadium",
+      "oldFile": "b/b2/Truman_Sports_Complex_Aerial.jpg",
+      "newFile": "0/09/Sailors_Tour_Arrowhead_Stadium_During_Kansas_City_Navy_Week_2021.jpg",
+      "referenceYear": 2021,
+      "bySeason": {
+        "2023": [
+          "2023-REG-DET-KC",
+          "2023-REG-CHI-KC",
+          "2023-REG-DEN-KC",
+          "2023-REG-LAC-KC",
+          "2023-REG-PHI-KC",
+          "2023-REG-BUF-KC",
+          "2023-REG-LV-KC",
+          "2023-REG-CIN-KC"
+        ],
+        "2024": [
+          "2024-REG-BAL-KC",
+          "2024-REG-CIN-KC",
+          "2024-REG-NO-KC",
+          "2024-REG-TB-KC",
+          "2024-REG-DEN-KC",
+          "2024-REG-LV-KC",
+          "2024-REG-LAC-KC",
+          "2024-REG-HOU-KC"
+        ],
+        "2025": [
+          "2025-REG-PHI-KC",
+          "2025-REG-BAL-KC",
+          "2025-REG-DET-KC",
+          "2025-REG-LV-KC",
+          "2025-REG-WAS-KC",
+          "2025-REG-IND-KC",
+          "2025-REG-HOU-KC",
+          "2025-REG-LAC-KC",
+          "2025-REG-DEN-KC"
+        ],
+        "2026": [
+          "2026-REG-DEN-KC",
+          "2026-REG-IND-KC",
+          "2026-REG-LAC-KC",
+          "2026-REG-NYJ-KC",
+          "2026-REG-ARI-KC",
+          "2026-REG-NE-KC",
+          "2026-REG-SF-KC",
+          "2026-REG-LV-KC"
+        ]
+      }
+    },
+    {
+      "venue": "Soldier Field",
+      "oldFile": "a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg",
+      "newFile": "e/e5/Soldier_Field_S.jpg",
+      "referenceYear": 2022,
+      "bySeason": {
+        "2023": [
+          "2023-REG-GB-CHI",
+          "2023-REG-DEN-CHI",
+          "2023-REG-MIN-CHI",
+          "2023-REG-LV-CHI",
+          "2023-REG-CAR-CHI",
+          "2023-REG-DET-CHI",
+          "2023-REG-ARI-CHI",
+          "2023-REG-ATL-CHI"
+        ],
+        "2024": [
+          "2024-REG-TEN-CHI",
+          "2024-REG-LAR-CHI",
+          "2024-REG-CAR-CHI",
+          "2024-REG-NE-CHI",
+          "2024-REG-GB-CHI",
+          "2024-REG-MIN-CHI",
+          "2024-REG-DET-CHI",
+          "2024-REG-SEA-CHI"
+        ],
+        "2025": [
+          "2025-REG-MIN-CHI",
+          "2025-REG-DAL-CHI",
+          "2025-REG-NO-CHI",
+          "2025-REG-NYG-CHI",
+          "2025-REG-PIT-CHI",
+          "2025-REG-CLE-CHI",
+          "2025-REG-GB-CHI",
+          "2025-REG-DET-CHI"
+        ],
+        "2026": [
+          "2026-REG-MIN-CHI",
+          "2026-REG-PHI-CHI",
+          "2026-REG-NYJ-CHI",
+          "2026-REG-NE-CHI",
+          "2026-REG-TB-CHI",
+          "2026-REG-NO-CHI",
+          "2026-REG-JAX-CHI",
+          "2026-REG-GB-CHI",
+          "2026-REG-DET-CHI"
+        ]
+      }
+    },
+    {
+      "venue": "Highmark Stadium",
+      "oldFile": "e/e6/Ralph_Wilson_Stadium.jpg",
+      "newFile": "0/04/Highmark_Stadium%2C_autumn_2022.jpg",
+      "referenceYear": 2022,
+      "bySeason": {
+        "2023": [
+          "2023-REG-LV-BUF",
+          "2023-REG-MIA-BUF",
+          "2023-REG-NYG-BUF",
+          "2023-REG-TB-BUF",
+          "2023-REG-DEN-BUF",
+          "2023-REG-NYJ-BUF",
+          "2023-REG-DAL-BUF",
+          "2023-REG-NE-BUF"
+        ],
+        "2024": [
+          "2024-REG-ARI-BUF",
+          "2024-REG-JAX-BUF",
+          "2024-REG-TEN-BUF",
+          "2024-REG-MIA-BUF",
+          "2024-REG-KC-BUF",
+          "2024-REG-SF-BUF",
+          "2024-REG-NE-BUF",
+          "2024-REG-NYJ-BUF"
+        ],
+        "2025": [
+          "2025-REG-BAL-BUF",
+          "2025-REG-MIA-BUF",
+          "2025-REG-NO-BUF",
+          "2025-REG-NE-BUF",
+          "2025-REG-KC-BUF",
+          "2025-REG-TB-BUF",
+          "2025-REG-CIN-BUF",
+          "2025-REG-PHI-BUF",
+          "2025-REG-NYJ-BUF"
+        ]
+      }
+    },
+    {
+      "venue": "Lambeau Field",
+      "oldFile": "e/e3/Lambeau_Field.jpg",
+      "newFile": "7/71/Lambeau_Field_-_Green_Bay%2C_WI.jpeg",
+      "referenceYear": 2019,
+      "bySeason": {
+        "2023": [
+          "2023-REG-NO-GB",
+          "2023-REG-DET-GB",
+          "2023-REG-MIN-GB",
+          "2023-REG-LAR-GB",
+          "2023-REG-LAC-GB",
+          "2023-REG-KC-GB",
+          "2023-REG-TB-GB",
+          "2023-REG-CHI-GB"
+        ],
+        "2024": [
+          "2024-REG-IND-GB",
+          "2024-REG-MIN-GB",
+          "2024-REG-ARI-GB",
+          "2024-REG-HOU-GB",
+          "2024-REG-DET-GB",
+          "2024-REG-SF-GB",
+          "2024-REG-MIA-GB",
+          "2024-REG-NO-GB",
+          "2024-REG-CHI-GB"
+        ],
+        "2025": [
+          "2025-REG-DET-GB",
+          "2025-REG-WAS-GB",
+          "2025-REG-CIN-GB",
+          "2025-REG-CAR-GB",
+          "2025-REG-PHI-GB",
+          "2025-REG-MIN-GB",
+          "2025-REG-CHI-GB",
+          "2025-REG-BAL-GB"
+        ],
+        "2026": [
+          "2026-REG-ATL-GB",
+          "2026-REG-CHI-GB",
+          "2026-REG-DAL-GB",
+          "2026-REG-CAR-GB",
+          "2026-REG-MIN-GB",
+          "2026-REG-BUF-GB",
+          "2026-REG-MIA-GB",
+          "2026-REG-HOU-GB",
+          "2026-REG-DET-GB"
+        ]
+      }
+    }
+  ]
+}

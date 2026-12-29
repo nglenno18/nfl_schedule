@@ -1,0 +1,218 @@
+{
+  "checked": "2026-12-29",
+  "method": "Single HTTPS GET without referrer of each existing general photo at the five priority sites and Ebbets, including the built-in 2003 Lambeau image. Used the URL chosen by imageUrl in js/stadium-history.js. Local decoder test only. A failed fetch here is not proof of a production outage.",
+  "samples": [
+    {
+      "id": "ebbets-field",
+      "year": 1930,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ebbets_Field%2C_Brooklyn._NY.jpg/960px-Ebbets_Field%2C_Brooklyn._NY.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        618
+      ]
+    },
+    {
+      "id": "giants-stadium",
+      "year": 2003,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Giants_Stadium_%282003%29.jpg/960px-Giants_Stadium_%282003%29.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        719
+      ]
+    },
+    {
+      "id": "giants-stadium",
+      "year": 2006,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Giants_Stadium_aerial.jpg/960px-Giants_Stadium_aerial.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ]
+    },
+    {
+      "id": "giants-stadium",
+      "year": 2008,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Giants_Stadium_2008.jpg",
+      "response": "429 text/html; charset=utf-8",
+      "decoded": false,
+      "independentRequest": "The same URL returned a JPEG via the web viewer.",
+      "alternatePreview": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Giants_Stadium_2008.jpg/960px-Giants_Stadium_2008.jpg",
+        "response": "200 image/jpeg",
+        "checked": "2026-12-29",
+        "method": "Received image, decoded and visually checked against source.",
+        "mime": "image/jpeg",
+        "size": "960 × 692",
+        "sha256": "178654e932acecdd009dfe2dd159de65a187e9e2ca0f6d8507cc2d8127396900"
+      }
+    },
+    {
+      "id": "orchard-park-1973",
+      "year": 2006,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ralph_Wilson_Stadium.jpg",
+      "response": "429 text/html; charset=utf-8",
+      "decoded": false,
+      "independentRequest": "The same URL returned a JPEG via the web viewer.",
+      "alternatePreview": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ralph_Wilson_Stadium.jpg/960px-Ralph_Wilson_Stadium.jpg",
+        "response": "200 image/jpeg",
+        "checked": "2026-12-29",
+        "method": "Received image, decoded and visually checked against source.",
+        "mime": "image/jpeg",
+        "size": "960 × 638",
+        "sha256": "2cc21f7e3765c60da972199e0edfdcbcf9caa7bdf3bfd95d969fbbb27be918ca"
+      }
+    },
+    {
+      "id": "soldier-field",
+      "year": 2008,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Soldier_Field_aerial.jpg",
+      "response": "429 text/html; charset=utf-8",
+      "decoded": false,
+      "independentRequest": "The same URL returned a JPEG via the web viewer.",
+      "alternatePreview": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Soldier_Field_aerial.jpg/960px-Soldier_Field_aerial.jpg",
+        "response": "200 image/jpeg",
+        "checked": "2026-12-29",
+        "method": "Received image, decoded and visually checked against source.",
+        "mime": "image/jpeg",
+        "size": "960 × 935",
+        "sha256": "4ece8e01a7bf9b0e03f40a9f244f1369856dfc822a7352ae6f5a842169c8397c"
+      }
+    },
+    {
+      "id": "soldier-field",
+      "year": 1988,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Soldier_Field_Chicago_aerial_view.jpg/960px-Soldier_Field_Chicago_aerial_view.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        764
+      ]
+    },
+    {
+      "id": "lambeau-field",
+      "year": 1998,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/19981213_05_Lambeau_Field.jpg/960px-19981213_05_Lambeau_Field.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        589
+      ]
+    },
+    {
+      "id": "soldier-field",
+      "year": 1926,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg/960px-Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        515
+      ]
+    },
+    {
+      "id": "soldier-field",
+      "year": 1927,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Soldier_field_chicago_elgrafico_1927.jpg/960px-Soldier_field_chicago_elgrafico_1927.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        339
+      ]
+    },
+    {
+      "id": "soldier-field",
+      "year": 2005,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Soldier_Field_-_Home_of_the_Bears_%28326301112%29.jpg",
+      "response": "429 text/html; charset=utf-8",
+      "decoded": false,
+      "independentRequest": "Web viewer also failed to retrieve this URL. Recheck before integration.",
+      "alternatePreview": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Soldier_Field_-_Home_of_the_Bears_%28326301112%29.jpg/960px-Soldier_Field_-_Home_of_the_Bears_%28326301112%29.jpg",
+        "response": "200 image/jpeg",
+        "checked": "2026-12-29",
+        "method": "Received image, decoded and visually checked against source.",
+        "mime": "image/jpeg",
+        "size": "960 × 720",
+        "sha256": "01335e0403ee550fb51926e9518c718395cb801819fa3c54267dd7ce4c87db67"
+      }
+    },
+    {
+      "id": "geha-field-at-arrowhead-stadium",
+      "year": 2008,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Truman_Sports_Complex.jpg/960px-Truman_Sports_Complex.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        290
+      ]
+    },
+    {
+      "id": "lambeau-field",
+      "year": 2011,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lambeau_Field.jpg/960px-Lambeau_Field.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "geha-field-at-arrowhead-stadium",
+      "year": 2013,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg/960px-Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ]
+    },
+    {
+      "id": "soldier-field",
+      "year": 2014,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg/960px-Soldier_Field%2C_Chicago%2C_Illinois.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        720
+      ]
+    },
+    {
+      "id": "geha-field-at-arrowhead-stadium",
+      "year": 2017,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Truman_Sports_Complex_Aerial.jpg/960px-Truman_Sports_Complex_Aerial.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        960,
+        485
+      ]
+    },
+    {
+      "id": "lambeau-field",
+      "year": 2003,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/LambeaufieldGreenbay.jpg",
+      "response": "200 image/jpeg",
+      "decoded": true,
+      "dimensions": [
+        800,
+        371
+      ]
+    }
+  ],
+  "alternativeScope": "Four same-file 960px previews returned images in separate checks. These URLs are diagnostic options only. No runtime URL changed."
+}

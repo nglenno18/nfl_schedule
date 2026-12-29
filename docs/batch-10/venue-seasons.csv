@@ -1,0 +1,2048 @@
+rank,site_id,venue_labels,season,games,unillustrated_base,new_standard,new_external,remaining_if_both
+1,giants-stadium,"Giants Stadium",1986,19,19,0,0,19
+2,giants-stadium,"Giants Stadium",1985,18,18,0,18,0
+3,giants-stadium,"Giants Stadium",2000,18,18,0,0,18
+4,giants-stadium,"Giants Stadium",2005,18,18,0,0,18
+5,giants-stadium,"Giants Stadium",1989,17,17,0,0,17
+6,giants-stadium,"Giants Stadium",1990,17,17,0,0,17
+7,giants-stadium,"Giants Stadium",1993,17,17,0,0,17
+8,giants-stadium,"Giants Stadium",1997,17,17,0,0,17
+9,giants-stadium,"Giants Stadium",1998,17,17,0,0,17
+10,giants-stadium,"Giants Stadium",2002,17,17,17,0,0
+11,metlife-stadium,"MetLife Stadium",2011,17,17,0,0,17
+12,metlife-stadium,"MetLife Stadium",2013,17,17,0,0,17
+13,metlife-stadium,"MetLife Stadium",2021,17,17,0,0,17
+14,metlife-stadium,"MetLife Stadium",2022,17,17,0,0,17
+15,sofi-stadium,"SoFi Stadium",2022,17,17,0,0,17
+16,giants-stadium,"Giants Stadium",1984,16,16,0,0,16
+17,giants-stadium,"Giants Stadium",1987,16,16,0,0,16
+18,giants-stadium,"Giants Stadium",1988,16,16,0,0,16
+19,giants-stadium,"Giants Stadium",1991,16,16,0,0,16
+20,giants-stadium,"Giants Stadium",1992,16,16,0,0,16
+21,giants-stadium,"Giants Stadium",1994,16,16,16,0,0
+22,giants-stadium,"Giants Stadium",1995,16,16,0,0,16
+23,giants-stadium,"Giants Stadium",1996,16,16,0,0,16
+24,giants-stadium,"Giants Stadium",1999,16,16,0,0,16
+25,giants-stadium,"Giants Stadium",2001,16,16,1,0,15
+26,giants-stadium,"Giants Stadium",2004,16,16,0,0,16
+27,giants-stadium,"Giants Stadium",2007,16,16,16,0,0
+28,giants-stadium,"Giants Stadium",2009,16,16,16,0,0
+29,metlife-stadium,"MetLife Stadium",2012,16,16,0,0,16
+30,metlife-stadium,"MetLife Stadium",2014,16,16,0,0,16
+31,metlife-stadium,"MetLife Stadium",2015,16,16,0,0,16
+32,metlife-stadium,"MetLife Stadium",2016,16,16,0,0,16
+33,metlife-stadium,"MetLife Stadium",2017,16,16,0,0,16
+34,metlife-stadium,"MetLife Stadium",2018,16,16,0,0,16
+35,metlife-stadium,"MetLife Stadium",2019,16,16,0,0,16
+36,metlife-stadium,"MetLife Stadium",2020,16,16,0,0,16
+37,sofi-stadium,"SoFi Stadium",2020,16,16,0,0,16
+38,research-sheastadium,"Shea Stadium",1975,14,14,0,0,14
+39,geha-field-at-arrowhead-stadium,"GEHA Field at Arrowhead Stadium",2021,12,12,12,0,0
+40,polo-grounds,"Polo Grounds",1949,12,12,0,0,12
+41,briggs-stadium,"Navin Field",1925,11,11,0,0,11
+42,levi's-stadium,"Levi's Stadium",2022,11,11,0,0,11
+43,lincoln-financial-field,"Lincoln Financial Field",2022,11,11,0,0,11
+44,state-farm-stadium,"State Farm Stadium",2020,11,11,0,0,11
+45,acrisure-stadium,"Heinz Field",2001,10,10,0,0,10
+46,acrisure-stadium,"Heinz Field",2004,10,10,0,0,10
+47,acrisure-stadium,"Heinz Field",2010,10,10,0,0,10
+48,bank-of-america-stadium,"Bank of America Stadium",2015,10,10,0,0,10
+49,caesars-superdome,"Louisiana Superdome",2009,10,10,0,0,10
+50,caesars-superdome,"Mercedes-Benz Superdome",2018,10,10,0,0,10
+51,caesars-superdome,"Mercedes-Benz Superdome",2020,10,10,0,0,10
+52,candlestick-park,"Candlestick Park",1981,10,10,0,0,10
+53,candlestick-park,"Candlestick Park",1984,10,10,0,0,10
+54,candlestick-park,"Candlestick Park",1990,10,10,0,0,10
+55,candlestick-park,"Candlestick Park",1992,10,10,0,0,10
+56,candlestick-park,"Candlestick Park",1994,10,10,0,0,10
+57,candlestick-park,"3Com Park",1997,10,10,0,0,10
+58,canisius-field,"Canisius Field",1921,10,10,0,0,10
+59,cinergy-field,"Riverfront Stadium",1981,10,10,0,0,10
+60,cinergy-field,"Riverfront Stadium",1988,10,10,0,0,10
+61,cleveland-stadium,"Cleveland Stadium",1986,10,10,0,0,10
+62,empower-field-at-mile-high,"Invesco Field at Mile High",2005,10,10,0,0,10
+63,empower-field-at-mile-high,"Sports Authority Field at Mile High",2013,10,10,0,0,10
+64,empower-field-at-mile-high,"Sports Authority Field at Mile High",2015,10,10,0,0,10
+65,everbank-stadium,"Alltel Stadium",1999,10,10,0,0,10
+66,ford-field,"Ford Field",2022,10,10,0,0,10
+67,foxboro-stadium,"Foxboro Stadium",1996,10,10,0,0,10
+68,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2018,10,10,0,0,10
+69,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2019,10,10,1,0,9
+70,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2020,10,10,0,0,10
+71,geha-field-at-arrowhead-stadium,"GEHA Field at Arrowhead Stadium",2022,10,10,2,0,8
+72,georgia-dome,"Georgia Dome",2012,10,10,0,0,10
+73,georgia-dome,"Georgia Dome",2016,10,10,0,0,10
+74,gillette-stadium,"Gillette Stadium",2003,10,10,0,0,10
+75,gillette-stadium,"Gillette Stadium",2011,10,10,0,0,10
+76,gillette-stadium,"Gillette Stadium",2012,10,10,0,0,10
+77,gillette-stadium,"Gillette Stadium",2014,10,10,0,0,10
+78,gillette-stadium,"Gillette Stadium",2016,10,10,0,0,10
+79,gillette-stadium,"Gillette Stadium",2017,10,10,0,0,10
+80,hard-rock-stadium,"Joe Robbie Stadium",1992,10,10,0,0,10
+81,hard-rock-stadium,"Joe Robbie Stadium",1994,10,10,0,0,10
+82,hard-rock-stadium,"Pro Player Stadium",1998,10,10,0,0,10
+83,hubert-h.-humphrey-metrodome,"Metrodome",1998,10,10,0,0,10
+84,lambeau-field,"Lambeau Field",1996,10,10,0,0,10
+85,lambeau-field,"Lambeau Field",2007,10,10,10,0,0
+86,lambeau-field,"Lambeau Field",2020,10,10,0,0,10
+87,levi's-stadium,"Levi's Stadium",2019,10,10,0,0,10
+88,lincoln-financial-field,"Lincoln Financial Field",2004,10,10,0,0,10
+89,lincoln-financial-field,"Lincoln Financial Field",2017,10,10,0,0,10
+90,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1978,10,10,0,0,10
+91,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1983,10,10,0,0,10
+92,lucas-oil-stadium,"Lucas Oil Stadium",2009,10,10,0,0,10
+93,lumen-field,"CenturyLink Field",2013,10,10,0,0,10
+94,lumen-field,"CenturyLink Field",2014,10,10,0,0,10
+95,miami-orange-bowl,"Miami Orange Bowl / Orange Bowl Stadium",1978,10,10,0,0,10
+96,miami-orange-bowl,"Orange Bowl Stadium",1984,10,10,0,0,10
+97,miami-orange-bowl,"Orange Bowl Stadium",1985,10,10,0,0,10
+98,mile-high-stadium,"Mile High Stadium",1987,10,10,0,0,10
+99,mile-high-stadium,"Mile High Stadium",1989,10,10,0,0,10
+100,mile-high-stadium,"Mile High Stadium",1998,10,10,0,0,10
+101,nissan-stadium,"Nissan Stadium",2021,10,10,0,0,10
+102,nrg-stadium,"NRG Stadium",2016,10,10,0,0,10
+103,oakland-alameda-county-coliseum,"Network Associates Coliseum",2000,10,10,0,0,10
+104,oakland-alameda-county-coliseum,"Network Associates Coliseum",2002,10,10,0,0,10
+105,orchard-park-1973,"Rich Stadium",1990,10,10,0,0,10
+106,orchard-park-1973,"Rich Stadium",1991,10,10,0,0,10
+107,orchard-park-1973,"Rich Stadium",1993,10,10,0,0,10
+108,orchard-park-1973,"New Era Field",2020,10,10,0,0,10
+109,orchard-park-1973,"New Era Field",2021,10,10,0,0,10
+110,paycor-stadium,"Paul Brown Stadium",2021,10,10,0,0,10
+111,qualcomm-stadium,"San Diego Stadium",1980,10,10,0,0,10
+112,rca-dome,"RCA Dome",2006,10,10,0,0,10
+113,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1983,10,10,0,0,10
+114,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1991,10,10,0,0,10
+115,soldier-field,"Soldier Field",1985,10,10,0,0,10
+116,soldier-field,"Soldier Field",2006,10,10,10,0,0
+117,soldier-field,"Soldier Field",2010,10,10,10,0,0
+118,texas-stadium,"Texas Stadium",1993,10,10,0,0,10
+119,texas-stadium,"Texas Stadium",1995,10,10,0,0,10
+120,three-rivers-stadium,"Three Rivers Stadium",1978,10,10,0,0,10
+121,three-rivers-stadium,"Three Rivers Stadium",1979,10,10,0,0,10
+122,three-rivers-stadium,"Three Rivers Stadium",1994,10,10,0,0,10
+123,three-rivers-stadium,"Three Rivers Stadium",1995,10,10,0,0,10
+124,three-rivers-stadium,"Three Rivers Stadium",1997,10,10,0,0,10
+125,twa-dome,"TWA Dome",1999,10,10,0,0,10
+126,twa-dome,"Dome at America's Center",2001,10,10,0,0,10
+127,u.s.-bank-stadium,"U.S. Bank Stadium",2017,10,10,0,0,10
+128,u.s.-bank-stadium,"U.S. Bank Stadium",2022,10,10,0,0,10
+129,veterans-stadium,"Veterans Stadium",1980,10,10,0,0,10
+130,wrigley-field,"Cubs Park",1921,10,10,0,0,10
+131,acrisure-stadium,"Heinz Field",2002,9,9,0,0,9
+132,acrisure-stadium,"Heinz Field",2007,9,9,0,0,9
+133,acrisure-stadium,"Heinz Field",2008,10,9,0,0,9
+134,acrisure-stadium,"Heinz Field",2014,9,9,0,0,9
+135,acrisure-stadium,"Heinz Field",2016,9,9,0,0,9
+136,acrisure-stadium,"Heinz Field",2017,9,9,0,0,9
+137,acrisure-stadium,"Heinz Field",2020,9,9,0,0,9
+138,acrisure-stadium,"Heinz Field",2021,9,9,0,0,9
+139,at&t-stadium,"Cowboys Stadium",2010,9,9,0,0,9
+140,at&t-stadium,"AT&T Stadium",2014,9,9,0,0,9
+141,at&t-stadium,"AT&T Stadium",2016,9,9,0,0,9
+142,at&t-stadium,"AT&T Stadium",2018,9,9,0,0,9
+143,at&t-stadium,"AT&T Stadium",2021,9,9,0,0,9
+144,at&t-stadium,"AT&T Stadium",2022,9,9,0,0,9
+145,atlanta-stadium,"Atlanta–Fulton County Stadium",1980,9,9,0,0,9
+146,bank-of-america-stadium,"Ericsson Stadium",1996,9,9,0,0,9
+147,bank-of-america-stadium,"Ericsson Stadium",2003,9,9,0,0,9
+148,bank-of-america-stadium,"Bank of America Stadium",2008,9,9,0,0,9
+149,bank-of-america-stadium,"Bank of America Stadium",2013,9,9,0,0,9
+150,bank-of-america-stadium,"Bank of America Stadium",2014,9,9,0,0,9
+151,bank-of-america-stadium,"Bank of America Stadium",2022,9,9,0,0,9
+152,briggs-stadium,"Navin Field",1926,9,9,0,0,9
+153,caesars-superdome,"Louisiana Superdome",1980,9,9,0,0,9
+154,caesars-superdome,"Louisiana Superdome",1985,9,9,0,0,9
+155,caesars-superdome,"Louisiana Superdome",1989,9,9,0,0,9
+156,caesars-superdome,"Louisiana Superdome",1991,9,9,0,0,9
+157,caesars-superdome,"Louisiana Superdome",1992,9,9,0,0,9
+158,caesars-superdome,"Louisiana Superdome",1996,9,9,0,0,9
+159,caesars-superdome,"Louisiana Superdome",2000,9,9,0,0,9
+160,caesars-superdome,"Louisiana Superdome",2001,9,9,0,0,9
+161,caesars-superdome,"Louisiana Superdome",2006,9,9,0,0,9
+162,caesars-superdome,"Mercedes-Benz Superdome",2012,9,9,0,0,9
+163,caesars-superdome,"Mercedes-Benz Superdome",2017,9,9,0,0,9
+164,caesars-superdome,"Mercedes-Benz Superdome",2019,9,9,0,0,9
+165,candlestick-park,"Candlestick Park",1983,9,9,0,0,9
+166,candlestick-park,"Candlestick Park",1988,9,9,0,0,9
+167,candlestick-park,"Candlestick Park",1989,9,9,0,0,9
+168,candlestick-park,"Candlestick Park",1993,9,9,0,0,9
+169,candlestick-park,"3Com Park",1995,9,9,0,0,9
+170,candlestick-park,"3Com Park",1996,9,9,0,0,9
+171,candlestick-park,"3Com Park",1998,9,9,0,0,9
+172,candlestick-park,"3Com Park",2002,9,9,0,0,9
+173,candlestick-park,"Candlestick Park",2012,9,9,0,0,9
+174,cinergy-field,"Riverfront Stadium",1990,9,9,0,0,9
+175,cleveland-stadium,"Cleveland Stadium",1968,9,9,0,0,9
+176,cleveland-stadium,"Cleveland Stadium",1980,9,9,0,0,9
+177,cleveland-stadium,"Cleveland Stadium",1988,9,9,0,0,9
+178,cleveland-stadium,"Cleveland Stadium",1989,9,9,0,0,9
+179,empower-field-at-mile-high,"Sports Authority Field at Mile High",2011,9,9,0,0,9
+180,empower-field-at-mile-high,"Sports Authority Field at Mile High",2012,9,9,0,0,9
+181,empower-field-at-mile-high,"Sports Authority Field at Mile High",2014,9,9,0,0,9
+182,empower-field-at-mile-high,"Empower Field at Mile High",2021,9,9,0,0,9
+183,everbank-stadium,"Alltel Stadium",1998,9,9,0,0,9
+184,everbank-stadium,"Alltel Stadium",2004,9,9,0,0,9
+185,everbank-stadium,"TIAA Bank Stadium",2021,9,9,0,0,9
+186,ford-field,"Ford Field",2005,9,9,0,0,9
+187,ford-field,"Ford Field",2010,9,9,0,0,9
+188,ford-field,"Ford Field",2014,9,9,0,0,9
+189,foxboro-stadium,"Schaefer Stadium",1978,9,9,0,0,9
+190,foxboro-stadium,"Foxboro Stadium",1997,9,9,0,0,9
+191,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1991,9,9,0,0,9
+192,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1993,9,9,0,0,9
+193,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1995,9,9,0,0,9
+194,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1997,9,9,0,0,9
+195,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2003,9,9,0,0,9
+196,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2010,9,9,9,0,0
+197,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2016,9,9,0,0,9
+198,georgia-dome,"Georgia Dome",1993,9,9,0,0,9
+199,georgia-dome,"Georgia Dome",1998,9,9,0,0,9
+200,georgia-dome,"Georgia Dome",1999,9,9,0,0,9
+201,georgia-dome,"Georgia Dome",2004,9,9,0,0,9
+202,georgia-dome,"Georgia Dome",2010,9,9,0,0,9
+203,gillette-stadium,"Gillette Stadium",2004,9,9,0,0,9
+204,gillette-stadium,"Gillette Stadium",2006,9,9,0,0,9
+205,gillette-stadium,"Gillette Stadium",2007,10,9,0,0,9
+206,gillette-stadium,"Gillette Stadium",2009,9,9,0,0,9
+207,gillette-stadium,"Gillette Stadium",2010,9,9,0,0,9
+208,gillette-stadium,"Gillette Stadium",2013,9,9,0,0,9
+209,gillette-stadium,"Gillette Stadium",2015,9,9,0,0,9
+210,gillette-stadium,"Gillette Stadium",2018,9,9,0,0,9
+211,gillette-stadium,"Gillette Stadium",2019,9,9,0,0,9
+212,gillette-stadium,"Gillette Stadium",2021,9,9,0,0,9
+213,hard-rock-stadium,"Joe Robbie Stadium",1988,9,9,0,0,9
+214,hard-rock-stadium,"Joe Robbie Stadium",1990,9,9,0,0,9
+215,hard-rock-stadium,"Pro Player Stadium",2000,9,9,0,0,9
+216,hard-rock-stadium,"Pro Player Stadium",2001,9,9,0,0,9
+217,hard-rock-stadium,"Dolphin Stadium",2006,9,9,0,0,9
+218,hard-rock-stadium,"Dolphin Stadium",2008,9,9,0,0,9
+219,hard-rock-stadium,"Dolphin Stadium",2009,9,9,0,0,9
+220,hard-rock-stadium,"Hard Rock Stadium",2019,9,9,0,0,9
+221,hard-rock-stadium,"Hard Rock Stadium",2021,9,9,0,0,9
+222,hubert-h.-humphrey-metrodome,"Metrodome",1988,9,9,0,0,9
+223,hubert-h.-humphrey-metrodome,"Metrodome",1991,9,9,0,0,9
+224,hubert-h.-humphrey-metrodome,"Metrodome",1992,9,9,0,0,9
+225,hubert-h.-humphrey-metrodome,"Metrodome",1994,9,9,0,0,9
+226,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",1999,9,9,0,0,9
+227,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2000,9,9,0,0,9
+228,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2008,9,9,0,0,9
+229,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2009,9,9,0,0,9
+230,huntington-bank-field,"FirstEnergy Stadium",2021,9,9,0,0,9
+231,lambeau-field,"Lambeau Field",1997,9,9,0,0,9
+232,lambeau-field,"Lambeau Field",2001,9,9,0,0,9
+233,lambeau-field,"Lambeau Field",2002,9,9,0,0,9
+234,lambeau-field,"Lambeau Field",2004,9,9,1,0,8
+235,lambeau-field,"Lambeau Field",2012,9,9,9,0,0
+236,lambeau-field,"Lambeau Field",2013,9,9,9,0,0
+237,lambeau-field,"Lambeau Field",2014,9,9,0,0,9
+238,lambeau-field,"Lambeau Field",2016,9,9,9,0,0
+239,lambeau-field,"Lambeau Field",2019,9,9,9,0,0
+240,lambeau-field,"Lambeau Field",2021,9,9,0,0,9
+241,levi's-stadium,"Levi's Stadium",2015,9,9,0,0,9
+242,lincoln-financial-field,"Lincoln Financial Field",2006,9,9,0,0,9
+243,lincoln-financial-field,"Lincoln Financial Field",2010,9,9,0,0,9
+244,lincoln-financial-field,"Lincoln Financial Field",2013,9,9,0,0,9
+245,lincoln-financial-field,"Lincoln Financial Field",2019,9,9,0,0,9
+246,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1975,9,9,0,0,9
+247,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1985,9,9,0,0,9
+248,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1990,9,9,0,0,9
+249,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1993,9,9,0,0,9
+250,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",2018,9,9,0,0,9
+251,lucas-oil-stadium,"Lucas Oil Stadium",2010,9,9,0,0,9
+252,lucas-oil-stadium,"Lucas Oil Stadium",2011,9,9,0,0,9
+253,lucas-oil-stadium,"Lucas Oil Stadium",2013,9,9,0,0,9
+254,lucas-oil-stadium,"Lucas Oil Stadium",2014,9,9,0,0,9
+255,lucas-oil-stadium,"Lucas Oil Stadium",2021,9,9,0,0,9
+256,lumen-field,"Qwest Field",2004,9,9,0,0,9
+257,lumen-field,"Qwest Field",2006,9,9,0,0,9
+258,lumen-field,"Qwest Field",2007,9,9,0,0,9
+259,lumen-field,"Qwest Field",2010,9,9,0,0,9
+260,lumen-field,"CenturyLink Field",2016,9,9,0,0,9
+261,lumen-field,"CenturyLink Field / Lumen Field",2020,9,9,0,0,9
+262,lumen-field,"Lumen Field",2022,9,9,0,0,9
+263,m&t-bank-stadium,"PSINet Stadium",2000,9,9,0,0,9
+264,m&t-bank-stadium,"M&T Bank Stadium",2003,9,9,0,0,9
+265,m&t-bank-stadium,"M&T Bank Stadium",2006,9,9,0,0,9
+266,m&t-bank-stadium,"M&T Bank Stadium",2011,9,9,0,0,9
+267,m&t-bank-stadium,"M&T Bank Stadium",2012,9,9,0,0,9
+268,m&t-bank-stadium,"M&T Bank Stadium",2018,9,9,0,0,9
+269,m&t-bank-stadium,"M&T Bank Stadium",2019,9,9,0,0,9
+270,memorial-stadium,"Memorial Stadium",1970,9,9,0,0,9
+271,mercedes-benz-stadium,"Mercedes-Benz Stadium",2022,9,9,0,0,9
+272,metropolitan-stadium,"Metropolitan Stadium",1974,9,9,0,0,9
+273,metropolitan-stadium,"Metropolitan Stadium",1976,9,9,0,0,9
+274,miami-orange-bowl,"Orange Bowl Stadium",1973,9,9,0,0,9
+275,miami-orange-bowl,"Orange Bowl Stadium",1981,9,9,0,0,9
+276,miami-orange-bowl,"Orange Bowl Stadium",1983,9,9,0,0,9
+277,mile-high-stadium,"Mile High Stadium",1977,9,9,0,0,9
+278,mile-high-stadium,"Mile High Stadium",1984,9,9,0,0,9
+279,mile-high-stadium,"Mile High Stadium",1986,9,9,0,0,9
+280,mile-high-stadium,"Mile High Stadium",1991,9,9,0,0,9
+281,mile-high-stadium,"Mile High Stadium",1997,9,9,0,0,9
+282,nissan-stadium,"Adelphia Coliseum",1999,9,9,0,0,9
+283,nissan-stadium,"Adelphia Coliseum",2000,9,9,0,0,9
+284,nissan-stadium,"The Coliseum",2002,9,9,0,0,9
+285,nissan-stadium,"LP Field",2008,9,9,0,0,9
+286,nissan-stadium,"Nissan Stadium",2020,9,9,0,0,9
+287,northwest-stadium,"Jack Kent Cooke Stadium",1999,9,9,0,0,9
+288,northwest-stadium,"FedExField",2012,9,9,0,0,9
+289,northwest-stadium,"FedExField",2015,9,9,0,0,9
+290,northwest-stadium,"FedExField",2020,9,9,0,0,9
+291,northwest-stadium,"FedExField",2022,9,9,0,0,9
+292,nrg-stadium,"Reliant Stadium",2003,9,9,0,0,9
+293,nrg-stadium,"Reliant Stadium",2011,9,9,0,0,9
+294,nrg-stadium,"Reliant Stadium",2012,9,9,0,0,9
+295,nrg-stadium,"NRG Stadium",2015,9,9,0,0,9
+296,nrg-stadium,"NRG Stadium",2018,9,9,0,0,9
+297,nrg-stadium,"NRG Stadium",2019,9,9,0,0,9
+298,nrg-stadium,"NRG Stadium",2021,9,9,0,0,9
+299,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1974,9,9,0,0,9
+300,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1976,9,9,0,0,9
+301,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1980,9,9,0,0,9
+302,oakland-alameda-county-coliseum,"Network Associates Coliseum",2001,9,9,0,0,9
+303,orchard-park-1973,"Rich Stadium",1988,9,9,0,0,9
+304,orchard-park-1973,"Rich Stadium",1992,9,9,0,0,9
+305,orchard-park-1973,"Rich Stadium",1995,9,9,0,0,9
+306,orchard-park-1973,"Rich Stadium",1996,9,9,0,0,9
+307,orchard-park-1973,"New Era Field",2022,9,9,9,0,0
+308,paycor-stadium,"Paul Brown Stadium",2005,9,9,0,0,9
+309,paycor-stadium,"Paul Brown Stadium",2009,9,9,0,0,9
+310,paycor-stadium,"Paul Brown Stadium",2015,9,9,0,0,9
+311,pontiac-silverdome,"Pontiac Silverdome",1981,9,9,0,0,9
+312,pontiac-silverdome,"Pontiac Silverdome",1991,9,9,0,0,9
+313,pontiac-silverdome,"Pontiac Silverdome",1993,9,9,0,0,9
+314,qualcomm-stadium,"San Diego Stadium",1979,9,9,0,0,9
+315,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1992,9,9,0,0,9
+316,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1995,9,9,0,0,9
+317,qualcomm-stadium,"Qualcomm Stadium",1997,9,9,0,0,9
+318,qualcomm-stadium,"Qualcomm Stadium",2002,9,9,0,0,9
+319,qualcomm-stadium,"Qualcomm Stadium",2004,9,9,0,0,9
+320,qualcomm-stadium,"Qualcomm Stadium",2006,9,9,0,0,9
+321,qualcomm-stadium,"Qualcomm Stadium",2007,9,9,0,0,9
+322,qualcomm-stadium,"Qualcomm Stadium",2008,9,9,0,0,9
+323,qualcomm-stadium,"Qualcomm Stadium",2009,9,9,0,0,9
+324,raymond-james-stadium,"Raymond James Stadium",1999,9,9,0,0,9
+325,raymond-james-stadium,"Raymond James Stadium",2000,9,9,0,0,9
+326,raymond-james-stadium,"Raymond James Stadium",2002,9,9,0,0,9
+327,raymond-james-stadium,"Raymond James Stadium",2005,9,9,0,0,9
+328,raymond-james-stadium,"Raymond James Stadium",2007,9,9,0,0,9
+329,raymond-james-stadium,"Raymond James Stadium",2008,9,9,0,0,9
+330,raymond-james-stadium,"Raymond James Stadium",2020,9,9,0,0,9
+331,raymond-james-stadium,"Raymond James Stadium",2022,9,9,0,0,9
+332,rca-dome,"RCA Dome",1999,9,9,0,0,9
+333,rca-dome,"RCA Dome",2003,9,9,0,0,9
+334,rca-dome,"RCA Dome",2004,9,9,0,0,9
+335,rca-dome,"RCA Dome",2005,9,9,0,0,9
+336,research-angelstadium,"Anaheim Stadium",1984,9,9,0,0,9
+337,research-angelstadium,"Anaheim Stadium",1985,9,9,0,0,9
+338,research-astrodome,"Astrodome",1989,9,9,0,0,9
+339,research-astrodome,"Astrodome",1991,9,9,0,0,9
+340,research-astrodome,"Astrodome",1993,9,9,0,0,9
+341,research-cycledrome,"Providence Cycledrome",1926,9,9,0,0,9
+342,research-frankfordstadium,"Frankford Stadium",1930,9,9,0,0,9
+343,research-minersvillepark,"Minersville Park",1926,9,9,0,0,9
+344,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1972,9,9,0,0,9
+345,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1984,9,9,0,0,9
+346,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1986,9,9,0,0,9
+347,seattle-kingdome,"Seattle Kingdome",1983,9,9,0,0,9
+348,seattle-kingdome,"Seattle Kingdome",1999,9,9,0,0,9
+349,soldier-field,"Soldier Field",1986,9,9,0,0,9
+350,soldier-field,"Soldier Field",1987,9,9,0,0,9
+351,soldier-field,"Soldier Field",1990,9,9,0,0,9
+352,soldier-field,"Soldier Field",1991,9,9,0,0,9
+353,soldier-field,"Soldier Field",2001,9,9,0,0,9
+354,soldier-field,"Soldier Field",2018,9,9,0,0,9
+355,soldier-field,"Soldier Field",2022,9,9,9,0,0
+356,state-farm-stadium,"University of Phoenix Stadium",2007,9,9,0,0,9
+357,state-farm-stadium,"University of Phoenix Stadium",2009,9,9,0,0,9
+358,state-farm-stadium,"University of Phoenix Stadium",2014,9,9,0,0,9
+359,state-farm-stadium,"University of Phoenix Stadium",2015,9,9,0,0,9
+360,state-farm-stadium,"State Farm Stadium",2022,9,9,0,0,9
+361,sun-devil-stadium,"Sun Devil Stadium",1995,9,9,0,0,9
+362,sun-devil-stadium,"Sun Devil Stadium",2003,9,9,0,0,9
+363,tampa-stadium,"Tampa Stadium",1983,9,9,0,0,9
+364,tampa-stadium,"Tampa Stadium",1990,9,9,0,0,9
+365,tampa-stadium,"Houlihan's Stadium",1997,9,9,0,0,9
+366,texas-stadium,"Texas Stadium",1973,9,9,0,0,9
+367,texas-stadium,"Texas Stadium",1977,9,9,0,0,9
+368,texas-stadium,"Texas Stadium",1978,9,9,0,0,9
+369,texas-stadium,"Texas Stadium",1979,9,9,0,0,9
+370,texas-stadium,"Texas Stadium",1980,9,9,0,0,9
+371,texas-stadium,"Texas Stadium",1981,9,9,0,0,9
+372,texas-stadium,"Texas Stadium",1983,9,9,0,0,9
+373,texas-stadium,"Texas Stadium",1992,9,9,0,0,9
+374,texas-stadium,"Texas Stadium",1994,9,9,0,0,9
+375,texas-stadium,"Texas Stadium",1998,9,9,0,0,9
+376,three-rivers-stadium,"Three Rivers Stadium",1972,9,9,0,0,9
+377,three-rivers-stadium,"Three Rivers Stadium",1975,9,9,0,0,9
+378,three-rivers-stadium,"Three Rivers Stadium",1992,9,9,0,0,9
+379,twa-dome,"Edward Jones Dome",2003,9,9,0,0,9
+380,veterans-stadium,"Veterans Stadium",1979,9,9,0,0,9
+381,veterans-stadium,"Veterans Stadium",1981,9,9,0,0,9
+382,veterans-stadium,"Veterans Stadium",1989,9,9,0,0,9
+383,veterans-stadium,"Veterans Stadium",1990,9,9,0,0,9
+384,veterans-stadium,"Veterans Stadium",1995,9,9,0,0,9
+385,veterans-stadium,"Veterans Stadium",2000,9,9,0,0,9
+386,veterans-stadium,"Veterans Stadium",2001,9,9,0,0,9
+387,wrigley-field,"Cubs Park / Wrigley Field",1926,9,9,0,0,9
+388,acrisure-stadium,"Heinz Field",2003,8,8,0,0,8
+389,acrisure-stadium,"Heinz Field",2009,8,8,0,0,8
+390,acrisure-stadium,"Heinz Field",2011,8,8,0,0,8
+391,acrisure-stadium,"Heinz Field",2012,8,8,0,0,8
+392,acrisure-stadium,"Heinz Field",2013,8,8,0,0,8
+393,acrisure-stadium,"Heinz Field",2015,8,8,0,0,8
+394,acrisure-stadium,"Heinz Field",2018,8,8,0,0,8
+395,acrisure-stadium,"Heinz Field",2019,8,8,0,0,8
+396,acrisure-stadium,"Acrisure Stadium",2022,8,8,0,0,8
+397,allegiant-stadium,"Allegiant Stadium",2020,8,8,0,0,8
+398,at&t-stadium,"Cowboys Stadium",2011,8,8,0,0,8
+399,at&t-stadium,"Cowboys Stadium",2012,8,8,0,0,8
+400,at&t-stadium,"AT&T Stadium",2013,8,8,0,0,8
+401,at&t-stadium,"AT&T Stadium",2015,8,8,0,0,8
+402,at&t-stadium,"AT&T Stadium",2017,8,8,0,0,8
+403,at&t-stadium,"AT&T Stadium",2019,8,8,0,0,8
+404,at&t-stadium,"AT&T Stadium",2020,8,8,0,0,8
+405,atlanta-stadium,"Atlanta–Fulton County Stadium",1979,8,8,0,0,8
+406,atlanta-stadium,"Atlanta–Fulton County Stadium",1981,8,8,0,0,8
+407,atlanta-stadium,"Atlanta–Fulton County Stadium",1983,8,8,0,0,8
+408,atlanta-stadium,"Atlanta–Fulton County Stadium",1984,8,8,0,0,8
+409,atlanta-stadium,"Atlanta–Fulton County Stadium",1986,8,8,0,0,8
+410,atlanta-stadium,"Atlanta–Fulton County Stadium",1987,8,8,0,0,8
+411,atlanta-stadium,"Atlanta–Fulton County Stadium",1988,8,8,0,0,8
+412,atlanta-stadium,"Atlanta–Fulton County Stadium",1989,8,8,0,0,8
+413,atlanta-stadium,"Atlanta–Fulton County Stadium",1990,8,8,0,0,8
+414,atlanta-stadium,"Atlanta–Fulton County Stadium",1991,8,8,0,0,8
+415,bank-of-america-stadium,"Ericsson Stadium",1997,8,8,0,0,8
+416,bank-of-america-stadium,"Ericsson Stadium",1998,8,8,0,0,8
+417,bank-of-america-stadium,"Ericsson Stadium",1999,8,8,0,0,8
+418,bank-of-america-stadium,"Ericsson Stadium",2000,8,8,0,0,8
+419,bank-of-america-stadium,"Ericsson Stadium",2001,8,8,0,0,8
+420,bank-of-america-stadium,"Ericsson Stadium",2002,8,8,0,0,8
+421,bank-of-america-stadium,"Bank of America Stadium",2004,8,8,0,0,8
+422,bank-of-america-stadium,"Bank of America Stadium",2005,8,8,0,0,8
+423,bank-of-america-stadium,"Bank of America Stadium",2006,8,8,0,0,8
+424,bank-of-america-stadium,"Bank of America Stadium",2007,8,8,0,0,8
+425,bank-of-america-stadium,"Bank of America Stadium",2009,8,8,0,0,8
+426,bank-of-america-stadium,"Bank of America Stadium",2010,8,8,0,0,8
+427,bank-of-america-stadium,"Bank of America Stadium",2011,8,8,0,0,8
+428,bank-of-america-stadium,"Bank of America Stadium",2012,8,8,0,0,8
+429,bank-of-america-stadium,"Bank of America Stadium",2016,8,8,0,0,8
+430,bank-of-america-stadium,"Bank of America Stadium",2017,8,8,0,0,8
+431,bank-of-america-stadium,"Bank of America Stadium",2018,8,8,0,0,8
+432,bank-of-america-stadium,"Bank of America Stadium",2020,8,8,0,0,8
+433,bank-of-america-stadium,"Bank of America Stadium",2021,8,8,0,0,8
+434,briggs-stadium,"Briggs Stadium",1952,8,8,0,0,8
+435,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1978,8,8,0,0,8
+436,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1979,8,8,0,0,8
+437,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1980,8,8,0,0,8
+438,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1981,8,8,0,0,8
+439,busch-memorial-stadium,"Busch Stadium",1983,8,8,0,0,8
+440,busch-memorial-stadium,"Busch Stadium",1984,8,8,0,0,8
+441,busch-memorial-stadium,"Busch Stadium",1985,8,8,0,0,8
+442,busch-memorial-stadium,"Busch Stadium",1986,8,8,0,0,8
+443,caesars-superdome,"Louisiana Superdome",1977,8,8,0,0,8
+444,caesars-superdome,"Louisiana Superdome",1978,8,8,0,0,8
+445,caesars-superdome,"Louisiana Superdome",1979,8,8,0,0,8
+446,caesars-superdome,"Louisiana Superdome",1981,8,8,0,0,8
+447,caesars-superdome,"Louisiana Superdome",1983,8,8,0,0,8
+448,caesars-superdome,"Louisiana Superdome",1984,8,8,0,0,8
+449,caesars-superdome,"Louisiana Superdome",1986,8,8,0,0,8
+450,caesars-superdome,"Louisiana Superdome",1987,8,8,0,0,8
+451,caesars-superdome,"Louisiana Superdome",1988,8,8,0,0,8
+452,caesars-superdome,"Louisiana Superdome",1990,8,8,0,0,8
+453,caesars-superdome,"Louisiana Superdome",1993,8,8,0,0,8
+454,caesars-superdome,"Louisiana Superdome",1994,8,8,0,0,8
+455,caesars-superdome,"Louisiana Superdome",1995,8,8,0,0,8
+456,caesars-superdome,"Louisiana Superdome",1997,8,8,0,0,8
+457,caesars-superdome,"Louisiana Superdome",1998,8,8,0,0,8
+458,caesars-superdome,"Louisiana Superdome",1999,8,8,0,0,8
+459,caesars-superdome,"Louisiana Superdome",2002,8,8,0,0,8
+460,caesars-superdome,"Louisiana Superdome",2003,8,8,0,0,8
+461,caesars-superdome,"Louisiana Superdome",2004,8,8,0,0,8
+462,caesars-superdome,"Louisiana Superdome",2007,8,8,0,0,8
+463,caesars-superdome,"Louisiana Superdome",2010,8,8,0,0,8
+464,caesars-superdome,"Mercedes-Benz Superdome",2013,8,8,0,0,8
+465,caesars-superdome,"Mercedes-Benz Superdome",2014,8,8,0,0,8
+466,caesars-superdome,"Mercedes-Benz Superdome",2015,8,8,0,0,8
+467,caesars-superdome,"Mercedes-Benz Superdome",2016,8,8,0,0,8
+468,caesars-superdome,"Mercedes-Benz Superdome",2022,8,8,0,0,8
+469,candlestick-park,"Candlestick Park",1972,8,8,0,0,8
+470,candlestick-park,"Candlestick Park",1978,8,8,0,0,8
+471,candlestick-park,"Candlestick Park",1979,8,8,0,0,8
+472,candlestick-park,"Candlestick Park",1980,8,8,0,0,8
+473,candlestick-park,"Candlestick Park",1985,8,8,0,0,8
+474,candlestick-park,"Candlestick Park",1986,8,8,0,0,8
+475,candlestick-park,"Candlestick Park",1987,8,8,0,0,8
+476,candlestick-park,"Candlestick Park",1991,8,8,0,0,8
+477,candlestick-park,"3Com Park",1999,8,8,0,0,8
+478,candlestick-park,"3Com Park",2000,8,8,0,0,8
+479,candlestick-park,"3Com Park",2001,8,8,0,0,8
+480,candlestick-park,"3Com Park",2003,8,8,0,0,8
+481,candlestick-park,"3Com Park",2004,8,8,0,0,8
+482,candlestick-park,"Monster Park",2005,8,8,0,0,8
+483,candlestick-park,"Monster Park",2006,8,8,0,0,8
+484,candlestick-park,"Monster Park",2007,8,8,0,0,8
+485,candlestick-park,"Candlestick Park",2013,8,8,0,0,8
+486,cinergy-field,"Riverfront Stadium",1978,8,8,0,0,8
+487,cinergy-field,"Riverfront Stadium",1979,8,8,0,0,8
+488,cinergy-field,"Riverfront Stadium",1980,8,8,0,0,8
+489,cinergy-field,"Riverfront Stadium",1983,8,8,0,0,8
+490,cinergy-field,"Riverfront Stadium",1984,8,8,0,0,8
+491,cinergy-field,"Riverfront Stadium",1985,8,8,0,0,8
+492,cinergy-field,"Riverfront Stadium",1986,8,8,0,0,8
+493,cinergy-field,"Riverfront Stadium",1987,8,8,0,0,8
+494,cinergy-field,"Riverfront Stadium",1989,8,8,0,0,8
+495,cinergy-field,"Riverfront Stadium",1991,8,8,0,0,8
+496,cinergy-field,"Riverfront Stadium",1992,8,8,0,0,8
+497,cinergy-field,"Riverfront Stadium",1993,8,8,0,0,8
+498,cinergy-field,"Riverfront Stadium",1994,8,8,0,0,8
+499,cinergy-field,"Cinergy Field",1996,8,8,0,0,8
+500,cinergy-field,"Cinergy Field",1997,8,8,0,0,8
+501,cinergy-field,"Cinergy Field",1998,8,8,0,0,8
+502,cinergy-field,"Cinergy Field",1999,8,8,0,0,8
+503,cleveland-stadium,"Cleveland Stadium",1971,8,8,0,0,8
+504,cleveland-stadium,"Cleveland Stadium",1978,8,8,0,0,8
+505,cleveland-stadium,"Cleveland Stadium",1979,8,8,0,0,8
+506,cleveland-stadium,"Cleveland Stadium",1981,8,8,0,0,8
+507,cleveland-stadium,"Cleveland Municipal Stadium / Cleveland Stadium",1983,8,8,0,0,8
+508,cleveland-stadium,"Cleveland Stadium",1984,8,8,0,0,8
+509,cleveland-stadium,"Cleveland Stadium",1985,8,8,0,0,8
+510,cleveland-stadium,"Cleveland Stadium",1987,8,8,0,0,8
+511,cleveland-stadium,"Cleveland Stadium",1990,8,8,0,0,8
+512,cleveland-stadium,"Cleveland Stadium",1991,8,8,0,0,8
+513,cleveland-stadium,"Cleveland Stadium",1992,8,8,0,0,8
+514,comiskey-park,"Comiskey Park",1922,8,8,0,0,8
+515,comiskey-park,"Comiskey Park",1925,9,8,0,0,8
+516,cotton-bowl,"Cotton Bowl",1966,8,8,0,0,8
+517,cotton-bowl,"Cotton Bowl",1967,8,8,0,0,8
+518,cotton-bowl,"Cotton Bowl",1969,8,8,0,0,8
+519,cotton-bowl,"Cotton Bowl",1970,8,8,0,0,8
+520,empower-field-at-mile-high,"Invesco Field at Mile High",2001,8,8,0,0,8
+521,empower-field-at-mile-high,"Invesco Field at Mile High",2002,8,8,0,0,8
+522,empower-field-at-mile-high,"Invesco Field at Mile High",2003,8,8,0,0,8
+523,empower-field-at-mile-high,"Invesco Field at Mile High",2004,8,8,0,0,8
+524,empower-field-at-mile-high,"Invesco Field at Mile High",2007,8,8,0,0,8
+525,empower-field-at-mile-high,"Invesco Field at Mile High",2008,8,8,0,0,8
+526,empower-field-at-mile-high,"Invesco Field at Mile High",2009,8,8,0,0,8
+527,empower-field-at-mile-high,"Invesco Field at Mile High",2010,8,8,0,0,8
+528,empower-field-at-mile-high,"Sports Authority Field at Mile High",2016,8,8,0,0,8
+529,empower-field-at-mile-high,"Sports Authority Field at Mile High",2017,8,8,0,0,8
+530,empower-field-at-mile-high,"Sports Authority Field at Mile High",2018,8,8,0,0,8
+531,empower-field-at-mile-high,"Empower Field at Mile High",2019,8,8,0,0,8
+532,empower-field-at-mile-high,"Empower Field at Mile High",2020,8,8,0,0,8
+533,empower-field-at-mile-high,"Empower Field at Mile High",2022,8,8,0,0,8
+534,everbank-stadium,"Jacksonville Municipal Stadium",1995,8,8,0,0,8
+535,everbank-stadium,"Jacksonville Municipal Stadium",1996,8,8,0,0,8
+536,everbank-stadium,"Alltel Stadium",1997,8,8,0,0,8
+537,everbank-stadium,"Alltel Stadium",2000,8,8,0,0,8
+538,everbank-stadium,"Alltel Stadium",2001,8,8,0,0,8
+539,everbank-stadium,"Alltel Stadium",2002,8,8,0,0,8
+540,everbank-stadium,"Alltel Stadium",2003,8,8,0,0,8
+541,everbank-stadium,"Alltel Stadium",2005,8,8,0,0,8
+542,everbank-stadium,"Jacksonville Municipal Stadium",2007,8,8,0,0,8
+543,everbank-stadium,"Jacksonville Municipal Stadium",2008,8,8,0,0,8
+544,everbank-stadium,"Jacksonville Municipal Stadium",2009,8,8,0,0,8
+545,everbank-stadium,"EverBank Field",2010,8,8,0,0,8
+546,everbank-stadium,"EverBank Field",2011,8,8,0,0,8
+547,everbank-stadium,"EverBank Field",2012,8,8,0,0,8
+548,everbank-stadium,"EverBank Field",2017,8,8,0,0,8
+549,everbank-stadium,"TIAA Bank Stadium",2020,8,8,0,0,8
+550,everbank-stadium,"TIAA Bank Stadium",2022,8,8,0,0,8
+551,ford-field,"Ford Field",2002,8,8,0,0,8
+552,ford-field,"Ford Field",2003,8,8,0,0,8
+553,ford-field,"Ford Field",2004,8,8,0,0,8
+554,ford-field,"Ford Field",2007,8,8,0,0,8
+555,ford-field,"Ford Field",2008,8,8,0,0,8
+556,ford-field,"Ford Field",2009,8,8,0,0,8
+557,ford-field,"Ford Field",2011,8,8,0,0,8
+558,ford-field,"Ford Field",2012,8,8,0,0,8
+559,ford-field,"Ford Field",2013,8,8,0,0,8
+560,ford-field,"Ford Field",2015,8,8,0,0,8
+561,ford-field,"Ford Field",2016,8,8,0,0,8
+562,ford-field,"Ford Field",2017,8,8,0,0,8
+563,ford-field,"Ford Field",2018,8,8,0,0,8
+564,ford-field,"Ford Field",2019,8,8,0,0,8
+565,ford-field,"Ford Field",2020,8,8,0,0,8
+566,ford-field,"Ford Field",2021,8,8,0,0,8
+567,foxboro-stadium,"Schaefer Stadium",1979,8,8,0,0,8
+568,foxboro-stadium,"Schaefer Stadium",1980,8,8,0,0,8
+569,foxboro-stadium,"Schaefer Stadium",1981,8,8,0,0,8
+570,foxboro-stadium,"Sullivan Stadium",1983,8,8,0,0,8
+571,foxboro-stadium,"Sullivan Stadium",1985,8,8,0,0,8
+572,foxboro-stadium,"Sullivan Stadium",1986,8,8,0,0,8
+573,foxboro-stadium,"Sullivan Stadium",1987,8,8,0,0,8
+574,foxboro-stadium,"Sullivan Stadium",1988,8,8,0,0,8
+575,foxboro-stadium,"Sullivan Stadium",1989,8,8,0,0,8
+576,foxboro-stadium,"Foxboro Stadium",1990,8,8,0,0,8
+577,foxboro-stadium,"Foxboro Stadium",1991,8,8,0,0,8
+578,foxboro-stadium,"Foxboro Stadium",1992,8,8,0,0,8
+579,foxboro-stadium,"Foxboro Stadium",1993,8,8,0,0,8
+580,foxboro-stadium,"Foxboro Stadium",1994,8,8,0,0,8
+581,foxboro-stadium,"Foxboro Stadium",1995,8,8,0,0,8
+582,foxboro-stadium,"Foxboro Stadium",1998,8,8,0,0,8
+583,foxboro-stadium,"Foxboro Stadium",1999,8,8,0,0,8
+584,foxboro-stadium,"Foxboro Stadium",2000,8,8,0,0,8
+585,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1978,8,8,0,0,8
+586,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1979,8,8,0,0,8
+587,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1980,8,8,0,0,8
+588,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1981,8,8,0,0,8
+589,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1983,8,8,0,0,8
+590,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1984,8,8,0,0,8
+591,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1985,8,8,0,0,8
+592,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1986,8,8,0,0,8
+593,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1988,8,8,0,0,8
+594,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1989,8,8,0,0,8
+595,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1990,8,8,0,0,8
+596,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1992,8,8,0,0,8
+597,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1994,8,8,0,0,8
+598,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1996,8,8,0,0,8
+599,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1998,8,8,0,0,8
+600,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1999,8,8,0,0,8
+601,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2000,8,8,0,0,8
+602,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2001,8,8,0,0,8
+603,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2002,8,8,0,0,8
+604,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2004,8,8,0,0,8
+605,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2005,8,8,0,0,8
+606,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2007,8,8,8,0,0
+607,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2009,8,8,0,0,8
+608,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2011,8,8,0,0,8
+609,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2012,8,8,0,0,8
+610,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2014,8,8,0,0,8
+611,georgia-dome,"Georgia Dome",1992,8,8,0,0,8
+612,georgia-dome,"Georgia Dome",1994,8,8,0,0,8
+613,georgia-dome,"Georgia Dome",1995,8,8,0,0,8
+614,georgia-dome,"Georgia Dome",1997,8,8,0,0,8
+615,georgia-dome,"Georgia Dome",2000,8,8,0,0,8
+616,georgia-dome,"Georgia Dome",2001,8,8,0,0,8
+617,georgia-dome,"Georgia Dome",2002,8,8,0,0,8
+618,georgia-dome,"Georgia Dome",2003,8,8,0,0,8
+619,georgia-dome,"Georgia Dome",2005,8,8,0,0,8
+620,georgia-dome,"Georgia Dome",2006,8,8,0,0,8
+621,georgia-dome,"Georgia Dome",2007,8,8,0,0,8
+622,georgia-dome,"Georgia Dome",2009,8,8,0,0,8
+623,georgia-dome,"Georgia Dome",2013,8,8,0,0,8
+624,georgia-dome,"Georgia Dome",2015,8,8,0,0,8
+625,giants-stadium,"Giants Stadium",1977,8,8,0,0,8
+626,giants-stadium,"Giants Stadium",1978,8,8,0,0,8
+627,giants-stadium,"Giants Stadium",1979,8,8,0,0,8
+628,giants-stadium,"Giants Stadium",1980,8,8,0,0,8
+629,giants-stadium,"Giants Stadium",1981,8,8,0,0,8
+630,giants-stadium,"Giants Stadium",1983,8,8,0,0,8
+631,gillette-stadium,"Gillette Stadium",2002,8,8,0,0,8
+632,gillette-stadium,"Gillette Stadium",2020,8,8,0,0,8
+633,gillette-stadium,"Gillette Stadium",2022,8,8,0,0,8
+634,hard-rock-stadium,"Joe Robbie Stadium",1989,8,8,0,0,8
+635,hard-rock-stadium,"Joe Robbie Stadium",1991,8,8,0,0,8
+636,hard-rock-stadium,"Joe Robbie Stadium",1993,8,8,0,0,8
+637,hard-rock-stadium,"Joe Robbie Stadium",1995,8,8,0,0,8
+638,hard-rock-stadium,"Pro Player Stadium",1996,8,8,0,0,8
+639,hard-rock-stadium,"Pro Player Stadium",1997,8,8,0,0,8
+640,hard-rock-stadium,"Pro Player Stadium",1999,8,8,0,0,8
+641,hard-rock-stadium,"Pro Player Stadium",2002,8,8,0,0,8
+642,hard-rock-stadium,"Pro Player Stadium",2003,8,8,0,0,8
+643,hard-rock-stadium,"Pro Player Stadium",2004,8,8,0,0,8
+644,hard-rock-stadium,"Dolphin Stadium",2005,8,8,0,0,8
+645,hard-rock-stadium,"Sun Life Stadium",2010,8,8,0,0,8
+646,hard-rock-stadium,"Sun Life Stadium",2011,8,8,0,0,8
+647,hard-rock-stadium,"Sun Life Stadium",2012,8,8,0,0,8
+648,hard-rock-stadium,"Sun Life Stadium",2013,8,8,0,0,8
+649,hard-rock-stadium,"Sun Life Stadium",2014,8,8,0,0,8
+650,hard-rock-stadium,"Hard Rock Stadium",2016,8,8,0,0,8
+651,hard-rock-stadium,"Hard Rock Stadium",2018,8,8,0,0,8
+652,hard-rock-stadium,"Hard Rock Stadium",2020,8,8,0,0,8
+653,hard-rock-stadium,"Hard Rock Stadium",2022,8,8,0,0,8
+654,hubert-h.-humphrey-metrodome,"Metrodome",1983,8,8,0,0,8
+655,hubert-h.-humphrey-metrodome,"Metrodome",1984,8,8,0,0,8
+656,hubert-h.-humphrey-metrodome,"Metrodome",1985,8,8,0,0,8
+657,hubert-h.-humphrey-metrodome,"Metrodome",1986,8,8,0,0,8
+658,hubert-h.-humphrey-metrodome,"Metrodome",1987,8,8,0,0,8
+659,hubert-h.-humphrey-metrodome,"Metrodome",1989,8,8,0,0,8
+660,hubert-h.-humphrey-metrodome,"Metrodome",1990,8,8,0,0,8
+661,hubert-h.-humphrey-metrodome,"Metrodome",1993,8,8,0,0,8
+662,hubert-h.-humphrey-metrodome,"Metrodome",1995,8,8,0,0,8
+663,hubert-h.-humphrey-metrodome,"Metrodome",1996,8,8,0,0,8
+664,hubert-h.-humphrey-metrodome,"Metrodome",1997,8,8,0,0,8
+665,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2001,8,8,0,0,8
+666,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2002,8,8,0,0,8
+667,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2003,8,8,0,0,8
+668,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2004,8,8,0,0,8
+669,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2005,8,8,0,0,8
+670,hubert-h.-humphrey-metrodome,"Hubert H. Humphrey Metrodome",2006,8,8,0,0,8
+671,hubert-h.-humphrey-metrodome,"Mall of America Field",2011,8,8,0,0,8
+672,hubert-h.-humphrey-metrodome,"Mall of America Field",2012,8,8,0,0,8
+673,huntington-bank-field,"Cleveland Browns Stadium",1999,8,8,0,0,8
+674,huntington-bank-field,"Cleveland Browns Stadium",2000,8,8,0,0,8
+675,huntington-bank-field,"Cleveland Browns Stadium",2001,8,8,0,0,8
+676,huntington-bank-field,"Cleveland Browns Stadium",2002,8,8,0,0,8
+677,huntington-bank-field,"Cleveland Browns Stadium",2003,8,8,0,0,8
+678,huntington-bank-field,"Cleveland Browns Stadium",2004,8,8,0,0,8
+679,huntington-bank-field,"Cleveland Browns Stadium",2006,8,8,0,0,8
+680,huntington-bank-field,"Cleveland Browns Stadium",2007,8,8,0,0,8
+681,huntington-bank-field,"Cleveland Browns Stadium",2009,8,8,0,0,8
+682,huntington-bank-field,"Cleveland Browns Stadium",2010,8,8,0,0,8
+683,huntington-bank-field,"Cleveland Browns Stadium",2011,8,8,0,0,8
+684,huntington-bank-field,"Cleveland Browns Stadium",2012,8,8,0,0,8
+685,huntington-bank-field,"FirstEnergy Stadium",2013,8,8,0,0,8
+686,huntington-bank-field,"FirstEnergy Stadium",2014,8,8,0,0,8
+687,huntington-bank-field,"FirstEnergy Stadium",2015,8,8,0,0,8
+688,huntington-bank-field,"FirstEnergy Stadium",2016,8,8,0,0,8
+689,huntington-bank-field,"FirstEnergy Stadium",2018,8,8,0,0,8
+690,huntington-bank-field,"FirstEnergy Stadium",2019,8,8,0,0,8
+691,huntington-bank-field,"FirstEnergy Stadium",2020,8,8,0,0,8
+692,huntington-bank-field,"FirstEnergy Stadium",2022,8,8,0,0,8
+693,husky-stadium,"Husky Stadium",2000,8,8,0,0,8
+694,husky-stadium,"Husky Stadium",2001,8,8,0,0,8
+695,kezar-stadium,"Kezar Stadium",1970,8,8,0,0,8
+696,lambeau-field,"Lambeau Field",1995,9,8,0,0,8
+697,lambeau-field,"Lambeau Field",1999,8,8,0,0,8
+698,lambeau-field,"Lambeau Field",2000,8,8,0,0,8
+699,lambeau-field,"Lambeau Field",2005,8,8,0,0,8
+700,lambeau-field,"Lambeau Field",2006,8,8,0,0,8
+701,lambeau-field,"Lambeau Field",2008,8,8,0,0,8
+702,lambeau-field,"Lambeau Field",2009,8,8,8,0,0
+703,lambeau-field,"Lambeau Field",2010,8,8,0,0,8
+704,lambeau-field,"Lambeau Field",2015,8,8,8,0,0
+705,lambeau-field,"Lambeau Field",2017,8,8,8,0,0
+706,lambeau-field,"Lambeau Field",2018,8,8,0,0,8
+707,lambeau-field,"Lambeau Field",2022,8,8,0,0,8
+708,levi's-stadium,"Levi's Stadium",2016,8,8,0,0,8
+709,levi's-stadium,"Levi's Stadium",2017,8,8,0,0,8
+710,levi's-stadium,"Levi's Stadium",2018,8,8,0,0,8
+711,levi's-stadium,"Levi's Stadium",2021,8,8,0,0,8
+712,lincoln-financial-field,"Lincoln Financial Field",2007,8,8,0,0,8
+713,lincoln-financial-field,"Lincoln Financial Field",2008,8,8,0,0,8
+714,lincoln-financial-field,"Lincoln Financial Field",2009,8,8,0,0,8
+715,lincoln-financial-field,"Lincoln Financial Field",2011,8,8,0,0,8
+716,lincoln-financial-field,"Lincoln Financial Field",2012,8,8,0,0,8
+717,lincoln-financial-field,"Lincoln Financial Field",2014,8,8,0,0,8
+718,lincoln-financial-field,"Lincoln Financial Field",2015,8,8,0,0,8
+719,lincoln-financial-field,"Lincoln Financial Field",2016,8,8,0,0,8
+720,lincoln-financial-field,"Lincoln Financial Field",2018,8,8,0,0,8
+721,lincoln-financial-field,"Lincoln Financial Field",2020,8,8,0,0,8
+722,lincoln-financial-field,"Lincoln Financial Field",2021,8,8,0,0,8
+723,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1951,8,8,0,0,8
+724,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1972,8,8,0,0,8
+725,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1974,8,8,0,0,8
+726,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1977,8,8,0,0,8
+727,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1979,8,8,0,0,8
+728,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1986,8,8,0,0,8
+729,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1988,8,8,0,0,8
+730,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1989,8,8,0,0,8
+731,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1991,8,8,0,0,8
+732,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1992,8,8,0,0,8
+733,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1994,8,8,0,0,8
+734,lucas-oil-stadium,"Lucas Oil Stadium",2012,8,8,0,0,8
+735,lucas-oil-stadium,"Lucas Oil Stadium",2015,8,8,0,0,8
+736,lucas-oil-stadium,"Lucas Oil Stadium",2016,8,8,0,0,8
+737,lucas-oil-stadium,"Lucas Oil Stadium",2017,8,8,0,0,8
+738,lucas-oil-stadium,"Lucas Oil Stadium",2018,8,8,0,0,8
+739,lucas-oil-stadium,"Lucas Oil Stadium",2019,8,8,0,0,8
+740,lucas-oil-stadium,"Lucas Oil Stadium",2020,8,8,0,0,8
+741,lucas-oil-stadium,"Lucas Oil Stadium",2022,8,8,0,0,8
+742,lumen-field,"Seahawks Stadium",2002,8,8,0,0,8
+743,lumen-field,"Seahawks Stadium",2003,8,8,0,0,8
+744,lumen-field,"Qwest Field",2008,8,8,0,0,8
+745,lumen-field,"Qwest Field",2009,8,8,0,0,8
+746,lumen-field,"CenturyLink Field",2011,8,8,0,0,8
+747,lumen-field,"CenturyLink Field",2012,8,8,0,0,8
+748,lumen-field,"CenturyLink Field",2015,8,8,0,0,8
+749,lumen-field,"CenturyLink Field",2017,8,8,0,0,8
+750,lumen-field,"CenturyLink Field",2018,8,8,0,0,8
+751,lumen-field,"CenturyLink Field",2019,8,8,0,0,8
+752,lumen-field,"Lumen Field",2021,8,8,0,0,8
+753,m&t-bank-stadium,"Ravens Stadium at Camden Yards",1998,8,8,0,0,8
+754,m&t-bank-stadium,"PSINet Stadium",1999,8,8,0,0,8
+755,m&t-bank-stadium,"PSINet Stadium",2001,8,8,0,0,8
+756,m&t-bank-stadium,"Ravens Stadium",2002,8,8,0,0,8
+757,m&t-bank-stadium,"M&T Bank Stadium",2004,8,8,0,0,8
+758,m&t-bank-stadium,"M&T Bank Stadium",2005,8,8,0,0,8
+759,m&t-bank-stadium,"M&T Bank Stadium",2007,8,8,0,0,8
+760,m&t-bank-stadium,"M&T Bank Stadium",2008,8,8,0,0,8
+761,m&t-bank-stadium,"M&T Bank Stadium",2009,8,8,0,0,8
+762,m&t-bank-stadium,"M&T Bank Stadium",2010,8,8,0,0,8
+763,m&t-bank-stadium,"M&T Bank Stadium",2013,8,8,0,0,8
+764,m&t-bank-stadium,"M&T Bank Stadium",2014,8,8,0,0,8
+765,m&t-bank-stadium,"M&T Bank Stadium",2015,8,8,0,0,8
+766,m&t-bank-stadium,"M&T Bank Stadium",2016,8,8,0,0,8
+767,m&t-bank-stadium,"M&T Bank Stadium",2017,8,8,0,0,8
+768,m&t-bank-stadium,"M&T Bank Stadium",2020,8,8,0,0,8
+769,m&t-bank-stadium,"M&T Bank Stadium",2022,8,8,0,0,8
+770,memorial-stadium,"Memorial Stadium",1964,8,8,0,0,8
+771,memorial-stadium,"Memorial Stadium",1968,8,8,0,0,8
+772,memorial-stadium,"Memorial Stadium",1976,8,8,0,0,8
+773,memorial-stadium,"Memorial Stadium",1977,8,8,0,0,8
+774,memorial-stadium,"Memorial Stadium",1978,8,8,0,0,8
+775,memorial-stadium,"Memorial Stadium",1979,8,8,0,0,8
+776,memorial-stadium,"Memorial Stadium",1980,8,8,0,0,8
+777,memorial-stadium,"Memorial Stadium",1981,8,8,0,0,8
+778,memorial-stadium,"Memorial Stadium",1983,8,8,0,0,8
+779,memorial-stadium,"Memorial Stadium",1996,8,8,0,0,8
+780,memorial-stadium,"Memorial Stadium",1997,8,8,0,0,8
+781,memorial-stadium-(champaign),"Memorial Stadium (Champaign)",2002,8,8,0,0,8
+782,mercedes-benz-stadium,"Mercedes-Benz Stadium",2017,8,8,0,0,8
+783,mercedes-benz-stadium,"Mercedes-Benz Stadium",2019,8,8,0,0,8
+784,mercedes-benz-stadium,"Mercedes-Benz Stadium",2020,8,8,0,0,8
+785,metropolitan-stadium,"Metropolitan Stadium",1969,8,8,0,0,8
+786,metropolitan-stadium,"Metropolitan Stadium",1970,8,8,0,0,8
+787,metropolitan-stadium,"Metropolitan Stadium",1971,8,8,0,0,8
+788,metropolitan-stadium,"Metropolitan Stadium",1973,8,8,0,0,8
+789,metropolitan-stadium,"Metropolitan Stadium",1975,8,8,0,0,8
+790,metropolitan-stadium,"Metropolitan Stadium",1978,8,8,0,0,8
+791,metropolitan-stadium,"Metropolitan Stadium",1979,8,8,0,0,8
+792,metropolitan-stadium,"Metropolitan Stadium",1980,8,8,0,0,8
+793,metropolitan-stadium,"Metropolitan Stadium",1981,8,8,0,0,8
+794,miami-orange-bowl,"Orange Bowl Stadium",1971,8,8,0,0,8
+795,miami-orange-bowl,"Orange Bowl Stadium",1972,8,8,0,0,8
+796,miami-orange-bowl,"Miami Orange Bowl / Orange Bowl Stadium",1975,8,8,0,0,8
+797,miami-orange-bowl,"Orange Bowl Stadium",1979,8,8,0,0,8
+798,miami-orange-bowl,"Orange Bowl Stadium",1980,8,8,0,0,8
+799,miami-orange-bowl,"Orange Bowl Stadium",1986,8,8,0,0,8
+800,mile-high-stadium,"Mile High Stadium",1978,8,8,0,0,8
+801,mile-high-stadium,"Mile High Stadium",1979,8,8,0,0,8
+802,mile-high-stadium,"Mile High Stadium",1980,8,8,0,0,8
+803,mile-high-stadium,"Mile High Stadium",1981,8,8,0,0,8
+804,mile-high-stadium,"Mile High Stadium",1983,8,8,0,0,8
+805,mile-high-stadium,"Mile High Stadium",1985,8,8,0,0,8
+806,mile-high-stadium,"Mile High Stadium",1988,8,8,0,0,8
+807,mile-high-stadium,"Mile High Stadium",1990,8,8,0,0,8
+808,mile-high-stadium,"Mile High Stadium",1992,8,8,0,0,8
+809,mile-high-stadium,"Mile High Stadium",1993,8,8,0,0,8
+810,mile-high-stadium,"Mile High Stadium",1996,9,8,0,0,8
+811,mile-high-stadium,"Mile High Stadium",1999,8,8,0,0,8
+812,mile-high-stadium,"Mile High Stadium",2000,8,8,0,0,8
+813,nissan-stadium,"Adelphia Coliseum",2001,8,8,0,0,8
+814,nissan-stadium,"The Coliseum",2003,8,8,0,0,8
+815,nissan-stadium,"The Coliseum",2004,8,8,0,0,8
+816,nissan-stadium,"The Coliseum",2005,8,8,0,0,8
+817,nissan-stadium,"LP Field",2006,8,8,0,0,8
+818,nissan-stadium,"LP Field",2007,8,8,0,0,8
+819,nissan-stadium,"LP Field",2009,8,8,0,0,8
+820,nissan-stadium,"LP Field",2010,8,8,0,0,8
+821,nissan-stadium,"LP Field",2011,8,8,0,0,8
+822,nissan-stadium,"LP Field",2012,8,8,0,0,8
+823,nissan-stadium,"LP Field",2014,8,8,0,0,8
+824,nissan-stadium,"Nissan Stadium",2015,8,8,0,0,8
+825,nissan-stadium,"Nissan Stadium",2016,8,8,0,0,8
+826,nissan-stadium,"Nissan Stadium",2017,8,8,0,0,8
+827,nissan-stadium,"Nissan Stadium",2018,8,8,0,0,8
+828,nissan-stadium,"Nissan Stadium",2019,8,8,0,0,8
+829,nissan-stadium,"Nissan Stadium",2022,8,8,0,0,8
+830,northwest-stadium,"Jack Kent Cooke Stadium",1997,8,8,0,0,8
+831,northwest-stadium,"Jack Kent Cooke Stadium",1998,8,8,0,0,8
+832,northwest-stadium,"FedExField",2000,8,8,0,0,8
+833,northwest-stadium,"FedExField",2001,8,8,0,0,8
+834,northwest-stadium,"FedExField",2002,8,8,0,0,8
+835,northwest-stadium,"FedExField",2003,8,8,0,0,8
+836,northwest-stadium,"FedExField",2005,8,8,0,0,8
+837,northwest-stadium,"FedExField",2006,8,8,0,0,8
+838,northwest-stadium,"FedExField",2007,8,8,0,0,8
+839,northwest-stadium,"FedExField",2008,8,8,0,0,8
+840,northwest-stadium,"FedExField",2009,8,8,0,0,8
+841,northwest-stadium,"FedExField",2010,8,8,0,0,8
+842,northwest-stadium,"FedExField",2011,8,8,0,0,8
+843,northwest-stadium,"FedExField",2013,8,8,0,0,8
+844,northwest-stadium,"FedExField",2014,8,8,0,0,8
+845,northwest-stadium,"FedExField",2016,8,8,0,0,8
+846,northwest-stadium,"FedExField",2017,8,8,0,0,8
+847,northwest-stadium,"FedExField",2018,8,8,0,0,8
+848,northwest-stadium,"FedExField",2019,8,8,0,0,8
+849,northwest-stadium,"FedExField",2021,8,8,0,0,8
+850,nrg-stadium,"Reliant Stadium",2002,8,8,0,0,8
+851,nrg-stadium,"Reliant Stadium",2004,8,8,0,0,8
+852,nrg-stadium,"Reliant Stadium",2005,8,8,0,0,8
+853,nrg-stadium,"Reliant Stadium",2006,8,8,0,0,8
+854,nrg-stadium,"Reliant Stadium",2007,8,8,0,0,8
+855,nrg-stadium,"Reliant Stadium",2008,8,8,0,0,8
+856,nrg-stadium,"Reliant Stadium",2010,8,8,0,0,8
+857,nrg-stadium,"Reliant Stadium",2013,8,8,0,0,8
+858,nrg-stadium,"NRG Stadium",2014,8,8,0,0,8
+859,nrg-stadium,"NRG Stadium",2017,8,8,0,0,8
+860,nrg-stadium,"NRG Stadium",2020,8,8,0,0,8
+861,nrg-stadium,"NRG Stadium",2022,8,8,0,0,8
+862,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1970,8,8,0,0,8
+863,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1975,8,8,0,0,8
+864,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1978,8,8,0,0,8
+865,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1979,8,8,0,0,8
+866,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1995,8,8,0,0,8
+867,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1996,8,8,0,0,8
+868,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1997,8,8,0,0,8
+869,oakland-alameda-county-coliseum,"Network Associates Coliseum / Oakland-Alameda County Coliseum",1998,8,8,0,0,8
+870,oakland-alameda-county-coliseum,"Network Associates Coliseum",1999,8,8,0,0,8
+871,oakland-alameda-county-coliseum,"Network Associates Coliseum",2003,8,8,0,0,8
+872,oakland-alameda-county-coliseum,"McAfee Coliseum",2005,8,8,0,0,8
+873,oakland-alameda-county-coliseum,"McAfee Coliseum",2006,8,8,0,0,8
+874,oakland-alameda-county-coliseum,"McAfee Coliseum",2007,8,8,0,0,8
+875,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",2009,8,8,0,0,8
+876,oakland-alameda-county-coliseum,"O.co Coliseum",2011,8,8,0,0,8
+877,oakland-alameda-county-coliseum,"O.co Coliseum",2012,8,8,0,0,8
+878,oakland-alameda-county-coliseum,"O.co Coliseum",2013,8,8,0,0,8
+879,oakland-alameda-county-coliseum,"O.co Coliseum",2015,8,8,0,0,8
+880,orchard-park-1973,"Rich Stadium",1978,8,8,0,0,8
+881,orchard-park-1973,"Rich Stadium",1979,8,8,0,0,8
+882,orchard-park-1973,"Rich Stadium",1980,8,8,0,0,8
+883,orchard-park-1973,"Rich Stadium",1981,8,8,0,0,8
+884,orchard-park-1973,"Rich Stadium",1983,8,8,0,0,8
+885,orchard-park-1973,"Rich Stadium",1984,8,8,0,0,8
+886,orchard-park-1973,"Rich Stadium",1985,8,8,0,0,8
+887,orchard-park-1973,"Rich Stadium",1986,8,8,0,0,8
+888,orchard-park-1973,"Rich Stadium",1987,8,8,0,0,8
+889,orchard-park-1973,"Rich Stadium",1989,8,8,0,0,8
+890,orchard-park-1973,"Rich Stadium",1994,8,8,0,0,8
+891,orchard-park-1973,"Rich Stadium",1997,8,8,0,0,8
+892,orchard-park-1973,"Rich Stadium",1998,8,8,0,0,8
+893,orchard-park-1973,"Ralph Wilson Stadium",1999,8,8,0,0,8
+894,orchard-park-1973,"Ralph Wilson Stadium",2000,8,8,0,0,8
+895,orchard-park-1973,"Ralph Wilson Stadium",2001,8,8,0,0,8
+896,orchard-park-1973,"Ralph Wilson Stadium",2002,8,8,0,0,8
+897,orchard-park-1973,"Ralph Wilson Stadium",2003,8,8,0,0,8
+898,orchard-park-1973,"Ralph Wilson Stadium",2004,8,8,0,0,8
+899,orchard-park-1973,"Ralph Wilson Stadium",2005,8,8,0,0,8
+900,orchard-park-1973,"Ralph Wilson Stadium",2007,8,8,8,0,0
+901,orchard-park-1973,"Ralph Wilson Stadium",2015,8,8,8,0,0
+902,orchard-park-1973,"New Era Field",2016,8,8,8,0,0
+903,orchard-park-1973,"New Era Field",2017,8,8,0,0,8
+904,orchard-park-1973,"New Era Field",2018,8,8,0,0,8
+905,orchard-park-1973,"New Era Field",2019,8,8,0,0,8
+906,original-city-stadium,"City Stadium",1931,8,8,0,0,8
+907,paycor-stadium,"Paul Brown Stadium",2000,8,8,0,0,8
+908,paycor-stadium,"Paul Brown Stadium",2001,8,8,0,0,8
+909,paycor-stadium,"Paul Brown Stadium",2002,8,8,0,0,8
+910,paycor-stadium,"Paul Brown Stadium",2003,8,8,0,0,8
+911,paycor-stadium,"Paul Brown Stadium",2004,8,8,0,0,8
+912,paycor-stadium,"Paul Brown Stadium",2006,8,8,0,0,8
+913,paycor-stadium,"Paul Brown Stadium",2007,8,8,0,0,8
+914,paycor-stadium,"Paul Brown Stadium",2008,8,8,0,0,8
+915,paycor-stadium,"Paul Brown Stadium",2010,8,8,0,0,8
+916,paycor-stadium,"Paul Brown Stadium",2011,8,8,0,0,8
+917,paycor-stadium,"Paul Brown Stadium",2012,8,8,0,0,8
+918,paycor-stadium,"Paul Brown Stadium",2014,8,8,0,0,8
+919,paycor-stadium,"Paul Brown Stadium",2017,8,8,0,0,8
+920,paycor-stadium,"Paul Brown Stadium",2018,8,8,0,0,8
+921,paycor-stadium,"Paul Brown Stadium",2019,8,8,0,0,8
+922,paycor-stadium,"Paul Brown Stadium",2020,8,8,0,0,8
+923,paycor-stadium,"Paycor Stadium",2022,8,8,0,0,8
+924,polo-grounds,"Polo Grounds",1926,8,8,0,0,8
+925,polo-grounds,"Polo Grounds",1927,8,8,0,0,8
+926,polo-grounds,"Polo Grounds",1930,8,8,0,0,8
+927,polo-grounds,"Polo Grounds",1936,8,8,0,0,8
+928,polo-grounds,"Polo Grounds",1938,8,8,0,0,8
+929,polo-grounds,"Polo Grounds",1946,8,8,0,0,8
+930,pontiac-silverdome,"Pontiac Silverdome",1978,8,8,0,0,8
+931,pontiac-silverdome,"Pontiac Silverdome",1979,8,8,0,0,8
+932,pontiac-silverdome,"Pontiac Silverdome",1980,8,8,0,0,8
+933,pontiac-silverdome,"Pontiac Silverdome",1983,8,8,0,0,8
+934,pontiac-silverdome,"Pontiac Silverdome",1984,8,8,0,0,8
+935,pontiac-silverdome,"Pontiac Silverdome",1985,8,8,0,0,8
+936,pontiac-silverdome,"Pontiac Silverdome",1986,8,8,0,0,8
+937,pontiac-silverdome,"Pontiac Silverdome",1988,8,8,0,0,8
+938,pontiac-silverdome,"Pontiac Silverdome",1989,8,8,0,0,8
+939,pontiac-silverdome,"Pontiac Silverdome",1990,8,8,0,0,8
+940,pontiac-silverdome,"Pontiac Silverdome",1992,8,8,0,0,8
+941,pontiac-silverdome,"Pontiac Silverdome",1994,8,8,0,0,8
+942,pontiac-silverdome,"Pontiac Silverdome",1995,8,8,0,0,8
+943,pontiac-silverdome,"Pontiac Silverdome",1996,8,8,0,0,8
+944,pontiac-silverdome,"Pontiac Silverdome",1997,8,8,0,0,8
+945,pontiac-silverdome,"Pontiac Silverdome",1998,8,8,0,0,8
+946,pontiac-silverdome,"Pontiac Silverdome",1999,8,8,0,0,8
+947,pontiac-silverdome,"Pontiac Silverdome",2000,8,8,0,0,8
+948,pontiac-silverdome,"Pontiac Silverdome",2001,8,8,0,0,8
+949,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1981,8,8,0,0,8
+950,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1983,8,8,0,0,8
+951,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1984,8,8,0,0,8
+952,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1985,8,8,0,0,8
+953,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1986,8,8,0,0,8
+954,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1987,8,8,0,0,8
+955,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1988,8,8,0,0,8
+956,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1989,8,8,0,0,8
+957,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1991,8,8,0,0,8
+958,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1993,8,8,0,0,8
+959,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1994,9,8,0,0,8
+960,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1996,8,8,0,0,8
+961,qualcomm-stadium,"Qualcomm Stadium",1998,8,8,0,0,8
+962,qualcomm-stadium,"Qualcomm Stadium",1999,8,8,0,0,8
+963,qualcomm-stadium,"Qualcomm Stadium",2000,8,8,0,0,8
+964,qualcomm-stadium,"Qualcomm Stadium",2001,8,8,0,0,8
+965,qualcomm-stadium,"Qualcomm Stadium",2005,8,8,0,0,8
+966,qualcomm-stadium,"Qualcomm Stadium",2010,8,8,0,0,8
+967,qualcomm-stadium,"Qualcomm Stadium",2011,8,8,0,0,8
+968,qualcomm-stadium,"Qualcomm Stadium",2012,8,8,0,0,8
+969,qualcomm-stadium,"Qualcomm Stadium",2013,8,8,0,0,8
+970,qualcomm-stadium,"Qualcomm Stadium",2014,8,8,0,0,8
+971,qualcomm-stadium,"Qualcomm Stadium",2015,8,8,0,0,8
+972,qualcomm-stadium,"Qualcomm Stadium",2016,8,8,0,0,8
+973,raymond-james-stadium,"Raymond James Stadium",1998,8,8,0,0,8
+974,raymond-james-stadium,"Raymond James Stadium",2001,8,8,0,0,8
+975,raymond-james-stadium,"Raymond James Stadium",2003,8,8,0,0,8
+976,raymond-james-stadium,"Raymond James Stadium",2004,8,8,0,0,8
+977,raymond-james-stadium,"Raymond James Stadium",2006,8,8,0,0,8
+978,raymond-james-stadium,"Raymond James Stadium",2010,8,8,0,0,8
+979,raymond-james-stadium,"Raymond James Stadium",2012,8,8,0,0,8
+980,raymond-james-stadium,"Raymond James Stadium",2013,8,8,0,0,8
+981,raymond-james-stadium,"Raymond James Stadium",2014,8,8,0,0,8
+982,raymond-james-stadium,"Raymond James Stadium",2015,8,8,0,0,8
+983,raymond-james-stadium,"Raymond James Stadium",2016,8,8,0,0,8
+984,raymond-james-stadium,"Raymond James Stadium",2017,8,8,0,0,8
+985,raymond-james-stadium,"Raymond James Stadium",2018,8,8,0,0,8
+986,rca-dome,"Hoosier Dome",1984,8,8,0,0,8
+987,rca-dome,"Hoosier Dome",1985,8,8,0,0,8
+988,rca-dome,"Hoosier Dome",1986,8,8,0,0,8
+989,rca-dome,"Hoosier Dome",1987,8,8,0,0,8
+990,rca-dome,"Hoosier Dome",1988,8,8,0,0,8
+991,rca-dome,"Hoosier Dome",1989,8,8,0,0,8
+992,rca-dome,"Hoosier Dome",1990,8,8,0,0,8
+993,rca-dome,"Hoosier Dome",1991,8,8,0,0,8
+994,rca-dome,"Hoosier Dome",1992,8,8,0,0,8
+995,rca-dome,"Hoosier Dome",1993,8,8,0,0,8
+996,rca-dome,"RCA Dome",1994,8,8,0,0,8
+997,rca-dome,"RCA Dome",1995,8,8,0,0,8
+998,rca-dome,"RCA Dome",1996,8,8,0,0,8
+999,rca-dome,"RCA Dome",1997,8,8,0,0,8
+1000,rca-dome,"RCA Dome",1998,8,8,0,0,8
+1001,rca-dome,"RCA Dome",2000,8,8,0,0,8
+1002,rca-dome,"RCA Dome",2001,8,8,0,0,8
+1003,rca-dome,"RCA Dome",2002,8,8,0,0,8
+1004,research-angelstadium,"Anaheim Stadium",1981,8,8,0,0,8
+1005,research-angelstadium,"Anaheim Stadium",1983,8,8,0,0,8
+1006,research-angelstadium,"Anaheim Stadium",1986,8,8,0,0,8
+1007,research-angelstadium,"Anaheim Stadium",1988,8,8,0,0,8
+1008,research-angelstadium,"Anaheim Stadium",1989,8,8,0,0,8
+1009,research-angelstadium,"Anaheim Stadium",1990,8,8,0,0,8
+1010,research-angelstadium,"Anaheim Stadium",1992,8,8,0,0,8
+1011,research-angelstadium,"Anaheim Stadium",1993,8,8,0,0,8
+1012,research-angelstadium,"Anaheim Stadium",1994,8,8,0,0,8
+1013,research-astrodome,"Astrodome",1981,8,8,0,0,8
+1014,research-astrodome,"Astrodome",1983,8,8,0,0,8
+1015,research-astrodome,"Astrodome",1984,8,8,0,0,8
+1016,research-astrodome,"Astrodome",1985,8,8,0,0,8
+1017,research-astrodome,"Astrodome",1986,8,8,0,0,8
+1018,research-astrodome,"Astrodome",1987,8,8,0,0,8
+1019,research-astrodome,"Astrodome",1988,8,8,0,0,8
+1020,research-astrodome,"Astrodome",1990,8,8,0,0,8
+1021,research-astrodome,"Astrodome",1992,8,8,0,0,8
+1022,research-astrodome,"Astrodome",1994,8,8,0,0,8
+1023,research-astrodome,"Astrodome",1995,8,8,0,0,8
+1024,research-astrodome,"Astrodome",1996,8,8,0,0,8
+1025,research-cycledrome,"Providence Cycledrome",1925,8,8,0,0,8
+1026,research-cycledrome,"Providence Cycledrome",1927,9,8,0,0,8
+1027,research-cycledrome,"Providence Cycledrome",1929,8,8,0,0,8
+1028,research-cycledrome,"Providence Cycledrome",1930,8,8,0,0,8
+1029,research-easthartfordvelodrome,"East Hartford Velodrome",1926,8,8,0,0,8
+1030,research-firstbankstadium,"Vanderbilt Stadium",1998,8,8,0,0,8
+1031,research-horlickathleticfield,"Horlick Athletic Field",1922,8,8,0,0,8
+1032,research-memorialstadiumclemson,"Memorial Stadium",1995,8,8,0,0,8
+1033,research-municipalstadiumkansascitymissouri,"Municipal Stadium",1971,8,8,0,0,8
+1034,research-offermannstadium,"Bison Stadium",1924,8,8,0,0,8
+1035,research-sheastadium,"Shea Stadium",1978,8,8,0,0,8
+1036,research-sheastadium,"Shea Stadium",1979,8,8,0,0,8
+1037,research-sheastadium,"Shea Stadium",1980,8,8,0,0,8
+1038,research-sheastadium,"Shea Stadium",1983,8,8,0,0,8
+1039,research-simmonsbanklibertystadium,"Liberty Bowl",1997,8,8,0,0,8
+1040,research-spartanmunicipalstadium,"Universal Stadium",1930,8,8,0,0,8
+1041,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1978,8,8,0,0,8
+1042,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1979,8,8,0,0,8
+1043,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1980,8,8,0,0,8
+1044,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1981,8,8,0,0,8
+1045,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1985,8,8,0,0,8
+1046,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1987,8,8,0,0,8
+1047,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1989,8,8,0,0,8
+1048,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1990,8,8,0,0,8
+1049,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1992,8,8,0,0,8
+1050,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1993,8,8,0,0,8
+1051,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1994,8,8,0,0,8
+1052,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1995,8,8,0,0,8
+1053,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1996,8,8,0,0,8
+1054,seattle-kingdome,"Seattle Kingdome",1978,8,8,0,0,8
+1055,seattle-kingdome,"Seattle Kingdome",1979,8,8,0,0,8
+1056,seattle-kingdome,"Seattle Kingdome",1980,8,8,0,0,8
+1057,seattle-kingdome,"Seattle Kingdome",1986,8,8,0,0,8
+1058,seattle-kingdome,"Seattle Kingdome",1987,8,8,0,0,8
+1059,seattle-kingdome,"Seattle Kingdome",1988,8,8,0,0,8
+1060,seattle-kingdome,"Seattle Kingdome",1989,8,8,0,0,8
+1061,seattle-kingdome,"Seattle Kingdome",1990,8,8,0,0,8
+1062,seattle-kingdome,"Seattle Kingdome",1991,8,8,0,0,8
+1063,seattle-kingdome,"Seattle Kingdome",1992,8,8,0,0,8
+1064,seattle-kingdome,"Seattle Kingdome",1993,8,8,0,0,8
+1065,seattle-kingdome,"Seattle Kingdome",1995,8,8,0,0,8
+1066,seattle-kingdome,"Seattle Kingdome",1997,8,8,0,0,8
+1067,seattle-kingdome,"Seattle Kingdome",1998,8,8,0,0,8
+1068,soldier-field,"Soldier Field",1978,8,8,0,0,8
+1069,soldier-field,"Soldier Field",1979,8,8,0,0,8
+1070,soldier-field,"Soldier Field",1980,8,8,0,0,8
+1071,soldier-field,"Soldier Field",1981,8,8,0,0,8
+1072,soldier-field,"Soldier Field",1983,8,8,0,0,8
+1073,soldier-field,"Soldier Field",1984,8,8,0,0,8
+1074,soldier-field,"Soldier Field",1989,8,8,0,0,8
+1075,soldier-field,"Soldier Field",1992,8,8,0,0,8
+1076,soldier-field,"Soldier Field",1993,8,8,0,0,8
+1077,soldier-field,"Soldier Field",1994,8,8,0,0,8
+1078,soldier-field,"Soldier Field",1995,8,8,0,0,8
+1079,soldier-field,"Soldier Field",1996,8,8,0,0,8
+1080,soldier-field,"Soldier Field",1997,8,8,0,0,8
+1081,soldier-field,"Soldier Field",1998,8,8,0,0,8
+1082,soldier-field,"Soldier Field",1999,8,8,0,0,8
+1083,soldier-field,"Soldier Field",2000,8,8,0,0,8
+1084,soldier-field,"Soldier Field",2003,8,8,8,0,0
+1085,soldier-field,"Soldier Field",2004,8,8,8,0,0
+1086,soldier-field,"Soldier Field",2007,8,8,8,0,0
+1087,soldier-field,"Soldier Field",2009,8,8,8,0,0
+1088,soldier-field,"Soldier Field",2011,8,8,8,0,0
+1089,soldier-field,"Soldier Field",2012,8,8,8,0,0
+1090,soldier-field,"Soldier Field",2013,8,8,8,0,0
+1091,soldier-field,"Soldier Field",2015,8,8,0,0,8
+1092,soldier-field,"Soldier Field",2016,8,8,8,0,0
+1093,soldier-field,"Soldier Field",2017,8,8,8,0,0
+1094,soldier-field,"Soldier Field",2019,8,8,0,0,8
+1095,soldier-field,"Soldier Field",2020,8,8,8,0,0
+1096,soldier-field,"Soldier Field",2021,8,8,8,0,0
+1097,state-farm-stadium,"University of Phoenix Stadium",2010,8,8,0,0,8
+1098,state-farm-stadium,"University of Phoenix Stadium",2011,8,8,0,0,8
+1099,state-farm-stadium,"University of Phoenix Stadium",2012,8,8,0,0,8
+1100,state-farm-stadium,"University of Phoenix Stadium",2013,8,8,0,0,8
+1101,state-farm-stadium,"University of Phoenix Stadium",2016,8,8,0,0,8
+1102,state-farm-stadium,"University of Phoenix Stadium",2017,8,8,0,0,8
+1103,state-farm-stadium,"State Farm Stadium",2018,8,8,0,0,8
+1104,state-farm-stadium,"State Farm Stadium",2019,8,8,0,0,8
+1105,state-farm-stadium,"State Farm Stadium",2021,8,8,0,0,8
+1106,stubhub-center,"StubHub Center",2017,8,8,0,0,8
+1107,sun-devil-stadium,"Sun Devil Stadium",1988,8,8,0,0,8
+1108,sun-devil-stadium,"Sun Devil Stadium",1989,8,8,0,0,8
+1109,sun-devil-stadium,"Sun Devil Stadium",1990,8,8,0,0,8
+1110,sun-devil-stadium,"Sun Devil Stadium",1991,8,8,0,0,8
+1111,sun-devil-stadium,"Sun Devil Stadium",1992,8,8,0,0,8
+1112,sun-devil-stadium,"Sun Devil Stadium",1993,8,8,0,0,8
+1113,sun-devil-stadium,"Sun Devil Stadium",1994,8,8,0,0,8
+1114,sun-devil-stadium,"Sun Devil Stadium",1996,8,8,0,0,8
+1115,sun-devil-stadium,"Sun Devil Stadium",1997,8,8,0,0,8
+1116,sun-devil-stadium,"Sun Devil Stadium",1998,8,8,0,0,8
+1117,sun-devil-stadium,"Sun Devil Stadium",1999,8,8,0,0,8
+1118,sun-devil-stadium,"Sun Devil Stadium",2000,8,8,0,0,8
+1119,sun-devil-stadium,"Sun Devil Stadium",2001,8,8,0,0,8
+1120,tampa-stadium,"Tampa Stadium",1980,8,8,0,0,8
+1121,tampa-stadium,"Tampa Stadium",1981,8,8,0,0,8
+1122,tampa-stadium,"Tampa Stadium",1984,8,8,0,0,8
+1123,tampa-stadium,"Tampa Stadium",1985,8,8,0,0,8
+1124,tampa-stadium,"Tampa Stadium",1986,8,8,0,0,8
+1125,tampa-stadium,"Tampa Stadium",1988,8,8,0,0,8
+1126,tampa-stadium,"Tampa Stadium",1989,8,8,0,0,8
+1127,tampa-stadium,"Tampa Stadium",1991,8,8,0,0,8
+1128,tampa-stadium,"Tampa Stadium",1992,8,8,0,0,8
+1129,tampa-stadium,"Tampa Stadium",1993,8,8,0,0,8
+1130,tampa-stadium,"Tampa Stadium",1994,8,8,0,0,8
+1131,tampa-stadium,"Tampa Stadium",1995,8,8,0,0,8
+1132,tampa-stadium,"Houlihan's Stadium",1996,8,8,0,0,8
+1133,tcf-bank-stadium,"TCF Bank Stadium",2014,8,8,0,0,8
+1134,texas-stadium,"Texas Stadium",1976,8,8,0,0,8
+1135,texas-stadium,"Texas Stadium",1984,8,8,0,0,8
+1136,texas-stadium,"Texas Stadium",1985,8,8,0,0,8
+1137,texas-stadium,"Texas Stadium",1986,8,8,0,0,8
+1138,texas-stadium,"Texas Stadium",1988,8,8,0,0,8
+1139,texas-stadium,"Texas Stadium",1989,8,8,0,0,8
+1140,texas-stadium,"Texas Stadium",1990,8,8,0,0,8
+1141,texas-stadium,"Texas Stadium",1991,8,8,0,0,8
+1142,texas-stadium,"Texas Stadium",1997,8,8,0,0,8
+1143,texas-stadium,"Texas Stadium",1999,8,8,0,0,8
+1144,texas-stadium,"Texas Stadium",2000,8,8,0,0,8
+1145,texas-stadium,"Texas Stadium",2001,8,8,0,0,8
+1146,texas-stadium,"Texas Stadium",2002,8,8,0,0,8
+1147,texas-stadium,"Texas Stadium",2003,8,8,0,0,8
+1148,texas-stadium,"Texas Stadium",2004,8,8,0,0,8
+1149,texas-stadium,"Texas Stadium",2006,8,8,0,0,8
+1150,three-rivers-stadium,"Three Rivers Stadium",1973,8,8,0,0,8
+1151,three-rivers-stadium,"Three Rivers Stadium",1974,8,8,0,0,8
+1152,three-rivers-stadium,"Three Rivers Stadium",1980,8,8,0,0,8
+1153,three-rivers-stadium,"Three Rivers Stadium",1981,8,8,0,0,8
+1154,three-rivers-stadium,"Three Rivers Stadium",1984,8,8,0,0,8
+1155,three-rivers-stadium,"Three Rivers Stadium",1985,8,8,0,0,8
+1156,three-rivers-stadium,"Three Rivers Stadium",1986,8,8,0,0,8
+1157,three-rivers-stadium,"Three Rivers Stadium",1988,8,8,0,0,8
+1158,three-rivers-stadium,"Three Rivers Stadium",1989,8,8,0,0,8
+1159,three-rivers-stadium,"Three Rivers Stadium",1990,8,8,0,0,8
+1160,three-rivers-stadium,"Three Rivers Stadium",1991,8,8,0,0,8
+1161,three-rivers-stadium,"Three Rivers Stadium",1993,8,8,0,0,8
+1162,three-rivers-stadium,"Three Rivers Stadium",1996,9,8,0,0,8
+1163,three-rivers-stadium,"Three Rivers Stadium",1998,8,8,0,0,8
+1164,three-rivers-stadium,"Three Rivers Stadium",1999,8,8,0,0,8
+1165,tulane-stadium,"Tulane Stadium",1971,8,8,0,0,8
+1166,tulane-stadium,"Tulane Stadium",1974,8,8,0,0,8
+1167,twa-dome,"Trans World Dome",1996,8,8,0,0,8
+1168,twa-dome,"Trans World Dome",1997,8,8,0,0,8
+1169,twa-dome,"Trans World Dome",1998,8,8,0,0,8
+1170,twa-dome,"TWA Dome",2000,8,8,0,0,8
+1171,twa-dome,"Edward Jones Dome",2002,8,8,0,0,8
+1172,twa-dome,"Edward Jones Dome",2005,8,8,0,0,8
+1173,twa-dome,"Edward Jones Dome",2006,8,8,0,0,8
+1174,twa-dome,"Edward Jones Dome",2007,8,8,0,0,8
+1175,twa-dome,"Edward Jones Dome",2008,8,8,0,0,8
+1176,twa-dome,"Edward Jones Dome",2009,8,8,0,0,8
+1177,twa-dome,"Edward Jones Dome",2010,8,8,0,0,8
+1178,twa-dome,"Edward Jones Dome",2011,8,8,0,0,8
+1179,twa-dome,"Edward Jones Dome",2013,8,8,0,0,8
+1180,twa-dome,"Edward Jones Dome",2014,8,8,0,0,8
+1181,twa-dome,"Edward Jones Dome",2015,8,8,0,0,8
+1182,u.s.-bank-stadium,"U.S. Bank Stadium",2018,8,8,0,0,8
+1183,u.s.-bank-stadium,"U.S. Bank Stadium",2019,8,8,0,0,8
+1184,u.s.-bank-stadium,"U.S. Bank Stadium",2020,8,8,0,0,8
+1185,u.s.-bank-stadium,"U.S. Bank Stadium",2021,8,8,0,0,8
+1186,university-of-detroit-stadium,"University of Detroit Stadium",1934,8,8,0,0,8
+1187,veterans-stadium,"Veterans Stadium",1978,8,8,0,0,8
+1188,veterans-stadium,"Veterans Stadium",1983,8,8,0,0,8
+1189,veterans-stadium,"Veterans Stadium",1984,8,8,0,0,8
+1190,veterans-stadium,"Veterans Stadium",1985,8,8,0,0,8
+1191,veterans-stadium,"Veterans Stadium",1986,8,8,0,0,8
+1192,veterans-stadium,"Veterans Stadium",1987,8,8,0,0,8
+1193,veterans-stadium,"Veterans Stadium",1988,8,8,0,0,8
+1194,veterans-stadium,"Veterans Stadium",1992,8,8,0,0,8
+1195,veterans-stadium,"Veterans Stadium",1993,8,8,0,0,8
+1196,veterans-stadium,"Veterans Stadium",1996,8,8,0,0,8
+1197,veterans-stadium,"Veterans Stadium",1997,8,8,0,0,8
+1198,veterans-stadium,"Veterans Stadium",1998,8,8,0,0,8
+1199,veterans-stadium,"Veterans Stadium",1999,8,8,0,0,8
+1200,wrigley-field,"Cubs Park",1920,8,8,0,0,8
+1201,wrigley-field,"Wrigley Field",1927,9,8,0,0,8
+1202,yankee-stadium,"Yankee Stadium",1962,8,8,0,0,8
+1203,atlanta-stadium,"Atlanta Stadium",1966,7,7,0,0,7
+1204,atlanta-stadium,"Atlanta Stadium",1967,7,7,0,0,7
+1205,atlanta-stadium,"Atlanta Stadium",1968,7,7,0,0,7
+1206,atlanta-stadium,"Atlanta Stadium",1970,7,7,0,0,7
+1207,atlanta-stadium,"Atlanta Stadium",1971,7,7,0,0,7
+1208,atlanta-stadium,"Atlanta Stadium",1972,7,7,0,0,7
+1209,atlanta-stadium,"Atlanta Stadium",1973,7,7,0,0,7
+1210,atlanta-stadium,"Atlanta Stadium",1974,7,7,0,0,7
+1211,atlanta-stadium,"Atlanta Stadium",1975,7,7,0,0,7
+1212,atlanta-stadium,"Atlanta–Fulton County Stadium",1976,7,7,0,0,7
+1213,atlanta-stadium,"Atlanta–Fulton County Stadium",1977,7,7,0,0,7
+1214,briggs-stadium,"Briggs Stadium",1951,7,7,0,0,7
+1215,briggs-stadium,"Briggs Stadium",1957,7,7,0,0,7
+1216,briggs-stadium,"Tiger Stadium",1962,7,7,0,0,7
+1217,briggs-stadium,"Tiger Stadium",1963,7,7,0,0,7
+1218,briggs-stadium,"Tiger Stadium",1964,7,7,0,0,7
+1219,briggs-stadium,"Tiger Stadium",1965,7,7,0,0,7
+1220,briggs-stadium,"Tiger Stadium",1966,7,7,0,0,7
+1221,briggs-stadium,"Tiger Stadium",1967,7,7,0,0,7
+1222,briggs-stadium,"Tiger Stadium",1968,7,7,0,0,7
+1223,briggs-stadium,"Tiger Stadium",1969,7,7,0,0,7
+1224,briggs-stadium,"Tiger Stadium",1970,7,7,0,0,7
+1225,briggs-stadium,"Tiger Stadium",1971,7,7,0,0,7
+1226,briggs-stadium,"Tiger Stadium",1972,7,7,0,0,7
+1227,briggs-stadium,"Tiger Stadium",1973,7,7,0,0,7
+1228,briggs-stadium,"Tiger Stadium",1974,7,7,0,0,7
+1229,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1967,7,7,0,0,7
+1230,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1968,7,7,0,0,7
+1231,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1969,7,7,0,0,7
+1232,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1970,7,7,0,0,7
+1233,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1971,7,7,0,0,7
+1234,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1972,7,7,0,0,7
+1235,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1973,7,7,0,0,7
+1236,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1974,7,7,0,0,7
+1237,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1975,7,7,0,0,7
+1238,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1976,7,7,0,0,7
+1239,busch-memorial-stadium,"Busch Stadium",1987,7,7,0,0,7
+1240,busch-stadium-1902,"Busch Stadium",1961,7,7,0,0,7
+1241,busch-stadium-1902,"Busch Stadium",1962,7,7,0,0,7
+1242,busch-stadium-1902,"Busch Stadium",1963,7,7,0,0,7
+1243,busch-stadium-1902,"Busch Stadium",1965,7,7,0,0,7
+1244,caesars-superdome,"Louisiana Superdome",2008,7,7,0,0,7
+1245,caesars-superdome,"Mercedes-Benz Superdome",2021,7,7,0,0,7
+1246,candlestick-park,"Candlestick Park",1973,7,7,0,0,7
+1247,candlestick-park,"Candlestick Park",1974,7,7,0,0,7
+1248,candlestick-park,"Candlestick Park",1975,7,7,0,0,7
+1249,candlestick-park,"Candlestick Park",1976,7,7,0,0,7
+1250,candlestick-park,"Candlestick Park",1977,7,7,0,0,7
+1251,candlestick-park,"Candlestick Park",2008,8,7,0,0,7
+1252,candlestick-park,"Candlestick Park",2010,7,7,0,0,7
+1253,cinergy-field,"Riverfront Stadium",1970,7,7,0,0,7
+1254,cinergy-field,"Riverfront Stadium",1971,7,7,0,0,7
+1255,cinergy-field,"Riverfront Stadium",1972,7,7,0,0,7
+1256,cinergy-field,"Riverfront Stadium",1973,7,7,0,0,7
+1257,cinergy-field,"Riverfront Stadium",1975,7,7,0,0,7
+1258,cinergy-field,"Riverfront Stadium",1976,7,7,0,0,7
+1259,cinergy-field,"Riverfront Stadium",1977,7,7,0,0,7
+1260,civic-stadium-buffalo,"War Memorial Stadium",1970,7,7,0,0,7
+1261,civic-stadium-buffalo,"War Memorial Stadium",1971,7,7,0,0,7
+1262,civic-stadium-buffalo,"War Memorial Stadium",1972,7,7,0,0,7
+1263,cleveland-stadium,"Cleveland Stadium",1950,8,7,0,0,7
+1264,cleveland-stadium,"Cleveland Stadium",1952,7,7,0,0,7
+1265,cleveland-stadium,"Cleveland Stadium",1961,7,7,0,0,7
+1266,cleveland-stadium,"Cleveland Stadium",1962,7,7,0,0,7
+1267,cleveland-stadium,"Cleveland Stadium",1963,7,7,0,0,7
+1268,cleveland-stadium,"Cleveland Stadium",1964,8,7,0,0,7
+1269,cleveland-stadium,"Cleveland Stadium",1965,7,7,0,0,7
+1270,cleveland-stadium,"Cleveland Stadium",1966,7,7,0,0,7
+1271,cleveland-stadium,"Cleveland Stadium",1967,7,7,0,0,7
+1272,cleveland-stadium,"Cleveland Stadium",1969,7,7,0,0,7
+1273,cleveland-stadium,"Cleveland Stadium",1970,7,7,0,0,7
+1274,cleveland-stadium,"Cleveland Stadium",1972,7,7,0,0,7
+1275,cleveland-stadium,"Cleveland Stadium",1973,7,7,0,0,7
+1276,cleveland-stadium,"Cleveland Stadium",1974,7,7,0,0,7
+1277,cleveland-stadium,"Cleveland Stadium",1975,7,7,0,0,7
+1278,cleveland-stadium,"Cleveland Stadium",1976,7,7,0,0,7
+1279,cleveland-stadium,"Cleveland Stadium",1977,7,7,0,0,7
+1280,cleveland-stadium,"Cleveland Stadium",1995,8,7,0,0,7
+1281,comiskey-park,"Comiskey Park",1924,7,7,0,0,7
+1282,cotton-bowl,"Cotton Bowl",1961,7,7,0,0,7
+1283,cotton-bowl,"Cotton Bowl",1962,7,7,0,0,7
+1284,cotton-bowl,"Cotton Bowl",1963,7,7,0,0,7
+1285,cotton-bowl,"Cotton Bowl",1964,7,7,0,0,7
+1286,cotton-bowl,"Cotton Bowl",1968,7,7,0,0,7
+1287,ebbets-field,"Ebbets Field",1926,7,7,0,0,7
+1288,everbank-stadium,"EverBank Field",2013,7,7,0,0,7
+1289,everbank-stadium,"EverBank Field",2014,7,7,0,0,7
+1290,everbank-stadium,"EverBank Field",2015,7,7,0,0,7
+1291,everbank-stadium,"EverBank Field",2016,7,7,0,0,7
+1292,everbank-stadium,"TIAA Bank Stadium",2018,7,7,0,0,7
+1293,everbank-stadium,"TIAA Bank Stadium",2019,7,7,0,0,7
+1294,fenway-park,"Fenway Park",1934,7,7,0,0,7
+1295,fenway-park,"Fenway Park",1935,7,7,0,0,7
+1296,fenway-park,"Fenway Park",1936,7,7,0,0,7
+1297,forbes-field,"Forbes Field",1947,7,7,0,0,7
+1298,foxboro-stadium,"Schaefer Stadium",1971,7,7,0,0,7
+1299,foxboro-stadium,"Schaefer Stadium",1972,7,7,0,0,7
+1300,foxboro-stadium,"Schaefer Stadium",1973,7,7,0,0,7
+1301,foxboro-stadium,"Schaefer Stadium",1974,7,7,0,0,7
+1302,foxboro-stadium,"Schaefer Stadium",1975,7,7,0,0,7
+1303,foxboro-stadium,"Schaefer Stadium",1976,7,7,0,0,7
+1304,foxboro-stadium,"Schaefer Stadium",1977,7,7,0,0,7
+1305,foxboro-stadium,"Sullivan Stadium",1984,8,7,0,0,7
+1306,franklin-field,"Franklin Field",1960,7,7,0,0,7
+1307,franklin-field,"Franklin Field",1961,7,7,0,0,7
+1308,franklin-field,"Franklin Field",1962,7,7,0,0,7
+1309,franklin-field,"Franklin Field",1963,7,7,0,0,7
+1310,franklin-field,"Franklin Field",1964,7,7,0,0,7
+1311,franklin-field,"Franklin Field",1965,7,7,0,0,7
+1312,franklin-field,"Franklin Field",1966,7,7,0,0,7
+1313,franklin-field,"Franklin Field",1967,7,7,0,0,7
+1314,franklin-field,"Franklin Field",1968,7,7,0,0,7
+1315,franklin-field,"Franklin Field",1969,7,7,0,0,7
+1316,franklin-field,"Franklin Field",1970,7,7,0,0,7
+1317,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1972,7,7,0,0,7
+1318,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1973,7,7,0,0,7
+1319,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1974,7,7,0,0,7
+1320,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1975,7,7,0,0,7
+1321,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1976,7,7,0,0,7
+1322,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1977,7,7,0,0,7
+1323,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1987,7,7,0,0,7
+1324,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2006,8,7,7,0,0
+1325,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",2015,7,7,0,0,7
+1326,georgia-dome,"Georgia Dome",2014,7,7,0,0,7
+1327,giants-stadium,"Giants Stadium",1976,7,7,0,0,7
+1328,griffith-stadium,"Griffith Stadium",1940,7,7,0,0,7
+1329,hard-rock-stadium,"Joe Robbie Stadium",1987,7,7,0,0,7
+1330,hard-rock-stadium,"Sun Life Stadium",2015,7,7,0,0,7
+1331,hard-rock-stadium,"Hard Rock Stadium",2017,7,7,0,0,7
+1332,hubert-h.-humphrey-metrodome,"Mall of America Field",2013,7,7,0,0,7
+1333,huntington-bank-field,"Cleveland Browns Stadium",2008,8,7,0,0,7
+1334,huntington-bank-field,"FirstEnergy Stadium",2017,7,7,0,0,7
+1335,kezar-stadium,"Kezar Stadium",1957,7,7,0,0,7
+1336,kezar-stadium,"Kezar Stadium",1961,7,7,0,0,7
+1337,kezar-stadium,"Kezar Stadium",1962,7,7,0,0,7
+1338,kezar-stadium,"Kezar Stadium",1963,7,7,0,0,7
+1339,kezar-stadium,"Kezar Stadium",1964,7,7,0,0,7
+1340,kezar-stadium,"Kezar Stadium",1965,7,7,0,0,7
+1341,kezar-stadium,"Kezar Stadium",1966,7,7,0,0,7
+1342,kezar-stadium,"Kezar Stadium",1967,7,7,0,0,7
+1343,kezar-stadium,"Kezar Stadium",1968,7,7,0,0,7
+1344,kezar-stadium,"Kezar Stadium",1969,7,7,0,0,7
+1345,lakeside-park,"Lakeside Park",1922,7,7,0,0,7
+1346,lakeside-park,"Lakeside Park",1923,7,7,0,0,7
+1347,lincoln-financial-field,"Lincoln Financial Field",2005,8,7,0,0,7
+1348,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1950,7,7,0,0,7
+1349,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1961,7,7,0,0,7
+1350,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1962,7,7,0,0,7
+1351,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1963,7,7,0,0,7
+1352,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1964,7,7,0,0,7
+1353,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1965,7,7,0,0,7
+1354,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1966,7,7,0,0,7
+1355,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1967,7,7,0,0,7
+1356,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1968,7,7,0,0,7
+1357,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1969,7,7,0,0,7
+1358,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1970,7,7,0,0,7
+1359,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1971,7,7,0,0,7
+1360,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1973,7,7,0,0,7
+1361,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1976,7,7,0,0,7
+1362,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",2016,7,7,0,0,7
+1363,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",2019,7,7,0,0,7
+1364,memorial-stadium,"Memorial Stadium",1959,7,7,0,0,7
+1365,memorial-stadium,"Memorial Stadium",1961,7,7,0,0,7
+1366,memorial-stadium,"Memorial Stadium",1962,7,7,0,0,7
+1367,memorial-stadium,"Memorial Stadium",1963,7,7,0,0,7
+1368,memorial-stadium,"Memorial Stadium",1965,7,7,0,0,7
+1369,memorial-stadium,"Memorial Stadium",1966,7,7,0,0,7
+1370,memorial-stadium,"Memorial Stadium",1967,7,7,0,0,7
+1371,memorial-stadium,"Memorial Stadium",1969,7,7,0,0,7
+1372,memorial-stadium,"Memorial Stadium",1971,7,7,0,0,7
+1373,memorial-stadium,"Memorial Stadium",1972,7,7,0,0,7
+1374,memorial-stadium,"Memorial Stadium",1973,7,7,0,0,7
+1375,memorial-stadium,"Memorial Stadium",1974,7,7,0,0,7
+1376,memorial-stadium,"Memorial Stadium",1975,7,7,0,0,7
+1377,mercedes-benz-stadium,"Mercedes-Benz Stadium",2021,7,7,0,0,7
+1378,metropolitan-stadium,"Metropolitan Stadium",1961,7,7,0,0,7
+1379,metropolitan-stadium,"Metropolitan Stadium",1963,7,7,0,0,7
+1380,metropolitan-stadium,"Metropolitan Stadium",1964,7,7,0,0,7
+1381,metropolitan-stadium,"Metropolitan Stadium",1965,7,7,0,0,7
+1382,metropolitan-stadium,"Metropolitan Stadium",1966,7,7,0,0,7
+1383,metropolitan-stadium,"Metropolitan Stadium",1967,7,7,0,0,7
+1384,metropolitan-stadium,"Metropolitan Stadium",1968,7,7,0,0,7
+1385,metropolitan-stadium,"Metropolitan Stadium",1972,7,7,0,0,7
+1386,metropolitan-stadium,"Metropolitan Stadium",1977,7,7,0,0,7
+1387,miami-orange-bowl,"Miami Orange Bowl / Orange Bowl Stadium",1970,8,7,0,0,7
+1388,miami-orange-bowl,"Orange Bowl Stadium",1974,7,7,0,0,7
+1389,miami-orange-bowl,"Orange Bowl Stadium",1977,7,7,0,0,7
+1390,miami-orange-bowl,"Orange Bowl Stadium",1982,7,7,0,0,7
+1391,mile-high-stadium,"Mile High Stadium",1970,7,7,0,0,7
+1392,mile-high-stadium,"Mile High Stadium",1971,7,7,0,0,7
+1393,mile-high-stadium,"Mile High Stadium",1972,7,7,0,0,7
+1394,mile-high-stadium,"Mile High Stadium",1973,7,7,0,0,7
+1395,mile-high-stadium,"Mile High Stadium",1974,7,7,0,0,7
+1396,mile-high-stadium,"Mile High Stadium",1975,7,7,0,0,7
+1397,mile-high-stadium,"Mile High Stadium",1976,7,7,0,0,7
+1398,normal-park,"Normal Park",1921,7,7,0,0,7
+1399,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1971,7,7,0,0,7
+1400,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1972,7,7,0,0,7
+1401,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1973,7,7,0,0,7
+1402,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",1977,7,7,0,0,7
+1403,oakland-alameda-county-coliseum,"O.co Coliseum",2014,7,7,0,0,7
+1404,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",2016,7,7,0,0,7
+1405,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",2017,7,7,0,0,7
+1406,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",2018,7,7,0,0,7
+1407,oakland-alameda-county-coliseum,"Ring Central Coliseum",2019,7,7,0,0,7
+1408,orchard-park-1973,"Rich Stadium",1973,7,7,0,0,7
+1409,orchard-park-1973,"Rich Stadium",1974,7,7,0,0,7
+1410,orchard-park-1973,"Rich Stadium",1975,7,7,0,0,7
+1411,orchard-park-1973,"Rich Stadium",1976,7,7,0,0,7
+1412,orchard-park-1973,"Rich Stadium",1977,7,7,0,0,7
+1413,orchard-park-1973,"Ralph Wilson Stadium",2008,7,7,0,0,7
+1414,orchard-park-1973,"Ralph Wilson Stadium",2009,7,7,0,0,7
+1415,orchard-park-1973,"Ralph Wilson Stadium",2010,7,7,0,0,7
+1416,orchard-park-1973,"Ralph Wilson Stadium",2011,7,7,0,0,7
+1417,orchard-park-1973,"Ralph Wilson Stadium",2012,7,7,0,0,7
+1418,orchard-park-1973,"Ralph Wilson Stadium",2013,7,7,0,0,7
+1419,orchard-park-1973,"Ralph Wilson Stadium",2014,7,7,0,0,7
+1420,original-city-stadium,"City Stadium",1926,7,7,0,0,7
+1421,original-city-stadium,"City Stadium",1927,7,7,0,0,7
+1422,original-city-stadium,"City Stadium",1928,7,7,0,0,7
+1423,paycor-stadium,"Paul Brown Stadium",2016,7,7,0,0,7
+1424,pitt-stadium,"Pitt Stadium",1964,7,7,0,0,7
+1425,pitt-stadium,"Pitt Stadium",1965,7,7,0,0,7
+1426,pitt-stadium,"Pitt Stadium",1966,7,7,0,0,7
+1427,pitt-stadium,"Pitt Stadium",1967,7,7,0,0,7
+1428,pitt-stadium,"Pitt Stadium",1968,7,7,0,0,7
+1429,pitt-stadium,"Pitt Stadium",1969,7,7,0,0,7
+1430,polo-grounds,"Polo Grounds",1931,7,7,0,0,7
+1431,polo-grounds,"Polo Grounds",1933,7,7,0,0,7
+1432,polo-grounds,"Polo Grounds",1934,7,7,0,0,7
+1433,polo-grounds,"Polo Grounds",1937,7,7,0,0,7
+1434,polo-grounds,"Polo Grounds",1940,7,7,0,0,7
+1435,polo-grounds,"Polo Grounds",1941,7,7,0,0,7
+1436,polo-grounds,"Polo Grounds",1943,7,7,0,0,7
+1437,polo-grounds,"Polo Grounds",1944,7,7,0,0,7
+1438,pontiac-silverdome,"Pontiac Stadium",1975,7,7,0,0,7
+1439,pontiac-silverdome,"Pontiac Silverdome",1976,7,7,0,0,7
+1440,pontiac-silverdome,"Pontiac Silverdome",1977,7,7,0,0,7
+1441,pontiac-silverdome,"Pontiac Silverdome",1987,7,7,0,0,7
+1442,qualcomm-stadium,"San Diego Stadium",1970,7,7,0,0,7
+1443,qualcomm-stadium,"San Diego Stadium",1971,7,7,0,0,7
+1444,qualcomm-stadium,"San Diego Stadium",1972,7,7,0,0,7
+1445,qualcomm-stadium,"San Diego Stadium",1973,7,7,0,0,7
+1446,qualcomm-stadium,"San Diego Stadium",1974,7,7,0,0,7
+1447,qualcomm-stadium,"San Diego Stadium",1975,7,7,0,0,7
+1448,qualcomm-stadium,"San Diego Stadium",1976,7,7,0,0,7
+1449,qualcomm-stadium,"San Diego Stadium",1977,7,7,0,0,7
+1450,qualcomm-stadium,"Qualcomm Stadium",2003,7,7,0,0,7
+1451,raymond-james-stadium,"Raymond James Stadium",2009,7,7,0,0,7
+1452,raymond-james-stadium,"Raymond James Stadium",2011,7,7,0,0,7
+1453,raymond-james-stadium,"Raymond James Stadium",2019,7,7,0,0,7
+1454,research-angelstadium,"Anaheim Stadium",1987,7,7,0,0,7
+1455,research-astrodome,"Astrodome",1970,7,7,0,0,7
+1456,research-astrodome,"Astrodome",1971,7,7,0,0,7
+1457,research-astrodome,"Astrodome",1972,7,7,0,0,7
+1458,research-bellevueparkstadium,"Bellevue Field",1923,7,7,0,0,7
+1459,research-cycledrome,"Providence Cycledrome",1931,7,7,0,0,7
+1460,research-harvardstadium,"Harvard Stadium",1970,7,7,0,0,7
+1461,research-minersvillepark,"Minersville Park",1927,7,7,0,0,7
+1462,research-municipalstadiumkansascitymissouri,"Municipal Stadium",1970,7,7,0,0,7
+1463,research-sheastadium,"Shea Stadium",1970,7,7,0,0,7
+1464,research-sheastadium,"Shea Stadium",1971,7,7,0,0,7
+1465,research-sheastadium,"Shea Stadium",1972,7,7,0,0,7
+1466,research-sheastadium,"Shea Stadium",1974,7,7,0,0,7
+1467,research-sheastadium,"Shea Stadium",1976,7,7,0,0,7
+1468,research-spartanmunicipalstadium,"Universal Stadium",1931,7,7,0,0,7
+1469,research-thompsonstadiumstatenisland,"Thompson's Stadium",1929,7,7,0,0,7
+1470,research-thompsonstadiumstatenisland,"Thompson's Stadium",1932,7,7,0,0,7
+1471,research-yalebowl,"Yale Bowl",1974,7,7,0,0,7
+1472,rfk-stadium,"District of Columbia Stadium",1961,7,7,0,0,7
+1473,rfk-stadium,"District of Columbia Stadium",1962,7,7,0,0,7
+1474,rfk-stadium,"District of Columbia Stadium",1963,7,7,0,0,7
+1475,rfk-stadium,"District of Columbia Stadium",1964,7,7,0,0,7
+1476,rfk-stadium,"District of Columbia Stadium",1965,7,7,0,0,7
+1477,rfk-stadium,"District of Columbia Stadium",1966,7,7,0,0,7
+1478,rfk-stadium,"District of Columbia Stadium",1967,7,7,0,0,7
+1479,rfk-stadium,"District of Columbia Stadium",1968,7,7,0,0,7
+1480,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1969,7,7,0,0,7
+1481,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1970,7,7,0,0,7
+1482,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1971,7,7,0,0,7
+1483,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1973,7,7,0,0,7
+1484,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1974,7,7,0,0,7
+1485,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1975,7,7,0,0,7
+1486,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1976,7,7,0,0,7
+1487,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1977,7,7,0,0,7
+1488,rfk-stadium,"Robert F. Kennedy Memorial Stadium",1982,7,7,0,0,7
+1489,seattle-kingdome,"Seattle Kingdome",1976,7,7,0,0,7
+1490,seattle-kingdome,"Seattle Kingdome",1977,7,7,0,0,7
+1491,soldier-field,"Soldier Field",1971,7,7,0,0,7
+1492,soldier-field,"Soldier Field",1972,7,7,0,0,7
+1493,soldier-field,"Soldier Field",1973,7,7,0,0,7
+1494,soldier-field,"Soldier Field",1974,7,7,0,0,7
+1495,soldier-field,"Soldier Field",1975,7,7,0,0,7
+1496,soldier-field,"Soldier Field",1976,7,7,0,0,7
+1497,soldier-field,"Soldier Field",1977,7,7,0,0,7
+1498,stubhub-center,"StubHub Center",2018,7,7,0,0,7
+1499,stubhub-center,"StubHub Center",2019,7,7,0,0,7
+1500,sun-devil-stadium,"Sun Devil Stadium",2005,7,7,0,0,7
+1501,tampa-stadium,"Tampa Stadium",1987,7,7,0,0,7
+1502,texas-stadium,"Texas Stadium",1972,7,7,0,0,7
+1503,texas-stadium,"Texas Stadium",1974,7,7,0,0,7
+1504,texas-stadium,"Texas Stadium",1975,7,7,0,0,7
+1505,texas-stadium,"Texas Stadium",1982,7,7,0,0,7
+1506,texas-stadium,"Texas Stadium",1987,7,7,0,0,7
+1507,three-rivers-stadium,"Three Rivers Stadium",1970,7,7,0,0,7
+1508,three-rivers-stadium,"Three Rivers Stadium",1971,7,7,0,0,7
+1509,three-rivers-stadium,"Three Rivers Stadium",1976,7,7,0,0,7
+1510,three-rivers-stadium,"Three Rivers Stadium",1977,7,7,0,0,7
+1511,three-rivers-stadium,"Three Rivers Stadium",1987,7,7,0,0,7
+1512,tulane-stadium,"Tulane Stadium",1968,7,7,0,0,7
+1513,tulane-stadium,"Tulane Stadium",1969,7,7,0,0,7
+1514,tulane-stadium,"Tulane Stadium",1970,7,7,0,0,7
+1515,tulane-stadium,"Tulane Stadium",1973,7,7,0,0,7
+1516,twa-dome,"Edward Jones Dome",2012,7,7,0,0,7
+1517,veterans-stadium,"Veterans Stadium",1971,7,7,0,0,7
+1518,veterans-stadium,"Veterans Stadium",1972,7,7,0,0,7
+1519,veterans-stadium,"Veterans Stadium",1973,7,7,0,0,7
+1520,veterans-stadium,"Veterans Stadium",1974,7,7,0,0,7
+1521,veterans-stadium,"Veterans Stadium",1975,7,7,0,0,7
+1522,veterans-stadium,"Veterans Stadium",1976,7,7,0,0,7
+1523,veterans-stadium,"Veterans Stadium",1977,7,7,0,0,7
+1524,wrigley-field,"Cubs Park",1924,8,7,0,0,7
+1525,wrigley-field,"Wrigley Field",1928,10,7,0,0,7
+1526,wrigley-field,"Wrigley Field",1962,7,7,0,0,7
+1527,wrigley-field,"Wrigley Field",1963,8,7,0,0,7
+1528,wrigley-field,"Wrigley Field",1964,7,7,0,0,7
+1529,wrigley-field,"Wrigley Field",1965,7,7,0,0,7
+1530,wrigley-field,"Wrigley Field",1966,7,7,0,0,7
+1531,wrigley-field,"Wrigley Field",1967,7,7,0,0,7
+1532,wrigley-field,"Wrigley Field",1968,7,7,0,0,7
+1533,wrigley-field,"Wrigley Field",1969,7,7,0,0,7
+1534,yankee-stadium,"Yankee Stadium",1958,8,7,0,0,7
+1535,yankee-stadium,"Yankee Stadium",1961,7,7,0,0,7
+1536,yankee-stadium,"Yankee Stadium",1963,7,7,0,0,7
+1537,yankee-stadium,"Yankee Stadium",1964,7,7,0,0,7
+1538,yankee-stadium,"Yankee Stadium",1965,7,7,0,0,7
+1539,yankee-stadium,"Yankee Stadium",1966,7,7,0,0,7
+1540,yankee-stadium,"Yankee Stadium",1967,7,7,0,0,7
+1541,yankee-stadium,"Yankee Stadium",1968,7,7,0,0,7
+1542,yankee-stadium,"Yankee Stadium",1969,7,7,0,0,7
+1543,yankee-stadium,"Yankee Stadium",1971,7,7,0,0,7
+1544,yankee-stadium,"Yankee Stadium",1972,7,7,0,0,7
+1545,atlanta-stadium,"Atlanta Stadium",1969,6,6,0,0,6
+1546,braves-field,"Braves Field",1932,6,6,0,0,6
+1547,briggs-stadium,"Briggs Stadium",1946,6,6,0,0,6
+1548,briggs-stadium,"Briggs Stadium",1947,6,6,0,0,6
+1549,briggs-stadium,"Briggs Stadium",1949,6,6,0,0,6
+1550,briggs-stadium,"Briggs Stadium",1950,6,6,0,0,6
+1551,briggs-stadium,"Briggs Stadium",1953,7,6,0,0,6
+1552,briggs-stadium,"Briggs Stadium",1954,6,6,0,0,6
+1553,briggs-stadium,"Briggs Stadium",1956,6,6,0,0,6
+1554,briggs-stadium,"Briggs Stadium",1958,6,6,0,0,6
+1555,briggs-stadium,"Briggs Stadium",1959,6,6,0,0,6
+1556,briggs-stadium,"Briggs Stadium",1960,6,6,0,0,6
+1557,busch-memorial-stadium,"Civic Center Busch Memorial Stadium",1977,7,6,0,0,6
+1558,busch-stadium-1902,"Busch Stadium",1960,6,6,0,0,6
+1559,busch-stadium-1902,"Busch Stadium",1964,6,6,0,0,6
+1560,cleveland-stadium,"Cleveland Stadium",1951,6,6,0,0,6
+1561,cleveland-stadium,"Cleveland Stadium",1953,6,6,0,0,6
+1562,cleveland-stadium,"Cleveland Stadium",1954,7,6,0,0,6
+1563,cleveland-stadium,"Cleveland Stadium",1956,6,6,0,0,6
+1564,cleveland-stadium,"Cleveland Stadium",1957,6,6,0,0,6
+1565,cleveland-stadium,"Cleveland Stadium",1958,6,6,0,0,6
+1566,cleveland-stadium,"Cleveland Stadium",1959,6,6,0,0,6
+1567,cleveland-stadium,"Cleveland Stadium",1960,6,6,0,0,6
+1568,comiskey-park,"Comiskey Park",1923,8,6,0,0,6
+1569,comiskey-park,"Comiskey Park",1948,6,6,0,0,6
+1570,comiskey-park,"Comiskey Park",1949,6,6,0,0,6
+1571,comiskey-park,"Comiskey Park",1951,6,6,0,0,6
+1572,comiskey-park,"Comiskey Park",1952,6,6,0,0,6
+1573,comiskey-park,"Comiskey Park",1953,6,6,0,0,6
+1574,comiskey-park,"Comiskey Park",1954,6,6,0,0,6
+1575,comiskey-park,"Comiskey Park",1955,6,6,0,0,6
+1576,comiskey-park,"Comiskey Park",1957,6,6,0,0,6
+1577,cotton-bowl,"Cotton Bowl",1960,6,6,0,0,6
+1578,douglas-park,"Douglas Park",1924,6,6,0,0,6
+1579,douglas-park,"Douglas Park",1925,6,6,0,0,6
+1580,dunn-field,"Dunn Field",1924,6,6,0,0,6
+1581,fenway-park,"Fenway Park",1933,6,6,0,0,6
+1582,fenway-park,"Fenway Park",1947,6,6,0,0,6
+1583,fenway-park,"Fenway Park",1948,6,6,0,0,6
+1584,forbes-field,"Forbes Field",1948,6,6,0,0,6
+1585,forbes-field,"Forbes Field",1949,6,6,0,0,6
+1586,forbes-field,"Forbes Field",1950,6,6,0,0,6
+1587,forbes-field,"Forbes Field",1951,6,6,0,0,6
+1588,forbes-field,"Forbes Field",1952,6,6,0,0,6
+1589,forbes-field,"Forbes Field",1953,6,6,0,0,6
+1590,forbes-field,"Forbes Field",1954,6,6,0,0,6
+1591,forbes-field,"Forbes Field",1955,6,6,0,0,6
+1592,forbes-field,"Forbes Field",1956,6,6,0,0,6
+1593,forbes-field,"Forbes Field",1957,6,6,0,0,6
+1594,forbes-field,"Forbes Field",1959,6,6,0,0,6
+1595,forbes-field,"Forbes Field",1961,6,6,0,0,6
+1596,franklin-field,"Franklin Field",1958,6,6,0,0,6
+1597,franklin-field,"Franklin Field",1959,6,6,0,0,6
+1598,griffith-stadium,"Griffith Stadium",1939,6,6,0,0,6
+1599,griffith-stadium,"Griffith Stadium",1941,6,6,0,0,6
+1600,griffith-stadium,"Griffith Stadium",1942,7,6,0,0,6
+1601,griffith-stadium,"Griffith Stadium",1943,6,6,0,0,6
+1602,griffith-stadium,"Griffith Stadium",1944,6,6,0,0,6
+1603,griffith-stadium,"Griffith Stadium",1945,6,6,0,0,6
+1604,griffith-stadium,"Griffith Stadium",1946,6,6,0,0,6
+1605,griffith-stadium,"Griffith Stadium",1947,6,6,0,0,6
+1606,griffith-stadium,"Griffith Stadium",1949,6,6,0,0,6
+1607,griffith-stadium,"Griffith Stadium",1950,6,6,0,0,6
+1608,griffith-stadium,"Griffith Stadium",1951,6,6,0,0,6
+1609,griffith-stadium,"Griffith Stadium",1953,6,6,0,0,6
+1610,griffith-stadium,"Griffith Stadium",1954,6,6,0,0,6
+1611,griffith-stadium,"Griffith Stadium",1955,6,6,0,0,6
+1612,griffith-stadium,"Griffith Stadium",1956,6,6,0,0,6
+1613,griffith-stadium,"Griffith Stadium",1959,6,6,0,0,6
+1614,griffith-stadium,"Griffith Stadium",1960,6,6,0,0,6
+1615,hubert-h.-humphrey-metrodome,"Metrodome",1982,6,6,0,0,6
+1616,hubert-h.-humphrey-metrodome,"Mall of America Field",2010,6,6,0,0,6
+1617,kezar-stadium,"Kezar Stadium",1950,6,6,0,0,6
+1618,kezar-stadium,"Kezar Stadium",1951,6,6,0,0,6
+1619,kezar-stadium,"Kezar Stadium",1952,6,6,0,0,6
+1620,kezar-stadium,"Kezar Stadium",1953,6,6,0,0,6
+1621,kezar-stadium,"Kezar Stadium",1954,6,6,0,0,6
+1622,kezar-stadium,"Kezar Stadium",1955,6,6,6,0,0
+1623,kezar-stadium,"Kezar Stadium",1956,6,6,0,0,6
+1624,kezar-stadium,"Kezar Stadium",1958,6,6,0,0,6
+1625,kezar-stadium,"Kezar Stadium",1959,6,6,0,0,6
+1626,kezar-stadium,"Kezar Stadium",1960,6,6,0,0,6
+1627,lambeau-field,"Lambeau Field",1994,6,6,0,0,6
+1628,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1947,6,6,0,0,6
+1629,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1948,6,6,0,0,6
+1630,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1949,7,6,0,0,6
+1631,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1952,6,6,0,0,6
+1632,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1954,6,6,0,0,6
+1633,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1955,7,6,0,0,6
+1634,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1956,6,6,0,0,6
+1635,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1957,6,6,0,0,6
+1636,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1958,6,6,0,0,6
+1637,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1959,6,6,0,0,6
+1638,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1960,6,6,0,0,6
+1639,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1982,6,6,0,0,6
+1640,memorial-stadium,"Memorial Stadium",1950,6,6,0,0,6
+1641,memorial-stadium,"Memorial Stadium",1953,6,6,0,0,6
+1642,memorial-stadium,"Memorial Stadium",1955,6,6,0,0,6
+1643,memorial-stadium,"Memorial Stadium",1956,6,6,0,0,6
+1644,memorial-stadium,"Memorial Stadium",1957,6,6,0,0,6
+1645,memorial-stadium,"Memorial Stadium",1960,6,6,0,0,6
+1646,oakland-alameda-county-coliseum,"Oakland-Alameda County Coliseum",2008,8,6,0,0,6
+1647,original-city-stadium,"City Stadium",1925,6,6,0,0,6
+1648,original-city-stadium,"City Stadium",1930,6,6,0,0,6
+1649,original-city-stadium,"City Stadium",1932,6,6,0,0,6
+1650,polo-grounds,"Polo Grounds",1932,6,6,0,0,6
+1651,polo-grounds,"Polo Grounds",1935,6,6,0,0,6
+1652,polo-grounds,"Polo Grounds",1939,6,6,0,0,6
+1653,polo-grounds,"Polo Grounds",1942,6,6,0,0,6
+1654,polo-grounds,"Polo Grounds",1947,6,6,0,0,6
+1655,polo-grounds,"Polo Grounds",1948,6,6,0,0,6
+1656,polo-grounds,"Polo Grounds",1950,6,6,0,0,6
+1657,polo-grounds,"Polo Grounds",1952,6,6,0,0,6
+1658,polo-grounds,"Polo Grounds",1953,6,6,0,0,6
+1659,polo-grounds,"Polo Grounds",1954,6,6,0,0,6
+1660,polo-grounds,"Polo Grounds",1955,6,6,0,0,6
+1661,research-bakerbowl,"Baker Bowl",1933,6,6,0,0,6
+1662,research-borchertfield,"Athletic Park",1923,6,6,0,0,6
+1663,research-borchertfield,"Athletic Park",1926,6,6,0,0,6
+1664,research-horlickathleticfield,"Horlick Athletic Field",1923,6,6,0,0,6
+1665,research-neilpark,"Neil Park",1923,6,6,0,0,6
+1666,research-offermannstadium,"Bison Stadium",1926,6,6,0,0,6
+1667,research-sheastadium,"Shea Stadium",1977,6,6,0,0,6
+1668,research-swaynefield,"Swayne Field",1922,6,6,0,0,6
+1669,research-thompsonstadiumstatenisland,"Thompson's Stadium",1930,6,6,0,0,6
+1670,research-thompsonstadiumstatenisland,"Thompson's Stadium",1931,6,6,0,0,6
+1671,shibe-park,"Shibe Park",1944,6,6,0,0,6
+1672,shibe-park,"Shibe Park",1945,6,6,0,0,6
+1673,shibe-park,"Shibe Park",1947,6,6,0,0,6
+1674,shibe-park,"Shibe Park",1948,7,6,0,0,6
+1675,shibe-park,"Shibe Park",1949,6,6,0,0,6
+1676,shibe-park,"Shibe Park",1951,6,6,0,0,6
+1677,shibe-park,"Shibe Park",1952,6,6,0,0,6
+1678,shibe-park,"Connie Mack Stadium",1953,6,6,0,0,6
+1679,shibe-park,"Connie Mack Stadium",1956,6,6,0,0,6
+1680,shibe-park,"Connie Mack Stadium",1957,6,6,0,0,6
+1681,texas-stadium,"Texas Stadium",1971,6,6,0,0,6
+1682,triangle-park,"Triangle Park",1920,6,6,0,0,6
+1683,university-of-detroit-stadium,"University of Detroit Stadium",1935,7,6,0,0,6
+1684,university-of-detroit-stadium,"University of Detroit Stadium",1936,6,6,0,0,6
+1685,university-of-detroit-stadium,"University of Detroit Stadium",1937,6,6,0,0,6
+1686,university-of-detroit-stadium,"University of Detroit Stadium",1940,6,6,0,0,6
+1687,wrigley-field,"Cubs Park",1923,9,6,0,0,6
+1688,wrigley-field,"Wrigley Field",1946,6,6,0,0,6
+1689,wrigley-field,"Wrigley Field",1947,6,6,0,0,6
+1690,wrigley-field,"Wrigley Field",1949,6,6,0,0,6
+1691,wrigley-field,"Wrigley Field",1951,6,6,0,0,6
+1692,wrigley-field,"Wrigley Field",1952,6,6,0,0,6
+1693,wrigley-field,"Wrigley Field",1953,6,6,0,0,6
+1694,wrigley-field,"Wrigley Field",1955,6,6,0,0,6
+1695,wrigley-field,"Wrigley Field",1957,6,6,0,0,6
+1696,wrigley-field,"Wrigley Field",1958,6,6,0,0,6
+1697,wrigley-field,"Wrigley Field",1959,6,6,0,0,6
+1698,wrigley-field,"Wrigley Field",1960,6,6,0,0,6
+1699,wrigley-field,"Wrigley Field",1961,7,6,0,0,6
+1700,wrigley-field,"Wrigley Field",1970,6,6,0,0,6
+1701,yankee-stadium,"Yankee Stadium",1950,6,6,0,0,6
+1702,yankee-stadium,"Yankee Stadium",1957,6,6,0,0,6
+1703,yankee-stadium,"Yankee Stadium",1960,6,6,0,0,6
+1704,atlanta-stadium,"Atlanta–Fulton County Stadium",1982,5,5,0,0,5
+1705,briggs-stadium,"Briggs Stadium",1948,6,5,0,0,5
+1706,buffalo-baseball-park,"Buffalo Baseball Park",1922,5,5,0,0,5
+1707,caesars-superdome,"Louisiana Superdome",1982,5,5,0,0,5
+1708,candlestick-park,"Candlestick Park",1982,5,5,0,0,5
+1709,cinergy-field,"Riverfront Stadium",1982,5,5,0,0,5
+1710,cleveland-stadium,"Cleveland Stadium",1939,5,5,0,0,5
+1711,cleveland-stadium,"Cleveland Stadium",1940,5,5,0,0,5
+1712,comiskey-park,"Comiskey Park",1930,5,5,0,0,5
+1713,comiskey-park,"Comiskey Park",1947,6,5,0,0,5
+1714,comiskey-park,"Comiskey Park",1956,6,5,0,0,5
+1715,comiskey-park,"Comiskey Park",1958,5,5,0,0,5
+1716,douglas-park,"Douglas Park",1922,5,5,0,0,5
+1717,douglas-park,"Douglas Park",1923,5,5,0,0,5
+1718,dunn-field,"Dunn Field",1923,5,5,0,0,5
+1719,fenway-park,"Fenway Park",1946,5,5,0,0,5
+1720,forbes-field,"Forbes Field",1946,5,5,0,0,5
+1721,forbes-field,"Forbes Field",1960,5,5,0,0,5
+1722,forbes-field,"Forbes Field",1962,5,5,0,0,5
+1723,giants-stadium,"Giants Stadium",1982,5,5,0,0,5
+1724,griffith-stadium,"Griffith Stadium",1938,5,5,0,0,5
+1725,lakeside-park,"Lakeside Park",1925,5,5,0,0,5
+1726,lakeside-park,"Lakeside Park",1926,5,5,0,0,5
+1727,lambeau-field,"City Stadium",1961,5,5,0,0,5
+1728,lambeau-field,"Lambeau Field",1965,6,5,0,0,5
+1729,lambeau-field,"Lambeau Field",1969,5,5,0,0,5
+1730,lambeau-field,"Lambeau Field",1979,5,5,0,0,5
+1731,lambeau-field,"Lambeau Field",1981,5,5,0,0,5
+1732,lambeau-field,"Lambeau Field",1983,5,5,0,0,5
+1733,lambeau-field,"Lambeau Field",1984,5,5,0,0,5
+1734,lambeau-field,"Lambeau Field",1985,5,5,0,0,5
+1735,lambeau-field,"Lambeau Field",1986,5,5,0,0,5
+1736,lambeau-field,"Lambeau Field",1987,5,5,0,0,5
+1737,lambeau-field,"Lambeau Field",1988,5,5,0,0,5
+1738,lambeau-field,"Lambeau Field",1989,5,5,0,0,5
+1739,lambeau-field,"Lambeau Field",1990,5,5,0,0,5
+1740,lambeau-field,"Lambeau Field",1991,5,5,0,0,5
+1741,lambeau-field,"Lambeau Field",1992,5,5,0,0,5
+1742,lambeau-field,"Lambeau Field",1993,5,5,0,0,5
+1743,levi's-stadium,"Levi's Stadium",2020,5,5,0,0,5
+1744,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1946,5,5,0,0,5
+1745,los-angeles-memorial-coliseum,"Los Angeles Memorial Coliseum",1953,6,5,0,0,5
+1746,mile-high-stadium,"Mile High Stadium",1982,5,5,0,0,5
+1747,orchard-park-1973,"Rich Stadium",1982,5,5,0,0,5
+1748,original-city-stadium,"City Stadium",1929,5,5,0,0,5
+1749,original-city-stadium,"City Stadium",1933,5,5,0,0,5
+1750,original-city-stadium,"City Stadium",1934,5,5,0,0,5
+1751,original-city-stadium,"City Stadium",1935,5,5,0,0,5
+1752,polo-grounds,"Polo Grounds",1925,9,5,0,0,5
+1753,polo-grounds,"Polo Grounds",1945,6,5,0,0,5
+1754,pontiac-silverdome,"Pontiac Silverdome",1982,5,5,0,0,5
+1755,research-angelstadium,"Anaheim Stadium",1982,5,5,0,0,5
+1756,research-astrodome,"Astrodome",1982,5,5,0,0,5
+1757,research-bakerbowl,"Baker Bowl",1934,5,5,0,0,5
+1758,research-bellevueparkstadium,"Bellevue Field",1924,5,5,0,0,5
+1759,research-borchertfield,"Athletic Park",1922,5,5,0,0,5
+1760,research-borchertfield,"Athletic Park",1924,5,5,0,0,5
+1761,research-crosleyfield,"Redland Field",1933,5,5,0,0,5
+1762,research-elksfield,"Elk's Field",1922,5,5,0,0,5
+1763,research-hagemeisterpark,"Hagemeister Park",1922,5,5,0,0,5
+1764,research-knightsofcolumbusfield,"Knights of Columbus Field",1929,5,5,0,0,5
+1765,research-lunabowl,"Luna Bowl",1927,5,5,0,0,5
+1766,research-minersvillepark,"Minersville Park",1928,5,5,0,0,5
+1767,research-spartanmunicipalstadium,"Universal Stadium",1932,5,5,0,0,5
+1768,research-spartanmunicipalstadium,"Universal Stadium",1933,5,5,0,0,5
+1769,research-yalebowl,"Yale Bowl",1973,5,5,0,0,5
+1770,seattle-kingdome,"Seattle Kingdome",1982,5,5,0,0,5
+1771,shibe-park,"Shibe Park",1940,5,5,0,0,5
+1772,shibe-park,"Shibe Park",1941,5,5,0,0,5
+1773,shibe-park,"Shibe Park",1946,5,5,0,0,5
+1774,shibe-park,"Connie Mack Stadium",1954,5,5,0,0,5
+1775,tampa-stadium,"Tampa Stadium",1982,5,5,0,0,5
+1776,three-rivers-stadium,"Three Rivers Stadium",1982,5,5,0,0,5
+1777,triangle-park,"Triangle Park",1921,5,5,0,0,5
+1778,triangle-park,"Triangle Park",1922,5,5,0,0,5
+1779,veterans-stadium,"Veterans Stadium",1982,5,5,0,0,5
+1780,wrigley-field,"Wrigley Field",1948,6,5,0,0,5
+1781,wrigley-field,"Wrigley Field",1956,6,5,0,0,5
+1782,yankee-stadium,"Yankee Stadium",1928,6,5,0,0,5
+1783,akron-league-park,"Akron League Park",1920,4,4,0,0,4
+1784,akron-league-park,"League Park",1921,4,4,0,0,4
+1785,buffalo-baseball-park,"Buffalo Baseball Park",1923,4,4,0,0,4
+1786,busch-memorial-stadium,"Busch Stadium",1982,4,4,0,0,4
+1787,busch-memorial-stadium,"Busch Stadium",1995,4,4,0,0,4
+1788,cleveland-stadium,"Cleveland Stadium",1941,4,4,0,0,4
+1789,cleveland-stadium,"Cleveland Stadium",1982,4,4,0,0,4
+1790,comiskey-park,"Comiskey Park",1946,4,4,0,0,4
+1791,cotton-bowl,"Cotton Bowl",1952,4,4,0,0,4
+1792,dunn-field,"Dunn Field",1925,4,4,0,0,4
+1793,dunn-field,"League Park",1937,4,4,0,0,4
+1794,dunn-field,"League Park",1942,4,4,0,0,4
+1795,dunn-field,"League Park",1945,4,4,0,0,4
+1796,fenway-park,"Fenway Park",1944,4,4,0,0,4
+1797,fenway-park,"Fenway Park",1945,4,4,0,0,4
+1798,forbes-field,"Forbes Field",1963,4,4,0,0,4
+1799,foxboro-stadium,"Schaefer Stadium",1982,4,4,0,0,4
+1800,geha-field-at-arrowhead-stadium,"Arrowhead Stadium",1982,4,4,0,0,4
+1801,lambeau-field,"City Stadium",1958,4,4,0,0,4
+1802,lambeau-field,"City Stadium",1959,4,4,0,0,4
+1803,lambeau-field,"City Stadium",1960,4,4,0,0,4
+1804,lambeau-field,"City Stadium",1962,4,4,0,0,4
+1805,lambeau-field,"City Stadium",1963,4,4,0,0,4
+1806,lambeau-field,"City Stadium",1964,4,4,0,0,4
+1807,lambeau-field,"Lambeau Field",1966,4,4,0,0,4
+1808,lambeau-field,"Lambeau Field",1967,5,4,0,0,4
+1809,lambeau-field,"Lambeau Field",1968,4,4,0,0,4
+1810,lambeau-field,"Lambeau Field",1970,4,4,0,0,4
+1811,lambeau-field,"Lambeau Field",1971,4,4,0,0,4
+1812,lambeau-field,"Lambeau Field",1972,4,4,0,0,4
+1813,lambeau-field,"Lambeau Field",1973,4,4,0,0,4
+1814,lambeau-field,"Lambeau Field",1974,4,4,0,0,4
+1815,lambeau-field,"Lambeau Field",1975,4,4,0,0,4
+1816,lambeau-field,"Lambeau Field",1976,4,4,0,0,4
+1817,lambeau-field,"Lambeau Field",1977,4,4,0,0,4
+1818,lambeau-field,"Lambeau Field",1978,4,4,0,0,4
+1819,lambeau-field,"Lambeau Field",1980,4,4,0,0,4
+1820,memorial-stadium,"Memorial Stadium",1982,4,4,0,0,4
+1821,milwaukee-county-stadium,"Milwaukee County Stadium",1967,4,4,0,0,4
+1822,milwaukee-county-stadium,"Milwaukee County Stadium",1978,4,4,0,0,4
+1823,milwaukee-county-stadium,"Milwaukee County Stadium",1980,4,4,0,0,4
+1824,normal-park,"Normal Park",1926,4,4,0,0,4
+1825,normal-park,"Normal Park",1927,4,4,0,0,4
+1826,original-city-stadium,"City Stadium",1936,4,4,0,0,4
+1827,original-city-stadium,"City Stadium",1937,4,4,0,0,4
+1828,original-city-stadium,"City Stadium",1938,4,4,0,0,4
+1829,original-city-stadium,"City Stadium",1939,4,4,0,0,4
+1830,original-city-stadium,"Original City Stadium",1940,4,4,0,0,4
+1831,original-city-stadium,"City Stadium",1950,4,4,0,0,4
+1832,original-city-stadium,"City Stadium",1951,4,4,0,0,4
+1833,polo-grounds,"Polo Grounds",1928,5,4,0,0,4
+1834,qualcomm-stadium,"San Diego–Jack Murphy Stadium",1982,4,4,0,0,4
+1835,research-bakerbowl,"Baker Bowl",1935,4,4,0,0,4
+1836,research-bossefield,"Bosse Field",1921,4,4,0,0,4
+1837,research-hagemeisterpark,"Hagemeister Park",1921,4,4,0,0,4
+1838,research-horlickathleticfield,"Horlick Athletic Field",1924,4,4,0,0,4
+1839,research-municipalstadiumkansascitymissouri,"Muehlebach Field",1924,4,4,0,0,4
+1840,research-newarkschoolsstadium,"Newark Schools Stadium",1930,4,4,0,0,4
+1841,research-nicolletpark,"Nicollet Park",1923,4,4,0,0,4
+1842,research-nicolletpark,"Nicollet Park",1930,4,4,0,0,4
+1843,research-offermannstadium,"Bison Stadium",1925,4,4,0,0,4
+1844,research-shawstadium,"Shaw Stadium",1938,4,4,0,0,4
+1845,research-sheastadium,"Shea Stadium",1982,4,4,0,0,4
+1846,shibe-park,"Shibe Park",1942,4,4,0,0,4
+1847,soldier-field,"Soldier Field",1959,4,4,0,0,4
+1848,soldier-field,"Soldier Field",1982,4,4,0,0,4
+1849,twa-dome,"Trans World Dome",1995,4,4,0,0,4
+1850,yankee-stadium,"Yankee Stadium",1927,4,4,0,0,4
+1851,alamo-dome,"Alamo Dome",2005,3,3,0,0,3
+1852,braves-field,"Braves Field",1929,3,3,0,0,3
+1853,briggs-stadium,"Navin Field",1921,3,3,0,0,3
+1854,canisius-field,"Canisius Field",1920,3,3,0,0,3
+1855,comiskey-park,"Comiskey Park",1940,3,3,0,0,3
+1856,comiskey-park,"Comiskey Park",1941,3,3,0,0,3
+1857,comiskey-park,"Comiskey Park",1942,3,3,0,0,3
+1858,dunn-field,"Dunn Field",1920,3,3,0,0,3
+1859,dunn-field,"League Park",1944,3,3,0,0,3
+1860,griffith-stadium,"National Park",1921,3,3,0,0,3
+1861,husky-stadium,"Husky Stadium",1994,3,3,0,0,3
+1862,lakeside-park,"Lakeside Park",1920,3,3,0,0,3
+1863,lakeside-park,"Lakeside Park",1921,3,3,0,0,3
+1864,lambeau-field,"City Stadium",1957,3,3,0,0,3
+1865,Marquette_Stadium,"Marquette Stadium",1952,3,3,0,0,3
+1866,milwaukee-county-stadium,"Milwaukee County Stadium",1953,3,3,0,0,3
+1867,milwaukee-county-stadium,"Milwaukee County Stadium",1954,3,3,0,0,3
+1868,milwaukee-county-stadium,"Milwaukee County Stadium",1955,3,3,0,0,3
+1869,milwaukee-county-stadium,"Milwaukee County Stadium",1956,3,3,0,0,3
+1870,milwaukee-county-stadium,"Milwaukee County Stadium",1957,3,3,0,0,3
+1871,milwaukee-county-stadium,"Milwaukee County Stadium",1961,3,3,0,0,3
+1872,milwaukee-county-stadium,"Milwaukee County Stadium",1962,3,3,0,0,3
+1873,milwaukee-county-stadium,"Milwaukee County Stadium",1963,3,3,0,0,3
+1874,milwaukee-county-stadium,"Milwaukee County Stadium",1964,3,3,0,0,3
+1875,milwaukee-county-stadium,"Milwaukee County Stadium",1965,3,3,0,0,3
+1876,milwaukee-county-stadium,"Milwaukee County Stadium",1966,3,3,0,0,3
+1877,milwaukee-county-stadium,"Milwaukee County Stadium",1968,3,3,0,0,3
+1878,milwaukee-county-stadium,"Milwaukee County Stadium",1970,3,3,0,0,3
+1879,milwaukee-county-stadium,"Milwaukee County Stadium",1971,3,3,0,0,3
+1880,milwaukee-county-stadium,"Milwaukee County Stadium",1972,3,3,0,0,3
+1881,milwaukee-county-stadium,"Milwaukee County Stadium",1973,3,3,0,0,3
+1882,milwaukee-county-stadium,"Milwaukee County Stadium",1974,3,3,0,0,3
+1883,milwaukee-county-stadium,"Milwaukee County Stadium",1975,3,3,0,0,3
+1884,milwaukee-county-stadium,"Milwaukee County Stadium",1976,3,3,0,0,3
+1885,milwaukee-county-stadium,"Milwaukee County Stadium",1977,3,3,0,0,3
+1886,milwaukee-county-stadium,"Milwaukee County Stadium",1979,3,3,0,0,3
+1887,milwaukee-county-stadium,"Milwaukee County Stadium",1981,3,3,0,0,3
+1888,milwaukee-county-stadium,"Milwaukee County Stadium",1982,3,3,0,0,3
+1889,milwaukee-county-stadium,"Milwaukee County Stadium",1983,3,3,0,0,3
+1890,milwaukee-county-stadium,"Milwaukee County Stadium",1984,3,3,0,0,3
+1891,milwaukee-county-stadium,"Milwaukee County Stadium",1985,3,3,0,0,3
+1892,milwaukee-county-stadium,"Milwaukee County Stadium",1986,3,3,0,0,3
+1893,milwaukee-county-stadium,"Milwaukee County Stadium",1987,3,3,0,0,3
+1894,milwaukee-county-stadium,"Milwaukee County Stadium",1988,3,3,0,0,3
+1895,milwaukee-county-stadium,"Milwaukee County Stadium",1989,3,3,0,0,3
+1896,milwaukee-county-stadium,"Milwaukee County Stadium",1990,3,3,0,0,3
+1897,milwaukee-county-stadium,"Milwaukee County Stadium",1991,3,3,0,0,3
+1898,milwaukee-county-stadium,"Milwaukee County Stadium",1992,3,3,0,0,3
+1899,milwaukee-county-stadium,"Milwaukee County Stadium",1993,3,3,0,0,3
+1900,milwaukee-county-stadium,"Milwaukee County Stadium",1994,3,3,0,0,3
+1901,original-city-stadium,"City Stadium",1941,3,3,0,0,3
+1902,original-city-stadium,"City Stadium",1942,3,3,0,0,3
+1903,original-city-stadium,"City Stadium",1944,3,3,0,0,3
+1904,original-city-stadium,"City Stadium",1945,3,3,0,0,3
+1905,original-city-stadium,"City Stadium",1946,3,3,0,0,3
+1906,original-city-stadium,"City Stadium",1947,3,3,0,0,3
+1907,original-city-stadium,"City Stadium",1949,3,3,0,0,3
+1908,original-city-stadium,"City Stadium",1952,3,3,0,0,3
+1909,original-city-stadium,"City Stadium",1953,3,3,0,0,3
+1910,original-city-stadium,"City Stadium",1954,3,3,0,0,3
+1911,original-city-stadium,"City Stadium",1956,3,3,0,0,3
+1912,pitt-stadium,"Pitt Stadium",1963,3,3,0,0,3
+1913,research-armorypark,"Armory Park",1923,3,3,0,0,3
+1914,research-athleticparkduluth,"Athletic Park",1923,3,3,0,0,3
+1915,research-edgertonpark,"Edgerton Park",1924,3,3,0,0,3
+1916,research-generalfield,"General Field",1925,3,3,0,0,3
+1917,research-horlickathleticfield,"Horlick Athletic Field / Horlick Legion Field",1926,3,3,0,0,3
+1918,research-nicolletpark,"Nicollet Park",1929,3,3,0,0,3
+1919,research-offermannstadium,"Bison Stadium",1929,4,3,0,0,3
+1920,state-fair-park,"State Fair Park",1939,3,3,0,0,3
+1921,state-fair-park,"State Fair Park",1941,3,3,0,0,3
+1922,state-fair-park,"State Fair Park",1945,3,3,0,0,3
+1923,state-fair-park,"State Fair Park",1947,3,3,0,0,3
+1924,state-fair-park,"State Fair Park",1948,3,3,0,0,3
+1925,state-fair-park,"State Fair Park",1949,3,3,0,0,3
+1926,tiger-stadium-(lsu),"Tiger Stadium (LSU)",2005,4,3,0,0,3
+1927,university-of-detroit-stadium,"University of Detroit Stadium",1928,3,3,0,0,3
+1928,buffalo-baseball-park,"Buffalo Baseball Park",1920,2,2,0,0,2
+1929,busch-stadium-1902,"Sportsman's Park",1934,2,2,0,0,2
+1930,civic-stadium-buffalo,"Civic Stadium",1938,2,2,0,0,2
+1931,civic-stadium-buffalo,"Civic Stadium",1942,2,2,0,0,2
+1932,cleveland-stadium,"Cleveland Stadium",1931,2,2,0,0,2
+1933,comiskey-park,"Comiskey Park",1943,2,2,0,0,2
+1934,comiskey-park,"Comiskey Park",1944,2,2,0,0,2
+1935,comiskey-park,"Comiskey Park",1945,2,2,0,0,2
+1936,cotton-bowl,"Cotton Bowl",1971,2,2,0,0,2
+1937,douglas-park,"Douglas Park",1921,2,2,0,0,2
+1938,lambeau-field,"Lambeau Field",1982,2,2,0,0,2
+1939,metropolitan-stadium,"Metropolitan Stadium",1959,2,2,0,0,2
+1940,milwaukee-county-stadium,"Milwaukee County Stadium",1958,2,2,0,0,2
+1941,milwaukee-county-stadium,"Milwaukee County Stadium",1959,2,2,0,0,2
+1942,milwaukee-county-stadium,"Milwaukee County Stadium",1969,2,2,0,0,2
+1943,normal-park,"Normal Park",1922,2,2,0,0,2
+1944,original-city-stadium,"City Stadium",1943,2,2,0,0,2
+1945,original-city-stadium,"City Stadium",1955,3,2,0,0,2
+1946,pitt-stadium,"Pitt Stadium",1962,2,2,0,0,2
+1947,polo-grounds,"Polo Grounds",1929,8,2,0,0,2
+1948,research-athleticparkduluth,"Athletic Park",1924,2,2,0,0,2
+1949,research-athleticparkduluth,"Athletic Park",1925,2,2,0,0,2
+1950,research-bakerbowl,"Baker Bowl",1931,2,2,0,0,2
+1951,research-baystreetpark,"Bay Street Park",1921,2,2,0,0,2
+1952,research-edgertonpark,"Edgerton Park",1923,2,2,0,0,2
+1953,research-generalfield,"General Field",1926,2,2,0,0,2
+1954,research-municipalstadiumkansascitymissouri,"Muehlebach Field",1926,2,2,0,0,2
+1955,research-newarkvelodrome,"Newark Velodrome",1930,2,2,0,0,2
+1956,research-offermannstadium,"Bison Stadium",1927,2,2,0,0,2
+1957,research-westsideathleticclub,"West Side Athletic Club",1924,2,2,0,0,2
+1958,soldier-field,"Soldier Field",1939,2,2,0,0,2
+1959,state-fair-park,"State Fair Park",1934,2,2,0,0,2
+1960,state-fair-park,"State Fair Park / Wisconsin State Fair Park",1935,2,2,0,0,2
+1961,state-fair-park,"State Fair Park",1936,2,2,0,0,2
+1962,state-fair-park,"State Fair Park",1937,2,2,0,0,2
+1963,state-fair-park,"State Fair Park",1938,2,2,0,0,2
+1964,state-fair-park,"State Fair Park",1940,2,2,0,0,2
+1965,state-fair-park,"State Fair Park",1942,2,2,0,0,2
+1966,state-fair-park,"State Fair Park",1943,2,2,0,0,2
+1967,state-fair-park,"State Fair Park",1944,2,2,0,0,2
+1968,state-fair-park,"State Fair Park",1946,2,2,0,0,2
+1969,state-fair-park,"State Fair Park",1950,2,2,0,0,2
+1970,state-fair-park,"State Fair Park",1951,2,2,0,0,2
+1971,triangle-park,"Triangle Park",1924,2,2,0,0,2
+1972,university-of-detroit-stadium,"University of Detroit Stadium",1939,2,2,0,0,2
+1973,yankee-stadium,"Yankee Stadium",1973,2,2,0,0,2
+1974,chicago-stadium,"Chicago Stadium",1932,1,1,0,0,1
+1975,civic-stadium-buffalo,"Civic Stadium (Buffalo)",1940,1,1,0,0,1
+1976,civic-stadium-buffalo,"Civic Stadium",1943,1,1,0,0,1
+1977,civic-stadium-buffalo,"Civic Stadium",1958,1,1,0,0,1
+1978,cleveland-stadium,"Cleveland Stadium",1945,1,1,0,0,1
+1979,grant-field,"Grant Field",1969,1,1,0,0,1
+1980,lakeside-park,"Lakeside Park",1924,1,1,0,0,1
+1981,mack-park,"Mack Park",1920,1,1,0,0,1
+1982,memorial-stadium-minneapolis,"Memorial Stadium (Minneapolis)",1969,1,1,0,0,1
+1983,municipal-stadium-philadelphia,"Philadelphia Municipal Stadium",1947,1,1,0,0,1
+1984,municipal-stadium-philadelphia,"Philadelphia Municipal Stadium",1950,1,1,0,0,1
+1985,municipal-stadium-philadelphia,"Philadelphia Municipal Stadium",1954,1,1,0,0,1
+1986,normal-park,"Normal Park",1920,1,1,0,0,1
+1987,normal-park,"Normal Park",1923,3,1,0,0,1
+1988,normal-park,"Normal Park",1925,1,1,0,0,1
+1989,normal-park,"Normal Park",1928,2,1,0,0,1
+1990,pitt-stadium,"Pitt Stadium",1960,1,1,0,0,1
+1991,pitt-stadium,"Pitt Stadium",1961,1,1,0,0,1
+1992,polo-grounds,"Polo Grounds",1920,1,1,0,0,1
+1993,research-archboldstadium,"Archbold Stadium",1927,1,1,0,0,1
+1994,research-athleticparkduluth,"Athletic Park",1926,1,1,0,0,1
+1995,research-borchertfield,"Athletic Park",1925,1,1,0,0,1
+1996,research-borchertfield,"Athletic Park",1933,1,1,0,0,1
+1997,research-breesestevensfield,"Breese Stevens Field",1929,1,1,0,0,1
+1998,research-broadmoorstadium,"Broadmoor Stadium",1939,1,1,0,0,1
+1999,research-californiamemorialstadium,"California Memorial Stadium",1973,1,1,0,0,1
+2000,research-clarkinfield,"Clarkin Field",1925,1,1,0,0,1
+2001,research-corcoranfield,"Corcoran Field",1934,1,1,0,0,1
+2002,research-crosleyfield,"Redland Field",1931,1,1,0,0,1
+2003,research-crosleyfield,"Crosley Field",1934,1,1,0,0,1
+2004,research-eclipsepark,"Eclipse Park",1921,1,1,0,0,1
+2005,research-edgertonpark,"Edgerton Park",1922,1,1,0,0,1
+2006,research-eriestadium,"Erie Stadium",1938,1,1,0,0,1
+2007,research-kinsleypark,"Kinsley Park",1929,1,1,0,0,1
+2008,research-laidleyfield,"Laidley Field",1938,1,1,0,0,1
+2009,research-lincolnpark,"Lincoln Park",1922,1,1,0,0,1
+2010,research-loyolastadium,"Loyola Stadium",1931,1,1,0,0,1
+2011,research-millsstadium,"Mills Stadium",1930,1,1,0,0,1
+2012,research-minersvillepark,"Minersville Park",1929,1,1,0,0,1
+2013,research-neilpark,"Neil Park",1921,1,1,0,0,1
+2014,research-neilpark,"Neil Park",1922,1,1,0,0,1
+2015,research-nicolletpark,"Nicollet Park",1921,1,1,0,0,1
+2016,research-nicolletpark,"Nicollet Park",1922,1,1,0,0,1
+2017,research-nicolletpark,"Nicollet Park",1924,1,1,0,0,1
+2018,research-parkwayfield,"Parkway Field",1923,1,1,0,0,1
+2019,research-pointstadium,"Point Stadium",1936,1,1,0,0,1
+2020,research-ryanfield1926,"Dyche Stadium",1970,1,1,0,0,1
+2021,research-spartanmunicipalstadium,"Universal Stadium",1934,1,1,0,0,1
+2022,research-templestadium,"Temple Stadium",1934,1,1,0,0,1
+2023,research-templestadium,"Temple Stadium",1935,1,1,0,0,1
+2024,research-walnutstreetstadium,"Walnut Street Stadium",1921,1,1,0,0,1
+2025,research-woosteravenuestadium,"Wooster Avenue Stadium",1923,1,1,0,0,1
+2026,rice-stadium,"Rice Stadium",1973,1,1,0,0,1
+2027,rose-bowl,"Rose Bowl",1979,1,1,0,0,1
+2028,rose-bowl,"Rose Bowl",1982,1,1,0,0,1
+2029,rose-bowl,"Rose Bowl",1992,1,1,0,0,1
+2030,rubber-bowl,"Rubber Bowl",1941,1,1,0,0,1
+2031,rubber-bowl,"Rubber Bowl",1942,1,1,0,0,1
+2032,rubber-bowl,"Rubber Bowl",1952,1,1,0,0,1
+2033,shibe-park,"Shibe Park",1925,1,1,0,0,1
+2034,shibe-park,"Shibe Park",1926,1,1,0,0,1
+2035,soldier-field,"Soldier Field",1933,1,1,0,0,1
+2036,soldier-field,"Soldier Field",1938,1,1,0,0,1
+2037,staley-field,"Staley Field",1920,1,1,0,0,1
+2038,staley-field,"Staley Field",1921,1,1,0,0,1
+2039,stanford-stadium,"Stanford Stadium",1984,1,1,0,0,1
+2040,stanford-stadium,"Stanford Stadium",1989,1,1,0,0,1
+2041,tcf-bank-stadium,"TCF Bank Stadium",2010,1,1,0,0,1
+2042,triangle-park,"Triangle Park",1923,1,1,0,0,1
+2043,triangle-park,"Triangle Park",1926,1,1,0,0,1
+2044,triangle-park,"Triangle Park",1927,1,1,0,0,1
+2045,tulane-stadium,"Tulane Stadium",1938,1,1,0,0,1
+2046,university-of-detroit-stadium,"University of Detroit Stadium",1938,1,1,0,0,1
+2047,yankee-stadium,"Yankee Stadium",1945,1,1,0,0,1

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "giants-stadium",
+    "year": 1985,
+    "exactSeason": true,
+    "file": "njogis/giants-stadium-1985.jpg",
+    "caption": "Infrared aerial · Mar 1985",
+    "alt": "An overhead view of Giants Stadium shows an empty football field, paired spiral ramps and nearly empty parking lots in East Rutherford.",
+    "byline": "USDA · NJ Office of GIS",
+    "credit": "USGS National High Altitude Photography, March 16, 1985. USDA Farm Production and Conservation Business Center and New Jersey NRCS. NJ Office of Information Technology, Office of GIS. Stadium Season selected the Giants Stadium crop from the state’s infrared aerial mosaic.",
+    "sourcePage": "https://newjersey.maps.arcgis.com/sharing/rest/content/items/10714254a0b9489ca18a0354ad6c0284/info/metadata/metadata.xml?format=default&output=html",
+    "directUrl": "https://img.nj.gov/imagerywms/Infrared1980-1987?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=Infrared1980-1987&STYLES=&SRS=EPSG:3424&BBOX=608255,720405,610175,721685&WIDTH=720&HEIGHT=480&FORMAT=image/jpeg",
+    "previewUrl": "https://img.nj.gov/imagerywms/Infrared1980-1987?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=Infrared1980-1987&STYLES=&SRS=EPSG:3424&BBOX=608255,720405,610175,721685&WIDTH=720&HEIGHT=480&FORMAT=image/jpeg",
+    "rights": "NJGIN Data Policy, page 1, permits public display and redistribution of the NJOGIS imagery, including commercial use, with derivative credit and metadata. The NHAP service requests agency acknowledgment.",
+    "rightsSource": "https://geoapps.nj.gov/njgin/documents/NJGIN_Disclaimer.pdf",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "The public state map service returned two identical HTTP 200 JPEG responses without registration. Inspected the image and checked the full crop against the NJOGIS exposure index.",
+      "original": "720 × 480 pixels, JPEG",
+      "previewSha256": "fbce55a1030269d18fab83ba3828d27c277615338b2d7795881490c8e1a8cce6"
+    },
+    "restrictions": "Preserve the federal and state credits. Name Stadium Season and describe the crop in credits and metadata. Identify any further edits and their creator. For historical illustration only. No surveying, agency seals or implied endorsement.",
+    "periodNote": "The NJOGIS aerial exposure index returns March 16, 1985 for the entire crop. The 1980–87 service name covers multiple flights statewide. The stadium ramps, bowl and surrounding access roads match the separately verified 2002 view.",
+    "confidence": "high",
+    "additionalSource": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Orthophoto_Flydates_1980s_NHAP_for_NJ_3424/FeatureServer/16/query?where=1%3D1&geometry=608255%2C720405%2C610175%2C721685&geometryType=esriGeometryEnvelope&inSR=3424&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=pjson",
+    "evidence": "The full 1,920 by 1,280 ft image envelope in EPSG 3424 intersects one feature on NJOGIS Orthophoto Flydates 1980s layer 16, OBJECTID 8, EXP_DATE 19850316. Center 40.81215° N, 74.07697° W. The date applies to the federal NHAP aerial, distinct from the restricted 1986 state photography.",
+    "indexSource": "https://njogis-newjersey.opendata.arcgis.com/datasets/newjersey::orthophoto-flydates-1980s-nhap-for-nj-3424/about",
+    "creator": "USGS National High Altitude Photography program, imagery supplied by USDA and served by NJOGIS",
+    "subject": "An overhead view of Giants Stadium shows an empty football field, paired spiral ramps and nearly empty parking lots in East Rutherford."
+  }
+]

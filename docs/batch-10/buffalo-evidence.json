@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-29",
+  "scope": "Only the six additional completed 2026 Buffalo fixtures needed to evaluate new-building photographs. No overrides. Detroit already has a record in the prior register. Exclude the undated Jets game. The club schedule names the physical venue for each fixture. Opponent schedule pages may share a feed. The Patriots gamebook independently confirms the event image.",
+  "buildingSource": "https://www.buffalobills.com/news/impressed-by-every-aspect-of-it-bills-officially-open-highmark-stadium-with-ribbon-cutting-ceremony",
+  "games": [
+    {
+      "season": 2026,
+      "round": "REG",
+      "away": "LAC",
+      "home": "BUF",
+      "date": "2026-09-27",
+      "siteId": "research-newhighmarkstadium",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://www.buffalobills.com/schedule/2026/",
+        "https://www.chargers.com/schedule/2026/"
+      ],
+      "id": "2026-REG-LAC-BUF",
+      "awayScore": 16,
+      "homeScore": 24
+    },
+    {
+      "season": 2026,
+      "round": "REG",
+      "away": "NE",
+      "home": "BUF",
+      "date": "2026-10-04",
+      "siteId": "research-newhighmarkstadium",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://www.buffalobills.com/schedule/2026/",
+        "https://static.clubs.nfl.com/image/upload/patriots/t5k1nv8ko3hldby4ob7i.pdf#page=1"
+      ],
+      "id": "2026-REG-NE-BUF",
+      "awayScore": 29,
+      "homeScore": 26
+    },
+    {
+      "season": 2026,
+      "round": "REG",
+      "away": "BAL",
+      "home": "BUF",
+      "date": "2026-11-01",
+      "siteId": "research-newhighmarkstadium",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://www.buffalobills.com/schedule/2026/",
+        "https://www.baltimoreravens.com/schedule/2026/"
+      ],
+      "id": "2026-REG-BAL-BUF",
+      "awayScore": 10,
+      "homeScore": 36
+    },
+    {
+      "season": 2026,
+      "round": "REG",
+      "away": "MIA",
+      "home": "BUF",
+      "date": "2026-11-22",
+      "siteId": "research-newhighmarkstadium",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://www.buffalobills.com/schedule/2026/",
+        "https://www.miamidolphins.com/schedule/2026/"
+      ],
+      "id": "2026-REG-MIA-BUF",
+      "awayScore": 9,
+      "homeScore": 26
+    },
+    {
+      "season": 2026,
+      "round": "REG",
+      "away": "KC",
+      "home": "BUF",
+      "date": "2026-11-26",
+      "siteId": "research-newhighmarkstadium",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://www.buffalobills.com/schedule/2026/",
+        "https://www.chiefs.com/schedule/2026/"
+      ],
+      "id": "2026-REG-KC-BUF",
+      "awayScore": 10,
+      "homeScore": 13
+    },
+    {
+      "season": 2026,
+      "round": "REG",
+      "away": "CHI",
+      "home": "BUF",
+      "date": "2026-12-19",
+      "siteId": "research-newhighmarkstadium",
+      "historicalName": "Highmark Stadium",
+      "confidence": "high",
+      "sources": [
+        "https://www.buffalobills.com/schedule/2026/",
+        "https://www.chicagobears.com/schedule/2026/"
+      ],
+      "id": "2026-REG-CHI-BUF",
+      "awayScore": 28,
+      "homeScore": 34
+    }
+  ]
+}

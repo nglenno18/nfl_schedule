@@ -1,0 +1,211 @@
+{
+  "checked": "2026-12-29",
+  "scope": "Batch 10. Review all five Batch 9 holds and three additional early designs. Start seasons are inclusive and end seasons exclusive.",
+  "method": "Compare original image responses or a specified preview with dated programs and team publications. Program graphics document a season without asserting a change in the official logo.",
+  "availability": {
+    "viewed": "Original PNG retrieved and visually compared with both period program covers."
+  },
+  "rights": {
+    "PD-US-expired": "Commons identifies a US public-domain work published before 1931. The dated 1922 program corroborates publication of the illustration."
+  },
+  "restrictions": "Trademark rights remain separate. Use for historical identification only. The auction photographs and media guides are comparison sources only. No rights to redistribute those scans are asserted.",
+  "marks": [
+    {
+      "creator": "Dayton Triangles per Commons, illustrator unidentified",
+      "checked": "2026-12-29",
+      "confidence": "high",
+      "availability": "viewed",
+      "id": "dayton",
+      "subject": "Dayton Triangles",
+      "start": 1922,
+      "end": 1923,
+      "kind": "Program graphic",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Dayton_Triangles_(AFPA)_logo.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Dayton_Triangles_%28AFPA%29_logo.png",
+      "credit": "Dayton Triangles, 1922 home program illustration. Artist unknown. Digital image via RetroSeasons and Wikimedia Commons.",
+      "rightsId": "PD-US-expired",
+      "dating": [
+        "https://huntauctions.com/live/imageviewer.cfm?BP=&auction_num=97&lot_num=276&lot_qual=",
+        "https://huntauctions.com/live/img97/276.jpg",
+        "https://huntauctions.com/live/imageviewer.cfm?BP=&auction_num=97&lot_num=277&lot_qual=",
+        "https://huntauctions.com/live/img97/277.jpg",
+        "https://www.profootballarchives.com/1922nflday.html",
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130008/1922.pdf"
+      ],
+      "evidenceGameIds": [
+        "1922-10-22-hammond-dayton",
+        "1922-10-29-buffalo-dayton"
+      ],
+      "note": "The 468 × 578 PNG matches the club illustration on two home programs. Both covers show the same runner facing left across a thick triangle, the triangular chest emblem, extended arm, hatching by the feet and boxed team name with slanted DAYTON above narrow TRIANGLES. This detail contains no opponent or score. Hunt Auctions lot 276 identifies October 22 against Hammond. Lot 277 identifies the 1922 Buffalo program but prints 1966 in the description. The October 29 Buffalo win by 7–0 matches both 1922 schedules. The first cover alone establishes publication in 1922. Use only for Dayton in 1922, without implying primary logo status or an adoption date.",
+      "originalSha256": "7260b8844353d7b9ab1434ecadfd50aa6fcd03acacc30db00f28222e8b8cdbc0"
+    }
+  ],
+  "holds": [
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1952%E2%80%931960).png",
+      "reason": "The 156 × 104 PNG shows an orange lion with a dark red jersey and blue helmet on the runner. SportsLogos.Net associates those colors with 1948–55 and gives the 1956 design a blue jersey and silver helmet. The 1949, 1952 and 1955 club covers show a lion head, a player photograph and a crowned cartoon lion respectively. A December 1954 Chicago game program depicts a crowned lion without a rider. None identifies the source of the crop, which Commons traces to an archived uniform composite.",
+      "dating": [
+        "https://www.sportslogos.net/logos/view/471/Detroit-Lions-Logo/1948/Primary-Logo",
+        "https://www.sportslogos.net/logos/view/17038301956/Detroit-Lions-Logo/1956/Primary-Logo",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1952-detroit-lions-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1955-detroit-lions-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1949-detroit-lions-media-guide.pdf",
+        "https://commons.wikimedia.org/wiki/File:Bears-Lions-program-541212.jpg"
+      ],
+      "subject": "Detroit Lions",
+      "claimedPeriod": "1952–60",
+      "credit": "Artist unidentified",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/02/Logo_of_the_Detroit_Lions_%281952%E2%80%931960%29.png",
+      "rights": "Commons claims US nonrenewal. The original publication and renewal status of this crop remain unverified.",
+      "availability": "Original inspected",
+      "creator": "Artist unidentified",
+      "checked": "2026-12-29",
+      "confidence": "Low for dated display",
+      "status": "hold",
+      "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Lions_(1961%E2%80%931969).png",
+      "reason": "The 1963 club guide has a lion head and horizontal name bars. The 1964–66 covers show the leaping white lion on blue and silver vertical bars, consistent with the 1964 date in SportsLogos.Net. The 1964 guide uses a black outline. The 149 × 104 Commons PNG uses blue. Neither the 1961 label nor the rights claim is established for this rendering.",
+      "dating": [
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1963-detroit-lions-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1964-detroit-lions-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1965-detroit-lions-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1966-detroit-lions-media-guide.pdf",
+        "https://www.sportslogos.net/logos/view/472/Detroit-Lions-Logo/1964/Primary-Logo",
+        "https://www.sportslogos.net/logos/view/17058521961/Detroit-Lions-Logo/1961/Primary-Logo"
+      ],
+      "subject": "Detroit Lions",
+      "claimedPeriod": "1961–69",
+      "credit": "Artist unidentified",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Logo_of_the_Detroit_Lions_%281961%E2%80%931969%29.png",
+      "rights": "Commons claims nonrenewal under the 1931–63 US publication rule. The verified 1964 cover falls outside that period and the PNG lacks an original publication source.",
+      "availability": "Original inspected",
+      "creator": "Artist unidentified",
+      "checked": "2026-12-29",
+      "confidence": "Low for dated display",
+      "status": "hold",
+      "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_(NFL)_script_logo.gif",
+      "reason": "The 375 × 108 GIF stacks two heavy red lines. The 1961 guide has thin red CARDINALS below dark St. Louis Football. The 1968 guide sets the name vertically, the 1970 guide across the bottom and the 1974 and 1976 guides in one italic line. Neither the 1977 and 1981 covers with Football in the name nor the 1987 locker scene supplies a matching example. The GIF remains undated.",
+      "dating": [
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1961-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1968-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1970-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1974-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1976-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1977-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1981-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1987-arizona-cardinals-media-guide.pdf",
+        "https://www.sportslogos.net/logos/view/18738071960/St-Louis-Cardinals-Logo/1960/Wordmark-Logo"
+      ],
+      "subject": "St. Louis Cardinals",
+      "claimedPeriod": "undated NFL script",
+      "credit": "Sports E-Cyclopedia via Commons, artist unidentified",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/St._Louis_Cardinals_%28NFL%29_script_logo.gif",
+      "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+      "availability": "Original inspected",
+      "creator": "Artist unidentified",
+      "checked": "2026-12-29",
+      "confidence": "Low for dated display",
+      "status": "hold",
+      "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+    },
+    {
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:San_Francisco_49ers_Saloon_Wordmark.svg",
+      "reason": "The red and white lettering has a black shadow outlined in gold. The 1984 cover uses the saloon lettering in red, while the 2002 cover uses a different typeface. The 1972, 1994 and 1998 covers also fail to show this multicolor version. The club documents the 2022 saloon uniform update, and Commons identifies the 2022 guide as its source. No earlier display window is established. The 2022 season already has a verified primary mark.",
+      "dating": [
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1972-san-francisco-49ers-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1984-san-francisco-49ers-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1994-san-francisco-49ers-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1998-san-francisco-49ers-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-2002-san-francisco-49ers-media-guide.pdf",
+        "https://www.49ers.com/news/49ers-unveil-classic-updates-to-standard-home-and-away-uniforms",
+        "https://www.sportslogos.net/logos/view/1008/San-Francisco-49ers-Logo/1972/Wordmark-Logo",
+        "https://www.sportslogos.net/logos/view/17957421972/San-Francisco-49ers-Logo/1972/Wordmark-Logo"
+      ],
+      "subject": "San Francisco 49ers",
+      "claimedPeriod": "1972 design label, 2022 source",
+      "credit": "San Francisco 49ers",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/San_Francisco_49ers_Saloon_Wordmark.svg",
+      "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+      "availability": "Original SVG retrieved and 330 px PNG preview inspected",
+      "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/San_Francisco_49ers_Saloon_Wordmark.svg/330px-San_Francisco_49ers_Saloon_Wordmark.svg.png",
+      "creator": "San Francisco 49ers",
+      "checked": "2026-12-29",
+      "confidence": "Low for dated display",
+      "status": "hold",
+      "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+    },
+    {
+      "creator": "Artist unidentified",
+      "checked": "2026-12-29",
+      "confidence": "Low for dated display",
+      "availability": "Original inspected",
+      "subject": "Chicago Cardinals",
+      "claimedPeriod": "circa 1958",
+      "credit": "Chicago Cardinals per Commons, digital adaptation",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Chicago_Cardinals_wordmark.png",
+      "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+      "dating": [
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1940-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1946-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1953-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1954-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1955-arizona-cardinals-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FARICMG-1956-arizona-cardinals-media-guide.pdf",
+        "https://www.sportslogos.net/logos/view/0jbgmeh5zoj3l07idwli/Chicago-Cardinals-Logo/1958/Alternate-Logo"
+      ],
+      "reason": "The Commons adaptation arches red block CHICAGO above a straight CARDINALS. The 1940 club cover uses diagonal lettering. The 1947 guide, filed as 1946 by the archive, and the 1953–56 covers use script. The source cited by Commons, the 1958 alternate logo on SportsLogos.Net, places a running bird between the words and 1958 below. That composite does not establish a standalone wordmark.",
+      "status": "hold",
+      "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+    },
+    {
+      "creator": "Artist unidentified",
+      "checked": "2026-12-29",
+      "confidence": "Low for dated display",
+      "availability": "Original inspected",
+      "subject": "Baltimore Colts",
+      "claimedPeriod": "1953–60",
+      "credit": "Baltimore Colts per Commons, digital adaptation",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baltimore_Colts_wordmark.png",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Baltimore_Colts_wordmark.png",
+      "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+      "dating": [
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1953-indianapolis-colts-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1954-indianapolis-colts-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1956-indianapolis-colts-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1958-indianapolis-colts-media-guide.pdf",
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FINDCMG-1960-indianapolis-colts-media-guide.pdf"
+      ],
+      "reason": "The 1953, 1954 and 1956 covers curve the first letters of Baltimore up from the left above the bucking horse. The 1958 cover has separate lettering on a nearly straight line and the 1960 cover includes a horse on a pennant. The standalone Commons rendering instead arches Baltimore symmetrically in gray with blue outlines. Keep the separate 1950 Baltimore club outside this comparison.",
+      "status": "hold",
+      "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+    },
+    {
+      "creator": "Artist unidentified",
+      "checked": "2026-12-29",
+      "confidence": "Low for dated display",
+      "availability": "Original inspected",
+      "subject": "Frankford Yellow Jackets",
+      "claimedPeriod": "Undated. Filename suggests 1927.",
+      "credit": "Frankford Yellow Jackets per Commons, artist unidentified",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:FrankfordYellowjackets27a.gif",
+      "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/FrankfordYellowjackets27a.gif",
+      "rights": "Commons lists PD-textlogo for simple lettering. Trademark rights remain separate.",
+      "dating": [
+        "https://huntauctions.com/live/imageviewer.cfm?BP=&auction_num=97&lot_num=278&lot_qual=",
+        "https://huntauctions.com/live/img97/278.jpg",
+        "https://huntauctions.com/live/imageviewer.cfm?BP=&auction_num=70&lot_num=131&lot_qual=",
+        "https://huntauctions.com/live/img70/131.jpg",
+        "https://hapmoran.org/Other/PereMarquetteatFrankford281006.pdf"
+      ],
+      "reason": "The GIF surrounds a gold F and white Y and J with script Frankford above and curved Yellow Jackets below. The 1924 and 1927 program covers use player illustrations. The 1928 program depicts a related jersey monogram, but the full composition and colors remain undated.",
+      "status": "hold",
+      "restrictions": "Exclude from the dated catalog until artwork, historical use and rights agree. No endorsement or trademark permission."
+    }
+  ]
+}
