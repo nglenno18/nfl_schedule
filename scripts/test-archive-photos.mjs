@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {periodPhoto} from "../js/venue-evidence.js";
+import {periodPhoto,periodViews} from "../js/venue-evidence.js";
 import {normalize} from "../js/results.js";
 
 assert.match(periodPhoto("wrigley-field",1940)?.caption??"",/1930–45/);
@@ -25,9 +25,9 @@ const games=normalize([...Array.from({length:79},(_,i)=>read("data/history/resul
   ...read("data/matchup-history").games],read("data/history/sites"));
 const files=new Set();
 for(const r of read("data/history/period-photos")){
-  const game=games.find(g=>g.site?.id===r.id&&g.season>=r.year&&g.season<=(r.endYear??r.year)&&(!r.gameId||g.id===r.gameId));
-  assert(game,"No applicable archive game for "+r.file);
-  assert.equal(periodPhoto(r.id,game.season,null,null,game.id)?.file,r.file);
+  const eligible=games.filter(g=>g.site?.id===r.id&&g.season>=r.year&&g.season<=(r.endYear??r.year)&&(!r.gameId||g.id===r.gameId));
+  assert(eligible.some(game=>periodViews(r.id,game.season,null,null,game.id).some(p=>p.file===r.file)),
+    "No applicable archive game for "+r.file);
   assert(!files.has(r.file));files.add(r.file);
 }
 console.log(files.size,"new images matched to games. Date, same-site renames and event isolation passed.");

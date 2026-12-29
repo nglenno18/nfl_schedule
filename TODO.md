@@ -467,3 +467,25 @@ PR #134 merged as 29a7299 and Pages run 144 succeeded. Local feedback on feature
 3. Fit Green Bay and Milwaukee. Check one marker in each area. Tap the selected marker to cycle nearby venues. Zoom to separate sites where coordinates permit. Review caught keyboard zoom drifting off the selected site and zoom after a pinch resetting scale. Both cases have regression checks.
 
 - [ ] Separate tour follow-up. The full tour test reports the Playoffs shortcut outside the preview on the starting lineup step at 375 px. Reproduced on unmodified 29a7299. The opening stadium examples pass at 320, 375 and 1280 px.
+
+#### Batch 7 • Historical images and team marks • December 29, 2026
+[Research plan and checkpoint](docs/superpowers/plans/2026-12-29-archive-7.md). The preceding batch shipped in #132. Preserve the separate map refinements, tour and supporting venue research.
+
+- [x] Add independently checked stadium images and game-specific artifacts to the period register. Keep dates and reuse conditions visible.
+- [x] Verify and integrate historical primary team and helmet marks with source, rights and date evidence.
+- [x] Prioritize APFA and NFL images from 1920–29, including defunct teams. Record holds and the exact reason a candidate cannot be used.
+- [x] Recount game and franchise coverage, test cards and logo fallbacks on phone and desktop layouts, and review against latest main.
+
+[Batch 7 results](docs/archive-research-7.md) · [Coverage by season, decade and franchise](docs/verified-coverage.json). 1,188 cards can show an image, including 149 in the 1920s. The dated mark catalog now covers 798 team-seasons through 2026.
+
+- [ ] Venue workstream — review the Normal Park newspaper caption for `1925-10-04-milwaukee-ARI` and associated [held photo](docs/period-photo-holds-7.json). Preserve the 1929 Thanksgiving discrepancy.
+- [ ] Continue the 613 unillustrated 1920s games and the 1960s. Seek period evidence for defunct-club emblems, 1940s–60s primary marks and the [nine unresolved designs](docs/historical-marks-7.json). Revisit Kezar rights and the Candlestick aerial date.
+
+#### Batch 8 • Dated stadium views • December 29, 2026
+
+[Research checkpoint](docs/archive-research-8.md) · [Display register](data/history/period-photos.json) · [23 held candidates](docs/period-photo-holds-8.json) · [Venue queue](docs/verified-coverage.json)
+
+- [x] Verify 71 additional images for 40 venues, including the first 33 from the local checkpoint. Keep event photos separate from general views and record licensing, dates and exclusions. The app now has general views for 85 of 167 venues and an image for 1,614 of 16,492 games.
+- [x] Check season and building boundaries, including the c. 1965 Cotton Bowl guide on seven 1965 Dallas games among 86 Cotton Bowl games. Added an automated date and event test plus phone and desktop checks for 1964, 1965 and 1966.
+- [x] Reconcile #135 with #133 and #136 in the isolated review checkout. Preserve the compact stadium facts and map controls. Nine Chromium suites, archive and data checks, generated files and asset stamps passed locally. See [#135](https://github.com/nglenno18/nfl_schedule/pull/135) for integration status.
+- [ ] Research the 82 grounds still lacking general views. Start with Foxboro, Pontiac, Tampa, Kezar, Franklin Field and Fenway. Keep the floodlit Fenway postcard and the undated photo on the 1987 Houston card out of display. Seek period imagery of Lakeside and Minersville. Check 2017 Twickenham and 2019 Estadio Azteca.

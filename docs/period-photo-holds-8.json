@@ -1,0 +1,439 @@
+[
+  {
+    "id": "Marquette_Stadium",
+    "year": 1925,
+    "caption": "Marquette Stadium west bleachers · 1925",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Marquette_Stadium_1925.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Marquette_Stadium_1925.jpg/330px-Marquette_Stadium_1925.jpg",
+    "credit": "Marquette University Special Collections and University Archives via Commons.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The 1925 bleachers predate the 1952 Packers season by 27 years.",
+    "nextStep": "Investigate the 1952 university yearbook and football photo collection for dated views.",
+    "additionalSource": "https://www.packers.com/news/part-ii-from-state-fair-park-to-county-stadium"
+  },
+  {
+    "id": "allegiant-stadium",
+    "date": "24 June 2020",
+    "status": "hold",
+    "caption": "Allegiant Stadium during construction",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Allegiantstadiumjune2020.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Allegiantstadiumjune2020.jpg",
+    "credit": "JediRich, Creative Producer",
+    "rights": "CC BY 3.0",
+    "restrictions": "Keep out of display pending review.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked."
+    },
+    "reason": "The foreground shows an active construction site.",
+    "nextStep": "Find a post-opening view from the 2020 season."
+  },
+  {
+    "id": "chicago-stadium",
+    "year": 1929,
+    "caption": "Chicago Stadium sectional plan · October 1929",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Section_of_Chicago_Stadium.png",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Section_of_Chicago_Stadium.png/330px-Section_of_Chicago_Stadium.png",
+    "credit": "Hall, Lawrence & Ratcliffe via Commons.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The engineering drawing predates the 1932 playoff.",
+    "nextStep": "Look for a licensed 1932 interior showing the football conversion."
+  },
+  {
+    "id": "fenway-park",
+    "date": "Catalog range c. 1930–45 disputed",
+    "status": "hold",
+    "caption": "Fenway Park under the lights",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Fenway_Park_--_Home_of_the_Boston_Red_Sox,_Boston,_Mass_(78552).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Fenway_Park_--_Home_of_the_Boston_Red_Sox%2C_Boston%2C_Mass_%2878552%29.jpg",
+    "credit": "Tichnor Bros., Boston Public Library 06_10_000020",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Keep out of display pending review.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked."
+    },
+    "reason": "The proposed date range conflicts with the description of lights installed in 1947 and the artwork depicting floodlights.",
+    "nextStep": "Confirm the issue date before assigning an NFL season."
+  },
+  {
+    "id": "fenway-park",
+    "date": "20 May 1936",
+    "status": "hold",
+    "caption": "Boston aerial",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_Photograph_of_Boston,_Massachusetts_-_NARA_-_7455642.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Aerial_Photograph_of_Boston%2C_Massachusetts_-_NARA_-_7455642.jpg",
+    "credit": "US National Archives 7455642, photographer unknown.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Keep out of display pending review.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked."
+    },
+    "reason": "The park is cut off at the bottom edge. The city dominates the image.",
+    "nextStep": "Seek a more tightly framed archival view."
+  },
+  {
+    "id": "foxboro-stadium",
+    "status": "hold",
+    "date": "Capture date unknown, uploaded in October 2006.",
+    "byline": "NASA World Wind",
+    "rights": "US public domain per Commons, NASA World Wind public-domain imagery layer.",
+    "restrictions": "Do not assign a season from the upload date.",
+    "reason": "The image shows the facility but the source dates the upload only.",
+    "nextStep": "Identify and date the original orthophoto tile in the source archive before season assignment.",
+    "caption": "Foxboro Stadium from above",
+    "alt": "Overhead view of Foxboro Stadium and its parking lots.",
+    "credit": "NASA World Wind 1.3.5, Foxborostade, via Wikimedia Commons.",
+    "file": "9/99/Foxborostade.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Foxborostade.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Foxborostade.png",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Foxborostade.png/960px-Foxborostade.png",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually checked.",
+      "original": "992 × 653 pixels, file size: 1.28 MB, MIME type: image/png"
+    }
+  },
+  {
+    "id": "kezar-stadium",
+    "byline": "Unknown photographer",
+    "rights": "Watermarked download offered for websites. No verified PD or Creative Commons grant.",
+    "restrictions": "Withhold from display. Preserve watermark and OpenSFHistory citation.",
+    "reason": "OpenSFHistory places copyright clearance on the user. These action photos are game-specific.",
+    "nextStep": "Confirm the reproduction rights with Western Neighborhoods Project and use only for the documented matchup if cleared.",
+    "year": 1952,
+    "date": "1952-12-14",
+    "gameId": "1952-12-14-GB-SF",
+    "caption": "Green Bay at San Francisco · 1952",
+    "alt": "Joe Perry carries the ball in front of Kezar Stadium’s stands.",
+    "credit": "OpenSFHistory / wnp14.2833, private collector, December 14, 1952.",
+    "status": "hold",
+    "sourcePage": "https://www.opensfhistory.org/Display/wnp14.2833.jpg",
+    "directUrl": "https://www.opensfhistory.org/Download/wnp14.2833.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive record and direct image preview returned and visually checked."
+    }
+  },
+  {
+    "id": "kezar-stadium",
+    "byline": "Unknown photographer",
+    "rights": "Watermarked download offered for websites. No verified PD or Creative Commons grant.",
+    "restrictions": "Withhold from display. Preserve watermark and OpenSFHistory citation.",
+    "reason": "OpenSFHistory places copyright clearance on the user. These action photos are game-specific.",
+    "nextStep": "Confirm the reproduction rights with Western Neighborhoods Project and use only for the documented matchup if cleared.",
+    "year": 1960,
+    "date": "1960-12-10",
+    "gameId": "1960-12-10-GB-SF",
+    "caption": "Green Bay at San Francisco · 1960",
+    "alt": "Players on the muddy 49ers sideline with the Kezar Stadium crowd behind them.",
+    "credit": "OpenSFHistory / wnp14.2558, private collector, December 10, 1960.",
+    "status": "hold",
+    "sourcePage": "https://www.opensfhistory.org/Display/wnp14.2558.jpg",
+    "directUrl": "https://www.opensfhistory.org/Download/wnp14.2558.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive record and direct image preview returned and visually checked."
+    }
+  },
+  {
+    "id": "pontiac-silverdome",
+    "status": "hold",
+    "date": "Capture date unknown, uploaded in October 2006.",
+    "byline": "NASA World Wind",
+    "rights": "US public domain per Commons, NASA World Wind public-domain imagery layer.",
+    "restrictions": "Do not assign a season from the upload date.",
+    "reason": "The image shows the facility but the source dates the upload only.",
+    "nextStep": "Identify and date the original orthophoto tile in the source archive before season assignment.",
+    "caption": "Silverdome from above",
+    "alt": "White roof of the Silverdome and surrounding paved lots in Pontiac.",
+    "credit": "NASA World Wind 1.3.5, Pontiacdome, via Wikimedia Commons.",
+    "file": "3/37/Pontiacdome.png",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Pontiacdome.png",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Pontiacdome.png/960px-Pontiacdome.png",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Pontiacdome.png/960px-Pontiacdome.png",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked.",
+      "original": "992 × 653 pixels, file size: 935 KB, MIME type: image/png"
+    }
+  },
+  {
+    "id": "pontiac-silverdome",
+    "date": "Circa 1980. Verso records use in July 1980 Motor News.",
+    "caption": "Silverdome from M-59",
+    "alt": "Cars on M-59 below the Silverdome roof in Pontiac.",
+    "byline": "Detroit Historical Society",
+    "credit": "Detroit Historical Society, Sports collection, 2012.022.646. Photographer unidentified.",
+    "rights": "No image reuse grant identified.",
+    "restrictions": "Preserve museum attribution. Do not redistribute pending clearance.",
+    "reason": "The catalog date is approximate. Publication evidence does not identify the exposure year.",
+    "nextStep": "Request dated negative and rights information for 2012.022.646 from the Detroit Historical Society.",
+    "status": "hold",
+    "sourcePage": "https://www.detroithistorical.org/learn/online-research/collection/photo/print-photographic-7854",
+    "directUrl": "https://wwwfiles.detroithistorical.org/sites/default/files/styles/gallery_full_1x/public/artifact-media/156/2012022646.jpg.webp?itok=qhl-_xAc",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive record and direct image preview returned and visually checked."
+    }
+  },
+  {
+    "id": "research-archboldstadium",
+    "caption": "Archbold Stadium postcard · 1907–80",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Syracuse-university_Archbold.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Syracuse-university_Archbold.jpg/330px-Syracuse-university_Archbold.jpg",
+    "credit": "Unknown creator. Onondaga County Public Library via Commons.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The broad catalog dates do not establish a 1927 view.",
+    "nextStep": "Date the buildings pictured against campus construction and the publisher’s catalog."
+  },
+  {
+    "id": "research-bakerbowl",
+    "year": 1929,
+    "caption": "Shibe Park and Baker Bowl aerial · September 1929",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Shibe_Park_and_Baker_Bowl_aerial,_September_1929.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Shibe_Park_and_Baker_Bowl_aerial%2C_September_1929.jpg/250px-Shibe_Park_and_Baker_Bowl_aerial%2C_September_1929.jpg",
+    "credit": "George D. McDowell via Commons.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "Baker Bowl is in the upper right. The foreground stadium is Shibe Park. Both are pictured before the mapped 1931, 1933–35 Baker Bowl seasons.",
+    "nextStep": "Check the McDowell archive for 1931 or 1933–35 flights."
+  },
+  {
+    "id": "research-borchertfield",
+    "year": 1911,
+    "caption": "Milwaukee ballpark exterior · postmarked 1911",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:BorchertField_1911.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/BorchertField_1911.jpg/330px-BorchertField_1911.jpg",
+    "credit": "Unknown postcard artist via Commons.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The postmark predates mapped seasons in 1922–26 and 1933.",
+    "nextStep": "Search Milwaukee Journal archives for game-week crowd photography."
+  },
+  {
+    "id": "research-crosleyfield",
+    "caption": "Crosley Field from behind home plate · before 1951",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Crosley_Field_from_behind_home_plate.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Crosley_Field_from_behind_home_plate.jpg/330px-Crosley_Field_from_behind_home_plate.jpg",
+    "credit": "Photograph by Rob Lambert’s father. Rob Lambert on Flickr via Commons.",
+    "rights": "CC BY-SA 2.0 via Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The upper date limit cannot establish a match for 1931, 1933 or 1934. Visible floodlights suggest a later date. MLB dates the first night game to 1935.",
+    "nextStep": "Find a view dated before installation of the lights.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "additionalSource": "https://www.mlb.com/reds/news/larry-macphail-mlb-saw-the-light-77-years-ago/c-32167848"
+  },
+  {
+    "id": "research-neilpark",
+    "year": 1919,
+    "caption": "Neil Park grandstand · 1919",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Neil_Park_-_DPLA_-_691f36ed55297bc1729faca4a21b9659.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Neil_Park_-_DPLA_-_691f36ed55297bc1729faca4a21b9659.jpg/330px-Neil_Park_-_DPLA_-_691f36ed55297bc1729faca4a21b9659.jpg",
+    "credit": "Columbus Metropolitan Library via DPLA and Commons.",
+    "rights": "No Copyright – United States per the library.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The photograph predates mapped 1921–23 games.",
+    "nextStep": "Search the library’s baseball and football coverage from 1921–23."
+  },
+  {
+    "id": "rubber-bowl",
+    "year": 1952,
+    "caption": "Soap Box Derby spectators in front of Rubber Bowl wall · August 1952",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Soap_box_derby_crowd_-_DPLA_-_4742da7931b3b393378d605d15b10ca3.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Soap_box_derby_crowd_-_DPLA_-_4742da7931b3b393378d605d15b10ca3.jpg/330px-Soap_box_derby_crowd_-_DPLA_-_4742da7931b3b393378d605d15b10ca3.jpg",
+    "credit": "Columbus Metropolitan Library via DPLA and Commons.",
+    "rights": "No Known Copyright per the library. No confirmed public domain determination.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The library does not establish a conclusive copyright status. The image shows very little of the venue.",
+    "nextStep": "Look for a cleared wide view of the stands for the 1952 season."
+  },
+  {
+    "id": "staley-field",
+    "caption": "Staley Field and factory · circa 1915",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1915-Staley-Field-postcard.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/1915-Staley-Field-postcard.jpg/330px-1915-Staley-Field-postcard.jpg",
+    "credit": "Unknown creator. Digital editing by Tim Davenport via Commons.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The postcard predates mapped Decatur games in 1920 and 1921.",
+    "nextStep": "Search the A. E. Staley company journal for game-week views from 1920–21."
+  },
+  {
+    "id": "state-fair-park",
+    "caption": "Football field and west grandstand · undated",
+    "sourcePage": "https://www.packers.com/news/part-ii-from-state-fair-park-to-county-stadium",
+    "directUrl": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_mobile/f_auto/packers/p7dxkdta9yctomhnadma.jpg",
+    "credit": "Green Bay Packers.",
+    "rights": "No open license established.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "The team identifies the venue but gives no date for this frame.",
+    "nextStep": "Obtain a date and reproduction permission from the Packers archive."
+  },
+  {
+    "id": "state-fair-park",
+    "year": 1939,
+    "caption": "New York at Green Bay title game crowd · December 1939",
+    "sourcePage": "https://www.packers.com/news/part-ii-from-state-fair-park-to-county-stadium",
+    "directUrl": "https://static.clubs.nfl.com/image/private/t_editorial_landscape_mobile/t_lazy/f_auto/packers/yur3oummof35svnfwxmh.jpg",
+    "credit": "The Milwaukee Journal via Green Bay Packers.",
+    "rights": "No open license established.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source caption checked. Direct image was a blurred placeholder only."
+    },
+    "status": "hold",
+    "reason": "Official caption identifies the 1939 title game. Only a blurred placeholder returned. No reuse grant verified.",
+    "nextStep": "Locate the original in the Milwaukee Journal archive and seek permission.",
+    "gameId": "1939-12-10-NYG-GB"
+  },
+  {
+    "id": "tampa-stadium",
+    "byline": "George Skip Gandy IV · CC BY 3.0",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "rights": "CC BY 3.0 per USF item record.",
+    "restrictions": "Retain author, source, attribution and license link. Label alterations. Withhold until correctly dated.",
+    "nextStep": "Verify the exposure year against the Gandy job log at USF. Keep this non-Commons item out of the display register.",
+    "date": "Circa 1970s",
+    "caption": "Tampa Stadium from the air",
+    "alt": "Aerial view of Tampa Stadium with enclosed end zones and an adjacent ballpark.",
+    "credit": "George Skip Gandy IV, Tampa Stadium, USF Libraries G34-00240, Gandy Photographs 163.",
+    "additionalSource": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1984-tampa-bay-buccaneers-media-guide.pdf#page=141",
+    "reason": "USF lists 1970 under Creation Date but the period is approximate. The enclosed ends shown were part of a later NFL expansion described on page 141 of the 1984 Buccaneers media guide. No single season established.",
+    "status": "hold",
+    "sourcePage": "https://digitalcommons.usf.edu/gandy/163/",
+    "directUrl": "https://digitalcommons.usf.edu/gandy/1162/preview.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive record and direct image preview returned and visually checked."
+    }
+  },
+  {
+    "id": "tampa-stadium",
+    "byline": "George Skip Gandy IV · CC BY 3.0",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "rights": "CC BY 3.0 per USF item record.",
+    "restrictions": "Retain author, source, attribution and license link. Label alterations. Withhold until correctly dated.",
+    "nextStep": "Verify the exposure year against the Gandy job log at USF. Keep this non-Commons item out of the display register.",
+    "date": "Circa 1970s–1980s",
+    "caption": "Tampa Stadium from the parking lot",
+    "alt": "Light towers rise above the curved exterior of Tampa Stadium.",
+    "credit": "George Skip Gandy IV, Tampa Stadium, Tampa, A, USF Libraries Gandy 27_0461, Street Scenes 4576.",
+    "reason": "The broad catalog period extends both before and into the Buccaneers’ tenure. The nominal year 1970 is insufficient.",
+    "status": "hold",
+    "sourcePage": "https://digitalcommons.usf.edu/gandy_street/4576/",
+    "directUrl": "https://digitalcommons.usf.edu/gandy_street/5575/preview.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Archive record and direct image preview returned and visually checked."
+    }
+  },
+  {
+    "id": "university-of-detroit-stadium",
+    "year": 1929,
+    "caption": "University of Detroit Stadium aerial · published October 1929",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_University_of_Detroit_Stadium,_1929.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Aerial_view_of_the_University_of_Detroit_Stadium%2C_1929.png",
+    "credit": "Unknown photographer. Detroit Free Press, Oct 29, 1929, Feature-3, via Commons.",
+    "rights": "US public domain per Commons.",
+    "restrictions": "Withhold from app. Recheck dating, rights and attribution before any reuse.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source and direct preview visually checked."
+    },
+    "status": "hold",
+    "reason": "Publication falls between mapped seasons of 1928 and 1934–40. No date for the exposure.",
+    "nextStep": "Check the caption and newspaper negative for a 1928 exposure."
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2010,
+    "exactSeason": true,
+    "file": "6/68/Wembley_Stadium%2C_illuminated.jpg",
+    "caption": "Exterior · Aug 2010",
+    "alt": "The illuminated arch above Wembley Stadium at dusk.",
+    "byline": "Rob from United Kingdom · CC BY 2.0",
+    "credit": "Rob from United Kingdom, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium,_illuminated.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Wembley_Stadium%2C_illuminated.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original image returned and visually inspected."
+    },
+    "restrictions": "Credit Landscapes of England and include the requested website link as well as the source, license and changes.",
+    "periodNote": "4 August 2010. The Commons file description dates this photograph.",
+    "confidence": "high",
+    "status": "hold",
+    "reason": "The source asks for Landscapes of England credit and a specific external link. The viewer provides license and archive links only.",
+    "nextStep": "Keep the October view by Lewis Clarke. Reconsider this alternative only if the requested link is supported."
+  }
+]

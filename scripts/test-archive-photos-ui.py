@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 rows = json.loads(Path("data/history/period-photos.json").read_text())
 cache = os.getenv("PERIOD_TEST_IMAGES")
-examples = {r["year"]: r for r in rows if (r["id"], r["year"]) in {
+examples = {r["year"]: r for r in rows if r.get("kind") != "program" and (r["id"], r["year"]) in {
     ("wrigley-field", 1954), ("soldier-field", 1988), ("lambeau-field", 1998),
     ("cleveland-stadium", 1950)}}
 fixtures = {r["previewUrl"]: r for r in examples.values()}

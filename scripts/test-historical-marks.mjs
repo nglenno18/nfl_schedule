@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {marks} from "./historical-marks.mjs";
 import {teamMark,lineage,markEvents} from "../js/era.js";
 
 class Element {
@@ -23,7 +24,14 @@ assert.equal(src("CHI","Chicago Bears",1973),undefined);
 assert.equal(src("NYG","New York Giants",1975),undefined);
 assert.equal(src("NE","Boston Patriots",1971),undefined);
 assert.equal(src("TEN","Houston Oilers",1979),undefined);
-assert.equal(src("TEN","Tennessee Oilers",1997),undefined);
+assert.match(src("TEN","Tennessee Oilers",1997),/Houston_Oilers_logo/);
+assert.equal(src("TEN","Houston Oilers",1997),undefined);
+assert.equal(src("TEN","Tennessee Oilers",1999),undefined);
+assert.match(src("CHI","Chicago Bears",2001),/wordmark/);
+assert.match(src("CHI","Chicago Bears",2002),/Chicago_Bears_logo/);
+assert.match(src(...gb,1980),/Green_Bay_Packers_logo/);
+assert.equal(src("KC","Kansas City Chiefs",1971),undefined);
+assert.match(src("KC","Kansas City Chiefs",1972),/Chiefs_logo/);
 assert.equal(src("ARI","Chicago Cardinals",1944),undefined);
 const bills=["BUF","Buffalo Bills"];
 assert.equal(src(...bills,1969),undefined);
@@ -40,8 +48,7 @@ assert.equal(failed.textContent,"GBP");
 assert.equal(failed.title,"Team initials");
 
 const periods=JSON.parse(readFileSync("data/history/periods.json"));
-const {marks}=JSON.parse(readFileSync("docs/historical-marks-6.json"));
-for(const {id,subject,start,end,directUrl,sourcePage,dating,credit,rightsId} of marks){
+for(const {id,subject,start,end,kind,directUrl,sourcePage,dating,credit,rightsId} of marks){
   assert.ok(credit&&rightsId&&dating.length&&start<end);
   assert.match(sourcePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   assert.match(directUrl,/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
@@ -53,6 +60,11 @@ for(const {id,subject,start,end,directUrl,sourcePage,dating,credit,rightsId} of 
   for(const y of [start-1,end,undefined])assert.notEqual(src(id,subject,y),directUrl);
   assert.equal(src("wrong",subject,start),undefined);
   assert.equal(src(id,"Other club",start),undefined);
+  if(kind!=="Championship graphic"){
+    const event=markEvents(id).find(e=>e.year<=start&&end<=e.end&&e.names.includes(subject));
+    assert.equal(event?.kind,kind);
+    assert.equal(decodeURIComponent(event.urls[0]),decodeURIComponent(sourcePage));
+  }
   const badge=mark(id,subject,start);
   badge.children[0].onload();
   assert.match(badge.title,/Wikimedia Commons/);
@@ -61,9 +73,12 @@ const track=lineage(periods.filter(p=>p.id==="GB"),1963,league);
 assert.equal(track.children[0].children[0].children[0].children[0].src,src(...gb,1963));
 console.log("Checked "+marks.length+" dated mark windows and historical image fallbacks.");
 
-assert.deepEqual(markEvents("GB").map(e=>[e.year,e.title]),[[1959,"Wordmark"],[1970,"Primary logo"]]);
+assert.deepEqual(markEvents("GB").map(e=>[e.year,e.title]),[[1959,"Wordmark"],[1970,"Primary logo"],[1980,"Primary logo"]]);
 assert.equal(markEvents("dayton").length,0);
 assert.equal(markEvents("canton").length,0);
 assert.match(markEvents("BUF")[0].urls[0],/File:Buffalo_Bills_classic_logo.svg$/);
-assert.equal(markEvents("IND").length,1);
+assert.equal(markEvents("IND").length,2);
+assert.equal(markEvents("IND")[1].year,2004);
+assert.equal(markEvents("TEN").length,1);
+assert.deepEqual(markEvents("TEN")[0].names,["Houston Oilers","Tennessee Oilers"]);
 assert.match(markEvents("IND")[0].text,/Indianapolis Colts/);

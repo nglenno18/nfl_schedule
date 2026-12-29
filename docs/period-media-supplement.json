@@ -726,5 +726,166 @@
     "dateOrPeriod": "1931-10-25",
     "gameDate": "1931-10-25",
     "season": 1931
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_1920.jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/97/Chicago_Cardinals_1920.jpeg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "web-image",
+      "mime": "image/jpeg"
+    },
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "ARI"
+    ],
+    "subject": "Chicago Cardinals",
+    "dateOrPeriod": "1920",
+    "category": "team-photo",
+    "credit": "Photographer unknown",
+    "note": "The players pose with a sign dated 1920. The claim printed on it is not an APFA league title.",
+    "id": "media-c6823979719d"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Panhandles_1921.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Panhandles_1921.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "web-image",
+      "mime": "image/jpeg"
+    },
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "columbus"
+    ],
+    "subject": "Columbus Panhandles",
+    "dateOrPeriod": "1921",
+    "category": "team-photo",
+    "credit": "Ohio Historical Society, photographer unknown",
+    "note": "Striped uniform socks and a keystone emblem are visible in the team portrait. Grounds unidentified.",
+    "id": "media-1b3d43415081"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_cardinals_1921.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Chicago_cardinals_1921.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "web-image",
+      "mime": "image/jpeg"
+    },
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "ARI"
+    ],
+    "subject": "Chicago Cardinals",
+    "dateOrPeriod": "1921",
+    "category": "team-photo",
+    "credit": "Photographer unknown",
+    "note": "Outdoor team portrait with the year marked on the football.",
+    "id": "media-021234186566"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Canton_bulldogs_1922_team.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Canton_bulldogs_1922_team.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "web-image",
+      "mime": "image/jpeg"
+    },
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "canton"
+    ],
+    "subject": "Canton Bulldogs",
+    "dateOrPeriod": "1922",
+    "category": "team-photo",
+    "credit": "Photographer unknown",
+    "note": "Postcard montage of captioned portraits in football formation, dated 1922.",
+    "id": "media-4222542d9423"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_team_of_1924.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Chicago_Bears_team_of_1924.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "web-image",
+      "mime": "image/jpeg"
+    },
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "CHI"
+    ],
+    "subject": "Chicago Bears lineup",
+    "dateOrPeriod": "1924",
+    "category": "team-photo",
+    "credit": "Chicago Tribune Historical Photo",
+    "note": "Players stand in a line in front of a Chicago Bears Football Club sign. Original publication date unknown.",
+    "id": "media-f9724b782450"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Skull_Practice_in_Chicago_Cardinals_Rendezvous,_Dec._1925.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Skull_Practice_in_Chicago_Cardinals_Rendezvous%2C_Dec._1925.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "web-image",
+      "mime": "image/jpeg"
+    },
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "high",
+    "tags": [],
+    "teams": [
+      "ARI"
+    ],
+    "subject": "Chicago Cardinals",
+    "dateOrPeriod": "1925",
+    "category": "team-photo",
+    "credit": "Chicago Tribune, December 5, 1925, p. 23",
+    "note": "A team meeting after practice. Issue dated December 5. No stadium or game assigned.",
+    "id": "media-22e26bf7377b"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1923_Rock_Island_Independents.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/1923_Rock_Island_Independents.png",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "web-image",
+      "mime": "image/jpeg"
+    },
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "rock"
+    ],
+    "subject": "Rock Island Independents",
+    "dateOrPeriod": "1923",
+    "category": "team-photo",
+    "credit": "Photographer unknown",
+    "note": "Scanned newspaper team portrait. Use only as a team reference.",
+    "id": "media-58b7d7601d7f"
   }
 ]

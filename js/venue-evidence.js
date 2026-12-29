@@ -43,16 +43,22 @@ for(const photo of reviewedPhotos){
   bySite.get(photo.id).push(photo);
 }
 
-export function periodPhoto(id,year,a,b,gameId){
-  const list=bySite.get(id);
-  if(!list)return;
+// Prefer the selected game. Keep its venue view reachable alongside the
+// program, with the more precise season ahead of a broad postcard range.
+export function periodViews(id,year,a,b,gameId){
+  const list=bySite.get(id)??[];
   if(a!=null&&(year<a||year>b)){
-    return list.find(p=>!p.gameId&&!p.exactSeason&&p.year<=b&&(p.endYear??p.year)>=a);
+    return list.filter(p=>!p.gameId&&!p.exactSeason&&p.year<=b&&(p.endYear??p.year)>=a).slice(0,1);
   }
   const matches=list.filter(p=>p.year<=year&&year<=(p.endYear??p.year));
-  return matches.find(p=>p.gameId&&p.gameId===gameId)
-    ?? matches.find(p=>!p.gameId&&!p.endYear)
-    ?? matches.find(p=>!p.gameId);
+  const events=matches.filter(p=>p.gameId&&p.gameId===gameId);
+  const season=matches.filter(p=>!p.gameId&&!p.endYear);
+  const venue=season.length?season:matches.filter(p=>!p.gameId);
+  return [...events,...venue];
+}
+
+export function periodPhoto(...args){
+  return periodViews(...args)[0];
 }
 
 const packers="https://www.packers.com/news/";
