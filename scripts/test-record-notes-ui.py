@@ -11,6 +11,10 @@ with sync_playwright() as pw:
         p=browser.new_page(viewport={"width":w,"height":800},reduced_motion="reduce")
         p.set_default_timeout(4000)
         p.route("https://**",lambda r:r.abort())
+        # An older cached venue registry lacks the October 22 annotation.
+        p.route("**/data/history/sites.json",lambda r:r.fulfill(json={"events":{},"sites":{}}))
+        requests=[]
+        p.on("request",lambda r:requests.append(r.url))
         errors=[]
         p.on("pageerror",lambda e:errors.append(str(e)))
         q=p.locator
@@ -19,6 +23,8 @@ with sync_playwright() as pw:
             p.reload()
             q("#past-year").wait_for(state="attached")
         load("1926-1935")
+        for file in ("sites","stadium-history"):
+            assert any("/data/history/"+file+".json?v=" in url for url in requests),file
         box=q(".archive-record-notes")
         expect(box).to_have_count(1, timeout=1500)
         expect(box.locator("button")).to_have_count(2)

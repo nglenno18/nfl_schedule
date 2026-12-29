@@ -12,7 +12,7 @@ const select=(id,label,options)=>{const s=el("select");s.id=id;s.setAttribute("a
 const svg=(tag,attrs={})=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
 const cityName=city=>city?.split(", ")[0]??"";
 const safeLink=(name,url)=>{if(!url?.startsWith("https://"))return el("span",name);const a=el("a",name);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
-const dataURL=f=>new URL("../data/"+f,import.meta.url);
+const dataURL=f=>import.meta.resolve?.("../data/"+f) ?? new URL("../data/"+f,import.meta.url);
 async function read(f,signal){const r=await fetch(dataURL(f),{signal,cache:"no-cache"});if(!r.ok)throw Error("Could not load "+f);return r.json();}
 let memoryResume=null;
 function resumeRead(){try{return JSON.parse(localStorage.getItem(KEY))??memoryResume;}catch{return memoryResume;}}

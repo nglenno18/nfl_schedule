@@ -19,7 +19,10 @@ const indexPath = path.join(root, "index.html");
 const hash = (rel) => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, rel))).digest("hex").slice(0, 10);
 
 const js = fs.readdirSync(path.join(root, "js")).filter((f) => f.endsWith(".js")).sort().map((f) => `js/${f}`);
-const map = Object.fromEntries(js.map((f) => [`./${f}`, `./${f}?v=${hash(f)}`]));
+// These JSON files change together with the historical UI. An older unversioned
+// response can otherwise pair a new postponement notice with an obsolete pin.
+const venueFiles = ["sites", "stadium-history", "playback-index"].map(name => "data/history/" + name + ".json");
+const map = Object.fromEntries([...js, ...venueFiles].map((f) => [`./${f}`, `./${f}?v=${hash(f)}`]));
 const block = [
   "<!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->",
   `  <link rel="stylesheet" href="css/style.css?v=${hash("css/style.css")}">`,
@@ -43,5 +46,5 @@ if (process.argv.includes("--check")) {
   console.log("✓ index.html asset versions are current");
 } else {
   fs.writeFileSync(indexPath, next);
-  console.log(`✓ stamped ${js.length + 1} files into index.html`);
+  console.log(`✓ stamped ${js.length + venueFiles.length + 1} files into index.html`);
 }
