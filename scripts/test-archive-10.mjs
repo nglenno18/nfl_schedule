@@ -39,13 +39,17 @@ const sites=read('data/history/sites');
 supplement(sites.sites,read('data/history/venue-facts'));
 const recent=read('data/matchup-history').games;
 const gains=[],individual=[];
-let count=0,illustrated=0;
+// Preserve the frozen Batch 10 recount when subsequent reviewed archive
+// photos are active; the current total is checked independently below.
+const afterBatch10=new Set([...read('docs/batch-11/period-photos'),...read('docs/batch-11/external-photos')].map(p=>p.file));
+let count=0,illustrated=0,batch10Illustrated=0;
 for(let y=1920;y<=2022;y++){
   const rows=y<1999?read('data/history/results/'+y):recent.filter(r=>r[0]===y);
   for(const game of normalize(rows,sites)){
     count++;
     const pictures=periodViews(game.site?.id,y,null,null,game.id);
     if(pictures.length)illustrated++;
+    if(pictures.some(p=>!afterBatch10.has(p.file)))batch10Illustrated++;
     if(pictures.length && pictures.every(p=>files.has(p.file))) gains.push(game.id);
     for(const p of pictures.filter(p=>files.has(p.file)&&p.gameId)){
       assert.equal(p.gameId,game.id);
@@ -55,7 +59,7 @@ for(let y=1920;y<=2022;y++){
   }
 }
 assert.equal(count,plan.games);
-assert.equal(illustrated,plan.withExternal.illustrated);
+assert.equal(batch10Illustrated,plan.withExternal.illustrated);
 assert.deepEqual(gains.sort(),[...plan.newGameIds,...plan.additionalExternalGameIds].sort());
 assert.deepEqual(individual.sort(),additions.filter(p=>p.gameId).map(p=>p.gameId).sort());
 const verified=read('docs/verified-coverage');

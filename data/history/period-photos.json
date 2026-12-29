@@ -7145,5 +7145,171 @@
     "creator": "USGS National High Altitude Photography program, imagery supplied by USDA and served by NJOGIS",
     "subject": "An overhead view of Giants Stadium shows an empty football field, paired spiral ramps and nearly empty parking lots in East Rutherford.",
     "archiveOnly": true
+  },
+  {
+    "id": "metlife-stadium",
+    "year": 2013,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+    "caption": "Soccer setup · Aug 2013",
+    "alt": "MetLife Stadium bowl from behind a soccer goal with the three seating levels and MetLife signs visible.",
+    "byline": "Alen Ištoković · CC BY 3.0",
+    "credit": "Alen Ištoković, via Wikimedia Commons.",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg/960px-Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+    "rights": "CC BY 3.0 as stated on the Commons source page.",
+    "restrictions": "Retain creator credit, source, license, disclose cropping; share-alike for adapted copies where applicable. No endorsement or claim this depicts another game.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page, direct original and published 960px preview opened in web retrieval; both images rendered, visually inspected. No independent local HTTP status, byte hash or browser delivery test.",
+      "original": "3,264 × 2,448 pixels, 4.99 MB",
+      "activationCheck": "2026-12-29: actual preview URL returned HTTP 200 JPEG; decoded in live Chromium at 375px and 1280px. See docs/batch-11/activation-delivery.json for dimensions, bytes and hash."
+    },
+    "confidence": "high",
+    "creator": "Alen Ištoković",
+    "subject": "MetLife Stadium bowl from behind a soccer goal with the three seating levels and MetLife signs visible.",
+    "periodNote": "August 4, 2013 capture confirmed by EXIF and description. Panoramio bot verified original license in March 2017. Venue context before the soccer match, not an NFL event."
+  },
+  {
+    "id": "metlife-stadium",
+    "year": 2022,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "c/c5/MetLife_Stadium_2022.jpg",
+    "caption": "Exterior · Sep 2022",
+    "alt": "MetLife Stadium exterior showing the curved metal facade and stadium sign.",
+    "byline": "Thecoolone1223 · CC BY 4.0",
+    "credit": "Thecoolone1223, via Wikimedia Commons.",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:MetLife_Stadium_2022.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/MetLife_Stadium_2022.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/MetLife_Stadium_2022.jpg/960px-MetLife_Stadium_2022.jpg",
+    "rights": "CC BY 4.0 as stated on the Commons source page.",
+    "restrictions": "Retain creator credit, source, license, disclose cropping; share-alike for adapted copies where applicable. No endorsement or claim this depicts another game.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page, direct original and published 960px preview opened in web retrieval; both images rendered, visually inspected. No independent local HTTP status, byte hash or browser delivery test.",
+      "original": "1,688 × 1,121 pixels, 2.13 MB",
+      "activationCheck": "2026-12-29: actual preview URL returned HTTP 200 JPEG; decoded in live Chromium at 375px and 1280px. See docs/batch-11/activation-delivery.json for dimensions, bytes and hash."
+    },
+    "confidence": "high",
+    "creator": "Thecoolone1223",
+    "subject": "MetLife Stadium exterior showing the curved metal facade and stadium sign.",
+    "periodNote": "September 13, 2022 is the author-stated date, December 2023 the upload. Venue-only."
+  },
+  {
+    "id": "sofi-stadium",
+    "year": 2022,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+    "caption": "Aerial · Apr 2022",
+    "alt": "Completed SoFi Stadium roof, surroundings and Kia Forum in the distance, viewed from a plane.",
+    "byline": "Doc Searls · CC BY 2.0",
+    "credit": "Doc Searls, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg/960px-2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+    "rights": "CC BY 2.0 as stated on the Commons source page.",
+    "restrictions": "Retain creator credit, source, license, disclose cropping; share-alike for adapted copies where applicable. No endorsement or claim this depicts another game.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page, direct original and published 960px preview opened in web retrieval; both images rendered, visually inspected. No independent local HTTP status, byte hash or browser delivery test.",
+      "original": "4,784 × 2,537 pixels, 3.42 MB",
+      "activationCheck": "2026-12-29: actual preview URL returned HTTP 200 JPEG; decoded in live Chromium at 375px and 1280px. See docs/batch-11/activation-delivery.json for dimensions, bytes and hash."
+    },
+    "confidence": "high",
+    "creator": "Doc Searls",
+    "subject": "Completed SoFi Stadium roof, surroundings and Kia Forum in the distance, viewed from a plane.",
+    "periodNote": "April 19, 2022, taken on approach to LAX. Flickr review confirmed CC BY 2.0 in March 2023. Venue only.",
+    "evidence": [
+      "https://www.flickr.com/photos/46167543@N05/52342564248"
+    ]
+  },
+  {
+    "id": "metlife-stadium",
+    "year": 2011,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "0/0a/Jets-Cowboys_Pregame.jpg",
+    "caption": "Cowboys at Jets · Sep 11, 2011",
+    "alt": "MetLife Stadium interior showing the field covered by an American flag during the pregame tribute.",
+    "byline": "A. Smith · CC BY-SA 3.0",
+    "credit": "A. Smith, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Jets-Cowboys_Pregame.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Jets-Cowboys_Pregame.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jets-Cowboys_Pregame.jpg/960px-Jets-Cowboys_Pregame.jpg",
+    "rights": "CC BY-SA 3.0 as stated on the Commons source page.",
+    "restrictions": "Retain creator credit, source, license, disclose cropping; share-alike for adapted copies where applicable. No endorsement or claim this depicts another game.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Source page, direct original and published 960px preview opened in web retrieval; both images rendered, visually inspected. No independent local HTTP status, byte hash or browser delivery test.",
+      "original": "4,320 × 2,432 pixels, 2.44 MB",
+      "activationCheck": "2026-12-29: actual preview URL returned HTTP 200 JPEG; decoded in live Chromium at 375px and 1280px. See docs/batch-11/activation-delivery.json for dimensions, bytes and hash."
+    },
+    "confidence": "high",
+    "creator": "A. Smith",
+    "subject": "MetLife Stadium interior showing the field covered by an American flag during the pregame tribute.",
+    "periodNote": "September 11, 2011; photo description and official NFL gamebook agree on the game and stadium. Exact game only.",
+    "gameId": "2011-09-11-DAL-NYJ",
+    "evidence": [
+      "https://static.www.nfl.com/image/upload/v1677630555/gamecenter/10012011-0911-127a-e89d-175e1c29fa87.pdf#page=1"
+    ]
+  },
+  {
+    "id": "soldier-field",
+    "year": 1994,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "clinton-library/42-WHPO-P16964-05A.jpg",
+    "caption": "World Cup opening ceremony · Jun 1994 (pre-rebuild)",
+    "alt": "Pre-rebuild Soldier Field from the east stand, with full original seating bowl, colonnade, skyboxes, green field and World Cup performers.",
+    "byline": "Bob McNeely · White House Photo Office",
+    "credit": "Bob McNeely, Courtesy, William J. Clinton Presidential Library (White House Photo Office).",
+    "sourcePage": "https://www.clintonlibrary.gov/galleries/1994-fifa-world-cup-photo-gallery",
+    "directUrl": "https://www.clintonlibrary.gov/sites/default/files/catalog/42-WHPO-P16964-05A.jpg",
+    "previewUrl": "https://www.clintonlibrary.gov/sites/default/files/catalog/42-WHPO-P16964-05A.jpg",
+    "rights": "U.S. federal government public domain: official White House photographs; collection rights explicitly published by Clinton Library.",
+    "restrictions": "Credit photographer and library as requested. Identify actual date and World Cup context. Never claim an NFL event, do not imply federal endorsement. Only the pinned official source and image endpoint are approved. Preserve the 1994 capture date and do not use after the 2001 season.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Official gallery and collection rights opened independently, direct full image rendered and visually inspected by two reviewers. No crop needed. No local browser HTTP status or byte hash.",
+      "activationCheck": "2026-12-29: actual preview URL returned HTTP 200 JPEG; decoded in live Chromium at 375px and 1280px. See docs/batch-11/activation-delivery.json for dimensions, bytes and hash."
+    },
+    "confidence": "high for 1994 date, original stadium and rights; documented structural range through 2001; verified firsthand endpoint delivery and image decoding on 2026-12-29.",
+    "periodNote": "P16964-5a, June 17 1994. Official ISFA timeline describes the World Cup refurbishment in 1994, planning in 2000, approval in 2001 and demolition starting immediately after the January 19, 2002 (2001 season) playoff game. The illustrated structural configuration can be used as a historically supported venue reference for seasons 1994–2001; retain 1994 actual date and event context. No date reassignment. Exact 1994 is the conservative case.",
+    "creator": "Bob McNeely",
+    "subject": "Pre-rebuild Soldier Field seating bowl and field at the June 1994 World Cup opening ceremony",
+    "evidence": [
+      "https://www.clintonlibrary.gov/research/audio-visual-research",
+      "https://www.clintonlibrary.gov/research/archives/finding-aids/white-house-photos-all-photographs-6794",
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/"
+    ],
+    "status": "approved-local",
+    "applicability": {
+      "firstSeason": 1994,
+      "lastSeason": 2001,
+      "captureDate": "1994-06-17",
+      "basis": "post-World Cup refurbishment, no further structural rebuild until conclusion of 2001 season; reference only",
+      "needsSeparateRangeApproval": false
+    },
+    "endYear": 2001
   }
 ]

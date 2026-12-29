@@ -583,10 +583,20 @@ The research-only checkpoint merged in #144 at `820aab6`.
 
 #### Batch 11 • Period imagery research • December 29, 2026
 
-- [ ] **Priority:** Resolve the eight unillustrated 1995 Soldier Field games with an authentic pre-2002-rebuild view, dated 1995 or a documented applicable interval. Verify display eligibility and delivery separately. Never use the rebuilt venue or imply a view of the selected event.
+- [x] **Priority (verified locally):** Resolve the eight unillustrated 1995 Soldier Field games with an authentic pre-2002-rebuild view, dated 1995 or a documented applicable interval. Verify display eligibility and delivery separately. Never use the rebuilt venue or imply a view of the selected event.
 - [ ] Independently clear Giants Stadium 1986 (19), 2000 and 2005 (18 each), then ranked venue-season gaps. Exclude the 1986 partner-only NJ collection and held Pontiac aerials; preserve exact game IDs and modern-building identities.
 - [ ] Resolve the seven disputed Batch 10 marks with period evidence; prioritize early/defunct clubs and 1940s–50s designs. Keep Dayton's 1922 program graphic distinct from an official logo.
 - [x] Staged [Batch 11 research](docs/archive-research-11.md), four current-builder photo records, three conditional external records, held/source-only records, seven disputed mark re-reviews and [three tested projections](docs/batch-11/coverage.json). Current main: 2,018 illustrated; proposed 2,070 / 2,098 / 2,155 depending on endpoint and Soldier Field range approval. No new dated marks.
-- [ ] Review the primary public-domain 1994 Soldier Field photo as a documented 1994–2001 structural-era reference, with actual 1994 capture caption and exact endpoint pin. This would cover all eight 1995 games and 65 total games; do not misdate the image. Exact-year fallback covers eight 1994 games only. Check live browser delivery before any activation.
+- [x] Owner approved the primary public-domain 1994 Soldier Field photo for the documented 1994–2001 structural era; actual 1994 capture caption, precise endpoint and archive-only range verified. All eight 1995 and 65 total games covered locally. Live photo endpoint and local browser delivery verified; not deployed.
 - [ ] Resolve the original agency catalog links and stable direct delivery for 1986 Giants Stadium and the exact 2000 Bills–Jets photo. Keep 2005, partner-only 1986 imagery and Pontiac aerials held.
-- [ ] Reconcile before any separate publication/activation approval; merge and deployment separately authorized. Research branch `research/batch11-imagery-4e03d4ee` at verified base `2da3c9c0`; no app behavior or active data changed.
+- [x] Research branch `research/batch11-imagery-4e03d4ee` at verified base `2da3c9c0`; checkpoint commit `712d529`, no active data changed in that research commit.
+
+#### Batch 11 activation • December 29, 2026
+
+- [x] Locally activate the 1994 Soldier Field structural-era reference (65 games) and four exact-year MetLife/SoFi images (52 games) with unchanged marks, modern coverage and prior holds. 2,135 of 16,492 illustrated games; +117. Historical recount, negative date/venue/URL tests, 1,305 modern probes, five HTTP 200 JPEGs and mobile/desktop live-source card checks passed. [Activation checkpoint](docs/archive-research-11.md#local-activation--owner-approved-the-five-recommended-photos).
+- [ ] Reconcile latest main and open PRs before separate publication approval. Activation branch `feature/activate-media-11-4e03` off `712d529`; not published, merged or deployed. Giants Stadium mirrors remain held; separate workstreams intact.
+
+#### Historical imagery strategy • Owner clarification, December 29, 2026
+
+- [ ] Prioritize an authentic, dated reference for each documented historical stadium configuration/renovation era (including interior, exterior or aerial where suitable), not an individual photograph for every game. Research facility configuration boundaries and independently supported applicability intervals; retain the true capture date and context. A general venue reference may illustrate multiple games in that documented configuration. Never stretch a photo across an undocumented renovation/rebuild, substitute a contemporary building, or imply it depicts the selected event.
+- [ ] Pursue authentic contemporary game-specific posters, programs, tickets and other period marketing when valuable and rights-cleared. Keep them separate from general stadium photographs; preserve exact game ID, original date, creator/source, license and restrictions. Link or hold uncertain material rather than display it. Future research should report verified venue-configuration coverage alongside existing game-card and mark metrics; no target requiring a unique image per game.

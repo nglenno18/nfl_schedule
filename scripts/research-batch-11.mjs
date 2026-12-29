@@ -15,6 +15,20 @@ const read=(p,cwd='.')=>JSON.parse(readFileSync(join(cwd,p+'.json'),'utf8'));
 const folder='docs/batch-11/';
 const save=(name,value)=>{const content=typeof value==='string'?value:JSON.stringify(value,null,2)+'\n';const file=folder+name;if(process.argv.includes('--write'))writeFileSync(file,content);else assert.equal(readFileSync(file,'utf8'),content,'Stale '+file);};
 const run=(cwd,script,...args)=>execFileSync(process.execPath,['scripts/'+script+'.mjs',...args],{cwd,encoding:'utf8'});
+// After activation, replay the frozen research from its pre-activation
+// catalog in a disposable tree. Never overwrite the active coverage report.
+const stagedFiles=new Set([...read(folder+'period-photos'),...read(folder+'external-photos')].map(p=>p.file));
+const currentRegister=read('data/history/period-photos');
+if(currentRegister.some(p=>stagedFiles.has(p.file))){
+ const temp=mkdtempSync(join(tmpdir(),'stadium-b11-research-base-'));
+ try{
+   for(const dir of ['data','docs','js','scripts'])cpSync(dir,join(temp,dir),{recursive:true});
+   writeFileSync(join(temp,'data/history/period-photos.json'),JSON.stringify(currentRegister.filter(p=>!stagedFiles.has(p.file)),null,2)+'\n');
+   run(temp,'build-period-photos','--write');run(temp,'verified-coverage','--write');
+   console.log(run(temp,'research-batch-11').trim());
+ }finally{rmSync(temp,{recursive:true,force:true});}
+ process.exit(0);
+}
 run('.','verified-coverage');
 const baseline=read('docs/verified-coverage'), active=read('data/history/period-photos');
 const standard=read(folder+'period-photos'),external=read(folder+'external-photos');
@@ -84,8 +98,8 @@ async function project(name,rows,allowExternal=false,allowRange=false){
    let builder=readFileSync(join(temp,'scripts/build-period-photos.mjs'),'utf8');
    // Pin only these exact three endpoints; the deployed builder is untouched.
    if(allowExternal){
-     const pins=external.map(p=>[p.file,{id:p.id,source:p.sourcePage,image:p.directUrl,preview:p.previewUrl}]);
-     builder=builder.replace('const external=new Map([','const external=new Map([\n'+pins.map(p=>'  '+JSON.stringify(p)+',').join('\n'));
+     const pins=external.map(p=>[p.file,{id:p.id,source:p.sourcePage,image:p.directUrl,preview:p.previewUrl,...(p===soldier&&allowRange?{year:1994,endYear:2001}:{})}]);
+     builder=builder.replace('const images=rows.map',pins.map(([k,v])=>'external.set('+JSON.stringify(k)+','+JSON.stringify(v)+');').join('\n')+'\nconst images=rows.map');
    }
    // The existing register only allows exact-year archiveOnly rows. Model the
    // single, documented structural range with the actual 1994 capture start
