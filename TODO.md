@@ -575,3 +575,8 @@ The research-only checkpoint merged in #144 at `820aab6`.
 - [x] Activate 41 historical photographs, the exact March 1985 NJ crop, six modern photos and the 1922 Dayton program graphic. Preserve all event IDs, the two Buffalo buildings and the original date limits. The [recount](docs/verified-coverage.json) verifies 2,018 of 16,492 illustrated games, 89 venues with a general view and 53 distinct dated designs through 2026.
 - [x] Verified the [release](docs/archive-research-10.md#activation-after-pr-144) with the archive and modern selectors, mobile and desktop Chromium, 49 image responses and the repository’s history checks.
 - Owner approved activation, merge and deployment. Branch `feature/activate-media-10-4f6c` from #144. Track merge and Pages results in the activation PR.
+
+#### Schedule History card removal • December 29, 2026
+
+- [x] Remove the remaining standalone owner-only History card from modern schedule views as well as archive views (supersedes the contextual bar in 64). Preserve the Time Machine dashboard/brand shortcut, public season archive, Playoff Picture, and planning filters. Source regression and history, Time Machine and playoff model tests passed; mobile/desktop browser retest pending because Chromium is unavailable.
+- [ ] Review the schedule with Bears selected and a stadium filter; confirm no History card, Playoff Picture when applicable, multi-year planning and owner Time Machine return. Publication, merge and deployment pending. Local branch `fix/remove-context-history-card-1229` from `3a77839`.

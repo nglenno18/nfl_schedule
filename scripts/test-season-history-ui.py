@@ -59,8 +59,8 @@ with sync_playwright() as pw:
         q("#past-division").select_option("NFC-N")
         assert q("#past-team option").count()==5
         page.evaluate("location.hash='season=2026&teams=CHI'")
-        q("#season-context summary").click()
-        assert "Chicago Bears" in q("#season-context").inner_text()
+        q("#schedule .timeline").first.wait_for()
+        assert not q("#season-context summary,.season-history").count()
         assert "entity=CHI" in q(".brand a").get_attribute("href")
         page.evaluate("window.testAccount(null)")
         assert not q("#season-context summary,.brand a").count()
