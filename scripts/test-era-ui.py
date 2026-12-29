@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         q(".season-next").click()
         page.wait_for_timeout(550)
         assert box!=svg.get_attribute("viewBox")
-        q(".season-evidence > summary").click()
+        q(".season-evidence[open] > summary").wait_for()
         assert q(".era-match").count()==11
         assert q(".era-bracket section > svg path").count()==11
         q(".era-bracket").screenshot(path=f"/tmp/bracket{width}.png")

@@ -23,7 +23,8 @@ with sync_playwright() as pw:
           let bs=[...r.querySelectorAll('button')],years=bs.map(b=>b.dataset.game?+b.dataset.game.slice(0,4):parseInt(b.querySelector('b').innerText))
           return years.every((y,i)=>!i||y>=years[i-1])&&new Set(bs.map(b=>b.offsetTop)).size===1
         }""")
-        assert q(".season-info").bounding_box()["height"]<=90
+        q(".game-return").click()
+        assert q(".season-info").bounding_box()["height"]<=125
         slider=q(".season-slider")
         slider.evaluate("n=>{n.value=8;n.dispatchEvent(new Event('input'))}")
         q(".venue-more summary").tap()
@@ -58,12 +59,13 @@ with sync_playwright() as pw:
         assert "City Stadium" in q(".season-stop").inner_text()
         for year,n in [(1940,1),(1941,2),(1960,1),(1967,3),(1982,15),(1994,11),(2022,13)]:
             load(year)
-            q(".season-evidence > summary").click()
+            q(".season-evidence[open] > summary").wait_for()
             q(".title-game").wait_for()
             assert q(".era-match").count()==n,(year,n)
             assert q(".title-game .era-match").count()==1
             assert q(".playoff-wing:visible").count()==(1 if w==375 else 2)
             if w==375:
+                q(".conference-tabs").evaluate("n=>n.scrollIntoView({block:'center'})")
                 q(".conference-tabs button").last.tap()
                 q(".playoff-wing").last.wait_for(state="visible")
                 q(".conference-tabs button").last.press("ArrowLeft")

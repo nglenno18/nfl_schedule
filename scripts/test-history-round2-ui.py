@@ -14,6 +14,7 @@ with sync_playwright() as pw:
         q=page.locator
         page.goto("http://localhost:8124/#season=1940&archiveTeam=GB")
         q(".archive-refine summary").wait_for()
+        q(".game-return").click()
         assert "11 of 11" in q(".season-map").inner_text()
         assert q(".archive-game-list").is_visible() and not q(".archive-game-list").evaluate("(n)=>n.open")
         q("#past .timeline button.cell").first.click()
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
         q(".venue-more summary").click()
         assert not q(".venue-photo").count()
         assert not any("City_Stadium" in url for url in requests)
-        q(".season-evidence > summary").click()
+        q(".season-evidence[open] > summary").wait_for()
         assert q(".era-qualifier").count()==2
         assert q(".era-match").count()==1
         assert "Western Division" in " ".join(q(".era-qualification").all_text_contents())
@@ -41,7 +42,7 @@ with sync_playwright() as pw:
         assert not q(".venue-photo").count()
         assert not any("1925_World_Series" in url for url in requests)
         page.goto("http://localhost:8124/#season=1941")
-        q(".season-evidence > summary").click()
+        q(".season-evidence[open] > summary").wait_for()
         assert q(".era-qualifier").count()==3
         assert "Tiebreak participant" in q(".era-qualifier[data-winner=GB]").text_content()
         assert "Qualified for title game" in q(".era-qualifier[data-winner=NYG]").text_content()
