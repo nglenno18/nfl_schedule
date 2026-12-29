@@ -38,6 +38,7 @@ export function periodMedia(parent,rows,scope){
   toggle.textContent="Archive links ("+items.length+")";
   toggle.setAttribute("aria-expanded","false");
   const panel=document.createElement("div");
+  panel.className="archive-media-links";
   panel.hidden=true;
   toggle.onclick=()=>{
     panel.hidden=!panel.hidden;

@@ -1,4 +1,4 @@
-"""Run against localhost:8124. External media is blocked except a simulated photo."""
+"""Run against localhost:8124. Never show a later photo as 1994 evidence."""
 import os
 from playwright.sync_api import sync_playwright
 
@@ -9,7 +9,8 @@ with sync_playwright() as pw:
                               reduced_motion="reduce" if width==375 else "no-preference")
         page.set_default_timeout(7000)
         page.route("https://**",lambda r:r.abort())
-        page.route("**/LambeaufieldGreenbay.jpg",lambda r:r.fulfill(content_type="image/svg+xml",body='<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"/>'))
+        requests=[]
+        page.on("request",lambda r:requests.append(r.url))
         errors=[]
         page.on("pageerror",lambda err:errors.append(str(err)))
         q=page.locator
@@ -29,7 +30,8 @@ with sync_playwright() as pw:
         page.screenshot(path=f"/tmp/stadium-{width}.png")
         q(".archive-game-list > summary").click()
         q(".archive-game-list .past-game summary").first.click()
-        q(".season-stop img:not(.pending-media)").wait_for()
+        q(".venue-more summary").click()
+        assert not q(".venue-photo").count()
         assert not q(".venue-path").count()
         assert "Lambeau Field" in q(".season-stop").inner_text()
         q(".archive-game-list .past-game summary").first.click()
@@ -41,13 +43,15 @@ with sync_playwright() as pw:
         q("#chosen-teams .removable").first.click()
         q(".archive-game-list > summary").click()
         q(".archive-game-list .past-game summary").filter(has_text="Lambeau Field").first.click()
-        q(".season-stop img:not(.pending-media)").wait_for()
+        q(".venue-more summary").click()
+        assert not q(".venue-photo").count()
+        assert not any("LambeaufieldGreenbay" in url for url in requests)
         assert q(".season-map svg").get_attribute("viewBox")!="0 0 960 600"
         q(".season-evidence > summary").click()
         assert q(".era-match time").count()==11
         q('.era-match[data-teams="DET,GB"]').click()
-        q(".season-stop").get_by_text("Lambeau Field",exact=False).wait_for()
-        # A second playoff game changes venue and clears the Lambeau photo.
+        q(".season-stop").get_by_text("Lambeau Field",exact=True).wait_for()
+        # A second playoff game changes venue and clears the prior selection.
         if width==375: q(".conference-tabs button").filter(has_text="AFC").click()
         q('.era-match[data-teams="KC,MIA"]').click()
         q(".season-stop").get_by_text("Joe Robbie Stadium",exact=False).wait_for()
@@ -74,7 +78,9 @@ with sync_playwright() as pw:
         q(".era-track").get_by_text("Akron Pros",exact=False).first.wait_for()
         q(".season-stop").get_by_text("Akron League Park",exact=True).wait_for()
         q(".venue-more summary").click()
-        assert "5,000" in q(".season-stop").inner_text()
+        # Undated reference capacity must not become a 1920 seating claim.
+        assert "5,000" not in q(".season-stop").inner_text()
+        assert "1906" in q(".season-stop").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors
         print("Stadium journey passed",width)
