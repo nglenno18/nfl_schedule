@@ -229,3 +229,24 @@ export function changes(rows){
   }
   return new Set(track.map(p=>[p.market,p.nickname].join(" "))).size>1?track:[];
 }
+
+// Shared compact matchup header. Unknown scores remain absent, never zero.
+export function gameScoreboard({away,home,status,detail,divider="VS"}){
+  const make=(tag,cls,text="")=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
+  const root=make("div","game-scoreboard"), teams=make("div","score-teams");
+  function side(team){
+    const node=make("div","score-team");
+    if(team.colors){
+      node.style.setProperty("--t1",team.colors[0]);
+      node.style.setProperty("--t2",team.colors[1]??team.colors[0]);
+    }
+    if(team.mark)node.append(team.mark);
+    node.append(make("span","score-club-name",team.name));
+    if(Number.isFinite(team.score))node.append(make("span","score-value",String(team.score)));
+    return node;
+  }
+  teams.append(side(away),make("span","score-divider",divider),side(home));
+  root.append(make("div","score-status",status),teams);
+  if(detail)root.append(make("div","score-detail",detail));
+  return root;
+}

@@ -1,3 +1,4 @@
+import {gameScoreboard,teamMark} from "./era.js";
 import { attachModernVenuePhoto } from "./modern-venue-media.js";
 import { canShowHistory } from "./history-access.js";
 // Renders the schedule for a set of games. No state lives here: app.js
@@ -95,7 +96,20 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, histori
     );
   }
   if (isDecided(g.result)) line.append(resultBadge(g, focus));
-  card.append(line);
+  if(favs && !tourPreview){
+    const side=(id,score)=>{
+      const name=teamName(league,id);
+      const team=league.teamById.get(id);
+      return {name,score,colors:team?.colors,mark:team?teamMark(id,name,league,{year:g.season}):null};
+    };
+    const final=isDecided(g.result), projected=g.seasonStatus==="projected";
+    const stage=g.round??(isDecided(g.week)?"Week "+g.week:"");
+    card.append(gameScoreboard({
+      away:side(g.away,g.result?.away),home:side(g.home,g.result?.home),
+      status:[final?"Final"+(g.result.overtime?" · OT":""):projected?"Projected":"Scheduled",g.season,stage].filter(Boolean).join(" · "),
+      divider:final?"–":"VS"
+    }));
+  }else card.append(line);
 
   const meta = el("div", "meta");
   const w = showWhen ? whenText(g) : null;

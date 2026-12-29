@@ -179,17 +179,21 @@ function bracketCols(league, conf, post, seedOf) {
   };
 }
 
-/** One conference's bracket, for phones: Wild Card on the left, Super Bowl on the right. */
+/** One conference’s bracket: AFC advances left, NFC advances right. */
 function bracket(league, conf, post, seedOf) {
   const { cols, sb } = bracketCols(league, conf, post, seedOf);
+  if(conf==="AFC"){
+    for(const c of cols)c.classList.add("mirror");
+    return el("div","pl-bracket pl-bracket-one",sb(),...cols.reverse());
+  }
   return el("div", "pl-bracket pl-bracket-one", ...cols, sb());
 }
 
-/** Both conferences in one bracket, for wide screens: AFC from the left, NFC mirrored from the right, Super Bowl in the middle. */
+/** Both conferences in one bracket, for wide screens: NFC from the left, AFC mirrored from the right, Super Bowl in the middle. */
 function fullBracket(league, post, seedOf) {
   const afc = bracketCols(league, "AFC", post, seedOf), nfc = bracketCols(league, "NFC", post, seedOf);
-  for (const c of nfc.cols) c.classList.add("mirror");
-  return el("div", "pl-bracket pl-bracket-full", ...afc.cols, afc.sb(), ...nfc.cols.reverse());
+  for (const c of afc.cols) c.classList.add("mirror");
+  return el("div", "pl-bracket pl-bracket-full", ...nfc.cols, afc.sb(), ...afc.cols.reverse());
 }
 
 let open = null;

@@ -199,8 +199,7 @@ function historySection(league,game,seasons,openDetail) {
 
 export function prepareSheet(card,league,game,detailsCard) {
   card.classList.add("match-sheet");
-  const header = el("button","match-grip",badge(league,game.away),"@",badge(league,game.home),
-    game.season+(game.seasonStatus==="projected" ? " · Projected" : ""));
+  const header = el("button","match-grip","Explore matchup");
   const toggle = el("button","match-action");
   const extra = el("div","match-extra");
   const content = el("div","match-scroll",...card.childNodes,extra);

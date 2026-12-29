@@ -1,5 +1,16 @@
 # Stadium Season backlog
 
+## Retro map and modern planning refinement
+
+- [x] Restore modern multi-year calendar and aggregated stadium filtering; keep archive-only paging.
+- [x] Mirror AFC playoff progression toward the left, including mobile.
+- [x] Distinguish the 1970s and 1980s print maps, 1990s neon arcade-football aesthetic, and 2000s console-football broadcast aesthetic.
+- [x] Improve selected game cards while preserving evidence, visits and Game Plan.
+
+Verified locally at 375 and 1280 px on `feature/retro-modern-planning-2f61f43` (base `2f61f43`): ten visible 2027–2036 Bears seasons, 10 Lambeau games in both map count and filtered list/calendar, mixed archive/modern navigation, mirrored historical and modern AFC brackets, four distinct illustrative map styles, archive scoreboards with a mocked verified photo, projected matchup and Game Plan controls. Existing matchup, record notes, stadium journey, archive-photo, results-navigation, round-7 and local Node model/data checks passed. No research or schedule data changed; photo responses were mocked/offline. Publication, merge and deployment pending.
+
+- [ ] Investigate pre-existing Round 8 map Fit cluster regression: `scripts/test-history-round8-ui.py` line 49 expected two `.route-order` labels, found one on both untouched `2f61f43` and this branch. Keep separate from this four-item refinement.
+
 ## Historical mobile view follow-up
 
 - [x] Remove the automatic Franchise history card on team selection and team switches, including the summary, sources and empty frame. Keep timeline, stadium tour, map and schedule visible. Show the story only on explicit request. Check 1940 Washington and the 1945 wartime partnership.
