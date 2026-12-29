@@ -1,0 +1,38 @@
+[
+  {
+    "id": "franklin-field",
+    "year": 1970,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "subject": "Franklin Field aerial, Philadelphia",
+    "caption": "Franklin Field · football, 1970",
+    "alt": "Aerial view of the horseshoe and running track surrounding a marked football field, with crowds in the stands and university markings at midfield.",
+    "creator": "Charles T. Higgins",
+    "credit": "Charles T. Higgins, Philadelphia Evening Bulletin, Print and Picture Collection, Free Library of Philadelphia, pdch00290",
+    "sourcePage": "https://libwww.freelibrary.org/digital/item/18529",
+    "directUrl": "https://media.freelibrary.org/assets/digital/items/pdch00290/images/large.jpg",
+    "rights": "No open license found. Free Library of Philadelphia terms §3 reserve publication and display.",
+    "restrictions": "Link to catalog only. Obtain written permission before public display. No image or derivative.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Web catalog and direct image rendered and visually inspected.",
+      "repeatCheck": "Separate direct HTTP client got 403. Reference only, do not embed or count."
+    },
+    "confidence": "High for venue and 1970 catalog year supported by negative envelope. No Eagles matchup identification.",
+    "periodNote": "Penn reports the 1925 upper deck and Eagles tenancy from 1958 through 1970, with AstroTurf appearing in 1969. Restrict context to 1969–70, avoiding previous grass seasons.",
+    "evidence": [
+      "https://libwww.freelibrary.org/policies/terms-of-use/",
+      "https://libwww.freelibrary.org/collections/reproduction",
+      "https://pennathletics.com/sports/2019/5/16/penn-athletics-facilities-ff-bio",
+      "https://www.pro-football-reference.com/stadiums/PHI98.htm"
+    ],
+    "status": "reference-only",
+    "applicability": {
+      "firstSeason": 1969,
+      "lastSeason": 1970,
+      "captureDate": "1970",
+      "basis": "Final two Eagles seasons on artificial turf. 1970 catalog year only and football markings do not identify an Eagles game.",
+      "needsSeparateRangeApproval": true
+    }
+  }
+]

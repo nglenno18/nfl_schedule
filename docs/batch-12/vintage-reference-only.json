@@ -1,0 +1,223 @@
+[
+  {
+    "type": "game broadside",
+    "year": 1925,
+    "date": "1925-12-05",
+    "gameId": "1925-12-05-frankford-CHI",
+    "venueId": "shibe-park",
+    "venue": "Shibe Park",
+    "repoResult": [
+      1925,
+      "1925-12-05",
+      "REG",
+      "frankford",
+      7,
+      "CHI",
+      14,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "medium",
+      "confirmations": [
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130203/1925.pdf#page=15"
+      ],
+      "designationDisputed": true
+    },
+    "sourcePage": "https://huntauctions.com/live/imageviewer.cfm?auction_num=70&lot_num=134&lot_qual=",
+    "directUrl": "https://huntauctions.com/live/img70/134.jpg",
+    "subject": "Red Grange, Chicago Bears and Frankford Yellow Jackets at Shibe Park",
+    "visualReview": "A tall framed broadside with a photograph of Grange holding for a kick, printed Philadelphia venue and full December 5, 1925 date. A handwritten 14–7 score matches the game record.",
+    "author": "Designer and photographer unidentified. Printed sponsor John M. Cook, Jr.",
+    "credit": "Hunt Auctions, auction 70, lot 134.",
+    "rights": "No reuse permission established for the reproduction. Original publication date and rights to the catalog image are separate questions.",
+    "restrictions": "Link to the source page only. Do not host or embed the image. No trademark, advertising or endorsement rights inferred.",
+    "confidence": "high",
+    "evidenceUrls": [
+      "https://huntauctions.com/live/imageviewer.cfm?auction_num=70&lot_num=134&lot_qual=",
+      "https://www.profootballarchives.com/1925nfl-boxscores.html",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28130203/1925.pdf#page=15"
+    ],
+    "state": "link-only",
+    "rationale": "The printed date, venue and both teams are explicit. Repository flags disputed home designation. Preserve the game ID and avoid home/away captions.",
+    "publicationDate": null,
+    "sourceCheck": "HTTP 200, primary source inspected.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 1000,
+      "height": 1773,
+      "bytes": 1668693,
+      "sha256": "a5fd8ed4a3e75929140ac5c63ec7af947e1094d6db77eb09d4ff66f3db63bf6f",
+      "inspected": true,
+      "checked": "2026-12-29"
+    }
+  },
+  {
+    "type": "game broadside",
+    "year": 1930,
+    "date": "1930-09-28",
+    "gameId": "1930-09-28-CHI-GB",
+    "venueId": "original-city-stadium",
+    "venue": "Original City Stadium",
+    "repoResult": [
+      1930,
+      "1930-09-28",
+      "REG",
+      "CHI",
+      0,
+      "GB",
+      7,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "high",
+      "confirmations": [
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132307/1930.pdf#page=1"
+      ],
+      "historicalName": "City Stadium"
+    },
+    "sourcePage": "https://sports.ha.com/itm/football-collectibles/others/1930-chicago-bears-vs-green-bay-packers-broadside/a/7085-83341.s",
+    "directUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWJpj5EYP7pCpKmZ-aG3TFXaEFC3BVwl7lyl7UNFAE9KVLC6sFew3jzwHCnvkxP2yJmEhQJ54JQ-JoyKOjltFT-qVv3X2OBBC3XMvVIYNaf_KWEZ62oj3pfjBjXnw7uqxyRZrdJNQ7H5gN/s1600/1930_Bears-Packers_Broadside.jpg",
+    "subject": "Chicago Bears and Green Bay Packers at City Stadium",
+    "visualReview": "Black type on a light field in a dark frame. Pro League Football over both clubs, City Stadium, Green Bay, Sunday September 28 and admission from $1 to $2. The promotional copy mentions 1930.",
+    "author": "Original designer unidentified.",
+    "credit": "Heritage Auctions, sale 7085, lot 83341. Reproduction published by Chance Michaels, The Wearing of the Green (and Gold), October 17, 2013.",
+    "rights": "No reuse permission established for the reproduction. Original publication date and rights to the catalog image are separate questions.",
+    "restrictions": "Link to the source page only. Do not host or embed the image. No trademark, advertising or endorsement rights inferred.",
+    "confidence": "high",
+    "evidenceUrls": [
+      "https://sports.ha.com/itm/football-collectibles/others/1930-chicago-bears-vs-green-bay-packers-broadside/a/7085-83341.s",
+      "https://packersuniforms.blogspot.com/2013/10/auction-gold-1930-packers-bears.html",
+      "https://www.packers.com/schedule/1930/",
+      "https://www.profootballarchives.com/1930nfl-boxscores.html",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132307/1930.pdf#page=1"
+    ],
+    "state": "link-only",
+    "rationale": "Heritage identifies an original advertising broadside for the 7–0 game on this date. The image inspected is the auction reproduction on the linked secondary page. Use the credited secondary page if the auction page is unavailable.",
+    "publicationDate": null,
+    "sourceCheck": "Heritage catalog description verified via web retrieval. Local automated request returned HTTP 403. Secondary page and both its full and small reproductions returned HTTP 200. Visual review used the 397 × 530 reproduction.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 1200,
+      "height": 1600,
+      "bytes": 376087,
+      "sha256": "fe52a79a965a9f841a04ca70c933f140a65b74ce85adab7889edbc67fc90af35",
+      "inspected": true,
+      "checked": "2026-12-29"
+    }
+  },
+  {
+    "type": "game handbill",
+    "year": 1930,
+    "date": "1930-10-12",
+    "gameId": "1930-10-12-frankford-GB",
+    "venueId": "original-city-stadium",
+    "venue": "Original City Stadium",
+    "repoResult": [
+      1930,
+      "1930-10-12",
+      "REG",
+      "frankford",
+      12,
+      "GB",
+      27,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "medium",
+      "confirmations": [
+        "https://www.nflskybox.com/scheduleWeekly.php?lid=0&sid=1930&wid=5"
+      ],
+      "historicalName": "City Stadium"
+    },
+    "sourcePage": "https://huntauctions.com/live/imageviewer.cfm?auction_num=70&lot_num=143&lot_qual=",
+    "directUrl": "https://huntauctions.com/live/img70/143.jpg",
+    "subject": "Frankford Yellow Jackets and Green Bay Packers at City Stadium",
+    "visualReview": "Orange-red headline and text on cream stock. Two bordered side columns flank the Sunday October 12 pairing, ticket notice, 2 p.m. kickoff and City Stadium in Green Bay.",
+    "author": "Green Bay Packers, issuer. Individual designer unidentified.",
+    "credit": "Hunt Auctions, auction 70, lot 143.",
+    "rights": "No reuse permission established for the reproduction. Original publication date and rights to the catalog image are separate questions.",
+    "restrictions": "Link to the source page only. Do not host or embed the image. No trademark, advertising or endorsement rights inferred.",
+    "confidence": "high",
+    "evidenceUrls": [
+      "https://huntauctions.com/live/imageviewer.cfm?auction_num=70&lot_num=143&lot_qual=",
+      "https://www.packers.com/schedule/1930/",
+      "https://www.profootballarchives.com/1930nfl-boxscores.html",
+      "https://www.nflskybox.com/scheduleWeekly.php?lid=0&sid=1930&wid=5"
+    ],
+    "state": "link-only",
+    "rationale": "Hunt identifies this as a Packers bulletin issued before the game. This is the promotional face of a two-sided handbill, not a program. The reference to Philadelphia means Frankford, not the later Eagles.",
+    "publicationDate": null,
+    "sourceCheck": "HTTP 200, primary source inspected.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 1000,
+      "height": 674,
+      "bytes": 797432,
+      "sha256": "a65187683848aa28b08a5390590d495800f8aef3b6cae9e3c7fce4bcf1d18485",
+      "inspected": true,
+      "checked": "2026-12-29"
+    }
+  },
+  {
+    "type": "game broadside",
+    "year": 1932,
+    "date": "1932-10-23",
+    "gameId": "1932-10-23-brooklyn-GB",
+    "venueId": "original-city-stadium",
+    "venue": "Original City Stadium",
+    "repoResult": [
+      1932,
+      "1932-10-23",
+      "REG",
+      "brooklyn",
+      0,
+      "GB",
+      13,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "high",
+      "confirmations": [
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132425/1932.pdf#page=2"
+      ],
+      "historicalName": "City Stadium"
+    },
+    "sourcePage": "https://huntauctions.com/live/imageviewer_online.cfm?auction_num=18&lot_num=73&lot_qual=",
+    "directUrl": "https://huntauctions.com/imgfeb04/73.jpg",
+    "subject": "Benny Friedman’s Brooklyn Dodgers and the Green Bay Packers",
+    "visualReview": "Green ink on light stock. A roster column accompanies the two club names, Jack Grossman, City Stadium in Green Bay, a 2 p.m. kickoff and Sunday October 23.",
+    "author": "Original designer unidentified.",
+    "credit": "Hunt Auctions, auction 18, lot 73.",
+    "rights": "No reuse permission established for the reproduction. Original publication date and rights to the catalog image are separate questions.",
+    "restrictions": "Link to the source page only. Do not host or embed the image. No trademark, advertising or endorsement rights inferred.",
+    "confidence": "high",
+    "evidenceUrls": [
+      "https://huntauctions.com/live/imageviewer_online.cfm?auction_num=18&lot_num=73&lot_qual=",
+      "https://www.packers.com/schedule/1932/",
+      "https://www.sportsantiques.com/mastro4_06.htm",
+      "https://www.profootballarchives.com/1932nfl-boxscores.html",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132425/1932.pdf#page=2"
+    ],
+    "state": "link-only",
+    "rationale": "Hunt dates it to the 1930s. The only qualifying Brooklyn–Green Bay game on October 23 was Sunday in 1932, a 13–0 Packers win. A separate auction index lists 1933, when October 23 was Monday and the teams did not play. The Packers schedule shows Dodgers with a conflicting secondary Yankees label. Use the printed club and the project record. The online auction link is required because the generic item button opens an unrelated baseball item.",
+    "publicationDate": null,
+    "sourceCheck": "HTTP 200, primary source inspected.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 300,
+      "height": 280,
+      "bytes": 88834,
+      "sha256": "7de27a464d45bf4dfa4595942044d5e9ca5c3efac80e6f030b879deac50b94ac",
+      "inspected": true,
+      "checked": "2026-12-29"
+    }
+  }
+]

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "fenway-park",
+    "year": 1938,
+    "exactSeason": false,
+    "archiveOnly": true,
+    "file": "d/dd/Baseball%2C_Fenway_Park_-_DPLA_-_3bb2c9a20a27b9f993efd6be2874e1cd.jpg",
+    "caption": "Fenway Park grandstand · baseball, 1938",
+    "alt": "Fenway Park’s box seats, packed right-field stands, foul pole and roof girders seen along the foul line during baseball.",
+    "byline": "John B. Sanromá · Boston Public Library",
+    "creator": "John B. Sanromá",
+    "subject": "Baseball, Fenway Park",
+    "credit": "John B. Sanromá Photograph Collection, Boston Public Library, Arts Department, 35 mm nitrate negative 2A-26, 22_03_02A_026_0030, via Digital Commonwealth and DPLA/Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Baseball,_Fenway_Park_-_DPLA_-_3bb2c9a20a27b9f993efd6be2874e1cd.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Baseball%2C_Fenway_Park_-_DPLA_-_3bb2c9a20a27b9f993efd6be2874e1cd.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Baseball%2C_Fenway_Park_-_DPLA_-_3bb2c9a20a27b9f993efd6be2874e1cd.jpg/960px-Baseball%2C_Fenway_Park_-_DPLA_-_3bb2c9a20a27b9f993efd6be2874e1cd.jpg",
+    "originalCatalog": "https://www.digitalcommonwealth.org/search/commonwealth:b277c878m",
+    "archivePreview": "https://bpldcassets.blob.core.windows.net/derivatives/images/commonwealth:jw82gt47q/image_access_800.jpg",
+    "archivePreviewSha256": "8d86f60dae80d34a95889c849eb9d50007e0d54501370ae31beb3b6405b2c6d2",
+    "rights": "Boston Public Library states No Copyright – United States and no known use restrictions on the item record.",
+    "license": [
+      "No Copyright – United States",
+      "https://rightsstatements.org/page/NoC-US/1.0/"
+    ],
+    "restrictions": "US only. Keep collection, date, creator and item attribution. No international rights assurance or endorsement. Show as 1938 baseball context only.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET catalog, published 800 px preview and visual inspection. Commons metadata and original BPL negative number matched. GET Commons full JPEG 6323 × 4413 and 960px preview. Visual comparison successful.",
+      "sha256": "bc6efa1f4027c4c20f3277ce67c66ac0e52f398b6fd907994e3358df50fe906b",
+      "previewSha256": "cca1a9bedfbafdc246024be48c0fbdfff9e2c5390c2ae708916a324184955c8a"
+    },
+    "confidence": "High for venue, creator, image content and 1938 capture year from accompanying material. Moderate for earlier grandstand comparison only.",
+    "periodNote": "The April 1934 reconstruction established the pictured covered stands. The 1936 left-field wall net is outside this view. Stop before the 1939 third-base glare screen and the 1940 changes to seating and bullpens. Never infer identical measurements, an NFL event or a 1934–36 capture.",
+    "evidence": [
+      "https://www.digitalcommonwealth.org/search/commonwealth:b277c878m",
+      "https://www.mlb.com/redsox/ballpark/museum/timeline/1930-1939",
+      "https://www.mlb.com/redsox/ballpark/museum/timeline/1940-1949",
+      "https://a.espncdn.com/mlb/s/2000/1103/855296.html",
+      "https://sabr.org/bioproj/park/Fenway-Park-Boston/",
+      "https://ballparks.com/baseball/american/fenway.htm"
+    ],
+    "status": "display-candidate",
+    "applicability": {
+      "firstSeason": 1934,
+      "lastSeason": 1936,
+      "captureDate": "1938",
+      "basis": "Grandstand only, representative of the rebuilt pre-1940 stand. Only 1936 falls fully after the net installation. Limit to 1936 if configuration must match beyond the visible stand. Reject 1933 and 1944–48.",
+      "needsSeparateRangeApproval": true
+    }
+  },
+  {
+    "id": "fenway-park",
+    "year": 1938,
+    "exactSeason": false,
+    "archiveOnly": true,
+    "file": "4/44/Baseball%2C_Fenway_Park_-_DPLA_-_b8a9915157c301e530f41539fa036834.jpg",
+    "caption": "Fenway Park grandstand · baseball, 1938",
+    "alt": "Young baseball players walk in front of Fenway Park’s crowded roofed grandstand and press box.",
+    "byline": "John B. Sanromá · Boston Public Library",
+    "creator": "John B. Sanromá",
+    "subject": "Baseball, Fenway Park",
+    "credit": "John B. Sanromá Photograph Collection, Boston Public Library, Arts Department, 35 mm nitrate negative 2A-26, 22_03_02A_026_0044, via Digital Commonwealth and DPLA/Wikimedia Commons",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Baseball%2C_Fenway_Park_-_DPLA_-_b8a9915157c301e530f41539fa036834.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Baseball%2C_Fenway_Park_-_DPLA_-_b8a9915157c301e530f41539fa036834.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Baseball%2C_Fenway_Park_-_DPLA_-_b8a9915157c301e530f41539fa036834.jpg/960px-Baseball%2C_Fenway_Park_-_DPLA_-_b8a9915157c301e530f41539fa036834.jpg",
+    "originalCatalog": "https://www.digitalcommonwealth.org/search/commonwealth:pk02mn89k",
+    "archivePreview": "https://bpldcassets.blob.core.windows.net/derivatives/images/commonwealth:s178d391t/image_access_800.jpg",
+    "archivePreviewSha256": "eb399f9696142c9cd064b43cedec0dec202d8ac2a0278b5f7004d96c7cdd1801",
+    "rights": "Boston Public Library states No Copyright – United States and no known use restrictions on the item record.",
+    "license": [
+      "No Copyright – United States",
+      "https://rightsstatements.org/page/NoC-US/1.0/"
+    ],
+    "restrictions": "US only. Keep collection, date, creator and item attribution. No international rights assurance or endorsement. Show as 1938 baseball context only.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET catalog, published 800 px preview and visual inspection. Commons full JPEG 6323 × 4413, SHA-256 a561cd4231cc14fb8689571e459f5672224eb1659bd14b211603f99a11e70c74 and 960px preview both loaded."
+    },
+    "confidence": "High for venue, creator, image content and 1938 capture year from accompanying material. Moderate for earlier grandstand comparison only.",
+    "periodNote": "The April 1934 reconstruction established the pictured covered stands. The 1936 left-field wall net is outside this view. Stop before the 1939 third-base glare screen and the 1940 changes to seating and bullpens. Never infer identical measurements, an NFL event or a 1934–36 capture.",
+    "evidence": [
+      "https://www.digitalcommonwealth.org/search/commonwealth:pk02mn89k",
+      "https://www.mlb.com/redsox/ballpark/museum/timeline/1930-1939",
+      "https://www.mlb.com/redsox/ballpark/museum/timeline/1940-1949",
+      "https://a.espncdn.com/mlb/s/2000/1103/855296.html",
+      "https://sabr.org/bioproj/park/Fenway-Park-Boston/",
+      "https://ballparks.com/baseball/american/fenway.htm"
+    ],
+    "status": "display-candidate",
+    "applicability": {
+      "firstSeason": 1934,
+      "lastSeason": 1936,
+      "captureDate": "1938",
+      "basis": "Grandstand only, representative of the rebuilt pre-1940 stand. Only 1936 falls fully after the net installation. Limit to 1936 if configuration must match beyond the visible stand. Reject 1933 and 1944–48.",
+      "needsSeparateRangeApproval": true
+    }
+  },
+  {
+    "id": "memorial-stadium-(champaign)",
+    "year": 2002,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "5/5b/Memorial_Stadium_%28Champaign%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Memorial_Stadium_(Champaign).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Memorial_Stadium_%28Champaign%29.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Memorial_Stadium_%28Champaign%29.jpg/960px-Memorial_Stadium_%28Champaign%29.jpg",
+    "captureDate": "2004-09-04",
+    "caption": "Memorial Stadium, Champaign · September 2004, college game day",
+    "subject": "Spectators approach gates 22 and 24 of the old west facade before Illinois played Florida A&M.",
+    "alt": "Spectators approach gates 22 and 24 of the old west facade before Illinois played Florida A&M.",
+    "creator": "EnakoNosaj",
+    "credit": "EnakoNosaj at English Wikipedia, via Wikimedia Commons.",
+    "byline": "EnakoNosaj · CC BY-SA 3.0",
+    "rights": "Commons offers CC BY-SA 3.0.",
+    "restrictions": "Keep author, source and license links. Identify edits or cropping. No endorsement or NFL event claim. Use compatible share-alike terms for adaptations.",
+    "periodNote": "Illinois documents the 1991–92 work, 2002 Bears tenancy and locker room and scoreboard changes, then major reconstruction in 2006–08. Compare the pre-renovation facade only. Exclude the later west side and avoid inferring the playing surface. Photographer dates the view to 2004. The 2006 date records upload.",
+    "evidence": [
+      "https://fightingillini.com/facilities/memorial-stadium/64",
+      "https://fightingillini.com/news/2006/11/27/Let_The_Renaissance_Begin_",
+      "https://fightingillini.com/news/2006/5/11/Memorial_Stadium_Renovation_Receives_Board_of_Trustees_Approval"
+    ],
+    "availability": {
+      "sha256": "fff22ed9b5aa6721cf92726e97eb9f28e622839d35bcd37ea14f9d5de666d2ef",
+      "bytes": 1748767,
+      "width": 2048,
+      "height": 1536,
+      "previewSHA256": "b6f603747f324a4245d005e42218a2e09d867c36d3874a1a2f820732c09b12f5",
+      "previewBytes": 229075,
+      "previewWidth": 960,
+      "previewHeight": 720,
+      "checked": "2026-12-29",
+      "method": "GET source and original. Decoded and inspected image. Also decoded the 960 px preview where listed.",
+      "status": 200,
+      "previewStatus": 200
+    },
+    "confidence": "High for identification. Moderate for the bounded architectural comparison.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "applicability": {
+      "captureDate": "2004-09-04",
+      "firstSeason": 2002,
+      "lastSeason": 2002,
+      "basis": "Illinois documents the 1991–92 work, 2002 Bears tenancy and locker room and scoreboard changes, then major reconstruction in 2006–08. Compare the pre-renovation facade only. Exclude the later west side and avoid inferring the playing surface. Photographer dates the view to 2004. The 2006 date records upload.",
+      "needsSeparateRangeApproval": true
+    }
+  }
+]

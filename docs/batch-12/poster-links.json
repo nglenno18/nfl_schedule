@@ -1,0 +1,189 @@
+[
+  {
+    "id": "media-fa3180690d25",
+    "label": "Poster · 49ers vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2021-09-19",
+    "credit": "Tom Whalen · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2021-09-19-SF-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-24abfe92ab18",
+    "label": "Poster · Chiefs vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2021-10-03",
+    "credit": "Rain Demetri · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2021-10-03-KC-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-3be5939860fe",
+    "label": "Poster · Buccaneers vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2021-10-14",
+    "credit": "Victoria Veltri · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2021-10-14-TB-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-c264b2ee54c0",
+    "label": "Poster · Chargers vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2021-11-07",
+    "credit": "Tara Jacoby · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2021-11-07-LAC-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-c8b269bfaa23",
+    "label": "Poster · Saints vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2021-11-21",
+    "credit": "Alloyius Mcilwaine · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2021-11-21-NO-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-ae0a69bd3c9f",
+    "label": "Poster · Washington vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2021-12-21",
+    "credit": "Dave Perillo · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2021-12-21-WAS-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-56434e6c5856",
+    "label": "Poster · Giants vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2021-12-26",
+    "credit": "David Sampson · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2021-12-26-NYG-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-6e63a0633f47",
+    "label": "Poster · Cowboys vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2021/",
+    "period": "2022-01-08",
+    "credit": "Marisa Velázquez-Rivas · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-01-08-DAL-PHI",
+    "start": 2021,
+    "end": 2022
+  },
+  {
+    "id": "media-d197bff54955",
+    "label": "Poster · Giants vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2023-01-08",
+    "credit": "James Boyle · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2023-01-08-NYG-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-213a63ca252e",
+    "label": "Poster · Saints vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2023-01-01",
+    "credit": "Hannah Agosta · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2023-01-01-NO-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-337001c613f2",
+    "label": "Poster · Titans vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2022-12-04",
+    "credit": "Jason Piperberg · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-12-04-TEN-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-777628fdb897",
+    "label": "Poster · Packers vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2022-11-27",
+    "credit": "Hap · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-11-27-GB-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-8eff57eb71d7",
+    "label": "Poster · Commanders vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2022-11-14",
+    "credit": "Tiff Urquhart · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-11-14-WAS-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-73ff240ff5a2",
+    "label": "Poster · Steelers vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2022-10-30",
+    "credit": "Veronica Gilman · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-10-30-PIT-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-063a3b4cc606",
+    "label": "Poster · Cowboys vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2022-10-16",
+    "credit": "Rachel Perciphone · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-10-16-DAL-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-fa076d8f9ee0",
+    "label": "Poster · Jaguars vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2022-10-02",
+    "credit": "Ryan Lynn · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-10-02-JAX-PHI",
+    "start": 2022,
+    "end": 2023
+  },
+  {
+    "id": "media-c47c59c15b69",
+    "label": "Poster · Vikings vs. Eagles",
+    "source": "https://www.philadelphiaeagles.com/game-day/poster-series/2022/",
+    "period": "2022-09-19",
+    "credit": "Keni Thomas · Philadelphia Eagles",
+    "rights": "REF",
+    "gameId": "2022-09-19-MIN-PHI",
+    "start": 2022,
+    "end": 2023
+  }
+]

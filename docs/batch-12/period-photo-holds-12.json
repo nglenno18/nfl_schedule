@@ -1,0 +1,189 @@
+[
+  {
+    "id": "pontiac-silverdome",
+    "year": 1999,
+    "date": "1999-03-28",
+    "dateQualification": "Strong cross-source reconstruction, not an exposure date from the state raster itself. Both independently inspected USGS frames covering 42.64575 N, 83.25455 W show the dome and adjoining structure on 28 March 1999. USDA's Oakland inventory lists the NAPP3 flight only for 1999 in 1997–2000. USDA lists its holdings as BW, while the actual USGS frames are color infrared. The state service is named for the multi-year 1998 series. Do not describe this as a 1998 exposure or identify a unique source frame without the tile production log.",
+    "applicability": {
+      "exactYear": 1999,
+      "exactYearGames": 8,
+      "conditionalFrom": 1985,
+      "conditionalTo": 2001,
+      "conditionalGamesIncludingExact": 137,
+      "scope": "Roof profile only, subject to review. The March 4, 1985 collapse ended the original roof era. The 2000 team guide dates replacement to March–June 1985. The district court describes the new lower profile, January 1999 tear and temporary repairs, July 1999 permanent repairs and continuing use of the same roof system. The photograph falls between repairs. Only use if both repairs are treated as maintenance for a reference to the overall shape. No inferred unchanged interior, site, neighboring structures or identical membrane condition. 2001 is the last mapped season, not a roof change. Do not expand automatically."
+    },
+    "sourcePage": "https://imagery.michigan.gov/server/rest/services/Michigan_NAPP_1998/ImageServer/3898?f=pjson",
+    "directUrl": "https://imagery.michigan.gov/server/rest/services/Michigan_NAPP_1998/ImageServer/exportImage?bbox=-83.25630,42.64446,-83.25280,42.64704&bboxSR=4326&imageSR=3857&size=440,440&format=jpg&f=image",
+    "subject": "Pontiac Silverdome exterior roof, Pontiac, Michigan. Color-infrared survey, no game.",
+    "visualReview": "Inspected the actual 440 × 440 state export. Full pale inflated roof and polygonal perimeter, dark northwest shadow and portions of the radially arranged entry walks are visible. Surrounding practice structure excluded. Preserve full image without further cropping. Roof highlights obscure panel detail.",
+    "creator": "National Aerial Photography Program, U.S. Geological Survey. Individual photographer not identified.",
+    "credit": "National Aerial Photography Program imagery courtesy of the U.S. Geological Survey. Orthophoto detail via State of Michigan, Michigan_1998_3021.",
+    "rights": "USGS EROS identifies federal aerial orthophotography as public-domain material and requests source credit. State image service lists no separate copyright or license text. Verify state delivery and reuse terms before activation. Independent of Oakland County imagery.",
+    "restrictions": "Archive reference only. Retain capture qualification, infrared context, attribution and January–July 1999 repair caveat. No automatic approval for state redistribution or hotlinking.",
+    "confidence": "High venue and year, strong inferred day, medium for state delivery rights and conditional range.",
+    "status": "conditional",
+    "rationale": "First general exterior candidate. Recommend review of the single pinned roof export. Hold broader use pending clearance of state distribution, date linkage and treatment of the documented 1999 repairs. No activation.",
+    "delivery": {
+      "checked": "2026-12-29",
+      "result": "Two identical JPEG responses via shell, HTTP 200, 440 × 440, 26220 bytes. Browser embedding not tested.",
+      "sha256": "f19cef54f8814c04cf1e03c88c6360ab560909578a1ec38bcd39b0f71bee75bb",
+      "alternative": "https://imagery.michigan.gov/server/rest/services/Michigan_NAPP_1998/ImageServer/exportImage?bbox=-83.25865,42.64386,-83.25045,42.64764&bboxSR=4326&imageSR=3857&size=960,600&format=jpg&f=image",
+      "alternativeReview": "Wider aerial visually reviewed with roof, surrounding lots, ramps, attached smaller white structure east and reddish field. 1999 only because practice structure dates are unverified. Same exposure, no additive gain. Twice fetched, HTTP 200 JPEG 960 × 600, 80071 bytes.",
+      "alternativeSha256": "7fbd65edf7bd1d280596115748fb4c59340f90d4d898a9bee8e0b4de1494b3cf"
+    },
+    "evidence": {
+      "service": "https://imagery.michigan.gov/server/rest/services/Michigan_NAPP_1998/ImageServer",
+      "seriesBackgroundOnly": "https://lter.kbs.msu.edu/maps/air_photos/1998%20doq%20metadata.htm",
+      "countyFlightInventory": "https://services.arcgis.com/LLVEmB8Lsae3Um4s/arcgis/rest/services/Historical_Availability_Hosted_Feature_Layer_2023/FeatureServer/0/query?geometry=-83.25455,42.64575&geometryType=esriGeometryPoint&inSR=4326&outFields=%2A&returnGeometry=false&f=pjson",
+      "USGSframes": [
+        {
+          "sourcePage": "https://earthexplorer.usgs.gov/scene/metadata/full/5e83a396ee5f70de/NP0NAPP009975045/",
+          "directUrl": "https://ims.cr.usgs.gov/browse/aircraft/phoenix/napp/1CWT/1CWT21022/1CWT21022_045.jpg",
+          "visualReview": "800 × 722 browse, roof upper right near highway junction, too small for display."
+        },
+        {
+          "sourcePage": "https://earthexplorer.usgs.gov/scene/metadata/full/5e83a396ee5f70de/NP0NAPP009975094/",
+          "directUrl": "https://ims.cr.usgs.gov/browse/aircraft/phoenix/napp/1CWT/1CWT21022/1CWT21022_094.jpg",
+          "visualReview": "800 × 722 browse, pale roof and satellite structure near top, left of center. Evidence only."
+        }
+      ],
+      "program": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-aerial-photography-program-napp",
+      "creditPolicy": "https://www.usgs.gov/centers/eros/data-citation",
+      "roofHistorySectionII": "https://law.justia.com/cases/federal/district-courts/michigan/miedce/2:2013cv13382/283548/73/",
+      "completion": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-2000-detroit-lions-media-guide.pdf#page=361",
+      "venue": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/pontiac-silverdome"
+    }
+  },
+  {
+    "id": "research-bakerbowl",
+    "year": 1929,
+    "exactSeason": false,
+    "archiveOnly": true,
+    "subject": "Baker Bowl and North Broad Street station aerial, September 1929",
+    "alt": "Baker Bowl seen from above with the railway station in North Philadelphia.",
+    "creator": "Attributed to George D. McDowell on Commons, photographer unconfirmed.",
+    "credit": "George D. McDowell Philadelphia Evening Bulletin Photographs, Temple University Libraries, Urban Archives, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Baker_Bowl_and_North_Broad_Street_station_aerial%2C_September_1929.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/91/Baker_Bowl_and_North_Broad_Street_station_aerial%2C_September_1929.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Baker_Bowl_and_North_Broad_Street_station_aerial%2C_September_1929.jpg/960px-Baker_Bowl_and_North_Broad_Street_station_aerial%2C_September_1929.jpg",
+    "rights": "Commons tags public domain in the United States for publication without notice. Original record and publication basis need confirmation.",
+    "restrictions": "Hold. No approved display or season assignment.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Commons file page and 1160 × 702 crop, direct and thumbnail visibly checked. Temple original record not independently readable."
+    },
+    "confidence": "High venue, moderate date, insufficient evidence of unchanged configuration.",
+    "periodNote": "Seamheads lists 20,000 seats and 40 ft right-field wall in 1929, 18,800 seats and 55 ft in 1930. Ballparks confirms the capacity break but has different fence history. This tighter crop does not solve the date mismatch.",
+    "evidence": [
+      "https://commons.wikimedia.org/wiki/File:North_Philadelphia_aerial_photo,_September_1929.jpg",
+      "https://digital.library.temple.edu/digital/collection/p15037coll3/id/258/",
+      "https://seamheads.com/ballparks/ballpark.php?parkID=PHI09",
+      "https://ballparks.com/baseball/national/bakerb.htm",
+      "https://sabr.org/bioproj/park/baker-bowl-philadelphia/"
+    ],
+    "status": "hold",
+    "applicability": {
+      "firstSeason": null,
+      "lastSeason": null,
+      "captureDate": "1929-09",
+      "basis": "Parent file reports 15 September 1929. No supported 1931 or 1933–35 assignment.",
+      "needsSeparateRangeApproval": true
+    }
+  },
+  {
+    "id": "chicago-stadium",
+    "year": 1932,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "b/b9/Chicago_Stadium_1930.jpeg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Stadium_1930.jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Chicago_Stadium_1930.jpeg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Chicago_Stadium_1930.jpeg/960px-Chicago_Stadium_1930.jpeg",
+    "captureDate": "1930",
+    "caption": "Chicago Stadium · hockey, 1930",
+    "subject": "Chicago Stadium seating surrounding a rink prepared for the Blackhawks.",
+    "alt": "Chicago Stadium seating surrounding a rink prepared for the Blackhawks.",
+    "creator": "Unknown photographer",
+    "credit": "The Sporting News Archives, via Wikimedia Commons.",
+    "byline": "Unknown photographer",
+    "rights": "Confirm first publication. The no-notice template covers 1931–77 but the item is dated 1930.",
+    "restrictions": "Credit source and collection. US rights statement only. No endorsement or event identification.",
+    "periodNote": "Hold. A hockey layout does not show the altered indoor field for the December 1932 playoff. Confirm publication and seek an actual football setup.",
+    "evidence": [
+      "https://www.chicagobears.com/news/bears-played-nfl-s-first-indoor-game-12689196",
+      "https://www.profootballhof.com/football-history/the-first-playoff-game"
+    ],
+    "availability": {
+      "sha256": "2b85e5dac67653e786e61087d242ef69cc18beca2a9ba582ef363565c1a20c74",
+      "bytes": 1278615,
+      "width": 3646,
+      "height": 2359,
+      "previewSHA256": "d6a6c73f68c59ed630f39c4b9c06c72c96db7620d612b8f4a03f97650828c389",
+      "previewBytes": 170826,
+      "previewWidth": 960,
+      "previewHeight": 621,
+      "checked": "2026-12-29",
+      "method": "GET source and original. Decoded and inspected image. Also decoded the 960 px preview where listed.",
+      "status": 200,
+      "previewStatus": 200
+    },
+    "confidence": "High for identification. Moderate for the bounded architectural comparison.",
+    "applicability": {
+      "captureDate": "1930",
+      "firstSeason": 1932,
+      "lastSeason": 1932,
+      "basis": "Hold. A hockey layout does not show the altered indoor field for the December 1932 playoff. Confirm publication and seek an actual football setup.",
+      "needsSeparateRangeApproval": true,
+      "conditionalOnly": true
+    },
+    "status": "hold"
+  },
+  {
+    "id": "research-borchertfield",
+    "year": 1922,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "1/19/BorchertField_1911.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:BorchertField_1911.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/BorchertField_1911.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/BorchertField_1911.jpg/960px-BorchertField_1911.jpg",
+    "captureDate": "postmarked 1911-10-30",
+    "caption": "Milwaukee ballpark · postmarked 1911",
+    "subject": "Hand-tinted postcard showing the covered grandstand exterior and a crowd on the street.",
+    "alt": "Hand-tinted postcard showing the covered grandstand exterior and a crowd on the street.",
+    "creator": "Unknown photographer",
+    "credit": "Unidentified publisher and photographer, 1911 postcard via Wikimedia Commons.",
+    "byline": "Unknown photographer",
+    "rights": "Commons identifies US public domain for early publication.",
+    "restrictions": "Credit source and collection. US rights statement only. No endorsement or event identification.",
+    "periodNote": "Hold carried from Batches 8–9. SABR dates a grandstand expansion to 1910 and only minor changes before the 1935 lights. A postmark puts an upper bound on exposure but cannot prove the picture follows the expansion. Verify visible construction before any use. Renamed in 1927.",
+    "evidence": [
+      "https://sabr.org/bioproj/park/borchert-field-milwaukee/"
+    ],
+    "availability": {
+      "sha256": "c94fd7b7cf98f52f144f9840e20eb07e9e4c9ab2bf05ea43c3eb3eb15233f934",
+      "bytes": 644224,
+      "width": 970,
+      "height": 600,
+      "previewSHA256": "45730508c01cbc26d74a96d65f4eedce8f004b090ed6359cfcfa846507da90a9",
+      "previewBytes": 202860,
+      "previewWidth": 960,
+      "previewHeight": 594,
+      "checked": "2026-12-29",
+      "method": "GET source and original. Decoded and inspected image. Also decoded the 960 px preview where listed.",
+      "status": 200,
+      "previewStatus": 200
+    },
+    "confidence": "High for identification. Moderate for the bounded architectural comparison.",
+    "endYear": 1933,
+    "applicability": {
+      "captureDate": "postmarked 1911-10-30",
+      "firstSeason": 1922,
+      "lastSeason": 1933,
+      "basis": "Hold carried from Batches 8–9. SABR dates a grandstand expansion to 1910 and only minor changes before the 1935 lights. A postmark puts an upper bound on exposure but cannot prove the picture follows the expansion. Verify visible construction before any use. Renamed in 1927.",
+      "needsSeparateRangeApproval": true,
+      "conditionalOnly": true
+    },
+    "status": "hold"
+  }
+]

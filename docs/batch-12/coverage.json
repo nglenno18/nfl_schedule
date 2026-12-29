@@ -1,0 +1,1467 @@
+{
+  "base": "9ac0aa1927070071b8a34a35d10a77bc69128298",
+  "scope": "1920–2022. Cumulative research scenarios. Counts represent eligibility. Each game contributes to both participant IDs. Poster links never illustrate cards.",
+  "scenarios": [
+    {
+      "name": "Existing builder, no new pins",
+      "venues": [
+        "research-harvardstadium",
+        "memorial-stadium-(champaign)",
+        "alamo-dome"
+      ],
+      "illustratedCards": 2153,
+      "gain": 18,
+      "venuesWithGeneralView": 92
+    },
+    {
+      "name": "Including bounded Commons ranges",
+      "venues": [
+        "research-bellevueparkstadium",
+        "fenway-park",
+        "research-harvardstadium",
+        "husky-stadium",
+        "memorial-stadium-(champaign)",
+        "alamo-dome"
+      ],
+      "illustratedCards": 2202,
+      "gain": 67,
+      "venuesWithGeneralView": 95
+    },
+    {
+      "name": "Including conditional Carson endpoint",
+      "venues": [
+        "research-bellevueparkstadium",
+        "fenway-park",
+        "research-harvardstadium",
+        "husky-stadium",
+        "memorial-stadium-(champaign)",
+        "alamo-dome",
+        "stubhub-center"
+      ],
+      "illustratedCards": 2209,
+      "gain": 74,
+      "venuesWithGeneralView": 96
+    }
+  ],
+  "totals": {
+    "before": {
+      "games": 16492,
+      "illustratedCards": 2135,
+      "photoEligible": 2108,
+      "eventPhotos": 70,
+      "generalView": 2051,
+      "programEligible": 27,
+      "illustrationEligible": 8,
+      "posterLinks": 30
+    },
+    "after": {
+      "games": 16492,
+      "illustratedCards": 2209,
+      "photoEligible": 2182,
+      "eventPhotos": 70,
+      "generalView": 2125,
+      "programEligible": 27,
+      "illustrationEligible": 8,
+      "posterLinks": 47
+    },
+    "changes": {
+      "illustratedCards": {
+        "before": 2135,
+        "after": 2209,
+        "gain": 74
+      },
+      "photoEligible": {
+        "before": 2108,
+        "after": 2182,
+        "gain": 74
+      },
+      "generalView": {
+        "before": 2051,
+        "after": 2125,
+        "gain": 74
+      },
+      "posterLinks": {
+        "before": 30,
+        "after": 47,
+        "gain": 17
+      }
+    }
+  },
+  "venues": {
+    "named": 167,
+    "generalBefore": 89,
+    "generalAfter": 96,
+    "zeroBefore": 73,
+    "zeroAfter": 66
+  },
+  "configurationScope": "Selected archive windows at nine venues. Open windows can require further subdivision. No league-wide configuration denominator has been established.",
+  "configurations": [
+    {
+      "id": "research-bellevueparkstadium",
+      "first": 1923,
+      "last": 1924,
+      "feature": "Brewery boundary and sideline",
+      "status": "candidate",
+      "games": 12,
+      "before": 0,
+      "projected": 12
+    },
+    {
+      "id": "fenway-park",
+      "first": 1933,
+      "last": 1933,
+      "feature": "Before reconstruction",
+      "status": "open",
+      "games": 6,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "fenway-park",
+      "first": 1934,
+      "last": 1936,
+      "feature": "Rebuilt covered grandstand",
+      "status": "candidate",
+      "games": 21,
+      "before": 0,
+      "projected": 21
+    },
+    {
+      "id": "fenway-park",
+      "first": 1944,
+      "last": 1948,
+      "feature": "After seating and bullpen changes, investigate further subdivisions",
+      "status": "open",
+      "games": 25,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "research-harvardstadium",
+      "first": 1970,
+      "last": 1970,
+      "feature": "Open permanent horseshoe before field work",
+      "status": "candidate",
+      "games": 7,
+      "before": 0,
+      "projected": 7
+    },
+    {
+      "id": "husky-stadium",
+      "first": 1994,
+      "last": 1994,
+      "feature": "Earlier surface and scoreboard",
+      "status": "open",
+      "games": 3,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "husky-stadium",
+      "first": 2000,
+      "last": 2001,
+      "feature": "Track and roofed decks during the first FieldTurf installation",
+      "status": "candidate",
+      "games": 16,
+      "before": 0,
+      "projected": 16
+    },
+    {
+      "id": "memorial-stadium-(champaign)",
+      "first": 2002,
+      "last": 2002,
+      "feature": "Facade before the west side reconstruction",
+      "status": "candidate",
+      "games": 8,
+      "before": 0,
+      "projected": 8
+    },
+    {
+      "id": "alamo-dome",
+      "first": 2005,
+      "last": 2005,
+      "feature": "Original north plaza and roof",
+      "status": "candidate",
+      "games": 3,
+      "before": 0,
+      "projected": 3
+    },
+    {
+      "id": "stubhub-center",
+      "first": 2017,
+      "last": 2017,
+      "feature": "Upgrade year, confirm timing",
+      "status": "open",
+      "games": 8,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "stubhub-center",
+      "first": 2018,
+      "last": 2018,
+      "feature": "After upgrades, before new branding",
+      "status": "conditional external",
+      "games": 7,
+      "before": 0,
+      "projected": 7
+    },
+    {
+      "id": "stubhub-center",
+      "first": 2019,
+      "last": 2019,
+      "feature": "New roof branding and plaza",
+      "status": "open",
+      "games": 7,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "pontiac-silverdome",
+      "first": 1975,
+      "last": 1984,
+      "feature": "Original inflated roof",
+      "status": "open",
+      "games": 75,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "pontiac-silverdome",
+      "first": 1985,
+      "last": 2001,
+      "feature": "Replacement roof, including temporary repairs in 1999",
+      "status": "held",
+      "games": 137,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "franklin-field",
+      "first": 1958,
+      "last": 1968,
+      "feature": "Grass before the surface conversion",
+      "status": "open",
+      "games": 75,
+      "before": 0,
+      "projected": 0
+    },
+    {
+      "id": "franklin-field",
+      "first": 1969,
+      "last": 1970,
+      "feature": "Early artificial turf",
+      "status": "reference only",
+      "games": 14,
+      "before": 0,
+      "projected": 0
+    }
+  ],
+  "matchedGameIds": {
+    "research-bellevueparkstadium": [
+      "1923-09-30-minn-GB",
+      "1923-10-07-stars-GB",
+      "1923-10-14-CHI-GB",
+      "1923-10-21-milwaukee-GB",
+      "1923-10-28-racine-GB",
+      "1923-11-25-duluth-GB",
+      "1923-11-29-hammond-GB",
+      "1924-10-12-kc24-GB",
+      "1924-10-19-milwaukee-GB",
+      "1924-10-26-minn-GB",
+      "1924-11-02-racine-GB",
+      "1924-11-09-duluth-GB"
+    ],
+    "fenway-park": [
+      "1934-10-07-NYG-WAS",
+      "1934-10-14-PIT-WAS",
+      "1934-10-21-PHI-WAS",
+      "1934-10-28-ARI-WAS",
+      "1934-11-04-GB-WAS",
+      "1934-11-11-CHI-WAS",
+      "1934-12-02-brooklyn-WAS",
+      "1935-09-29-brooklyn-WAS",
+      "1935-10-06-NYG-WAS",
+      "1935-10-13-DET-WAS",
+      "1935-11-03-PHI-WAS",
+      "1935-11-10-CHI-WAS",
+      "1935-11-24-ARI-WAS",
+      "1935-12-01-PIT-WAS",
+      "1936-10-04-NYG-WAS",
+      "1936-10-18-PHI-WAS",
+      "1936-11-01-ARI-WAS",
+      "1936-11-08-GB-WAS",
+      "1936-11-15-CHI-WAS",
+      "1936-11-22-brooklyn-WAS",
+      "1936-11-29-PIT-WAS"
+    ],
+    "research-harvardstadium": [
+      "1970-09-20-MIA-NE",
+      "1970-09-27-NYJ-NE",
+      "1970-10-04-IND-NE",
+      "1970-10-18-NYG-NE",
+      "1970-11-01-BUF-NE",
+      "1970-11-15-LAC-NE",
+      "1970-12-13-MIN-NE"
+    ],
+    "husky-stadium": [
+      "2000-09-10-LAR-SEA",
+      "2000-09-17-NO-SEA",
+      "2000-10-15-IND-SEA",
+      "2000-10-29-KC-SEA",
+      "2000-11-05-LAC-SEA",
+      "2000-11-26-DEN-SEA",
+      "2000-12-16-LV-SEA",
+      "2000-12-23-BUF-SEA",
+      "2001-09-23-PHI-SEA",
+      "2001-10-07-JAX-SEA",
+      "2001-10-14-DEN-SEA",
+      "2001-10-28-MIA-SEA",
+      "2001-11-11-LV-SEA",
+      "2001-12-02-LAC-SEA",
+      "2001-12-16-DAL-SEA",
+      "2002-01-06-KC-SEA"
+    ],
+    "memorial-stadium-(champaign)": [
+      "2002-09-08-MIN-CHI",
+      "2002-09-22-NO-CHI",
+      "2002-10-07-GB-CHI",
+      "2002-11-03-PHI-CHI",
+      "2002-11-10-NE-CHI",
+      "2002-11-24-DET-CHI",
+      "2002-12-15-NYJ-CHI",
+      "2002-12-29-TB-CHI"
+    ],
+    "alamo-dome": [
+      "2005-10-02-BUF-NO",
+      "2005-10-16-ATL-NO",
+      "2005-12-24-DET-NO"
+    ],
+    "stubhub-center": [
+      "2018-09-09-KC-LAC",
+      "2018-09-30-SF-LAC",
+      "2018-10-07-LV-LAC",
+      "2018-11-18-DEN-LAC",
+      "2018-11-25-ARI-LAC",
+      "2018-12-09-CIN-LAC",
+      "2018-12-22-BAL-LAC"
+    ]
+  },
+  "posterGameIds": [
+    "2021-09-19-SF-PHI",
+    "2021-10-03-KC-PHI",
+    "2021-10-14-TB-PHI",
+    "2021-11-07-LAC-PHI",
+    "2021-11-21-NO-PHI",
+    "2021-12-21-WAS-PHI",
+    "2021-12-26-NYG-PHI",
+    "2022-01-08-DAL-PHI",
+    "2023-01-08-NYG-PHI",
+    "2023-01-01-NO-PHI",
+    "2022-12-04-TEN-PHI",
+    "2022-11-27-GB-PHI",
+    "2022-11-14-WAS-PHI",
+    "2022-10-30-PIT-PHI",
+    "2022-10-16-DAL-PHI",
+    "2022-10-02-JAX-PHI",
+    "2022-09-19-MIN-PHI"
+  ],
+  "excluded": {
+    "advertisementsWithOtherwiseEmptyCards": [
+      "1920-10-31-roch-buffalo",
+      "1921-10-02-det21-rock"
+    ],
+    "vintageReferences": 4,
+    "artifactHolds": 2,
+    "heldVenues": [
+      "pontiac-silverdome",
+      "research-bakerbowl",
+      "chicago-stadium",
+      "research-borchertfield"
+    ]
+  },
+  "modern": {
+    "range": [
+      2023,
+      2026
+    ],
+    "selectorComparisons": 1305,
+    "changes": 0
+  },
+  "datedDesignsThrough2026": 53,
+  "bySeason": {
+    "1923": {
+      "games": 88,
+      "illustratedCards": {
+        "before": 11,
+        "after": 18,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 11,
+        "after": 18,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 4,
+        "after": 11,
+        "gain": 7
+      }
+    },
+    "1924": {
+      "games": 80,
+      "illustratedCards": {
+        "before": 11,
+        "after": 16,
+        "gain": 5
+      },
+      "photoEligible": {
+        "before": 11,
+        "after": 16,
+        "gain": 5
+      },
+      "generalView": {
+        "before": 10,
+        "after": 15,
+        "gain": 5
+      }
+    },
+    "1934": {
+      "games": 61,
+      "illustratedCards": {
+        "before": 20,
+        "after": 27,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 20,
+        "after": 27,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 20,
+        "after": 27,
+        "gain": 7
+      }
+    },
+    "1935": {
+      "games": 54,
+      "illustratedCards": {
+        "before": 23,
+        "after": 30,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 22,
+        "after": 29,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 22,
+        "after": 29,
+        "gain": 7
+      }
+    },
+    "1936": {
+      "games": 55,
+      "illustratedCards": {
+        "before": 27,
+        "after": 34,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 27,
+        "after": 34,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 27,
+        "after": 34,
+        "gain": 7
+      }
+    },
+    "1970": {
+      "games": 189,
+      "illustratedCards": {
+        "before": 8,
+        "after": 15,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 8,
+        "after": 15,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 7,
+        "after": 14,
+        "gain": 7
+      }
+    },
+    "2000": {
+      "games": 259,
+      "illustratedCards": {
+        "before": 16,
+        "after": 24,
+        "gain": 8
+      },
+      "photoEligible": {
+        "before": 16,
+        "after": 24,
+        "gain": 8
+      },
+      "generalView": {
+        "before": 16,
+        "after": 24,
+        "gain": 8
+      }
+    },
+    "2001": {
+      "games": 259,
+      "illustratedCards": {
+        "before": 19,
+        "after": 27,
+        "gain": 8
+      },
+      "photoEligible": {
+        "before": 19,
+        "after": 27,
+        "gain": 8
+      },
+      "generalView": {
+        "before": 18,
+        "after": 26,
+        "gain": 8
+      }
+    },
+    "2002": {
+      "games": 267,
+      "illustratedCards": {
+        "before": 35,
+        "after": 43,
+        "gain": 8
+      },
+      "photoEligible": {
+        "before": 35,
+        "after": 43,
+        "gain": 8
+      },
+      "generalView": {
+        "before": 35,
+        "after": 43,
+        "gain": 8
+      }
+    },
+    "2005": {
+      "games": 267,
+      "illustratedCards": {
+        "before": 55,
+        "after": 58,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 55,
+        "after": 58,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 53,
+        "after": 56,
+        "gain": 3
+      }
+    },
+    "2018": {
+      "games": 267,
+      "illustratedCards": {
+        "before": 12,
+        "after": 19,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 12,
+        "after": 19,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 12,
+        "after": 19,
+        "gain": 7
+      }
+    },
+    "2021": {
+      "games": 285,
+      "posterLinks": {
+        "before": 0,
+        "after": 8,
+        "gain": 8
+      }
+    },
+    "2022": {
+      "games": 284,
+      "posterLinks": {
+        "before": 0,
+        "after": 9,
+        "gain": 9
+      }
+    }
+  },
+  "byVenue": {
+    "research-bellevueparkstadium": {
+      "games": 12,
+      "illustratedCards": {
+        "before": 0,
+        "after": 12,
+        "gain": 12
+      },
+      "photoEligible": {
+        "before": 0,
+        "after": 12,
+        "gain": 12
+      },
+      "generalView": {
+        "before": 0,
+        "after": 12,
+        "gain": 12
+      }
+    },
+    "fenway-park": {
+      "games": 52,
+      "illustratedCards": {
+        "before": 0,
+        "after": 21,
+        "gain": 21
+      },
+      "photoEligible": {
+        "before": 0,
+        "after": 21,
+        "gain": 21
+      },
+      "generalView": {
+        "before": 0,
+        "after": 21,
+        "gain": 21
+      }
+    },
+    "research-harvardstadium": {
+      "games": 7,
+      "illustratedCards": {
+        "before": 0,
+        "after": 7,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 0,
+        "after": 7,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 0,
+        "after": 7,
+        "gain": 7
+      }
+    },
+    "husky-stadium": {
+      "games": 19,
+      "illustratedCards": {
+        "before": 0,
+        "after": 16,
+        "gain": 16
+      },
+      "photoEligible": {
+        "before": 0,
+        "after": 16,
+        "gain": 16
+      },
+      "generalView": {
+        "before": 0,
+        "after": 16,
+        "gain": 16
+      }
+    },
+    "memorial-stadium-(champaign)": {
+      "games": 8,
+      "illustratedCards": {
+        "before": 0,
+        "after": 8,
+        "gain": 8
+      },
+      "photoEligible": {
+        "before": 0,
+        "after": 8,
+        "gain": 8
+      },
+      "generalView": {
+        "before": 0,
+        "after": 8,
+        "gain": 8
+      }
+    },
+    "lincoln-financial-field": {
+      "games": 173,
+      "posterLinks": {
+        "before": 1,
+        "after": 18,
+        "gain": 17
+      }
+    },
+    "alamo-dome": {
+      "games": 3,
+      "illustratedCards": {
+        "before": 0,
+        "after": 3,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 0,
+        "after": 3,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 0,
+        "after": 3,
+        "gain": 3
+      }
+    },
+    "stubhub-center": {
+      "games": 22,
+      "illustratedCards": {
+        "before": 0,
+        "after": 7,
+        "gain": 7
+      },
+      "photoEligible": {
+        "before": 0,
+        "after": 7,
+        "gain": 7
+      },
+      "generalView": {
+        "before": 0,
+        "after": 7,
+        "gain": 7
+      }
+    }
+  },
+  "byFranchise": {
+    "ARI": {
+      "games": 1415,
+      "illustratedCards": {
+        "before": 196,
+        "after": 200,
+        "gain": 4
+      },
+      "photoEligible": {
+        "before": 194,
+        "after": 198,
+        "gain": 4
+      },
+      "generalView": {
+        "before": 183,
+        "after": 187,
+        "gain": 4
+      }
+    },
+    "hammond": {
+      "games": 35,
+      "illustratedCards": {
+        "before": 3,
+        "after": 4,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 3,
+        "after": 4,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 2,
+        "after": 3,
+        "gain": 1
+      }
+    },
+    "CHI": {
+      "games": 1484,
+      "illustratedCards": {
+        "before": 462,
+        "after": 474,
+        "gain": 12
+      },
+      "photoEligible": {
+        "before": 449,
+        "after": 461,
+        "gain": 12
+      },
+      "generalView": {
+        "before": 434,
+        "after": 446,
+        "gain": 12
+      }
+    },
+    "minn": {
+      "games": 42,
+      "illustratedCards": {
+        "before": 6,
+        "after": 8,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 6,
+        "after": 8,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 6,
+        "after": 8,
+        "gain": 2
+      }
+    },
+    "GB": {
+      "games": 1477,
+      "illustratedCards": {
+        "before": 240,
+        "after": 255,
+        "gain": 15
+      },
+      "photoEligible": {
+        "before": 235,
+        "after": 250,
+        "gain": 15
+      },
+      "generalView": {
+        "before": 230,
+        "after": 245,
+        "gain": 15
+      },
+      "posterLinks": {
+        "before": 16,
+        "after": 17,
+        "gain": 1
+      }
+    },
+    "racine": {
+      "games": 36,
+      "illustratedCards": {
+        "before": 1,
+        "after": 3,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 1,
+        "after": 3,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 0,
+        "after": 2,
+        "gain": 2
+      }
+    },
+    "milwaukee": {
+      "games": 49,
+      "illustratedCards": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      }
+    },
+    "duluth": {
+      "games": 39,
+      "illustratedCards": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      }
+    },
+    "stars": {
+      "games": 7,
+      "illustratedCards": {
+        "before": 4,
+        "after": 5,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 4,
+        "after": 5,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 4,
+        "after": 5,
+        "gain": 1
+      }
+    },
+    "kc24": {
+      "games": 28,
+      "illustratedCards": {
+        "before": 3,
+        "after": 4,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 3,
+        "after": 4,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 2,
+        "after": 3,
+        "gain": 1
+      }
+    },
+    "NYG": {
+      "games": 1438,
+      "illustratedCards": {
+        "before": 253,
+        "after": 257,
+        "gain": 4
+      },
+      "photoEligible": {
+        "before": 250,
+        "after": 254,
+        "gain": 4
+      },
+      "generalView": {
+        "before": 234,
+        "after": 238,
+        "gain": 4
+      },
+      "posterLinks": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      }
+    },
+    "DET": {
+      "games": 1335,
+      "illustratedCards": {
+        "before": 171,
+        "after": 174,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 166,
+        "after": 169,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 166,
+        "after": 169,
+        "gain": 3
+      }
+    },
+    "brooklyn": {
+      "games": 169,
+      "illustratedCards": {
+        "before": 113,
+        "after": 116,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 113,
+        "after": 116,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 113,
+        "after": 116,
+        "gain": 3
+      }
+    },
+    "WAS": {
+      "games": 1327,
+      "illustratedCards": {
+        "before": 146,
+        "after": 167,
+        "gain": 21
+      },
+      "photoEligible": {
+        "before": 144,
+        "after": 165,
+        "gain": 21
+      },
+      "generalView": {
+        "before": 143,
+        "after": 164,
+        "gain": 21
+      },
+      "posterLinks": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      }
+    },
+    "PIT": {
+      "games": 1317,
+      "illustratedCards": {
+        "before": 170,
+        "after": 173,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 170,
+        "after": 173,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 168,
+        "after": 171,
+        "gain": 3
+      },
+      "posterLinks": {
+        "before": 0,
+        "after": 1,
+        "gain": 1
+      }
+    },
+    "PHI": {
+      "games": 1310,
+      "illustratedCards": {
+        "before": 168,
+        "after": 173,
+        "gain": 5
+      },
+      "photoEligible": {
+        "before": 166,
+        "after": 171,
+        "gain": 5
+      },
+      "generalView": {
+        "before": 163,
+        "after": 168,
+        "gain": 5
+      },
+      "posterLinks": {
+        "before": 1,
+        "after": 18,
+        "gain": 17
+      }
+    },
+    "LAR": {
+      "games": 1270,
+      "illustratedCards": {
+        "before": 141,
+        "after": 142,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 139,
+        "after": 140,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 136,
+        "after": 137,
+        "gain": 1
+      }
+    },
+    "SF": {
+      "games": 1143,
+      "illustratedCards": {
+        "before": 107,
+        "after": 108,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 106,
+        "after": 107,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 105,
+        "after": 106,
+        "gain": 1
+      },
+      "posterLinks": {
+        "before": 0,
+        "after": 1,
+        "gain": 1
+      }
+    },
+    "IND": {
+      "games": 1095,
+      "illustratedCards": {
+        "before": 74,
+        "after": 76,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 72,
+        "after": 74,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 71,
+        "after": 73,
+        "gain": 2
+      }
+    },
+    "DAL": {
+      "games": 1030,
+      "illustratedCards": {
+        "before": 105,
+        "after": 106,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 104,
+        "after": 105,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 100,
+        "after": 101,
+        "gain": 1
+      },
+      "posterLinks": {
+        "before": 2,
+        "after": 4,
+        "gain": 2
+      }
+    },
+    "MIN": {
+      "games": 1003,
+      "illustratedCards": {
+        "before": 105,
+        "after": 107,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 105,
+        "after": 107,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 105,
+        "after": 107,
+        "gain": 2
+      },
+      "posterLinks": {
+        "before": 4,
+        "after": 5,
+        "gain": 1
+      }
+    },
+    "ATL": {
+      "games": 906,
+      "illustratedCards": {
+        "before": 87,
+        "after": 88,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 87,
+        "after": 88,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 86,
+        "after": 87,
+        "gain": 1
+      }
+    },
+    "NO": {
+      "games": 891,
+      "illustratedCards": {
+        "before": 84,
+        "after": 89,
+        "gain": 5
+      },
+      "photoEligible": {
+        "before": 84,
+        "after": 89,
+        "gain": 5
+      },
+      "generalView": {
+        "before": 83,
+        "after": 88,
+        "gain": 5
+      },
+      "posterLinks": {
+        "before": 1,
+        "after": 3,
+        "gain": 2
+      }
+    },
+    "LAC": {
+      "games": 852,
+      "illustratedCards": {
+        "before": 85,
+        "after": 95,
+        "gain": 10
+      },
+      "photoEligible": {
+        "before": 85,
+        "after": 95,
+        "gain": 10
+      },
+      "generalView": {
+        "before": 82,
+        "after": 92,
+        "gain": 10
+      },
+      "posterLinks": {
+        "before": 1,
+        "after": 2,
+        "gain": 1
+      }
+    },
+    "CIN": {
+      "games": 851,
+      "illustratedCards": {
+        "before": 75,
+        "after": 76,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 75,
+        "after": 76,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 74,
+        "after": 75,
+        "gain": 1
+      }
+    },
+    "LV": {
+      "games": 865,
+      "illustratedCards": {
+        "before": 108,
+        "after": 111,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 108,
+        "after": 111,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 106,
+        "after": 109,
+        "gain": 3
+      }
+    },
+    "BUF": {
+      "games": 859,
+      "illustratedCards": {
+        "before": 92,
+        "after": 95,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 92,
+        "after": 95,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 92,
+        "after": 95,
+        "gain": 3
+      }
+    },
+    "DEN": {
+      "games": 868,
+      "illustratedCards": {
+        "before": 76,
+        "after": 79,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 76,
+        "after": 79,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 73,
+        "after": 76,
+        "gain": 3
+      }
+    },
+    "KC": {
+      "games": 860,
+      "illustratedCards": {
+        "before": 115,
+        "after": 118,
+        "gain": 3
+      },
+      "photoEligible": {
+        "before": 115,
+        "after": 118,
+        "gain": 3
+      },
+      "generalView": {
+        "before": 110,
+        "after": 113,
+        "gain": 3
+      },
+      "posterLinks": {
+        "before": 2,
+        "after": 3,
+        "gain": 1
+      }
+    },
+    "NE": {
+      "games": 883,
+      "illustratedCards": {
+        "before": 82,
+        "after": 90,
+        "gain": 8
+      },
+      "photoEligible": {
+        "before": 82,
+        "after": 90,
+        "gain": 8
+      },
+      "generalView": {
+        "before": 79,
+        "after": 87,
+        "gain": 8
+      }
+    },
+    "MIA": {
+      "games": 868,
+      "illustratedCards": {
+        "before": 64,
+        "after": 66,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 64,
+        "after": 66,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 64,
+        "after": 66,
+        "gain": 2
+      }
+    },
+    "TEN": {
+      "games": 861,
+      "posterLinks": {
+        "before": 0,
+        "after": 1,
+        "gain": 1
+      }
+    },
+    "NYJ": {
+      "games": 848,
+      "illustratedCards": {
+        "before": 137,
+        "after": 139,
+        "gain": 2
+      },
+      "photoEligible": {
+        "before": 137,
+        "after": 139,
+        "gain": 2
+      },
+      "generalView": {
+        "before": 135,
+        "after": 137,
+        "gain": 2
+      }
+    },
+    "SEA": {
+      "games": 778,
+      "illustratedCards": {
+        "before": 106,
+        "after": 122,
+        "gain": 16
+      },
+      "photoEligible": {
+        "before": 106,
+        "after": 122,
+        "gain": 16
+      },
+      "generalView": {
+        "before": 104,
+        "after": 120,
+        "gain": 16
+      }
+    },
+    "TB": {
+      "games": 764,
+      "illustratedCards": {
+        "before": 92,
+        "after": 93,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 92,
+        "after": 93,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 91,
+        "after": 92,
+        "gain": 1
+      },
+      "posterLinks": {
+        "before": 0,
+        "after": 1,
+        "gain": 1
+      }
+    },
+    "JAX": {
+      "games": 466,
+      "illustratedCards": {
+        "before": 48,
+        "after": 49,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 48,
+        "after": 49,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 48,
+        "after": 49,
+        "gain": 1
+      },
+      "posterLinks": {
+        "before": 0,
+        "after": 1,
+        "gain": 1
+      }
+    },
+    "BAL": {
+      "games": 462,
+      "illustratedCards": {
+        "before": 37,
+        "after": 38,
+        "gain": 1
+      },
+      "photoEligible": {
+        "before": 37,
+        "after": 38,
+        "gain": 1
+      },
+      "generalView": {
+        "before": 36,
+        "after": 37,
+        "gain": 1
+      }
+    }
+  }
+}
