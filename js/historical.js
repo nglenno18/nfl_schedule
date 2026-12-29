@@ -300,8 +300,22 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       if(identityTrack)selection.append(el("strong","Franchise"),identityTrack);
       franchiseHighlights(selection,{id:teamId,rows,year,links:historyLinks,sources:sourceData.sources,league,name:historicName,navigate,track:identityTrack,evidence:franchiseEvidence});
       closeTrack=stadiumTrack(selection,{rows:historySites.teams[teamId]??[],sites:sites.sites,
-        year,map,league,curated:["GB","CHI"].includes(teamId),focus:(...args)=>stopTravel.focusVenue(...args)});
-      if(!absent)periodMedia(selection,mediaRows,{year,teamId});
+        year,map,league,curated:["GB","CHI"].includes(teamId),focus:(...args)=>stopTravel.focusVenue(...args),
+        restore:()=>stopTravel.restoreGame()});
+      if(!absent){
+        const heading=selection.querySelector(".franchise-heading");
+        periodMedia(heading,mediaRows,{year,teamId});
+        const counts=new Map();
+        for(const g of games){
+          if(g.home!==teamId||g.neutral||g.venueEvidence?.designationDisputed||g.round!=="REG")continue;
+          const city=g.site?.city?.split(",")[0];
+          if(city)counts.set(city,(counts.get(city)??0)+1);
+        }
+        const cities=[...counts].map(([city,n])=>city+" ("+n+")");
+        const intro=el("p",year+" · "+name(teamId),"franchise-intro");
+        if(cities.length)intro.append(" · Regular-season home games in "+cities.join(", "));
+        heading.after(intro);
+      }
       if(absent){
         const reason=absenceReason(teamId,year,rows,historyLinks,franchiseEvidence);
         const nearest=rows.flatMap(p=>[p.start,p.end-1]).sort((a,b)=>Math.abs(a-year)-Math.abs(b-year))[0];

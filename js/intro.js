@@ -38,7 +38,7 @@ const WELCOME_PANELS = [
 // Four optional focus controls on one slide, not additional tour stops.
 const PLAN_GUIDE = [
   {command:"game", label:"Add a matchup"},
-  {command:"plan", label:"Possible destinations", detail:"Some future opponents depend on where teams finish. Highlight a conditional matchup to see the four possible stadiums on the map."},
+  {command:"plan", label:"View Game Plan", detail:"Some future opponents depend on where teams finish. Highlight a conditional matchup to see the four possible stadiums on the map."},
   {command:"share", label:"Share Game Plan", detail:"Send your Game Plan to friends. They can explore your games and choose which to save to their own Game Plan."},
   {command:"visits", label:"My Visits", detail:"Keep track of the stadiums you've visited. It's never too early to start your own Game Plan!"}
 ];
@@ -159,7 +159,7 @@ export function placeCallout(viewport, target, popup) {
 // Keep enough room between the narration and the westernmost story pin.
 const westBubbleEdge = (pin, protectedPins) =>
   Math.min(pin.x, ...protectedPins.map(r => r.x)) - 12;
-export function placeThoughtBubble(viewport, pin, popup, protectedPins = [], preferWest = false) {
+export function placeThoughtBubble(viewport, pin, popup, protectedPins = [], preferWest = false, team = null) {
   const {width:w,height:h} = viewport;
   const {width,height} = popup;
   const pad=8, gap=20;
@@ -188,6 +188,19 @@ export function placeThoughtBubble(viewport, pin, popup, protectedPins = [], pre
     ? xs.map(v=>({...c,x:v})) : ys.map(v=>({...c,y:v})))
     .sort((a,b)=>Math.hypot(a.x-horizontalX,a.y-verticalY)-Math.hypot(b.x-horizontalX,b.y-verticalY));
   const west = {side:"left",x:westBubbleEdge(pin,avoid)-width,y:verticalY};
+  // Kansas City is the westernmost story pin. End the Miami thought just
+  // west of it, over Oklahoma, with the trail pointing southeast to Miami.
+  if (protectedPins.length >= 2) {
+    const kc = protectedPins.reduce((a,b) => a.x < b.x ? a : b);
+    const miami = protectedPins.reduce((a,b) => a.x > b.x ? a : b);
+    const south = miami.y + miami.height/2;
+    if (team === "MIA") {
+      const north = kc.y + kc.height/2;
+      choices.unshift({side:"left", x:kc.x-width, y:clamp(north+(south-north)*.32-height/2,pad,h-height-pad)});
+    } else if (team === "KC") {
+      choices.unshift({side:"below", x:horizontalX, y:Math.min(south+62,h-height-pad)});
+    }
+  }
   const b=(preferWest && fits(west) ? west : null) ?? choices.find(fits) ?? alternatives.find(fits);
   if (!b) return null;
   const edgeX=clamp(cx,b.x+Math.min(17,width/2),b.x+width-Math.min(17,width/2));
@@ -359,23 +372,26 @@ export function openIntroduction(trigger) {
       const { width: mapWidth, height: mapHeight } = preview.getBoundingClientRect();
       const pin = rectInView(anchorRect, mapWidth, mapHeight, 1);
       const protectedPins = protectedRects.map(r=>rectInView(r,mapWidth,mapHeight,8)).filter(Boolean);
-      const preferWest = WELCOME_PANELS[welcomePanel].team === "CHI";
+      const team = WELCOME_PANELS[welcomePanel].team;
+      const preferWest = team === "CHI";
       const viewport = {width:mapWidth,height:mapHeight};
       // Wrap the whole Chicago thought to the space strictly west of both
       // Kansas City and Chicago, instead of moving it into the stadium card.
       // Recompute against the actual map on every viewport/pin change.
       const westWidth = pin && Math.floor(westBubbleEdge(pin,protectedPins)-8);
-      const preferredWidth = preferWest && westWidth > 0 ? westWidth+"px" : "";
+      const miamiWidth = Math.floor(Math.min(...protectedPins.map(r=>r.x))-8);
+      const preferredWidth = team === "MIA" && protectedPins.length >= 2 && miamiWidth > 0
+        ? miamiWidth+"px" : preferWest && westWidth > 0 ? westWidth+"px" : "";
       thoughtBubble.style.maxWidth = preferredWidth;
       let placement = placeThoughtBubble(viewport,pin,
-        {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight},protectedPins,preferWest);
+        {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight},protectedPins,preferWest,team);
       if (!placement && pin) {
         // Narrow phones can need more wrapping on the other two stops as
         // well. Try a smaller floating bubble, never a quote inside the card.
         for (const width of [Math.floor(mapWidth*.54),Math.floor(mapWidth*.44)]) {
           thoughtBubble.style.maxWidth = Math.min(westWidth > 0 && preferWest ? westWidth : width,width)+"px";
           placement = placeThoughtBubble(viewport,pin,
-            {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight},protectedPins,preferWest);
+            {width:thoughtBubble.offsetWidth,height:thoughtBubble.offsetHeight},protectedPins,preferWest,team);
           if (placement) break;
         }
       }
@@ -557,7 +573,7 @@ export function openIntroduction(trigger) {
         setThoughtText(thoughtBubble,item.text.slice(start,end).join(" "));
         const matchup = el("p", "intro-matchup", "Loading upcoming matchups…");
         const conclusion = team === "CHI" ? el("p", "intro-conclusion", item.text[5]) : null;
-        script.replaceChildren(slot, matchup, ...(conclusion ? [conclusion] : []));
+        script.replaceChildren(...(conclusion ? [conclusion] : []), slot, matchup);
         renderWelcomeCard(slot, team, request);
       }
     } else if (item.preview === "signin") {

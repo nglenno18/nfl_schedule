@@ -309,8 +309,8 @@ export function mountTourPreview({ league, seasonIndex, currentYear, apply }) {
       }
     }
     if (step === "rotation") {
-      await openRotation(league, currentYear, league.teamById.get(TOUR_BASE_TEAM)?.division);
-      return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-stepper") ?? $("#rotation-open"));
+      await openRotation(league, currentYear, league.teamById.get(TOUR_BASE_TEAM)?.division, { focusStandings:true });
+      return target(() => activeDialog(".rot-dialog")?.querySelector(".rot-standings-description") ?? $("#rotation-open"));
     }
     if (step === "picture") return openPlayoffs(token);
     if (step === "gameday-sort") {

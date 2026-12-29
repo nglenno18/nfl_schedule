@@ -2,9 +2,11 @@
 
 ## Tour refinements after PR #127
 
-- [ ] Slide 1. Move Miami up and left over Oklahoma, clear of Tennessee. Place the Mahomes bubble below the prior Miami position. Keep the pins visible and move “Well, now you know!” above the Bears stadium card.
-- [ ] Slide 3. Spotlight the Same-conference standings two-game explanation in Division Rotation.
-- [ ] Slide 8. Rename Possible destinations to View Game Plan, keeping its current action and eight-slide progress.
+- [x] Slide 1. Move Miami up and left over Oklahoma, clear of Tennessee. Place the Mahomes bubble below the prior Miami position. Keep the pins visible and move “Well, now you know!” above the Bears stadium card.
+- [x] Slide 3. Spotlight the Same-conference standings two-game explanation in Division Rotation.
+- [x] Slide 8. Rename Possible destinations to View Game Plan, keeping its current action and eight-slide progress.
+
+Verified in the isolated partial checkout on `feature/tour-polish-2b3bdde` from `2b3bdde`. The Node tour suite passed. Chromium checks covered opening pin clearance, card order and the standings highlight at 320×568, 360×720, 390×844 and 1280×800. View Game Plan opened the plan at 390×844. Pending merge and deployment.
 
 ## Guided tour — eight slides
 
@@ -381,3 +383,18 @@ PR #122 merged and deployed as 05af108. GitHub Pages and archive checks succeede
 - [x] Audit all 402 unknown venues at 13b5949. Review the owner-approved 301-game batch in an isolated worktree on `research/verified-venues-301-c047`. The [archive checkpoint](docs/verified-archive.md) records scope and reproduction. Keep the private research ledgers and image files outside the release.
 - [x] Add 286 mapped games and 15 venue names without coordinates. Rebuild the registry, home spans, playback and [coverage reports](docs/verified-coverage.json). The four outstanding postseason games now have sites. All 16,492 results retain their identities. Both discrepancy notices retain their behavior.
 - [ ] Investigate the 76 flagged leads and 25 holds, especially Philadelphia in 1950, Detroit in 1927 and the remaining 1924 and 1926 conflicts. Confirm the disputed Chicago sites using contemporary accounts. Locate precise points for the 122 named games without usable pins, starting with Lakeside Park in Canton. Continue the separate 1,029 modern proposals, period media and permissions research.
+
+#### NFL History review 5 • December 28, 2026
+
+Design and acceptance checks for the [1960 Green Bay example](docs/history-review-5.md). Tracked separately from the completed archive release. Owner approved the build and pull request. Merge and deployment are pending.
+
+- [x] 98. Selecting a stadium dot shows the existing stadium card layout below the map, including team stripe, location and dated statistics. Use rights-reviewed imagery of that facility from the relevant period. Check that the two City Stadiums never share imagery, current capacity or prices. Collapse absent media without reserving space.
+- [x] 99. Trace the chronological home venues with dotted lines and numbered, selectable pins. Star the selected stop without losing its number. Separate adjacent sites visually. Distinguish concurrent homes from relocations, reuse pins for renames and skip undocumented locations.
+- [x] 100. Condense Archive links and credits into small inline controls, keeping credits accessible, text legible, and generous keyboard and touch targets. No photo caption obscures the map.
+- [x] 101. Put Franchise history and the selected franchise event above Timeline. Keep one chronological strip for both stadium and franchise events.
+- [x] 102. Shade the historical schedule by home or away, preserving scores and labels. Distinguish neutral games and unknown designations. Check wins and losses have identical shading for the same designation.
+- [x] 103. On every game change, center the shared timeline on the relevant date or venue, even after manual scrolling or stadium selection. Test arrows, slider, calendar, playback, links and successive games at the same site. Preserve the selected game when inspecting another era.
+- [x] 104. Soften period colors and textures. Keep geographic labels, active features and routes readable at phone and desktop widths.
+- [x] 105. Provide visible zoom in, zoom out and fit controls with pan, touch and keyboard support. Retain the chosen scale when following games. Fit the full route on demand. Keep controls clear of pins and the bottom card.
+
+**Local verification for 98–105** on `feature/history-98-105-c047` from main `2b3bdde` includes PR #127. All 16 archive and related Chromium scripts passed, including the two discrepancy notices, historical venue media states and touch navigation. The Node tests, playback index, schedule validation, asset versions and whitespace checks passed. The eight-slide tour kept the Cheer Chart on step 4 at 375 and 1280 px. See [manual checks](docs/history-review-5.md) for retest steps and image limitations. Physical phone and post-deploy verification remain open.
