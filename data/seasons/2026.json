@@ -2,7 +2,7 @@
   "version": 1,
   "season": 2026,
   "status": "in_progress",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": [
     {
       "name": "nflverse open NFL schedule data",
@@ -4185,6 +4185,11 @@
       "week": 16,
       "date": "2026-12-28",
       "kickoff": "2026-12-28T20:15:00-05:00",
+      "result": {
+        "home": 17,
+        "away": 10,
+        "overtime": false
+      },
       "network": "ESPN / ABC"
     },
     {
