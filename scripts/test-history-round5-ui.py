@@ -156,6 +156,7 @@ with sync_playwright() as pw:
         assert "Neutral site" in slider.get_attribute("aria-valuetext")
         load(1920,"ARI")
         q(".venue-track button").filter(has_text="Cubs Park").first.click()
+        q(".season-stop .venue-more summary").click()
         q(".season-stop .sf-stat").filter(has_text="Opened").first.wait_for()
         assert "Renamed" not in q(".season-stop .sf-stats").inner_text()
         load(2020,"WAS")

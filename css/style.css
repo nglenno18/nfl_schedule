@@ -1763,7 +1763,6 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .season-stop .venue-photo { width:7rem; min-height:65px; max-height:93px; overflow:auto; }
 .season-stop .venue-photo img:not(.pending-media) { height:56px; object-fit:cover; }
 #past .season-stop .venue-photo a { font-size:.67rem; }
-#past .venue-more summary { padding:.35rem 0; font-size:.76rem; color:#b4e1ff; }
 .venue-more small { display:block; }
 #past .season-calendar { margin-top:.35rem; }
 .season-calendar .tl-scroll { max-height:42vh; overflow:auto; }

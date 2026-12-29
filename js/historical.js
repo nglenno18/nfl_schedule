@@ -4,7 +4,7 @@ import {archivePicker} from "./archive-picker.js";
 import {stadiumTrack,supplement} from "./stadium-history.js";
 import {changes,sharedSeasons,teamMark,lineage,connectRounds} from "./era.js";
 import {canShowHistory} from "./history-access.js";
-import {seasonContext, journey} from "./season-context.js";
+import {journey} from "./season-context.js";
 import {seasonTravel} from "./season-travel.js";
 import {marketAt} from "./history-model.js";
 import {normalize, records, meetings, roster, percentage, postseason} from "./results.js";
@@ -78,12 +78,13 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     if(!response.ok) throw Error(file);
     return response.json();
   }
-  const [periods,alignments,sites,map,moves,areas,historySites,facts,venueFacts,historyLinks,sourceData,franchiseEvidence,mediaRows]=await Promise.all([
+  const [periods,alignments,sites,map,moves,areas,historySites,facts,venueFacts,historyLinks,sourceData,franchiseEvidence,mediaRows,ownership]=await Promise.all([
     ...["history/periods.json","history/alignments.json","history/sites.json","us-map.json"].map(read),
     read("history/moves.json").catch(()=>null),read("history/city-areas.json").catch(()=>null),
     read("history/stadium-history.json").catch(()=>({teams:{}})),read("stadium-facts.json").catch(()=>null),
     read("history/venue-facts.json").catch(()=>({})),read("history/links.json"),read("history/sources.json"),
-    read("history/franchise-evidence.json").catch(()=>null),read("history/period-media.json").catch(()=>[])
+    read("history/franchise-evidence.json").catch(()=>null),read("history/period-media.json").catch(()=>[]),
+    canShowHistory()?read("history/ownership.json").catch(()=>null):null
   ]);
   Object.assign(sourceData.sources,franchiseEvidence?.sources);
   supplement(sites.sites,venueFacts);
@@ -298,7 +299,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
         back.classList.add("franchise-back");selection.append(back);
       }
       if(identityTrack)selection.append(el("strong","Franchise"),identityTrack);
-      franchiseHighlights(selection,{id:teamId,rows,year,links:historyLinks,sources:sourceData.sources,league,name:historicName,navigate,track:identityTrack,evidence:franchiseEvidence});
+      franchiseHighlights(selection,{id:teamId,rows,year,links:historyLinks,sources:sourceData.sources,league,name:historicName,navigate,track:identityTrack,ownership,evidence:franchiseEvidence});
       closeTrack=stadiumTrack(selection,{rows:historySites.teams[teamId]??[],sites:sites.sites,
         year,map,league,curated:["GB","CHI"].includes(teamId),focus:(...args)=>stopTravel.focusVenue(...args),
         restore:()=>stopTravel.restoreGame()});
@@ -364,8 +365,6 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     if(pages.year!==year && !root.hidden)pages.show(year);
     const logo=document.querySelector(".brand a");
     if (logo) logo.href=journey(year,teamId);
-    const scope=teamId?name(teamId):divisionId||conferenceId;
-    if (canShowHistory()) seasonContext(content,[year],scope?[...involved]:[],year+(scope?" · "+scope:""));
     content.append(selection,total);
     const visible=(siteId?filtered.filter(g=>g.site?.id===siteId):filtered).slice().sort((a,b)=>a.date.localeCompare(b.date));
     const rows=eligible.filter(t=>involved.has(t.id));
