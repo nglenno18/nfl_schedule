@@ -9,7 +9,7 @@ import { canShowHistory } from "./history-access.js";
 import { localStorage, sessionStorage, tourPreview } from "./storage.js";
 
 import { loadLeague, loadSeasonIndex, loadSeason, loadGames, teamsFor, gamesInView, loadMap, loadPastGames, loadFacts } from "./data.js";
-import { renderSchedule, renderGameDay } from "./view.js";
+import { renderSchedule, renderGameDay, showMatchup } from "./view.js";
 import { closeTile } from "./timeline.js";
 import { stadiumRows, filterByStadium, filterByOpponent, opponentCounts, allStadiums, homeKey } from "./stadiums.js";
 import { loadVisits, visitSeasons } from "./visits.js";
@@ -222,7 +222,8 @@ function sanitize(s) {
   const at = new Set([...(s.at ?? [])].filter((k) => stadiums.has(k)));
   const vs = new Set([...(s.vs ?? [])].filter((id) => league.teamById.has(id)));
   const archiveTeam=years[0]<2023&&/^[a-zA-Z0-9_-]{1,32}$/.test(s.archiveTeam??"")?s.archiveTeam:"";
-  const archiveOpponent=archiveTeam && /^[a-zA-Z0-9_-]{1,32}$/.test(s.archiveOpponent??"")?s.archiveOpponent:"";
+  const archiveOpponent=archiveTeam ? [...new Set((s.archiveOpponent??"").split(",")
+    .filter(id=>id!==archiveTeam && /^[a-zA-Z0-9_-]{1,32}$/.test(id)))].slice(0,31).join(",") : "";
   const historyGame=canShowHistory() && /^[a-zA-Z0-9_-]{1,100}$/.test(s.historyGame??"")?s.historyGame:"";
   return { years, current, teams, at, vs, archiveTeam, archiveOpponent, historyGame, explain: !!s.explain, mode: "timeline" };
 }
@@ -588,7 +589,7 @@ async function apply(next,requestedPage) {
     if(!historical){
       if(selected && (!selected.id||league.teamById.has(selected.id))){
         const teams=new Set(selected.id?[selected.id]:selected.group.filter(id=>league.teamById.has(id)));
-        const vs=new Set(league.teamById.has(selected.opponent)?[selected.opponent]:[]);
+        const vs=new Set(selected.opponent.split(",").filter(id=>league.teamById.has(id)));
         if([...teams].join()!==[...state.teams].join()||[...vs].join()!==[...state.vs].join()){
           apply({...state,teams,vs,archiveTeam:selected.id,archiveOpponent:selected.opponent},pages.year).catch(showError);
           return;
@@ -821,6 +822,7 @@ async function main() {
   });
   const openLinkedIntroduction = tourPreview ? null : initIntroduction($("#intro-open"));
   if (tourPreview) $("#intro-open").hidden = true;
+  document.addEventListener("open-matchup", e => showMatchup(league, e.target, e.detail));
   $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season), current: false }).catch(showError));
   $("#rotation-open").addEventListener("click", () => {
     // Opens on the first season in view, with the picked team's (or whole division's) pairs outlined.

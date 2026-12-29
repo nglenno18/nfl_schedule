@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         q("#past .timeline button.cell").first.click()
         assert q(".archive-selected-game .past-game[open]").count()==1
         assert not q(".archive-game-list").evaluate("(n)=>n.open")
-        q(".venue-more summary").click()
+        q(".season-stop .venue-more summary").click()
         assert not q(".venue-photo").count()
         assert not any("City_Stadium" in url for url in requests)
         q(".season-evidence[open] > summary").wait_for()
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         assert not q(".archive-game-list").evaluate("(n)=>n.open")
         assert "Griffith Stadium" in q(".season-stop").inner_text()
         assert "56 of 56" in q(".season-map").inner_text()
-        q(".venue-more summary").click()
+        q(".season-stop .venue-more summary").click()
         assert not q(".venue-photo").count()
         assert not any("1925_World_Series" in url for url in requests)
         page.goto("http://localhost:8124/#season=1941")

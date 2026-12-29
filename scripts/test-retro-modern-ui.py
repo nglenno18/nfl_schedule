@@ -63,17 +63,31 @@ with sync_playwright() as pw:
                 if y in (1995,2005):
                     canvas=q(".atlas-canvas")
                     land=canvas.locator("svg > path").first
-                    expected="rgb(41, 36, 84)" if y==1995 else "rgb(46, 95, 70)"
-                    assert land.evaluate("e=>getComputedStyle(e).fill")==expected
-                    assert q(".atlas-year").evaluate("e=>getComputedStyle(e).fontStyle")=="italic"
+                    expected="rgb(81, 168, 43)" if y==1995 else "rgb(216, 227, 212)"
+                    assert land.evaluate("e=>getComputedStyle(e).fill")==expected, "turf or light silver map"
+                    # The map controls occupy one toolbar, never the map or a separate title banner.
+                    toolbar=q(".atlas-zoom").bounding_box()
+                    atlas=canvas.locator("svg").bounding_box()
+                    assert toolbar["y"]+toolbar["height"]<=atlas["y"]+1
+                    assert toolbar["width"]>toolbar["height"]*3
+                    assert "Stadium Map" in q(".atlas-year").text_content()
+                    assert q(".atlas-year").evaluate("e=>getComputedStyle(e).fontStyle")==("normal" if y==1995 else "italic")
                     leg=q(".stadium-leg").first
-                    assert leg.evaluate("e=>getComputedStyle(e).stroke") in ("rgb(68, 231, 223)","rgb(203, 234, 201)")
+                    assert leg.evaluate("e=>getComputedStyle(e).stroke")==("rgb(255, 221, 41)" if y==1995 else "rgb(223, 87, 15)")
                     scale=canvas.locator('svg g[stroke="#203e43"]')
-                    assert scale.evaluate("e=>getComputedStyle(e).stroke")=="rgb(245, 247, 255)"
+                    assert scale.evaluate("e=>getComputedStyle(e).stroke")=="rgb(20, 36, 58)"
+                    assert canvas.locator(".route-pin.selected .pin-number").is_visible()
                     before=q(".atlas-canvas svg").get_attribute("viewBox")
                     q(".atlas-zoom button").first.click()
                     page.wait_for_function("before=>document.querySelector('.atlas-canvas svg').getAttribute('viewBox')!==before",arg=before)
                     assert q(".route-pin.selected").count()==1
+                    q(".atlas-league").click()
+                    marker=q(".league-pin .era-marker").first
+                    expect(marker).to_be_visible()
+                    assert marker.get_attribute("href")==("#atlas-stadium" if y==1995 else "#atlas-jewel")
+                    assert q(".league-more").bounding_box()["width"] < 120
+                    q(".atlas-fit").click()
+                    expect(q(".route-pin.selected")).to_be_visible()
             assert len({tuple(t) for t in themes})==4, themes
         if mode in ("cards","all"):
             load("season=1994&archiveTeam=GB", ".season-calendar")

@@ -41,8 +41,8 @@ with sync_playwright() as pw:
             if key==second:
                 expect(card).to_contain_text("October 21")
                 expect(card).to_contain_text("Weather postponed")
-                expect(card.locator("summary")).to_contain_text("Oct 22")
-                expect(card.locator("summary")).to_contain_text("University of Detroit Stadium")
+                expect(card.locator(":scope > summary")).to_contain_text("Oct 22")
+                expect(card.locator(":scope > summary")).to_contain_text("University of Detroit Stadium")
                 expect(q(".season-map .active-site")).to_have_count(1)
                 expect(card).to_contain_text("Save visit")
             else:

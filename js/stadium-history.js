@@ -105,17 +105,6 @@ function showPhoto(card,body,foot,photos){
   img.src=imageUrl(photo);
 }
 
-// Use the same date-checked, credited gallery as the map's stadium card.
-export function attachArchiveGamePhoto(card,game,year){
-  const photos=periodViews(game.site?.id,year,undefined,undefined,game.id);
-  if(!photos.length)return;
-  const media=el("div","game-archive-media");
-  const foot=el("div","game-archive-credit");
-  media.append(foot);
-  card.querySelector("summary").after(media);
-  showPhoto(card,media,foot,photos);
-}
-
 function historyFacts(record,year,count,seats){
   const fragment=document.createDocumentFragment();
   const line=text=>fragment.append(el("small","",text));
@@ -165,16 +154,27 @@ function venueStats(record,{a,b,year,curated},count,seats){
     if(stats.childElementCount<4&&!record.opened)add(curated?"First season":"First listed",a);
     if(stats.childElementCount<4)add(curated?"Through":"Last listed",b);
     if(stats.childElementCount<4&&record.location)add("Site",record.location);
-  }else if(!count)add("Season",a);
+  }else if(!count)add("Season",a??year);
   return stats;
 }
 
-export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated,gameId,hosts,unmapped}={}){
+// Use the same dated evidence for a past building reached via a modern game.
+// A season and an address alone do not establish a present-day facility.
+export async function pastVenueStats(site,year){
+  const record=venueRecord(site,undefined,await facilityEvidence());
+  const seats=record.capacity.find(c=>c.year===year);
+  const block=el("div","venue-evidence");
+  block.append(venueStats(record,{year},0,seats),historyFacts(record,year,0,seats));
+  return block;
+}
+
+export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated,gameId,hosts,unmapped,match=false}={}){
   if(!site)return el("small","","Venue unknown · no location recorded");
   const timeline=a!=null;
   const card=el("article","venue-card sf-picked");
   const current=league.teamById.get(site.map)?.stadium.name;
-  const opened=facts?.stadiums?.[current]?.opened;
+  const currentOpening=facts?.stadiums?.[current]?.opened;
+  const opened=currentOpening<=year?currentOpening:undefined;
   const otherPeriod=timeline&&(year<a||year>b);
   const count=otherPeriod||!site.id?0:games.filter(g=>g.season===year&&g.site?.id===site.id&&
     (!teamId||g.home===teamId||g.away===teamId)).length;
@@ -213,13 +213,21 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   if(hosts)facilityEvidence().then(register=>{if(register&&card.isConnected)render(register);});
   let started=false,photos=periodViews(site.id,year,a,b,gameId);
   const preview=photos.find(p=>p.kind!=="program");
+  if(match){
+    toggle.classList.add("game-archive-media");
+    toggle.append(el("span","game-archive-credit muted",preview?[preview.caption,preview.byline].join(" · "):"No verified stadium photo for "+year));
+  }
   if(preview){
     const thumb=el("img","venue-thumb");
     thumb.loading="lazy";
     thumb.referrerPolicy="no-referrer";
     thumb.alt=preview.caption;
     thumb.title=preview.caption+" · "+preview.byline;
-    thumb.onerror=()=>thumb.remove();
+    thumb.onerror=()=>{
+      thumb.remove();
+      const credit=toggle.querySelector(".game-archive-credit");
+      if(credit)credit.textContent="Stadium photo unavailable";
+    };
     thumb.src=imageUrl(preview);
     toggle.prepend(thumb);
   }

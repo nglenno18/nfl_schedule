@@ -53,7 +53,7 @@ export function archiveGames(data) {
   }));
 }
 
-async function loadArchive() {
+export async function loadArchive() {
   const res = await fetch(new URL("../data/matchup-history.json",import.meta.url));
   if (!res.ok) throw new Error("Archive unavailable");
   return archiveGames(await res.json());
@@ -111,13 +111,14 @@ function venue(league,g) {
   return league.teamById.get(g.stadiumKey ?? g.home)?.stadium?.name ?? "Venue unavailable";
 }
 
-function rotation(league,game,seasons) {
+export function rotation(league,game,seasons) {
   const model = matchupModel(league,game,seasons);
   const box = el("section","match-rotation",el("h3","","Division Rotation"));
   if (!model) {
     box.append("Division data unavailable");
     return box;
   }
+  if(game.type==="POST")box.append(el("p","muted","Regular-season rotation only. Playoff matchups depend on postseason results and seeding."));
   const {x,y,annual,cross,guaranteed,conditional} = model;
   box.append(el("div","pr-pair",chip(x),...(annual ? [] : [" ↔ ",chip(y)])),
     el("p","muted",annual ? "Every season · Home and away" :
@@ -180,7 +181,11 @@ function historySection(league,game,seasons,openDetail) {
         const button = el("button","meeting",el("small","muted",date),
           el("span","match-score",badge(league,g.away),score(away,home),"@",score(home,away),badge(league,g.home)),
           el("span","",stadium),el("small","muted",title));
-        button.onclick = () => openDetail({...g,explanation:title,venue:g.venue ?? {name:stadium}},date,button);
+        // Archive rows carry game-day venues. Schedule rows carry week,
+        // Game Plan ID and the verified explanation for the same meeting.
+        const season=seasons.find(s=>s.season===g.season);
+        const scheduled=!g.round && season?.games.find(row=>row.date===g.date && row.home===g.home && row.away===g.away);
+        button.onclick=()=>openDetail({...g,...scheduled,venue:g.venue??scheduled?.venue},button,seasons);
         list.append(button);
       }
       if (all.length>5 && !full) {
@@ -200,6 +205,7 @@ function historySection(league,game,seasons,openDetail) {
 export function prepareSheet(card,league,game,detailsCard) {
   card.classList.add("match-sheet");
   const header = el("button","match-grip","Explore matchup");
+  const why=card.querySelector("button.why-h");
   const toggle = el("button","match-action");
   const extra = el("div","match-extra");
   const content = el("div","match-scroll",...card.childNodes,extra);
@@ -207,16 +213,17 @@ export function prepareSheet(card,league,game,detailsCard) {
   detail.hidden = true;
   card.append(header,content,toggle,detail);
   let expanded = false, loaded = false;
-  function openDetail(g,date,source) {
+  function openDetail(g,source,seasons) {
     const back = el("button","match-action","‹ Back to matchup");
     const scroll = content.scrollTop;
     content.hidden = toggle.hidden = header.hidden = true;
     detail.hidden = false;
-    detail.replaceChildren(back,el("p","muted",date),detailsCard(g));
+    detail.replaceChildren(back,detailsCard(g,seasons));
     back.focus();
     function restore() {
       window.removeEventListener("popstate",restore);
       detail.hidden = true;
+      detail.replaceChildren();
       content.hidden = toggle.hidden = header.hidden = false;
       content.scrollTop = scroll;
       source.focus({preventScroll:true});
@@ -246,6 +253,7 @@ export function prepareSheet(card,league,game,detailsCard) {
     toggle.textContent = value ? "⌄ Collapse" : "⌃ Swipe up to explore rotation";
     header.setAttribute("aria-label",toggle.textContent+" · "+header.textContent);
     for (const b of [toggle,header]) b.setAttribute("aria-expanded",String(value));
+    why?.setAttribute("aria-expanded",String(value));
     extra.hidden = !value;
     if (!value) content.scrollTop = 0;
     if (value && !loaded) {
@@ -254,6 +262,11 @@ export function prepareSheet(card,league,game,detailsCard) {
     }
   }
   setExpanded(false);
+  if(why){
+    why.type="button";
+    why.setAttribute("aria-label",why.textContent);
+    why.onclick=()=>setExpanded(!expanded);
+  }
   for (const b of [header,toggle]) {
     let start, dragged;
     b.onpointerdown = e => {

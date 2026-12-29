@@ -1,3 +1,4 @@
+import { gameButton } from "./game-open.js";
 // Playoff Standings: a pop-up that steps (or swipes) through the seasons, like
 // Division Rotation. A finished season shows its final seeds and everyone who
 // missed. The season being played shows (from its halfway point) the seeds if
@@ -56,7 +57,10 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
   const card = el("section", "pl-conf");
   card.dataset.conf = conf;
   card.append(el("h3", null, conf));
-  if (final && post.length) card.append(bracket(league, conf, post, allSeeds(P)));
+  const standings = final && post.length
+    ? el("details", "pl-ranks", el("summary", null, conf + " standings"))
+    : card;
+  if (standings !== card) card.append(bracket(league, conf, post, allSeeds(P)), standings);
   const row = (r, note) => {
     const t = league.teamById.get(r.team);
     const ab = el("span", "pl-ab", t.id);
@@ -77,7 +81,7 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
     const where = i < 4 ? `${league.divisionById.get(league.teamById.get(r.team).division).name.split(" ")[1]} leader` : "Wild card";
     list.append(row(r, r.how ? `${where} · ${r.how}` : where));
   });
-  card.append(list);
+  standings.append(list);
 
   // In the hunt: everyone after the 7th seed that can still get in.
   const seventh = rows[6];
@@ -87,7 +91,7 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
   if (final) {
     const m = el("div", "pl-list");
     for (const r of rest) m.append(row(r, `${league.divisionById.get(league.teamById.get(r.team).division).name.split(" ")[1]} · ${ord(r.seed)} in the ${conf}`));
-    card.append(el("h4", "pl-hunt", "Missed the playoffs"), m);
+    standings.append(el("h4", "pl-hunt", "Missed the playoffs"), m);
     return card;
   }
   const hunt = rest.filter((r) => !odds || odds.get(r.team).alive);
@@ -158,7 +162,7 @@ function bracketCols(league, conf, post, seedOf) {
       d.dataset.team = id;
       return d;
     };
-    const box = el("div", "pl-bg", side(w, true), side(l, false));
+    const box = gameButton(g, "pl-bg", side(w, true), side(l, false));
     box.title = `${league.teamById.get(w).name} beat the ${league.teamById.get(l).name}${g.result.overtime ? " in overtime" : ""}`;
     return box;
   };
@@ -267,7 +271,7 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
     stepper.hidden = false;
     titleText.textContent = "Playoff Standings";
     const { season, P, odds, final } = cur;
-    const post = final ? season.playoffs ?? [] : [];
+    const post = final ? (season.playoffs ?? []).map(g => ({...g, season:season.season, type:"POST"})) : [];
     sub.textContent = final ? (post.length ? "Playoff bracket and final seeds" : "Final seeds") : `If the season ended today, week ${progress(season).week}`;
     const grid = el("div", "pl-grid",
       confCard(league, P, "AFC", odds, mine, showTeam, final, post),

@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         page.locator("#season").select_option("1932")
         page.locator(".archive-game-list > summary").click()
         page.locator(".past-game").get_by_text("Chicago Stadium",exact=False).first.wait_for()
-        page.locator(".past-game").last.locator("summary").click()
+        page.locator(".past-game").last.locator(":scope > summary").click()
         page.locator(".archive-selected-game .past-game").get_by_text("Save visit").click()
         page.reload()
         page.get_by_text("My historical visits",exact=False).first.click()

@@ -1,3 +1,4 @@
+import { gameButton } from "./game-open.js";
 import { canShowHistory } from "./history-access.js";
 // Stadium filter: pick one or more stadiums (on the map or in the list) and
 // the schedule narrows to every future game the selected teams play there.
@@ -249,11 +250,10 @@ export function renderStadiumPanel(league, opts) {
       const where = isDecided(g.venue) ? g.venue.name : m.key ? byKey.get(m.key).name : `maybe ${maybe.map((k) => byKey.get(k).name).join(" / ")}`;
       const name = (side) => (typeof side === "string" ? league.teamById.get(side).name : `${league.divisionById.get(side.division).name} team`);
       const score = isDecided(g.result) ? ` ${g.result.away}–${g.result.home}` : "";
-      ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)}${score} · `, el("span", "muted", where)));
+      ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", gameButton(g, "st-result-open", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)}${score} · `, el("span", "muted", where))));
     }
     if (sortedResults.length > 25) ul.append(el("li", "muted", `+ ${sortedResults.length - 25} more below`));
     const kind = includePlayed ? "" : "upcoming ";
-    if (!sortedResults.length) ul.append(el("li", "muted", `No ${kind}games match${includePlayed ? " in these seasons" : ` through ${lastSeason}`}.`));
     // A facts card for each stadium picked on the map.
     if (facts && at.size) {
       const cards = el("div", "sf-picked");
@@ -693,7 +693,7 @@ function renderVisits(league, rows, visits, visitGames, onVisitsChange, facts = 
       el("div", "st-visit-text",
         el("div", "st-visit-when", dayText(d)),
         el("div", "st-name", r.name, el("span", "st-hosts", `${host} · ${r.city}`)),
-        el("div", g ? "st-visit-game" : "st-visit-game muted", g ? gameText(league, g) : "No NFL game there that day"),
+        g ? gameButton(g, "st-visit-game", gameText(league, g)) : el("div", "st-visit-game muted", "No NFL game there that day"),
         factToggle(league, facts, r, { storeKey: `visit-${k}-${d}`, showTag: true })),
       del);
     li.dataset.n = n;

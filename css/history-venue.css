@@ -149,3 +149,11 @@
 .atlas-context { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .modern-game-media:empty { display:none; }
 .tile:not(.sheet) { max-height:calc(100dvh - 24px); overflow-y:auto; }
+
+/* Grid items otherwise stretch to the size of the stadium name column. */
+.sf-toggle > summary .sf-tag {
+  justify-self:start;
+  inline-size:fit-content;
+  max-inline-size:100%;
+  margin-inline-start:0;
+}

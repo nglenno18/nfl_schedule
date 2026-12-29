@@ -1,3 +1,5 @@
+import {eraMarker} from "./era-atlas.js";
+
 // Number each facility by first use. Home periods may overlap, and a
 // later visit or name change keeps the original number.
 export function stadiumRoute(stops,i,curated){
@@ -60,7 +62,7 @@ function add(parent,tag,attrs,text){
 // The archive's Albers map has about 3.12 miles per projected unit.
 // Leave room for the year, zoom buttons, caption and the 44px tap targets.
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-export function routeFrame(pins,w,h,focus){
+export function routeFrame(pins,w,h,focus,toolbarAbove=false){
   const points=pins.map(p=>p.point);
   if(!points.length)return {cx:480,cy:300,scale:Math.max(960/w,600/h)};
   if(!focus){
@@ -84,7 +86,7 @@ export function routeFrame(pins,w,h,focus){
         if(points.every(([px,py])=>{
           const x=(px-left)/scale,y=(py-top)/scale;
           return x>=22&&x<=w-22&&y>=22&&y<=h-45&&
-            !(x>w-75&&y<166)&&!(x<162&&y<98);
+            (toolbarAbove||!(x>w-75&&y<166))&&!(x<162&&y<(toolbarAbove?48:98));
         }))candidates.push({cx:left+w*scale/2,cy:top+h*scale/2,scale});
       }
     }
@@ -165,8 +167,7 @@ function cityLabels(plot,points,{left,top,scale,w,h}){
     return l>=4&&r<=w-4&&t>=4&&b<=h-4&&
       !boxes.some(([x1,x2,y1,y2])=>l<x2&&r>x1&&t<y2&&b>y1);
   }
-  for(const {x,y,pin,members} of points){
-    if(members.length>1)continue;
+  function yearsLabel({x,y,pin}){
     const years=tenure(pin);
     const half=years.length>4?31:17;
     for(const [cx,cy] of [[x,y+31],[x,y-31],[x+half+23,y],[x-half-23,y],[x+half,y+31],[x-half,y+31]]){
@@ -179,6 +180,7 @@ function cityLabels(plot,points,{left,top,scale,w,h}){
       break;
     }
   }
+  for(const point of points)if(point.members.length===1)yearsLabel(point);
   function label(x,y,city,order,place=false){
     const tag=add(plot,"g",{class:place?"route-place":"route-label",fill:place?"#536365":"#203e43",
       "text-anchor":"middle",stroke:"#fffdf6","stroke-width":3.5,"stroke-linejoin":"round","paint-order":"stroke"});
@@ -188,7 +190,11 @@ function cityLabels(plot,points,{left,top,scale,w,h}){
     const height=order&&city?19:10;
     const gap=place?4:23;
     const dx=half+gap,dy=height+gap;
-    for(const [a,b] of [[x+dx,y],[x-dx,y],[x,y+dy],[x,y-dy]]){
+    // A compact route may put a group just beside the year cartouche.
+    // Slide the label along that edge without shifting the actual pin.
+    const candidates=[[x+dx,y],[x-dx,y],[x,y+dy],[x,y-dy]];
+    if(order&&x>=142&&x-half<142)candidates.push([142+half,y+dy]);
+    for(const [a,b] of candidates){
       if(!fits(a-half,a+half,b-height,b+height))continue;
       boxes.push([a-half,a+half,b-height,b+height]);
       tag.setAttribute("transform",`translate(${a} ${b})`);
@@ -205,6 +211,9 @@ function cityLabels(plot,points,{left,top,scale,w,h}){
     const show=city&&!used.has(city)&&!local;
     if(order||show)label(x,y,show?city:"",order);
   }
+  // A cluster still has one active building. Label its tenure only after
+  // preserving the group order and city so the extra date cannot displace them.
+  for(const point of points)if(point.members.length>1&&point.pin.selected)yearsLabel(point);
   if(local)for(const [name,px,py] of references){
     const x=(px-left)/scale,y=(py-top)/scale;
     if(used.has(name)||!fits(x-4,x+4,y-4,y+4))continue;
@@ -290,7 +299,9 @@ export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,set
       add(button,"path",{d,fill:"white",stroke:"white","stroke-width":6,"stroke-linejoin":"round"});
       add(button,"path",{class:"active-site",d,fill:"#ffc447",stroke:"#16384a","stroke-width":2,"stroke-linejoin":"round"});
     }else{
-      add(button,"circle",{r:14,fill:"#12645e",stroke:"white","stroke-width":3});
+      const icon=eraMarker(layer.ownerSVGElement,false);
+      if(icon)button.append(icon);
+      else add(button,"circle",{r:14,fill:"#12645e",stroke:"white","stroke-width":3});
     }
     add(button,"text",{class:"pin-number","text-anchor":"middle",y:selected?5.5:5,
       fill:selected?"#102b3f":"white","font-weight":800,"font-size":number>9?12:14,

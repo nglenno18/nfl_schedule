@@ -81,6 +81,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
             page.keyboard.press("Escape")
         for m in marks:
             page.goto(f'{base}{m["start"]}&archiveTeam={m["id"]}')
+            q(".archive-ranks > summary").click()
             logo = q(f'.archive-ranks .rank-row img[src="{m["directUrl"]}"]')
             logo.scroll_into_view_if_needed()
             expect(logo).to_be_visible()

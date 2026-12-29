@@ -30,7 +30,7 @@ with sync_playwright() as pw:
         page.screenshot(path=f"/tmp/stadium-{width}.png")
         q(".archive-game-list > summary").click()
         q(".archive-game-list .past-game summary").first.click()
-        q(".venue-more summary").click()
+        q(".season-stop .venue-more summary").click()
         assert not q(".venue-photo").count()
         assert not q(".venue-path").count()
         assert "Lambeau Field" in q(".season-stop").inner_text()
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
         q("#chosen-teams .removable").first.click()
         q(".archive-game-list > summary").click()
         q(".archive-game-list .past-game summary").filter(has_text="Lambeau Field").first.click()
-        q(".venue-more summary").click()
+        q(".season-stop .venue-more summary").click()
         assert not q(".venue-photo").count()
         assert not any("LambeaufieldGreenbay" in url for url in requests)
         assert q(".season-map svg").get_attribute("viewBox")!="0 0 960 600"
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
         page.evaluate("location.hash='season=1920&archiveTeam=akron'")
         q(".era-track").get_by_text("Akron Pros",exact=False).first.wait_for()
         q(".season-stop").get_by_text("Akron League Park",exact=True).wait_for()
-        q(".venue-more summary").click()
+        q(".season-stop .venue-more summary").click()
         # Undated reference capacity must not become a 1920 seating claim.
         assert "5,000" not in q(".season-stop").inner_text()
         assert "1906" in q(".season-stop").inner_text()

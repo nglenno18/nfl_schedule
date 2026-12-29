@@ -1,0 +1,209 @@
+/* The controls sit above the map, outside its pan and zoom coordinates.
+   Leave the year cartouche and paper textures of earlier eras untouched. */
+#past [data-era="1990"] {
+  --atlas-face:#d5d3d3;
+  --atlas-line:#0c1528;
+  --atlas-active:#0016ab;
+  --atlas-edge:inset 2px 2px #fff,inset -2px -2px #717075;
+  --atlas-type:700 14px/1.1 Tahoma,Arial,sans-serif;
+  --atlas-label:#fff3c7;
+  --atlas-radius:0;
+  --atlas-route:#ffdd29;
+}
+#past [data-era="2000"] {
+  --atlas-face:linear-gradient(#fdfdff,#dfe3ec 40%,#c0c6d3 80%,#e2e4eb);
+  --atlas-line:#606b81;
+  --atlas-active:linear-gradient(#598eff,#003acd 17%,#00148b 58%,#002eaa 93%,#4277ff);
+  --atlas-edge:inset 0 0 0 1px #fff9,0 2px 3px #10162f66;
+  --atlas-type:italic 800 17px/1.05 "Tour Barlow",Arial,sans-serif;
+  --atlas-label:#fff;
+  --atlas-radius:7px;
+  --atlas-route:#df570f;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) {
+  container-type:inline-size;
+  background:var(--atlas-face); border:1px solid var(--atlas-line); color:#0b1121;
+  border-radius:calc(var(--atlas-radius) * 2); box-shadow:var(--atlas-edge); padding:3px;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-canvas {
+  margin-top:50px; outline:1px solid var(--atlas-line);
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-year {
+  display:flex; align-items:center; white-space:pre;
+  inset:-50px 0 auto; max-width:none; height:49px;
+  transform:none; outline:none; border:none; color:#fff;
+  padding:0 8px; font:var(--atlas-type); font-size:clamp(14px,4.4cqw,22px);
+  background:var(--atlas-active); text-shadow:1px 1px 1px #04103f;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-zoom {
+  top:-48px; right:3px; display:flex; gap:3px; background:none; border:none; box-shadow:none;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-zoom,.league-tools,.season-controls) button {
+  font:var(--atlas-type); color:#0a0c15; background:var(--atlas-face);
+  border:1px solid var(--atlas-line); border-radius:var(--atlas-radius); box-shadow:var(--atlas-edge);
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-zoom button {
+  min-width:44px; min-height:44px; padding:0 7px;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-zoom button:nth-child(-n+2),
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .season-controls button:not(.game-position,.era-range) {
+  font:bold 22px Arial,sans-serif;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-zoom,.league-tools,.season-controls) button:is([aria-pressed=true],:active),
+#past .season-map:is([data-era="1990"],[data-era="2000"])[data-game] .game-position,
+#past .season-map:is([data-era="1990"],[data-era="2000"]):not([data-game]) .era-range {
+  background:var(--atlas-active); color:white; text-shadow:1px 1px #001048;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-zoom,.league-tools,.season-controls) button:focus-visible {
+  outline:3px solid #ffb300; outline-offset:-4px;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .league-tools {
+  background:transparent; color:#071127; font:var(--atlas-type);
+}
+.season-map:is([data-era="1990"],[data-era="2000"]) .season-controls { background:none; padding-block:4px; gap:6px; }
+.season-map:is([data-era="1990"],[data-era="2000"]) :is(.game-position,.era-range) { flex:1; }
+.season-map:is([data-era="1990"],[data-era="2000"]) .season-stop>small { color:inherit; }
+.season-map:is([data-era="1990"],[data-era="2000"]) .atlas-context { top:6px; }
+.season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-context,.season-map-heading,.atlas-key,.atlas-north) {
+  color:#091327; background:var(--atlas-label); border-radius:var(--atlas-radius); box-shadow:0 1px 3px #0814246e;
+}
+.season-map:is([data-era="1990"],[data-era="2000"]) :is(.route-label,.route-place,.route-order,svg g[stroke="#203e43"] text) {
+  fill:#14243a; stroke:var(--atlas-label);
+}
+.season-map:is([data-era="1990"],[data-era="2000"]) svg g[stroke="#203e43"] { stroke:#14243a; }
+.season-map:is([data-era="1990"],[data-era="2000"]) :is(.stadium-leg,.season-leg) { stroke:var(--atlas-route); }
+.season-map:is([data-era="1990"],[data-era="2000"]) .route-direction { fill:var(--atlas-route); }
+.season-map:is([data-era="1990"],[data-era="2000"]) .return-leg { stroke:#982d0a; }
+.season-map:is([data-era="1990"],[data-era="2000"]) .route-direction[fill="#6c5185"] { fill:#982d0a; }
+.season-map:is([data-era="1990"],[data-era="2000"]) .route-pin:not(.selected) .pin-number {
+  paint-order:stroke; stroke:#061933; stroke-width:3; fill:white;
+}
+.season-map:is([data-era="1990"],[data-era="2000"]) svg text[stroke="var(--land)"] { fill:#0a1524; stroke:var(--atlas-label); }
+.season-map:is([data-era="1990"],[data-era="2000"]) svg text[fill="var(--land)"] { fill:#ffdf3b; }
+
+/* Blocky turf, hash marks, pixel waves and hard coastlines. */
+#past .season-map[data-era="1990"] .atlas-year::before {
+  content:""; width:23px; height:23px; margin-right:7px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' shape-rendering='crispEdges'%3E%3Cpath fill='%23a74a16' stroke='%2305000c' d='M1 17v-6h1V8h2V5h2V3h4V1h7v7h-2v3h-2v3h-3v2H7v1Z'/%3E%3Cpath stroke='white' d='m1 12 5 5m6-16 5 5M5 11l6-6M6 8l3 3M8 6l3 3'/%3E%3C/svg%3E");
+}
+.season-map[data-era="1990"] .atlas-canvas {
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='74' height='60'%3E%3Cpath stroke='%238edbff' fill='none' d='M4 9h4v-1h4v1h4M35 34h3v-1h5v1h3'/%3E%3C/svg%3E") var(--water);
+}
+.season-map[data-era="1990"] .atlas-canvas::after {
+  opacity:1;
+  background:linear-gradient(#fff 2px,transparent 2px) 1px 6px/7px 17px repeat-y,
+    linear-gradient(#fff 2px,transparent 2px) calc(100% - 1px) 6px/7px 17px repeat-y,
+    repeating-conic-gradient(#101f161f 0 25%,transparent 25% 50%) 0 0/4px 4px,
+    repeating-linear-gradient(#03241614 0 22px,#e5ff8610 22px 44px);
+  box-shadow:inset 1px 1px 3px #041c16;
+}
+.season-map[data-era="1990"] svg>path:first-child {
+  stroke:#052d19; stroke-width:2px; vector-effect:non-scaling-stroke; shape-rendering:crispEdges;
+}
+.season-map[data-era="1990"] svg>path:nth-child(2) { stroke:#103c15; stroke-dasharray:none; stroke-width:2px; }
+.season-map[data-era="1990"] .era-marker.chosen { filter:drop-shadow(0 0 2px #fff000) drop-shadow(0 0 1px #ffd600); }
+.season-map[data-era="1990"] .stadium-leg { filter:drop-shadow(1px 1px #082445); }
+
+/* Tiny toolbar icons mirror the stadium and opposing helmets. */
+.season-map[data-era="1990"] .league-mode button::before {
+  content:""; display:inline-block; width:28px; height:20px; vertical-align:middle; margin-right:6px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20' shape-rendering='crispEdges'%3E%3Cpath fill='%23ddd' stroke='%230c1122' stroke-width='2' d='M2 9h3V6h18v3h3v6h-4v3H6v-3H2Z'/%3E%3Cpath fill='%2311ac22' stroke='%231e3350' stroke-width='2' d='M6 9h16v5H6Z'/%3E%3Cpath fill='%23ffcf00' stroke='black' d='M6 6V1h4v2H6M14 6V1h4v2h-4M22 6V1h4v2h-4'/%3E%3C/svg%3E");
+}
+.season-map[data-era="1990"] .league-mode .league-opponents::before {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 20' shape-rendering='crispEdges'%3E%3Cg stroke='%23000' stroke-width='1.5'%3E%3Cpath fill='%23ffcc00' d='M8 17H4v-2H2V5h3V2h6v2h2v5H9v4H8Z'/%3E%3Cpath fill='%23101c44' d='M24 17h4v-2h2V5h-3V2h-6v2h-2v5h4v4h1Z'/%3E%3Cpath fill='none' d='M9 10v6h5v-4H9M23 10v6h-5v-4h5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Glossy, curved console tabs. Frame the map without a promotional header. */
+#past .season-map[data-era="2000"] .atlas-year {
+  width:calc(100% - 211px); border-radius:12px 0 30px 0; box-shadow:var(--atlas-edge);
+  font-size:clamp(19px,5.9cqw,28px); text-transform:uppercase; padding-left:3cqw;
+}
+#past .season-map[data-era="2000"] .atlas-year span { display:none; }
+#past .season-map[data-era="2000"] .league-mode button { border-radius:20px 4px; font-size:19px; }
+#past .season-map[data-era="2000"] .league-club[aria-pressed=true] { outline:3px solid #ffd33b; outline-offset:-3px; }
+.season-map[data-era="2000"] .atlas-canvas { background:radial-gradient(ellipse at 35% 35%,#9bd9ff,var(--water) 64%,#3478b5); }
+.season-map[data-era="2000"] .atlas-canvas::after {
+  opacity:.85; box-shadow:inset 0 1px 5px #202e4a8f;
+  background:repeating-linear-gradient(-42deg,#fff1 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse at 75% 75%,#fff7,transparent 65%);
+}
+.season-map[data-era="2000"] svg>path:first-child { stroke:#fff; stroke-width:1.5px; vector-effect:non-scaling-stroke; }
+.season-map[data-era="2000"] svg>path:nth-child(2) { stroke:#5c6878; stroke-dasharray:none; stroke-width:1.4px; }
+.season-map[data-era="2000"] :is(.route-label,.route-place,svg text[stroke="var(--land)"]) { font-style:italic; }
+.season-map[data-era="2000"] .era-marker { color:#064bd8; filter:drop-shadow(0 1px 2px #111826a6); }
+.season-map[data-era="2000"] .era-marker.chosen { color:#03902e; filter:drop-shadow(0 0 3px gold); }
+
+@container (width < 445px) {
+  #past .season-map[data-era="1990"] .atlas-year::before { display:none; }
+  #past .season-map[data-era="1990"] .atlas-year { font-size:14px; }
+}
+@container (width < 333px) {
+  #past .season-map[data-era="1990"] .atlas-year span { display:none; }
+  #past .season-map:is([data-era="1990"],[data-era="2000"]) .season-score { font-size:13px; gap:3px; }
+  #past .season-map:is([data-era="1990"],[data-era="2000"]) .season-controls button { min-width:30px; }
+}
+@container (width < 365px) {
+  #past .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-zoom button { min-width:36px; padding:0 5px; }
+  #past .season-map[data-era="2000"] .atlas-year { width:calc(100% - 182px); font-size:clamp(15px,5.3cqw,19px); }
+  #past .season-map:is([data-era="1990"],[data-era="2000"]) .season-controls :is(.game-position,.era-range) { font-size:13px; }
+}
+
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .league-tools .league-more {
+  background:var(--atlas-face); color:#0a0c15; border:1px solid var(--atlas-line); padding:3px 6px;
+  box-shadow:var(--atlas-edge); border-radius:var(--atlas-radius);
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .league-tools .league-more:not(:only-child) { width:68px; }
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .league-teams>span { width:auto; }
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .league-tools button:disabled { opacity:.65; }
+
+@container (width < 445px) {
+  #past .season-map:is([data-era="1990"],[data-era="2000"]) .league-teams .league-club { min-width:38px; padding-inline:4px; }
+  #past .season-map:is([data-era="1990"],[data-era="2000"]) .league-more:not(:only-child) { padding-inline:3px; }
+  #past .season-map[data-era="1990"] .league-teams>span { font-size:13px; }
+}
+@container (width < 335px) {
+  #past .season-map:is([data-era="1990"],[data-era="2000"]) .league-teams>span { width:100%; }
+}
+
+/* Keep date, club marks and detail button in narrow score strips. */
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .season-date {
+  display:grid; grid-template-columns:1fr auto; gap:0; height:auto; padding:0;
+  border:1px solid var(--atlas-line); border-radius:var(--atlas-radius); overflow:hidden;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .season-date strong {
+  padding:4px 12px; background:var(--atlas-active); color:white; font:var(--atlas-type);
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .season-date .game-return {
+  color:#041036; grid-row:1/3; grid-column:2; min-width:44px; height:100%;
+  box-shadow:var(--atlas-edge); border-radius:var(--atlas-radius); background:var(--atlas-face);
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .season-score {
+  padding:6px; justify-content:center; gap:clamp(3px,1.25cqw,12px); line-height:1;
+}
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .season-score b { font-size:1.45em; }
+#past [data-era="1990"] .game-scoreboard { background:var(--atlas-face); box-shadow:var(--atlas-edge); border-radius:0; }
+#past [data-era="1990"] .score-status { color:#fff; background:var(--atlas-active); font:var(--atlas-type); padding:4px; }
+#past [data-era="1990"] .score-detail { color:#091127; }
+#past [data-era="1990"] :is(.season-score,.score-teams) {
+  font-family:monospace; background:#0d0d0d; color:#fff;
+  box-shadow:inset 1px 1px #000,inset -1px -1px #fff;
+}
+#past [data-era="1990"] :is(.season-score b,.score-value) {
+  color:#ffce15; font-family:monospace; font-weight:bold; text-shadow:0 0 5px #ffab0055;
+}
+#past [data-era="2000"] .game-scoreboard { background:var(--atlas-face); box-shadow:var(--atlas-edge); border:1px solid var(--atlas-line); }
+#past [data-era="2000"] :is(.game-scoreboard,.score-detail,.score-status,.score-divider,.season-score) { color:#070b17; }
+#past [data-era="2000"] :is(.season-score,.score-value,.score-club-name,.score-status) {
+  font-family:"Tour Barlow",Arial,sans-serif; font-style:italic; text-transform:uppercase; text-shadow:0 1px white;
+}
+#past [data-era="2000"] .season-score { background:radial-gradient(ellipse,#fff,#e4e7f0); }
+#past [data-era="2000"] .score-status { border-bottom:1px solid #7c869d; padding-bottom:4px; }
+#past .past-game:is([data-era="1990"],[data-era="2000"]) .score-team { background:none; border:none; }
+#past [data-era="2000"] .game-scoreboard .era-mark { background:#fff; color:#001e4c; border:1px solid #77819b; }
+#past .past-game:is([data-era="1990"],[data-era="2000"]) .archive-why {
+  border-radius:var(--atlas-radius); border:1px solid var(--atlas-line); padding:0; overflow:hidden;
+}
+#past .past-game:is([data-era="1990"],[data-era="2000"]) .archive-why .why-h {
+  color:#fff; background:var(--atlas-active); font:var(--atlas-type); padding:10px 12px;
+}
+#past .past-game:is([data-era="1990"],[data-era="2000"]) .archive-why .why-h+* { padding:.4rem .6rem; }

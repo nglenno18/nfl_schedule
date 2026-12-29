@@ -1,3 +1,4 @@
+import { gameButton } from "./game-open.js";
 // "Game Plan": games you might travel to, marked with a ticket on any game
 // card and shown on a calendar under "Game Plan", below My visits.
 // Kept in this browser (localStorage), like My visits.
@@ -357,7 +358,7 @@ function tripCard(league, { g, n, place, past }, been, homeKey) {
   const band = el("div", "int-band", el("span", "int-num", String(n)), el("b", null, place ? place.name : slot === g.home ? `${slotName(slot).replace(/ team$/, "")} stadium, TBD` : "Stadium depends on the standings"), del);
   const tag = place?.key ? el("span", `int-badge ${been(place.key) ? "been" : "new"}`, been(place.key) ? "✓ Been here" : "New stadium") : null;
   card.append(band, el("div", "int-body",
-    el("div", "int-matchup", matchup + score),
+    gameButton(g, "int-matchup", matchup + score),
     maybe,
     el("div", "int-when", when),
     place?.city ? el("div", "int-when", place.city) : null,
