@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {teamMark,lineage} from "../js/era.js";
+import {teamMark,lineage,markEvents} from "../js/era.js";
 
 class Element {
   children=[];
@@ -60,3 +60,10 @@ for(const {id,subject,start,end,directUrl,sourcePage,dating,credit,rightsId} of 
 const track=lineage(periods.filter(p=>p.id==="GB"),1963,league);
 assert.equal(track.children[0].children[0].children[0].children[0].src,src(...gb,1963));
 console.log("Checked "+marks.length+" dated mark windows and historical image fallbacks.");
+
+assert.deepEqual(markEvents("GB").map(e=>[e.year,e.title]),[[1959,"Wordmark"],[1970,"Primary logo"]]);
+assert.equal(markEvents("dayton").length,0);
+assert.equal(markEvents("canton").length,0);
+assert.match(markEvents("BUF")[0].urls[0],/File:Buffalo_Bills_classic_logo.svg$/);
+assert.equal(markEvents("IND").length,1);
+assert.match(markEvents("IND")[0].text,/Indianapolis Colts/);

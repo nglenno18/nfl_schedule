@@ -1,6 +1,6 @@
 // These event descriptions refer to the historical model; branches are not
 // franchise continuity or transfers of wins, records, or championships.
-import {teamMark} from "./era.js";
+import {teamMark,markEvents} from "./era.js";
 const node=(tag,text="",cls="")=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
 const factbook="https://static.www.nfl.com/image/upload/league/apps/league-site/media-guides/2022/2022_NFL_Record_and_Fact_Book.pdf";
 const types={
@@ -83,7 +83,7 @@ export function franchiseEvents(id,links,evidence){
   return events.sort(chronological);
 }
 
-export function franchiseHighlights(root,{id,rows,year,links,sources,league,name,navigate,track,evidence}){
+export function franchiseHighlights(root,{id,rows,year,links,sources,league,name,navigate,track,ownership,evidence}){
   const card=node("article","","franchise-event-card");
   card.hidden=true;
   card.setAttribute("aria-live","polite");
@@ -102,6 +102,7 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
       card.append(branch);
     }
     sourceLinks(card,event,sources);
+    if(event.ownershipRecord)sourceLinks(card,event.ownershipRecord,ownership.sources);
   }
   if(track){
     const buttons=[...track.querySelectorAll("button")];
@@ -121,12 +122,43 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
   if(id==="canton"&&!events.some(e=>e.year===1924))events.push({year:1924,title:"Inactive after purchase",text:"The Cleveland owner acquired Canton and kept the franchise inactive for the 1924 season. The clubs retain separate records.",related:["cle23"],urls:["https://www.profootballhof.com/news/from-the-vault-canton-bulldogs"]});
   if(id==="LAR"&&!events.some(e=>e.type==="suspension"))events.push({year:1943,title:"Wartime suspension",text:"Cleveland suspended operations for one season and returned in 1944.",urls:[factbook]});
   if(id==="CLE"&&!events.some(e=>e.type==="return"))events.push({year:1999,title:"Returned to the NFL",text:"The Browns resumed league play after the 1996–98 hiatus.",sources:["cle","hall"]});
+  // Keep the detailed franchise entry and its branch links for shared transactions.
+  const shared={"gb-organize":"ownership","gb-reorganization":"ownership",
+    "reds-default":"purchase","modell-transfer":"operations",
+    "staley-transfer":"relocation","det-move":"relocation"};
+  for(const e of events){
+    if(["ownership","shared-owner","transfer","purchase"].includes(e.type))e.category="ownership";
+  }
+  for(const record of ownership?.events??[]){
+    if(!record.franchises.includes(id)||record.type==="merger")continue;
+    if(record.type==="relocation"&&!shared[record.id])continue;
+    const year=Number(record.date.slice(0,4));
+    const existing=shared[record.id]&&events.find(e=>e.type===shared[record.id]&&e.year===year);
+    if(existing){
+      existing.category="ownership";
+      existing.ownershipRecord=record;
+      if(record.type==="relocation"){
+        existing.title=record.title;
+        existing.text=record.note;
+      }
+      continue;
+    }
+    events.push({year,date:record.date,category:"ownership",ownershipRecord:record,
+      title:(record.status==="disputed"?"Disputed · ":"")+record.title,
+      text:record.note});
+  }
+  events.push(...markEvents(id));
   if(events.length){
     const line=node("div","","franchise-highlights");
     for(const e of events.sort(chronological)){
       const b=button("",()=>show(b,e));
       b.className="franchise-dot";
-      b.append(node("span","","milestone-dot"),node("b",String(e.year)),node("span",e.title));
+      b.append(node("b",String(e.year)),node("span",e.title));
+      if(e.category){
+        b.dataset.kind=e.category;
+        b.setAttribute("aria-label",(e.category==="ownership"?"Ownership":"Team mark")+" · "+e.year+" · "+e.title);
+        if(e.category==="logo")b.prepend(teamMark(id,e.identity,league,{year:e.year,periodOnly:true}));
+      }
       b.setAttribute("aria-expanded","false");
       if(e.year===year)b.setAttribute("aria-current","date");
       line.append(b);

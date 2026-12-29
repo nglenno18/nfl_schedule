@@ -54,6 +54,25 @@ const marks=[
   ["rock","Rock Island Independents",1920,1926,null,"f/f0/RockIslandIndependants18.png"]
 ];
 
+// The archive dates document use, which can start after a design debuted.
+export function markEvents(id){
+  const events=[];
+  for(const [club,identity,year,end,kind,file] of marks){
+    if(club!==id||!kind||kind==="Championship graphic")continue;
+    const previous=events.at(-1);
+    if(previous?.file===file&&previous.end===year){
+      previous.end=end;
+      previous.names.push(identity);
+      continue;
+    }
+    const original=file.replace(/^thumb\//,"").split("/")[2];
+    events.push({year,end,identity,names:[identity],file,kind,title:kind,category:"logo",
+      urls:["https://commons.wikimedia.org/wiki/File:"+original]});
+  }
+  return events.map(e=>({...e,text:e.names.join(" and ")+" · "+e.kind+" documented for "+
+    (e.end===e.year+1?e.year:e.year+"–"+(e.end-1))+"."}));
+}
+
 export function teamMark(id,name,league,{year,periodOnly=false}={}){
   const badge=document.createElement("span");
   badge.className="era-mark";

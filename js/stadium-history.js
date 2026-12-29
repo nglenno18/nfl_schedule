@@ -144,25 +144,23 @@ function venueStats(record,{a,b,year,curated},count,seats){
 export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated,gameId}={}){
   if(!site)return el("small","","Venue unknown · no location recorded");
   const timeline=a!=null;
-  const card=el("article","venue-card sf-card");
+  const card=el("article","venue-card sf-picked");
   const current=league.teamById.get(site.map)?.stadium.name;
   const opened=facts?.stadiums?.[current]?.opened;
   const otherPeriod=timeline&&(year<a||year>b);
   const count=otherPeriod||!site.id?0:games.filter(g=>g.season===year&&g.site?.id===site.id&&
     (!teamId||g.home===teamId||g.away===teamId)).length;
-  const body=el("div","venue-body");
-  const more=el("details","venue-more");
-  const toggle=el("summary","sf-more","ⓘ");
-  toggle.setAttribute("aria-label","Stadium details");
+  const more=el("details","venue-more sf-toggle titled");
+  paintTeam(more,league.teamById.get(teamId));
+  const toggle=el("summary","venue-body");
+  toggle.append(el("strong","sf-toggle-name sf-name",site.name));
+  if(site.city)toggle.append(el("span","sf-toggle-sub muted",site.city));
+  toggle.append(el("span","sf-more"));
   const evidence=el("div","venue-evidence");
   const period=el("div","venue-period");
   const foot=el("div","venue-foot");
-  body.append(el("strong","sf-name",site.name));
-  if(site.city)body.append(el("span","venue-location",site.city));
-  more.append(toggle);
-  paintTeam(card,league.teamById.get(teamId));
-  card.append(body,period,foot,more);
-  more.append(evidence);
+  more.append(toggle,period,foot,evidence);
+  card.append(more);
   function render(register){
     const record=venueRecord(site,opened,register);
     const seats=record.capacity.find(c=>otherPeriod?a<=c.year&&c.year<=b:c.year===year);
@@ -178,8 +176,6 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     }
     period.querySelector("dl")?.remove();
     period.append(stats);
-    foot.querySelector("a")?.remove();
-    if(record.sources.length)foot.append(link("Source ↗︎",record.sources[0]));
   }
   render();
   let started=false,photo=periodPhoto(site.id,year,a,b,gameId);
@@ -193,8 +189,26 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     else started=false;
   }
   more.ontoggle=()=>{if(more.open)load();};
-  requestAnimationFrame(load);
   return card;
+}
+
+function timelineIcon(button){
+  const paths={
+    stadium:"M2 9Q12 3 22 9L20 18Q12 22 4 18ZM2 9Q12 15 22 9M8 12V19M16 12V19M6 7V2L10 4H6M18 7V2L22 4H18",
+    ownership:"M10 10a6 6 0 1 1 4 4L11 17H8V20H4V16ZM17 7a1 1 0 1 0 0 .1",
+    logo:"M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5ZM8 11L11 14L16 8"
+  };
+  const icon=el("span","timeline-icon");
+  icon.setAttribute("aria-hidden","true");
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 24 24");
+  const path=document.createElementNS(svg.namespaceURI,"path");
+  path.setAttribute("d",paths[button.dataset.kind]);
+  svg.append(path);
+  icon.append(svg);
+  const mark=button.querySelector(".era-mark");
+  if(mark)icon.append(mark);
+  button.prepend(icon);
 }
 
 // One chronological sequence keeps focus order identical to visual order.
@@ -208,7 +222,7 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus,rest
     const site={...sites[name],name};
     return {a,b,site,point:coordinates(site,map,league)};
   });
-  const caption=el("small","rail-key","◆ Stadium   ● Franchise");
+  const caption=el("small","rail-key","Stadium · Team mark · Ownership");
   caption.title=curated?"Home venues · dates may overlap":"Designated home games · neutral status may be unknown";
   if(!rows.length)caption.textContent="No documented home venues in this archive.";
   rail.setAttribute("role","group");
@@ -238,7 +252,9 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus,rest
   const items=stops.map(({a,b,site},i)=>{
     const item=action("",()=>open(i));
     item.append(el("b","",a===b?a:a+"–"+b),el("span","",site.name));
+    item.dataset.kind="stadium";
     if(!stops[i].point)item.lastChild.append(" · unmapped");
+    item.setAttribute("aria-label","Stadium · "+item.firstChild.textContent+" · "+item.lastChild.textContent);
     if(a<=year&&year<=b)item.setAttribute("aria-current","date");
     item.setAttribute("aria-pressed","false");
     track.append(item);
@@ -260,6 +276,7 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus,rest
       if(extra.nodeType===Node.TEXT_NODE)button.append(extra);
       button.querySelector(".era-mark")?.remove();
     }
+    if(item.dataset.kind)timelineIcon(item);
     wrap.append(item);
     rail.append(wrap);
   }

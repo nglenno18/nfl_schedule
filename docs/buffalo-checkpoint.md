@@ -1,6 +1,6 @@
 # Buffalo venue review • December 29, 2026
 
-One local batch after #132 (3eb477f). Isolated clone 16e1031cd418, branch research/venue-audit-16e1, base cbd6123ac6c53880a8965540b2e6d484f1e0f29d. The branch tip contains this checkpoint, [evidence](buffalo-evidence.json) and the TODO update. Prepared for pull request review. Merge and deployment pending.
+One local batch after #132 (3eb477f). Isolated clone 16e1031cd418, branch research/venue-audit-16e1, base cbd6123ac6c53880a8965540b2e6d484f1e0f29d. The branch tip contains this checkpoint, [evidence](buffalo-evidence.json) and the TODO update. Combined with Philadelphia and Why They Play in PR #133.
 
 ## Decisions
 

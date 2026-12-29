@@ -429,5 +429,25 @@ Owner requested continued research and integration across the six open areas. [B
 - [ ] Pursue the 25 open locations, particularly 1938 Chicago and 1950 Philadelphia. Check remaining domestic ground footprints and disputed inactivity or ownership records.
 - [ ] Independently corroborate modern venue proposals, preserve international overrides, and resolve the two Buffalo buildings before applying any new map coordinates.
 
-- [x] [Buffalo evidence review](docs/buffalo-checkpoint.md) — independently checked 10 regular-season venues, recorded building and franchise evidence and retained two disputes and 13 missing points. Research only, pending integration.
-- [ ] For Buffalo, seek November 1923 postgame reports and a 1920–21 Villa field plan. Compare the ten IDs with the private proposal export before integration. Leave 1,019 other proposals for separately approved research.
+#### History and Time Machine • Testing Feedback 6 • December 29
+
+#131 merged at ade6f52 and Pages run 140 succeeded. Follow-up scope recorded locally on feature/history-feedback6-ceb3. Build approved and verified locally on base cbd6123.
+
+- [x] 110. Give stadium, team logo and ownership changes distinct, accessible icons on the shared timeline. Use verified period marks where available and a distinct fallback for logo changes. Keep dated events selectable and preserve the selected game.
+- [x] 111. Hide the standalone History card above the archive timeline for now, superseding 106. Preserve the interactive timeline, selected event details and existing Time Machine access.
+- [x] 112. Match the modern selected stadium card in the map for both the initial route and selected games. Reuse the compact summary and expansion behavior. No reserved image space or visible stats grid when collapsed. Keep verified period imagery and dated details accessible. Compare 1960 Green Bay City Stadium without a photo and Milwaukee County Stadium with a photo against modern cards on mobile and desktop. Verify the schedule remains easy to reach.
+
+Local verification for 110–112 passed 13 Chromium scripts and ten Node scripts, plus asset and whitespace checks. Independent review identified moves and wartime combinations without ownership changes. Tests now distinguish these from ownership transfers. Signed-out schedules do not fetch the ownership archive. Publication, merge, deployment and physical device checks are pending.
+
+1. Open the 1960 Packers as owner. Verify stadium icons, the 1923 ownership key and dated marks for 1959 and 1970. Offline marks fall back to a shield. Inspect a milestone and return to the selected game.
+2. Check that the archive skips the standalone History card and retains owner access to Time Machine.
+3. Compare City Stadium and the November 20 game in Milwaukee. Both closed rows measured about 47 px at 375 and 1280 px. The modern title size, padding, minimum summary height and arrow dimensions matched. Expand to check dated facts and any available credited image. External media and account responses were simulated.
+
+- [x] [Buffalo evidence review](docs/buffalo-checkpoint.md) — independently checked 10 regular-season venues, recorded building and franchise evidence and retained two disputes and 13 missing points. Research only.
+- [ ] For Buffalo, seek November 1923 postgame reports and a 1920–21 Villa field plan. Compare the ten IDs with the private proposal export before integration.
+
+- [x] [Philadelphia review](docs/philadelphia-checkpoint.md) — eight 2025 gamebooks, Broadmoor name and relocation, stadium improvements and Frankford evidence recorded. No venue or pin changes.
+- [ ] Seek a pre-1976 stadium plan at Broadmoor West and an October 8, 1950 Philadelphia or Los Angeles postgame account. Compare eight Philadelphia IDs to private proposals before import. The two batches leave 1,011 other assignments to check.
+
+- [x] [Why They Play research](docs/why-checkpoint.md) — documented regular and postseason eras for 1920–2026, checked season patterns and reconstructed modern matchup categories. Research only.
+- [ ] Continue Why They Play in this research thread. Prioritize annual opponent matrices before 2002, expansion and rank exceptions, postseason seeds and source-backed explanations for individual games. Preserve the distinction between a recorded meeting and a documented selection rule.

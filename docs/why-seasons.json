@@ -1,0 +1,1318 @@
+{
+  "1920": {
+    "regular": 40,
+    "postseason": 0,
+    "teamGames": [
+      1,
+      9
+    ]
+  },
+  "1921": {
+    "regular": 66,
+    "postseason": 0,
+    "teamGames": [
+      1,
+      12
+    ]
+  },
+  "1922": {
+    "regular": 74,
+    "postseason": 0,
+    "teamGames": [
+      3,
+      12
+    ]
+  },
+  "1923": {
+    "regular": 88,
+    "postseason": 0,
+    "teamGames": [
+      3,
+      12
+    ]
+  },
+  "1924": {
+    "regular": 80,
+    "postseason": 0,
+    "teamGames": [
+      5,
+      14
+    ]
+  },
+  "1925": {
+    "regular": 104,
+    "postseason": 0,
+    "teamGames": [
+      3,
+      20
+    ]
+  },
+  "1926": {
+    "regular": 116,
+    "postseason": 0,
+    "teamGames": [
+      4,
+      17
+    ]
+  },
+  "1927": {
+    "regular": 72,
+    "postseason": 0,
+    "teamGames": [
+      5,
+      18
+    ]
+  },
+  "1928": {
+    "regular": 56,
+    "postseason": 0,
+    "teamGames": [
+      6,
+      16
+    ]
+  },
+  "1929": {
+    "regular": 70,
+    "postseason": 0,
+    "teamGames": [
+      6,
+      18
+    ]
+  },
+  "1930": {
+    "regular": 73,
+    "postseason": 0,
+    "teamGames": [
+      9,
+      18
+    ]
+  },
+  "1931": {
+    "regular": 59,
+    "postseason": 0,
+    "teamGames": [
+      8,
+      14
+    ]
+  },
+  "1932": {
+    "regular": 48,
+    "postseason": 0,
+    "teamGames": [
+      10,
+      14
+    ]
+  },
+  "1933": {
+    "regular": 57,
+    "postseason": 1,
+    "teamGames": [
+      9,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "0": 4,
+      "1": 4,
+      "2": 11,
+      "3": 1
+    }
+  },
+  "1934": {
+    "regular": 60,
+    "postseason": 1,
+    "teamGames": [
+      3,
+      13
+    ],
+    "groupPairsByMeetings": {
+      "0": 3,
+      "1": 4,
+      "2": 17,
+      "3": 1
+    }
+  },
+  "1935": {
+    "regular": 53,
+    "postseason": 1,
+    "teamGames": [
+      11,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "1": 1,
+      "2": 13,
+      "3": 2
+    }
+  },
+  "1936": {
+    "regular": 54,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "1": 1,
+      "2": 14,
+      "3": 1
+    }
+  },
+  "1937": {
+    "regular": 55,
+    "postseason": 1,
+    "teamGames": [
+      11,
+      11
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1938": {
+    "regular": 55,
+    "postseason": 1,
+    "teamGames": [
+      11,
+      11
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1939": {
+    "regular": 55,
+    "postseason": 1,
+    "teamGames": [
+      11,
+      11
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1940": {
+    "regular": 55,
+    "postseason": 1,
+    "teamGames": [
+      11,
+      11
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1941": {
+    "regular": 55,
+    "postseason": 2,
+    "teamGames": [
+      11,
+      11
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1942": {
+    "regular": 55,
+    "postseason": 1,
+    "teamGames": [
+      11,
+      11
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1943": {
+    "regular": 40,
+    "postseason": 2,
+    "teamGames": [
+      10,
+      10
+    ],
+    "groupPairsByMeetings": {
+      "2": 12
+    }
+  },
+  "1944": {
+    "regular": 50,
+    "postseason": 1,
+    "teamGames": [
+      10,
+      10
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1945": {
+    "regular": 50,
+    "postseason": 1,
+    "teamGames": [
+      10,
+      10
+    ],
+    "groupPairsByMeetings": {
+      "1": 4,
+      "2": 16
+    }
+  },
+  "1946": {
+    "regular": 55,
+    "postseason": 1,
+    "teamGames": [
+      11,
+      11
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1947": {
+    "regular": 60,
+    "postseason": 2,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1948": {
+    "regular": 60,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1949": {
+    "regular": 60,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 20
+    }
+  },
+  "1950": {
+    "regular": 78,
+    "postseason": 3,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "0": 1,
+      "1": 6,
+      "2": 29
+    }
+  },
+  "1951": {
+    "regular": 72,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "1": 6,
+      "2": 24
+    }
+  },
+  "1952": {
+    "regular": 72,
+    "postseason": 2,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "1": 2,
+      "2": 28
+    }
+  },
+  "1953": {
+    "regular": 72,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 30
+    }
+  },
+  "1954": {
+    "regular": 72,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 30
+    }
+  },
+  "1955": {
+    "regular": 72,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 30
+    }
+  },
+  "1956": {
+    "regular": 72,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 30
+    }
+  },
+  "1957": {
+    "regular": 72,
+    "postseason": 2,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 30
+    }
+  },
+  "1958": {
+    "regular": 72,
+    "postseason": 2,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 30
+    }
+  },
+  "1959": {
+    "regular": 72,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "2": 30
+    }
+  },
+  "1960": {
+    "regular": 78,
+    "postseason": 1,
+    "teamGames": [
+      12,
+      12
+    ],
+    "groupPairsByMeetings": {
+      "1": 6,
+      "2": 30
+    }
+  },
+  "1961": {
+    "regular": 98,
+    "postseason": 1,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 42
+    }
+  },
+  "1962": {
+    "regular": 98,
+    "postseason": 1,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 42
+    }
+  },
+  "1963": {
+    "regular": 98,
+    "postseason": 1,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 42
+    }
+  },
+  "1964": {
+    "regular": 98,
+    "postseason": 1,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 42
+    }
+  },
+  "1965": {
+    "regular": 98,
+    "postseason": 2,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 42
+    }
+  },
+  "1966": {
+    "regular": 105,
+    "postseason": 1,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "1": 7,
+      "2": 42
+    }
+  },
+  "1967": {
+    "regular": 112,
+    "postseason": 3,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 24
+    }
+  },
+  "1968": {
+    "regular": 112,
+    "postseason": 3,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 24
+    }
+  },
+  "1969": {
+    "regular": 112,
+    "postseason": 3,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 24
+    }
+  },
+  "1970": {
+    "regular": 182,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 44
+    }
+  },
+  "1971": {
+    "regular": 182,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 44
+    }
+  },
+  "1972": {
+    "regular": 182,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 44
+    }
+  },
+  "1973": {
+    "regular": 182,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 44
+    }
+  },
+  "1974": {
+    "regular": 182,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 44
+    }
+  },
+  "1975": {
+    "regular": 182,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "2": 44
+    }
+  },
+  "1976": {
+    "regular": 196,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "1": 8,
+      "2": 44
+    }
+  },
+  "1977": {
+    "regular": 196,
+    "postseason": 7,
+    "teamGames": [
+      14,
+      14
+    ],
+    "groupPairsByMeetings": {
+      "1": 8,
+      "2": 44
+    }
+  },
+  "1978": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1979": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1980": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1981": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1982": {
+    "regular": 126,
+    "postseason": 15,
+    "teamGames": [
+      9,
+      9
+    ],
+    "groupPairsByMeetings": {
+      "0": 7,
+      "1": 29,
+      "2": 16
+    }
+  },
+  "1983": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1984": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1985": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1986": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1987": {
+    "regular": 210,
+    "postseason": 9,
+    "teamGames": [
+      15,
+      15
+    ],
+    "groupPairsByMeetings": {
+      "1": 4,
+      "2": 48
+    }
+  },
+  "1988": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1989": {
+    "regular": 224,
+    "postseason": 9,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1990": {
+    "regular": 224,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1991": {
+    "regular": 224,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1992": {
+    "regular": 224,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1993": {
+    "regular": 224,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1994": {
+    "regular": 224,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 52
+    }
+  },
+  "1995": {
+    "regular": 240,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 60
+    }
+  },
+  "1996": {
+    "regular": 240,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 60
+    }
+  },
+  "1997": {
+    "regular": 240,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 60
+    }
+  },
+  "1998": {
+    "regular": 240,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 60
+    }
+  },
+  "1999": {
+    "regular": 248,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 65
+    }
+  },
+  "2000": {
+    "regular": 248,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 65
+    }
+  },
+  "2001": {
+    "regular": 248,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 65
+    }
+  },
+  "2002": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2003": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2004": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2005": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2006": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2007": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2008": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2009": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2010": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2011": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2012": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2013": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2014": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2015": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2016": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2017": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2018": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2019": {
+    "regular": 256,
+    "postseason": 11,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2020": {
+    "regular": 256,
+    "postseason": 13,
+    "teamGames": [
+      16,
+      16
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_rotation": 64
+    }
+  },
+  "2021": {
+    "regular": 272,
+    "postseason": 13,
+    "teamGames": [
+      17,
+      17
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_17th": 16,
+      "interconference_rotation": 64
+    }
+  },
+  "2022": {
+    "regular": 271,
+    "postseason": 13,
+    "teamGames": [
+      16,
+      17
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 63,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_17th": 16,
+      "interconference_rotation": 64
+    }
+  },
+  "2023": {
+    "regular": 272,
+    "postseason": 13,
+    "teamGames": [
+      17,
+      17
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_17th": 16,
+      "interconference_rotation": 64
+    }
+  },
+  "2024": {
+    "regular": 272,
+    "postseason": 13,
+    "teamGames": [
+      17,
+      17
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_17th": 16,
+      "interconference_rotation": 64
+    }
+  },
+  "2025": {
+    "regular": 272,
+    "postseason": 13,
+    "teamGames": [
+      17,
+      17
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_17th": 16,
+      "interconference_rotation": 64
+    }
+  },
+  "2026": {
+    "regular": 272,
+    "postseason": null,
+    "teamGames": [
+      17,
+      17
+    ],
+    "groupPairsByMeetings": {
+      "2": 48
+    },
+    "formulaSlots": {
+      "conference_rotation": 64,
+      "conference_standings": 32,
+      "division": 96,
+      "interconference_17th": 16,
+      "interconference_rotation": 64
+    }
+  }
+}
