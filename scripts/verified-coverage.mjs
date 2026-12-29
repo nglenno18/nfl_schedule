@@ -14,8 +14,10 @@ const recent=read("matchup-history").games;
 const gameDesigns=new Set(),gameSeasons=new Set();
 const dated=(team,year)=>marks.find(m=>m.id===team&&m.start<=year&&year<m.end);
 const matchedFiles=new Set(),programFiles=new Set(),illustrations=new Set(),matchedSites=new Set();
+const scheduled=new Map(),generalViews=new Set();
 const report={scope:"APFA/NFL schedule results, 1920–2022. Each participant appearance counts separately in byParticipant.",
   imageScope:"Count each card once per category. photoEligible includes venue context, event imagery and postcards. programEligible counts exact game covers. illustrationEligible counts drawings. illustratedCards is the union of all three. Mark counts use dated catalog entries only and exclude current fallbacks and undated references. Eligibility does not measure network availability.",
+  venueScope:"Count each named facility ID once across the game window. General views include dated stadium photos and postcards eligible without an event ID. The gap list excludes unnamed locations and includes venues with only event-specific imagery, programs or illustrations.",
   markScope:"The dated design catalog and datedTeamSeasons run through 2026. The game window counts only marks for actual participants through 2022.",
   totals:{},regular:{},bySeason:{},byDecade:{},byParticipant:{},media:{},venueSources:{},unknown:[],namedWithoutPoint:[]};
 const add=(table,key)=>table[key]=(table[key]??0)+1;
@@ -26,6 +28,15 @@ for(let year=1920;year<=2022;year++){
     if(state!=="mapped")report[state].push(g.id);
     const views=periodViews(g.site?.id,year,null,null,g.id);
     const photos=views.filter(v=>!v.kind);
+    if(g.site?.id){
+      const {id,name}=g.site;
+      if(!scheduled.has(id))scheduled.set(id,{id,names:[],first:year,last:year,games:0});
+      const facility=scheduled.get(id);
+      if(!facility.names.includes(name))facility.names.push(name);
+      facility.last=year;
+      facility.games++;
+      if(photos.some(p=>!p.gameId))generalViews.add(id);
+    }
     const drawings=views.filter(v=>v.kind==="illustration");
     for(const drawing of drawings)illustrations.add(drawing.file);
     const programs=views.filter(v=>v.kind==="program");
@@ -63,7 +74,9 @@ for(let year=1920;year<=2022;year++){
     }
   }
 }
-report.display={eligibleVenueFiles:matchedFiles.size,eligibleProgramFiles:programFiles.size,eligibleIllustrations:illustrations.size,
+report.venueImageGaps=[...scheduled.values()].filter(v=>!generalViews.has(v.id)).sort((a,b)=>b.games-a.games);
+report.display={scheduledVenues:scheduled.size,venuesWithGeneralView:generalViews.size,
+  venuesWithoutGeneralView:report.venueImageGaps.length,eligibleVenueFiles:matchedFiles.size,eligibleProgramFiles:programFiles.size,eligibleIllustrations:illustrations.size,
   facilityIds:matchedSites.size,gameWindow:{datedDesigns:gameDesigns.size,datedTeamSeasons:gameSeasons.size},
   datedDesigns:{},datedTeamSeasons:0};
 const designs=new Set();

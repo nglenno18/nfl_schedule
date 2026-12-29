@@ -1,3 +1,4 @@
+import {stadiumSummary} from "./facts.js";
 import {paintTeam} from "./colors.js";
 import {facilityEvidence,periodViews,venueRecord} from "./venue-evidence.js";
 
@@ -157,7 +158,7 @@ function venueStats(record,{a,b,year,curated},count,seats){
   return stats;
 }
 
-export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated,gameId}={}){
+export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated,gameId,hosts,unmapped}={}){
   if(!site)return el("small","","Venue unknown · no location recorded");
   const timeline=a!=null;
   const card=el("article","venue-card sf-picked");
@@ -168,10 +169,9 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     (!teamId||g.home===teamId||g.away===teamId)).length;
   const more=el("details","venue-more sf-toggle titled");
   paintTeam(more,league.teamById.get(teamId));
-  const toggle=el("summary","venue-body");
-  toggle.append(el("strong","sf-toggle-name sf-name",site.name));
-  if(site.city)toggle.append(el("span","sf-toggle-sub muted",site.city));
-  toggle.append(el("span","sf-more"));
+  const toggle=stadiumSummary({name:site.name,hosts});
+  toggle.className="venue-body";
+  const description=toggle.querySelector(".sf-toggle-sub");
   const evidence=el("div","venue-evidence");
   const period=el("div","venue-period");
   const foot=el("div","venue-foot");
@@ -180,6 +180,10 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   function render(register){
     const record=venueRecord(site,opened,register);
     const seats=record.capacity.find(c=>otherPeriod?a<=c.year&&c.year<=b:c.year===year);
+    const details=[site.city,unmapped?"Unmapped":null];
+    if(seats)details.push(seats.seats.toLocaleString("en-US")+" seats ("+seats.year+")");
+    if(record.opened)details.push("Opened "+String(record.opened).slice(0,4));
+    description.textContent=details.filter(Boolean).join(" · ");
     evidence.replaceChildren(historyFacts(record,year,count,seats));
     if(!evidence.childElementCount&&timeline){
       const span=a===b?a:a+"–"+b;
@@ -194,6 +198,8 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     period.append(stats);
   }
   render();
+  // A single cached local register supplies the compact facts. Photos stay lazy.
+  if(hosts)facilityEvidence().then(register=>{if(register&&card.isConnected)render(register);});
   let started=false,photos=periodViews(site.id,year,a,b,gameId);
   async function load(){
     if(!card.isConnected||started)return;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {coordinates,supplement} from "../js/stadium-history.js";
-import {stadiumRoute} from "../js/stadium-route.js";
+import {stadiumRoute,routeGroups} from "../js/stadium-route.js";
 
 const data=name=>JSON.parse(readFileSync("data/"+name+".json"));
 const {sites}=data("history/sites");
@@ -43,3 +43,13 @@ assert.deepEqual(legs(missing),[[2,3],[3,4]]);
 assert.deepEqual(legs(stadiumRoute([gb[0],gb[2],gb[3]],1,false)),[[2,3]]);
 assert.deepEqual(legs(stadiumRoute([gb[0],{...gb[1],point:[null,0]},gb[2]],1,false)),[]);
 console.log("Stadium first use, overlapping tenures, shared points, renames and gaps passed");
+
+const overview=routeGroups(renamed.pins,0,0,.25);
+assert.equal(overview.length,2);
+const star=overview.find(g=>g.pin.selected);
+assert.equal(star.x,gb[8].point[0]/.25);
+assert.equal(star.y,gb[8].point[1]/.25);
+assert.equal(overview.flatMap(g=>g.members).length,8);
+const zoomed=routeGroups(renamed.pins,0,0,.004);
+assert.ok(zoomed.length>overview.length);
+assert.ok(zoomed.some(g=>g.members.length>1)); // Identical coordinates remain grouped.

@@ -15,21 +15,21 @@ with sync_playwright() as pw:
             p.goto(f"http://localhost:8124/#season={year}&archiveTeam={team}")
             p.wait_for_function(f"document.querySelector('#past-year')?.value==='{year}'")
         load(1994,"GB")
-        slider=q(".season-controls input")
-        assert slider.count()==1 and not q(".season-play,.venue-path").count()
+        counter=q(".game-position")
+        assert counter.count()==1 and not q(".season-play,.venue-path").count()
         assert q(".season-map + .season-calendar").count()==1
         q(".season-map").evaluate("n=>n.scrollIntoView()")
         assert q(".season-calendar .cell").first.bounding_box()["y"]<740
         top=p.evaluate("scrollY")
         q(".season-next").tap()
         assert "Milwaukee County Stadium" in q(".season-stop").inner_text()
-        assert slider.input_value()=="2"
-        slider_y=slider.bounding_box()["y"]
-        slider.press("ArrowRight")
-        assert abs(slider.bounding_box()["y"]-slider_y)<3
+        assert counter.inner_text().startswith("2 /")
+        counter_y=counter.bounding_box()["y"]
+        counter.press("ArrowRight")
+        assert abs(counter.bounding_box()["y"]-counter_y)<3
         assert "Veterans Stadium" in q(".season-stop").inner_text()
         assert q(".season-map .active-site").count()==1
-        slider.evaluate("n=>{for(let i=1;i<=n.max;i++){n.value=i;n.dispatchEvent(new Event('input'))}}")
+        counter.press("End")
         assert q(".season-next").is_disabled()
         assert q(".cell.selected").first.get_attribute("data-game")==q(".season-map").get_attribute("data-game")
         assert abs(p.evaluate("scrollY")-top)<3
@@ -45,8 +45,8 @@ with sync_playwright() as pw:
         p.keyboard.press("Enter")
         assert "Original City Stadium" in q(".venue-track [aria-pressed=true]").inner_text()
         q(".game-return").press("Enter")
-        assert slider.evaluate("n=>n===document.activeElement")
-        slider.press("Home")
+        assert counter.evaluate("n=>n===document.activeElement")
+        counter.press("Home")
         assert "Lambeau Field" in q(".season-stop").inner_text()
         q(".game-return").click()
         q(".season-next").click()
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
         load(1950,"PHI")
         q(".season-next").tap()
         assert "Comiskey Park" in q(".season-stop").inner_text()
-        slider.press("ArrowRight")
+        counter.press("ArrowRight")
         assert "Venue unknown" in q(".season-stop").inner_text()
         assert not q(".season-stop img,.season-map .active-site,.season-leg").count()
         load(1940,"CHI")
@@ -79,7 +79,7 @@ with sync_playwright() as pw:
         load(1920,"GB")
         q(".venue-track button").first.press("Enter")
         assert "Hagemeister Park" in q(".season-stop").inner_text()
-        assert not slider.count()
+        assert not counter.count()
         load(1920,"canton")
         q(".venue-track button").filter(has_text="Lakeside Park").first.tap()
         assert "unmapped" in q(".season-stop").inner_text()

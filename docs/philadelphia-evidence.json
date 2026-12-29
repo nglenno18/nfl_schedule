@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-29",
+  "scope": "Facts and links only. No runtime overrides. Site IDs are archive keys pending private export comparison.",
+  "games": [
+    {
+      "id": "2025-REG-DAL-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "DAL",
+      "home": "PHI",
+      "date": "2025-09-04",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1757104719/gamecenter/f5908b6d-311e-11f0-b670-ae1250fadad1.pdf#page=3"
+      ]
+    },
+    {
+      "id": "2025-REG-LAR-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "LAR",
+      "home": "PHI",
+      "date": "2025-09-21",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1758541358/gamecenter/f6660056-311e-11f0-b670-ae1250fadad1.pdf#page=4"
+      ]
+    },
+    {
+      "id": "2025-REG-DEN-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "DEN",
+      "home": "PHI",
+      "date": "2025-10-05",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1759740637/gamecenter/f6efa471-311e-11f0-b670-ae1250fadad1.pdf#page=1"
+      ]
+    },
+    {
+      "id": "2025-REG-NYG-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "NYG",
+      "home": "PHI",
+      "date": "2025-10-26",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1761552428/gamecenter/f773dd6f-311e-11f0-b670-ae1250fadad1.pdf#page=4"
+      ]
+    },
+    {
+      "id": "2025-REG-DET-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "DET",
+      "home": "PHI",
+      "date": "2025-11-16",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1763375809/gamecenter/f815036b-311e-11f0-b670-ae1250fadad1.pdf#page=3"
+      ]
+    },
+    {
+      "id": "2025-REG-CHI-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "CHI",
+      "home": "PHI",
+      "date": "2025-11-28",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1764414047/gamecenter/f85755f8-311e-11f0-b670-ae1250fadad1.pdf#page=3"
+      ]
+    },
+    {
+      "id": "2025-REG-LV-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "LV",
+      "home": "PHI",
+      "date": "2025-12-14",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1765787723/gamecenter/f8b98622-311e-11f0-b670-ae1250fadad1.pdf#page=3"
+      ]
+    },
+    {
+      "id": "2025-REG-WAS-PHI",
+      "season": 2025,
+      "round": "REG",
+      "away": "WAS",
+      "home": "PHI",
+      "date": "2026-01-04",
+      "siteId": "lincoln-financial-field",
+      "historicalName": "Lincoln Financial Field",
+      "confidence": "high",
+      "sources": [
+        "https://static.www.nfl.com/image/upload/v1767601579/gamecenter/f95adc22-311e-11f0-b670-ae1250fadad1.pdf#page=1"
+      ]
+    }
+  ],
+  "facilities": {
+    "lincoln-financial-field": {
+      "renovations": [
+        2014
+      ],
+      "capacity": [
+        {
+          "year": 2018,
+          "seats": 69596,
+          "configuration": "football"
+        }
+      ],
+      "note": "The 2014 improvements included roughly 1,600 additional seats and new video boards. Temple recorded the seating total in its 2018 football guide.",
+      "confidence": "high",
+      "sources": [
+        "https://www.philadelphiaeagles.com/news/eagles-add-seats-announce-ticket-prices-12588218",
+        "https://www.thorntontomasetti.com/project/lincoln-financial-field-renovation",
+        "https://owlsports.com/documents/download/2018/7/22/2018_Media_Guide_sm.pdf#page=112"
+      ]
+    },
+    "research-broadmoorstadium": {
+      "names": [
+        {
+          "start": 1939,
+          "end": 1940,
+          "name": "Will Rogers Stadium"
+        }
+      ],
+      "capacity": [],
+      "note": "Attested name for the 1939 season only. The Broadmoor later called the arena Spencer Penrose Stadium and moved it in 1976. Keep the replacement grounds separate.",
+      "confidence": "high",
+      "sources": [
+        "https://gazette.com/2019/11/13/pro-football-in-the-springs-part-1-of-2-from-the-sidelines-4a558122-0279-11ea-944a-bbb4d3156cb7/",
+        "https://www.worldradiohistory.com/Archive-All-Music/Billboard/30s/1939/Billboard-1939-01-07.pdf#page=34",
+        "https://www.broadmoor.com/about/historical-timeline"
+      ]
+    }
+  },
+  "pointHold": {
+    "siteId": "research-broadmoorstadium",
+    "games": [
+      "1939-12-03-PHI-LAR"
+    ],
+    "confidence": "low",
+    "coordinates": null,
+    "note": "Broadmoor West occupies the area of two former sports facilities west of Cheyenne Lake. Neither the resort address nor the relocated arena locates the historic playing field.",
+    "sources": [
+      "https://gazette.com/2020/01/25/these-11-colorado-springs-locations-have-an-unexpected-past/",
+      "https://www.broadmoor.com/about/historical-timeline",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28132926/1939.pdf#page=5",
+      "https://gazette.com/2019/11/13/pro-football-in-the-springs-part-1-of-2-from-the-sidelines-4a558122-0279-11ea-944a-bbb4d3156cb7/"
+    ]
+  },
+  "venueHolds": {
+    "1950-10-07-LAR-PHI": {
+      "selected": null,
+      "confidence": "low",
+      "note": "The Rams’ 1954 guide confirms the 56–20 result in the series table. That entry does not settle the stadium dispute. Retain both alternatives.",
+      "sources": [
+        "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSTLRMG-1954-los-angeles-rams-media-guide.pdf#page=32"
+      ],
+      "alternatives": {
+        "Philadelphia Municipal Stadium": [
+          "https://www.pro-football-reference.com/boxscores/195010070phi.htm",
+          "https://www.profootballarchives.com/1950nfl-boxscores.html"
+        ],
+        "Shibe Park": [
+          "https://media.eagles.1rmg.com/wp-content/uploads/2020/05/16114300/RS2-at-Philadelphia-9-20-20.pdf#page=5",
+          "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28134521/1950.pdf#page=3",
+          "https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1950"
+        ]
+      }
+    }
+  },
+  "events": [
+    {
+      "type": "franchise",
+      "date": "1933-07-08",
+      "participants": [
+        "PHI"
+      ],
+      "title": "Philadelphia receives league approval",
+      "text": "Philadelphia’s bid required payment of a quarter of the outstanding liens against the former Frankford association. The league had recorded Frankford’s forfeiture on July 9, 1932.",
+      "confidence": "medium",
+      "sources": [
+        "phi:transactions",
+        "phi:forfeit"
+      ]
+    }
+  ],
+  "continuity": {
+    "participants": [
+      "frankford",
+      "PHI"
+    ],
+    "status": "disputed",
+    "confidence": "low",
+    "note": "The Hall of Fame describes a purchase by Bert Bell and Lud Wray. The Eagles describe a move and rename. PFRA lists forfeiture and a later grant with financial conditions. Preserve separate records and do not transfer results.",
+    "sources": [
+      "phi:transactions",
+      "phi:forfeit",
+      "phi:hall",
+      "phi:bell"
+    ]
+  },
+  "sources": {
+    "phi:transactions": {
+      "credit": "Joe Horrigan, PFRA",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/18-03-647.pdf#page=12",
+      "locator": "1933 transactions and note 1",
+      "retrieved": "2026-12-29",
+      "use": "Facts only",
+      "license": "No redistribution assumed"
+    },
+    "phi:forfeit": {
+      "credit": "PFRA, 1982 Annual",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/04-An-121.pdf#page=12",
+      "locator": "July 9, 1932",
+      "retrieved": "2026-12-29",
+      "use": "Facts only",
+      "license": "No redistribution assumed"
+    },
+    "phi:hall": {
+      "credit": "Pro Football Hall of Fame",
+      "url": "https://www.profootballhof.com/teams/philadelphia-eagles/team-history",
+      "locator": "Eagles team history, opening paragraph",
+      "retrieved": "2026-12-29",
+      "use": "Facts only",
+      "license": "No redistribution assumed"
+    },
+    "phi:bell": {
+      "credit": "Philadelphia Eagles",
+      "url": "https://www.philadelphiaeagles.com/halloffame/bert-bell",
+      "locator": "Bert Bell biography",
+      "retrieved": "2026-12-29",
+      "use": "Facts only",
+      "license": "No redistribution assumed"
+    }
+  }
+}

@@ -443,6 +443,31 @@ Local verification for 110–112 passed 13 Chromium scripts and ten Node scripts
 2. Check that the archive skips the standalone History card and retains owner access to Time Machine.
 3. Compare City Stadium and the November 20 game in Milwaukee. Both closed rows measured about 47 px at 375 and 1280 px. The modern title size, padding, minimum summary height and arrow dimensions matched. Expand to check dated facts and any available credited image. External media and account responses were simulated.
 
+- [x] [Buffalo evidence review](docs/buffalo-checkpoint.md) — independently checked 10 regular-season venues, recorded building and franchise evidence and retained two disputes and 13 missing points. Research only.
+- [ ] For Buffalo, seek November 1923 postgame reports and a 1920–21 Villa field plan. Compare the ten IDs with the private proposal export before integration.
+
+- [x] [Philadelphia review](docs/philadelphia-checkpoint.md) — eight 2025 gamebooks, Broadmoor name and relocation, stadium improvements and Frankford evidence recorded. No venue or pin changes.
+- [ ] Seek a pre-1976 stadium plan at Broadmoor West and an October 8, 1950 Philadelphia or Los Angeles postgame account. Compare eight Philadelphia IDs to private proposals before import. The two batches leave 1,011 other assignments to check.
+
+- [x] [Why They Play research](docs/why-checkpoint.md) — documented regular and postseason eras for 1920–2026, checked season patterns and reconstructed modern matchup categories. Research only.
+- [ ] Continue Why They Play in this research thread. Prioritize annual opponent matrices before 2002, expansion and rank exceptions, postseason seeds and source-backed explanations for individual games. Preserve the distinction between a recorded meeting and a documented selection rule.
+
+#### History and Time Machine • Testing Feedback 7 • December 29
+
+PR #134 merged as 29a7299 and Pages run 144 succeeded. Local feedback on feature/history-feedback7-ceb3. Build and PR approved. Updated to 7172f0d before publication. Reference: 1956 Packers, game 4/12, City Stadium 1957–1964.
+
+- [x] 113. Remove the map game slider. Keep both game arrows and current/total count. Put them alongside both stadium-era arrows and the home date range on one mobile row. Preserve the selected game, a direct return to it, schedule sync, accessible buttons and keyboard navigation.
+- [x] 114. Use the tour's actual stadium card presentation for historical picks and games, including compact team and stadium information, inline verified facts and expansion arrow. Share presentation with the tour, retaining period-safe data and no empty photo space. Compare the complete card against the tour at phone and desktop widths.
+- [x] 115. Redesign overlapping stadium locations. Group nearby locations at overview scale, star the selected site at its true point, and show nearby venues on zoom or city selection. Draw dotted paths between actual locations. Keep each venue reachable via timeline and arrows, eliminate the offset rows and fan lines, and use a subtle selection treatment with visible keyboard focus. Check Green Bay and Milwaukee, repeated sites and missing coordinates.
+
+13 archive browser scripts, the opening tour checks, 11 Node scripts, asset versions and whitespace checks passed locally. External media and accounts were simulated. Manual checks on feature/history-feedback7-ceb3. Merge, deployment and physical phone review pending.
+
+1. Select 1956 Green Bay and game 4, then City Stadium 1957–1964. Check both arrow pairs on one row. Tap 4 / 12 to return to Oct 21. Home, End and arrow keys navigate when a game control has focus.
+2. Compare the tour examples with the historical summary. Verify team, venue and dated facts. Expand to see the period photo when available. No modern prices or assumed capacity.
+3. Fit Green Bay and Milwaukee. Check one marker in each area. Tap the selected marker to cycle nearby venues. Zoom to separate sites where coordinates permit. Review caught keyboard zoom drifting off the selected site and zoom after a pinch resetting scale. Both cases have regression checks.
+
+- [ ] Separate tour follow-up. The full tour test reports the Playoffs shortcut outside the preview on the starting lineup step at 375 px. Reproduced on unmodified 29a7299. The opening stadium examples pass at 320, 375 and 1280 px.
+
 #### Batch 7 • Historical images and team marks • December 29, 2026
 [Research plan and checkpoint](docs/superpowers/plans/2026-12-29-archive-7.md). The preceding batch shipped in #132. Preserve the separate map refinements, tour and supporting venue research.
 
@@ -454,4 +479,13 @@ Local verification for 110–112 passed 13 Chromium scripts and ten Node scripts
 [Batch 7 results](docs/archive-research-7.md) · [Coverage by season, decade and franchise](docs/verified-coverage.json). 1,188 cards can show an image, including 149 in the 1920s. The dated mark catalog now covers 798 team-seasons through 2026.
 
 - [ ] Venue workstream — review the Normal Park newspaper caption for `1925-10-04-milwaukee-ARI` and associated [held photo](docs/period-photo-holds-7.json). Preserve the 1929 Thanksgiving discrepancy.
-- [ ] Continue the 617 unillustrated 1920s games and the 1960s. Seek period evidence for defunct-club emblems, 1940s–60s primary marks and the [nine unresolved designs](docs/historical-marks-7.json). Revisit Kezar rights and the Candlestick aerial date.
+- [ ] Continue the 613 unillustrated 1920s games and the 1960s. Seek period evidence for defunct-club emblems, 1940s–60s primary marks and the [nine unresolved designs](docs/historical-marks-7.json). Revisit Kezar rights and the Candlestick aerial date.
+
+#### Batch 8 • Dated stadium views • December 29, 2026
+
+[Research checkpoint](docs/archive-research-8.md) · [Display register](data/history/period-photos.json) · [23 held candidates](docs/period-photo-holds-8.json) · [Venue queue](docs/verified-coverage.json)
+
+- [x] Verify 71 additional images for 40 venues, including the first 33 from the local checkpoint. Keep event photos separate from general views and record licensing, dates and exclusions. The app now has general views for 85 of 167 venues and an image for 1,614 of 16,492 games.
+- [x] Check season and building boundaries, including the c. 1965 Cotton Bowl guide on seven 1965 Dallas games among 86 Cotton Bowl games. Added an automated date and event test plus phone and desktop checks for 1964, 1965 and 1966.
+- [x] Reconcile #135 with #133 and #136 in the isolated review checkout. Preserve the compact stadium facts and map controls. Nine Chromium suites, archive and data checks, generated files and asset stamps passed locally. See [#135](https://github.com/nglenno18/nfl_schedule/pull/135) for integration status.
+- [ ] Research the 82 grounds still lacking general views. Start with Foxboro, Pontiac, Tampa, Kezar, Franklin Field and Fenway. Keep the floodlit Fenway postcard and the undated photo on the 1987 Houston card out of display. Seek period imagery of Lakeside and Minersville. Check 2017 Twickenham and 2019 Estadio Azteca.

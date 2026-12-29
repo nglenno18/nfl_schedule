@@ -47,7 +47,7 @@ def check(browser, width):
 
     def visible(row):
         assert not card.locator("details").evaluate("d=>d.open")
-        assert card.bounding_box()["height"] <= 55
+        assert card.bounding_box()["height"] < 85  # Same compact limit as test-history-round7-ui.
         expect(card.locator(".venue-photo")).to_have_count(0)
         card.locator("summary").tap()
         expect(image).to_have_attribute("src", source(row))
@@ -85,7 +85,8 @@ def check(browser, width):
         select(row["year"], team, game)
         visible(row)
     page.goto("http://localhost:8124/#season=1965&archiveTeam=GB")
-    q(".season-slider").evaluate("s=>{s.value=s.max;s.dispatchEvent(new Event('input'))}")
+    q(".game-position").press("End")
+    q('.season-map[data-game="1966-01-02-CLE-GB"]').wait_for()
     visible(events["1966-01-02-CLE-GB"])
     select(2006, "GB", "2006-09-10-CHI-GB")
     for club in ("GB", "CHI"):
@@ -100,9 +101,31 @@ def check(browser, width):
     select(1944, "CHI", "1944-11-05-GB-CHI")
     visible(place)
     failed.clear()
+    # A venue photo follows its building and date. A game photo additionally needs that event.
+    for year, team, game, site in [
+        (1964, "DAL", "1964-10-11-NYG-DAL", None),
+        (1965, "DAL", "1965-09-19-NYG-DAL", "cotton-bowl"),
+        (1966, "DAL", "1966-09-18-NYG-DAL", None),
+        (2005, "NO", "2005-11-06-CHI-NO", "tiger-stadium-(lsu)"),
+        (2005, "NO", "2005-12-04-TB-NO", None),
+        (2010, "SF", "2010-10-31-DEN-SF", "wembley-stadium"),
+        (2015, "MIN", "2015-09-20-DET-MIN", "tcf-bank-stadium"),
+        (2021, "LV", "2021-09-13-BAL-LV", "allegiant-stadium"),
+    ]:
+        select(year, team, game)
+        if site is None:
+            card.locator("summary").tap()
+            expect(card.locator(".sf-stats")).to_be_visible()
+            expect(card.locator(".venue-photo,.venue-credit")).to_have_count(0)
+            continue
+        row = next(r for r in catalog if r["id"] == site and r["year"] == year)
+        visible(row)
+        card.locator(".venue-enlarge").tap()
+        viewer(row)
+        page.keyboard.press("Escape")
     assert not errors, errors
     page.close()
-    print("Batch 7 event, venue, program, dated logos and failure recovery passed", width)
+    print("Batches 7–8 event, venue, program, dated logos and failure recovery passed", width)
 
 
 with sync_playwright() as pw:

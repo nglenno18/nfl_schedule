@@ -1,33 +1,34 @@
 {
   "scope": "APFA/NFL schedule results, 1920–2022. Each participant appearance counts separately in byParticipant.",
   "imageScope": "Count each card once per category. photoEligible includes venue context, event imagery and postcards. programEligible counts exact game covers. illustrationEligible counts drawings. illustratedCards is the union of all three. Mark counts use dated catalog entries only and exclude current fallbacks and undated references. Eligibility does not measure network availability.",
+  "venueScope": "Count each named facility ID once across the game window. General views include dated stadium photos and postcards eligible without an event ID. The gap list excludes unnamed locations and includes venues with only event-specific imagery, programs or illustrations.",
   "markScope": "The dated design catalog and datedTeamSeasons run through 2026. The game window counts only marks for actual participants through 2022.",
   "totals": {
     "games": 16492,
     "mapped": 16346,
-    "illustratedCards": 1188,
-    "photoEligible": 1161,
+    "illustratedCards": 1614,
+    "photoEligible": 1587,
     "datedMarkAppearances": 11892,
     "namedWithoutPoint": 121,
     "highAdditions": 9448,
     "illustrationEligible": 8,
     "mediumAdditions": 419,
     "unknown": 25,
-    "eventPhotos": 59,
+    "eventPhotos": 61,
     "programEligible": 27
   },
   "regular": {
     "games": 15901,
     "mapped": 15755,
-    "illustratedCards": 1146,
-    "photoEligible": 1131,
+    "illustratedCards": 1553,
+    "photoEligible": 1538,
     "datedMarkAppearances": 11467,
     "namedWithoutPoint": 121,
     "highAdditions": 9199,
     "illustrationEligible": 8,
     "mediumAdditions": 415,
     "unknown": 25,
-    "eventPhotos": 56,
+    "eventPhotos": 57,
     "programEligible": 13
   },
   "bySeason": {
@@ -64,8 +65,8 @@
       "mapped": 75,
       "highAdditions": 75,
       "namedWithoutPoint": 10,
-      "illustratedCards": 7,
-      "photoEligible": 7,
+      "illustratedCards": 11,
+      "photoEligible": 11,
       "eventPhotos": 7,
       "datedMarkAppearances": 12,
       "mediumAdditions": 10,
@@ -391,8 +392,8 @@
       "games": 74,
       "mapped": 74,
       "highAdditions": 71,
-      "illustratedCards": 13,
-      "photoEligible": 12,
+      "illustratedCards": 19,
+      "photoEligible": 18,
       "mediumAdditions": 2,
       "programEligible": 1
     },
@@ -455,8 +456,9 @@
       "mapped": 100,
       "highAdditions": 98,
       "datedMarkAppearances": 58,
+      "illustratedCards": 8,
+      "photoEligible": 7,
       "mediumAdditions": 1,
-      "illustratedCards": 1,
       "programEligible": 1
     },
     "1966": {
@@ -521,15 +523,17 @@
       "mapped": 189,
       "highAdditions": 185,
       "datedMarkAppearances": 144,
-      "mediumAdditions": 3
+      "mediumAdditions": 3,
+      "illustratedCards": 13,
+      "photoEligible": 13
     },
     "1974": {
       "games": 189,
       "mapped": 189,
       "highAdditions": 184,
       "datedMarkAppearances": 143,
-      "illustratedCards": 7,
-      "photoEligible": 7,
+      "illustratedCards": 14,
+      "photoEligible": 14,
       "mediumAdditions": 4
     },
     "1975": {
@@ -537,8 +541,8 @@
       "mapped": 189,
       "highAdditions": 180,
       "datedMarkAppearances": 128,
-      "illustratedCards": 7,
-      "photoEligible": 7,
+      "illustratedCards": 14,
+      "photoEligible": 14,
       "mediumAdditions": 8
     },
     "1976": {
@@ -546,16 +550,16 @@
       "mapped": 203,
       "highAdditions": 202,
       "datedMarkAppearances": 144,
-      "illustratedCards": 14,
-      "photoEligible": 14
+      "illustratedCards": 22,
+      "photoEligible": 22
     },
     "1977": {
       "games": 203,
       "mapped": 203,
       "highAdditions": 201,
       "datedMarkAppearances": 146,
-      "illustratedCards": 1,
-      "photoEligible": 1,
+      "illustratedCards": 8,
+      "photoEligible": 8,
       "eventPhotos": 1,
       "mediumAdditions": 1
     },
@@ -564,15 +568,17 @@
       "mapped": 233,
       "highAdditions": 229,
       "datedMarkAppearances": 179,
-      "mediumAdditions": 3,
-      "illustratedCards": 8,
-      "photoEligible": 8
+      "illustratedCards": 25,
+      "photoEligible": 25,
+      "mediumAdditions": 3
     },
     "1979": {
       "games": 233,
       "mapped": 233,
       "highAdditions": 228,
       "datedMarkAppearances": 194,
+      "illustratedCards": 9,
+      "photoEligible": 9,
       "mediumAdditions": 4
     },
     "1980": {
@@ -580,8 +586,8 @@
       "mapped": 233,
       "highAdditions": 232,
       "datedMarkAppearances": 226,
-      "illustratedCards": 8,
-      "photoEligible": 8
+      "illustratedCards": 16,
+      "photoEligible": 16
     },
     "1981": {
       "games": 233,
@@ -589,8 +595,8 @@
       "highAdditions": 228,
       "datedMarkAppearances": 231,
       "mediumAdditions": 4,
-      "illustratedCards": 16,
-      "photoEligible": 16
+      "illustratedCards": 25,
+      "photoEligible": 25
     },
     "1982": {
       "games": 141,
@@ -621,8 +627,8 @@
       "mapped": 233,
       "highAdditions": 229,
       "datedMarkAppearances": 236,
-      "illustratedCards": 8,
-      "photoEligible": 8,
+      "illustratedCards": 16,
+      "photoEligible": 16,
       "mediumAdditions": 3
     },
     "1986": {
@@ -630,7 +636,10 @@
       "mapped": 233,
       "highAdditions": 229,
       "datedMarkAppearances": 235,
-      "mediumAdditions": 3
+      "mediumAdditions": 3,
+      "illustratedCards": 1,
+      "photoEligible": 1,
+      "eventPhotos": 1
     },
     "1987": {
       "games": 219,
@@ -717,8 +726,8 @@
       "mapped": 251,
       "highAdditions": 248,
       "datedMarkAppearances": 286,
-      "illustratedCards": 19,
-      "photoEligible": 19,
+      "illustratedCards": 27,
+      "photoEligible": 27,
       "eventPhotos": 2,
       "mediumAdditions": 2
     },
@@ -759,8 +768,8 @@
       "games": 267,
       "mapped": 267,
       "datedMarkAppearances": 196,
-      "illustratedCards": 10,
-      "photoEligible": 10
+      "illustratedCards": 18,
+      "photoEligible": 18
     },
     "2003": {
       "games": 267,
@@ -773,40 +782,40 @@
       "games": 267,
       "mapped": 267,
       "datedMarkAppearances": 213,
-      "illustratedCards": 8,
-      "photoEligible": 8
+      "illustratedCards": 32,
+      "photoEligible": 32
     },
     "2005": {
       "games": 267,
       "mapped": 266,
-      "illustratedCards": 43,
-      "photoEligible": 43,
+      "illustratedCards": 55,
+      "photoEligible": 55,
       "datedMarkAppearances": 215,
       "namedWithoutPoint": 1,
-      "eventPhotos": 1
+      "eventPhotos": 2
     },
     "2006": {
       "games": 267,
       "mapped": 267,
-      "illustratedCards": 33,
-      "photoEligible": 33,
+      "illustratedCards": 65,
+      "photoEligible": 65,
       "datedMarkAppearances": 218,
       "eventPhotos": 1
     },
     "2007": {
       "games": 267,
       "mapped": 266,
+      "illustratedCards": 35,
+      "photoEligible": 35,
       "datedMarkAppearances": 216,
-      "illustratedCards": 10,
-      "photoEligible": 10,
       "namedWithoutPoint": 1,
       "eventPhotos": 1
     },
     "2008": {
       "games": 267,
       "mapped": 266,
-      "illustratedCards": 54,
-      "photoEligible": 54,
+      "illustratedCards": 82,
+      "photoEligible": 82,
       "datedMarkAppearances": 217,
       "eventPhotos": 5,
       "namedWithoutPoint": 1
@@ -815,23 +824,23 @@
       "games": 267,
       "mapped": 266,
       "datedMarkAppearances": 235,
-      "illustratedCards": 8,
-      "photoEligible": 8,
+      "illustratedCards": 27,
+      "photoEligible": 27,
       "namedWithoutPoint": 1
     },
     "2010": {
       "games": 267,
       "mapped": 266,
       "datedMarkAppearances": 232,
-      "illustratedCards": 24,
-      "photoEligible": 24,
+      "illustratedCards": 26,
+      "photoEligible": 26,
       "namedWithoutPoint": 1
     },
     "2011": {
       "games": 267,
       "mapped": 266,
-      "illustratedCards": 28,
-      "photoEligible": 28,
+      "illustratedCards": 38,
+      "photoEligible": 38,
       "datedMarkAppearances": 233,
       "namedWithoutPoint": 1
     },
@@ -839,54 +848,64 @@
       "games": 267,
       "mapped": 266,
       "datedMarkAppearances": 232,
-      "namedWithoutPoint": 1
+      "namedWithoutPoint": 1,
+      "illustratedCards": 2,
+      "photoEligible": 2
     },
     "2013": {
       "games": 267,
       "mapped": 265,
       "datedMarkAppearances": 216,
-      "illustratedCards": 8,
-      "photoEligible": 8,
+      "illustratedCards": 28,
+      "photoEligible": 28,
       "namedWithoutPoint": 2
     },
     "2014": {
       "games": 267,
       "mapped": 264,
       "datedMarkAppearances": 219,
-      "illustratedCards": 8,
-      "photoEligible": 8,
+      "illustratedCards": 19,
+      "photoEligible": 19,
       "namedWithoutPoint": 3
     },
     "2015": {
       "games": 267,
       "mapped": 264,
       "datedMarkAppearances": 202,
+      "illustratedCards": 12,
+      "photoEligible": 12,
       "namedWithoutPoint": 3
     },
     "2016": {
       "games": 267,
       "mapped": 263,
       "datedMarkAppearances": 218,
+      "illustratedCards": 12,
+      "photoEligible": 12,
       "namedWithoutPoint": 4
     },
     "2017": {
       "games": 267,
       "mapped": 262,
       "datedMarkAppearances": 214,
-      "illustratedCards": 17,
-      "photoEligible": 17,
+      "illustratedCards": 20,
+      "photoEligible": 20,
       "namedWithoutPoint": 5
     },
     "2018": {
       "games": 267,
       "mapped": 264,
       "datedMarkAppearances": 217,
+      "illustratedCards": 12,
+      "photoEligible": 12,
       "namedWithoutPoint": 3
     },
     "2019": {
       "games": 267,
       "mapped": 262,
       "datedMarkAppearances": 219,
+      "illustratedCards": 12,
+      "photoEligible": 12,
       "namedWithoutPoint": 5
     },
     "2020": {
@@ -897,6 +916,8 @@
     "2021": {
       "games": 285,
       "mapped": 283,
+      "illustratedCards": 50,
+      "photoEligible": 50,
       "datedMarkAppearances": 231,
       "namedWithoutPoint": 2
     },
@@ -904,6 +925,8 @@
       "games": 284,
       "mapped": 279,
       "datedMarkAppearances": 232,
+      "illustratedCards": 13,
+      "photoEligible": 13,
       "namedWithoutPoint": 5
     }
   },
@@ -911,8 +934,8 @@
     "1920": {
       "games": 766,
       "mapped": 669,
-      "illustratedCards": 149,
-      "photoEligible": 140,
+      "illustratedCards": 153,
+      "photoEligible": 144,
       "datedMarkAppearances": 115,
       "namedWithoutPoint": 79,
       "highAdditions": 479,
@@ -949,8 +972,8 @@
       "games": 741,
       "mapped": 740,
       "highAdditions": 710,
-      "illustratedCards": 102,
-      "photoEligible": 95,
+      "illustratedCards": 108,
+      "photoEligible": 101,
       "unknown": 1,
       "mediumAdditions": 17,
       "eventPhotos": 2,
@@ -963,16 +986,16 @@
       "highAdditions": 1002,
       "datedMarkAppearances": 559,
       "mediumAdditions": 10,
-      "illustratedCards": 35,
-      "photoEligible": 30,
+      "illustratedCards": 42,
+      "photoEligible": 37,
       "programEligible": 5
     },
     "1970": {
       "games": 2006,
       "mapped": 2006,
       "highAdditions": 1962,
-      "illustratedCards": 60,
-      "photoEligible": 60,
+      "illustratedCards": 128,
+      "photoEligible": 128,
       "datedMarkAppearances": 1503,
       "mediumAdditions": 34,
       "eventPhotos": 2
@@ -982,17 +1005,18 @@
       "mapped": 2224,
       "highAdditions": 2194,
       "datedMarkAppearances": 2211,
-      "illustratedCards": 83,
-      "photoEligible": 83,
-      "mediumAdditions": 20
+      "illustratedCards": 109,
+      "photoEligible": 109,
+      "mediumAdditions": 20,
+      "eventPhotos": 1
     },
     "1990": {
       "games": 2438,
       "mapped": 2438,
       "highAdditions": 2123,
       "datedMarkAppearances": 2455,
-      "illustratedCards": 108,
-      "photoEligible": 108,
+      "illustratedCards": 116,
+      "photoEligible": 116,
       "mediumAdditions": 38,
       "eventPhotos": 6
     },
@@ -1000,23 +1024,25 @@
       "games": 2654,
       "mapped": 2650,
       "datedMarkAppearances": 2073,
-      "illustratedCards": 209,
-      "photoEligible": 209,
+      "illustratedCards": 357,
+      "photoEligible": 357,
       "namedWithoutPoint": 4,
-      "eventPhotos": 8
+      "eventPhotos": 9
     },
     "2010": {
       "games": 2670,
       "mapped": 2642,
       "datedMarkAppearances": 2202,
-      "illustratedCards": 85,
-      "photoEligible": 85,
+      "illustratedCards": 181,
+      "photoEligible": 181,
       "namedWithoutPoint": 28
     },
     "2020": {
       "games": 838,
       "mapped": 831,
       "datedMarkAppearances": 698,
+      "illustratedCards": 63,
+      "photoEligible": 63,
       "namedWithoutPoint": 7
     }
   },
@@ -1077,8 +1103,8 @@
       "games": 1415,
       "mapped": 1398,
       "datedMarkAppearances": 635,
-      "illustratedCards": 133,
-      "photoEligible": 131,
+      "illustratedCards": 182,
+      "photoEligible": 180,
       "highAdditions": 912,
       "namedWithoutPoint": 6,
       "eventPhotos": 13,
@@ -1104,8 +1130,8 @@
     "hammond": {
       "games": 35,
       "mapped": 25,
-      "illustratedCards": 2,
-      "photoEligible": 2,
+      "illustratedCards": 3,
+      "photoEligible": 3,
       "namedWithoutPoint": 6,
       "highAdditions": 21,
       "unknown": 4,
@@ -1115,11 +1141,11 @@
     "CHI": {
       "games": 1484,
       "mapped": 1476,
-      "illustratedCards": 247,
-      "photoEligible": 234,
+      "illustratedCards": 264,
+      "photoEligible": 251,
       "highAdditions": 990,
       "illustrationEligible": 8,
-      "eventPhotos": 19,
+      "eventPhotos": 20,
       "mediumAdditions": 59,
       "namedWithoutPoint": 5,
       "unknown": 3,
@@ -1215,9 +1241,9 @@
       "mapped": 1474,
       "highAdditions": 973,
       "mediumAdditions": 53,
+      "illustratedCards": 135,
+      "photoEligible": 130,
       "unknown": 2,
-      "illustratedCards": 124,
-      "photoEligible": 119,
       "eventPhotos": 5,
       "programEligible": 8,
       "datedMarkAppearances": 1030,
@@ -1258,18 +1284,19 @@
       "highAdditions": 25,
       "mediumAdditions": 22,
       "namedWithoutPoint": 2,
-      "unknown": 2,
-      "illustratedCards": 1,
-      "photoEligible": 1
+      "illustratedCards": 2,
+      "photoEligible": 2,
+      "unknown": 2
     },
     "oorang": {
       "games": 20,
       "mapped": 16,
       "highAdditions": 17,
       "namedWithoutPoint": 4,
-      "illustratedCards": 1,
+      "illustratedCards": 2,
       "illustrationEligible": 1,
-      "mediumAdditions": 3
+      "mediumAdditions": 3,
+      "photoEligible": 1
     },
     "duluth": {
       "games": 39,
@@ -1285,6 +1312,8 @@
       "games": 7,
       "mapped": 7,
       "highAdditions": 6,
+      "illustratedCards": 4,
+      "photoEligible": 4,
       "mediumAdditions": 1
     },
     "cle23": {
@@ -1360,9 +1389,9 @@
       "games": 1438,
       "mapped": 1433,
       "highAdditions": 974,
-      "illustratedCards": 161,
-      "photoEligible": 158,
-      "eventPhotos": 15,
+      "illustratedCards": 180,
+      "photoEligible": 177,
+      "eventPhotos": 16,
       "mediumAdditions": 33,
       "namedWithoutPoint": 5,
       "programEligible": 4,
@@ -1432,8 +1461,8 @@
       "mapped": 1332,
       "highAdditions": 897,
       "mediumAdditions": 27,
-      "illustratedCards": 113,
-      "photoEligible": 108,
+      "illustratedCards": 134,
+      "photoEligible": 129,
       "programEligible": 7,
       "unknown": 1,
       "datedMarkAppearances": 839,
@@ -1462,8 +1491,8 @@
       "games": 1327,
       "mapped": 1326,
       "highAdditions": 898,
-      "illustratedCards": 107,
-      "photoEligible": 105,
+      "illustratedCards": 128,
+      "photoEligible": 126,
       "mediumAdditions": 13,
       "programEligible": 5,
       "eventPhotos": 1,
@@ -1482,8 +1511,8 @@
     "PIT": {
       "games": 1317,
       "mapped": 1316,
-      "illustratedCards": 137,
-      "photoEligible": 137,
+      "illustratedCards": 158,
+      "photoEligible": 158,
       "highAdditions": 875,
       "mediumAdditions": 12,
       "eventPhotos": 2,
@@ -1495,8 +1524,8 @@
       "mapped": 1307,
       "highAdditions": 856,
       "mediumAdditions": 21,
-      "illustratedCards": 132,
-      "photoEligible": 130,
+      "illustratedCards": 148,
+      "photoEligible": 146,
       "namedWithoutPoint": 2,
       "eventPhotos": 3,
       "programEligible": 2,
@@ -1511,8 +1540,8 @@
       "games": 1270,
       "mapped": 1262,
       "highAdditions": 824,
-      "illustratedCards": 79,
-      "photoEligible": 77,
+      "illustratedCards": 118,
+      "photoEligible": 116,
       "unknown": 3,
       "mediumAdditions": 19,
       "namedWithoutPoint": 5,
@@ -1562,8 +1591,8 @@
       "games": 1069,
       "mapped": 1068,
       "highAdditions": 661,
-      "illustratedCards": 66,
-      "photoEligible": 60,
+      "illustratedCards": 80,
+      "photoEligible": 74,
       "eventPhotos": 3,
       "mediumAdditions": 8,
       "programEligible": 6,
@@ -1581,8 +1610,8 @@
       "games": 1143,
       "mapped": 1139,
       "highAdditions": 726,
-      "illustratedCards": 54,
-      "photoEligible": 53,
+      "illustratedCards": 84,
+      "photoEligible": 83,
       "programEligible": 1,
       "mediumAdditions": 6,
       "namedWithoutPoint": 4,
@@ -1599,8 +1628,8 @@
       "games": 1095,
       "mapped": 1094,
       "highAdditions": 665,
-      "illustratedCards": 32,
-      "photoEligible": 30,
+      "illustratedCards": 62,
+      "photoEligible": 60,
       "programEligible": 2,
       "mediumAdditions": 9,
       "eventPhotos": 1,
@@ -1612,8 +1641,8 @@
       "mapped": 1029,
       "highAdditions": 610,
       "mediumAdditions": 10,
-      "illustratedCards": 57,
-      "photoEligible": 56,
+      "illustratedCards": 86,
+      "photoEligible": 85,
       "programEligible": 1,
       "eventPhotos": 3,
       "datedMarkAppearances": 351,
@@ -1624,8 +1653,8 @@
       "mapped": 1000,
       "highAdditions": 587,
       "datedMarkAppearances": 1003,
-      "illustratedCards": 26,
-      "photoEligible": 26,
+      "illustratedCards": 64,
+      "photoEligible": 64,
       "mediumAdditions": 7,
       "namedWithoutPoint": 3
     },
@@ -1633,8 +1662,8 @@
       "games": 906,
       "mapped": 904,
       "highAdditions": 497,
-      "illustratedCards": 17,
-      "photoEligible": 17,
+      "illustratedCards": 78,
+      "photoEligible": 78,
       "mediumAdditions": 6,
       "eventPhotos": 2,
       "datedMarkAppearances": 85,
@@ -1643,11 +1672,12 @@
     "NO": {
       "games": 891,
       "mapped": 888,
-      "illustratedCards": 55,
-      "photoEligible": 55,
+      "illustratedCards": 70,
+      "photoEligible": 70,
       "highAdditions": 480,
       "datedMarkAppearances": 607,
       "mediumAdditions": 6,
+      "eventPhotos": 1,
       "namedWithoutPoint": 3
     },
     "LAC": {
@@ -1655,8 +1685,8 @@
       "mapped": 849,
       "highAdditions": 446,
       "mediumAdditions": 6,
-      "illustratedCards": 36,
-      "photoEligible": 36,
+      "illustratedCards": 62,
+      "photoEligible": 62,
       "eventPhotos": 1,
       "namedWithoutPoint": 3
     },
@@ -1664,8 +1694,8 @@
       "games": 865,
       "mapped": 860,
       "highAdditions": 463,
-      "illustratedCards": 60,
-      "photoEligible": 60,
+      "illustratedCards": 94,
+      "photoEligible": 94,
       "mediumAdditions": 4,
       "eventPhotos": 2,
       "namedWithoutPoint": 5
@@ -1675,8 +1705,8 @@
       "mapped": 849,
       "highAdditions": 446,
       "datedMarkAppearances": 811,
-      "illustratedCards": 34,
-      "photoEligible": 34,
+      "illustratedCards": 62,
+      "photoEligible": 62,
       "mediumAdditions": 4,
       "eventPhotos": 1,
       "namedWithoutPoint": 2
@@ -1686,10 +1716,10 @@
       "mapped": 866,
       "highAdditions": 456,
       "datedMarkAppearances": 428,
+      "illustratedCards": 63,
+      "photoEligible": 63,
       "mediumAdditions": 5,
-      "illustratedCards": 40,
-      "photoEligible": 40,
-      "eventPhotos": 2,
+      "eventPhotos": 3,
       "namedWithoutPoint": 2
     },
     "BUF": {
@@ -1698,8 +1728,8 @@
       "highAdditions": 452,
       "datedMarkAppearances": 56,
       "mediumAdditions": 8,
-      "illustratedCards": 26,
-      "photoEligible": 26,
+      "illustratedCards": 41,
+      "photoEligible": 41,
       "namedWithoutPoint": 1
     },
     "KC": {
@@ -1707,8 +1737,8 @@
       "mapped": 858,
       "highAdditions": 446,
       "mediumAdditions": 6,
-      "illustratedCards": 50,
-      "photoEligible": 50,
+      "illustratedCards": 65,
+      "photoEligible": 65,
       "datedMarkAppearances": 831,
       "eventPhotos": 1,
       "namedWithoutPoint": 2
@@ -1718,8 +1748,8 @@
       "mapped": 863,
       "highAdditions": 461,
       "mediumAdditions": 7,
-      "illustratedCards": 26,
-      "photoEligible": 26,
+      "illustratedCards": 47,
+      "photoEligible": 47,
       "datedMarkAppearances": 547,
       "namedWithoutPoint": 5
     },
@@ -1729,8 +1759,8 @@
       "highAdditions": 449,
       "mediumAdditions": 4,
       "datedMarkAppearances": 457,
-      "illustratedCards": 37,
-      "photoEligible": 37,
+      "illustratedCards": 55,
+      "photoEligible": 55,
       "eventPhotos": 2,
       "namedWithoutPoint": 3
     },
@@ -1738,9 +1768,9 @@
       "games": 861,
       "mapped": 860,
       "highAdditions": 452,
+      "illustratedCards": 100,
+      "photoEligible": 100,
       "mediumAdditions": 5,
-      "illustratedCards": 21,
-      "photoEligible": 21,
       "datedMarkAppearances": 307,
       "namedWithoutPoint": 1
     },
@@ -1749,8 +1779,8 @@
       "mapped": 846,
       "highAdditions": 440,
       "mediumAdditions": 9,
-      "illustratedCards": 42,
-      "photoEligible": 42,
+      "illustratedCards": 69,
+      "photoEligible": 69,
       "datedMarkAppearances": 320,
       "namedWithoutPoint": 2
     },
@@ -1759,18 +1789,18 @@
       "mapped": 776,
       "highAdditions": 357,
       "mediumAdditions": 6,
-      "illustratedCards": 56,
-      "photoEligible": 56,
+      "illustratedCards": 85,
+      "photoEligible": 85,
       "eventPhotos": 2,
       "namedWithoutPoint": 2
     },
     "TB": {
       "games": 764,
       "mapped": 760,
+      "illustratedCards": 46,
+      "photoEligible": 46,
       "highAdditions": 355,
       "mediumAdditions": 6,
-      "illustratedCards": 21,
-      "photoEligible": 21,
       "eventPhotos": 1,
       "namedWithoutPoint": 4
     },
@@ -1780,8 +1810,8 @@
       "highAdditions": 62,
       "mediumAdditions": 4,
       "datedMarkAppearances": 266,
-      "illustratedCards": 7,
-      "photoEligible": 7,
+      "illustratedCards": 23,
+      "photoEligible": 23,
       "namedWithoutPoint": 1
     },
     "JAX": {
@@ -1789,8 +1819,8 @@
       "mapped": 457,
       "highAdditions": 68,
       "datedMarkAppearances": 70,
-      "illustratedCards": 12,
-      "photoEligible": 12,
+      "illustratedCards": 36,
+      "photoEligible": 36,
       "mediumAdditions": 2,
       "namedWithoutPoint": 9
     },
@@ -1798,8 +1828,8 @@
       "games": 462,
       "mapped": 461,
       "highAdditions": 47,
-      "illustratedCards": 10,
-      "photoEligible": 10,
+      "illustratedCards": 27,
+      "photoEligible": 27,
       "eventPhotos": 1,
       "mediumAdditions": 1,
       "namedWithoutPoint": 1
@@ -1807,8 +1837,8 @@
     "HOU": {
       "games": 348,
       "mapped": 346,
-      "illustratedCards": 8,
-      "photoEligible": 8,
+      "illustratedCards": 25,
+      "photoEligible": 25,
       "namedWithoutPoint": 2
     }
   },
@@ -2025,11 +2055,765 @@
     "2022-11-13-SEA-TB",
     "2022-11-21-SF-ARI"
   ],
+  "venueImageGaps": [
+    {
+      "id": "foxboro-stadium",
+      "names": [
+        "Schaefer Stadium",
+        "Sullivan Stadium",
+        "Foxboro Stadium"
+      ],
+      "first": 1971,
+      "last": 2001,
+      "games": 242
+    },
+    {
+      "id": "pontiac-silverdome",
+      "names": [
+        "Pontiac Stadium",
+        "Pontiac Silverdome"
+      ],
+      "first": 1975,
+      "last": 2001,
+      "games": 212
+    },
+    {
+      "id": "tampa-stadium",
+      "names": [
+        "Tampa Stadium",
+        "Houlihan's Stadium"
+      ],
+      "first": 1976,
+      "last": 1997,
+      "games": 175
+    },
+    {
+      "id": "kezar-stadium",
+      "names": [
+        "Kezar Stadium"
+      ],
+      "first": 1950,
+      "last": 1970,
+      "games": 138
+    },
+    {
+      "id": "franklin-field",
+      "names": [
+        "Franklin Field"
+      ],
+      "first": 1958,
+      "last": 1970,
+      "games": 89
+    },
+    {
+      "id": "fenway-park",
+      "names": [
+        "Fenway Park"
+      ],
+      "first": 1933,
+      "last": 1948,
+      "games": 52
+    },
+    {
+      "id": "state-fair-park",
+      "names": [
+        "State Fair Park",
+        "Wisconsin State Fair Park"
+      ],
+      "first": 1934,
+      "last": 1951,
+      "games": 42
+    },
+    {
+      "id": "university-of-detroit-stadium",
+      "names": [
+        "University of Detroit Stadium"
+      ],
+      "first": 1928,
+      "last": 1940,
+      "games": 39
+    },
+    {
+      "id": "lakeside-park",
+      "names": [
+        "Lakeside Park"
+      ],
+      "first": 1920,
+      "last": 1926,
+      "games": 31
+    },
+    {
+      "id": "research-minersvillepark",
+      "names": [
+        "Minersville Park"
+      ],
+      "first": 1925,
+      "last": 1929,
+      "games": 31
+    },
+    {
+      "id": "civic-stadium-buffalo",
+      "names": [
+        "Civic Stadium",
+        "Civic Stadium (Buffalo)",
+        "War Memorial Stadium"
+      ],
+      "first": 1938,
+      "last": 1972,
+      "games": 28
+    },
+    {
+      "id": "research-thompsonstadiumstatenisland",
+      "names": [
+        "Thompson's Stadium"
+      ],
+      "first": 1929,
+      "last": 1932,
+      "games": 26
+    },
+    {
+      "id": "research-spartanmunicipalstadium",
+      "names": [
+        "Universal Stadium"
+      ],
+      "first": 1930,
+      "last": 1934,
+      "games": 26
+    },
+    {
+      "id": "normal-park",
+      "names": [
+        "Normal Park"
+      ],
+      "first": 1920,
+      "last": 1928,
+      "games": 24
+    },
+    {
+      "id": "research-borchertfield",
+      "names": [
+        "Athletic Park"
+      ],
+      "first": 1922,
+      "last": 1933,
+      "games": 24
+    },
+    {
+      "id": "research-offermannstadium",
+      "names": [
+        "Bison Stadium"
+      ],
+      "first": 1924,
+      "last": 1929,
+      "games": 24
+    },
+    {
+      "id": "stubhub-center",
+      "names": [
+        "StubHub Center"
+      ],
+      "first": 2017,
+      "last": 2019,
+      "games": 22
+    },
+    {
+      "id": "triangle-park",
+      "names": [
+        "Triangle Park"
+      ],
+      "first": 1920,
+      "last": 1927,
+      "games": 21
+    },
+    {
+      "id": "research-horlickathleticfield",
+      "names": [
+        "Horlick Athletic Field",
+        "Horlick Legion Field"
+      ],
+      "first": 1922,
+      "last": 1926,
+      "games": 21
+    },
+    {
+      "id": "research-municipalstadiumkansascitymissouri",
+      "names": [
+        "Muehlebach Field",
+        "Municipal Stadium"
+      ],
+      "first": 1924,
+      "last": 1971,
+      "games": 21
+    },
+    {
+      "id": "husky-stadium",
+      "names": [
+        "Husky Stadium"
+      ],
+      "first": 1994,
+      "last": 2001,
+      "games": 19
+    },
+    {
+      "id": "research-bakerbowl",
+      "names": [
+        "Baker Bowl"
+      ],
+      "first": 1931,
+      "last": 1935,
+      "games": 17
+    },
+    {
+      "id": "research-nicolletpark",
+      "names": [
+        "Nicollet Park"
+      ],
+      "first": 1921,
+      "last": 1930,
+      "games": 14
+    },
+    {
+      "id": "canisius-field",
+      "names": [
+        "Canisius Field"
+      ],
+      "first": 1920,
+      "last": 1921,
+      "games": 13
+    },
+    {
+      "id": "research-bellevueparkstadium",
+      "names": [
+        "Bellevue Field"
+      ],
+      "first": 1923,
+      "last": 1924,
+      "games": 12
+    },
+    {
+      "id": "research-yalebowl",
+      "names": [
+        "Yale Bowl"
+      ],
+      "first": 1973,
+      "last": 1974,
+      "games": 12
+    },
+    {
+      "id": "buffalo-baseball-park",
+      "names": [
+        "Buffalo Baseball Park"
+      ],
+      "first": 1920,
+      "last": 1923,
+      "games": 11
+    },
+    {
+      "id": "research-hagemeisterpark",
+      "names": [
+        "Hagemeister Park"
+      ],
+      "first": 1921,
+      "last": 1922,
+      "games": 9
+    },
+    {
+      "id": "akron-league-park",
+      "names": [
+        "Akron League Park",
+        "League Park"
+      ],
+      "first": 1920,
+      "last": 1921,
+      "games": 8
+    },
+    {
+      "id": "research-neilpark",
+      "names": [
+        "Neil Park"
+      ],
+      "first": 1921,
+      "last": 1923,
+      "games": 8
+    },
+    {
+      "id": "research-athleticparkduluth",
+      "names": [
+        "Athletic Park"
+      ],
+      "first": 1923,
+      "last": 1926,
+      "games": 8
+    },
+    {
+      "id": "research-easthartfordvelodrome",
+      "names": [
+        "East Hartford Velodrome"
+      ],
+      "first": 1926,
+      "last": 1926,
+      "games": 8
+    },
+    {
+      "id": "research-memorialstadiumclemson",
+      "names": [
+        "Memorial Stadium"
+      ],
+      "first": 1995,
+      "last": 1995,
+      "games": 8
+    },
+    {
+      "id": "research-simmonsbanklibertystadium",
+      "names": [
+        "Liberty Bowl"
+      ],
+      "first": 1997,
+      "last": 1997,
+      "games": 8
+    },
+    {
+      "id": "research-firstbankstadium",
+      "names": [
+        "Vanderbilt Stadium"
+      ],
+      "first": 1998,
+      "last": 1998,
+      "games": 8
+    },
+    {
+      "id": "memorial-stadium-(champaign)",
+      "names": [
+        "Memorial Stadium (Champaign)"
+      ],
+      "first": 2002,
+      "last": 2002,
+      "games": 8
+    },
+    {
+      "id": "research-crosleyfield",
+      "names": [
+        "Redland Field",
+        "Crosley Field"
+      ],
+      "first": 1931,
+      "last": 1934,
+      "games": 7
+    },
+    {
+      "id": "research-harvardstadium",
+      "names": [
+        "Harvard Stadium"
+      ],
+      "first": 1970,
+      "last": 1970,
+      "games": 7
+    },
+    {
+      "id": "research-swaynefield",
+      "names": [
+        "Swayne Field"
+      ],
+      "first": 1922,
+      "last": 1922,
+      "games": 6
+    },
+    {
+      "id": "research-edgertonpark",
+      "names": [
+        "Edgerton Park"
+      ],
+      "first": 1922,
+      "last": 1924,
+      "games": 6
+    },
+    {
+      "id": "research-elksfield",
+      "names": [
+        "Elk's Field"
+      ],
+      "first": 1922,
+      "last": 1922,
+      "games": 5
+    },
+    {
+      "id": "research-generalfield",
+      "names": [
+        "General Field"
+      ],
+      "first": 1925,
+      "last": 1926,
+      "games": 5
+    },
+    {
+      "id": "research-lunabowl",
+      "names": [
+        "Luna Bowl"
+      ],
+      "first": 1927,
+      "last": 1927,
+      "games": 5
+    },
+    {
+      "id": "research-knightsofcolumbusfield",
+      "names": [
+        "Knights of Columbus Field"
+      ],
+      "first": 1929,
+      "last": 1929,
+      "games": 5
+    },
+    {
+      "id": "research-bossefield",
+      "names": [
+        "Bosse Field"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 4
+    },
+    {
+      "id": "research-newarkschoolsstadium",
+      "names": [
+        "Newark Schools Stadium"
+      ],
+      "first": 1930,
+      "last": 1930,
+      "games": 4
+    },
+    {
+      "id": "research-shawstadium",
+      "names": [
+        "Shaw Stadium"
+      ],
+      "first": 1938,
+      "last": 1938,
+      "games": 4
+    },
+    {
+      "id": "tiger-stadium-(lsu)",
+      "names": [
+        "Tiger Stadium (LSU)"
+      ],
+      "first": 2005,
+      "last": 2005,
+      "games": 4
+    },
+    {
+      "id": "research-armorypark",
+      "names": [
+        "Armory Park"
+      ],
+      "first": 1923,
+      "last": 1923,
+      "games": 3
+    },
+    {
+      "id": "rubber-bowl",
+      "names": [
+        "Rubber Bowl"
+      ],
+      "first": 1941,
+      "last": 1952,
+      "games": 3
+    },
+    {
+      "id": "Marquette_Stadium",
+      "names": [
+        "Marquette Stadium"
+      ],
+      "first": 1952,
+      "last": 1952,
+      "games": 3
+    },
+    {
+      "id": "alamo-dome",
+      "names": [
+        "Alamo Dome"
+      ],
+      "first": 2005,
+      "last": 2005,
+      "games": 3
+    },
+    {
+      "id": "staley-field",
+      "names": [
+        "Staley Field"
+      ],
+      "first": 1920,
+      "last": 1921,
+      "games": 2
+    },
+    {
+      "id": "research-baystreetpark",
+      "names": [
+        "Bay Street Park"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 2
+    },
+    {
+      "id": "research-westsideathleticclub",
+      "names": [
+        "West Side Athletic Club"
+      ],
+      "first": 1924,
+      "last": 1924,
+      "games": 2
+    },
+    {
+      "id": "research-newarkvelodrome",
+      "names": [
+        "Newark Velodrome"
+      ],
+      "first": 1930,
+      "last": 1930,
+      "games": 2
+    },
+    {
+      "id": "research-templestadium",
+      "names": [
+        "Temple Stadium"
+      ],
+      "first": 1934,
+      "last": 1935,
+      "games": 2
+    },
+    {
+      "id": "stanford-stadium",
+      "names": [
+        "Stanford Stadium"
+      ],
+      "first": 1984,
+      "last": 1989,
+      "games": 2
+    },
+    {
+      "id": "mack-park",
+      "names": [
+        "Mack Park"
+      ],
+      "first": 1920,
+      "last": 1920,
+      "games": 1
+    },
+    {
+      "id": "research-walnutstreetstadium",
+      "names": [
+        "Walnut Street Stadium"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 1
+    },
+    {
+      "id": "research-eclipsepark",
+      "names": [
+        "Eclipse Park"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 1
+    },
+    {
+      "id": "research-lincolnpark",
+      "names": [
+        "Lincoln Park"
+      ],
+      "first": 1922,
+      "last": 1922,
+      "games": 1
+    },
+    {
+      "id": "research-woosteravenuestadium",
+      "names": [
+        "Wooster Avenue Stadium"
+      ],
+      "first": 1923,
+      "last": 1923,
+      "games": 1
+    },
+    {
+      "id": "research-parkwayfield",
+      "names": [
+        "Parkway Field"
+      ],
+      "first": 1923,
+      "last": 1923,
+      "games": 1
+    },
+    {
+      "id": "research-depaulfield",
+      "names": [
+        "DePaul Field"
+      ],
+      "first": 1925,
+      "last": 1925,
+      "games": 1
+    },
+    {
+      "id": "research-clarkinfield",
+      "names": [
+        "Clarkin Field"
+      ],
+      "first": 1925,
+      "last": 1925,
+      "games": 1
+    },
+    {
+      "id": "research-archboldstadium",
+      "names": [
+        "Archbold Stadium"
+      ],
+      "first": 1927,
+      "last": 1927,
+      "games": 1
+    },
+    {
+      "id": "research-breesestevensfield",
+      "names": [
+        "Breese Stevens Field"
+      ],
+      "first": 1929,
+      "last": 1929,
+      "games": 1
+    },
+    {
+      "id": "research-kinsleypark",
+      "names": [
+        "Kinsley Park"
+      ],
+      "first": 1929,
+      "last": 1929,
+      "games": 1
+    },
+    {
+      "id": "research-millsstadium",
+      "names": [
+        "Mills Stadium"
+      ],
+      "first": 1930,
+      "last": 1930,
+      "games": 1
+    },
+    {
+      "id": "research-loyolastadium",
+      "names": [
+        "Loyola Stadium"
+      ],
+      "first": 1931,
+      "last": 1931,
+      "games": 1
+    },
+    {
+      "id": "chicago-stadium",
+      "names": [
+        "Chicago Stadium"
+      ],
+      "first": 1932,
+      "last": 1932,
+      "games": 1
+    },
+    {
+      "id": "research-corcoranfield",
+      "names": [
+        "Corcoran Field"
+      ],
+      "first": 1934,
+      "last": 1934,
+      "games": 1
+    },
+    {
+      "id": "research-pointstadium",
+      "names": [
+        "Point Stadium"
+      ],
+      "first": 1936,
+      "last": 1936,
+      "games": 1
+    },
+    {
+      "id": "research-eriestadium",
+      "names": [
+        "Erie Stadium"
+      ],
+      "first": 1938,
+      "last": 1938,
+      "games": 1
+    },
+    {
+      "id": "research-laidleyfield",
+      "names": [
+        "Laidley Field"
+      ],
+      "first": 1938,
+      "last": 1938,
+      "games": 1
+    },
+    {
+      "id": "research-broadmoorstadium",
+      "names": [
+        "Broadmoor Stadium"
+      ],
+      "first": 1939,
+      "last": 1939,
+      "games": 1
+    },
+    {
+      "id": "memorial-stadium-minneapolis",
+      "names": [
+        "Memorial Stadium (Minneapolis)"
+      ],
+      "first": 1969,
+      "last": 1969,
+      "games": 1
+    },
+    {
+      "id": "grant-field",
+      "names": [
+        "Grant Field"
+      ],
+      "first": 1969,
+      "last": 1969,
+      "games": 1
+    },
+    {
+      "id": "research-ryanfield1926",
+      "names": [
+        "Dyche Stadium"
+      ],
+      "first": 1970,
+      "last": 1970,
+      "games": 1
+    },
+    {
+      "id": "research-californiamemorialstadium",
+      "names": [
+        "California Memorial Stadium"
+      ],
+      "first": 1973,
+      "last": 1973,
+      "games": 1
+    },
+    {
+      "id": "rice-stadium",
+      "names": [
+        "Rice Stadium"
+      ],
+      "first": 1973,
+      "last": 1973,
+      "games": 1
+    }
+  ],
   "display": {
-    "eligibleVenueFiles": 161,
+    "scheduledVenues": 167,
+    "venuesWithGeneralView": 85,
+    "venuesWithoutGeneralView": 82,
+    "eligibleVenueFiles": 232,
     "eligibleProgramFiles": 27,
     "eligibleIllustrations": 1,
-    "facilityIds": 49,
+    "facilityIds": 89,
     "gameWindow": {
       "datedDesigns": 47,
       "datedTeamSeasons": 743

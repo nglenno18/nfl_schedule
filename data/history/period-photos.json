@@ -4018,5 +4018,1717 @@
     "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
     "evidence": "The caption and camera metadata agree on August 11, 2017. No specific contest is attributed.",
     "confidence": "high"
+  },
+  {
+    "id": "busch-stadium-1902",
+    "year": 1923,
+    "exactSeason": true,
+    "file": "8/8f/Faurot_carrying_the_ball_to_St_Louis_1-yard_line%2C_Oct._20%2C_1923.jpg",
+    "caption": "College football · Oct 1923",
+    "alt": "Missouri and Saint Louis players near the goal line at Sportsman’s Park, with spectators in the stands behind them.",
+    "byline": "St. Louis Globe-Democrat",
+    "credit": "St. Louis Globe-Democrat, October 21, 1923, p. 12, via Wikimedia Commons. Photographer unknown.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Faurot_carrying_the_ball_to_St_Louis_1-yard_line,_Oct._20,_1923.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Faurot_carrying_the_ball_to_St_Louis_1-yard_line%2C_Oct._20%2C_1923.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Faurot_carrying_the_ball_to_St_Louis_1-yard_line%2C_Oct._20%2C_1923.jpg/960px-Faurot_carrying_the_ball_to_St_Louis_1-yard_line%2C_Oct._20%2C_1923.jpg",
+    "rights": "US public domain per Commons, published before 1931.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned. 960px preview returned and visually checked.",
+      "original": "2,929 × 1,929 pixels, file size: 1.31 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Keep source and credit. Check rights outside the US and any embedded trademarks. No endorsement implied.",
+    "confidence": "medium",
+    "periodNote": "College football at Sportsman’s Park on October 20, 1923. The Missouri record book confirms the date, city and opponent. The Commons category and both team season accounts identify the park. Venue context only for the 1923 St. Louis All-Stars.",
+    "additionalSource": "https://mutigers.com/documents/download/2016/5/27/16_fb_records_book.pdf#page=41",
+    "evidence": "The Commons description cites https://www.newspapers.com/article/st-louis-globe-democrat-faurot-carrying/142449659/. The 1923 schedules identify Sportsman’s Park at https://en.wikipedia.org/wiki/1923_Missouri_Tigers_football_team and https://en.wikipedia.org/wiki/1923_Saint_Louis_Billikens_football_team."
+  },
+  {
+    "id": "pitt-stadium",
+    "year": 1958,
+    "exactSeason": true,
+    "file": "c/c1/1958PittvsPSU_PittStadium.jpg",
+    "caption": "Pitt–Penn State · Nov 1958",
+    "alt": "Packed stands and a college extra-point attempt at Pitt Stadium in Pittsburgh.",
+    "byline": "The Owl",
+    "credit": "The Owl · University of Pittsburgh, via Wikimedia Commons. US public domain per Commons. Published in the United States without a copyright notice, 1931–77.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1958PittvsPSU_PittStadium.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/1958PittvsPSU_PittStadium.jpg/960px-1958PittvsPSU_PittStadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/1958PittvsPSU_PittStadium.jpg/960px-1958PittvsPSU_PittStadium.jpg",
+    "rights": "US public domain per Commons. Published in the United States without a copyright notice, 1931–77.",
+    "restrictions": "Preserve credit. Check non-US rights and any trademark restrictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high",
+    "periodNote": "The 1959 yearbook, page 11, shows the November 27, 1958 college game. Use as period context only."
+  },
+  {
+    "id": "cotton-bowl",
+    "year": 1965,
+    "exactSeason": true,
+    "file": "f/fe/Cotton_Bowl%2C_circa_1965.png",
+    "caption": "Media guide · c. 1965",
+    "alt": "The Dallas Cotton Bowl stands and facade in the 1965 college bowl guide.",
+    "byline": "1965 Cotton Bowl Classic media guide",
+    "credit": "1965 Cotton Bowl Classic media guide · photographer unknown, via Wikimedia Commons. US public domain per Commons. Published in the United States without a copyright notice, 1931–77.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cotton_Bowl,_circa_1965.png",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Cotton_Bowl%2C_circa_1965.png/960px-Cotton_Bowl%2C_circa_1965.png",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Cotton_Bowl%2C_circa_1965.png/960px-Cotton_Bowl%2C_circa_1965.png",
+    "rights": "US public domain per Commons. Published in the United States without a copyright notice, 1931–77.",
+    "restrictions": "Preserve credit. Check non-US rights and any trademark restrictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "medium",
+    "periodNote": "The publication is dated. The precise exposure date and game are unknown."
+  },
+  {
+    "id": "research-astrodome",
+    "year": 1973,
+    "endYear": 1980,
+    "exactSeason": true,
+    "file": "3/38/Astrodome_in_Houston%2C_Texas_-_NARA_-_100310901.jpg",
+    "caption": "Exterior · 1973–80",
+    "alt": "An elevated view of Houston’s Astrodome and surrounding parking lots, with a low exhibition building in front.",
+    "byline": "US National Archives",
+    "credit": "Drug Enforcement Administration. US National Archives, NAID 100310901, record 170-S-2190-24, photographer unknown. Via Wikimedia Commons. US public domain per Commons as an official US federal government work.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Astrodome_in_Houston,_Texas_-_NARA_-_100310901.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Astrodome_in_Houston%2C_Texas_-_NARA_-_100310901.jpg",
+    "rights": "US public domain per Commons as an official US federal government work.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "restrictions": "Keep attribution. Check non-US rights and trademarks separately. No endorsement implied.",
+    "confidence": "medium",
+    "periodNote": "The National Archives catalog dates the slide to 1973–80. No exact year or event is established.",
+    "additionalSource": "https://catalog.archives.gov/id/100310901"
+  },
+  {
+    "id": "research-sheastadium",
+    "year": 1973,
+    "exactSeason": true,
+    "confidence": "high",
+    "caption": "Shea Stadium · April 1973",
+    "alt": "Shea Stadium’s open end and upper deck beyond rows of parked cars in Queens.",
+    "byline": "Dan McCoy · EPA",
+    "credit": "Dan McCoy, Commuter Parking at Shea Stadium, April 1973. EPA DOCUMERICA, U.S. National Archives 549852, via Wikimedia Commons.",
+    "rights": "US public domain per Commons, EPA federal work.",
+    "restrictions": "Retain credit and source. Review rights outside the US and any separate marks. No endorsement implied.",
+    "periodNote": "Exterior view across the commuter lot in April 1973. No game attribution.",
+    "file": "8/80/COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg/960px-COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually checked.",
+      "original": "2,028 × 3,000 pixels, file size: 631 KB, MIME type: image/jpeg"
+    }
+  },
+  {
+    "id": "rose-bowl",
+    "year": 1976,
+    "exactSeason": true,
+    "file": "d/d7/Rose_Bowl%2C_1976.jpg",
+    "caption": "College Rose Bowl · c. 1976",
+    "alt": "The Rose Bowl in Pasadena with the Ohio State end zone painted for college football.",
+    "byline": "Tom Brandt · CC BY 2.0",
+    "credit": "Tom Brandt (born1945), Rose Bowl, 1976, via Flickr and Wikimedia Commons. College football, not Super Bowl XI.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rose_Bowl,_1976.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Rose_Bowl%2C_1976.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Rose_Bowl%2C_1976.jpg/960px-Rose_Bowl%2C_1976.jpg",
+    "rights": "CC BY 2.0",
+    "restrictions": "Preserve credit, source, license and crop disclosure.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually checked."
+    },
+    "confidence": "medium",
+    "periodNote": "The photographer identifies the 1976 UCLA–Ohio State college game tentatively. UCLA records confirm the matchup. The much later Commons date is after the original 2007 Flickr upload. Use only as venue context for the 1976 season.",
+    "additionalSource": "https://www.flickr.com/photos/12567713@N00/508599644",
+    "evidence": "UCLA game history https://uclabruins.com/documents/download/2019/8/13/2019_FB_Guide_8A_History.pdf#page=30"
+  },
+  {
+    "id": "atlanta-stadium",
+    "year": 1978,
+    "exactSeason": true,
+    "file": "8/8e/Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg",
+    "caption": "Baseball · 1978",
+    "alt": "A high view of the diamond and multicolored seating at Atlanta–Fulton County Stadium during a Braves–Giants baseball game.",
+    "byline": "Acroterion · CC BY-SA 4.0",
+    "credit": "Acroterion, 1978, duplicated slide. Via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg/960px-Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg/960px-Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg",
+    "rights": "CC BY-SA 4.0",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked. Original unavailable during review."
+    },
+    "restrictions": "Keep attribution, license, source and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "research-sheastadium",
+    "year": 1981,
+    "exactSeason": true,
+    "confidence": "high",
+    "caption": "Shea Stadium from the air · May 1981",
+    "alt": "Aerial view of Shea Stadium’s horseshoe-shaped stands with Manhattan in the distance.",
+    "byline": "George Garrigues · CC BY-SA 3.0",
+    "credit": "George Garrigues (GeorgeLouis at English Wikipedia), Aerial view Shea Stadium with Manhattan in background, May 1981. Wikimedia Commons, CC BY-SA 3.0.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "rights": "CC BY-SA 3.0",
+    "restrictions": "Retain credit, source and license link. Identify changes and share adaptations under the same or a compatible license. No endorsement implied.",
+    "periodNote": "The photographer dates the flight approaching LaGuardia to May 1981. No game attribution.",
+    "file": "7/74/Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg/960px-Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually checked.",
+      "original": "1,799 × 1,199 pixels, file size: 475 KB, MIME type: image/jpeg"
+    }
+  },
+  {
+    "id": "atlanta-stadium",
+    "year": 1985,
+    "exactSeason": true,
+    "file": "3/30/Atlanta-Fulton_County_Stadium_%282897768910%29.jpg",
+    "caption": "Baseball · Jul 1985",
+    "alt": "Floodlights illuminate the diamond and scoreboard of Atlanta–Fulton County Stadium during extra innings.",
+    "byline": "rjcox · CC BY-SA 2.0",
+    "credit": "rjcox, July 4, 1985, via Flickr. Via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Atlanta-Fulton_County_Stadium_(2897768910).jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Atlanta-Fulton_County_Stadium_%282897768910%29.jpg/960px-Atlanta-Fulton_County_Stadium_%282897768910%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Atlanta-Fulton_County_Stadium_%282897768910%29.jpg/960px-Atlanta-Fulton_County_Stadium_%282897768910%29.jpg",
+    "rights": "CC BY-SA 2.0",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked. Original unavailable during review."
+    },
+    "restrictions": "Keep attribution, license, source and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "rose-bowl",
+    "year": 1986,
+    "exactSeason": true,
+    "file": "f/f4/Super_Bowl_XXI_at_the_Rose_Bowl.jpg",
+    "caption": "Super Bowl XXI · Jan 1987",
+    "alt": "Aerial view of the packed Rose Bowl during Super Bowl XXI in Pasadena.",
+    "byline": "Ellen Jaskol · CC BY 4.0",
+    "credit": "Ellen Jaskol, Los Angeles Times Photographic Collection, UCLA Library, via Wikimedia Commons.",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Super_Bowl_XXI_at_the_Rose_Bowl.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Super_Bowl_XXI_at_the_Rose_Bowl.jpg/960px-Super_Bowl_XXI_at_the_Rose_Bowl.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Super_Bowl_XXI_at_the_Rose_Bowl.jpg/960px-Super_Bowl_XXI_at_the_Rose_Bowl.jpg",
+    "rights": "CC BY 4.0",
+    "restrictions": "Preserve credit, source, license and crop disclosure.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "medium",
+    "periodNote": "The Commons description identifies Super Bowl XXI. Its January 26 record date differs from the January 25 game confirmed by the Giants. Keep the month in the caption and use the championship game ID, in the 1986 season.",
+    "gameId": "1987-01-25-DEN-NYG",
+    "additionalSource": "https://www.giants.com/photos/you-just-had-to-be-there-new-york-giants-retro-looks-lawrence-taylor-phil-simms",
+    "evidence": "Collection identifier https://digital.library.ucla.edu/catalog/ark:/21198/zz0002q6n9"
+  },
+  {
+    "id": "georgia-dome",
+    "year": 1996,
+    "exactSeason": true,
+    "file": "d/d1/1996_Georgia_Dome.JPEG",
+    "caption": "Olympics · Jul 1996",
+    "alt": "Aerial view of the Georgia Dome with the Atlanta skyline behind it during the 1996 Summer Olympics.",
+    "byline": "Joseph Pittelli · USAF",
+    "credit": "Master Sgt. Joseph Pittelli, US Air Force, July 31, 1996, defense imagery 960731-F-2723P-021. Via Wikimedia Commons. US public domain per Commons as an official US federal government work.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1996_Georgia_Dome.JPEG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/1996_Georgia_Dome.JPEG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/1996_Georgia_Dome.JPEG/960px-1996_Georgia_Dome.JPEG",
+    "rights": "US public domain per Commons as an official US federal government work.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked."
+    },
+    "restrictions": "Keep attribution. Check non-US rights and trademarks separately. No endorsement implied.",
+    "confidence": "high"
+  },
+  {
+    "id": "sun-devil-stadium",
+    "year": 2002,
+    "exactSeason": true,
+    "file": "2/20/Sun_Devil_Stadium_B%26W_-_Tempe_Arizona.jpg",
+    "caption": "Overhead · 2002",
+    "alt": "Black-and-white overhead image of the bowl at Sun Devil Stadium in Tempe.",
+    "byline": "US Geological Survey",
+    "credit": "US Geological Survey, via Wikimedia Commons. US public domain per Commons as an official US federal work.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sun_Devil_Stadium_B&W_-_Tempe_Arizona.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Sun_Devil_Stadium_B%26W_-_Tempe_Arizona.jpg",
+    "rights": "US public domain per Commons as an official US federal work.",
+    "restrictions": "Preserve credit. Check non-US rights and any trademark restrictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "northwest-stadium",
+    "year": 2004,
+    "exactSeason": true,
+    "file": "7/7d/FedEx_Field.jpg",
+    "caption": "Exterior · Dec 2004",
+    "alt": "FedExField seen from the Largo Town Center Metro station, with a building in the foreground.",
+    "byline": "Ben Schumin · CC BY-SA 3.0",
+    "credit": "Ben Schumin, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:FedEx_Field.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/FedEx_Field.jpg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "The photographer dates this view to December 21, 2004. Use the Creative Commons Attribution-ShareAlike 3.0 option.",
+    "confidence": "high"
+  },
+  {
+    "id": "sun-devil-stadium",
+    "year": 2004,
+    "exactSeason": true,
+    "file": "2/20/Sun_Devil_Stadium_in_Tempe_Arizona.jpg",
+    "caption": "Exterior · Nov 2004",
+    "alt": "Stadium entrance and sign at Arizona State University in Tempe.",
+    "byline": "Geographer · CC BY-SA 3.0",
+    "credit": "Geographer, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sun_Devil_Stadium_in_Tempe_Arizona.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sun_Devil_Stadium_in_Tempe_Arizona.jpg/960px-Sun_Devil_Stadium_in_Tempe_Arizona.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sun_Devil_Stadium_in_Tempe_Arizona.jpg/960px-Sun_Devil_Stadium_in_Tempe_Arizona.jpg",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "rights": "CC BY-SA 3.0",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes. Share adaptations under the same license.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "twa-dome",
+    "year": 2004,
+    "exactSeason": true,
+    "file": "b/be/Edward_Jones_Dome.jpg",
+    "caption": "Exterior · Jul 2004",
+    "alt": "Exterior of the Edward Jones Dome in downtown St. Louis.",
+    "byline": "Jan Kronsell",
+    "credit": "Jan Kronsell, via Wikimedia Commons. Author released the work into the public domain per Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Edward_Jones_Dome.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Edward_Jones_Dome.jpg/960px-Edward_Jones_Dome.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Edward_Jones_Dome.jpg/960px-Edward_Jones_Dome.jpg",
+    "rights": "Author released the work into the public domain per Commons.",
+    "restrictions": "Preserve credit. Check non-US rights and any trademark restrictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "azteca-stadium",
+    "year": 2005,
+    "exactSeason": true,
+    "file": "e/e3/Azteca_008_-_2.png",
+    "caption": "Soccer layout · Nov 2005",
+    "alt": "A wide view of the Estadio Azteca stands and pitch during América versus Cruz Azul in Mexico City.",
+    "byline": "Uami jav · CC BY-SA 2.5",
+    "credit": "Uami jav, Azteca 008. PNG conversion by GifTagger, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.5",
+      "https://creativecommons.org/licenses/by-sa/2.5/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Azteca_008_-_2.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Azteca_008_-_2.png",
+    "rights": "CC BY-SA 2.5",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original PNG returned and visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "6 November 2005. The original 2006 GIF upload log dates the América vs. Cruz Azul soccer match. The 2014 timestamp is the PNG conversion. Match date corroborated by EFE via https://www.nacion.com/puro-deporte/america-vence-1-0-al-cruz-azul-y-se-mantiene-como-lider/BCCZS6CNMFGDLJZIMIDBSVQG6Q/story/",
+    "confidence": "high"
+  },
+  {
+    "id": "lumen-field",
+    "year": 2005,
+    "exactSeason": true,
+    "file": "d/d0/Seattle_Stadiums.jpg",
+    "caption": "Qwest Field · Feb 2005",
+    "alt": "Qwest Field on the right and Safeco Field on the left, with the port of Seattle beyond the stadiums.",
+    "byline": "Paul Schultz · CC BY 2.0",
+    "credit": "Paul Schultz, February 13, 2005 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Seattle_Stadiums.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Seattle_Stadiums.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Seattle_Stadiums.jpg/960px-Seattle_Stadiums.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked.",
+      "original": "2,272 × 1,704 pixels, file size: 541 KB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "periodNote": "The file description and camera metadata agree on February 13, 2005. Use as venue context only.",
+    "confidence": "high"
+  },
+  {
+    "id": "tiger-stadium-(lsu)",
+    "year": 2005,
+    "exactSeason": true,
+    "file": "9/9f/Chicago_Bears_vs_New_Orleans_Saints%2C_Tiger_Stadium_%28LSU%29%2C_November_2005.jpg",
+    "caption": "Bears at Saints · Nov 2005",
+    "alt": "LSU’s Tiger Stadium in Baton Rouge with the Saints end zone during the game against Chicago.",
+    "byline": "Mrbrown at English Wikipedia",
+    "credit": "Mrbrown at English Wikipedia, via Wikimedia Commons. Released into the public domain by the author.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Bears_vs_New_Orleans_Saints,_Tiger_Stadium_(LSU),_November_2005.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Chicago_Bears_vs_New_Orleans_Saints%2C_Tiger_Stadium_%28LSU%29%2C_November_2005.jpg",
+    "rights": "Worldwide public domain release by the photographer per Commons.",
+    "restrictions": "Preserve source and credit. Check separate trademark rights.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original returned and visually checked."
+    },
+    "confidence": "high",
+    "periodNote": "6 November 2005. The file identifies the two teams, site and date. Restricted to this Saints home game in Baton Rouge.",
+    "gameId": "2005-11-06-CHI-NO"
+  },
+  {
+    "id": "empower-field-at-mile-high",
+    "year": 2006,
+    "exactSeason": true,
+    "file": "1/14/Invesco_Field_at_Mile_High_Stadium.jpg",
+    "caption": "Invesco Field · Sep 2006",
+    "alt": "The Broncos field and empty seating bowl at Invesco Field at Mile High in Denver.",
+    "byline": "Jeramey Jannene · CC BY 2.0",
+    "credit": "Jeramey Jannene, September 15, 2006 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Invesco_Field_at_Mile_High_Stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Invesco_Field_at_Mile_High_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Invesco_Field_at_Mile_High_Stadium.jpg/960px-Invesco_Field_at_Mile_High_Stadium.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked.",
+      "original": "2,048 × 1,536 pixels, file size: 2.07 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "periodNote": "The file description and camera metadata agree on September 15, 2006. Use only for the facility opened in 2001. Use as venue context only.",
+    "confidence": "high"
+  },
+  {
+    "id": "everbank-stadium",
+    "year": 2006,
+    "exactSeason": true,
+    "file": "3/3c/Jacksonville_Municipal_Stadium.jpg",
+    "caption": "Exterior · Oct 2006",
+    "alt": "View from the parking approach toward the upper decks of Jacksonville’s stadium.",
+    "byline": "Peter Dutton · CC BY 2.0",
+    "credit": "Peter Dutton, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Jacksonville_Municipal_Stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Jacksonville_Municipal_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jacksonville_Municipal_Stadium.jpg/960px-Jacksonville_Municipal_Stadium.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "October 8, 2006. The archive uses Alltel Stadium for this season. The Commons filename and description reference later names. Only the exterior is shown.",
+    "confidence": "high"
+  },
+  {
+    "id": "ford-field",
+    "year": 2006,
+    "exactSeason": true,
+    "file": "6/64/Ford_Field.jpg",
+    "caption": "Ford Field · Dec 2006",
+    "alt": "The curved brick and glass entrance to Ford Field in Detroit.",
+    "byline": "powerbooktrance · CC BY 2.0",
+    "credit": "powerbooktrance, December 26, 2006 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ford_Field.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Ford_Field.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ford_Field.jpg/960px-Ford_Field.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked.",
+      "original": "1,896 × 2,535 pixels, file size: 1.7 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "periodNote": "The file description and camera metadata agree on December 26, 2006. The source describes the Motor City Bowl. The photograph shows the stadium exterior. Use as venue context only.",
+    "confidence": "high"
+  },
+  {
+    "id": "state-farm-stadium",
+    "year": 2006,
+    "exactSeason": true,
+    "file": "7/78/University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg",
+    "caption": "Exterior · Aug 2006",
+    "alt": "Side view of the newly built silver stadium in Glendale against a blue sky.",
+    "byline": "mcsixth · CC BY-SA 2.0",
+    "credit": "mcsixth, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg/960px-University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg/960px-University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "rights": "CC BY-SA 2.0",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes. Share adaptations under the same license.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "hard-rock-stadium",
+    "year": 2007,
+    "exactSeason": true,
+    "file": "0/04/Dolphin_Stadium.jpg",
+    "caption": "Dolphin Stadium · Aug 2007",
+    "alt": "Southwest view toward Gate H at Dolphin Stadium before the later canopy was built.",
+    "byline": "AdamFirst",
+    "credit": "AdamFirst, via Wikimedia Commons. Author released the work into the public domain per Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Dolphin_Stadium.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Dolphin_Stadium.jpg/960px-Dolphin_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Dolphin_Stadium.jpg/960px-Dolphin_Stadium.jpg",
+    "rights": "Author released the work into the public domain per Commons.",
+    "restrictions": "Preserve credit. Check non-US rights and any trademark restrictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high",
+    "periodNote": "Taken on August 11 before a preseason game, from the parking area. No regular-season event attribution."
+  },
+  {
+    "id": "hubert-h.-humphrey-metrodome",
+    "year": 2007,
+    "exactSeason": true,
+    "file": "f/f6/Image-Metrodome_supercrop.jpg",
+    "caption": "Exterior · 2007",
+    "alt": "Panoramic exterior of the white-roofed Metrodome in Minneapolis.",
+    "byline": "Bobak Ha’Eri · CC BY 2.5",
+    "credit": "Bobak Ha’Eri, cropped by Sarah Goldberg, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Image-Metrodome_supercrop.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Image-Metrodome_supercrop.jpg/960px-Image-Metrodome_supercrop.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Image-Metrodome_supercrop.jpg/960px-Image-Metrodome_supercrop.jpg",
+    "license": [
+      "CC BY 2.5",
+      "https://creativecommons.org/licenses/by/2.5/"
+    ],
+    "rights": "CC BY 2.5",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "medium",
+    "periodNote": "Use the year alone. The file information differs on the month."
+  },
+  {
+    "id": "rca-dome",
+    "year": 2007,
+    "exactSeason": true,
+    "file": "9/9b/Indianapolis_Colts_RCA_Dome_%281564667762%29.jpg",
+    "caption": "Interior · Oct 2007",
+    "alt": "Empty blue stands surround the Colts football field inside the RCA Dome in Indianapolis.",
+    "byline": "Josh Hallett · CC BY-SA 2.0",
+    "credit": "Josh Hallett, October 12, 2007, via Flickr. Via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Indianapolis_Colts_RCA_Dome_(1564667762).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Indianapolis_Colts_RCA_Dome_%281564667762%29.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Indianapolis_Colts_RCA_Dome_%281564667762%29.jpg/960px-Indianapolis_Colts_RCA_Dome_%281564667762%29.jpg",
+    "rights": "CC BY-SA 2.0",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked."
+    },
+    "restrictions": "Keep attribution, license, source and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2007,
+    "exactSeason": true,
+    "file": "8/82/Wembley_Stadium_-_geograph.org.uk_-_602475.jpg",
+    "caption": "Exterior · Oct 2007",
+    "alt": "Wembley Stadium’s arch above its entrance steps in London.",
+    "byline": "Oxyman · CC BY-SA 2.0",
+    "credit": "Wembley Stadium by Oxyman, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium_-_geograph.org.uk_-_602475.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Wembley_Stadium_-_geograph.org.uk_-_602475.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original image returned and visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "29 October 2007. The Commons file description dates this photograph.",
+    "confidence": "high"
+  },
+  {
+    "id": "georgia-dome",
+    "year": 2008,
+    "exactSeason": true,
+    "file": "2/2b/Georgia_Dome_2008-08-30.jpg",
+    "caption": "College football · Aug 2008",
+    "alt": "The Georgia Dome’s red seating and fabric roof above the field before a college football game.",
+    "byline": "Latics · CC BY-SA 3.0",
+    "credit": "Latics, August 30, 2008. Via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Georgia_Dome_2008-08-30.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Georgia_Dome_2008-08-30.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Georgia_Dome_2008-08-30.jpg/960px-Georgia_Dome_2008-08-30.jpg",
+    "rights": "CC BY-SA 3.0",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked."
+    },
+    "restrictions": "Keep attribution, license, source and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "lucas-oil-stadium",
+    "year": 2008,
+    "exactSeason": true,
+    "file": "8/89/LucasOilStadiumTheLuke.jpg",
+    "caption": "Colts field · Sep 2008",
+    "alt": "The empty Indianapolis field and seating bowl at Lucas Oil Stadium.",
+    "byline": "Josh Hallett · CC BY-SA 2.0",
+    "credit": "Josh Hallett, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:LucasOilStadiumTheLuke.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/LucasOilStadiumTheLuke.jpg/960px-LucasOilStadiumTheLuke.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/LucasOilStadiumTheLuke.jpg/960px-LucasOilStadiumTheLuke.jpg",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "rights": "CC BY-SA 2.0",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes. Share adaptations under the same license.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "rogers-centre",
+    "year": 2008,
+    "exactSeason": true,
+    "file": "8/86/Toronto_-_ON_-_Rogers_Centre.jpg",
+    "caption": "Exterior · Sep 2008",
+    "alt": "The closed roof and entrance plaza at Toronto’s Rogers Centre.",
+    "byline": "Taxiarchos228 · CC BY-SA 3.0",
+    "credit": "Taxiarchos228 (Wladyslaw), via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Rogers_Centre.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Toronto_-_ON_-_Rogers_Centre.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Toronto_-_ON_-_Rogers_Centre.jpg/960px-Toronto_-_ON_-_Rogers_Centre.jpg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "10 September 2008. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "state-farm-stadium",
+    "year": 2008,
+    "exactSeason": true,
+    "file": "f/f3/University_of_Phoenix_Stadium_aerial.jpg",
+    "caption": "Aerial · 2008",
+    "alt": "University of Phoenix Stadium from above, with its narrow roof opening and parking lots.",
+    "byline": "Gerald Nino",
+    "credit": "Gerald Nino · US Customs and Border Protection, via Wikimedia Commons. US public domain per Commons as an official US federal work.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:University_of_Phoenix_Stadium_aerial.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/University_of_Phoenix_Stadium_aerial.jpg/960px-University_of_Phoenix_Stadium_aerial.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/University_of_Phoenix_Stadium_aerial.jpg/960px-University_of_Phoenix_Stadium_aerial.jpg",
+    "rights": "US public domain per Commons as an official US federal work.",
+    "restrictions": "Preserve credit. Check non-US rights and any trademark restrictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high",
+    "periodNote": "The aerial shows the facility. No game or attendance is identified."
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2008,
+    "exactSeason": true,
+    "file": "d/d2/Wembley_Stadium%2C_Olympic_Way_-_geograph.org.uk_-_3814905.jpg",
+    "caption": "Olympic Way · Jun 2008",
+    "alt": "The new Wembley Stadium and its arch at the end of Olympic Way.",
+    "byline": "Richard Cooke · CC BY-SA 2.0",
+    "credit": "Wembley Stadium, Olympic Way by Richard Cooke, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium,_Olympic_Way_-_geograph.org.uk_-_3814905.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Wembley_Stadium%2C_Olympic_Way_-_geograph.org.uk_-_3814905.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Wembley_Stadium%2C_Olympic_Way_-_geograph.org.uk_-_3814905.jpg/960px-Wembley_Stadium%2C_Olympic_Way_-_geograph.org.uk_-_3814905.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "16 June 2008. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "at&t-stadium",
+    "year": 2009,
+    "exactSeason": true,
+    "file": "2/29/Cowboys_stadium.JPG",
+    "caption": "Exterior · Jul 2009",
+    "alt": "Glazed facade and white roof of Cowboys Stadium in Arlington.",
+    "byline": "Mahanga · CC BY 3.0",
+    "credit": "Mahanga, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Cowboys_stadium.JPG",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cowboys_stadium.JPG/960px-Cowboys_stadium.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cowboys_stadium.JPG/960px-Cowboys_stadium.JPG",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "rights": "CC BY 3.0",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "nrg-stadium",
+    "year": 2009,
+    "exactSeason": true,
+    "file": "6/66/Reliant_Stadium_Aerial.JPG",
+    "caption": "Reliant Stadium · Jul 2009",
+    "alt": "Aerial view of the closed roof of Reliant Stadium in Houston, with part of the Astrodome at the top.",
+    "byline": "LoneStarMike · CC BY-SA 3.0",
+    "credit": "LoneStarMike, July 30, 2009 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Reliant_Stadium_Aerial.JPG",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Reliant_Stadium_Aerial.JPG",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Reliant_Stadium_Aerial.JPG/960px-Reliant_Stadium_Aerial.JPG",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked.",
+      "original": "3,008 × 2,000 pixels, file size: 1.59 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "periodNote": "The file description and camera metadata agree on July 30, 2009. Use as venue context only.",
+    "confidence": "high"
+  },
+  {
+    "id": "rogers-centre",
+    "year": 2009,
+    "exactSeason": true,
+    "file": "3/38/Rogers_Centre_%28SkyDome%29_%283541246799%29.jpg",
+    "caption": "Aerial · May 2009",
+    "alt": "An overhead view of the closed Rogers Centre roof in Toronto.",
+    "byline": "Bryce Edwards · CC BY 2.0",
+    "credit": "Bryce Edwards, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rogers_Centre_(SkyDome)_(3541246799).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Rogers_Centre_%28SkyDome%29_%283541246799%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Rogers_Centre_%28SkyDome%29_%283541246799%29.jpg/960px-Rogers_Centre_%28SkyDome%29_%283541246799%29.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "12 May 2009. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2009,
+    "exactSeason": true,
+    "file": "7/79/Wembley_Stadium%2C_London.jpg",
+    "caption": "Interior · Sep 2009",
+    "alt": "Panorama of Wembley Stadium’s red seats around the pitch.",
+    "byline": "Ian Wilson from London, England · CC BY 2.0",
+    "credit": "Ian Wilson from London, England, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium,_London.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Wembley_Stadium%2C_London.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Wembley_Stadium%2C_London.jpg/960px-Wembley_Stadium%2C_London.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "13 September 2009. The Commons file description dates this photograph.",
+    "confidence": "high"
+  },
+  {
+    "id": "rogers-centre",
+    "year": 2010,
+    "exactSeason": true,
+    "file": "b/b9/RogersCentreOutfield.jpg",
+    "caption": "Baseball layout · Jul 2010",
+    "alt": "The outfield seats and overhead trusses at Rogers Centre.",
+    "byline": "Yajjyb · CC BY-SA 3.0",
+    "credit": "Yajjyb, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:RogersCentreOutfield.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/RogersCentreOutfield.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/RogersCentreOutfield.jpg/960px-RogersCentreOutfield.jpg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "31 July 2010. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2010,
+    "exactSeason": true,
+    "file": "f/f7/London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg",
+    "caption": "Exterior · Oct 2010",
+    "alt": "Wembley Stadium’s illuminated arch above its glass facade at night.",
+    "byline": "Lewis Clarke · CC BY-SA 2.0",
+    "credit": "Lewis Clarke, Wembley Stadium, London, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:London_,_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg/960px-London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg/960px-London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked. Original unavailable to inspection."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "12 October 2010. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "georgia-dome",
+    "year": 2011,
+    "exactSeason": true,
+    "file": "0/07/Georgia_Dome%2C_Atlanta%2C_Georgia_2011.jpg",
+    "caption": "Exterior · Sep 2011",
+    "alt": "The Georgia Dome’s striped exterior and white roof viewed across a roadway in Atlanta.",
+    "byline": "Ken Lund · CC BY-SA 2.0",
+    "credit": "Ken Lund, September 2, 2011, via Flickr. Via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Georgia_Dome,_Atlanta,_Georgia_2011.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Georgia_Dome%2C_Atlanta%2C_Georgia_2011.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Georgia_Dome%2C_Atlanta%2C_Georgia_2011.jpg/960px-Georgia_Dome%2C_Atlanta%2C_Georgia_2011.jpg",
+    "rights": "CC BY-SA 2.0",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually checked."
+    },
+    "restrictions": "Keep attribution, license, source and crop disclosure. Share adaptations alike.",
+    "confidence": "high"
+  },
+  {
+    "id": "rogers-centre",
+    "year": 2011,
+    "exactSeason": true,
+    "file": "4/4e/Rogers_Centre_May_2011.jpg",
+    "caption": "Baseball layout · May 2011",
+    "alt": "An aerial view into Rogers Centre with the roof open over the baseball diamond.",
+    "byline": "David from Toronto · CC BY 2.0",
+    "credit": "David from Toronto, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Rogers_Centre_May_2011.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Rogers_Centre_May_2011.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original image returned and visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "15 May 2011. The Commons file description dates this photograph.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2011,
+    "exactSeason": true,
+    "file": "1/1a/Wembley_Stadium_aerial_2011.jpg",
+    "caption": "Aerial · Jun 2011",
+    "alt": "Wembley Stadium’s arch above the surrounding London streets.",
+    "byline": "Andreas Praefcke",
+    "credit": "Andreas Praefcke, via Wikimedia Commons. Public domain by author release.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium_aerial_2011.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Wembley_Stadium_aerial_2011.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Wembley_Stadium_aerial_2011.jpg/960px-Wembley_Stadium_aerial_2011.jpg",
+    "rights": "Public domain by author release",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Retain creator and source for provenance.",
+    "periodNote": "10 June 2011. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "rogers-centre",
+    "year": 2012,
+    "exactSeason": true,
+    "file": "b/b7/Entrance_to_Rogers_Centre_%287875177234%29.jpg",
+    "caption": "Entrance · Aug 2012",
+    "alt": "The concrete entrance tower at Rogers Centre in Toronto.",
+    "byline": "fw_gadget · CC BY-SA 2.0",
+    "credit": "fw_gadget, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Entrance_to_Rogers_Centre_(7875177234).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Entrance_to_Rogers_Centre_%287875177234%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Entrance_to_Rogers_Centre_%287875177234%29.jpg/960px-Entrance_to_Rogers_Centre_%287875177234%29.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "10 August 2012. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2012,
+    "exactSeason": true,
+    "file": "6/62/Wembley_Stadium_arch%2C_November_2012.jpg",
+    "caption": "Exterior · Nov 2012",
+    "alt": "The arch curves above the glass exterior of Wembley Stadium.",
+    "byline": "Matt01273 · CC BY-SA 4.0",
+    "credit": "Matt01273, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium_arch,_November_2012.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Wembley_Stadium_arch%2C_November_2012.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Wembley_Stadium_arch%2C_November_2012.jpg/960px-Wembley_Stadium_arch%2C_November_2012.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "11 November 2012. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "nissan-stadium",
+    "year": 2013,
+    "exactSeason": true,
+    "file": "3/3b/LP_Field.jpg",
+    "caption": "LP Field · Aug 2013",
+    "alt": "Empty blue and red seating tiers and twin scoreboards at LP Field in Nashville.",
+    "byline": "Alberto Cabello · CC BY 2.0",
+    "credit": "Alberto Cabello, August 9, 2013 via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:LP_Field.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/LP_Field.jpg/960px-LP_Field.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/LP_Field.jpg/960px-LP_Field.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Original unavailable during review. Preview visually checked.",
+      "original": "7,104 × 2,510 pixels, file size: 5.59 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Marks may have separate rights. No endorsement implied.",
+    "periodNote": "The file description and camera metadata agree on August 9, 2013. Use as venue context only.",
+    "confidence": "high"
+  },
+  {
+    "id": "paycor-stadium",
+    "year": 2013,
+    "exactSeason": true,
+    "file": "1/16/Paul_Brown_Stadium.jpeg",
+    "caption": "Paul Brown Stadium · Aug 2013",
+    "alt": "Paul Brown Stadium’s white roof trusses and Cincinnati riverfront seen from the Freedom Center.",
+    "byline": "quadell · CC BY-SA 3.0",
+    "credit": "quadell, August 10, 2013 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium.jpeg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Paul_Brown_Stadium.jpeg/960px-Paul_Brown_Stadium.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Paul_Brown_Stadium.jpeg/960px-Paul_Brown_Stadium.jpeg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned. Original unavailable during review. Preview visually checked.",
+      "original": "3,264 × 2,448 pixels, file size: 2.57 MB, MIME type: image/jpeg"
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "periodNote": "The file description and camera metadata agree on August 10, 2013. Use as venue context only.",
+    "confidence": "high"
+  },
+  {
+    "id": "rogers-centre",
+    "year": 2013,
+    "exactSeason": true,
+    "file": "a/a3/Toronto_Blue_Jays_-_Rogers_Centre%2C_Toronto.jpg",
+    "caption": "Baseball layout · May 2013",
+    "alt": "A view from the stands across the baseball field at Rogers Centre.",
+    "byline": "Jason Baker · CC BY 2.0",
+    "credit": "Jason Baker, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Toronto_Blue_Jays_-_Rogers_Centre,_Toronto.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Toronto_Blue_Jays_-_Rogers_Centre%2C_Toronto.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original image returned and visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "28 May 2013. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2013,
+    "exactSeason": true,
+    "file": "e/e4/Wembley-Stadion_2013.jpg",
+    "caption": "Exterior · Aug 2013",
+    "alt": "The broad forecourt and arch at Wembley Stadium.",
+    "byline": "Wikiolo · CC BY-SA 3.0",
+    "credit": "Wikiolo, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley-Stadion_2013.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Wembley-Stadion_2013.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Wembley-Stadion_2013.jpg/960px-Wembley-Stadion_2013.jpg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "7 August 2013. The Commons file description dates this photograph.",
+    "confidence": "high"
+  },
+  {
+    "id": "levi's-stadium",
+    "year": 2014,
+    "exactSeason": true,
+    "file": "3/39/Panoramic_view_of_Levi%27s_Stadium.jpg",
+    "caption": "Interior · Aug 2014",
+    "alt": "Panoramic view across the field and red seating at Levi’s Stadium in Santa Clara.",
+    "byline": "Chris Martin · CC BY 2.0",
+    "credit": "Chris Martin, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Levi's_Stadium.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Panoramic_view_of_Levi%27s_Stadium.jpg/960px-Panoramic_view_of_Levi%27s_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Panoramic_view_of_Levi%27s_Stadium.jpg/960px-Panoramic_view_of_Levi%27s_Stadium.jpg",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "rights": "CC BY 2.0",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2014,
+    "exactSeason": true,
+    "file": "2/23/Wembley_stadium_-_geograph.org.uk_-_5669364.jpg",
+    "caption": "Exterior · Aug 2014",
+    "alt": "Wembley Stadium’s glass facade and arch under gray clouds.",
+    "byline": "derek dye · CC BY-SA 2.0",
+    "credit": "Wembley stadium by derek dye, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_stadium_-_geograph.org.uk_-_5669364.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Wembley_stadium_-_geograph.org.uk_-_5669364.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original image returned and visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "23 August 2014. The Commons file description dates this photograph.",
+    "confidence": "high"
+  },
+  {
+    "id": "tcf-bank-stadium",
+    "year": 2015,
+    "exactSeason": true,
+    "file": "a/a8/Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg",
+    "caption": "Snow in the stands · Feb 2015",
+    "alt": "Snow covers the field and seating bowl at TCF Bank Stadium in Minneapolis.",
+    "byline": "Runner1928 · CC BY-SA 4.0",
+    "credit": "Runner1928, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg/960px-Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg",
+    "rights": "CC BY-SA 4.0",
+    "restrictions": "Preserve credit, source, license and crop disclosure. Share adaptations alike.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually checked."
+    },
+    "confidence": "high",
+    "periodNote": "10 February 2015. Off-season venue context for 2015 only."
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2015,
+    "exactSeason": true,
+    "file": "d/d3/Wembley_stadium.jpg",
+    "caption": "Interior · Aug 2015",
+    "alt": "Empty red seating tiers under the roof of Wembley Stadium.",
+    "byline": "EasternFront78 · CC BY 4.0",
+    "credit": "EasternFront78, via Wikimedia Commons.",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wembley_stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Wembley_stadium.jpg/960px-Wembley_stadium.jpg",
+    "rights": "CC BY 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "25 August 2015. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "azteca-stadium",
+    "year": 2016,
+    "exactSeason": true,
+    "file": "d/d2/Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg",
+    "caption": "Aerial · Oct 2016",
+    "alt": "A nighttime aerial view of the illuminated soccer field at Estadio Azteca in Mexico City.",
+    "byline": "Gobierno CDMX · CC0 1.0",
+    "credit": "Gobierno CDMX, via Wikimedia Commons. CC0 1.0.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sobrevuelos_CDMX_IMG_5991_(40340619252).jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg/960px-Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg/960px-Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg",
+    "rights": "CC0 1.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually inspected."
+    },
+    "restrictions": "Retain creator and source for provenance.",
+    "periodNote": "29 October 2016. The Commons date matches the camera timestamp. Commons identifies Estadio Azteca in the subject metadata. The verified file is the 960px preview.",
+    "confidence": "high"
+  },
+  {
+    "id": "twickenham-stadium",
+    "year": 2016,
+    "exactSeason": true,
+    "file": "e/e2/Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg",
+    "caption": "Aerial · May 2016",
+    "alt": "Twickenham Stadium in the foreground with the smaller Stoop behind it.",
+    "byline": "August Schwerdfeger · CC BY 4.0",
+    "credit": "August Schwerdfeger, via Wikimedia Commons.",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg/960px-Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg",
+    "rights": "CC BY 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "23 May 2016. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "u.s.-bank-stadium",
+    "year": 2016,
+    "exactSeason": true,
+    "file": "5/5b/US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg",
+    "caption": "Exterior · Aug 2016",
+    "alt": "A fisheye view of U.S. Bank Stadium through the Minneapolis transit station arch.",
+    "byline": "Mac H (media601) · CC BY-SA 2.0",
+    "credit": "Mac H (media601), via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:US_Bank_Stadium_-_Flickr_-_Mac_H_(media601).jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg/960px-US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg/960px-US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "rights": "CC BY-SA 2.0",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes. Share adaptations under the same license.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2016,
+    "exactSeason": true,
+    "file": "6/6a/Wembley_Stadium%2C_London%2C_UK.jpg",
+    "caption": "Exterior · Aug 2016",
+    "alt": "A ramp leads toward Wembley Stadium beneath its arch.",
+    "byline": "Jonmolo · CC BY-SA 4.0",
+    "credit": "Jonmolo, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium,_London,_UK.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Wembley_Stadium%2C_London%2C_UK.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Wembley_Stadium%2C_London%2C_UK.jpg/960px-Wembley_Stadium%2C_London%2C_UK.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "3 August 2016. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "azteca-stadium",
+    "year": 2017,
+    "exactSeason": true,
+    "file": "8/87/Panoramica_tribuna_lateral_estadio_Azteca.jpg",
+    "caption": "Interior · Apr 2017",
+    "alt": "Field-level view of the sideline and seating at Estadio Azteca.",
+    "byline": "Luicheto · CC BY-SA 4.0",
+    "credit": "Luicheto, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Panoramica_tribuna_lateral_estadio_Azteca.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Panoramica_tribuna_lateral_estadio_Azteca.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Panoramica_tribuna_lateral_estadio_Azteca.jpg/960px-Panoramica_tribuna_lateral_estadio_Azteca.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "13 April 2017. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2017,
+    "exactSeason": true,
+    "file": "3/39/Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg",
+    "caption": "Exterior · Nov 2017",
+    "alt": "People walking beside the curved facade of Wembley Stadium.",
+    "byline": "Philip Halling · CC BY-SA 2.0",
+    "credit": "Wembley Stadium by Philip Halling, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg/960px-Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "25 November 2017. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "mercedes-benz-stadium",
+    "year": 2018,
+    "exactSeason": true,
+    "file": "b/b2/Mercedes-Benz_Stadium%2C_Jan_2018.jpg",
+    "caption": "Exterior · Jan 2018",
+    "alt": "Approach to the angular glass facade of Mercedes-Benz Stadium in Atlanta.",
+    "byline": "Thomson200",
+    "credit": "Thomson200, via Wikimedia Commons. CC0 1.0 public domain dedication. https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium,_Jan_2018.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Mercedes-Benz_Stadium%2C_Jan_2018.jpg/960px-Mercedes-Benz_Stadium%2C_Jan_2018.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Mercedes-Benz_Stadium%2C_Jan_2018.jpg/960px-Mercedes-Benz_Stadium%2C_Jan_2018.jpg",
+    "rights": "CC0 1.0 public domain dedication. https://creativecommons.org/publicdomain/zero/1.0/",
+    "restrictions": "Preserve credit. Check non-US rights and any trademark restrictions separately.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2018,
+    "exactSeason": true,
+    "file": "5/54/Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg",
+    "caption": "Aerial · Aug 2018",
+    "alt": "Wembley Stadium seen from above with the roof open.",
+    "byline": "Mike Pennington · CC BY-SA 2.0",
+    "credit": "Wembley Stadium from the air by Mike Pennington, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg/960px-Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "31 August 2018. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "bank-of-america-stadium",
+    "year": 2019,
+    "exactSeason": true,
+    "file": "8/8d/Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg",
+    "caption": "Exterior · Apr 2019",
+    "alt": "Trees and lights by the exterior of Bank of America Stadium in Charlotte at night.",
+    "byline": "Ken Lund · CC BY-SA 2.0",
+    "credit": "Ken Lund, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Bank_of_America_Stadium,_Charlotte,_North_Carolina_(47543695591).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg/960px-Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "April 4, 2019. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "tottenham-stadium",
+    "year": 2019,
+    "exactSeason": true,
+    "file": "8/8a/Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg",
+    "caption": "High Road · Jun 2019",
+    "alt": "The curved silver exterior of Tottenham Hotspur Stadium seen from High Road.",
+    "byline": "Hzh · CC BY-SA 4.0",
+    "credit": "Hzh, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg/960px-Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "15 June 2019. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2019,
+    "exactSeason": true,
+    "file": "e/e1/Olympic_Way_in_Wembley_Park.jpg",
+    "caption": "Olympic Way · Sep 2019",
+    "alt": "Pedestrians on Olympic Way with Wembley Stadium ahead.",
+    "byline": "Mpoggi0fa · CC BY-SA 4.0",
+    "credit": "Mpoggi0fa, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Olympic_Way_in_Wembley_Park.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Olympic_Way_in_Wembley_Park.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Olympic_Way_in_Wembley_Park.jpg/960px-Olympic_Way_in_Wembley_Park.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "13 September 2019. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "allegiant-stadium",
+    "year": 2021,
+    "exactSeason": true,
+    "file": "b/bb/Allegiant_Stadium%2C_Las_Vegas%2C_Nevada_%2852258484672%29.jpg",
+    "caption": "North entrance · Sep 2021",
+    "alt": "The illuminated north entrance to Allegiant Stadium in Paradise, Nevada.",
+    "byline": "Ken Lund · CC BY-SA 2.0",
+    "credit": "Ken Lund, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(52258484672).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Allegiant_Stadium%2C_Las_Vegas%2C_Nevada_%2852258484672%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Allegiant_Stadium%2C_Las_Vegas%2C_Nevada_%2852258484672%29.jpg/960px-Allegiant_Stadium%2C_Las_Vegas%2C_Nevada_%2852258484672%29.jpg",
+    "rights": "CC BY-SA 2.0",
+    "restrictions": "Preserve credit, source, license and crop disclosure. Share adaptations alike.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually checked."
+    },
+    "confidence": "high",
+    "periodNote": "4 September 2021. Exterior view only."
+  },
+  {
+    "id": "m&t-bank-stadium",
+    "year": 2021,
+    "exactSeason": true,
+    "file": "4/40/M%26T_Bank_Stadium_Exterior_at_Night.jpg",
+    "caption": "Exterior · Oct 2021",
+    "alt": "Purple lights on M&T Bank Stadium in Baltimore beyond fans in the parking area.",
+    "byline": "BullDawg2021 · CC BY 4.0",
+    "credit": "BullDawg2021, via Wikimedia Commons.",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:M&T_Bank_Stadium_Exterior_at_Night.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/M%26T_Bank_Stadium_Exterior_at_Night.jpg/960px-M%26T_Bank_Stadium_Exterior_at_Night.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/M%26T_Bank_Stadium_Exterior_at_Night.jpg/960px-M%26T_Bank_Stadium_Exterior_at_Night.jpg",
+    "rights": "CC BY 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually inspected. Original unavailable during review."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "October 11, 2021. The camera date matches the Commons record. Exterior view only.",
+    "confidence": "high"
+  },
+  {
+    "id": "raymond-james-stadium",
+    "year": 2021,
+    "exactSeason": true,
+    "file": "f/ff/Raymond_James_Stadium_Aerial_%282%29.jpg",
+    "caption": "Aerial · Feb 2021",
+    "alt": "Raymond James Stadium in Tampa from the air, showing the red seats and open end zone.",
+    "byline": "Devin Morris · CC BY-SA 4.0",
+    "credit": "Devin Morris, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Raymond_James_Stadium_Aerial_(2).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Raymond_James_Stadium_Aerial_%282%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Raymond_James_Stadium_Aerial_%282%29.jpg/960px-Raymond_James_Stadium_Aerial_%282%29.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "February 28, 2021. Aerial view near Tampa International Airport. No game attribution.",
+    "confidence": "high"
+  },
+  {
+    "id": "sofi-stadium",
+    "year": 2021,
+    "exactSeason": true,
+    "file": "5/5a/SoFi_Stadium.jpg",
+    "caption": "Interior · Mar 2021",
+    "alt": "SoFi Stadium seating and football field beneath the video board.",
+    "byline": "Thank You (21 Millions+) views · CC BY 2.0",
+    "credit": "Thank You (21 Millions+) views, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:SoFi_Stadium.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/SoFi_Stadium.jpg/960px-SoFi_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/SoFi_Stadium.jpg/960px-SoFi_Stadium.jpg",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "rights": "CC BY 2.0",
+    "restrictions": "Credit author and any crop author, link the source and license, and disclose changes.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "960px preview returned and visually checked."
+    },
+    "confidence": "high"
+  },
+  {
+    "id": "tottenham-stadium",
+    "year": 2021,
+    "exactSeason": true,
+    "file": "9/9c/Heading_into_the_Tottenham_Hotspur_Stadium.jpg",
+    "caption": "Entrance · Nov 2021",
+    "alt": "The lit entrance to Tottenham Hotspur Stadium through its glass facade.",
+    "byline": "Daniel · CC BY 2.0",
+    "credit": "Daniel, via Wikimedia Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Heading_into_the_Tottenham_Hotspur_Stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Heading_into_the_Tottenham_Hotspur_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Heading_into_the_Tottenham_Hotspur_Stadium.jpg/960px-Heading_into_the_Tottenham_Hotspur_Stadium.jpg",
+    "rights": "CC BY 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "4 November 2021. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "allegiant-stadium",
+    "year": 2022,
+    "exactSeason": true,
+    "file": "f/f5/Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg",
+    "caption": "Las Vegas Bowl · Dec 2022",
+    "alt": "The memorial torch and stands at Allegiant Stadium during the college Las Vegas Bowl.",
+    "byline": "Frogis · CC BY-SA 4.0",
+    "credit": "Frogis, Al Davis Memorial Torch, a detail from 2022 Las Vegas Bowl Allegiant Stadium, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg/960px-Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg",
+    "rights": "CC BY-SA 4.0",
+    "restrictions": "Preserve credit, source, license and crop disclosure. Share adaptations alike.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned and visually checked."
+    },
+    "confidence": "high",
+    "periodNote": "17 December 2022. College football configuration, cropped from the photographer’s wider view."
+  },
+  {
+    "id": "allianz-arena",
+    "year": 2022,
+    "exactSeason": true,
+    "file": "4/4f/20220908_Fr%C3%B6ttmaning_01.jpg",
+    "caption": "Exterior · Sep 2022",
+    "alt": "Sunset on the curved facade of Allianz Arena in Munich.",
+    "byline": "Flocci Nivis · CC BY 4.0",
+    "credit": "Flocci Nivis, via Wikimedia Commons.",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:20220908_Fr%C3%B6ttmaning_01.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/20220908_Fr%C3%B6ttmaning_01.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/20220908_Fr%C3%B6ttmaning_01.jpg/960px-20220908_Fr%C3%B6ttmaning_01.jpg",
+    "rights": "CC BY 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "periodNote": "8 September 2022. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "azteca-stadium",
+    "year": 2022,
+    "exactSeason": true,
+    "file": "f/f3/Panorama_oeste_Estadio_Azteca.jpg",
+    "caption": "Interior · May 2022",
+    "alt": "The west stands beneath the roof of Estadio Azteca.",
+    "byline": "Luicheto · CC BY-SA 4.0",
+    "credit": "Luicheto, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Panorama_oeste_Estadio_Azteca.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Panorama_oeste_Estadio_Azteca.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Panorama_oeste_Estadio_Azteca.jpg/960px-Panorama_oeste_Estadio_Azteca.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "16 May 2022. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "tottenham-stadium",
+    "year": 2022,
+    "exactSeason": true,
+    "file": "7/75/Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg",
+    "caption": "Exterior · Sep 2022",
+    "alt": "Tottenham Hotspur Stadium rises above the treetops in evening sunlight.",
+    "byline": "Acabashi · CC BY-SA 4.0",
+    "credit": "Acabashi, via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg/960px-Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg",
+    "rights": "CC BY-SA 4.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original and 960px preview returned. Preview visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike. Link the original. The photographer requests consultation before uploading modified files. Social reposts must include the author, original link and CC BY-SA declaration.",
+    "periodNote": "26 September 2022. The Commons date matches the camera timestamp.",
+    "confidence": "high"
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2022,
+    "exactSeason": true,
+    "file": "3/36/Wembley_Stadium_Post_Women%27s_Euro_2022_final_-_geograph.org.uk_-_7395348.jpg",
+    "caption": "After Euro final · Jul 2022",
+    "alt": "Wembley Stadium lit up after the Women’s Euro final.",
+    "byline": "Bryn Holmes · CC BY-SA 2.0",
+    "credit": "Wembley Stadium Post Women's Euro 2022 final by Bryn Holmes, via Geograph and Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium_Post_Women's_Euro_2022_final_-_geograph.org.uk_-_7395348.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Wembley_Stadium_Post_Women%27s_Euro_2022_final_-_geograph.org.uk_-_7395348.jpg",
+    "rights": "CC BY-SA 2.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original image returned and visually inspected."
+    },
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "periodNote": "31 July 2022. The Commons date matches the camera timestamp.",
+    "confidence": "high"
   }
 ]

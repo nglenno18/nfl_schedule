@@ -46,8 +46,8 @@ with sync_playwright() as pw:
         q(".game-return").click()
         q(".franchise-dot").first.click()
         assert q(".franchise-event-card").bounding_box()["y"]<q(".rail-bar").bounding_box()["y"]
-        slider=q(".season-slider")
-        slider.fill("8")
+        counter=q(".game-position")
+        q(".season-next").evaluate("b=>{for(let i=0;i<7;i++)b.click()}")
         moment("1960-11-20-LAR-GB")
         base=box()
         q(".atlas-zoom button").first.tap()
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
             q(".atlas-fit").tap()
         q(".venue-track button").filter(has_text="Milwaukee County").tap()
         pins=q(".route-pin")
-        assert pins.count()==8
+        assert pins.count()==2
         assert q(".route-pin.selected").get_attribute("data-number")=="7"
         assert q(".stadium-leg").count()>=1
         assert q(".season-stop .sf-stats").count()
@@ -105,11 +105,17 @@ with sync_playwright() as pw:
             touch("touchEnd",[])
             page.wait_for_function("w=>+document.querySelector('.atlas-canvas svg').getAttribute('viewBox').split(' ')[2]<w",arg=previous[2])
             assert abs(q(".active-site").bounding_box()["y"]-initial)<10
+            pinched=box()[2]
+            q(".atlas-zoom button").first.tap()
+            page.wait_for_function("w=>+document.querySelector('.atlas-canvas svg').getAttribute('viewBox').split(' ')[2]<w/1.45",arg=pinched)
             cdp.detach()
             q(".atlas-fit").tap()
-        q('.route-pin[data-number="3"]').tap()
+        q(".route-pin:not(.selected)").tap()
+        assert "Hagemeister Park" in q(".season-stop").inner_text()
+        q(".route-pin.selected").press("Enter")
+        q(".route-pin.selected").press("Enter")
         assert "Original City Stadium" in q(".season-stop").inner_text()
-        q('.route-pin[data-number="8"]').press("Enter")
+        q(".route-pin.selected").press("Enter")
         assert "City Stadium" in q(".season-stop").inner_text()
         q(".venue-track button").filter(has_text="Lambeau Field").tap()
         assert q(".route-pin.selected").get_attribute("data-number")=="8"
@@ -117,7 +123,7 @@ with sync_playwright() as pw:
         q(".atlas-fit").tap()
         page.wait_for_function("""()=>{
           const pins=[...document.querySelectorAll('.route-pin')]
-          return pins.length===8&&pins.every(p=>{
+          return pins.length===2&&pins.every(p=>{
             const a=p.getBoundingClientRect(),b=p.closest('svg').getBoundingClientRect()
             return a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1
           })
@@ -137,8 +143,8 @@ with sync_playwright() as pw:
           return leg.x>=map.x&&leg.right<=map.right&&leg.top>=map.top&&leg.bottom<=map.bottom
         }""")
         q(".history-rail").evaluate("n=>n.scrollLeft=0")
-        slider.press("Home")
-        slider.press("ArrowRight")
+        counter.press("Home")
+        counter.press("ArrowRight")
         moment("1960-10-02-DET-GB")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         load(1920,"GB")
@@ -150,10 +156,10 @@ with sync_playwright() as pw:
         assert not q(".active-site").count()
         load(1936,"PHI")
         q('.cell.disputed[data-game="1936-11-05-PIT-PHI"]').tap()
-        assert "disputed" in slider.get_attribute("aria-valuetext")
+        assert "disputed" in counter.get_attribute("aria-label")
         load(1939,"PHI")
         q('.cell.neutral[data-game="1939-12-03-PHI-LAR"]').tap()
-        assert "Neutral site" in slider.get_attribute("aria-valuetext")
+        assert "Neutral site" in counter.get_attribute("aria-label")
         load(1920,"ARI")
         q(".venue-track button").filter(has_text="Cubs Park").first.click()
         q(".season-stop .venue-more summary").click()

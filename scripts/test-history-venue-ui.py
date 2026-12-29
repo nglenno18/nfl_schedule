@@ -78,13 +78,13 @@ def check(browser, origin, width):
     assert not card.locator(".venue-photo").count()
 
     page.get_by_role("button", name="Return to selected game").click()
-    q(".season-slider").evaluate("s=>{s.value=8;s.dispatchEvent(new Event('input'))}")
+    q(".season-next").evaluate("b=>{for(let i=0;i<7;i++)b.click()}")
     assert not image.is_visible()
     assert not card.locator(".sf-stats").is_visible()
     card.locator("summary").tap()
     image.wait_for()
     assert "1960.jpg" in image.get_attribute("src")
-    q(".season-slider").press("ArrowRight")
+    q(".game-position").press("ArrowRight")
     assert "Briggs Stadium" in card.inner_text() and not card.locator(".venue-photo").count()
 
     page.route("https://upload.wikimedia.org/**", lambda route: route.abort())
