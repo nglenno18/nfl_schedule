@@ -1,7 +1,8 @@
 /* Share the modern map's sf-picked disclosure and round arrow. */
 .season-stop .venue-card.sf-picked { display:block; border:0; padding:0; min-width:0; color:var(--fg); }
-#past .venue-card .sf-toggle > summary { padding-block:0; align-items:center; color:var(--fg); }
-.venue-card .sf-toggle-name { overflow-wrap:anywhere; min-width:0; }
+#past .venue-card .sf-toggle > summary { padding:0 2.6rem 0 0; font-weight:400; align-items:center; color:var(--fg); }
+.venue-card .sf-toggle-name { overflow-wrap:anywhere; min-width:0; flex-wrap:wrap; row-gap:0; }
+.venue-card .sf-toggle-sub { text-wrap:balance; }
 .venue-card .venue-period:not(:empty) { margin-block:9px; }
 .venue-card .venue-foot:empty { display:none; }
 .venue-card .venue-period { display:flex; align-items:stretch; gap:12px; }

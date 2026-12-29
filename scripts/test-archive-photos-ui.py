@@ -41,7 +41,7 @@ with sync_playwright() as pw:
             if site:
                 q(".venue-track button").filter(has_text=site).first.tap()
             else:
-                q(".season-slider").evaluate("s=>{s.value=s.max;s.dispatchEvent(new Event('input'))}")
+                q(".game-position").press("End")
                 q('.season-map[data-game="1950-12-24-LAR-CLE"]').wait_for()
                 assert not card.locator("details").evaluate("d=>d.open")
             card.locator("summary").click()
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
                 assert dialog.get_by_role("link", name=row["license"][0]).get_attribute("href") == row["license"][1]
             page.keyboard.press("Escape")
             if not site:
-                q(".season-slider").press("ArrowLeft")
+                q(".game-position").press("ArrowLeft")
                 assert not card.locator(".venue-photo,.venue-credit").count()
         assert not errors, errors
         page.close()

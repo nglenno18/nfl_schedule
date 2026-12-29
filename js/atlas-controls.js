@@ -1,13 +1,13 @@
 // Pan offsets are in viewport pixels. The map converts them back into
 // projected coordinates, so controls and markers keep their physical size.
-export function atlasControls(svg,draw,onFit){
+export function atlasControls(svg,draw,onFit,{maxZoom,stepZoom}){
   const pointers=new Map();
   let x=0,y=0,value=1,frame;
   function refresh(){
     if(!frame)frame=requestAnimationFrame(()=>{frame=null;draw();});
   }
   function zoom(factor,dx=0,dy=0){
-    const next=Math.max(.5,Math.min(8,value*factor));
+    const next=Math.max(.5,Math.min(maxZoom(),value*factor));
     x=dx+(x-dx)*next/value;
     y=dy+(y-dy)*next/value;
     value=next;
@@ -53,8 +53,8 @@ export function atlasControls(svg,draw,onFit){
     if(e.target!==svg||e.ctrlKey||e.metaKey||e.altKey)return;
     const pan={ArrowLeft:[32,0],ArrowRight:[-32,0],ArrowUp:[0,32],ArrowDown:[0,-32]}[e.key];
     if(pan){x+=pan[0];y+=pan[1];refresh();}
-    else if(e.key==="+"||e.key==="=")zoom(1.5);
-    else if(e.key==="-")zoom(1/1.5);
+    else if(e.key==="+"||e.key==="=")stepZoom(1.5);
+    else if(e.key==="-")stepZoom(1/1.5);
     else if(e.key==="Home")fit();
     else return;
     e.preventDefault();
