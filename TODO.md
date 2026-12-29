@@ -303,9 +303,10 @@ Local implementation evidence: base cd69940, branch feature/history-round2-81-86
 No remote change authorized. Await explicit approval to publish, merge or deploy.
 
 #### Historical schedule research notes
-- [x] Show the 1927 Yankees–Bulldogs venue disagreement and 1934 Dodgers–Lions date disagreement when a selected range and filters include those games. Keep the original dates, identifiers, counts, unknown locations and visit rules. Include source links and quick navigation. Scope authorized locally, publishing and deployment pending separate approval.
+- [x] Show the 1927 Yankees–Bulldogs venue disagreement and 1934 Dodgers–Lions date disagreement when a selected range and filters include those games. Keep the original dates, identifiers, counts, unknown locations and visit rules. Include source links and quick navigation. Release authorized with the verified archive batch below.
 - [x] Verified both notices at 375 and 1280 px, range navigation, unrelated team, opponent and venue filtering, excluded years, original game cards, no save action and no pin. Local branch feature/two-game-notes-c047 based on the PR #122 snapshot b75b0fc. No historical data changed.
-- [ ] Confirm the field for the 1927 Yankees–Bulldogs game and reconcile the 1934 Dodgers–Lions date before retiring the notices. Preserve legacy references during any future correction.
+- [ ] Confirm the field for the 1927 Yankees–Bulldogs game from a postgame account. Keep that notice and the original game key.
+- [x] Reconciled the 1934 Dodgers–Lions date with evidence of a weather postponement. Keep the notice, the October 21 key and the October 22 played date.
 
 #### 87–92 — Owner refinement round 3 (2026-12-28; approved local build)
 
@@ -334,6 +335,11 @@ Owner feedback following the approved local 81–86 build (implementation commit
 - [x] Verify the integrated experience on mobile and desktop. Keep the research queue, local handoff and any release decision separate.
 - Local evidence batch 1 covers 115 dated events across 83 participant IDs, 18 inactivity intervals and 38 departure or suspension notes. It adds 43 stadium profiles and period source links with visible credits. Dedicated browser checks passed at 375 and 1280 px, including missing-source fallbacks.
 - Local evidence batch 2 adds 9,289 corroborated locations. Added evidence links, corrected the playback map lookup, and retained the 1950 Rams–Eagles conflict without a pin. The two existing record notices still work on ranged selections. Review also corrected duplicate and misordered franchise cards, bringing the event count to 116. A newly registered venue brings the linked period collection to 159.
+
+- Local evidence batch 3 brings the total to 9,490 added venue annotations, including all 66 games in 1921. The original 1934 Brooklyn–Detroit record now displays the verified Monday game and both dates. All 12 games in the separate 1960 Green Bay route agree. See the [integration checkpoint](docs/verified-archive.md), [coverage and open IDs](docs/verified-coverage.json) and [competing accounts](docs/venue-decisions.json).
+- [ ] Continue work on 402 unnamed locations, 107 named games without map points, 1,029 separate modern schedule proposals, period assets and source permissions. Prioritize the 1950 Rams–Eagles conflict, 1927 field, 1926 and 1924.
+- Passed 12 Chromium suites at 375 and 1280 px, 10 Node suites, validation, coverage and asset freshness, and baseline checks on earlier annotations, game rows and identity keys. Browser checks used local fixtures. Physical devices, live identity providers, public media permissions and production delivery remain unverified.
+
 #### 93–97 — Round 4 feedback on deployed PR #122
 
 PR #122 merged and deployed as 05af108. GitHub Pages and archive checks succeeded. Live HTML, CSS, map script, site records and playback summaries matched local b75b0fc. This supersedes the local-only status above. Feedback captured on docs/history-round4-93-97 in the history-round4 worktree from that same tree. GitHub main TODO blob matched local. Design and build approved. Release approved by owner.
@@ -350,3 +356,8 @@ PR #122 merged and deployed as 05af108. GitHub Pages and archive checks succeede
 - All 13 Green Bay games in 1960 have mapped sites. Games 8–10 recenter from Milwaukee to Briggs Stadium in Detroit to Chicago. The disputed 1934 Brooklyn–Detroit game clears the last site and image. Of 16,492 archive games, 15,787 map to sites, 102 have names without coordinates and 603 lack a documented venue. Unverified team artwork retains text fallbacks.
 - Checked playoff paths for 1940, 1941, 1960, 1967, 1982, 1994 and 2022. Verified a horizontal touch swipe in 1994, tab and keyboard selection, desktop paths, a single championship and game navigation.
 - Schedule validation, archive checks, history, results, ownership, era, playback, stadium, site, media, franchise evidence, asset versions and whitespace checks passed. Physical phone and production checks remain for release.
+
+#### Verified archive release • December 28, 2026
+
+- [x] Owner authorized merging and deploying the verified research at local checkpoint 755c9df. The release also disables automatic image lookup for the new annotations and 81 new venue labels. Only previously curated images are eligible to appear for them. The release preserves the Round 4 interface merged in PR #123 and adds the remaining 201 annotations. The counts above for that earlier build are superseded by 15,983 mapped, 107 named without a usable pin and 402 without a verified venue.
+- [ ] Check the merged revision and its Pages deployment. Record the PR and observed result in the handoff. Keep the new 1924 and 1926 research separate until reviewed.

@@ -15,11 +15,18 @@ export function normalize(rows, {sites, events, eventSources={}, eventEvidence={
     const venueEvidence = eventEvidence[id] ?? null
     // Keep the registry key stable for visits and filters. The two Green Bay
     // sites can have the same display name without becoming the same building.
-    if (site && venueEvidence?.historicalName) site.name = venueEvidence.historicalName
+    if (site && venueEvidence) {
+      if (venueEvidence.historicalName) site.name = venueEvidence.historicalName
+      // New evidence authorizes a venue link only. Keep existing curated photos.
+      site.referenceOnly = true
+    }
     // An early zero flag gives no independent evidence of neutral status.
     const neutral = venueEvidence ? venueEvidence.neutral ?? (flag === 1 ? true : null)
       : season < 1999 ? Boolean(flag) : round === "SB" ? true : null
-    return {id,season,date,round,away,as,home,hs,site,neutral,venueEvidence,venueSource:eventSources[id]??null}
+    // A documented postponement changes the displayed date, never the saved key.
+    return {id,season,date:venueEvidence?.playedDate??date,
+      ...(venueEvidence?.playedDate?{scheduledDate:date}:{}),
+      round,away,as,home,hs,site,neutral,venueEvidence,venueSource:eventSources[id]??null}
   })
 }
 

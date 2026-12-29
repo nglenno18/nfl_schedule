@@ -9,6 +9,8 @@ const additional={
  "Marquette Stadium":[619.4,193,"Marquette_Stadium"],
 };
 export function supplement(sites,venueFacts){
+  // The dated Green Bay home track and the earlier game registry use different labels.
+  if(sites["Bellevue Field"])sites["Bellevue Park"]??=sites["Bellevue Field"];
   for(const site of Object.values(sites))Object.assign(site,venueFacts[site.id]??{});
   for(const [name,[x,y,title]] of Object.entries(additional)){
     const site=sites[name]??={id:title};
@@ -50,7 +52,7 @@ async function showPhoto(card,site,title){
   card.append(box);
   const known=photos[site.id];
   const result=known?["https://upload.wikimedia.org/wikipedia/commons/"+(["wrigley-field","original-city-stadium","griffith-stadium"].includes(site.id)?"thumb/"+known[0]+"/960px-"+known[0].split("/").pop():known[0]),known[0].split("/").pop()]:
-    title?await photoFor(title):null;
+    title&&!site.referenceOnly?await photoFor(title):null;
   if(!result||!card.isConnected)return;
   const img=new Image();
   img.alt=site.name+" · venue photograph";

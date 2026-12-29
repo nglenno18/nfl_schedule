@@ -65,9 +65,9 @@ with sync_playwright() as pw:
             assert q(".playoff-wing:visible").count()==(1 if w==375 else 2)
             if w==375:
                 q(".conference-tabs button").last.tap()
-                assert q(".playoff-wing").last.is_visible()
+                q(".playoff-wing").last.wait_for(state="visible")
                 q(".conference-tabs button").last.press("ArrowLeft")
-                assert q(".playoff-wing").first.is_visible()
+                q(".playoff-wing").first.wait_for(state="visible")
                 if year==1994:
                     wing=q(".playoff-wing").first
                     wing.scroll_into_view_if_needed()
@@ -84,9 +84,13 @@ with sync_playwright() as pw:
                 q(".era-bracket").screenshot(path=f"/tmp/r4play{w}-{year}.png")
         q(".title-game .era-match").tap()
         assert q(".season-slider").evaluate("s=>s.value===s.max")
-        # The two disputed records must not inherit a venue from a market.
+        # The rescheduled game keeps its old ID. The unresolved game still clears the map.
         load(1934,"DET")
         q(".cell[data-game='1934-10-21-brooklyn-DET']").tap()
+        assert "University of Detroit Stadium" in q(".season-stop").inner_text()
+        assert q(".active-site").count() == 1
+        load(1927,"cle23")
+        q(".cell[data-game='1927-10-09-yankees-cle23']").first.tap()
         assert not q(".active-site,.season-leg,.season-stop img").count()
         assert q(".season-map circle").count()<=2
         assert "Venue unknown" in q(".season-stop").inner_text()
