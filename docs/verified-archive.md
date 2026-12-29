@@ -1,21 +1,23 @@
 # Stadium Season archive checkpoint
 
-December 28, 2026 • Release branch `feature/verified-research-release-c047`
+December 28, 2026 • Release branch `research/verified-venues-301-c047` • Isolated worktree `work`
 
-The release is based on [PR #123](https://github.com/nglenno18/nfl_schedule/commit/a3b2f33f1ec57477b1788203ced9acdc452235c9). Its Git tree matches isolated snapshot `925d0c7`. It already contained the first 9,289 annotations, both notices, the franchise and stadium research, and the Round 4 interface. This release reconciles the remaining 201 annotations from the local `755c9df` checkpoint, confirms the 1934 postponement, and limits photo display for new venue evidence. The owner authorized merging this verified batch and deploying it to GitHub Pages. Later research stays in a separate review queue.
+The release starts at [13b5949](https://github.com/nglenno18/nfl_schedule/commit/13b5949e82bd9c7bfdc54bee09881146cf1d1376). PRs #123–125 established 9,490 annotations, the two discrepancy notices and versioned map data. This follow-up adds 301 game-specific venue citations in 41 seasons, with no changes to the original games, franchise identities, UI logic, access rules or media catalog.
+
+The 297 regular-season and four postseason additions include 286 mapped games and 15 with a name only. The latter cover Edgerton Park and Lakeside Park (five each), West Side Athletic Club and General Field (two each), and Knights of Columbus Field (one). Of 116 games in 1926, 98 now have points, seven have only a name and 11 remain unresolved. Of 80 games in 1924, 68 have points, six have only a name and six remain unresolved.
 
 ## What is integrated
 
 | Scope | Games | Mapped | Named outside the map or awaiting a precise pin | Venue unresolved |
 |---|---:|---:|---:|---:|
-| Archive, 1920–2022 | 16,492 | 15,983 | 107 | 402 |
-| Regular season | 15,901 | 15,396 | 107 | 398 |
-| Postseason | 591 | 587 | 0 | 4 |
+| Archive, 1920–2022 | 16,492 | 16,269 | 122 | 101 |
+| Regular season | 15,901 | 15,678 | 122 | 101 |
+| Postseason | 591 | 591 | 0 | 0 |
 | All games, 1940–1969 | 2,320 | 2,319 | 0 | 1 |
 | Regular season, 1940–1969 | 2,275 | 2,274 | 0 | 1 |
 | APFA, 1921 | 66 | 50 | 16 | 0 |
 
-Rows overlap. The [season report](../data/history/game-coverage.json) and [decade, participant and media breakdown](verified-coverage.json) are computed from the runtime joins. Both rows and IDs in the original archive results are intact. The 9,892 unassigned venues at the baseline fell by 9,490. Of the additions, 9,448 have high venue confidence and 42 have medium confidence. Medium includes adjudicated conflicting accounts, reversed source order and score discrepancies. Each addition links to at least two source domains. Domains can share underlying research. Confidence concerns the site alone. It does not certify a particular coordinate, license or score.
+Rows overlap. The [season report](../data/history/game-coverage.json) and [decade, participant and media breakdown](verified-coverage.json) are computed from the runtime joins. Both rows and IDs in the original archive results are intact. The 9,892 unassigned venues at the baseline fell by 9,791. Of the additions, 9,448 have high venue confidence and 343 have medium confidence. The 301 new entries retain the research batch’s medium rating. Previous medium ratings include adjudicated conflicting accounts, reversed source order and score discrepancies. Each addition links to at least two source domains. Domains can share underlying research. Confidence concerns the site alone. It does not certify a particular coordinate, license or score.
 
 The 2023–26 schedule uses its own game model. The separate research snapshot lists 1,029 proposed explicit sites for completed games in that model. Those feed matches have not been applied to the live schedule's venue override field, which also affects game presentation. No future game is treated as completed. Counts above exclude those seasons.
 
@@ -41,6 +43,7 @@ Exact URLs stay with each game, profile, event or credit. The coverage report co
 |---|---|---|
 | Pro Football Archives and Pro Football Reference | Dated results and game logs | Facts and source links. No archive text, tables or screenshots bundled. |
 | Eagles media archive, including Elias and PFRA research | Annual linescores and venue corroboration | Page links. No media guide or PDF redistribution. |
+| NFL Skybox | Dated weekly schedule comparisons with the archive | Individual facts and references only. No tables or images reproduced. |
 | Gridiron Uniform Database | Game dates, box scores and schedule changes | Dated factual checks. No field graphics, templates or uniforms reproduced. |
 | Official team histories, team guides, institutional archives and contemporary recaps | Milestones, venue moves and exceptional games | Paraphrased facts and links. Underlying images and reports remain with their owners. |
 | Commons, leagues, franchises, Hall of Fame and SportsLogos.Net | Period reference pages | Item credits and rights codes remain in the media register. No new image embeds. |
@@ -49,10 +52,10 @@ Only separately checked venue facts and citations are included. No permission fo
 
 ## Next research and handoff
 
-1. Start with the 116 missing games from 1926 and 79 from 1924. The report lists the exact 402 unknown IDs separately from 107 named games with no runtime point. Retain the two pre-existing Chicago assignments from 1920 pending independent review.
+1. Review the 76 flagged leads and 25 open holds in the private research checkpoint. The report lists all 101 unresolved IDs separately from 122 named games without a usable map point. Prioritize the Philadelphia and Detroit disputes above. Retain the two pre-existing Chicago assignments from 1920 pending independent review.
 2. Resolve the Pittsburgh Forbes Field coordinate discrepancy, about 400 m, before replacing the existing pin. Confirm Canton and Buffalo playing surfaces from contemporary maps. International coordinates outside the current projection must not become domestic pins.
 3. Review the separate modern feed joins, remaining franchise date disputes, rights for period images, and missing aerial, league-branding and historic map coverage.
-4. Preserve PR #123’s map, bracket, access controls and combined timeline. The new 1924 and 1926 follow-up work remains separate from this release.
+4. Preserve PR #123’s map, bracket, access controls and combined timeline. The revised asset stamps cover the site registry, playback index and stadium history together.
 
 ## Reproduction
 

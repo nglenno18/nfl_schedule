@@ -38,6 +38,18 @@ for(const id of ["1927-10-09-yankees-cle23","1950-10-07-LAR-PHI"]){
   assert.equal(game(id).venueSource,null);
 }
 assert.equal(game("1920-12-05-CHI-ARI").site.name,"Cubs Park");
+// Preserve the period names, including venues with no reliable map point.
+assert.equal(game("1924-10-26-rock-kc24").site?.name,"Muehlebach Field");
+assert.equal(game("1926-09-26-NYG-hartford").site?.name,"East Hartford Velodrome");
+const rochester=game("1924-10-05-akron-roch");
+assert.equal(rochester.site?.name,"Edgerton Park");
+assert(!coordinates(rochester.site,map,league));
+const stanford=game("1989-10-22-NE-SF");
+assert.equal(stanford.site?.name,"Stanford Stadium");
+assert(stanford.venueEvidence.alternateHomeSource);
+assert.equal(game("1995-09-10-ATL-SF").site?.name,"3Com Park");
+assert.equal(game("1997-08-31-NO-LAR").site?.name,"Trans World Dome");
+for(const g of games.values())if(g.round!=="REG")assert(g.site,g.id);
 const verified=Object.entries(registry.eventEvidence);
 for(const [id,e] of verified){
   const g=game(id);

@@ -54,4 +54,4 @@ Run `node scripts/test-results.mjs` for decade totals and the check against [yea
 
 ## December 28, 2026 verified archive integration
 
-The [integration checkpoint](verified-archive.md) supersedes the earlier inventory counts for this worktree. New evidence joins 9,490 games to dated venues. The schedule and playback use the same facility map. The [coverage report](verified-coverage.json) separates missing sites from missing map points, and the [decision register](venue-decisions.json) preserves competing accounts. Original result rows and game identifiers are unchanged.
+The [integration checkpoint](verified-archive.md) supersedes the earlier inventory counts for this worktree. New evidence joins 9,791 games to dated venues. The schedule and playback use the same facility map. The [coverage report](verified-coverage.json) separates missing sites from missing map points, and the [decision register](venue-decisions.json) preserves competing accounts. Original result rows and game identifiers are unchanged.

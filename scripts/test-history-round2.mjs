@@ -12,7 +12,11 @@ assert.equal(games.find(g=>g.id==="1940-09-22-CHI-GB").site.name,"Original City 
 assert.equal(games.find(g=>g.id==="1940-11-24-GB-DET").site.name,"University of Detroit Stadium");
 assert.notEqual(sites.sites["Original City Stadium"].id,sites.sites["City Stadium"].id);
 assert.equal(games.filter(g=>g.site?.point||g.site?.map).length,56);
-assert.equal(normalize(read("results/1926"),sites).filter(g=>g.site).length,0);
+const season1926=normalize(read("results/1926"),sites);
+assert.equal(season1926.length,116);
+assert.equal(season1926.filter(g=>g.site&&g.venueSource).length,105);
+assert.equal(season1926.filter(g=>!g.site).length,11);
+assert.equal(season1926.find(g=>g.id==="1926-10-17-CHI-ARI").site,null);
 console.log("Round 2 venue evidence passed");
 import {absenceReason} from "../js/franchise-highlights.js";
 const periods=read("periods"), links=read("links");
