@@ -8,6 +8,7 @@
 import { sessionStorage } from "./storage.js";
 
 import { paintTeam } from "./colors.js";
+import { attachModernVenuePhoto } from "./modern-venue-media.js";
 
 function el(tag, cls, ...children) {
   const e = document.createElement(tag);
@@ -144,6 +145,15 @@ export function factToggle(league, facts, r, { title = false, open = false, stor
     description:`${nf.format(f.capacity)} seats · ${f.opened} · ${ROOF[f.roof]} · ${SURFACE[f.surface]}`,
     extras:[tag&&showTag?el("span",`sf-tag sf-${f.future.status}`,tag):null,tag&&showTag?futureRoofChip(f):null]
   }));
+  // The modern map and tour use this disclosure, not the historical one.
+  // Keep the full figure inside the details so it is hidden when collapsed.
+  if(title)attachModernVenuePhoto(d,r.name,2026,{opened:f.opened,summary:d.querySelector("summary")});
+  else d.addEventListener("toggle",()=>{
+    if(d.open&&!d.dataset.photoRequested){
+      d.dataset.photoRequested="true";
+      attachModernVenuePhoto(d,r.name,2026,{opened:f.opened});
+    }
+  });
   const key = storeKey && `nfl-schedule:facts-open:${storeKey}`;
   d.open = open || (key && sessionStorage.getItem(key) === "1");
   const fill = () => { if (d.open && !d.querySelector(".sf-card")) d.append(factCard(league, facts, r)); };

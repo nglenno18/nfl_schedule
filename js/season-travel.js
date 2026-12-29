@@ -1,5 +1,5 @@
 import {atlasControls} from "./atlas-controls.js";
-import {stadiumRoute,drawStadiumRoute,routeFrame} from "./stadium-route.js";
+import {stadiumRoute,drawStadiumRoute,routeFrame,routeGeography} from "./stadium-route.js";
 import {teamMark} from "./era.js";
 import {coordinates,venueCard} from "./stadium-history.js";
 // Dates are the common unit across the archive. Empty dates do not imply byes.
@@ -67,7 +67,7 @@ function calendar(root, games, teams, name, jump) {
 }
 
 // Apply period print treatments without changing the underlying geography.
-function seasonAtlas(svg,map,sites,markets,choose){
+function seasonAtlas(svg,map,sites,markets,choose,setContext){
   const base=svgNode("g",{}), layer=svgNode("g",{"pointer-events":"none"});
   svg.append(svgNode("path",{d:map.land,fill:"var(--land)"}),
     svgNode("path",{d:map.borders,stroke:"var(--border)",fill:"none","vector-effect":"non-scaling-stroke"}),base,layer);
@@ -108,6 +108,9 @@ function seasonAtlas(svg,map,sites,markets,choose){
       const focused=layer.contains(document.activeElement);
       layer.replaceChildren();
       svg.setAttribute("viewBox",[left,top,w*scale,h*scale].join(" "));
+      // Geographic context follows pan, Fit, cluster drill-down and selection.
+      // It remains visible even when a map label cannot fit around the pins.
+      setContext(routeGeography(route.pins,{left,top,scale,w,h}));
       const travel=drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin:from,settling});
       if(focused)layer.querySelector(".route-pin.selected")?.focus({preventScroll:true});
       return travel;
@@ -156,6 +159,7 @@ function seasonAtlas(svg,map,sites,markets,choose){
     const {site,xy,paths,route,context,fit}=current;
     base.replaceChildren();
     if(route)return drawRoute(svg.clientWidth,svg.clientHeight);
+    setContext(site?.city??"");
     layer.replaceChildren();
     const {x,y,value:zoom}=controls.view;
     const visibleMarkets=xy?markets:context;
@@ -273,7 +277,8 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
   const point=g=>g?.site&&coordinates(g.site,map,league);
   const sites=new Map();
   for(const g of games)if(point(g))sites.set(g.site.id,{site:g.site,point:point(g)});
-  const atlas=seasonAtlas(svg,map,sites,markets,choose);
+  const geo=node("small","atlas-context");
+  const atlas=seasonAtlas(svg,map,sites,markets,choose,text=>{geo.textContent=text;geo.title=text;geo.hidden=!text;});
   const era=node("strong","");
   function style(y){
     const decade=Math.floor(y/10)*10;
@@ -335,7 +340,7 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
     button("atlas-fit","Fit","Fit map",atlas.fit));
   const key=node("small","atlas-key");
   key.append("● Site   ",node("span","market-key","◯ Market area"));
-  canvas.append(svg,era,zoom,key, node("span","atlas-north","N ✥"));
+  canvas.append(svg,era,geo,zoom,key, node("span","atlas-north","N ✥"));
   era.className="atlas-year";
   info.append(stop);
   layout.append(canvas,info);
@@ -407,6 +412,7 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
     closeTrack?.(g,clubName(g.away)+versus+clubName(g.home));
     index=i;
     panel.dataset.game=g.id;
+    delete panel.dataset.route;
     coverage.textContent=mapped;
     coverage.removeAttribute("title");
     key.hidden=!!point(g);
@@ -456,6 +462,7 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
     const focused=eraStep.contains(document.activeElement);
     clear();
     delete panel.dataset.game;
+    panel.dataset.route="true";
     const {a,b,site,point}=stops[i];
     style(year>=a&&year<=b?year:a);
     key.hidden=true;
@@ -489,7 +496,7 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
     if(number&&!point)coverage.textContent+=" · Unmapped";
     else if(shared)coverage.textContent+=" · Shared point";
     else if(site.precision&&site.precision!=="facility")coverage.textContent+=" · Approx.";
-    coverage.title="Dotted lines follow first use. Home dates may overlap. Unmapped stadiums stay on the timeline.";
+    coverage.title="Teal arrows follow first use; purple dashes indicate documented returns. Home dates may overlap; these are not necessarily relocations or game-by-game travel. Unmapped stadiums stay on the timeline.";
     atlas.select(site,point,{route,open,initial});
     if(!initial)panel.scrollIntoView({block:"nearest"});
   }

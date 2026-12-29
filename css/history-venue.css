@@ -126,3 +126,28 @@
 .rank-row .rank-events { grid-row:3; }
 #past .era-match:focus { outline:3px solid #e6a531; outline-offset:-3px; }
 #past .story-next { grid-column:1/-1; border:0; border-top:1px solid #ffffff40; background:none; color:white; text-align:left; white-space:normal; padding:.5rem 0; min-height:40px; }
+
+/* Modern stadium reference views share the compact disclosure treatment. */
+.sf-toggle:not([open]) > summary:has(.modern-venue-thumb) {
+  display:grid; grid-template-columns:clamp(46px,14vw,72px) minmax(0,1fr);
+  column-gap:.55rem; align-items:center;
+}
+.modern-venue-thumb { width:100%; height:48px; grid-row:1/5; object-fit:cover; border-radius:5px; }
+.sf-toggle[open] .modern-venue-thumb { display:none; }
+.modern-venue-photo { margin:.55rem 0; display:grid; gap:.3rem; min-width:0; }
+.modern-venue-photo img { width:100%; max-height:230px; object-fit:cover; border-radius:6px; }
+.modern-venue-photo figcaption { font-size:.73rem; color:var(--muted); overflow-wrap:anywhere; }
+.modern-venue-photo figcaption a { color:var(--accent); }
+.modern-venue-photo.compact { grid-template-columns:76px minmax(0,1fr); align-items:center; }
+.modern-venue-photo.compact img { height:56px; object-fit:cover; }
+/* Give routes a geographic canvas, not the smaller single-game preview. */
+.season-map[data-route] { --atlas-height:clamp(315px,37vw,425px); }
+.atlas-context { position:absolute; z-index:2; left:9px; top:48px; max-width:122px;
+  color:var(--ink); background:var(--land); font:700 10px/1.2 system-ui,sans-serif;
+  padding:3px 5px; border-radius:3px; overflow-wrap:anywhere; pointer-events:none; }
+.atlas-context[hidden] { display:none; }
+.modern-construction-thumb { grid-row:1/5; display:grid; gap:2px; font-size:.62rem; line-height:1; }
+.sf-toggle[open] .modern-construction-thumb { display:none; }
+.atlas-context { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.modern-game-media:empty { display:none; }
+.tile:not(.sheet) { max-height:calc(100dvh - 24px); overflow-y:auto; }

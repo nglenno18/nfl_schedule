@@ -380,9 +380,12 @@ function legend(projected, gameDay) {
 
 let tile = null;
 let tileCell = null;
+let tileObserver;
 
 function closeTile() {
   if (!tile) return;
+  tileObserver?.disconnect();
+  tileObserver = null;
   tile.close?.();
   tile.remove();
   tile = null;
@@ -420,6 +423,11 @@ function showTile(cell, card) {
   document.body.append(tile);
   tile.showModal?.();
   placeTile();
+  // Non-modal tour tiles may acquire a photo after first layout.
+  if(!matchup && typeof ResizeObserver!=="undefined"){
+    tileObserver=new ResizeObserver(placeTile);
+    tileObserver.observe(tile);
+  }
 }
 
 function placeTile() {

@@ -61,7 +61,7 @@ for(const id of Object.keys(teams)){
   for(const [i,{point}] of rows.entries()){
     if(!point)continue;
     const {pins}=stadiumRoute(rows,i,id==="GB"||id==="CHI");
-    for(const [w,h] of [[296,242],[351,242],[1120,355]]){
+    for(const [w,h] of [[296,242],[351,242],[1120,355],[296,315],[351,315],[1120,425]]){
       const overview=routeFrame(pins,w,h);
       const local=routeFrame(pins,w,h,point);
       assert.ok(local.scale<=overview.scale,`${id} stop ${i} at ${w}`);
@@ -72,7 +72,7 @@ for(const id of Object.keys(teams)){
           if(frame===local&&!pin.selected)continue;
           assert.ok(x>=22&&x<=w-22&&y>=22&&y<=h-45);
           assert.ok(y>=166||x<=w-75);
-          assert.ok(y>=77||x>=134);
+          assert.ok(y>=98||x>=162, `${id} stop ${i}: ${x},${y}`);
         }
       }
     }

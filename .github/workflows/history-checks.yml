@@ -11,6 +11,13 @@ on:
       - 'scripts/*history*'
       - 'scripts/*time-machine*'
       - 'scripts/test-results.mjs'
+      - 'js/stadium-route.js'
+      - 'js/season-travel.js'
+      - 'js/modern-venue-*.js'
+      - 'js/facts.js'
+      - 'js/view.js'
+      - 'scripts/test-stadium-route.mjs'
+      - 'scripts/test-adaptive-stadium-map.mjs'
       - '.github/workflows/history-checks.yml'
 permissions:
   contents: read
@@ -28,5 +35,7 @@ jobs:
           node scripts/test-results.mjs
           node scripts/test-time-machine.mjs
           node scripts/test-ownership.mjs
+          node scripts/test-stadium-route.mjs
+          node scripts/test-adaptive-stadium-map.mjs
           node scripts/build-history-playback.mjs --check
           node scripts/stamp-assets.js --check
