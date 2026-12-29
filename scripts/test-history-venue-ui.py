@@ -77,7 +77,8 @@ def check(browser, origin, width):
 
     page.get_by_role("button", name="Return to selected game").click()
     q(".season-slider").evaluate("s=>{s.value=8;s.dispatchEvent(new Event('input'))}")
-    assert not image.is_visible()
+    image.wait_for()
+    assert not card.locator(".sf-stats").is_visible()
     card.locator("summary").tap()
     image.wait_for()
     assert "1960.jpg" in image.get_attribute("src")
@@ -91,7 +92,7 @@ def check(browser, origin, width):
     assert "Jahnke" not in card.inner_text() and stat("Games · 1960") == "2"
     assert not any("pageimages" in url or "LambeaufieldGreenbay" in url or "06CountyStadium" in url for url in requests)
     page.goto(origin + "/#season=1994&archiveTeam=GB")
-    q('.season-map[data-game^="1994-"]').wait_for()
+    q(".route-pin.selected").wait_for()
     before = len(requests)
     visit("Milwaukee County Stadium")
     card.locator("summary").press("Enter")

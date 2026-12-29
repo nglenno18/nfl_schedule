@@ -60,6 +60,7 @@ with sync_playwright() as pw:
         assert not q(".season-stop img,.season-map .active-site,.season-leg").count()
         load(1940,"CHI")
         assert q(".season-map").get_attribute("data-era")=="1940"
+        q(".game-return").click()
         assert q(".season-map text").count() and q(".season-stop .era-mark").count()==2
         assert q(".history-rail").bounding_box()["height"]<175
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")

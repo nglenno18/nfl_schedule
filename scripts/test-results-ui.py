@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         page.locator("#past-total").get_by_text("4 meetings",exact=False).wait_for()
         page.locator("#season").select_option("1982")
         page.locator("#page-season").select_option("1982")
-        page.get_by_text("Playoff bracket",exact=False).first.click()
+        page.get_by_text("Playoff bracket",exact=False).first.wait_for()
         page.get_by_text("First round",exact=True).first.wait_for()
         page.locator("#season").select_option("2022")
         page.locator("#through").select_option("2023")

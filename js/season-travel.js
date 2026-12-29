@@ -249,14 +249,54 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
   layout.append(canvas,info);
   panel.append(layout);
   canvas.append(heading);
-  if(games.length)panel.append(controls);
+  if(games.length)canvas.after(controls);
   root.append(panel);
   const cells=calendar(root,games,teams,name,g=>{
     show(games.indexOf(g));
     openGame(g,false);
     panel.scrollIntoView({block:"nearest"});
   });
+  // Only user scrolling should change the game. Programmatic centering can
+  // clamp at either end, where the nearest visible game may be a different one.
+  const scroller=cells.values().next().value?.[0].closest(".tl-scroll");
+  let alignedX=0,alignedY=0,followTimer;
+  const moved=()=>scroller.scrollLeft!==alignedX||scroller.scrollTop!==alignedY;
+  function cancelFollow(){
+    clearTimeout(followTimer);
+    alignedX=scroller?.scrollLeft;
+    alignedY=scroller?.scrollTop;
+  }
+  function follow(){
+    if(!scroller.isConnected||!moved())return;
+    const bounds=scroller.getBoundingClientRect();
+    const left=bounds.left+scroller.querySelector(".tl-team").offsetWidth;
+    const right=bounds.right;
+    const target=scroller.scrollLeft<=1?left:
+      scroller.scrollWidth-scroller.clientWidth-scroller.scrollLeft<=1?right:(left+right)/2;
+    const top=bounds.top+scroller.querySelector(".tl-week").offsetHeight;
+    const middle=(top+bounds.bottom)/2;
+    let nearest,distance=Infinity,rowDistance=Infinity;
+    for(const [i,game] of games.entries()){
+      for(const cell of cells.get(game.id)??[]){
+        const r=cell.getBoundingClientRect();
+        if(r.right<=left||r.left>=right||r.bottom<=top||r.top>=bounds.bottom)continue;
+        const d=Math.abs(r.left+r.width/2-target);
+        const dy=Math.abs(r.top+r.height/2-middle);
+        if(d<distance||(d===distance&&dy<rowDistance)){
+          nearest=i;
+          distance=d;
+          rowDistance=dy;
+        }
+      }
+    }
+    if(nearest!=null&&(nearest!==index||!panel.dataset.game))show(nearest,false,true);
+  }
+  scroller?.addEventListener("scroll",()=>{
+    clearTimeout(followTimer);
+    if(moved())followTimer=setTimeout(follow,100);
+  });
   function clear(keepDetails=false){
+    cancelFollow();
     for(const c of cells.get(games[index]?.id)??[]){
       c.classList.remove("selected");
       c.removeAttribute("aria-current");
@@ -264,7 +304,7 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
     stop.replaceChildren();
     return !keepDetails&&hideDetails();
   }
-  function show(i,fromCard=false){
+  function show(i,fromCard=false,following=false){
     const g=games[i];
     if(!g)return;
     const expanded=clear(fromCard);
@@ -289,11 +329,12 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
     const selected=cells.get(g.id)??[];
     for(const c of selected){c.classList.add("selected");c.setAttribute("aria-current","true");}
     const cell=selected.find(c=>c===document.activeElement)??selected[0];
-    if(cell){
+    if(cell&&!following){
       const scroll=cell.closest(".tl-scroll");
       const box=scroll.getBoundingClientRect(),target=cell.getBoundingClientRect();
       scroll.scrollLeft+=target.left-box.left-(scroll.clientWidth+scroll.querySelector(".tl-team").offsetWidth-target.width)/2;
       if(target.bottom>box.bottom||target.top<box.top+44)scroll.scrollTop+=target.top-box.top-46;
+      cancelFollow();
     }
     const score=node("div","season-score");
     for(const [id,n,role] of [[g.away,g.as,"Away"],[g.home,g.hs,"Home"]]){
@@ -317,7 +358,7 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
     atlas.select(g.site,xy,{paths:consecutive&&String(last)!==String(xy)?[[last,xy]]:[],context});
     if(expanded)openGame(g,false);
   }
-  function focusVenue(stops,i,open,curated,pause){
+  function focusVenue(stops,i,open,curated,pause,initial){
     const focused=stop.contains(document.activeElement)?document.activeElement.getAttribute("aria-label"):null;
     clear();
     delete panel.dataset.game;
@@ -352,7 +393,7 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
     coverage.textContent=number?"Stop "+number+" of "+route.pins.length+" · Order of first use":"Location unmapped";
     coverage.title="Numbered by first use. Home dates may overlap. Unmapped stadiums stay on the timeline.";
     atlas.select(site,point,{route,open});
-    panel.scrollIntoView({block:"nearest"});
+    if(!initial)panel.scrollIntoView({block:"nearest"});
   }
   function focusGame(game){
     show(games.indexOf(game),true);
@@ -363,5 +404,5 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
     atlas.select();
     stop.append(node("small","","No games match these filters. Select a stadium to view its location."));
   }
-  return Object.assign(atlas.destroy,{focusGame,focusVenue,restoreGame(){if(games.length)show(index);}});
+  return Object.assign(()=>{cancelFollow();atlas.destroy();},{focusGame,focusVenue,restoreGame(){if(games.length)show(index);}});
 }
