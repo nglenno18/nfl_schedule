@@ -289,16 +289,16 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
     const palettes=[
       ["#efdfbb","#c9bfa5","#433424","#8d2d16"],["#e9dfbd","#abc0b8","#374436","#883920"],
       ["#efe4c9","#b6c9cf","#273c4e","#903722"],["#fff3cc","#90bbd0","#1c445b","#a0302b"],
-      ["#f5e5bb","#a0c5bf","#243f39","#943321"],["#f4dba8","#87afa9","#403c23","#943517"],
-      ["#f2e4c9","#96bcd4","#14385e","#a12233"],["#f0e9d5","#89b6cb","#1a3951","#a13619"],
-      ["#e7eddd","#accfdc","#144263","#972b17"],["#e8eedf","#b4d9ec","#173d56","#a02c26"],
+      ["#f5e5bb","#a0c5bf","#243f39","#943321"],["#f3d49a","#98a993","#403c23","#943517"],
+      ["#e5e0d1","#82b6d9","#14385e","#a12233"],["#292454","#110e2b","#f5f7ff","#ffe84d"],
+      ["#2e5f46","#183a57","#f2f5f7","#ffd166"],["#e8eedf","#b4d9ec","#173d56","#a02c26"],
       ["#ecf2eb","#b9d8ea","#123753","#a33019"]
     ];
     const colors=palettes[(decade-1920)/10]??palettes.at(-1);
     // Mix only the paper and water with white. Leave markers and text at full contrast.
     ["land","water","ink","pin"].forEach((key,i)=>{
-      const tint=i===0?42:55;
-      panel.style.setProperty("--"+key,i<2?"color-mix(in srgb, "+colors[i]+" "+tint+"%, white)":colors[i]);
+      const tint=decade>=1970&&decade<=2000?(i===0?85:82):i===0?42:55;
+      panel.style.setProperty("--"+key,i<2&&decade!==1990&&decade!==2000?"color-mix(in srgb, "+colors[i]+" "+tint+"%, white)":colors[i]);
     });
   }
   const mapped=games.filter(point).length+" of "+games.length+" games mapped";

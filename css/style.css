@@ -1020,7 +1020,7 @@ body.viewing-shared { padding-bottom: 7rem; }
 .b-runner { background: #6b7280; }
 .b-lost { background: #9ca3af; }
 @media (prefers-color-scheme: dark) { .b-lost { background: #4b5563; } .b-runner { background: #374151; } }
-/* Wide screens: one bracket across the top, NFC mirrored, Super Bowl in the middle; phones keep one per conference. */
+/* Wide screens: one bracket across the top, AFC mirrored, Super Bowl in the middle; phones keep one per conference. */
 .pl-bracket-full { display: none; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin: 0.2rem 0 1rem; }
 .pl-bracket-full .pl-bcol:nth-child(4) .pl-bg { border-color: #b8860b; box-shadow: 0 0 0 1px #b8860b; }
 .pl-bcol.mirror .pl-bg > div { flex-direction: row-reverse; }
@@ -1938,7 +1938,7 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
  .conference-tabs button { flex:1; min-height:40px; border-radius:7px; border:none; background:none; color:var(--fg); font:700 17px "Barlow Condensed",sans-serif; cursor:pointer; }
  .conference-tabs [aria-pressed=true] { background:var(--card); box-shadow:0 2px 4px #0002; color:var(--accent); }
  .playoff-wing:not(.wing-active),.wing-name { display:none; }
- .playoff-wing:last-child .playoff-rounds { flex-direction:row; }
+ .playoff-wing:last-child:not([aria-label="AFC"]) .playoff-rounds { flex-direction:row; }
  .playoff-rounds { gap:12px; }
  .playoff-rounds .era-match { padding:4px; }
  .playoff-rounds .era-match>span { font-size:14px; gap:2px; }
@@ -1958,3 +1958,94 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 }
 .atlas-year small { display:block; text-align:center; font:10px system-ui; letter-spacing:0; }
 #past .season-map .atlas-year { font-size:13px; letter-spacing:.2px; padding:5px 7px; max-width:105px; }
+
+/* Illustrative period cartography: identical verified geometry and pins. */
+.season-map[data-era="1970"] .atlas-canvas:after {
+  opacity:.55; background:repeating-linear-gradient(0deg,#7f6b3615 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 34px #73591e30;
+}
+.season-map[data-era="1970"] svg>path:nth-child(2) { stroke:#87744c; stroke-dasharray:none; stroke-width:1.1px; }
+#past .season-map[data-era="1970"] .atlas-year { background:#efc36e; color:#543b20; font-family:Georgia,serif; border:2px double; outline:none; transform:rotate(-1deg); }
+.season-map[data-era="1980"] .atlas-canvas:after {
+  opacity:.5; background-image:linear-gradient(#345f7c27 1px,transparent 1px),linear-gradient(90deg,#345f7c27 1px,transparent 1px); background-size:42px 42px;
+}
+.season-map[data-era="1980"] svg>path:nth-child(2) { stroke:#426683; stroke-dasharray:6 3; stroke-width:1px; }
+#past .season-map[data-era="1980"] .atlas-year { background:#244d77; color:#fff; border-bottom:4px solid #b63332; outline:none; transform:none; font-family:"Barlow Condensed",sans-serif; }
+/* Original 1990s arcade-football styling: CRT scan lines, ultraviolet
+   cabinet palette and punchy neon accents, not a game UI reproduction. */
+.season-map[data-era="1990"] { background:#19142f; border:2px solid #8d52e7; }
+.season-map[data-era="1990"] .atlas-canvas:after {
+  opacity:.46; background:repeating-linear-gradient(0deg,#0b0b202c 0 2px,transparent 2px 4px),
+    linear-gradient(0deg,#4de9df16 1px,transparent 1px),linear-gradient(90deg,#4de9df16 1px,transparent 1px);
+  background-size:auto,36px 36px,36px 36px; box-shadow:inset 0 0 35px #100a33aa;
+}
+.season-map[data-era="1990"] svg>path:nth-child(2) { stroke:#9367e9; stroke-dasharray:none; stroke-width:1.3px; }
+#past .season-map[data-era="1990"] .atlas-year {
+  color:#ffec5a; background:linear-gradient(140deg,#6433ad,#20133d 70%); border:2px solid #e36cfe;
+  border-radius:0; font:italic 900 17px/1 "Barlow Condensed",sans-serif; outline:none; transform:none;
+  box-shadow:3px 3px 0 #33e5d8; text-shadow:1px 2px #1c102f;
+}
+.season-map[data-era="1990"] .atlas-year small { color:#d9d8fa; font:10px system-ui; text-shadow:none; }
+.season-map[data-era="1990"] .atlas-zoom { background:#241941; color:#ffe95a; border:1px solid #e36cfe; box-shadow:2px 2px #33e5d8; border-radius:2px; }
+.season-map[data-era="1990"] :is(.route-label,.route-place) { fill:#fff; stroke:#1a103b; }
+.season-map[data-era="1990"] .route-order { fill:#ffe84d; }
+.season-map[data-era="1990"] .stadium-leg { stroke:#44e7df; }
+.season-map[data-era="1990"] .route-direction { fill:#44e7df; }
+.season-map[data-era="1990"] .return-leg { stroke:#f376df; }
+.season-map[data-era="1990"] .route-direction[fill="#6c5185"] { fill:#f376df; }
+
+/* Original early-2000s console sports broadcast styling: field-green map,
+   steel-blue water, metallic control plates and restrained striping. */
+.season-map[data-era="2000"] { background:#162b3c; border:2px solid #8d9ba6; }
+.season-map[data-era="2000"] .atlas-canvas:after {
+  opacity:.55; background:repeating-linear-gradient(90deg,#d2ecb712 0 35px,#071e2410 35px 70px),
+    repeating-linear-gradient(0deg,transparent 0 34px,#cfe9d31c 34px 35px);
+  box-shadow:inset 0 0 30px #0b263970;
+}
+.season-map[data-era="2000"] svg>path:nth-child(2) { stroke:#9db7a5; stroke-dasharray:2 2; stroke-width:1px; }
+#past .season-map[data-era="2000"] .atlas-year {
+  color:#122b3c; background:linear-gradient(#f8fafc,#a5b2bc 53%,#dbe2e8 54%,#b9c8d3);
+  border:1px solid #f0f5f6; border-bottom:3px solid #142f4b; border-radius:2px;
+  font:italic 800 17px/1 "Barlow Condensed",sans-serif; outline:none; transform:none;
+  box-shadow:2px 3px 0 #142d41;
+}
+.season-map[data-era="2000"] .atlas-zoom { background:linear-gradient(90deg,#b2bfc8,#f2f5f8 48%,#c5cfd5); color:#17344c; border:1px solid #f1f5f7; box-shadow:2px 3px #142d41; border-radius:3px; }
+.season-map[data-era="2000"] :is(.route-label,.route-place) { fill:#f6fbff; stroke:#18372d; }
+.season-map[data-era="2000"] .route-order { fill:#ffe09a; }
+.season-map[data-era="2000"] .stadium-leg { stroke:#cbeac9; }
+.season-map[data-era="2000"] .route-direction { fill:#cbeac9; }
+.season-map[data-era="2000"] .return-leg { stroke:#f5cb79; }
+.season-map[data-era="2000"] .route-direction[fill="#6c5185"] { fill:#f5cb79; }
+
+/* Keep the existing distance scale readable on dark cartographic themes. */
+.season-map:is([data-era="1990"],[data-era="2000"]) svg g[stroke="#203e43"] { stroke:#f5f7ff; }
+.season-map:is([data-era="1990"],[data-era="2000"]) svg g[stroke="#203e43"] text { fill:#f5f7ff; stroke:#14263c; }
+
+/* Compact broadcast scoreboards only for a selected matchup. */
+.game-scoreboard { display:grid; gap:.55rem; background:#102b45; color:#fff; border-radius:9px; padding:.7rem .65rem; min-width:0; text-align:center; }
+.game-scoreboard .score-status { color:#f6cf82; font:700 14px "Barlow Condensed",sans-serif; letter-spacing:.07em; text-transform:uppercase; }
+.game-scoreboard .score-teams { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:.35rem; }
+.game-scoreboard .score-team { display:grid; grid-template-columns:1fr; justify-items:center; align-content:center; gap:.25rem; min-width:0; padding:.4rem .25rem; border-radius:6px; background:linear-gradient(160deg,color-mix(in srgb,var(--t1,#34516d) 65%,#102b45),#142d44 80%); border-bottom:3px solid var(--t2,#5d819b); }
+.game-scoreboard .score-team .era-mark { width:40px; height:40px; font-size:15px; color:#fff; background:#ffffff24; border:1px solid #ffffff30; }
+.game-scoreboard .score-team .era-mark img { width:100%; height:100%; object-fit:contain; }
+.game-scoreboard .score-club-name { font:700 18px/1.1 "Barlow Condensed",sans-serif; overflow-wrap:anywhere; }
+.game-scoreboard .score-value { font:700 32px/1 "Barlow Condensed",sans-serif; font-variant-numeric:tabular-nums; }
+.game-scoreboard .score-divider { align-self:center; font:700 17px "Barlow Condensed",sans-serif; color:#b5c9dc; }
+.game-scoreboard .score-detail { font-size:.76rem; color:#d0deec; overflow-wrap:anywhere; }
+#past .past-game > summary .game-scoreboard { display:none; }
+#past .archive-selected-game .past-game[open] > summary { display:block; padding:.35rem 0 .15rem; }
+#past .archive-selected-game .past-game[open] > summary > :not(.game-scoreboard) { display:none; }
+#past .archive-selected-game .past-game[open] > summary .game-scoreboard { display:grid; }
+.archive-selected-game .past-game { box-shadow:0 4px 18px #102b451c; }
+.archive-selected-game .past-game > p { color:var(--muted); margin:.65rem 0; }
+.match-sheet .match-grip { min-height:34px; padding:.95rem 2.3rem .15rem; font-size:.76rem; }
+.match-sheet .meta { margin:.6rem 0; gap:.35rem .6rem; }
+.match-sheet .why { border-radius:8px; background:var(--chip); padding:.65rem .75rem; }
+.match-sheet .modern-venue-photo.compact { display:grid; grid-template-columns:1fr; }
+.match-sheet .modern-venue-photo.compact img { height:clamp(90px,25vw,150px); width:100%; object-fit:cover; }
+
+.game-archive-media:has(.game-archive-credit:empty):not(:has(.venue-photo)) { display:none; }
+#past .game-archive-media .venue-photo { margin:.35rem 0; }
+#past .game-archive-media .venue-photo img { width:100%; height:clamp(85px,30vw,180px); object-fit:cover; }
+#past .game-archive-media .venue-enlarge { width:100%; }
+#past .game-archive-credit { text-align:right; }

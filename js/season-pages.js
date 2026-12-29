@@ -2,16 +2,23 @@
 export function seasonPages(years,initial){
   const bar=document.getElementById("season-pages");
   bar.replaceChildren();
-  bar.hidden=years.length<2;
+  const archiveYears=years.filter(year=>year<2023);
+  const modernYears=years.filter(year=>year>=2023);
+  // Historical seasons are individual pages; modern planning is one range.
+  const pageYears=[...archiveYears,...modernYears.slice(0,1)];
+  bar.hidden=pageYears.length<2;
   const select=document.createElement("select");
   select.setAttribute("aria-label","Season in selected range");
   select.id="page-season";
-  for(const year of years)select.add(new Option(year,year));
+  for(const year of pageYears){
+    const label=year>=2023&&modernYears.length>1?year+"–"+modernYears.at(-1):year;
+    select.add(new Option(label,year));
+  }
   const progress=document.createElement("output");
   const slider=document.createElement("input");
-  Object.assign(slider,{type:"range",min:0,max:years.length-1,step:1});
+  Object.assign(slider,{type:"range",min:0,max:pageYears.length-1,step:1});
   slider.setAttribute("aria-label","Slide between seasons");
-  const step=(n)=>show(years[select.selectedIndex+n]);
+  const step=(n)=>show(pageYears[select.selectedIndex+n]);
   function button(n,label){
     const b=Object.assign(document.createElement("button"),{type:"button",className:"pchip",textContent:n<0?"‹":"›",onclick:()=>step(n)});
     b.setAttribute("aria-label",label);
@@ -20,7 +27,7 @@ export function seasonPages(years,initial){
   const prev=button(-1,"Previous season"),next=button(1,"Next season");
   if(!bar.hidden)bar.append(prev,select,next,slider,progress);
   select.onchange=()=>show(+select.value);
-  slider.oninput=()=>show(years[+slider.value]);
+  slider.oninput=()=>show(pageYears[+slider.value]);
   let touch;
   bar.ontouchstart=e=>{touch=e.target===slider?null:e.touches[0];};
   bar.ontouchend=e=>{
@@ -33,15 +40,16 @@ export function seasonPages(years,initial){
   const api={show,year:initial};
   function show(year){
     if(!years.includes(year))return;
+    if(year>=2023)year=modernYears[0];
     api.year=year;
     const historical=year<2023;
     select.value=year;
     const i=select.selectedIndex;
     prev.disabled=i===0;
-    next.disabled=i===years.length-1;
+    next.disabled=i===pageYears.length-1;
     slider.value=i;
-    slider.setAttribute("aria-valuetext",year);
-    progress.value=(i+1)+" of "+years.length;
+    slider.setAttribute("aria-valuetext",select.options[i].text);
+    progress.value=(i+1)+" of "+pageYears.length;
     const changed=historical!==document.body.classList.contains("past-only");
     document.body.classList.toggle("past-only",historical);
     past.hidden=!historical;
@@ -49,7 +57,7 @@ export function seasonPages(years,initial){
     if(historical)api.archive?.(year);
     else api.leaveArchive?.();
     for(const row of document.querySelectorAll("[data-season-page]"))
-      row.classList.toggle("season-offpage",+row.dataset.seasonPage!==year);
+      row.classList.toggle("season-offpage",historical && +row.dataset.seasonPage!==year);
   }
   show(initial);
   return api;

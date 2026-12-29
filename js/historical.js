@@ -1,8 +1,8 @@
 import {periodMedia} from "./period-media.js";
 import {timelineEvents,absenceReason,sourceLinks,franchiseHighlights} from "./franchise-highlights.js";
 import {archivePicker} from "./archive-picker.js";
-import {timelineIcon,stadiumTrack,supplement} from "./stadium-history.js";
-import {changes,sharedSeasons,teamMark,lineage,connectRounds} from "./era.js";
+import {timelineIcon,stadiumTrack,supplement,attachArchiveGamePhoto} from "./stadium-history.js";
+import {changes,sharedSeasons,teamMark,lineage,connectRounds,gameScoreboard} from "./era.js";
 import {canShowHistory} from "./history-access.js";
 import {journey} from "./season-context.js";
 import {seasonTravel} from "./season-travel.js";
@@ -394,6 +394,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
         gameOutlet.hidden=false;
         gameOutlet.append(card);
       }
+      card.addScoreboard?.();
       card.dataset.fromMap="true";
       card.open=true;
       if(moveMap)stopTravel?.focusGame(visible.find(g=>g.id===id));
@@ -657,6 +658,19 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       const location=g.site?g.site.name+" · "+(g.site.city??"City unknown"):
         recordNote?recordNote.label+" · Venue unconfirmed":"Venue unknown";
       summary.append(el("small",location+(g.neutral?" · Neutral site":"")+(g.hs===g.as?" · Tie":"")));
+      // Create period marks only when a game is actually selected, not for
+      // every row in the collapsed archive list.
+      card.addScoreboard=()=>{
+        if(summary.querySelector(".game-scoreboard"))return;
+        const side=(id,score)=>({name:name(id),score,mark:teamMark(id,name(id),league,{year,periodOnly:true})});
+        summary.append(gameScoreboard({
+          away:side(g.away,g.as),home:side(g.home,g.hs),
+          status:"Final · "+(g.hs===g.as?"Tie · ":"")+stage,
+          detail:date+" · "+year+" season · "+location+(g.neutral?" · Neutral site":""),
+          divider:"–"
+        }));
+        attachArchiveGamePhoto(card,g,year);
+      };
       const evidence=g.venueEvidence;
       const status=evidence?.designationDisputed?"Home designation disputed":
         g.neutral?"Neutral":evidence?.alternateHomeSource?"Alternate home":

@@ -105,6 +105,17 @@ function showPhoto(card,body,foot,photos){
   img.src=imageUrl(photo);
 }
 
+// Use the same date-checked, credited gallery as the map's stadium card.
+export function attachArchiveGamePhoto(card,game,year){
+  const photos=periodViews(game.site?.id,year,undefined,undefined,game.id);
+  if(!photos.length)return;
+  const media=el("div","game-archive-media");
+  const foot=el("div","game-archive-credit");
+  media.append(foot);
+  card.querySelector("summary").after(media);
+  showPhoto(card,media,foot,photos);
+}
+
 function historyFacts(record,year,count,seats){
   const fragment=document.createDocumentFragment();
   const line=text=>fragment.append(el("small","",text));
