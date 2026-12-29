@@ -1,5 +1,12 @@
 # Stadium Season backlog
 
+## Guided tour — eight slides
+
+- [x] Keep Playoff Picture and Cheer Chart together on slide 4. Start at the picture. Allow manual scrolling within the preview or Next to scroll to the same team's chart without advancing progress. Once reached by either route, Next opens Game Day (5). Preserve the no-chart fallback and reset on return.
+- [x] Combine original 7–8 (trip planning and destination) into slide 6 and 9–10 (stadium details and Stadium List changes) into slide 7. Preserve both views per pair and Make it yours as 8. Verify progress, Back/Next and preview isolation on mobile and desktop.
+
+Verified on `feature/tour-eight-9276636` from `9276636` in an isolated partial checkout. The Node introduction suite passed, including navigation, fallback, rapid Next, Back and storage isolation. Chromium walkthroughs passed at 360×720, 390×844, 1280×800 and 1440×900, including wheel scrolling, fast scrolling, Next and paired views. Pending integration and deployment.
+
 ## Desktop experience — analysis and design review
 
 - [ ] Conduct a desktop-first UX and responsive-layout audit of the live Stadium Season site and interactive introduction. Review at representative laptop and desktop widths (e.g. 1280×800, 1440×900 and 1920×1080), including browser zoom and light/dark modes. Evaluate use of horizontal space, layout density, panel sizing and alignment, map/filters, current-season Game Day shortcut and timeline sorting, timeline/calendar readability and horizontal scrolling, Division Rotation, expandable Why They Play, playoff standings/Picture/Cheer Chart, Game Plan, Stadium List and My Visits. For the tour, inspect every step: welcome branding and type, the three pin-tethered thought bubbles with separately pinned stadium/matchup cards and navigation, four header-control callouts, scrolling restrictions, and live Game Day toggle on/off and revisit reset. Check keyboard/focus, pointer/hover interactions, overlays, clipping, and the desktop-to-mobile breakpoint transition. Capture representative screenshots, identify actual versus expected behavior, rank issues by impact, and propose desktop-specific mockups/acceptance criteria where improvements are justified. Reuse existing app views and brand styling; preserve mobile behavior, data, scheduling, game plans, account state, and all existing functionality. Analysis and recommendations only: obtain owner approval before implementing any redesign. Existing narrower visual-verification items remain open until independently verified.

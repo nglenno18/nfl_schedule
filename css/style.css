@@ -1283,6 +1283,7 @@ body.viewing-shared { padding-bottom: 7rem; }
    scrolling and later modal/timeline interactions remain available. */
 html.tour-page-locked, html:has(.intro-dialog[open]) { overflow:hidden; overscroll-behavior:none; }
 html.tour-page-locked body { overscroll-behavior:none; }
+html.tour-page-locked .pl-team .pp-grid { grid-template-columns:1fr; }
 html.tour-welcome .filter-stick { position:static; }
 .intro-frame.intro-preview-locked { pointer-events:none; }
 .intro-stop-count { flex:none; padding:.65rem .95rem 0; color:var(--muted); font-size:.75rem; font-weight:600; }
