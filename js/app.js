@@ -568,8 +568,6 @@ async function apply(next,requestedPage) {
   const priorFilters = archive.dataset.schedule === hash
     ? Object.fromEntries(["year","conference","division","team","opponent","site"].map(key => [key, $("#past-"+key)?.value])) : {};
   archive.dataset.schedule = hash;
-  const context = $("#season-context");
-  context.replaceChildren();
   const brandLink = $(".brand a");
   if (brandLink) {
     const params = new URLSearchParams({view:"history",year:Math.min(state.years[0],defaultYear())});
@@ -578,14 +576,6 @@ async function apply(next,requestedPage) {
       params.set("entity",[...state.teams][0]);
     }
     brandLink.href = "#"+params;
-  }
-  if (canShowHistory() && entries.length && state.teams.size) {
-    const ids = [...state.teams];
-    const team = league.teamById.get(ids[0]);
-    const label = ids.length === 1 ? team.location+" "+team.name : compress(state.teams).join(", ");
-    import("./season-context.js").then(({seasonContext}) => {
-      if (token === renderToken) seasonContext(context,entries.map(e=>e.season),ids,label,true);
-    });
   }
   const previousPage=Number(requestedPage??$("#page-season")?.value);
   const keepPage=!!requestedPage || state.years.join(",")===$("#season-pages").dataset.range;
