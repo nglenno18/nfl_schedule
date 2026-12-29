@@ -1,0 +1,66 @@
+[
+  {
+    "id": "stubhub-center",
+    "year": 2018,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "file": "naip-ca/m_3311814_ne_11_060_20180723_20190208.jpg",
+    "caption": "StubHub Center · July 2018 aerial",
+    "alt": "A vertical aerial of the Carson soccer stadium showing both white sideline canopies, the seating bowl, grass field and surrounding concourses.",
+    "byline": "USDA NAIP · California Department of Fish and Wildlife",
+    "creator": "USDA National Agriculture Imagery Program, 2018 California collection. Individual photographer not listed.",
+    "credit": "USDA NAIP 2018, California Department of Fish and Wildlife, 60 cm natural color, tile m_3311814_ne_11_060_20180723_20190208. Carson stadium extent rendered by CDFW ImageServer. Creative Commons Attribution per California Open Data. Geographic selection and JPEG rendering by the state service.",
+    "subject": "StubHub Center, Carson, California. Stadium context only, without game markings.",
+    "sourcePage": "https://publish.data.ca.gov/dataset/naip-2018-60cm-california1",
+    "directUrl": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2018/ImageServer/exportImage?bbox=-118.2634,33.86245,-118.2590,33.86595&bboxSR=4326&size=700,670&format=jpg&f=image",
+    "previewUrl": "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2018/ImageServer/exportImage?bbox=-118.2628,33.86286,-118.2594,33.86554&bboxSR=4326&size=580,550&format=jpg&f=image",
+    "rights": "California Open Data lists Creative Commons Attribution and no restrictions on public use. Version not specified. Source is USDA NAIP.",
+    "restrictions": "Keep program, provider and catalog link. Disclose geographic selection and JPEG rendering from state service. Delivery uses external ArcGIS image URLs and needs review. No implied sponsorship.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET California Open Data record, CDFW ImageServer catalog, identify at field center and both JPEG renders. Visually checked 700 × 670 wider view and 580 × 550 closer view.",
+      "sha256": "a39e26781196bda224fe223eb210f6422868bec4ed95b19a17393f32bed37ca7",
+      "previewSha256": "c52bcc60139c02dde736796bd74cdcd14393a5cc0a4d5541767abc01d90b28be",
+      "status": 200,
+      "previewStatus": 200,
+      "browser": {
+        "version": "Chromium 141.0.7390.0",
+        "method": "Isolated HTTPS Image.decode with no-referrer through the configured proxy. HTTP 200 for both endpoints in the final pass.",
+        "original": [
+          700,
+          670
+        ],
+        "preview": [
+          580,
+          550
+        ],
+        "note": "First browser pass decoded the preview only. Both decoded on repeat. Recheck before activation."
+      }
+    },
+    "confidence": "High for stadium, 2018 imagery and public-use statement. Field center query returns a single base tile 951. July 23 is its acquisition date, not a game date.",
+    "periodNote": "After the 2017 LED board, ribbon boards and seating upgrades, before the Dignity Health rename effective January 2019 and new roof branding and plaza. Limit display to 2018 without a separate range review. Pre-2020 safe-standing conversion.",
+    "evidence": [
+      "https://publish.data.ca.gov/dataset/naip-2018-60cm-california1",
+      "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2018/ImageServer",
+      "https://gis.wildlife.ca.gov/images/rest/services/Base_Remote_Sensing/NAIP_2018/ImageServer/identify?geometry=-13164777,4010582&geometryType=esriGeometryPoint&returnCatalogItems=true&returnGeometry=false&f=pjson",
+      "https://www.usgs.gov/centers/eros/science/national-agriculture-imagery-program-naip-data-dictionary",
+      "https://www.dignityhealthsportspark.com/news/detail/bhub-center-to-serve-as-home-of-los-angeles-chargers-for-2019-nfl-season",
+      "https://www.dignityhealthsportspark.com/news/detail/aeg-announces-new-partnership-with-dignity-health-renames-la-galaxy-home-stadium-dignity-health-sports-park",
+      "https://www.dignityhealthsportspark.com/news/detail/dignity-health-sports-park-announce-facility-upgrades-ahead-of-2019-la-galaxy-season",
+      "https://www.lagalaxy.com/news/la-galaxy-create-safe-standing-supporters-section-dignity-health-sports-park"
+    ],
+    "status": "conditional-external",
+    "applicability": {
+      "firstSeason": 2018,
+      "lastSeason": 2018,
+      "captureDate": "2018-07-23",
+      "basis": "2018 source tile for the exact season. No NFL markings or matchup attribution. Earlier and later appearances have separate change boundaries.",
+      "needsSeparateRangeApproval": true
+    },
+    "captureDate": "2018-07-23",
+    "rightsStatement": [
+      "Creative Commons Attribution",
+      "https://publish.data.ca.gov/dataset/naip-2018-60cm-california1"
+    ]
+  }
+]

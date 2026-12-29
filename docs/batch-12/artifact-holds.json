@@ -1,0 +1,107 @@
+[
+  {
+    "type": "radio broadcast advertising display",
+    "year": 1951,
+    "date": "1951-12-09",
+    "venueId": "forbes-field",
+    "venue": "Forbes Field",
+    "repoResult": [
+      1951,
+      "1951-12-09",
+      "REG",
+      "CLE",
+      28,
+      "PIT",
+      0,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "high",
+      "confirmations": [
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28134555/1951.pdf#page=7"
+      ]
+    },
+    "sourcePage": "https://huntauctions.com/live/imageviewer.cfm?auction_num=70&lot_num=217&lot_qual=&BP",
+    "directUrl": "https://huntauctions.com/live/img70/217.jpg",
+    "subject": "Probable 1951 Browns and Steelers radio promotion",
+    "visualReview": "A large yellow football bursts across a teal field. WERE, Carling’s sponsorship, Browns, Pitts. Steelers and Sunday December 9 at 2 p.m. are legible. No year or venue is printed.",
+    "author": "WERE broadcast, sponsored by Carling’s. Designer unidentified.",
+    "credit": "Hunt Auctions, auction 70, lot 217.",
+    "rights": "No reuse permission established for the reproduction. Original publication date and rights to the catalog image are separate questions.",
+    "restrictions": "Link to the source page only. Do not host or embed the image. No trademark, advertising or endorsement rights inferred.",
+    "confidence": "moderate",
+    "evidenceUrls": [
+      "https://huntauctions.com/live/imageviewer.cfm?auction_num=70&lot_num=217&lot_qual=&BP",
+      "https://www.clevelandbrowns.com/schedule/1951/",
+      "https://www.steelers.com/schedule/1951/",
+      "https://en.wikipedia.org/wiki/List_of_Cleveland_Browns_broadcasters",
+      "https://www.profootballarchives.com/1951nfl-boxscores.html",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28134555/1951.pdf#page=7"
+    ],
+    "state": "hold",
+    "rationale": "The catalog cautiously identifies 1951. The project also lists another December 9 meeting in 1984, when Cleveland broadcasts were on WHK rather than WERE. Retain the probable-year qualification and exclude from any unqualified exact-event activation. The venue is from the project record alone. Require independent dating of the advertising sign before assigning it to an event.",
+    "publicationDate": null,
+    "sourceCheck": "HTTP 200, primary source inspected.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 1000,
+      "height": 608,
+      "bytes": 610514,
+      "sha256": "b42723f1e80e2d31c23b42987f16fd762bf80f4616e160c05e530ed75e70aff9",
+      "inspected": true,
+      "checked": "2026-12-29"
+    },
+    "candidateGameId": "1951-12-09-CLE-PIT"
+  },
+  {
+    "type": "game broadside",
+    "year": 1931,
+    "date": "1931-10-18",
+    "gameId": "1931-10-18-frankford-GB",
+    "venueId": "original-city-stadium",
+    "venue": "Original City Stadium",
+    "repoResult": [
+      1931,
+      "1931-10-18",
+      "REG",
+      "frankford",
+      0,
+      "GB",
+      15,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "high",
+      "confirmations": [
+        "https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"
+      ],
+      "historicalName": "City Stadium"
+    },
+    "sourcePage": "https://sports.ha.com/itm/football-collectibles/others/1931-green-bay-packers-vs-frankford-yellow-jackets-broadside-though-this-broadside-produced-to-be-posted-on-the-st/a/704-19247.s",
+    "directUrl": null,
+    "subject": "Frankford Yellow Jackets and Green Bay Packers at City Stadium",
+    "visualReview": "Catalog description only. Heritage describes an 18 × 24 inch street broadside in a black wooden frame. The lettering identifies the visiting side as Philadelphia. No direct scan inspected. The printed date is unverified.",
+    "author": "Designer unidentified.",
+    "credit": "Heritage Auctions, sale 704, lot 19247. Sale 707, lot 19862 repeats the description and should not be counted separately.",
+    "rights": "No grant for the underlying artwork or catalog reproduction established.",
+    "restrictions": "Hold for inspection of the original broadside. No embedding, hosting or display. Do not relabel Frankford as the Eagles based on the catalog narrative or identify a modern reproduction as the auctioned original.",
+    "confidence": "high for game identity, unverified image",
+    "evidenceUrls": [
+      "https://sports.ha.com/itm/football-collectibles/others/1931-green-bay-packers-vs-frankford-yellow-jackets-broadside-though-this-broadside-produced-to-be-posted-on-the-st/a/704-19247.s",
+      "https://www.icollector.com/1931-Green-Bay-Packers-vs-Frankford-Broadside_i5542912",
+      "https://sports.ha.com/c/catalog-print.zx?ic5=CatalogHome-AucType-PrintableCatalog-071515&saleNo=707",
+      "https://www.packers.com/schedule/1931/",
+      "https://sports.ha.com/c/catalog-print.zx?ic5=CatalogHome-AucType-PrintableCatalog-071515&saleNo=50002",
+      "https://www.profootballarchives.com/1931nfl-boxscores.html",
+      "https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1931"
+    ],
+    "state": "hold",
+    "rationale": "The season contains one game between these clubs. The official Packers schedule corroborates Sunday October 18, 1931 and the 15–0 result. Heritage sale 50002 lot 50492 separately records this date, pairing and venue in its description of the game contract. The broadside catalog gives only the year and pairing. The project assigns Original City Stadium.",
+    "publicationDate": null,
+    "sourceCheck": "Read catalog text on Heritage and iCollector via web retrieval on December 29, 2026. Direct automated requests returned HTTP 503 for Heritage and HTTP 403 for iCollector. No direct scan URL verified.",
+    "directCheck": null
+  }
+]

@@ -1,0 +1,1069 @@
+{
+  "scope": "Before activation, ranked within each group by archive games. First/last are schedule bounds only. Scope is an inclusive, reviewed window for the pictured feature. Unreviewed years carry no implied continuity.",
+  "queue": [
+    {
+      "id": "pontiac-silverdome",
+      "names": [
+        "Pontiac Stadium",
+        "Pontiac Silverdome"
+      ],
+      "first": 1975,
+      "last": 2001,
+      "games": 212,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "held",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "franklin-field",
+      "names": [
+        "Franklin Field"
+      ],
+      "first": 1958,
+      "last": 1970,
+      "games": 89,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "reference only",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "fenway-park",
+      "names": [
+        "Fenway Park"
+      ],
+      "first": 1933,
+      "last": 1948,
+      "games": 52,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "candidate",
+      "capture": "1938",
+      "scope": [
+        1934,
+        1936
+      ],
+      "basis": "The April 1934 reconstruction established the pictured covered stands. The 1936 left-field wall net is outside this view. Stop before the 1939 third-base glare screen and the 1940 changes to seating and bullpens. Never infer identical measurements, an NFL event or a 1934–36 capture.",
+      "illustratedProjected": 21
+    },
+    {
+      "id": "state-fair-park",
+      "names": [
+        "State Fair Park",
+        "Wisconsin State Fair Park"
+      ],
+      "first": 1934,
+      "last": 1951,
+      "games": 42,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "lakeside-park",
+      "names": [
+        "Lakeside Park"
+      ],
+      "first": 1920,
+      "last": 1926,
+      "games": 31,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "civic-stadium-buffalo",
+      "names": [
+        "Civic Stadium",
+        "Civic Stadium (Buffalo)",
+        "War Memorial Stadium"
+      ],
+      "first": 1938,
+      "last": 1972,
+      "games": 28,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-thompsonstadiumstatenisland",
+      "names": [
+        "Thompson's Stadium"
+      ],
+      "first": 1929,
+      "last": 1932,
+      "games": 26,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-spartanmunicipalstadium",
+      "names": [
+        "Universal Stadium"
+      ],
+      "first": 1930,
+      "last": 1934,
+      "games": 26,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-borchertfield",
+      "names": [
+        "Athletic Park"
+      ],
+      "first": 1922,
+      "last": 1933,
+      "games": 24,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "held",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "stubhub-center",
+      "names": [
+        "StubHub Center"
+      ],
+      "first": 2017,
+      "last": 2019,
+      "games": 22,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "conditional external",
+      "capture": "2018-07-23",
+      "scope": [
+        2018,
+        2018
+      ],
+      "basis": "After the 2017 LED board, ribbon boards and seating upgrades, before the Dignity Health rename effective January 2019 and new roof branding and plaza. Limit display to 2018 without a separate range review. Pre-2020 safe-standing conversion.",
+      "illustratedProjected": 7
+    },
+    {
+      "id": "triangle-park",
+      "names": [
+        "Triangle Park"
+      ],
+      "first": 1920,
+      "last": 1927,
+      "games": 21,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-horlickathleticfield",
+      "names": [
+        "Horlick Athletic Field",
+        "Horlick Legion Field"
+      ],
+      "first": 1922,
+      "last": 1926,
+      "games": 21,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-municipalstadiumkansascitymissouri",
+      "names": [
+        "Muehlebach Field",
+        "Municipal Stadium"
+      ],
+      "first": 1924,
+      "last": 1971,
+      "games": 21,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "husky-stadium",
+      "names": [
+        "Husky Stadium"
+      ],
+      "first": 1994,
+      "last": 2001,
+      "games": 19,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "candidate",
+      "capture": "2009-03-10",
+      "scope": [
+        2000,
+        2001
+      ],
+      "basis": "The second upper deck was in place by 1987. UW installed FieldTurf for 2000 and scheduled its replacement after this March 2009 view. Use only the bowl, roofs and track as context. Campus buildings, field graphics and ancillary facilities can differ. Exclude 1994 and the later rebuilt stadium.",
+      "illustratedProjected": 16
+    },
+    {
+      "id": "research-bakerbowl",
+      "names": [
+        "Baker Bowl"
+      ],
+      "first": 1931,
+      "last": 1935,
+      "games": 17,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "held",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-nicolletpark",
+      "names": [
+        "Nicollet Park"
+      ],
+      "first": 1921,
+      "last": 1930,
+      "games": 14,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "canisius-field",
+      "names": [
+        "Canisius Field"
+      ],
+      "first": 1920,
+      "last": 1921,
+      "games": 13,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-bellevueparkstadium",
+      "names": [
+        "Bellevue Field"
+      ],
+      "first": 1923,
+      "last": 1924,
+      "games": 12,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "candidate",
+      "capture": "1923 or 1924",
+      "scope": [
+        1923,
+        1924
+      ],
+      "basis": "Commons gives two possible years. The Packers historian identifies the brewery buildings beside the playing field in both seasons. This view is limited to those seasons and the sideline itself. Do not claim an exact game or extend to City Stadium.",
+      "illustratedProjected": 12
+    },
+    {
+      "id": "research-yalebowl",
+      "names": [
+        "Yale Bowl"
+      ],
+      "first": 1973,
+      "last": 1974,
+      "games": 12,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "buffalo-baseball-park",
+      "names": [
+        "Buffalo Baseball Park"
+      ],
+      "first": 1920,
+      "last": 1923,
+      "games": 11,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-hagemeisterpark",
+      "names": [
+        "Hagemeister Park"
+      ],
+      "first": 1921,
+      "last": 1922,
+      "games": 9,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "akron-league-park",
+      "names": [
+        "Akron League Park",
+        "League Park"
+      ],
+      "first": 1920,
+      "last": 1921,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-neilpark",
+      "names": [
+        "Neil Park"
+      ],
+      "first": 1921,
+      "last": 1923,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-athleticparkduluth",
+      "names": [
+        "Athletic Park"
+      ],
+      "first": 1923,
+      "last": 1926,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-easthartfordvelodrome",
+      "names": [
+        "East Hartford Velodrome"
+      ],
+      "first": 1926,
+      "last": 1926,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-memorialstadiumclemson",
+      "names": [
+        "Memorial Stadium"
+      ],
+      "first": 1995,
+      "last": 1995,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-simmonsbanklibertystadium",
+      "names": [
+        "Liberty Bowl"
+      ],
+      "first": 1997,
+      "last": 1997,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-firstbankstadium",
+      "names": [
+        "Vanderbilt Stadium"
+      ],
+      "first": 1998,
+      "last": 1998,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "memorial-stadium-(champaign)",
+      "names": [
+        "Memorial Stadium (Champaign)"
+      ],
+      "first": 2002,
+      "last": 2002,
+      "games": 8,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "candidate",
+      "capture": "2004-08-08",
+      "scope": [
+        2002,
+        2002
+      ],
+      "basis": "Illinois documents the 1991–92 work, 2002 Bears tenancy and locker room and scoreboard changes, then major reconstruction in 2006–08. Compare the pre-renovation facade only. Exclude the later west side and avoid inferring the playing surface.",
+      "illustratedProjected": 8
+    },
+    {
+      "id": "research-crosleyfield",
+      "names": [
+        "Redland Field",
+        "Crosley Field"
+      ],
+      "first": 1931,
+      "last": 1934,
+      "games": 7,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-harvardstadium",
+      "names": [
+        "Harvard Stadium"
+      ],
+      "first": 1970,
+      "last": 1970,
+      "games": 7,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "candidate",
+      "capture": "circa 1960s",
+      "scope": [
+        1970,
+        1970
+      ],
+      "basis": "Harvard dates removal of the steel north stands to 1952, the Patriots tenancy to 1970 and field renovations to summer 1971. Compare the permanent horseshoe only, excluding temporary football seating or game setup.",
+      "illustratedProjected": 7
+    },
+    {
+      "id": "research-swaynefield",
+      "names": [
+        "Swayne Field"
+      ],
+      "first": 1922,
+      "last": 1922,
+      "games": 6,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-edgertonpark",
+      "names": [
+        "Edgerton Park"
+      ],
+      "first": 1922,
+      "last": 1924,
+      "games": 6,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-elksfield",
+      "names": [
+        "Elk's Field"
+      ],
+      "first": 1922,
+      "last": 1922,
+      "games": 5,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-generalfield",
+      "names": [
+        "General Field"
+      ],
+      "first": 1925,
+      "last": 1926,
+      "games": 5,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-lunabowl",
+      "names": [
+        "Luna Bowl"
+      ],
+      "first": 1927,
+      "last": 1927,
+      "games": 5,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-knightsofcolumbusfield",
+      "names": [
+        "Knights of Columbus Field"
+      ],
+      "first": 1929,
+      "last": 1929,
+      "games": 5,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-bossefield",
+      "names": [
+        "Bosse Field"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 4,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-newarkschoolsstadium",
+      "names": [
+        "Newark Schools Stadium"
+      ],
+      "first": 1930,
+      "last": 1930,
+      "games": 4,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-shawstadium",
+      "names": [
+        "Shaw Stadium"
+      ],
+      "first": 1938,
+      "last": 1938,
+      "games": 4,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-armorypark",
+      "names": [
+        "Armory Park"
+      ],
+      "first": 1923,
+      "last": 1923,
+      "games": 3,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "rubber-bowl",
+      "names": [
+        "Rubber Bowl"
+      ],
+      "first": 1941,
+      "last": 1952,
+      "games": 3,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "Marquette_Stadium",
+      "names": [
+        "Marquette Stadium"
+      ],
+      "first": 1952,
+      "last": 1952,
+      "games": 3,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "alamo-dome",
+      "names": [
+        "Alamo Dome"
+      ],
+      "first": 2005,
+      "last": 2005,
+      "games": 3,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "candidate",
+      "capture": "2003",
+      "scope": [
+        2005,
+        2005
+      ],
+      "basis": "Compare the roof and original plaza in 2003 and the three 2005 Saints fixtures. The municipal suite work concerns the interior. The 2016 transformation documents replacement of the old fountain plaza and changes to the concourses. No interior or crowd claim.",
+      "illustratedProjected": 3
+    },
+    {
+      "id": "staley-field",
+      "names": [
+        "Staley Field"
+      ],
+      "first": 1920,
+      "last": 1921,
+      "games": 2,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-baystreetpark",
+      "names": [
+        "Bay Street Park"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 2,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-westsideathleticclub",
+      "names": [
+        "West Side Athletic Club"
+      ],
+      "first": 1924,
+      "last": 1924,
+      "games": 2,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-newarkvelodrome",
+      "names": [
+        "Newark Velodrome"
+      ],
+      "first": 1930,
+      "last": 1930,
+      "games": 2,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-templestadium",
+      "names": [
+        "Temple Stadium"
+      ],
+      "first": 1934,
+      "last": 1935,
+      "games": 2,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "stanford-stadium",
+      "names": [
+        "Stanford Stadium"
+      ],
+      "first": 1984,
+      "last": 1989,
+      "games": 2,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "mack-park",
+      "names": [
+        "Mack Park"
+      ],
+      "first": 1920,
+      "last": 1920,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-walnutstreetstadium",
+      "names": [
+        "Walnut Street Stadium"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-eclipsepark",
+      "names": [
+        "Eclipse Park"
+      ],
+      "first": 1921,
+      "last": 1921,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-lincolnpark",
+      "names": [
+        "Lincoln Park"
+      ],
+      "first": 1922,
+      "last": 1922,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-woosteravenuestadium",
+      "names": [
+        "Wooster Avenue Stadium"
+      ],
+      "first": 1923,
+      "last": 1923,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-parkwayfield",
+      "names": [
+        "Parkway Field"
+      ],
+      "first": 1923,
+      "last": 1923,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-clarkinfield",
+      "names": [
+        "Clarkin Field"
+      ],
+      "first": 1925,
+      "last": 1925,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-archboldstadium",
+      "names": [
+        "Archbold Stadium"
+      ],
+      "first": 1927,
+      "last": 1927,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-breesestevensfield",
+      "names": [
+        "Breese Stevens Field"
+      ],
+      "first": 1929,
+      "last": 1929,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-kinsleypark",
+      "names": [
+        "Kinsley Park"
+      ],
+      "first": 1929,
+      "last": 1929,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-millsstadium",
+      "names": [
+        "Mills Stadium"
+      ],
+      "first": 1930,
+      "last": 1930,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-loyolastadium",
+      "names": [
+        "Loyola Stadium"
+      ],
+      "first": 1931,
+      "last": 1931,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "chicago-stadium",
+      "names": [
+        "Chicago Stadium"
+      ],
+      "first": 1932,
+      "last": 1932,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "held",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-corcoranfield",
+      "names": [
+        "Corcoran Field"
+      ],
+      "first": 1934,
+      "last": 1934,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-pointstadium",
+      "names": [
+        "Point Stadium"
+      ],
+      "first": 1936,
+      "last": 1936,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-eriestadium",
+      "names": [
+        "Erie Stadium"
+      ],
+      "first": 1938,
+      "last": 1938,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-laidleyfield",
+      "names": [
+        "Laidley Field"
+      ],
+      "first": 1938,
+      "last": 1938,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-broadmoorstadium",
+      "names": [
+        "Broadmoor Stadium"
+      ],
+      "first": 1939,
+      "last": 1939,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "memorial-stadium-minneapolis",
+      "names": [
+        "Memorial Stadium (Minneapolis)"
+      ],
+      "first": 1969,
+      "last": 1969,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "grant-field",
+      "names": [
+        "Grant Field"
+      ],
+      "first": 1969,
+      "last": 1969,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-ryanfield1926",
+      "names": [
+        "Dyche Stadium"
+      ],
+      "first": 1970,
+      "last": 1970,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "research-californiamemorialstadium",
+      "names": [
+        "California Memorial Stadium"
+      ],
+      "first": 1973,
+      "last": 1973,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "rice-stadium",
+      "names": [
+        "Rice Stadium"
+      ],
+      "first": 1973,
+      "last": 1973,
+      "games": 1,
+      "priority": "no imagery",
+      "illustratedBefore": 0,
+      "decision": "needs configuration research",
+      "illustratedProjected": 0
+    },
+    {
+      "id": "university-of-detroit-stadium",
+      "names": [
+        "University of Detroit Stadium"
+      ],
+      "first": 1928,
+      "last": 1940,
+      "games": 39,
+      "priority": "some imagery, no general view",
+      "illustratedBefore": 1,
+      "decision": "needs configuration research",
+      "illustratedProjected": 1
+    },
+    {
+      "id": "normal-park",
+      "names": [
+        "Normal Park"
+      ],
+      "first": 1920,
+      "last": 1928,
+      "games": 24,
+      "priority": "some imagery, no general view",
+      "illustratedBefore": 3,
+      "decision": "needs configuration research",
+      "illustratedProjected": 3
+    },
+    {
+      "id": "research-offermannstadium",
+      "names": [
+        "Bison Stadium"
+      ],
+      "first": 1924,
+      "last": 1929,
+      "games": 24,
+      "priority": "some imagery, no general view",
+      "illustratedBefore": 1,
+      "decision": "needs configuration research",
+      "illustratedProjected": 1
+    },
+    {
+      "id": "tiger-stadium-(lsu)",
+      "names": [
+        "Tiger Stadium (LSU)"
+      ],
+      "first": 2005,
+      "last": 2005,
+      "games": 4,
+      "priority": "some imagery, no general view",
+      "illustratedBefore": 1,
+      "decision": "needs configuration research",
+      "illustratedProjected": 1
+    },
+    {
+      "id": "research-depaulfield",
+      "names": [
+        "DePaul Field"
+      ],
+      "first": 1925,
+      "last": 1925,
+      "games": 1,
+      "priority": "some imagery, no general view",
+      "illustratedBefore": 1,
+      "decision": "needs configuration research",
+      "illustratedProjected": 1
+    }
+  ]
+}

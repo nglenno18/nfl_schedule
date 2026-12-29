@@ -1,0 +1,158 @@
+[
+  {
+    "type": "newspaper display advertisement",
+    "year": 1920,
+    "date": "1920-10-31",
+    "gameId": "1920-10-31-roch-buffalo",
+    "venueId": "canisius-field",
+    "venue": "Canisius Field",
+    "repoResult": [
+      1920,
+      "1920-10-31",
+      "REG",
+      "roch",
+      6,
+      "buffalo",
+      17,
+      null,
+      0
+    ],
+    "sourcePage": "https://en.wikipedia.org/wiki/File:AllAmericans-Jeffersons-ad-201031.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/en/2/23/AllAmericans-Jeffersons-ad-201031.jpg",
+    "subject": "Rochester Jeffersons and Buffalo All-Americans",
+    "visualReview": "A black double border surrounds a 3 p.m. kickoff notice for Buffalo Professionals versus Rochester Jeffersons at Canisius Villa. General admission $1.10.",
+    "author": "Original designer unidentified. Digital editor Tim Davenport (Carrite).",
+    "credit": "Buffalo News, October 30, 1920, p. 16. Digital edition by Tim Davenport via English Wikipedia.",
+    "rights": "English Wikipedia file page identifies US public domain (PD-US). Tim Davenport separately releases his digital edition without restriction.",
+    "restrictions": "Research candidate only. Attribute publisher and digital editor, preserve game-specific scope and confirm project support for the English Wikipedia media host before display.",
+    "confidence": "high",
+    "evidenceUrls": [
+      "https://en.wikipedia.org/wiki/File:AllAmericans-Jeffersons-ad-201031.jpg",
+      "https://en.wikipedia.org/wiki/1920_Buffalo_All-Americans_season"
+    ],
+    "state": "PD-US candidate",
+    "rationale": "The issue date resolves the printed word tomorrow to the October 31 fixture. Retain the period wording and Canisius Villa label separately from the existing franchise and Canisius Field keys.",
+    "publicationDate": "1920-10-30",
+    "sourceCheck": "HTTP 200, primary source inspected.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 1226,
+      "height": 656,
+      "bytes": 248751,
+      "sha256": "b1c1b2958c2823b690c6d918f5309be3d18abeab56feeb243fa9c9ef428dad53",
+      "inspected": true,
+      "checked": "2026-12-29"
+    }
+  },
+  {
+    "type": "newspaper display advertisement",
+    "year": 1921,
+    "date": "1921-10-02",
+    "gameId": "1921-10-02-det21-rock",
+    "venueId": "douglas-park",
+    "venue": "Douglas Park",
+    "repoResult": [
+      1921,
+      "1921-10-02",
+      "REG",
+      "det21",
+      0,
+      "rock",
+      0,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "high",
+      "confirmations": [
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"
+      ]
+    },
+    "sourcePage": "https://en.wikipedia.org/wiki/File:211002-Rock-Island-football-ad.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/en/e/e8/211002-Rock-Island-football-ad.jpg",
+    "subject": "Detroit Tigers and Rock Island Independents",
+    "visualReview": "A wide Meet Me at the Game advertisement frames the two lineups with illustrations of Tillie Voss and Frank Coughlin. Sunday October 2, 3 p.m., Douglas Park, Rock Island.",
+    "author": "Rock Island Independents, producer. Individual designer unidentified. Digital editor Tim Davenport (Carrite).",
+    "credit": "Produced by the Rock Island Independents. Rock Island Argus, October 1, 1921, p. 9. Digital edition by Tim Davenport via English Wikipedia.",
+    "rights": "English Wikipedia file page identifies US public domain (PD-US). Tim Davenport separately releases his digital edition without restriction.",
+    "restrictions": "Research candidate only. Attribute publisher and digital editor, preserve game-specific scope and confirm project support for the English Wikipedia media host before display.",
+    "confidence": "high",
+    "evidenceUrls": [
+      "https://en.wikipedia.org/wiki/File:211002-Rock-Island-football-ad.jpg",
+      "https://en.wikipedia.org/wiki/1921_Detroit_Tigers_(NFL)_season",
+      "https://www.profootballarchives.com/1921apfa-boxscores.html",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=1"
+    ],
+    "state": "PD-US candidate",
+    "rationale": "The next-day game was a scoreless draw. This is the 1921 Detroit Tigers franchise, not the Detroit Lions.",
+    "publicationDate": "1921-10-01",
+    "sourceCheck": "HTTP 200, primary source inspected.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 3997,
+      "height": 2553,
+      "bytes": 1861179,
+      "sha256": "c41e4005b7e52bf56304be8060536eab79292bbe17596e54df0df41a6e672eff",
+      "inspected": true,
+      "checked": "2026-12-29"
+    },
+    "originalClippingCitedBySource": "https://www.newspapers.com/article/the-rock-island-argus-rock-island-indepe/163232451/",
+    "clippingNote": "Original clipping URL from file metadata. Its access and availability were not independently checked."
+  },
+  {
+    "type": "newspaper display advertisement",
+    "year": 1921,
+    "date": "1921-10-16",
+    "gameId": "1921-10-16-columbus-cle20",
+    "venueId": "dunn-field",
+    "venue": "Dunn Field",
+    "repoResult": [
+      1921,
+      "1921-10-16",
+      "REG",
+      "columbus",
+      9,
+      "cle20",
+      35,
+      null,
+      0
+    ],
+    "venueEvidence": {
+      "confidence": "high",
+      "confirmations": [
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"
+      ]
+    },
+    "sourcePage": "https://en.wikipedia.org/wiki/File:211016-Cleveland-Tigers-ad.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/en/b/b7/211016-Cleveland-Tigers-ad.jpg",
+    "subject": "Columbus Panhandles and Cleveland at Dunn Field",
+    "visualReview": "The center box advertises Jim Thorpe with the Cleveland Tigers against the Panhandles on Sunday October 16 at 3 p.m. Unrelated bicycle and battery advertising remains above and below.",
+    "author": "Original designer unidentified. Digital editor Tim Davenport (Carrite).",
+    "credit": "Cleveland Plain Dealer, October 16, 1921, p. 17. Digital edition by Tim Davenport via English Wikipedia.",
+    "rights": "English Wikipedia file page identifies US public domain (PD-US). Tim Davenport separately releases his digital edition without restriction.",
+    "restrictions": "Research candidate only. Attribute publisher and digital editor, preserve game-specific scope and confirm project support for the English Wikipedia media host before display.",
+    "confidence": "high",
+    "evidenceUrls": [
+      "https://en.wikipedia.org/wiki/File:211016-Cleveland-Tigers-ad.jpg",
+      "https://en.wikipedia.org/wiki/1921_Cleveland_Tigers_season",
+      "https://www.profootballarchives.com/1921apfa-boxscores.html",
+      "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28125842/1921.pdf#page=2"
+    ],
+    "state": "PD-US candidate",
+    "rationale": "The repo uses Cleveland Indians with Tigers as a disputed alternative in 1921. Preserve the ad wording as period evidence only. Both teams, date and field align. Crop the unrelated material only if later approved.",
+    "publicationDate": "1921-10-16",
+    "sourceCheck": "HTTP 200, primary source inspected.",
+    "directCheck": {
+      "status": 200,
+      "format": "JPEG",
+      "width": 752,
+      "height": 806,
+      "bytes": 241931,
+      "sha256": "b7fe804880b48e63c0665869d85e65a3d3b768d7174313d41fca4cf47ace352b",
+      "inspected": true,
+      "checked": "2026-12-29"
+    }
+  }
+]
