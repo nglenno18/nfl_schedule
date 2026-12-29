@@ -533,3 +533,11 @@ Round 8 review • Count each documented stadium once, including sites outside t
 - [x] Add four dated designs supporting 133 more team-seasons. Keep five other designs outside the dated catalog. Preserve the earlier undated Dayton reference.
 - [x] Rebuild the display data and check team identities, game boundaries, generated files and version stamps. Verify browser behavior including period marks in expanded standings. The archive now has 88 of 167 venues with general views and 1,668 of 16,492 illustrated games.
 - [ ] Continue the 79 remaining grounds and 604 unillustrated 1920s games. Prioritize the four held Pontiac aerials and clearer licensing for Kezar, Franklin Field and Fenway. Retain the county images in research pending owner review of the license terms.
+
+#### Franchise stories • 1920–1949 • December 29, 2026
+
+- [x] Stage [21 franchise stories](docs/franchise-stories-01.md) and [their evidence](docs/franchise-stories-01.json) for Dayton, Brooklyn, Boston’s separate clubs, Washington and the wartime partnerships. Reviewed 60 source entries and 21 visual references. Verified links to 18 milestones or departures and 40 games, including the three joint seasons. Research only. No UI or runtime data changes.
+- [ ] Review the 1945 combination and inactivity wording against four Fenway dates and the Giants game in the Bronx. Keep the five site records. Seek the 1933 Brooklyn sale agreement and contemporary minutes for the Boston grant and Card-Pitt dates. Preserve disputed amounts and dates in the meantime.
+- [ ] Continue other early franchises and later seasons in focused batches. Follow individual players, owners and franchise rights separately. Coordinate image permissions and the Kinard publication check with the existing media review. Keep the undated Dayton emblem on hold.
+
+Research branch `research/franchise-stories-1920-49-6cf5` checked against #141 at `229449b`. Integration and release remain separate.
