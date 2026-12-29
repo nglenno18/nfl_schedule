@@ -428,3 +428,6 @@ Owner requested continued research and integration across the six open areas. [B
 - [ ] Continue period image and primary emblem research, starting with defunct clubs and the 1920s. Recheck held files and the two legacy GIFs. Test live delivery on a physical phone.
 - [ ] Pursue the 25 open locations, particularly 1938 Chicago and 1950 Philadelphia. Check remaining domestic ground footprints and disputed inactivity or ownership records.
 - [ ] Independently corroborate modern venue proposals, preserve international overrides, and resolve the two Buffalo buildings before applying any new map coordinates.
+
+- [x] [Buffalo evidence review](docs/buffalo-checkpoint.md) — independently checked 10 regular-season venues, recorded building and franchise evidence and retained two disputes and 13 missing points. Research only, pending integration.
+- [ ] For Buffalo, seek November 1923 postgame reports and a 1920–21 Villa field plan. Compare the ten IDs with the private proposal export before integration. Leave 1,019 other proposals for separately approved research.
