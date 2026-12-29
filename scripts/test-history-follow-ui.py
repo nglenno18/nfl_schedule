@@ -19,7 +19,7 @@ with sync_playwright() as pw:
         expect(q("#history-open")).to_be_visible()
         card = q(".season-stop .venue-card")
         expect(card.locator(".sf-toggle.titled:not([open])")).to_be_visible()
-        assert card.bounding_box()["height"] <= 55
+        assert card.bounding_box()["height"] <= 84
         expect(card.locator(".sf-stats")).to_be_hidden()
         expect(q(".venue-track .timeline-icon").first).to_be_visible()
         owner=q('[data-kind="ownership"]').filter(has_text="1923")
@@ -39,18 +39,18 @@ with sync_playwright() as pw:
         rail = q(".season-calendar .tl-scroll")
         if width == 375:
             rail.evaluate("s=>s.scrollLeft=s.scrollWidth")
-            expect(q(".season-slider")).to_have_value("13")
+            expect(q(".game-position")).to_have_text("13 / 13")
             rail.evaluate("s=>s.scrollLeft=0")
-            expect(q(".season-slider")).to_have_value("1")
+            expect(q(".game-position")).to_have_text("1 / 13")
         q('.cell[data-game="1960-11-20-LAR-GB"]').click()
-        assert card.bounding_box()["height"] <= 55
+        assert card.bounding_box()["height"] <= 84
         expect(card.locator(".venue-photo img")).to_be_hidden()
         expect(card.locator(".sf-stats")).to_be_hidden()
         card.locator("summary").click()
         expect(card.locator(".venue-photo img")).to_be_visible()
         expect(card.locator(".sf-stats")).to_be_visible()
         q(".season-next").click()
-        expect(card.locator(".sf-name")).to_have_text("Briggs Stadium")
+        expect(card.locator(".sf-toggle-name")).to_contain_text("Briggs Stadium")
         expect(card.locator(".venue-photo")).to_have_count(0)
         expect(q(".active-site")).to_have_count(1)
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

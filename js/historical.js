@@ -432,7 +432,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       }
       content.append(panel);
     }
-    stopTravel=seasonTravel(content,{year,hideDetails,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
+    stopTravel=seasonTravel(content,{year,teamAt:(id,y)=>periodName(periodAt(id,y)),hideDetails,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
       openGame:(g,scroll)=>revealGame(g.id,scroll,false),fullSeason:games.filter(g=>g.home===teamId||g.away===teamId).sort((a,b)=>a.date.localeCompare(b.date))});
     if(!siteId&&!opponentId&&visible.length)closeTrack?.overview(visible.filter(g=>g.home===teamId&&!g.neutral&&!g.venueEvidence?.designationDisputed));
     content.append(gameOutlet);

@@ -21,39 +21,39 @@ with sync_playwright() as pw:
         load(1960,"GB")
         assert q(".history-rail").evaluate("""r=>{
           let bs=[...r.querySelectorAll('button')],years=bs.map(b=>b.dataset.game?+b.dataset.game.slice(0,4):parseInt(b.querySelector('b').innerText))
-          return years.every((y,i)=>!i||y>=years[i-1])&&new Set(bs.map(b=>b.offsetTop)).size===1
+          return years.every((y,i)=>!i||y>=years[i-1])&&new Set(bs.map(b=>b.getBoundingClientRect().top)).size===1
         }""")
         q(".game-return").click()
         assert q(".season-info").bounding_box()["height"]<=125
-        slider=q(".season-slider")
-        slider.evaluate("n=>{n.value=8;n.dispatchEvent(new Event('input'))}")
+        counter=q(".game-position")
+        q(".season-next").evaluate("b=>{for(let i=0;i<7;i++)b.click()}")
         q(".venue-more summary").tap()
         photo=q(".venue-photo img:not(.pending-media)")
         photo.wait_for()
         label=q(".season-map svg text").filter(has_text="Milwaukee County Stadium").first.bounding_box()
         assert photo.bounding_box()["y"]>=label["y"]+label["height"]
-        measured=slider.evaluate("n=>n.getBoundingClientRect().y+scrollY")
+        measured=counter.evaluate("n=>n.getBoundingClientRect().y+scrollY")
         views=set()
         for i,city in enumerate(["Milwaukee","Detroit","Chicago"]):
-            if i:slider.press("ArrowRight")
+            if i:counter.press("ArrowRight")
             assert city.upper() in q(".season-map svg").first.text_content(),city
             assert q(".active-site").count()==1
             views.add(q(".season-map svg").first.get_attribute("viewBox"))
             if i==1:
-                assert abs(measured-slider.evaluate("n=>n.getBoundingClientRect().y+scrollY"))<2
+                assert abs(measured-counter.evaluate("n=>n.getBoundingClientRect().y+scrollY"))<2
                 assert "Briggs Stadium" in q(".season-stop").inner_text()
                 q(".season-map").screenshot(path=f"/tmp/r4map{w}.png")
         assert len(views)==3
         q('[data-game="1960-11-24-GB-DET"].cell').tap()
-        assert slider.input_value()=="9"
+        assert counter.inner_text().startswith("9 /")
         q(".venue-track button").filter(has_text="Milwaukee County").first.tap()
         assert "County Stadium" in q(".season-stop").inner_text()
         q(".game-return").click()
         assert "Briggs Stadium" in q(".season-stop").inner_text()
         # Adjacent games at the same facility change the score without drawing travel.
-        slider.press("Home")
+        counter.press("Home")
         first=q(".season-map").get_attribute("data-game")
-        slider.press("ArrowRight")
+        counter.press("ArrowRight")
         assert q(".season-map").get_attribute("data-game")!=first
         assert not q(".season-leg").count()
         assert "City Stadium" in q(".season-stop").inner_text()
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
             if year in (1941,1994,2022):
                 q(".era-bracket").screenshot(path=f"/tmp/r4play{w}-{year}.png")
         q(".title-game .era-match").tap()
-        assert q(".season-slider").evaluate("s=>s.value===s.max")
+        assert q(".season-next").is_disabled()
         # The rescheduled game keeps its old ID. The unresolved game still clears the map.
         load(1934,"DET")
         q(".cell[data-game='1934-10-21-brooklyn-DET']").tap()

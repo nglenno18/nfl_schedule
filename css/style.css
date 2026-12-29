@@ -1749,10 +1749,9 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .atlas-zoom { right:5px; top:5px; display:grid; }
 .season-map button { color:white; background:#284d70; border:0; border-radius:8px; min-width:44px; min-height:44px; cursor:pointer; font:bold 1.1rem system-ui; }
 .atlas-zoom button { background:none; }
-.season-map button:focus-visible,.season-slider:focus-visible { outline:2px solid #ffcc58; outline-offset:-2px; }
+.season-map button:focus-visible { outline:2px solid #ffcc58; outline-offset:-2px; }
 .season-info { padding:.45rem .8rem; min-width:0; }
 .season-controls { align-items:center; padding:.2rem .45rem; background:#081f35; }
-.season-slider { flex:1; height:44px; min-width:0; margin:0; accent-color:#ffca57; cursor:pointer; }
 .season-stop { gap:.35rem; }
 .season-date { display:flex; justify-content:space-between; align-items:center; gap:.3rem; }
 .season-date .game-return,.season-stop .game-return { font-size:.8rem; margin:0; padding:0 .65rem; }
@@ -1841,12 +1840,6 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 #past .atlas-zoom .atlas-fit { font-size:.76rem; }
 #past .atlas-zoom button:focus-visible { outline-color:#21588f; }
 #past .season-map .route-pin, #past .season-map .route-pin circle { cursor:pointer; }
-.season-map .stadium-step { justify-content:center; gap:.25rem; font-size:.85rem; }
-.season-map .stadium-step button { background:none; font-size:1.45rem; }
-.season-map .stadium-step strong { font-size:.78rem; }
-.season-map .season-date.stadium-step .game-return { margin-left:auto; padding:0 .3rem; font-size:.76rem; color:#b4e1ff; }
-.season-map .stadium-step button:disabled { opacity:.35; }
-@media(min-width:800px) { .season-map .stadium-step { padding-inline:15%; } }
 
 .season-map .season-layout { display:block; }
 .season-map { --atlas-height:clamp(242px,32vw,355px); }
@@ -1878,8 +1871,25 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .season-map[data-era="1940"] .active-site { stroke-dasharray:2 1; }
 .season-map[data-era="1950"] .active-site { stroke-width:4px; }
 .season-map[data-era="1960"] .active-site { stroke:var(--land); }
-.season-map .season-controls { padding:0 4px; background:inherit; font:700 14px "Barlow Condensed",sans-serif; }
-.season-map .season-controls button { background:none; font-size:26px; }
+.season-map .route-pin:focus { outline:none; }
+.season-map .route-pin:focus-visible .pin-target { stroke:#17638b; stroke-width:2; }
+.season-map .route-pin.selected .active-site { stroke:#16384a; stroke-width:2px; stroke-dasharray:none; }
+.season-map .season-controls { padding:0; background:inherit; justify-content:center; gap:0; }
+.season-map .season-controls:empty { display:none; }
+.season-controls :is(.game-step,.stadium-step) { display:flex; align-items:center; justify-content:space-between; }
+.season-controls .game-step { flex:1 1 auto; }
+.season-controls .stadium-step { flex:1 1 auto; }
+.season-controls .game-step + .stadium-step { position:relative; }
+.season-controls .game-step + .stadium-step::before { content:""; position:absolute; left:0; height:20px; border-left:1px solid #ffffff42; }
+.season-map .season-controls button { background:none; margin:0; padding:0; font-size:25px; border-radius:6px; }
+.season-map .season-controls button:disabled { opacity:.35; }
+.season-map .season-controls :is(.game-position,.era-range) { font:700 16px "Barlow Condensed",sans-serif; white-space:nowrap; }
+.season-map:not([data-game]) .era-range,.season-map[data-game] .game-position { color:#ffce75; }
+.season-map .game-position.game-return,.season-map[data-game] .era-range { color:#c4e1f3; }
+@media(max-width:360px){
+  .season-map .season-controls button { min-width:36px; }
+  .season-map .season-controls :is(.game-position,.era-range) { font-size:14px; }
+}
 .season-map[data-game] .season-stop { min-height:68px; align-content:start; }
 .season-map[data-game] .season-stop>small { font-size:.74rem; }
 .season-map:not([data-game]) .season-stop { padding:0; gap:0; }
