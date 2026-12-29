@@ -1,0 +1,305 @@
+{
+  "1942-09-27-brooklyn-PHI": {
+    "selected": "Civic Stadium (Buffalo)",
+    "issues": [],
+    "competing": {
+      "name": "Erie Stadium",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28133122/1942.pdf#page=1"
+    },
+    "note": "The Eagles digest says Erie Stadium but places the game in Buffalo. Retain name conflict."
+  },
+  "1944-09-17-brooklyn-GB": {
+    "selected": "State Fair Park",
+    "issues": [],
+    "competing": {
+      "name": "City Stadium",
+      "source": "https://www.profootballarchives.com/1944nfl-boxscores.html"
+    },
+    "note": "Contemporary Green Bay Press-Gazette game recap, page 1."
+  },
+  "1944-10-01-DET-GB": {
+    "selected": "State Fair Park",
+    "issues": [],
+    "competing": {
+      "name": "City Stadium",
+      "source": "https://www.profootballarchives.com/1944nfl-boxscores.html"
+    },
+    "note": "Contemporary Green Bay Press-Gazette game recap, page 1."
+  },
+  "1944-10-08-joint44-GB": {
+    "selected": "Original City Stadium",
+    "issues": [
+      "score differs in archive index"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1945-11-25-WAS-PHI": {
+    "selected": "Shibe Park",
+    "issues": [
+      "score differs in archive index"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1946-10-06-LAR-GB": {
+    "selected": "State Fair Park",
+    "issues": [],
+    "competing": {
+      "name": "East Stadium",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28133547/1946.pdf#page=1"
+    },
+    "note": "Contemporary report identifies State Fair Park on page 3."
+  },
+  "1950-10-08-ARI-CHI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1950nfl-boxscores.html"
+    },
+    "note": "Box score venue. Retain competing source in review queue."
+  },
+  "1951-09-28-bulldogs-LAR": {
+    "selected": "Los Angeles Memorial Coliseum",
+    "issues": [
+      "source order reversed, scores matched to participants",
+      "home designation differs"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1951-10-07-NYG-WAS": {
+    "selected": "Griffith Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Polo Grounds",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28134555/1951.pdf#page=2"
+    },
+    "note": "Game-specific box score venue."
+  },
+  "1951-10-08-bulldogs-DET": {
+    "selected": "Briggs Stadium",
+    "issues": [
+      "source order reversed, scores matched to participants",
+      "home designation differs"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1951-10-14-PHI-GB": {
+    "selected": "Original City Stadium",
+    "issues": [
+      "score differs in archive index"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1951-12-16-CLE-PHI": {
+    "selected": "Shibe Park",
+    "issues": [
+      "score differs in archive index"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1951-12-16-ARI-CHI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1951nfl-boxscores.html"
+    },
+    "note": "Contemporary team guide corroborates scheduled site. Result reference supplies actual site."
+  },
+  "1952-12-13-texans-DET": {
+    "selected": "Briggs Stadium",
+    "issues": [
+      "home designation differs"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1952-12-14-ARI-CHI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1952nfl-boxscores.html"
+    },
+    "note": null
+  },
+  "1953-12-13-ARI-CHI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1953nfl-boxscores.html"
+    },
+    "note": "Box score venue. Retain competing source in review queue."
+  },
+  "1954-09-26-CLE-PHI": {
+    "selected": "Municipal Stadium (Philadelphia)",
+    "issues": [],
+    "competing": {
+      "name": "Connie Mack Stadium",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28134759/1954.pdf#page=1"
+    },
+    "note": "Alternate home. Retain competing Connie Mack claim."
+  },
+  "1956-12-02-CHI-DET": {
+    "selected": "Briggs Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Wrigley Field",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28134934/1956.pdf#page=6"
+    },
+    "note": "Game-specific box score venue."
+  },
+  "1956-12-09-ARI-CHI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1956nfl-boxscores.html"
+    },
+    "note": "Contemporary team guide corroborates scheduled site. Result reference supplies actual site."
+  },
+  "1958-10-26-PHI-GB": {
+    "selected": "City Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Franklin Field",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28135436/1958.pdf#page=4"
+    },
+    "note": "New City Stadium in Green Bay, now Lambeau Field."
+  },
+  "1958-12-07-ARI-CHI": {
+    "selected": "Wrigley Field",
+    "issues": [],
+    "competing": {
+      "name": "Comiskey Park",
+      "source": "https://www.profootballarchives.com/1958nfl-boxscores.html"
+    },
+    "note": "Box score venue. Retain competing source in review queue."
+  },
+  "1960-10-09-DAL-WAS": {
+    "selected": "Griffith Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Cotton Bowl",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28135602/1960n.pdf#page=2"
+    },
+    "note": "Travel log plus contemporary scheduled venue."
+  },
+  "1960-10-09-NYG-PIT": {
+    "selected": "Pitt Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Forbes Field",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28135602/1960n.pdf#page=2"
+    },
+    "note": "Game-specific box score venue."
+  },
+  "1960-11-06-GB-IND": {
+    "selected": "Memorial Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Memorial",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28135602/1960n.pdf#page=5"
+    },
+    "note": null
+  },
+  "1961-10-08-NYG-ARI": {
+    "selected": "Busch Stadium",
+    "issues": [
+      "score differs in archive index"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1962-09-16-WAS-DAL": {
+    "selected": "Cotton Bowl",
+    "issues": [],
+    "competing": {
+      "name": "D.C. Stadium",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28140118/1962n.pdf#page=1"
+    },
+    "note": "Game-specific box score venue."
+  },
+  "1962-09-30-NYG-PIT": {
+    "selected": "Pitt Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Yankee Stadium",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28140118/1962n.pdf#page=2"
+    },
+    "note": "The dated result and scheduled venue in the Browns guide agree. Reject Yankee Stadium."
+  },
+  "1962-10-28-WAS-NYG": {
+    "selected": "Yankee Stadium",
+    "issues": [],
+    "competing": {
+      "name": "D.C. Stadium",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28140118/1962n.pdf#page=5"
+    },
+    "note": "Game-specific box score venue."
+  },
+  "1962-12-02-LAR-GB": {
+    "selected": "Milwaukee County Stadium",
+    "issues": [],
+    "competing": {
+      "name": "City Stadium",
+      "source": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28140118/1962n.pdf#page=9"
+    },
+    "note": "Game-specific box score venue."
+  },
+  "1964-10-12-IND-ARI": {
+    "selected": "Memorial Stadium",
+    "issues": [
+      "source order reversed, scores matched to participants"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1965-09-25-CHI-LAR": {
+    "selected": "Los Angeles Memorial Coliseum",
+    "issues": [
+      "index lists Sept 26, linescore and Rams schedule give Sept 25"
+    ],
+    "competing": null,
+    "note": null
+  },
+  "1965-11-14-LAR-GB": {
+    "selected": "Milwaukee County Stadium",
+    "issues": [],
+    "competing": {
+      "name": "Lambeau Field",
+      "source": "https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=GB&year=1965"
+    },
+    "note": "Contemporary Press-Gazette coverage places the game in Milwaukee. The Rams lost 6–3."
+  },
+  "1994-12-04-IND-SEA": {
+    "selected": "Seattle Kingdome",
+    "competing": {
+      "name": "Husky Stadium",
+      "source": "https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=IND&year=1994"
+    },
+    "note": "The date-specific box score and the league linescore agree on the Kingdome."
+  },
+  "1950-10-07-LAR-PHI": {
+    "selected": null,
+    "alternatives": {
+      "Philadelphia Municipal Stadium": [
+        "https://www.pro-football-reference.com/boxscores/195010070phi.htm",
+        "https://www.profootballarchives.com/1950nfl-boxscores.html"
+      ],
+      "Shibe Park": [
+        "https://media.eagles.1rmg.com/wp-content/uploads/2020/05/16114300/RS2-at-Philadelphia-9-20-20.pdf#page=5",
+        "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28134521/1950.pdf#page=3",
+        "https://www.gridiron-uniforms.com/GUD/controller/controller.php?action=teams-season&team_id=PHI&year=1950"
+      ]
+    },
+    "note": "Conflicting results and team retrospectives. Hold for a contemporary postgame account."
+  }
+}

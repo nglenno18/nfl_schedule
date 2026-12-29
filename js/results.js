@@ -1,5 +1,5 @@
 // The final column is neutral in the early extract and overtime in the modern archive.
-export function normalize(rows, {sites, events, eventSources={}}) {
+export function normalize(rows, {sites, events, eventSources={}, eventEvidence={}}) {
   // Only match registered spellings, never a home team or a market.
   const key = s => s.trim().replace(/\s+/g," ").replace(/[–—]/g,"-").replace(/’/g,"'").toLowerCase()
   const aliases = new Map()
@@ -12,8 +12,14 @@ export function normalize(rows, {sites, events, eventSources={}}) {
     const raw = (events[id] || venue || "").trim()
     const name = Object.hasOwn(sites,raw) ? raw : aliases.get(key(raw)) ?? raw
     const site = name ? {name,...(Object.hasOwn(sites,name) ? sites[name] : {id:"unlisted:"+name})} : null
-    const neutral = season < 1999 ? Boolean(flag) : round === "SB" ? true : null
-    return {id,season,date,round,away,as,home,hs,site,neutral,venueSource:eventSources[id]??null}
+    const venueEvidence = eventEvidence[id] ?? null
+    // Keep the registry key stable for visits and filters. The two Green Bay
+    // sites can have the same display name without becoming the same building.
+    if (site && venueEvidence?.historicalName) site.name = venueEvidence.historicalName
+    // An early zero flag gives no independent evidence of neutral status.
+    const neutral = venueEvidence ? venueEvidence.neutral ?? (flag === 1 ? true : null)
+      : season < 1999 ? Boolean(flag) : round === "SB" ? true : null
+    return {id,season,date,round,away,as,home,hs,site,neutral,venueEvidence,venueSource:eventSources[id]??null}
   })
 }
 

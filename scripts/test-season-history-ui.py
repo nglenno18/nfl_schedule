@@ -33,11 +33,12 @@ with sync_playwright() as pw:
         expand_team_filters(page)
         q("#past-team").select_option("GB")
         q(".season-next").click()
-        assert "2 / " in q(".season-stop").inner_text()
+        assert "2 / " in q(".season-map").inner_text()
         assert q(".season-leg").count()==1
         page.screenshot(path=f"/tmp/season{width}.png")
         q(".season-next").click()
-        assert q(".season-leg").count()==0
+        assert "Veterans Stadium" in q(".season-stop").inner_text()
+        assert q(".season-leg").count()==1
         assert q("#past .cell.selected").count()==1
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         q(".brand a").press("Enter")

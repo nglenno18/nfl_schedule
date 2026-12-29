@@ -1,0 +1,730 @@
+[
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1932_Chicago_Bears.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/1932_Chicago_Bears.png",
+    "availability": {
+      "method": "web-image",
+      "mime": "image/jpeg",
+      "checked": "2026-12-28"
+    },
+    "id": "media-bb276dfd6760",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "CHI"
+    ],
+    "subject": "Chicago Bears",
+    "dateOrPeriod": "1932",
+    "category": "team-photo",
+    "credit": "Photographer unknown",
+    "note": "Published in Chicago Bears 1952 media guide. Subject year is 1932."
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1934_NFL_Championship_Program-600.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6c/1934_NFL_Championship_Program-600.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 630,
+      "height": 909,
+      "mime": "image/jpeg",
+      "size": 338493,
+      "sha256": "7ebdabde55a4cbb8df95812aa8bd198cb03ffc4bd910ecbb4ce95ece10d99601"
+    },
+    "id": "media-2a99249346ac",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "CHI",
+      "NYG"
+    ],
+    "subject": "1934 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1934-12-09-CHI-NYG",
+    "dateOrPeriod": "1934-12-09",
+    "gameDate": "1934-12-09",
+    "season": 1934
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1938-nfl-championship-game-program-giants-over-packers-celestial-images.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/1938-nfl-championship-game-program-giants-over-packers-celestial-images.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 619,
+      "height": 900,
+      "mime": "image/jpeg",
+      "size": 151965,
+      "sha256": "55a9defc68a5750a6a5b527eca94d35eb4298ca52ff0821210296f26a9f0ada0"
+    },
+    "id": "media-b823be7f2281",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "GB",
+      "NYG"
+    ],
+    "subject": "1938 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1938-12-11-GB-NYG",
+    "dateOrPeriod": "1938-12-11",
+    "gameDate": "1938-12-11",
+    "season": 1938
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1940NFLChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/1940NFLChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 200,
+      "height": 279,
+      "mime": "image/jpeg",
+      "size": 48849,
+      "sha256": "1ae217cf3bf984f5e95d66dd8b0e163a7c0b5540002a9a8828cdde6667cedb7a"
+    },
+    "id": "media-a286b61ac5cb",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "CHI",
+      "WAS"
+    ],
+    "subject": "1940 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1940-12-08-CHI-WAS",
+    "dateOrPeriod": "1940-12-08",
+    "gameDate": "1940-12-08",
+    "season": 1940
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1941NFLChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/1941NFLChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 300,
+      "height": 401,
+      "mime": "image/jpeg",
+      "size": 57522,
+      "sha256": "8d93a9f64aa27e2f144d0deb76e4f9e3fbd710269cd32276c4e4e771f231a92d"
+    },
+    "id": "media-829bf915b786",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "NYG",
+      "CHI"
+    ],
+    "subject": "1941 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1941-12-21-NYG-CHI",
+    "dateOrPeriod": "1941-12-21",
+    "gameDate": "1941-12-21",
+    "season": 1941
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1944ChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/11/1944ChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 175,
+      "height": 243,
+      "mime": "image/jpeg",
+      "size": 47798,
+      "sha256": "9790af71b165d8440d71a14922925e0cd36472c2f527a3c00e6fa8e1797bdba9"
+    },
+    "id": "media-0bb7bfbe9a1f",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "GB",
+      "NYG"
+    ],
+    "subject": "1944 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1944-12-17-GB-NYG",
+    "dateOrPeriod": "1944-12-17",
+    "gameDate": "1944-12-17",
+    "season": 1944
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1951NFLChampionshipGameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/1951NFLChampionshipGameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 200,
+      "height": 259,
+      "mime": "image/jpeg",
+      "size": 62292,
+      "sha256": "7ad0356a7aef7136bb985c4b2e416a99894fdf5ea5f264f716d4e788f7a48c79"
+    },
+    "id": "media-9b43950c8daf",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "CLE",
+      "LAR"
+    ],
+    "subject": "1951 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1951-12-23-CLE-LAR",
+    "dateOrPeriod": "1951-12-23",
+    "gameDate": "1951-12-23",
+    "season": 1951
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1952GameProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/1952GameProgram.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 200,
+      "height": 271,
+      "mime": "image/jpeg",
+      "size": 46545,
+      "sha256": "bc271647169407f21bcd98808c8c66136568df1bca4adf012655770636da64d7"
+    },
+    "id": "media-8348e7d1f9ce",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "DET",
+      "CLE"
+    ],
+    "subject": "1952 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1952-12-28-DET-CLE",
+    "dateOrPeriod": "1952-12-28",
+    "gameDate": "1952-12-28",
+    "season": 1952
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1956NFLChampionshipProgram.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/1956NFLChampionshipProgram.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 200,
+      "height": 271,
+      "mime": "image/jpeg",
+      "size": 52836,
+      "sha256": "c4f361b7ecc0957fd9792444dafdd0a4fbb1ca26849f2c90fab030c48447c9f9"
+    },
+    "id": "media-6f71d60c698c",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "CHI",
+      "NYG"
+    ],
+    "subject": "1956 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1956-12-30-CHI-NYG",
+    "dateOrPeriod": "1956-12-30",
+    "gameDate": "1956-12-30",
+    "season": 1956
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1957_NFL_Championship_Game_Program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d9/1957_NFL_Championship_Game_Program.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 194,
+      "height": 260,
+      "mime": "image/jpeg",
+      "size": 14134,
+      "sha256": "1a1d8053bd34293857d37b4f91f3f46f063f07a124dbadf170eef12b3e8e08c9"
+    },
+    "id": "media-a91d349ef6d3",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "CLE",
+      "DET"
+    ],
+    "subject": "1957 NFL championship",
+    "category": "program",
+    "credit": "Cover artist unknown",
+    "gameId": "1957-12-29-CLE-DET",
+    "dateOrPeriod": "1957-12-29",
+    "gameDate": "1957-12-29",
+    "season": 1957
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:381016-Lions-Redskins-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/381016-Lions-Redskins-program.jpg",
+    "availability": {
+      "method": "web-image",
+      "mime": "image/jpeg",
+      "checked": "2026-12-28"
+    },
+    "id": "media-9a2fdaffd64c",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "WAS",
+      "DET"
+    ],
+    "subject": "Detroit and Washington",
+    "credit": "Artist unknown, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1938-10-16-WAS-DET",
+    "dateOrPeriod": "1938-10-16",
+    "gameDate": "1938-10-16",
+    "season": 1938
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:410921-Packers-Rams.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/410921-Packers-Rams.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 690,
+      "height": 896,
+      "mime": "image/jpeg",
+      "size": 291496,
+      "sha256": "c7f8c0b56f57e84fe3562f5d8a02acb33393c8820aef79f2d0d344cf93dcd0d4"
+    },
+    "id": "media-edb40d5c80a0",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "LAR",
+      "GB"
+    ],
+    "subject": "Packers and Rams",
+    "credit": "Lon Keller, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1941-09-21-LAR-GB",
+    "dateOrPeriod": "1941-09-21",
+    "gameDate": "1941-09-21",
+    "season": 1941
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:43-Chicago-Bears-teamphoto.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f2/43-Chicago-Bears-teamphoto.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 1237,
+      "height": 779,
+      "mime": "image/jpeg",
+      "size": 490527,
+      "sha256": "962c13e49ff9241484dff6b883f72f873a8e9aecb284d052ff6af7a15e5abc24"
+    },
+    "id": "media-c98dae17194d",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "CHI"
+    ],
+    "subject": "Chicago Bears",
+    "dateOrPeriod": "1943",
+    "category": "team-photo",
+    "credit": "Photographer unknown"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:431031-Dodgers-Redskins-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/431031-Dodgers-Redskins-program.jpg",
+    "availability": {
+      "method": "web-image",
+      "mime": "image/jpeg",
+      "checked": "2026-12-28"
+    },
+    "id": "media-3155501ab0e2",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "WAS",
+      "brooklyn"
+    ],
+    "subject": "Brooklyn and Washington",
+    "credit": "Artist unknown, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1943-10-31-WAS-brooklyn",
+    "dateOrPeriod": "1943-10-31",
+    "gameDate": "1943-10-31",
+    "season": 1943
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:451216-Rams-Redskins-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/451216-Rams-Redskins-program.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 675,
+      "height": 945,
+      "mime": "image/jpeg",
+      "size": 315917,
+      "sha256": "6f40d8e18b57bd29390cec55a664a30f882bb6d089592ff14c1c2a2241d22168"
+    },
+    "id": "media-32ac7d24963a",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "WAS",
+      "LAR"
+    ],
+    "subject": "1945 NFL championship",
+    "credit": "Artist unknown, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1945-12-16-WAS-LAR",
+    "dateOrPeriod": "1945-12-16",
+    "gameDate": "1945-12-16",
+    "season": 1945
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:541010-Browns-Cardinals-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1a/541010-Browns-Cardinals-program.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 596,
+      "height": 822,
+      "mime": "image/jpeg",
+      "size": 284487,
+      "sha256": "d5c3691ca740e82c47770db1db769b5ced6e26253dc4499df084d7fbfe2de446"
+    },
+    "id": "media-f2ebc6448b2c",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "ARI",
+      "CLE"
+    ],
+    "subject": "Browns and Cardinals",
+    "credit": "Artist unknown, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1954-10-10-ARI-CLE",
+    "dateOrPeriod": "1954-10-10",
+    "gameDate": "1954-10-10",
+    "season": 1954
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:541212-Bears-Lions-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7e/541212-Bears-Lions-program.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 750,
+      "height": 1012,
+      "mime": "image/jpeg",
+      "size": 353130,
+      "sha256": "1ea329d25724bd957604ecfbf965d41bfe7293952e37176676a9fd300a140ccb"
+    },
+    "id": "media-3b10e84e59fe",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "DET",
+      "CHI"
+    ],
+    "subject": "Bears and Lions",
+    "credit": "Jerry Keefe, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1954-12-12-DET-CHI",
+    "dateOrPeriod": "1954-12-12",
+    "gameDate": "1954-12-12",
+    "season": 1954
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:581019-Browns-Steelers-program.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/581019-Browns-Steelers-program.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 600,
+      "height": 823,
+      "mime": "image/jpeg",
+      "size": 350154,
+      "sha256": "2c49e4ce10733799303dbc58831e315bff9977fc63b5433a93f3dc06ee2f64b2"
+    },
+    "id": "media-01f1eb96e8c3",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "PIT",
+      "CLE"
+    ],
+    "subject": "Browns and Steelers",
+    "credit": "Lou Darvas, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1958-10-19-PIT-CLE",
+    "dateOrPeriod": "1958-10-19",
+    "gameDate": "1958-10-19",
+    "season": 1958
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:591129-Browns-49ers-program.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/591129-Browns-49ers-program.jpg/500px-591129-Browns-49ers-program.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 500,
+      "height": 694,
+      "mime": "image/jpeg",
+      "size": 102292,
+      "sha256": "2df6c4082e8d878db8039b6d3567ef099a545d1525f1259416fef45bdab075ad"
+    },
+    "id": "media-2e6c92d89e9d",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "low",
+    "tags": [],
+    "teams": [
+      "SF",
+      "CLE"
+    ],
+    "note": "Source description conflicts with its bibliographic date. Archive match is November 29.",
+    "subject": "Browns and 49ers",
+    "credit": "Lou Darvas, digital edition by Tim Davenport",
+    "category": "program",
+    "gameId": "1959-11-29-SF-CLE",
+    "dateOrPeriod": "1959-11-29",
+    "gameDate": "1959-11-29",
+    "season": 1959
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 2577,
+      "height": 1641,
+      "mime": "image/jpeg",
+      "size": 1143033,
+      "sha256": "2c68384217c6f9fcbcc0fcc1111efb40a972562cebe1c6c4b846bacd521276ed"
+    },
+    "id": "media-7b6f7fb23d34",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [
+      "championship"
+    ],
+    "teams": [
+      "PHI",
+      "ARI"
+    ],
+    "subject": "Steve Van Buren tackled by Red Cochran",
+    "credit": "Los Angeles Daily News",
+    "category": "game-photo",
+    "gameId": "1947-12-28-PHI-ARI",
+    "dateOrPeriod": "1947-12-28",
+    "gameDate": "1947-12-28",
+    "season": 1947
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ebbets_Field,_Brooklyn._NY.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ebbets_Field%2C_Brooklyn._NY.jpg/960px-Ebbets_Field%2C_Brooklyn._NY.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 960,
+      "height": 618,
+      "mime": "image/jpeg",
+      "size": 284294,
+      "sha256": "398cd4767509589dc2a7880403e88061617887011a15792d3f7e0d19aff86d31"
+    },
+    "id": "media-d50bda143cb7",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [],
+    "subject": "Ebbets Field, Brooklyn",
+    "siteId": "ebbets-field",
+    "category": "stadium-postcard",
+    "dateOrPeriod": "circa 1930–45",
+    "credit": "Acacia Card Company, Boston Public Library 06_10_004755"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ebbets_Field_1920.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/Ebbets_Field_1920.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 4436,
+      "height": 3016,
+      "mime": "image/jpeg",
+      "size": 7339490,
+      "sha256": "9e36fb8a877390262f7dab32f70149897152c7d2841362fcda411ab820a576ac"
+    },
+    "id": "media-1562687d27ac",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [],
+    "subject": "Ebbets Field, Brooklyn",
+    "siteId": "ebbets-field",
+    "category": "stadium-photo",
+    "dateOrPeriod": "1920",
+    "credit": "Bain News Service, Library of Congress LC-DIG-ggbain-31445"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ebbets_Field_Interior_1950.png",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Ebbets_Field_Interior_1950.png",
+    "availability": {
+      "method": "web-image",
+      "mime": "image/jpeg",
+      "checked": "2026-12-28"
+    },
+    "id": "media-92c29661c7e4",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "low",
+    "tags": [],
+    "teams": [],
+    "subject": "Ebbets Field, Brooklyn",
+    "siteId": "ebbets-field",
+    "category": "stadium-photo",
+    "dateOrPeriod": "circa 1949",
+    "credit": "March of Time, Prelinger Archives",
+    "note": "Baseball scene. Filename uses 1950 but description locates the event in September 1949."
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Greenbay_packers_1924_team.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Greenbay_packers_1924_team.jpg",
+    "availability": {
+      "method": "web-image",
+      "mime": "image/jpeg",
+      "checked": "2026-12-28"
+    },
+    "id": "media-cb9d39ae4c78",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "GB"
+    ],
+    "subject": "Green Bay Packers",
+    "dateOrPeriod": "1924",
+    "category": "team-photo",
+    "credit": "Photographer unknown"
+  },
+  {
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Packers_v_Steamrollers.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Packers_v_Steamrollers.jpg",
+    "availability": {
+      "checked": "2026-12-28",
+      "method": "decoded",
+      "width": 450,
+      "height": 647,
+      "mime": "image/jpeg",
+      "size": 59391,
+      "sha256": "17cd64744d9194a64adb3108cbde2fab25a70460527abd03df63ff0bf62bf594"
+    },
+    "id": "media-d5148bdf3318",
+    "rightsId": "PD",
+    "licenseStatus": "Commons public domain claim. Verify publication basis, embedded works, trademarks and jurisdiction separately.",
+    "reuse": "reference-only",
+    "confidence": "medium",
+    "tags": [],
+    "teams": [
+      "providence",
+      "GB"
+    ],
+    "subject": "Packers and Providence",
+    "credit": "Artist unknown",
+    "category": "program",
+    "gameId": "1931-10-25-providence-GB",
+    "dateOrPeriod": "1931-10-25",
+    "gameDate": "1931-10-25",
+    "season": 1931
+  }
+]

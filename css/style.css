@@ -1775,11 +1775,146 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
   .season-map-heading,.season-map-heading span { font-size:.72rem; }
   .season-score { font-size:.81rem; }
 }
-/* Reserve the photo and score space so a missing site cannot move a drag target. */
-.season-map[data-game] .season-stop { min-height:13.75rem; align-content:start; }
 .season-map[data-game] .venue-photo { height:90px; }
 .history-rail { display:grid; grid-auto-columns:max-content; gap:.25rem .4rem; }
 .history-rail :is(.history-events,.era-track,.franchise-highlights,.venue-track) { display:contents; }
 .history-rail .era-track li { max-width:14rem; }
 #past .history-rail button { width:100%; }
 .venue-tour { font:600 .74rem system-ui; color:var(--accent); background:none; border:0; min-height:44px; cursor:pointer; }
+
+.archive-record-notes > summary { color:var(--accent); font-size:.86rem; }
+.archive-record-notes article { padding:.6rem 0; font-size:.9rem; }
+.archive-record-notes article + article { border-top:1px solid var(--line); }
+.record-evidence { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.45rem 0; font-size:.88rem; line-height:1.45; }
+.record-evidence p { margin:0; flex-basis:100%; }
+.record-evidence a { padding:.35rem 0; }
+
+#past button.archive-media-toggle { min-height:44px; }
+/* Shared archive timeline. Every event is in chronological keyboard order. */
+.rail-bar { display:flex; justify-content:space-between; align-items:center; min-height:32px; }
+.rail-key { font-size:.74rem; white-space:pre; color:var(--muted); }
+#past .rail-bar .venue-tour { margin:0; min-height:36px; }
+.history-rail { display:flex; gap:0; padding:0; overflow:auto; scroll-snap-type:x proximity; }
+.history-rail .era-track li { display:contents; }
+#past .history-rail button { flex:none; display:grid; grid-template-columns:1fr; grid-template-rows:18px 21px auto; align-content:start; justify-items:center; text-align:center; position:relative; width:8rem; min-width:0; max-width:none; margin:0; border:0; padding:2px 4px 5px; font-size:.73rem; line-height:1.15; background:none; color:var(--fg); box-shadow:none; scroll-snap-align:center; overflow-wrap:anywhere; }
+#past .history-rail button b { grid-row:1; font:700 15px "Barlow Condensed",sans-serif; }
+#past .history-rail button::before { content:""; display:block; position:absolute; inset:30px 0 auto; width:100%; border-top:2px solid #93a8b7; }
+#past .history-rail button::after { content:""; grid-row:2; z-index:1; width:10px; height:10px; border:2px solid var(--card); border-radius:50%; background:#bf811c; outline:1px solid #bf811c; }
+#past .history-rail .venue-track button::after { background:#147878; outline-color:#147878; border-radius:3px; transform:rotate(45deg) scale(.85); }
+.history-rail .milestone-dot { display:none; }
+#past .history-rail button[aria-current] { box-shadow:inset 0 -2px #d79524; }
+#past .history-rail button:is(:focus-visible,.active,[aria-expanded=true]) { background:var(--chip); outline:2px solid var(--accent); outline-offset:-2px; }
+#past .history-rail button:is(.active,[aria-expanded=true])::after { background:#b43419; outline-color:#b43419; }
+
+/* Printed map textures are illustrative. No geographic boundaries change. */
+.season-map { position:relative; --border:#766447; }
+.season-map .season-layout { display:block; }
+.season-map { --atlas-height:clamp(242px,32vw,355px); }
+.season-map .atlas-canvas { background:var(--water); height:var(--atlas-height); isolation:isolate; }
+.atlas-canvas:after { content:""; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(28deg,#273e3910 0 1px,transparent 1px 3px),linear-gradient(#32473019 1px,transparent 1px),linear-gradient(90deg,#32473019 1px,transparent 1px); background-size:auto,34px 34px,34px 34px; }
+.atlas-canvas svg>path:nth-child(2) { stroke-dasharray:4 2; }
+.atlas-year,.atlas-zoom,.atlas-north,.atlas-key,.season-map-heading { position:absolute; z-index:2; background:var(--land); color:var(--ink); }
+.atlas-year { left:9px; top:9px; border:1px solid; outline:1px solid; outline-offset:-4px; padding:6px 11px; font:700 16px "Barlow Condensed",sans-serif; letter-spacing:1px; transform:rotate(-2deg); }
+.atlas-north { left:7px; bottom:6px; background:none; font:bold 14px Georgia,serif; }
+.atlas-key { right:5px; left:auto; bottom:4px; max-width:38%; font-size:.67rem; }
+.season-map .season-map-heading { bottom:4px; left:45px; right:auto; padding:3px 6px; border-radius:4px; }
+.season-map .season-map-heading span { font-size:.65rem; color:inherit; }
+.season-map .atlas-zoom button { color:inherit; background:none; }
+.atlas-zoom button+button { border-top:1px solid #67655269; }
+.season-map[data-era="1940"] .atlas-canvas:after { background:repeating-linear-gradient(45deg,#5438140f 0 1px,transparent 1px 4px); box-shadow:inset 0 0 38px #533f203d; }
+.season-map:is([data-era="1920"],[data-era="1930"],[data-era="1940"]) :is(.atlas-year,svg text) { font-family:Georgia,serif; font-style:italic; }
+.season-map[data-era="1950"] .atlas-canvas:after { background:radial-gradient(#35465323 .75px,transparent 1px) 0 0/4px 4px; }
+.season-map[data-era="1950"] .atlas-year { background:#a0302b; color:#fff4d7; border-radius:45%; transform:none; }
+.season-map[data-era="1950"] svg>path:nth-child(2) { stroke-dasharray:none; stroke-width:1.4; }
+.season-map .season-leg { stroke-dasharray:.026 .021; }
+.season-map .season-info { padding:0 9px; }
+.season-map .season-stop { min-height:0; gap:0; position:relative; }
+.season-map[data-game] .season-date { height:42px; gap:4px; }
+.season-map[data-game] .season-date strong { white-space:nowrap; text-transform:uppercase; font:700 15px "Barlow Condensed",sans-serif; }
+.season-map .season-score { display:flex; gap:5px; font:700 clamp(14px,4.4vw,19px) "Barlow Condensed",sans-serif; min-width:0; align-items:center; }
+.score-club { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.season-map .season-score .era-mark { width:24px; height:24px; font-size:10px; }
+.season-map .season-date .game-return { min-width:36px; min-height:36px; padding:0; font-size:19px; background:transparent; color:#f9cb67; }
+.season-map[data-game] .venue-card { padding:0; border:0; }
+.season-map[data-game] .venue-body { display:flex; min-width:0; gap:5px; align-items:baseline; }
+.season-map[data-game] .venue-body>strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:white; font-size:.76rem; }
+.season-map[data-game] .venue-body>span { display:none; }
+.season-map[data-game] .venue-more { margin-left:auto; flex:none; }
+#past .season-map[data-game] .venue-more summary { padding:0 0 4px; }
+.season-map[data-game] .venue-more[open] { flex:1; min-width:45%; }
+.season-map[data-game]:has(.venue-more[open]) .season-controls { position:absolute; top:calc(var(--atlas-height) + 68px); left:0; right:0; }
+#past .season-map[data-game] .venue-more[open] summary { margin-bottom:52px; }
+.season-map[data-game] .venue-photo img:not(.pending-media) { height:42px; }
+.season-map[data-era="1940"] .active-site { stroke-dasharray:2 1; }
+.season-map[data-era="1950"] .active-site { stroke-width:4px; }
+.season-map[data-era="1960"] .active-site { stroke:var(--land); }
+.season-map[data-game] .venue-photo { position:absolute; top:-77px; right:0; height:auto; min-height:0; max-height:73px; background:#102941; padding:3px; border-radius:5px; width:84px; }
+.season-map[data-game] .venue-photo:not(:has(img:not(.pending-media))) { opacity:0; pointer-events:none; }
+.season-map .season-controls { padding:0 4px; background:inherit; font:700 14px "Barlow Condensed",sans-serif; }
+.season-map .season-controls button { background:none; font-size:26px; }
+.season-map[data-game] .season-stop { min-height:68px; align-content:start; }
+.season-map[data-game] .season-stop>small { font-size:.74rem; }
+.season-map:not([data-game]) .season-stop { padding:5px; gap:4px; }
+@media(min-width:800px){
+ .season-map[data-game] .season-stop { max-width:560px; margin:auto; }
+ .season-map .season-controls { padding-inline:15%; }
+ .season-map[data-game] .venue-photo { width:108px; }
+}
+
+/* Each path follows actual results into one common championship card. */
+#past .era-bracket { display:block; overflow:visible; padding:0; }
+.playoff-tree { display:grid; grid-template-columns:minmax(0,1fr) minmax(155px,18%) minmax(0,1fr); gap:18px; align-items:center; }
+.playoff-wing { --team-ink:#175c9a; min-width:0; }
+.playoff-wing:last-child { --team-ink:#a44132; }
+.wing-name { display:block; text-align:center; font:700 22px "Barlow Condensed",sans-serif; }
+.playoff-rounds { display:flex; gap:14px; }
+.playoff-wing:last-child .playoff-rounds { flex-direction:row-reverse; }
+#past .playoff-rounds section { flex:1 1 0; min-width:0; padding-top:35px; justify-content:space-around; gap:14px; }
+#past .playoff-rounds h4 { margin:0; width:100%; text-align:center; font:700 14px "Barlow Condensed",sans-serif; top:8px; }
+.era-match,.era-qualifier { min-width:0; overflow-wrap:anywhere; box-shadow:0 2px 3px #102c4710; }
+.era-match .advanced { background:var(--chip); }
+.era-match .advanced b { color:var(--team-ink,var(--accent)); }
+.era-match b { font:700 18px "Barlow Condensed",sans-serif; }
+.playoff-rounds .era-match { padding:.32rem; }
+.playoff-rounds .era-match>span { gap:3px; font:700 16px "Barlow Condensed",sans-serif; }
+.playoff-rounds .era-match .era-mark { width:21px; height:21px; font-size:9px; }
+.playoff-rounds .playoff-club { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.playoff-code,.conference-tabs { display:none; }
+.playoff-rounds .playoff-code { display:block; }
+.playoff-rounds section:last-child .era-match { border-top:3px solid var(--team-ink); }
+.title-game { border-top:3px solid #f4b340; border-radius:12px; background:#102c47; color:white; padding:12px; max-width:420px; margin:0 auto; width:100%; }
+#past .title-game section { padding:0; gap:6px; }
+#past .title-game h4 { position:static; font:700 21px "Barlow Condensed",sans-serif; color:#ffce70; margin:0; text-align:center; }
+.title-game .era-match { background:transparent; color:white; border:0; padding:0; }
+.title-game .era-match .advanced { background:#ffffff16; color:#ffda87; }
+.title-game .era-match b { color:inherit; }
+.title-game time { color:white; text-align:center; }
+#past .title-game .era-trophy { margin-top:12px; border-top:1px solid #ffffff42; padding-top:10px; }
+.title-game .era-trophy .era-mark { width:2rem; height:2rem; }
+#past .title-game .era-trophy h4 { font-size:14px; }
+.title-game svg { visibility:hidden; }
+@media(max-width:979px){
+ .playoff-tree { display:flex; flex-direction:column; align-items:stretch; gap:22px; touch-action:pan-y pinch-zoom; }
+ .conference-tabs { display:flex; border-radius:10px; padding:4px; background:var(--chip); }
+ .conference-tabs button { flex:1; min-height:40px; border-radius:7px; border:none; background:none; color:var(--fg); font:700 17px "Barlow Condensed",sans-serif; cursor:pointer; }
+ .conference-tabs [aria-pressed=true] { background:var(--card); box-shadow:0 2px 4px #0002; color:var(--accent); }
+ .playoff-wing:not(.wing-active),.wing-name { display:none; }
+ .playoff-wing:last-child .playoff-rounds { flex-direction:row; }
+ .playoff-rounds { gap:12px; }
+ .playoff-rounds .era-match { padding:4px; }
+ .playoff-rounds .era-match>span { font-size:14px; gap:2px; }
+ .playoff-rounds .era-match time { font:700 12px "Barlow Condensed",sans-serif; }
+ .title-game { order:2; }
+ .title-game .era-match>span { font-size:15px; }
+ #past .title-game .era-trophy { flex-direction:row; flex-wrap:wrap; font-size:13px; }
+}
+.playoff-rounds .era-mark { white-space:nowrap; }
+.playoff-rounds .playoff-code { white-space:nowrap; }
+.playoff-rounds .era-match .advanced { padding-inline:1px; }
+.playoff-rounds .era-match .era-mark { font-size:8px; }
+@media(max-width:440px){
+ .playoff-rounds .era-match>span { padding-inline:0; }
+ .playoff-rounds .era-match .era-mark { width:19px; height:19px; }
+ .playoff-rounds .era-match b { font-size:16px; }
+}
+.atlas-year small { display:block; text-align:center; font:10px system-ui; letter-spacing:0; }

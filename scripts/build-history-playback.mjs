@@ -1,8 +1,10 @@
 // Build compact, deterministic per-season venue summaries and a dated facts index.
 import {readFileSync,writeFileSync} from 'node:fs';
+import {supplement} from "../js/stadium-history.js";
 import {venueGroups,buildCatalog,activeAt} from '../js/history-model.js';
 const read=f=>JSON.parse(readFileSync('data/'+f));
 const sites=read('history/sites.json'),league=read('teams.json'),map=read('us-map.json');
+supplement(sites.sites,read("history/venue-facts.json"));
 const catalog=buildCatalog(read('history/manifest.json'),read('history/periods.json'),read('history/moves.json'),read('history/links.json'),read('history/alignments.json'),read('history/sources.json'));
 const games=read('matchup-history.json').games;
 const years={},dated=[];
