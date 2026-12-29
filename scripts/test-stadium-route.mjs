@@ -26,7 +26,7 @@ assert.deepEqual(legs(early),[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]]);
 assert.deepEqual(early.pins.filter(p=>p.selected).map(p=>p.number),[1]);
 const renamed=stadiumRoute(gb,8,true);
 assert.equal(renamed.pins.length,8);
-assert.deepEqual(renamed.pins[7],{site:gb[8].site,point:gb[8].point,index:8,number:8,selected:true});
+assert.deepEqual(renamed.pins[7],{a:1965,b:2026,site:gb[8].site,point:gb[8].point,index:8,number:8,selected:true});
 assert.equal(early.pins[7].index,7);
 const chicago=stadiumRoute(stops("CHI"),5,true);
 assert.deepEqual(legs(chicago),[[1,2],[2,3],[3,4]]);

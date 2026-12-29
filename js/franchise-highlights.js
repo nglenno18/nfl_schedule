@@ -101,8 +101,27 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
       branch.append(teamMark(related,name(related,event.year),league,{year:event.year,periodOnly:true}),button("Explore "+name(related,event.year),()=>navigate(related)));
       card.append(branch);
     }
-    sourceLinks(card,event,sources);
-    if(event.ownershipRecord)sourceLinks(card,event.ownershipRecord,ownership.sources);
+    const next=events.find(e=>chronological(e,event)>0);
+    if(next){
+      const jump=button("Next event · "+next.year+" · "+next.title+" →",()=>{
+        const target=eventButtons.get(next);
+        target.click();
+        target.focus({preventScroll:true});
+      });
+      jump.className="story-next";
+      card.append(jump);
+    }
+    const references=node("details","","story-sources");
+    sourceLinks(references,event,sources);
+    if(event.ownershipRecord)sourceLinks(references,event.ownershipRecord,ownership.sources);
+    if(references.childElementCount){
+      references.prepend(node("summary","Sources ("+references.childElementCount+")"));
+      card.append(references);
+    }
+    const close=button("×",()=>{show(b,event);b.focus({preventScroll:true});});
+    close.className="story-close";
+    close.setAttribute("aria-label","Close franchise story");
+    card.append(close);
   }
   if(track){
     const buttons=[...track.querySelectorAll("button")];
@@ -116,10 +135,12 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
     }
   }
   const events=timelineEvents(id,links,evidence,ownership);
+  const eventButtons=new Map();
   if(events.length){
     const line=node("div","","franchise-highlights");
     for(const e of events.sort(chronological)){
       const b=button("",()=>show(b,e));
+      eventButtons.set(e,b);
       b.className="franchise-dot";
       b.append(node("b",String(e.year)),node("span",e.title));
       if(e.category){

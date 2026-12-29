@@ -28,8 +28,8 @@ with sync_playwright() as pw:
         def box():
             return list(map(float,q(".atlas-canvas svg").get_attribute("viewBox").split()))
         load(1960,"GB")
-        assert q(".franchise-heading").count()==1
-        assert q(".franchise-heading").bounding_box()["y"]<q(".rail-bar").bounding_box()["y"]
+        assert not q(".franchise-heading,.franchise-intro,.franchise-event-card:visible").count()
+        assert "★" not in q(".atlas-year").inner_text()
         assert "Timeline" in q(".rail-bar").inner_text()
         q(".game-return").click()
         moment("1960-09-25-CHI-GB")
