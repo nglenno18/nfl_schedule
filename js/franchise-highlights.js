@@ -115,6 +115,28 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
       b.onclick=()=>show(b,{year:p.start,title,text,sources:p.sources,period:p});
     }
   }
+  const events=timelineEvents(id,links,evidence,ownership);
+  if(events.length){
+    const line=node("div","","franchise-highlights");
+    for(const e of events.sort(chronological)){
+      const b=button("",()=>show(b,e));
+      b.className="franchise-dot";
+      b.append(node("b",String(e.year)),node("span",e.title));
+      if(e.category){
+        b.dataset.kind=e.category;
+        b.setAttribute("aria-label",(e.category==="ownership"?"Ownership":"Team mark")+" · "+e.year+" · "+e.title);
+        if(e.category==="logo")b.prepend(teamMark(id,e.identity,league,{year:e.year,periodOnly:true}));
+      }
+      b.setAttribute("aria-expanded","false");
+      if(e.year===year)b.setAttribute("aria-current","date");
+      line.append(b);
+    }
+    root.append(node("strong","Franchise highlights"),line);
+  }
+  if(track||events.length)root.append(card);
+}
+
+export function timelineEvents(id,links,evidence,ownership){
   const events=franchiseEvents(id,links,evidence);
   if(id==="GB")events.push({year:1921,date:"1921-08-27",title:"Joined the APFA",text:"The Packers joined the American Professional Football Association on August 27, 1921.",sources:["hall"]},
     {year:1929,title:"Three consecutive titles",text:"Green Bay won league championships by standings in 1929, 1930 and 1931.",urls:["https://www.packers.com/history/championship-seasons"]},
@@ -148,22 +170,5 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
       text:record.note});
   }
   events.push(...markEvents(id));
-  if(events.length){
-    const line=node("div","","franchise-highlights");
-    for(const e of events.sort(chronological)){
-      const b=button("",()=>show(b,e));
-      b.className="franchise-dot";
-      b.append(node("b",String(e.year)),node("span",e.title));
-      if(e.category){
-        b.dataset.kind=e.category;
-        b.setAttribute("aria-label",(e.category==="ownership"?"Ownership":"Team mark")+" · "+e.year+" · "+e.title);
-        if(e.category==="logo")b.prepend(teamMark(id,e.identity,league,{year:e.year,periodOnly:true}));
-      }
-      b.setAttribute("aria-expanded","false");
-      if(e.year===year)b.setAttribute("aria-current","date");
-      line.append(b);
-    }
-    root.append(node("strong","Franchise highlights"),line);
-  }
-  if(track||events.length)root.append(card);
+  return events;
 }
