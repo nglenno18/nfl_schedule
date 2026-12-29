@@ -26,6 +26,7 @@ const map = Object.fromEntries([...js, ...venueFiles].map((f) => [`./${f}`, `./$
 const block = [
   "<!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->",
   `  <link rel="stylesheet" href="css/style.css?v=${hash("css/style.css")}">`,
+  `  <link rel="stylesheet" href="css/history-venue.css?v=${hash("css/history-venue.css")}">`,
   `  <script type="importmap">${JSON.stringify({ imports: map })}</script>`,
   `  <script type="module" src="${map["./js/app.js"].slice(2)}"></script>`,
   "  <!-- assets:end -->",
@@ -46,5 +47,5 @@ if (process.argv.includes("--check")) {
   console.log("✓ index.html asset versions are current");
 } else {
   fs.writeFileSync(indexPath, next);
-  console.log(`✓ stamped ${js.length + venueFiles.length + 1} files into index.html`);
+  console.log(`✓ stamped ${js.length + venueFiles.length + 2} files into index.html`);
 }

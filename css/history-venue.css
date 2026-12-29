@@ -1,0 +1,72 @@
+/* The selected stadium sits in the document flow, below the atlas. */
+.season-stop .venue-card.sf-card {
+  --muted:#536570; --accent:#245579;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:7px; align-items:center;
+  position:relative; padding:9px 12px; background:white; color:#172f40;
+  border:1px solid #d6dfe6; border-left:5px solid var(--t1,#536570);
+}
+.venue-card.sf-card .venue-body { padding-right:44px; gap:2px; }
+.venue-card.sf-card .sf-name { margin:0; font-weight:750; letter-spacing:-.02em; color:inherit; }
+.venue-card .venue-location { font-size:.78rem; color:var(--muted); }
+#past .venue-card .sf-more {
+  position:absolute; top:6px; right:6px; margin:0; padding:0; display:grid; place-items:center;
+  width:44px; height:44px; font:700 1.3rem system-ui; color:var(--accent); background:none; border:0;
+}
+.venue-card .sf-more::after,.venue-card .sf-more::-webkit-details-marker { display:none; }
+.venue-card .venue-period { display:flex; align-items:stretch; gap:12px; }
+.venue-card .sf-stats { margin:0; align-content:center; flex:1; gap:7px; }
+.venue-card .sf-stat dt { font-size:.66rem; font-weight:600; letter-spacing:.025em; }
+.venue-card .sf-stat dd { font-size:.9rem; font-weight:700; }
+.venue-card .venue-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 6px; }
+.venue-card .venue-foot:empty,.venue-card.sf-card .venue-more:not([open]) { position:absolute; }
+.venue-card.sf-card .venue-more:not([open]) { inset:0; pointer-events:none; }
+.venue-card.sf-card .venue-more summary { pointer-events:auto; }
+#past .venue-card .venue-foot a,#past .venue-card .venue-credit,#past .venue-card .venue-evidence a,
+#past .venue-card .venue-viewer a {
+  display:inline-flex; align-items:center; min-height:30px; margin:0; padding:0;
+  background:none; color:var(--accent); font:600 .75rem system-ui; text-decoration:underline; text-underline-offset:2px;
+}
+#past .venue-card .venue-foot a { margin-left:auto; }
+.venue-card .venue-evidence { display:grid; gap:.35rem; overflow-wrap:anywhere; }
+.venue-card .venue-evidence small { font-size:.8rem; color:inherit; }
+.venue-card.sf-card .venue-evidence { border-top:1px solid #d6dfe6; padding-top:8px; }
+.venue-card.sf-card :is(button,summary,a):focus-visible { outline:2px solid #147878; outline-offset:1px; }
+#past .venue-card .venue-photo {
+  margin:0; position:relative; width:42%; min-height:90px; max-height:none;
+  height:auto; overflow:visible; background:none; padding:0;
+}
+.venue-card .venue-photo button {
+  margin:0; padding:0; position:absolute; inset:0; width:100%; height:100%; background:none;
+}
+#past .venue-card .venue-photo img { display:block; width:100%; height:100%; max-height:none; object-fit:cover; }
+.venue-card .venue-photo span {
+  position:absolute; left:4px; bottom:4px; max-width:calc(100% - 8px);
+  font:600 .66rem system-ui; background:#0b253def; color:white; padding:2px 5px; border-radius:4px;
+}
+.venue-card .venue-viewer {
+  --accent:#245579; margin:auto; width:min(43rem,95vw); max-height:90dvh; overflow:auto;
+  border:0; border-radius:12px; background:white; color:#172f40; font-size:.9rem;
+}
+.venue-card .venue-viewer::backdrop { background:#0b253dbb; }
+.venue-viewer b { display:inline-block; line-height:44px; }
+.venue-viewer button { float:right; font-size:.85rem; }
+.venue-viewer img { display:block; width:100%; max-height:60dvh; object-fit:contain; margin-block:10px; }
+.venue-viewer p { margin:0; }
+@media(min-width:760px){
+  .season-stop .venue-card.sf-card { grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:22px; padding:12px 18px; }
+  .venue-card.sf-card .sf-name { font-size:1.16rem; }
+  .venue-card.sf-card .venue-period { grid-column:2; grid-row:1/3; gap:24px; }
+  .venue-card.sf-card .venue-more { grid-column:1/-1; }
+  #past .venue-card.sf-card .venue-photo { min-height:110px; width:38%; }
+  #past .venue-card .sf-more { right:66%; }
+  .venue-card .sf-stat dd { font-size:1rem; }
+  .venue-card .sf-stat dt { font-size:.72rem; }
+}
+
+/* Keep the game heading compact. Facts and credits unfold below the slider. */
+.season-map[data-game] .venue-card { --accent:#b4e1ff; }
+.season-map[data-game] .venue-card .venue-body { display:block; position:relative; }
+.season-map[data-game] .venue-body>strong { display:block; padding-right:7rem; }
+#past .season-map[data-game] .venue-more summary { position:absolute; right:0; top:0; min-height:26px; margin:0; }
+.season-map[data-game] .venue-more[open] { padding-top:56px; }
+#past .season-map[data-game] .venue-card .venue-photo { width:100%; min-height:150px; }

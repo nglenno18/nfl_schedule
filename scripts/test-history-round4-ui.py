@@ -10,7 +10,7 @@ with sync_playwright() as pw:
             reduced_motion="reduce" if w==375 else "no-preference")
         p.set_default_timeout(6000)
         p.route("https://**",lambda r:r.abort())
-        p.route("**/06CountyStadium09-24-2000.jpg",lambda r:r.fulfill(content_type="image/svg+xml",body='<svg xmlns="http://www.w3.org/2000/svg" width="90" height="50"/>'))
+        p.route("**/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg",lambda r:r.fulfill(content_type="image/svg+xml",body='<svg xmlns="http://www.w3.org/2000/svg" width="90" height="50"/>'))
         errors=[]
         p.on("pageerror",lambda e:errors.append(str(e)))
         q=p.locator
@@ -20,17 +20,17 @@ with sync_playwright() as pw:
             q(".season-map").wait_for()
         load(1960,"GB")
         assert q(".history-rail").evaluate("""r=>{
-          let bs=[...r.querySelectorAll('button')],years=bs.map(b=>parseInt(b.querySelector('b').innerText))
+          let bs=[...r.querySelectorAll('button')],years=bs.map(b=>b.dataset.game?+b.dataset.game.slice(0,4):parseInt(b.querySelector('b').innerText))
           return years.every((y,i)=>!i||y>=years[i-1])&&new Set(bs.map(b=>b.offsetTop)).size===1
         }""")
         assert q(".season-info").bounding_box()["height"]<=90
         slider=q(".season-slider")
         slider.evaluate("n=>{n.value=8;n.dispatchEvent(new Event('input'))}")
+        q(".venue-more summary").tap()
         photo=q(".venue-photo img:not(.pending-media)")
         photo.wait_for()
         label=q(".season-map svg text").filter(has_text="Milwaukee County Stadium").first.bounding_box()
         assert photo.bounding_box()["y"]>=label["y"]+label["height"]
-        q(".venue-more summary").tap()
         measured=slider.evaluate("n=>n.getBoundingClientRect().y+scrollY")
         views=set()
         for i,city in enumerate(["Milwaukee","Detroit","Chicago"]):

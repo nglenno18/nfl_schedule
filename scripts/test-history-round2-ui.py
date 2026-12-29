@@ -1,6 +1,5 @@
 """Local round 2 acceptance; serve repository root on 8124."""
 import os
-from pathlib import Path
 from playwright.sync_api import sync_playwright
 from history_fixture import expand_team_filters
 with sync_playwright() as pw:
@@ -8,13 +7,8 @@ with sync_playwright() as pw:
     for width in (375,1280):
         page=browser.new_page(viewport={"width":width,"height":850},reduced_motion="reduce")
         page.route("https://**",lambda r:r.abort())
-        # Optional real, independently downloaded image bytes; no network dependency.
-        media=os.getenv("MEDIA_DIR")
-        if media:
-            for pattern,file in [("**/960px-City_Stadium.jpg","960px-City_Stadium.jpg"),
-                                 ("**/960px-Wrigley_Field,_Chicago.jpg","wrigley-thumb.jpg"),
-                                 ("**/960px-Griffith_Stadium_during_1925_World_Series.jpg","960px-Griffith_Stadium_during_1925_World_Series.jpg")]:
-                page.route(pattern,lambda r,request,f=file:r.fulfill(path=str(Path(media)/f),content_type="image/jpeg"))
+        requests=[]
+        page.on("request",lambda r:requests.append(r.url))
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
         q=page.locator
@@ -25,10 +19,9 @@ with sync_playwright() as pw:
         q("#past .timeline button.cell").first.click()
         assert q(".archive-selected-game .past-game[open]").count()==1
         assert not q(".archive-game-list").evaluate("(n)=>n.open")
-        if media:
-            q(".season-stop img:not(.pending-media)").wait_for()
-            assert q(".season-stop img").evaluate("(img)=>img.naturalWidth>0")
-            assert "modern site photograph" in q(".season-stop").inner_text()
+        q(".venue-more summary").click()
+        assert not q(".venue-photo").count()
+        assert not any("City_Stadium" in url for url in requests)
         q(".season-evidence > summary").click()
         assert q(".era-qualifier").count()==2
         assert q(".era-match").count()==1
@@ -44,9 +37,9 @@ with sync_playwright() as pw:
         assert not q(".archive-game-list").evaluate("(n)=>n.open")
         assert "Griffith Stadium" in q(".season-stop").inner_text()
         assert "56 of 56" in q(".season-map").inner_text()
-        if media:
-            q(".season-stop img:not(.pending-media)").wait_for()
-            assert q(".season-stop img").evaluate("(img)=>img.naturalWidth>0")
+        q(".venue-more summary").click()
+        assert not q(".venue-photo").count()
+        assert not any("1925_World_Series" in url for url in requests)
         page.goto("http://localhost:8124/#season=1941")
         q(".season-evidence > summary").click()
         assert q(".era-qualifier").count()==3
