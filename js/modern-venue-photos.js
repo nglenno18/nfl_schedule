@@ -1,35 +1,132 @@
-// Dated building references only, not historical game photos. Source and reuse terms are per file.
+// Reviewed building references and game-specific images. Batch 10 eligibility
+// follows docs/batch-10/modern-audit.json. The Bills also list Highmark for
+// the pending Week 18 Jets visit at https://www.buffalobills.com/schedule/2026/
+// so that card may use the practice reference. No game photograph is implied.
 export const modernPhotos=[
   {
-    "id": "orchard-park-2026",
+    "id": "orchard-park-1973",
     "year": 2025,
-    "file": "3/35/New_Highmark_Stadium_construction%2C_2025.webp",
-    "caption": "Construction · Oct 2025",
-    "alt": "New Highmark Stadium under construction in Orchard Park.",
-    "byline": "James161723",
-    "credit": "James161723 via Wikimedia Commons; CC0.",
-    "license": [
-      "CC0",
-      "https://creativecommons.org/publicdomain/zero/1.0/"
-    ],
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:New_Highmark_Stadium_construction%2C_2025.webp",
-    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/New_Highmark_Stadium_construction%2C_2025.webp/960px-New_Highmark_Stadium_construction%2C_2025.webp",
-    "construction": true
-  },
-  {
-    "id": "melbourne-cricket-ground",
-    "year": 2023,
-    "file": "0/04/AUS_Melbourne%2C_Melbourne%2C_Melbourne_Cricket_Ground_009.jpg",
-    "caption": "Venue view · Feb 2023",
-    "alt": "Melbourne Cricket Ground in Melbourne, Australia.",
-    "byline": "-wuppertaler",
-    "credit": "-wuppertaler via Wikimedia Commons; CC BY 4.0.",
+    "exactSeason": true,
+    "gameId": "2025-REG-TB-BUF",
+    "file": "b/b0/Highmark-Stadium-old-and-new-2025.jpg",
+    "caption": "Tampa Bay visit · Nov 2025",
+    "alt": "Fans approach the original Highmark Stadium at left. Its replacement is under construction across the road at right.",
+    "byline": "WuTang94 · CC BY 4.0",
+    "credit": "WuTang94, Highmark Stadium old and new, November 16, 2025, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Highmark-Stadium-old-and-new-2025.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Highmark-Stadium-old-and-new-2025.jpg/960px-Highmark-Stadium-old-and-new-2025.jpg",
     "license": [
       "CC BY 4.0",
       "https://creativecommons.org/licenses/by/4.0/"
+    ]
+  },
+  {
+    "id": "lincoln-financial-field",
+    "year": 2025,
+    "exactSeason": true,
+    "file": "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg",
+    "caption": "Philadelphia aerial · Apr 2025",
+    "alt": "The seating decks and open corners of Lincoln Financial Field stand beside the indoor arena in South Philadelphia.",
+    "byline": "Dough4872 · CC BY-SA 4.0",
+    "credit": "Dough4872, approach to Philadelphia International Airport, April 17, 2025, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg/960px-Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
     ],
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:AUS_Melbourne%2C_Melbourne%2C_Melbourne_Cricket_Ground_009.jpg",
-    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/AUS_Melbourne%2C_Melbourne%2C_Melbourne_Cricket_Ground_009.jpg/960px-AUS_Melbourne%2C_Melbourne%2C_Melbourne_Cricket_Ground_009.jpg"
+    "eligibleGames": [
+      "2025-REG-DAL-PHI",
+      "2025-REG-LAR-PHI",
+      "2025-REG-DEN-PHI",
+      "2025-REG-NYG-PHI",
+      "2025-REG-DET-PHI",
+      "2025-REG-CHI-PHI",
+      "2025-REG-LV-PHI",
+      "2025-REG-WAS-PHI",
+      "2026-01-11-SF-PHI"
+    ]
+  },
+  {
+    "id": "wembley-stadium",
+    "year": 2025,
+    "exactSeason": true,
+    "file": "d/d0/Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg",
+    "caption": "Olympic Way · Mar 2025",
+    "alt": "Pedestrians approach Wembley Stadium’s glazed entrance from Olympic Way.",
+    "byline": "Sludge G · CC BY-SA 2.0",
+    "credit": "Sludge G, Wembley Stadium from Olympic Way, March 6, 2025, via Flickr and Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg/960px-Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "eligibleGames": [
+      "2025-REG-LAR-JAX"
+    ]
+  },
+  {
+    "id": "orchard-park-2026",
+    "year": 2026,
+    "exactSeason": true,
+    "file": "4/42/HighmarkFieldLevel.jpg",
+    "caption": "New Highmark Stadium · Aug 2026 practice",
+    "alt": "Field-level view into the illuminated bowl and canopy of the new Highmark Stadium during Buffalo’s open practice.",
+    "byline": "Dekema · CC BY-SA 4.0",
+    "credit": "Dekema, HighmarkFieldLevel.jpg, via Wikimedia Commons, CC BY-SA 4.0.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:HighmarkFieldLevel.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/HighmarkFieldLevel.jpg/960px-HighmarkFieldLevel.jpg",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "eligibleGames": [
+      "2026-REG-DET-BUF",
+      "2026-REG-LAC-BUF",
+      "2026-REG-NE-BUF",
+      "2026-REG-BAL-BUF",
+      "2026-REG-MIA-BUF",
+      "2026-REG-KC-BUF",
+      "2026-REG-CHI-BUF",
+      "2026-REG-NYJ-BUF"
+    ]
+  },
+  {
+    "id": "orchard-park-2026",
+    "year": 2026,
+    "exactSeason": true,
+    "gameId": "2026-REG-NE-BUF",
+    "file": "c/c2/HighmarkDay.jpg",
+    "caption": "Patriots at Bills · Oct 2026",
+    "alt": "The first season of the new Highmark Stadium, with the Bills and Patriots on the field beneath the curved canopy.",
+    "byline": "Dekema · CC BY-SA 4.0",
+    "credit": "Dekema, HighmarkDay.jpg, via Wikimedia Commons, CC BY-SA 4.0.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:HighmarkDay.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/HighmarkDay.jpg/960px-HighmarkDay.jpg",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  },
+  {
+    "id": "melbourne-cricket-ground",
+    "year": 2026,
+    "exactSeason": true,
+    "file": "b/bb/MCG_on_2026_AFL_Grand_Final_day_1.jpg",
+    "caption": "Melbourne exterior · Sep 2026",
+    "alt": "The cable-supported roof and floodlight tower of the Melbourne Cricket Ground above the approach through Yarra Park.",
+    "byline": "Totallynotarandomalt69 · CC0 1.0",
+    "credit": "Totallynotarandomalt69, MCG on 2026 AFL Grand Final day 1.jpg, via Wikimedia Commons, CC0 1.0.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:MCG_on_2026_AFL_Grand_Final_day_1.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/MCG_on_2026_AFL_Grand_Final_day_1.jpg/960px-MCG_on_2026_AFL_Grand_Final_day_1.jpg",
+    "license": [
+      "CC0 1.0",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ],
+    "eligibleGames": [
+      "2026-REG-SF-LAR"
+    ]
   },
   {
     "id": "maracana-stadium",

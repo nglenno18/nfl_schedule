@@ -13,16 +13,15 @@ for(const w of [296,351,1120]){
 // Two independent venues whose marker glyphs do not overlap remain separate.
 assert.equal(routeGroups([{point:[0,0]},{point:[35,0]}],0,0,1).length,2);
 console.log('Adaptive fit and collision thresholds passed');
-// All current buildings except the replacement Buffalo stadium already
-// have reviewed images. The prior building must never represent the new one.
+// Every current home building has a completed venue view, including Buffalo.
 const {modernVenuePhoto}=await import('../js/modern-venue-media.js');
 const fs=await import('node:fs');
 const teams=JSON.parse(fs.readFileSync('data/teams.json')).teams;
 const facts=JSON.parse(fs.readFileSync('data/stadium-facts.json')).stadiums;
 for(const team of teams){
  const name=team.stadium.name, photo=await modernVenuePhoto(name,2026,facts[name].opened);
- if(team.id==='BUF')assert.ok(photo.id==='orchard-park-2026' && photo.construction && photo.year===2025);
- else assert.ok(photo?.year<=2026 && photo.year>=facts[name].opened && photo.credit && !photo.gameId,name);
+ assert.ok(photo?.year<=2026 && photo.year>=facts[name].opened && photo.credit && !photo.gameId && !photo.construction,name);
+ if(team.id==='BUF')assert.match(photo.caption,/2026 practice/);
 }
 assert.equal((await modernVenuePhoto('Highmark Stadium',2025)).id,'orchard-park-1973');
 assert.equal((await modernVenuePhoto('Tottenham Hotspur Stadium',2026)).id,'tottenham-stadium');
@@ -39,6 +38,61 @@ for(let y=2023;y<=2026;y++){
  }
 }
 console.log('All explicitly assigned modern neutral venues have a dated reference');
+// Each reviewed photograph must match the evidence and only its approved uses.
+const audit=JSON.parse(fs.readFileSync('docs/batch-10/modern-audit.json'));
+const evidence=JSON.parse(fs.readFileSync('docs/batch-10/modern-photos.json'));
+const approved=audit.records.filter(r=>r.possibleFiles.length);
+assert.equal(approved.length,19);
+const seen=new Set();
+for(const r of approved){
+ const photo=await modernVenuePhoto(r.venue,r.season,0,r.gameId);
+ const expected=evidence.find(p=>p.file===r.possibleFiles[0]);
+ assert.equal(photo.file,expected.file,r.gameId);
+ assert.equal(photo.id,r.photoSiteId);
+ assert.equal(photo.year,r.season);
+ assert.equal(photo.gameId,expected.gameId);
+ for(const key of ['previewUrl','sourcePage','credit','caption','alt'])
+   assert.equal(photo[key],expected[key]);
+ assert.equal(photo.license[1],expected.license?.[1]??expected.rightsSource);
+ assert.equal(photo.exactSeason,true);
+ seen.add(photo.file);
+ for(const year of [r.season-1,r.season+1])
+   assert.notEqual((await modernVenuePhoto(r.venue,year,0,r.gameId))?.file,photo.file);
+ if(photo.gameId){
+   assert.notEqual((await modernVenuePhoto(r.venue,r.season))?.file,photo.file);
+   assert.notEqual((await modernVenuePhoto(r.venue,r.season,0,'other'))?.file,photo.file);
+   assert.notEqual((await modernVenuePhoto('Wembley Stadium',r.season,0,r.gameId))?.file,photo.file);
+ }
+}
+assert.equal(seen.size,6);
+assert.equal((await modernVenuePhoto('Melbourne Cricket Ground',2026)).file,'b/bb/MCG_on_2026_AFL_Grand_Final_day_1.jpg');
+assert.equal(await modernVenuePhoto('Melbourne Cricket Ground',2025),undefined);
+assert.equal((await modernVenuePhoto('Highmark Stadium',2025,2026)),undefined);
+for(const change of audit.changedReferenceChoicesIfHistoricalRowsAppended){
+ for(const year of Object.keys(change.bySeason)){
+   assert.equal((await modernVenuePhoto(change.venue,+year)).file,change.oldFile);
+ }
+}
+// Count regular game selections across every season. A generic building view
+// must never qualify as an event photograph or expand an unreviewed game list.
+let matched=0;
+for(let year=2023;year<=2026;year++){
+ const games=JSON.parse(fs.readFileSync('data/seasons/'+year+'.json')).games;
+ for(const g of games){
+   const name=g.venue?.name??teams.find(t=>t.id===g.home).stadium.name;
+   const photo=await modernVenuePhoto(name,year,0,g.id);
+   assert.ok(photo&&!photo.archiveOnly);
+   if(g.id==='2026-REG-NYJ-BUF'){
+     assert.match(photo.caption,/2026 practice/);
+     assert(!photo.gameId);
+   }else if(seen.has(photo.file)){
+     assert.ok(approved.some(r=>r.gameId===g.id && r.possibleFiles[0]===photo.file));
+     matched++;
+   }
+ }
+}
+assert.equal(matched,18);
+console.log('Six verified modern views, 18 regular games and one postseason match passed');
 // Full route should identify Wisconsin even when some sites omit the state.
 const {routeGeography}=await import('../js/stadium-route.js');
 const contextual=[
@@ -92,4 +146,18 @@ summary.children[0].onerror();
 assert.equal(summary.children.length,0);
 card.children[1].children[0].onerror();
 assert.equal(card.children[1],stats);
+const event=new Element('div');
+await attachModernVenuePhoto(event,'Highmark Stadium',2026,{gameId:'2026-REG-NE-BUF',compact:true});
+const eventPhoto=event.children[0];
+assert.match(eventPhoto.children[0].src,/HighmarkDay/);
+assert.match(eventPhoto.children[1].textContent,/Game photo/);
+assert.match(eventPhoto.children[1].textContent,/Patriots at Bills/);
+const previous=new Element('div');
+await attachModernVenuePhoto(previous,'Lincoln Financial Field',2025,{gameId:'2026-01-11-SF-PHI',exactOnly:true});
+assert.match(previous.children[0].children[0].src,/Lincoln_Financial_Field/);
+const unknown=new Element('div');
+await attachModernVenuePhoto(unknown,'Lincoln Financial Field',2025,{gameId:'unverified',exactOnly:true});
+assert.equal(unknown.children.length,0);
+await attachModernVenuePhoto(unknown,'Lincoln Financial Field',2025,{exactOnly:true});
+assert.equal(unknown.children.length,0);
 console.log('Lazy photo attachment, expansion position and failed image cleanup passed');

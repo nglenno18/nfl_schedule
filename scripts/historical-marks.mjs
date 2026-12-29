@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 const catalog=n=>JSON.parse(readFileSync("docs/historical-marks-"+n+".json"));
 const previous=catalog(6),current=catalog(7),additional=catalog(9);
+const batch10=JSON.parse(readFileSync("docs/batch-10/historical-marks-10.json"));
 const overlap=new Set();
 for(const row of current.marks){
   assert(current.rights[row.rightsId]&&current.availability[row.availability]);
@@ -15,10 +16,10 @@ for(const row of current.marks){
   }
 }
 assert.deepEqual([...overlap].sort(),["CHI","MIN","TEN"]);
-for(const row of additional.marks){
-  assert(additional.rights[row.rightsId]&&additional.availability[row.availability]);
+for(const batch of [additional,batch10]){
+  for(const row of batch.marks)assert(batch.rights[row.rightsId]&&batch.availability[row.availability]);
 }
-export const marks=[...previous.marks.filter(m=>m.start<m.end),...current.marks,...additional.marks];
+export const marks=[...previous.marks.filter(m=>m.start<m.end),...current.marks,...additional.marks,...batch10.marks];
 const slots=new Set();
 for(const {start,end,id} of marks){
   for(let year=start;year<end;year++){

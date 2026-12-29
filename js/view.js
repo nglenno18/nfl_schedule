@@ -112,18 +112,19 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, histori
   }
   if (isDecided(g.matchup) && !hideChip) meta.append(el("span", `chip m-${g.matchup}`, MATCHUP_LABELS[g.matchup] ?? g.matchup));
   card.append(meta);
-  // The open game (favs): a quiet star for each team, to favorite it.
-  if (favs) {
-    // A selected modern game uses its assigned venue first (including
-    // neutral/international games). Never show a speculative venue photo.
-    const venue=g.type==="POST"&&!isDecided(g.venue)?null:stadiumOf(league,g);
-    if(!historical&&venue){
-      // This host moves into the existing scroll region with the rest of
-      // the selected game's metadata when prepareSheet builds the dialog.
+  // Matchup History stores playoff dates and sides in the archive instead
+  // of regular schedule IDs. Only a named venue can qualify a playoff.
+  if ((favs || historical) && g.season>=2023 && g.season<=2026) {
+    const venue=g.type==="POST" ? g.venue?.name : stadiumOf(league,g);
+    const gameId=g.id ?? (g.date && [g.date,g.away,g.home].join("-"));
+    if(venue && gameId){
       const media=el("div","modern-game-media");
       card.append(media);
-      attachModernVenuePhoto(media,venue,g.season,{compact:true});
+      attachModernVenuePhoto(media,venue,g.season,{compact:true,gameId,exactOnly:historical});
     }
+  }
+  // The open game (favs): a quiet star for each team, to favorite it.
+  if (favs) {
     const teams = [g.away, g.home].map((s) => typeof s === "string" && league.teamById.get(s)).filter(Boolean);
     if (teams.length) card.append(el("div", "fav-row", ...teams.map((t) => favButton(t))));
     if(canShowHistory() && teams.length){

@@ -1,5 +1,5 @@
 // Use only the reviewed photo catalog and explicit building identities.
-// These are dated *reference* views, not season-specific game photography.
+// A game photograph requires an exact season, building and event ID.
 // In particular Buffalo's 2026 building is not the 1973 Highmark Stadium.
 import {modernPhotos} from "./modern-venue-photos.js";
 const ids={
@@ -25,13 +25,21 @@ const ids={
   "Croke Park":"croke-park","Arena Corinthians":"arena-corinthians",
   "Deutsche Bank Park":"deutsche-bank-park","Olympiastadion":"olympiastadion-berlin"
 };
-export async function modernVenuePhoto(name,season,opened=0){
+export async function modernVenuePhoto(name,season,opened=0,gameId,exactOnly=false){
   if(!Number.isInteger(season)||season<2023||season>2026)return;
   const id=name==="Highmark Stadium"?season<2026?"orchard-park-1973":"orchard-park-2026":ids[name];
-  if(!id)return;
-  // Lazy load only when a selected venue or game needs its photo.
+  if(!id || (exactOnly && !gameId))return;
+  // The archive's exactSeason flag also guards its timeline. Limit the
+  // new exact-year rule to modern records so earlier references stay intact.
+  const exact=modernPhotos.filter(p=>p.id===id && p.exactSeason && p.year===season && p.year>=opened);
+  const event=gameId && exact.find(p=>p.gameId===gameId);
+  if(event)return event;
+  const reference=exact.find(p=>!p.gameId && (!gameId || p.eligibleGames?.includes(gameId)));
+  if(reference || exactOnly)return reference;
+  // Lazy load the older reference catalog only when no exact view applies.
   const {reviewedPhotos}=await import("./period-photos.js");
-  return [...reviewedPhotos,...modernPhotos].filter(p=>p.id===id&&!p.gameId&&p.kind!=="program"&&(p.year>=opened||p.construction)&&p.year<=season)
+  return [...reviewedPhotos,...modernPhotos.filter(p=>!p.exactSeason)].filter(p=>p.id===id &&
+    !p.archiveOnly && !p.gameId && p.kind!=="program" && p.year>=opened && p.year<=season)
     .sort((a,b)=>b.year-a.year)[0];
 }
 
@@ -46,7 +54,7 @@ function picture(photo,cls){
   img.alt=photo.alt;
   img.loading="lazy";
   img.referrerPolicy="no-referrer";
-  img.title="Reference photograph · "+photo.caption+" · "+photo.byline;
+  img.title=(photo.gameId?"Game photo":"Stadium reference")+" · "+photo.caption+" · "+photo.byline;
   img.src=photo.previewUrl??"https://upload.wikimedia.org/wikipedia/commons/"+
     (photo.thumb?"thumb/"+photo.file+"/960px-"+photo.file.split("/").pop():photo.file);
   return img;
@@ -54,7 +62,7 @@ function picture(photo,cls){
 function figure(photo,compact){
   const view=element("figure","modern-venue-photo"+(compact?" compact":""));
   const image=picture(photo,"");
-  const caption=element("figcaption","", "Stadium reference · "+photo.caption+" · "+photo.byline+" · Display cropped to fit. ");
+  const caption=element("figcaption","",image.title+" · Display cropped to fit. ");
   const link=element("a","","Image source ↗");
   link.href=photo.sourcePage??"https://commons.wikimedia.org/wiki/File:"+photo.file.split("/").pop();
   link.target="_blank";
@@ -73,19 +81,14 @@ function figure(photo,compact){
 // Keep an unobtrusive collapsed thumbnail and an attributed larger view.
 // Missing or failed photos reserve no space, and disconnected cards cannot
 // be repopulated by a slower request from the previous game.
-export async function attachModernVenuePhoto(container,name,season,{opened=0,summary,after=summary,compact=false}={}){
+export async function attachModernVenuePhoto(container,name,season,{opened=0,summary,after=summary,compact=false,gameId,exactOnly=false}={}){
   try{
-    const photo=await modernVenuePhoto(name,season,opened);
+    const photo=await modernVenuePhoto(name,season,opened,gameId,exactOnly);
     if(!photo||!container.isConnected)return;
     if(summary){
       const img=picture(photo,"modern-venue-thumb");
       img.onerror=()=>img.remove();
-      if(photo.construction){
-        const wrap=element("span","modern-construction-thumb");
-        wrap.append(img,element("small","","2025 construction"));
-        img.onerror=()=>wrap.remove();
-        summary.prepend(wrap);
-      }else summary.prepend(img);
+      summary.prepend(img);
     }
     const view=figure(photo,compact);
     if(after?.parentElement===container)after.after(view);

@@ -30,6 +30,16 @@ const add = evidence('period-photos'), modern = evidence('modern-photos'), exter
 const holds = evidence('period-photo-holds-10'), links = evidence('period-media-supplement');
 const candidates = evidence('historical-marks-10');
 const allPhotos = [...add,...external,...modern];
+// After release, adding the proposals to the live catalog again would
+// duplicate records and overwrite the pre-integration gap rankings.
+if(base.some(p=>p.archiveOnly)){
+  if(process.argv.includes('--write'))
+    throw Error('The Batch 10 projections are frozen. Reproduce them at commit 820aab6.');
+  await import('./test-archive-10.mjs');
+  await import('./test-adaptive-stadium-map.mjs');
+  console.log('Verified active media. The original projection is preserved at 820aab6.');
+  process.exit(0);
+}
 const sites = read('data/history/sites');
 supplement(sites.sites,read('data/history/venue-facts'));
 const recent = read('data/matchup-history').games;

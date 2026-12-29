@@ -6,29 +6,29 @@
   "totals": {
     "games": 16492,
     "mapped": 16346,
-    "illustratedCards": 1668,
-    "photoEligible": 1641,
-    "datedMarkAppearances": 14008,
+    "illustratedCards": 2018,
+    "photoEligible": 1991,
+    "datedMarkAppearances": 14016,
     "namedWithoutPoint": 121,
     "highAdditions": 9448,
     "illustrationEligible": 8,
     "mediumAdditions": 419,
     "unknown": 25,
-    "eventPhotos": 63,
+    "eventPhotos": 69,
     "programEligible": 27
   },
   "regular": {
     "games": 15901,
     "mapped": 15755,
-    "illustratedCards": 1604,
-    "photoEligible": 1589,
-    "datedMarkAppearances": 13452,
+    "illustratedCards": 1934,
+    "photoEligible": 1919,
+    "datedMarkAppearances": 13460,
     "namedWithoutPoint": 121,
     "highAdditions": 9199,
     "illustrationEligible": 8,
     "mediumAdditions": 415,
     "unknown": 25,
-    "eventPhotos": 59,
+    "eventPhotos": 64,
     "programEligible": 13
   },
   "bySeason": {
@@ -54,7 +54,7 @@
       "namedWithoutPoint": 14,
       "highAdditions": 69,
       "mapped": 59,
-      "datedMarkAppearances": 23,
+      "datedMarkAppearances": 31,
       "illustratedCards": 8,
       "illustrationEligible": 8,
       "mediumAdditions": 4,
@@ -367,8 +367,8 @@
     "1955": {
       "games": 73,
       "mapped": 73,
-      "illustratedCards": 20,
-      "photoEligible": 18,
+      "illustratedCards": 26,
+      "photoEligible": 24,
       "highAdditions": 72,
       "programEligible": 2
     },
@@ -628,8 +628,8 @@
       "mapped": 233,
       "highAdditions": 229,
       "datedMarkAppearances": 269,
-      "illustratedCards": 16,
-      "photoEligible": 16,
+      "illustratedCards": 34,
+      "photoEligible": 34,
       "mediumAdditions": 3
     },
     "1986": {
@@ -705,8 +705,8 @@
     "1994": {
       "games": 235,
       "mapped": 235,
-      "illustratedCards": 31,
-      "photoEligible": 31,
+      "illustratedCards": 47,
+      "photoEligible": 47,
       "highAdditions": 220,
       "datedMarkAppearances": 284,
       "mediumAdditions": 5,
@@ -764,29 +764,31 @@
       "games": 259,
       "mapped": 259,
       "datedMarkAppearances": 231,
-      "illustratedCards": 9,
-      "photoEligible": 9
+      "illustratedCards": 10,
+      "photoEligible": 10,
+      "eventPhotos": 1
     },
     "2002": {
       "games": 267,
       "mapped": 267,
-      "datedMarkAppearances": 230,
-      "illustratedCards": 18,
-      "photoEligible": 18
+      "illustratedCards": 35,
+      "photoEligible": 35,
+      "datedMarkAppearances": 230
     },
     "2003": {
       "games": 267,
       "mapped": 267,
       "datedMarkAppearances": 234,
-      "illustratedCards": 35,
-      "photoEligible": 35
+      "illustratedCards": 43,
+      "photoEligible": 43
     },
     "2004": {
       "games": 267,
       "mapped": 267,
       "datedMarkAppearances": 248,
-      "illustratedCards": 32,
-      "photoEligible": 32
+      "illustratedCards": 41,
+      "photoEligible": 41,
+      "eventPhotos": 1
     },
     "2005": {
       "games": 267,
@@ -800,16 +802,16 @@
     "2006": {
       "games": 267,
       "mapped": 267,
-      "illustratedCards": 65,
-      "photoEligible": 65,
+      "illustratedCards": 82,
+      "photoEligible": 82,
       "datedMarkAppearances": 252,
       "eventPhotos": 1
     },
     "2007": {
       "games": 267,
       "mapped": 266,
-      "illustratedCards": 35,
-      "photoEligible": 35,
+      "illustratedCards": 85,
+      "photoEligible": 85,
       "datedMarkAppearances": 248,
       "namedWithoutPoint": 1,
       "eventPhotos": 1
@@ -827,23 +829,23 @@
       "games": 267,
       "mapped": 266,
       "datedMarkAppearances": 268,
-      "illustratedCards": 27,
-      "photoEligible": 27,
+      "illustratedCards": 59,
+      "photoEligible": 59,
       "namedWithoutPoint": 1
     },
     "2010": {
       "games": 267,
       "mapped": 266,
       "datedMarkAppearances": 265,
-      "illustratedCards": 26,
-      "photoEligible": 26,
+      "illustratedCards": 45,
+      "photoEligible": 45,
       "namedWithoutPoint": 1
     },
     "2011": {
       "games": 267,
       "mapped": 266,
-      "illustratedCards": 38,
-      "photoEligible": 38,
+      "illustratedCards": 46,
+      "photoEligible": 46,
       "datedMarkAppearances": 265,
       "namedWithoutPoint": 1
     },
@@ -851,16 +853,16 @@
       "games": 267,
       "mapped": 266,
       "datedMarkAppearances": 264,
-      "namedWithoutPoint": 1,
-      "illustratedCards": 2,
-      "photoEligible": 2
+      "illustratedCards": 19,
+      "photoEligible": 19,
+      "namedWithoutPoint": 1
     },
     "2013": {
       "games": 267,
       "mapped": 265,
       "datedMarkAppearances": 249,
-      "illustratedCards": 28,
-      "photoEligible": 28,
+      "illustratedCards": 45,
+      "photoEligible": 45,
       "namedWithoutPoint": 2
     },
     "2014": {
@@ -875,24 +877,25 @@
       "games": 267,
       "mapped": 264,
       "datedMarkAppearances": 234,
-      "illustratedCards": 12,
-      "photoEligible": 12,
+      "illustratedCards": 28,
+      "photoEligible": 28,
       "namedWithoutPoint": 3
     },
     "2016": {
       "games": 267,
       "mapped": 263,
       "datedMarkAppearances": 250,
-      "illustratedCards": 12,
-      "photoEligible": 12,
-      "namedWithoutPoint": 4
+      "illustratedCards": 37,
+      "photoEligible": 37,
+      "namedWithoutPoint": 4,
+      "eventPhotos": 1
     },
     "2017": {
       "games": 267,
       "mapped": 262,
       "datedMarkAppearances": 250,
-      "illustratedCards": 22,
-      "photoEligible": 22,
+      "illustratedCards": 38,
+      "photoEligible": 38,
       "namedWithoutPoint": 5
     },
     "2018": {
@@ -907,21 +910,23 @@
       "games": 267,
       "mapped": 262,
       "datedMarkAppearances": 253,
-      "illustratedCards": 13,
-      "photoEligible": 13,
+      "illustratedCards": 23,
+      "photoEligible": 23,
       "namedWithoutPoint": 5,
-      "eventPhotos": 1
+      "eventPhotos": 2
     },
     "2020": {
       "games": 269,
       "mapped": 269,
-      "datedMarkAppearances": 270
+      "datedMarkAppearances": 270,
+      "illustratedCards": 8,
+      "photoEligible": 8
     },
     "2021": {
       "games": 285,
       "mapped": 283,
-      "illustratedCards": 50,
-      "photoEligible": 50,
+      "illustratedCards": 70,
+      "photoEligible": 70,
       "datedMarkAppearances": 268,
       "namedWithoutPoint": 2
     },
@@ -929,8 +934,9 @@
       "games": 284,
       "mapped": 279,
       "datedMarkAppearances": 250,
-      "illustratedCards": 13,
-      "photoEligible": 13,
+      "illustratedCards": 33,
+      "photoEligible": 33,
+      "eventPhotos": 2,
       "namedWithoutPoint": 5
     }
   },
@@ -940,7 +946,7 @@
       "mapped": 669,
       "illustratedCards": 162,
       "photoEligible": 153,
-      "datedMarkAppearances": 115,
+      "datedMarkAppearances": 123,
       "namedWithoutPoint": 79,
       "highAdditions": 479,
       "illustrationEligible": 8,
@@ -976,8 +982,8 @@
       "games": 741,
       "mapped": 740,
       "highAdditions": 710,
-      "illustratedCards": 108,
-      "photoEligible": 101,
+      "illustratedCards": 114,
+      "photoEligible": 107,
       "unknown": 1,
       "mediumAdditions": 17,
       "eventPhotos": 2,
@@ -1009,8 +1015,8 @@
       "mapped": 2224,
       "highAdditions": 2194,
       "datedMarkAppearances": 2591,
-      "illustratedCards": 110,
-      "photoEligible": 110,
+      "illustratedCards": 128,
+      "photoEligible": 128,
       "mediumAdditions": 20,
       "eventPhotos": 2
     },
@@ -1019,8 +1025,8 @@
       "mapped": 2438,
       "highAdditions": 2123,
       "datedMarkAppearances": 2875,
-      "illustratedCards": 116,
-      "photoEligible": 116,
+      "illustratedCards": 132,
+      "photoEligible": 132,
       "mediumAdditions": 38,
       "eventPhotos": 6
     },
@@ -1028,27 +1034,28 @@
       "games": 2654,
       "mapped": 2650,
       "datedMarkAppearances": 2443,
-      "illustratedCards": 366,
-      "photoEligible": 366,
-      "namedWithoutPoint": 4,
-      "eventPhotos": 9
+      "illustratedCards": 500,
+      "photoEligible": 500,
+      "eventPhotos": 11,
+      "namedWithoutPoint": 4
     },
     "2010": {
       "games": 2670,
       "mapped": 2642,
       "datedMarkAppearances": 2532,
-      "illustratedCards": 184,
-      "photoEligible": 184,
+      "illustratedCards": 312,
+      "photoEligible": 312,
       "namedWithoutPoint": 28,
-      "eventPhotos": 1
+      "eventPhotos": 3
     },
     "2020": {
       "games": 838,
       "mapped": 831,
       "datedMarkAppearances": 788,
-      "illustratedCards": 63,
-      "photoEligible": 63,
-      "namedWithoutPoint": 7
+      "illustratedCards": 111,
+      "photoEligible": 111,
+      "namedWithoutPoint": 7,
+      "eventPhotos": 2
     }
   },
   "byParticipant": {
@@ -1069,6 +1076,7 @@
       "photoEligible": 13,
       "highAdditions": 51,
       "namedWithoutPoint": 5,
+      "datedMarkAppearances": 8,
       "illustrationEligible": 1,
       "unknown": 1,
       "mediumAdditions": 16,
@@ -1108,8 +1116,8 @@
       "games": 1415,
       "mapped": 1398,
       "datedMarkAppearances": 635,
-      "illustratedCards": 185,
-      "photoEligible": 183,
+      "illustratedCards": 194,
+      "photoEligible": 192,
       "highAdditions": 912,
       "namedWithoutPoint": 6,
       "eventPhotos": 14,
@@ -1146,8 +1154,8 @@
     "CHI": {
       "games": 1484,
       "mapped": 1476,
-      "illustratedCards": 267,
-      "photoEligible": 254,
+      "illustratedCards": 395,
+      "photoEligible": 382,
       "highAdditions": 990,
       "illustrationEligible": 8,
       "eventPhotos": 20,
@@ -1246,10 +1254,10 @@
       "mapped": 1474,
       "highAdditions": 973,
       "mediumAdditions": 53,
-      "illustratedCards": 139,
-      "photoEligible": 134,
+      "illustratedCards": 231,
+      "photoEligible": 226,
       "unknown": 2,
-      "eventPhotos": 5,
+      "eventPhotos": 7,
       "programEligible": 8,
       "datedMarkAppearances": 1030,
       "namedWithoutPoint": 1
@@ -1394,9 +1402,9 @@
       "games": 1438,
       "mapped": 1433,
       "highAdditions": 974,
-      "illustratedCards": 183,
-      "photoEligible": 180,
-      "eventPhotos": 16,
+      "illustratedCards": 235,
+      "photoEligible": 232,
+      "eventPhotos": 17,
       "mediumAdditions": 33,
       "namedWithoutPoint": 5,
       "programEligible": 4,
@@ -1466,8 +1474,8 @@
       "mapped": 1332,
       "highAdditions": 897,
       "mediumAdditions": 27,
-      "illustratedCards": 136,
-      "photoEligible": 131,
+      "illustratedCards": 161,
+      "photoEligible": 156,
       "programEligible": 7,
       "unknown": 1,
       "datedMarkAppearances": 839,
@@ -1496,8 +1504,8 @@
       "games": 1327,
       "mapped": 1326,
       "highAdditions": 898,
-      "illustratedCards": 129,
-      "photoEligible": 127,
+      "illustratedCards": 143,
+      "photoEligible": 141,
       "mediumAdditions": 13,
       "programEligible": 5,
       "eventPhotos": 1,
@@ -1516,8 +1524,8 @@
     "PIT": {
       "games": 1317,
       "mapped": 1316,
-      "illustratedCards": 158,
-      "photoEligible": 158,
+      "illustratedCards": 168,
+      "photoEligible": 168,
       "highAdditions": 875,
       "mediumAdditions": 12,
       "eventPhotos": 2,
@@ -1529,8 +1537,8 @@
       "mapped": 1307,
       "highAdditions": 856,
       "mediumAdditions": 21,
-      "illustratedCards": 149,
-      "photoEligible": 147,
+      "illustratedCards": 163,
+      "photoEligible": 161,
       "namedWithoutPoint": 2,
       "eventPhotos": 3,
       "programEligible": 2,
@@ -1546,8 +1554,8 @@
       "games": 1270,
       "mapped": 1262,
       "highAdditions": 824,
-      "illustratedCards": 122,
-      "photoEligible": 120,
+      "illustratedCards": 128,
+      "photoEligible": 126,
       "unknown": 3,
       "mediumAdditions": 19,
       "namedWithoutPoint": 5,
@@ -1597,8 +1605,8 @@
       "games": 1069,
       "mapped": 1068,
       "highAdditions": 661,
-      "illustratedCards": 83,
-      "photoEligible": 77,
+      "illustratedCards": 93,
+      "photoEligible": 87,
       "eventPhotos": 3,
       "mediumAdditions": 8,
       "programEligible": 6,
@@ -1616,8 +1624,8 @@
       "games": 1143,
       "mapped": 1139,
       "highAdditions": 726,
-      "illustratedCards": 84,
-      "photoEligible": 83,
+      "illustratedCards": 105,
+      "photoEligible": 104,
       "programEligible": 1,
       "mediumAdditions": 6,
       "namedWithoutPoint": 4,
@@ -1634,8 +1642,8 @@
       "games": 1095,
       "mapped": 1094,
       "highAdditions": 665,
-      "illustratedCards": 63,
-      "photoEligible": 61,
+      "illustratedCards": 72,
+      "photoEligible": 70,
       "programEligible": 2,
       "mediumAdditions": 9,
       "eventPhotos": 1,
@@ -1648,8 +1656,8 @@
       "highAdditions": 610,
       "datedMarkAppearances": 1030,
       "mediumAdditions": 10,
-      "illustratedCards": 86,
-      "photoEligible": 85,
+      "illustratedCards": 99,
+      "photoEligible": 98,
       "programEligible": 1,
       "eventPhotos": 3,
       "namedWithoutPoint": 1
@@ -1659,8 +1667,8 @@
       "mapped": 1000,
       "highAdditions": 587,
       "datedMarkAppearances": 1003,
-      "illustratedCards": 68,
-      "photoEligible": 68,
+      "illustratedCards": 96,
+      "photoEligible": 96,
       "mediumAdditions": 7,
       "namedWithoutPoint": 3
     },
@@ -1668,8 +1676,8 @@
       "games": 906,
       "mapped": 904,
       "highAdditions": 497,
-      "illustratedCards": 80,
-      "photoEligible": 80,
+      "illustratedCards": 86,
+      "photoEligible": 86,
       "mediumAdditions": 6,
       "eventPhotos": 2,
       "datedMarkAppearances": 85,
@@ -1678,8 +1686,8 @@
     "NO": {
       "games": 891,
       "mapped": 888,
-      "illustratedCards": 73,
-      "photoEligible": 73,
+      "illustratedCards": 79,
+      "photoEligible": 79,
       "highAdditions": 480,
       "datedMarkAppearances": 607,
       "mediumAdditions": 6,
@@ -1691,17 +1699,17 @@
       "mapped": 849,
       "highAdditions": 446,
       "mediumAdditions": 6,
-      "illustratedCards": 65,
-      "photoEligible": 65,
-      "eventPhotos": 2,
+      "illustratedCards": 76,
+      "photoEligible": 76,
+      "eventPhotos": 3,
       "namedWithoutPoint": 3
     },
     "LV": {
       "games": 865,
       "mapped": 860,
       "highAdditions": 463,
-      "illustratedCards": 95,
-      "photoEligible": 95,
+      "illustratedCards": 103,
+      "photoEligible": 103,
       "mediumAdditions": 4,
       "eventPhotos": 2,
       "namedWithoutPoint": 5
@@ -1711,8 +1719,8 @@
       "mapped": 849,
       "highAdditions": 446,
       "datedMarkAppearances": 811,
-      "illustratedCards": 62,
-      "photoEligible": 62,
+      "illustratedCards": 74,
+      "photoEligible": 74,
       "mediumAdditions": 4,
       "eventPhotos": 1,
       "namedWithoutPoint": 2
@@ -1722,10 +1730,10 @@
       "mapped": 866,
       "highAdditions": 456,
       "datedMarkAppearances": 428,
-      "illustratedCards": 63,
-      "photoEligible": 63,
+      "illustratedCards": 72,
+      "photoEligible": 72,
       "mediumAdditions": 5,
-      "eventPhotos": 3,
+      "eventPhotos": 4,
       "namedWithoutPoint": 2
     },
     "BUF": {
@@ -1734,8 +1742,8 @@
       "highAdditions": 452,
       "datedMarkAppearances": 859,
       "mediumAdditions": 8,
-      "illustratedCards": 44,
-      "photoEligible": 44,
+      "illustratedCards": 87,
+      "photoEligible": 87,
       "namedWithoutPoint": 1
     },
     "KC": {
@@ -1743,10 +1751,10 @@
       "mapped": 858,
       "highAdditions": 446,
       "mediumAdditions": 6,
-      "illustratedCards": 68,
-      "photoEligible": 68,
+      "illustratedCards": 113,
+      "photoEligible": 113,
       "datedMarkAppearances": 831,
-      "eventPhotos": 2,
+      "eventPhotos": 6,
       "namedWithoutPoint": 2
     },
     "MIA": {
@@ -1754,8 +1762,8 @@
       "mapped": 863,
       "highAdditions": 461,
       "mediumAdditions": 7,
-      "illustratedCards": 49,
-      "photoEligible": 49,
+      "illustratedCards": 61,
+      "photoEligible": 61,
       "datedMarkAppearances": 547,
       "namedWithoutPoint": 5
     },
@@ -1765,8 +1773,8 @@
       "highAdditions": 449,
       "mediumAdditions": 4,
       "datedMarkAppearances": 457,
-      "illustratedCards": 66,
-      "photoEligible": 66,
+      "illustratedCards": 78,
+      "photoEligible": 78,
       "eventPhotos": 3,
       "namedWithoutPoint": 3
     },
@@ -1774,37 +1782,39 @@
       "games": 861,
       "mapped": 860,
       "highAdditions": 452,
-      "illustratedCards": 100,
-      "photoEligible": 100,
+      "illustratedCards": 108,
+      "photoEligible": 108,
       "mediumAdditions": 5,
       "datedMarkAppearances": 307,
-      "namedWithoutPoint": 1
+      "namedWithoutPoint": 1,
+      "eventPhotos": 1
     },
     "NYJ": {
       "games": 848,
       "mapped": 846,
       "highAdditions": 440,
       "mediumAdditions": 9,
-      "illustratedCards": 70,
-      "photoEligible": 70,
+      "illustratedCards": 119,
+      "photoEligible": 119,
       "datedMarkAppearances": 320,
+      "eventPhotos": 1,
       "namedWithoutPoint": 2
     },
     "SEA": {
       "games": 778,
       "mapped": 776,
       "highAdditions": 357,
-      "illustratedCards": 86,
-      "photoEligible": 86,
+      "illustratedCards": 101,
+      "photoEligible": 101,
       "mediumAdditions": 6,
-      "eventPhotos": 2,
+      "eventPhotos": 3,
       "namedWithoutPoint": 2
     },
     "TB": {
       "games": 764,
       "mapped": 760,
-      "illustratedCards": 78,
-      "photoEligible": 78,
+      "illustratedCards": 83,
+      "photoEligible": 83,
       "highAdditions": 355,
       "mediumAdditions": 6,
       "eventPhotos": 1,
@@ -1816,8 +1826,8 @@
       "highAdditions": 62,
       "mediumAdditions": 4,
       "datedMarkAppearances": 266,
-      "illustratedCards": 23,
-      "photoEligible": 23,
+      "illustratedCards": 30,
+      "photoEligible": 30,
       "namedWithoutPoint": 1
     },
     "JAX": {
@@ -1825,8 +1835,8 @@
       "mapped": 457,
       "highAdditions": 68,
       "datedMarkAppearances": 70,
-      "illustratedCards": 36,
-      "photoEligible": 36,
+      "illustratedCards": 44,
+      "photoEligible": 44,
       "mediumAdditions": 2,
       "namedWithoutPoint": 9
     },
@@ -1834,8 +1844,8 @@
       "games": 462,
       "mapped": 461,
       "highAdditions": 47,
-      "illustratedCards": 27,
-      "photoEligible": 27,
+      "illustratedCards": 34,
+      "photoEligible": 34,
       "eventPhotos": 1,
       "mediumAdditions": 1,
       "namedWithoutPoint": 1
@@ -1843,8 +1853,8 @@
     "HOU": {
       "games": 348,
       "mapped": 346,
-      "illustratedCards": 25,
-      "photoEligible": 25,
+      "illustratedCards": 31,
+      "photoEligible": 31,
       "namedWithoutPoint": 2
     }
   },
@@ -2071,15 +2081,6 @@
       "first": 1975,
       "last": 2001,
       "games": 212
-    },
-    {
-      "id": "kezar-stadium",
-      "names": [
-        "Kezar Stadium"
-      ],
-      "first": 1950,
-      "last": 1970,
-      "games": 138
     },
     {
       "id": "franklin-field",
@@ -2784,23 +2785,24 @@
   ],
   "display": {
     "scheduledVenues": 167,
-    "venuesWithGeneralView": 88,
-    "venuesWithoutGeneralView": 79,
-    "eligibleVenueFiles": 238,
+    "venuesWithGeneralView": 89,
+    "venuesWithoutGeneralView": 78,
+    "eligibleVenueFiles": 280,
     "eligibleProgramFiles": 27,
     "eligibleIllustrations": 1,
-    "facilityIds": 92,
+    "facilityIds": 93,
     "gameWindow": {
-      "datedDesigns": 51,
-      "datedTeamSeasons": 872
+      "datedDesigns": 52,
+      "datedTeamSeasons": 873
     },
     "datedDesigns": {
       "Primary logo": 21,
       "Wordmark": 24,
       "Helmet mark": 2,
       "Championship graphic": 1,
-      "Alternate logo": 4
+      "Alternate logo": 4,
+      "Program graphic": 1
     },
-    "datedTeamSeasons": 931
+    "datedTeamSeasons": 932
   }
 }

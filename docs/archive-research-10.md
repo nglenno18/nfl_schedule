@@ -1,8 +1,8 @@
 # Batch 10 • Period stadium photography and team marks
 
-December 29, 2026 · [Baseline](verified-coverage.json) · [Ranked gaps](batch-10/venue-seasons.csv) · [Projected coverage and game IDs](batch-10/coverage.json) · [Next queue](batch-10/remaining.csv)
+December 29, 2026 · [Current coverage](verified-coverage.json) · [Ranked gaps](batch-10/venue-seasons.csv) · [Projected coverage and game IDs](batch-10/coverage.json) · [Next queue](batch-10/remaining.csv)
 
-**Research only.** The current archive qualifies 1,668 games. In a disposable copy, 41 photographs raised this to 2,000. A further 18 depend on supporting one specific New Jersey aerial. No app files, approved registers, venue assignments, franchise histories, discrepancy notices or game IDs changed. No remote publication, PR, merge to main or deployment.
+**Research baseline, before [activation](#activation-after-pr-144).** The original archive qualified 1,668 games. In a disposable copy, 41 photographs raised this to 2,000. The separate New Jersey aerial added 18 in the projection. The research-only release in #144 left the app unchanged. See the activation section for the subsequent integration.
 
 ## What changed since Batch 9
 
@@ -77,6 +77,16 @@ Both Detroit leads, the St. Louis script and the San Francisco design remain hel
 
 ## Verification and handoff
 
-Run `node scripts/verified-coverage.mjs` then `node scripts/research-batch-10.mjs` from the repository root at the recorded base with this patch applied. The second command checks frozen reports and probes offline and runs the original builders and selectors in a temporary directory. Its optional `--write` updates only the research reports. The link builder uses the supplement alone because the full private source dump is outside this checkout.
+To reproduce the original projection, run `node scripts/verified-coverage.mjs` then `node scripts/research-batch-10.mjs` at the research merge `820aab6`. The second command checks frozen reports and probes offline and runs the original builders and selectors in a temporary directory. Its optional `--write` updates only the research reports. The link builder uses the supplement alone because the full private source dump is outside this checkout.
 
 Targeted checks passed for results, archive photographs, Batches 7–9, historical marks, period media, stadium history, adaptive stadium maps and routes. The audit checks event matches, neighboring years, the Buffalo switch, duplicates, held records, the baseline, proposed gains and preservation of unknown and unmapped lists. Live mobile, browser and production checks remain outside the research scope. Recheck network responses, licenses and attribution before any separately authorized integration.
+
+## Activation after PR #144
+
+The owner approved activation, merge and deployment. The isolated checkout above now uses `feature/activate-media-10-4f6c` from `820aab602480dcb03a7c2f08cd27b9ad3e3cd66d`. See the activation PR for the release head, merge and Pages status.
+
+- The [active register](../data/history/period-photos.json) adds 42 exact-season entries. The builder pins the 1985 NJ crop and metadata page. Only the six matching events receive game-specific imagery. The [live-data recount](verified-coverage.json) reaches 2,018 illustrated games, including 1,991 photo-eligible games. All 350 newly eligible game IDs matched the projection. The original 25 unknown and 121 unmapped records remain unchanged.
+- The 1922 Dayton program graphic is the 53rd distinct dated design through 2026. The former undated fallback is retired. The display omits it in other years and the timeline does not claim a logo change. No held or link-only image was activated.
+- Historical additions cannot replace any modern reference. All six modern images are limited to their reviewed season, venue and event or list of eligible games. They match 18 completed regular-season games and one playoff game. The separately scheduled Week 18 Jets visit can show the same labeled Buffalo practice view. It is excluded from the completed count. Melbourne now shows the exterior. The 1973 and 2026 Buffalo buildings stay separate.
+- All 49 image requests returned decodable images. Nine thumbnails required a retry. Browser checks used those retrieved files locally. The seven archive examples and Dayton in 1921–23 passed at 375 and 1280 pixels. All six modern photos and the January playoff passed at 320, 375 and 1280. External delivery remains subject to the hosts’ availability.
+- Run `node scripts/verified-coverage.mjs`, `node scripts/research-batch-10.mjs`, `node scripts/test-historical-marks.mjs` and `python scripts/test-archive-10-ui.py` for the release checks. The research script now verifies active data and protects the original projection against overwrites. Set `CHROMIUM` to the browser executable and `ARCHIVE10_PREVIEWS` to a directory of verified previews for offline image checks. Without a cache, the UI test checks selection and layout with stand-ins.
