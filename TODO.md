@@ -360,4 +360,5 @@ PR #122 merged and deployed as 05af108. GitHub Pages and archive checks succeede
 #### Verified archive release • December 28, 2026
 
 - [x] Owner authorized merging and deploying the verified research at local checkpoint 755c9df. The release also disables automatic image lookup for the new annotations and 81 new venue labels. Only previously curated images are eligible to appear for them. The release preserves the Round 4 interface merged in PR #123 and adds the remaining 201 annotations. The counts above for that earlier build are superseded by 15,983 mapped, 107 named without a usable pin and 402 without a verified venue.
-- [ ] Check the merged revision and its Pages deployment. Record the PR and observed result in the handoff. Keep the new 1924 and 1926 research separate until reviewed.
+- [x] [PR #124](https://github.com/nglenno18/nfl_schedule/pull/124) merged as d9b6307. [Pages run 134](https://github.com/nglenno18/nfl_schedule/actions/runs/52432290882) succeeded. The live browser loaded the new 1934 explanation with the older field registry. Apply the existing asset versioning to the three linked venue files and verify the live date and field together.
+- [ ] Keep 1924, 1926 and later follow-up evidence separate pending review. Continue the two named disputes for 1927 and 1950.

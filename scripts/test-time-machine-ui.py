@@ -19,6 +19,7 @@ with sync_playwright() as pw:
         assert not history_requests
         page.locator("#history-open").click()
         page.locator("#tm-map svg").wait_for()
+        assert any("/data/history/playback-index.json?v=" in url for url in history_requests)
         assert page.locator("#tm-year").input_value()=="2026"
         # Shared venue has a chooser; keyboard is equivalent to a pin tap.
         marker=page.locator('#tm-map [role=button][aria-label="MetLife Stadium documented venue"]')

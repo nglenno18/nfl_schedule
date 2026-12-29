@@ -72,7 +72,9 @@ function saved() {
 let pendingVisit;
 export async function renderArchive(root,years,focus,signal,focusGame="",prior={},league,pages) {
   async function read(file) {
-    const response=await fetch(new URL("../data/"+file,import.meta.url),{signal});
+    const path="../data/"+file;
+    const url=import.meta.resolve?.(path) ?? new URL(path,import.meta.url);
+    const response=await fetch(url,{signal,cache:"no-cache"});
     if(!response.ok) throw Error(file);
     return response.json();
   }
