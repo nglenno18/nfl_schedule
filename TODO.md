@@ -302,6 +302,11 @@ Local implementation evidence: base cd69940, branch feature/history-round2-81-86
 
 No remote change authorized. Await explicit approval to publish, merge or deploy.
 
+#### Historical schedule research notes
+- [x] Show the 1927 Yankees–Bulldogs venue disagreement and 1934 Dodgers–Lions date disagreement when a selected range and filters include those games. Keep the original dates, identifiers, counts, unknown locations and visit rules. Include source links and quick navigation. Scope authorized locally, publishing and deployment pending separate approval.
+- [x] Verified both notices at 375 and 1280 px, range navigation, unrelated team, opponent and venue filtering, excluded years, original game cards, no save action and no pin. Local branch feature/two-game-notes-c047 based on the PR #122 snapshot b75b0fc. No historical data changed.
+- [ ] Confirm the field for the 1927 Yankees–Bulldogs game and reconcile the 1934 Dodgers–Lions date before retiring the notices. Preserve legacy references during any future correction.
+
 #### 87–92 — Owner refinement round 3 (2026-12-28; approved local build)
 
 Owner feedback following the approved local 81–86 build (implementation commit 53c819f, not published). Owner approved implementation of all six items. Maintain the owner-only boundaries and public schedules from 1920.
@@ -320,3 +325,28 @@ Owner feedback following the approved local 81–86 build (implementation commit
 - 91, 92 — First game selected initially. Game arrows, range input, details, calendar and bracket share selection. Calendar immediately follows the map. Removed automatic season playback. The separate owner Time Machine retains playback. Independent review found lost keyboard focus on stadium steps and scrolling to the wrong team row. Both fixed and covered by regression tests.
 - Passed Chromium at 375 and 1280 px with the round 3, round 2, stadium history, season history, era, results, access and Time Machine UI scripts. Includes touch emulation, rapid slider input, keyboard, reduced motion, missing venues, saved visits, account transitions and media fixtures. Node era, history, round 2, ownership, results, stadium history and Time Machine checks passed, along with schedule validation, asset stamps and diff whitespace checks.
 - [ ] Continue independent venue research, conflicting source reconciliation and authentic period media coverage. Physical device, real sign-in and live media delivery remain untested. Keep Phases 5–6, global navigation, #80 and the earlier introduction overflow separate.
+
+#### Verified archive integration • local branch feature/verified-archive-c047
+
+- [x] Carry the range- and filter-aware 1927 and 1934 notices into the PR #122 snapshot in isolation from the next map and bracket work.
+- [x] Add corroborated, game-specific locations and evidence. Rebuild coverage and playback, preserving existing sites, scores, dates, identity keys and unknowns.
+- [x] Connect dated franchise evidence, venue histories and credited period references. Keep unresolved permissions out of embedded imagery.
+- [x] Verify the integrated experience on mobile and desktop. Keep the research queue, local handoff and any release decision separate.
+- Local evidence batch 1 covers 115 dated events across 83 participant IDs, 18 inactivity intervals and 38 departure or suspension notes. It adds 43 stadium profiles and period source links with visible credits. Dedicated browser checks passed at 375 and 1280 px, including missing-source fallbacks.
+- Local evidence batch 2 adds 9,289 corroborated locations. Added evidence links, corrected the playback map lookup, and retained the 1950 Rams–Eagles conflict without a pin. The two existing record notices still work on ranged selections. Review also corrected duplicate and misordered franchise cards, bringing the event count to 116. A newly registered venue brings the linked period collection to 159.
+#### 93–97 — Round 4 feedback on deployed PR #122
+
+PR #122 merged and deployed as 05af108. GitHub Pages and archive checks succeeded. Live HTML, CSS, map script, site records and playback summaries matched local b75b0fc. This supersedes the local-only status above. Feedback captured on docs/history-round4-93-97 in the history-round4 worktree from that same tree. GitHub main TODO blob matched local. Design and build approved. Release approved by owner.
+
+- [x] 93. The decade label and land tint do not communicate an era. Design recognizably different illustrated maps using period typography, paper, linework, water, city and stadium symbols and documented historical marks. Compare 1940s, 1950s and 1960s side by side with the same geography. Preserve label contrast and zoom. Identify reconstructed styling.
+- [x] 94. Replace the two rows and empty columns with one chronological line. Mix dated franchise milestones and distinct stadium dots. Select a stadium for a compact photo card, name, city and tenure on the shared map. Group concurrent sites without hiding dates. Keep branches, inactivity, tour, return and keyboard/touch navigation.
+- [x] 95. Remove the large game panel and 13.75rem reserved height. Use a compact scoreboard with date, team marks, scores and venue, a slim scrubber and one tap for details. Reserve no empty photo area. Keep the calendar directly visible at 375 and 1280 px without moving the drag target.
+- [x] 96. Regression from screenshot 41767.png. 1960 GB game 9 of 13, Nov 24, GB 10 at DET 23. Live archive has only Franklin Field for the season. The unknown-site fallback repeats the national overview with Philadelphia still marked. The [1960 game log](https://www.profootballarchives.com/1960nfl-boxscores.html) documents Briggs Stadium, Detroit. Research lists all 12 GB regular season sites as candidates. Reconcile dated, sourced records with existing annotations before integration. Test Milwaukee → Detroit → Chicago using arrows, slider, calendar and direct links. Center the selected site, refresh labels, scores and image, distinguish consecutive games at one site. For genuinely unknown venues show only documented participant markets as approximate context, no unrelated pins, stale photos or inferred sites. Keep filters and owner boundaries.
+- [x] 97. Redesign the postseason as two conference paths converging on one shared championship. Proposed phone view has two swipeable, labeled conference slides with one shared final. Desktop mirrors the paths around the final. Use readable team marks, dates, scores, advancing winners, connectors, byes and tappable game links. Use the actual season format and contemporary conference or division names. Preserve qualification-only paths, tiebreaks and pre-playoff seasons without manufacturing rounds. Test 1940, 1941, 1960, 1982, 1994 and 2022.
+
+**Verification for 93–97** on `feature/history-round4-integrated` at application commit `ccd92aa`, including research through `a305738`. Approved for merge and deployment from feature/history-round4-integrated against main 05af108. Verify Pages after merge.
+
+- All 13 browser suites passed. Chromium at 375 and 1280 px covered touch, keyboard, reduced motion on mobile, calendar selection, arrows, slider, deep links, photo placement and control stability. Account transitions used a test identity. Public schedules, owner access, Time Machine, both disputed records and credited media passed.
+- All 13 Green Bay games in 1960 have mapped sites. Games 8–10 recenter from Milwaukee to Briggs Stadium in Detroit to Chicago. The disputed 1934 Brooklyn–Detroit game clears the last site and image. Of 16,492 archive games, 15,787 map to sites, 102 have names without coordinates and 603 lack a documented venue. Unverified team artwork retains text fallbacks.
+- Checked playoff paths for 1940, 1941, 1960, 1967, 1982, 1994 and 2022. Verified a horizontal touch swipe in 1994, tab and keyboard selection, desktop paths, a single championship and game navigation.
+- Schedule validation, archive checks, history, results, ownership, era, playback, stadium, site, media, franchise evidence, asset versions and whitespace checks passed. Physical phone and production checks remain for release.

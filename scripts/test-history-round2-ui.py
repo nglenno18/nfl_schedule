@@ -32,11 +32,11 @@ with sync_playwright() as pw:
         q(".season-evidence > summary").click()
         assert q(".era-qualifier").count()==2
         assert q(".era-match").count()==1
-        assert "Western Division" in q(".era-qualification").inner_text()
-        assert "Eastern Division" in q(".era-qualification").inner_text()
-        q(".era-qualifier summary").first.click()
+        assert "Western Division" in " ".join(q(".era-qualification").all_text_contents())
+        assert "Eastern Division" in " ".join(q(".era-qualification").all_text_contents())
+        q(".era-qualifier summary:visible").first.click()
         assert q(".qualifier-standings[open]").count()==1
-        q(".era-qualifier summary").first.click()
+        q(".era-qualifier summary:visible").first.click()
         q(".season-evidence").screenshot(path=f"/tmp/round2-1940-{width}.png")
         assert "Dec 8, 1940" in q(".era-match time").inner_text()
         q(".era-match").click()
@@ -50,10 +50,10 @@ with sync_playwright() as pw:
         page.goto("http://localhost:8124/#season=1941")
         q(".season-evidence > summary").click()
         assert q(".era-qualifier").count()==3
-        assert "Tiebreak participant" in q(".era-qualifier[data-winner=GB]").inner_text()
-        assert "Qualified for title game" in q(".era-qualifier[data-winner=NYG]").inner_text()
+        assert "Tiebreak participant" in q(".era-qualifier[data-winner=GB]").text_content()
+        assert "Qualified for title game" in q(".era-qualifier[data-winner=NYG]").text_content()
         assert q(".era-match").count()==2
-        assert "Dec 14, 1941" in q(".era-match time").first.inner_text()
+        assert "Dec 14, 1941" in q(".playoff-wing .era-match time").first.text_content()
         assert q(".era-bracket section > svg path").count()==5
         q(".season-evidence").screenshot(path=f"/tmp/round2-1941-{width}.png")
         page.goto("http://localhost:8124/#season=1943&archiveTeam=LAR")

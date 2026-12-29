@@ -13,8 +13,8 @@ export function supplement(sites,venueFacts){
   for(const [name,[x,y,title]] of Object.entries(additional)){
     const site=sites[name]??={id:title};
     site.city??=["Hagemeister Park","Bellevue Park","Original City Stadium"].includes(name)?"Green Bay, WI":"Milwaukee, WI";
-    site.point=[x,y];
-    site.source="https://en.wikipedia.org/wiki/"+title;
+    site.point??=[x,y];
+    site.source??="https://en.wikipedia.org/wiki/"+title;
   }
 }
 const photos={
@@ -68,6 +68,47 @@ async function showPhoto(card,site,title){
   img.src=result[0];
 }
 
+// Do not load the historical register until the visitor opens Venue facts.
+// A bad response leaves the existing summary intact and can be retried.
+let facilityRequest;
+function facilityEvidence(){
+  return facilityRequest??=fetch(new URL("../data/history/facility-evidence.json",import.meta.url))
+    .then(async response=>{
+      if(!response.ok)throw Error("Venue register unavailable");
+      const data=await response.json();
+      if(data.schema!==1||!data.facilities)throw Error("Invalid venue register");
+      return data.facilities;
+    }).catch(()=>{facilityRequest=null;return null;});
+}
+
+function historyFacts(record){
+  if(!record||!Array.isArray(record.capacity)||!Array.isArray(record.sources))return null;
+  const fragment=document.createDocumentFragment();
+  const line=text=>fragment.append(el("small","",text));
+  const dates=[["Opened",record.opened],["Closed",record.closed],["Demolished",record.demolished]]
+    .filter(([,date])=>date).map(([label,date])=>label+" "+date);
+  if(dates.length)line(dates.join(" · "));
+  if(record.note)line(record.note);
+  if(Array.isArray(record.names)){
+    line("Selected seasons · "+record.names.map(n=>n.name+" ("+n.start+"–"+(n.end-1)+")").join(" · "));
+  }
+  for(const {year,seats,configuration} of record.capacity){
+    line(year+" · "+seats.toLocaleString("en-US")+" seats ("+configuration+")");
+  }
+  if(Array.isArray(record.renovations))line("Improvements · "+record.renovations.join(", "));
+  const references=el("small","","Sources · ");
+  for(const href of record.sources){
+    let url;
+    try{url=new URL(href);}catch{continue;}
+    if(url.protocol!=="https:")continue;
+    if(references.childElementCount)references.append(" · ");
+    references.append(link(url.hostname.replace(/^www\./,""),href));
+  }
+  if(!references.childElementCount)return null;
+  fragment.append(references);
+  return fragment;
+}
+
 export function venueCard(site,facts,league,games){
   const card=el("div","venue-card");
   if(!site)return el("small","","Venue unknown · no location recorded");
@@ -76,21 +117,36 @@ export function venueCard(site,facts,league,games){
   const title=site.source?.split("/wiki/")[1]??current;
   const body=el("div","venue-body");
   body.append(el("strong","",site.name),el("span","",site.city??""));
-  if(games){
+  const more=el("details","venue-more");
+  more.append(el("summary","","Venue facts"));
+  if(games?.length){
     const at=games.filter(g=>g.site?.id===site.id);
-    body.append(el("small","",at.length+" documented "+(at.length===1?"game":"games")+" here in "+games[0].season));
+    more.append(el("small","",at.length+" documented "+(at.length===1?"game":"games")+" here in "+games[0].season));
   }
-  if(fact)body.append(el("small","","Opened "+fact.opened+" · "+fact.capacity.toLocaleString("en-US")+" seats (2026)"));
-  else if(site.name==="Milwaukee County Stadium")body.append(el("small","","Opened 1953 · 36,011 seats at opening"));
-  else if(site.opened||site.capacity)body.append(el("small","",[
+  const summary=el("div","");
+  if(fact)summary.append(el("small","","Opened "+fact.opened+" · "+fact.capacity.toLocaleString("en-US")+" seats (2026)"));
+  else if(site.name==="Milwaukee County Stadium")summary.append(el("small","","Opened 1953 · 36,011 baseball seats at opening"));
+  else if(site.opened||site.capacity)summary.append(el("small","",[
     site.opened?"Opened "+site.opened:"Opening year unknown",
     site.capacity?site.capacity.toLocaleString("en-US")+" seats (reference capacity)":"Capacity unknown"
   ].join(" · ")));
-  else body.append(el("small","","Opening year and capacity unverified"));
-  if(site.source||title)body.append(link("Venue source",site.source??"https://en.wikipedia.org/wiki/"+title.replaceAll(" ","_")));
-  const more=el("details","venue-more");
-  more.append(el("summary","","Venue facts"));
-  while(body.children.length>2)more.append(body.children[2]);
+  else summary.append(el("small","","Opening year and capacity unverified"));
+  if(site.source||title)summary.append(link("Venue source",site.source??"https://en.wikipedia.org/wiki/"+title.replaceAll(" ","_")));
+  more.append(summary);
+  more.ontoggle=async()=>{
+    if(!more.open||!site.id)return;
+    const register=await facilityEvidence();
+    if(!register||!more.isConnected||!more.open||!Object.hasOwn(register,site.id))return;
+    const evidence=historyFacts(register[site.id]);
+    if(!evidence)return;
+    if(fact)evidence.append(el("small","",fact.capacity.toLocaleString("en-US")+" seats (2026)"));
+    else if(site.capacity&&!register[site.id].capacity.length){
+      evidence.append(el("small","",site.capacity.toLocaleString("en-US")+" seats (reference capacity)"));
+      if(site.source)evidence.append(link("Capacity reference",site.source));
+    }
+    summary.replaceChildren(evidence);
+    more.ontoggle=null;
+  };
   body.append(more);
   card.append(body);
   // Avoid starting remote image requests for discarded slider positions.
@@ -98,7 +154,7 @@ export function venueCard(site,facts,league,games){
   return card;
 }
 
-// Identities and milestones share the upper lane. The two lanes scroll together.
+// One chronological sequence keeps focus order identical to visual order.
 export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus}){
   const rail=el("div","history-rail");
   const upper=el("div","history-events");
@@ -109,11 +165,14 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus}){
     const site={...sites[name],name};
     return {a,b,site,point:coordinates(site,map,league)};
   });
-  const caption=el("small","muted",curated?"Home venues · dates may overlap":"Recorded home games only · gaps possible");
+  const caption=el("small","rail-key","◆ Stadium   ● Franchise");
+  caption.title=curated?"Home venues · dates may overlap":"Designated home games · neutral status may be unknown";
   if(!rows.length)caption.textContent="No documented home venues in this archive.";
-  if(upper.children.length)rail.append(upper);
-  rail.append(track);
-  root.prepend(rail,caption);
+  rail.setAttribute("role","group");
+  rail.setAttribute("aria-label","Franchise and stadium timeline");
+  const bar=el("div","rail-bar");
+  bar.append(caption);
+  root.prepend(bar,rail);
   let index=-1,timer;
   const tour=action("Stadium tour",()=>{
     if(timer){pause();return;}
@@ -136,29 +195,31 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus}){
     track.append(item);
     return item;
   });
-  // Give events with the same start year a shared column, including ties.
-  const columns=new Map();
-  for(const [lane,entries] of [
-    [1,upper.querySelectorAll("li,.franchise-highlights button")],[2,items]
-  ]){
-    for(const item of entries){
-      const start=parseInt(item.querySelector("b").textContent,10);
-      if(!columns.has(start))columns.set(start,[[],[]]);
-      columns.get(start)[lane-1].push(item);
-      item.style.gridRow=lane;
+  const entries=[...upper.querySelectorAll("li,.franchise-highlights button"),...items];
+  const start=item=>parseInt(item.querySelector("b").textContent,10);
+  for(const item of entries.sort((a,b)=>start(a)-start(b))){
+    const isName=item.tagName==="LI";
+    const wrap=el(isName?"ol":"div",isName?"era-track":items.includes(item)?"venue-track":"franchise-highlights");
+    if(isName){
+      const button=item.querySelector("button");
+      const extra=item.lastChild;
+      if(extra.nodeType===Node.TEXT_NODE)button.append(extra);
+      button.querySelector(".era-mark")?.remove();
     }
+    wrap.append(item);
+    rail.append(wrap);
   }
-  let column=1;
-  for(const y of [...columns.keys()].sort((a,b)=>a-b)){
-    const lanes=columns.get(y);
-    for(const lane of lanes)lane.forEach((item,n)=>item.style.gridColumn=column+n);
-    column+=Math.max(...lanes.map(lane=>lane.length));
-  }
+  rail.addEventListener("click",event=>{
+    const dot=event.target.closest(".franchise-dot");
+    if(dot){pause();center(dot);}
+  });
   function center(item){
     if(!item||!rail.isConnected)return;
     rail.scrollLeft+=item.getBoundingClientRect().left-rail.getBoundingClientRect().left-(rail.clientWidth-item.offsetWidth)/2;
   }
-  requestAnimationFrame(()=>{if(index<0)center(rail.querySelector("[aria-current]"));});
+  requestAnimationFrame(()=>{
+    if(index<0)center(entries.filter(item=>start(item)<=year).at(-1)??entries[0]);
+  });
   function close(){
     pause();
     deselect();

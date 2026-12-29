@@ -83,48 +83,116 @@ export function lineage(rows,year,league){
   return list;
 }
 
-// Place feeders in the order of their actual next match. Reseeding and byes
-// make chronological order and fixed two-to-one pairings unreliable.
-export function connectRounds(details,bracket){
-  const columns=Array.from(bracket.querySelectorAll("section"));
-  const links=[];
-  for(let i=columns.length-2;i>=0;i--){
-    const col=columns[i];
-    const targets=columns.slice(i+1).flatMap(next=>Array.from(next.querySelectorAll(".era-match,.era-trophy .era-mark")));
-    const matches=Array.from(col.querySelectorAll(".era-match,.era-qualifier"));
-    matches.sort((a,b)=>targets.findIndex(t=>t.dataset.teams?.split(",").includes(a.dataset.winner))-targets.findIndex(t=>t.dataset.teams?.split(",").includes(b.dataset.winner)));
-    for(const match of matches){
-      col.append(match);
-      if(!match.dataset.winner)continue;
-      const target=targets.find(t=>t.dataset.teams?.split(",").includes(match.dataset.winner));
-      if(!target)continue;
-      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
-      svg.setAttribute("aria-hidden","true");
-      const path=document.createElementNS(svg.namespaceURI,"path");
-      svg.append(path);
-      col.append(svg);
-      links.push({match,target,svg,path});
+// Partition by the season's actual groups. Older title games can have one
+// qualification path with a tiebreak and another with no playoff game at all.
+export function connectRounds(details,bracket,teams,selectedTeam){
+  const sections=[...bracket.querySelectorAll("section:not(.era-trophy)")];
+  if(!sections.length)return ()=>{};
+  const final=sections.pop(),trophy=bracket.querySelector(".era-trophy");
+  const group=id=>teams.find(t=>t.id===id)?.division.split("-")[0];
+  const finalists=final.querySelector(".era-match").dataset.teams.split(",");
+  const groups=finalists.map(group).sort((a,b)=>a==="NFC"?-1:b==="NFC"?1:a.localeCompare(b));
+  const wings=[],links=[];
+  const make=(tag,cls,text="")=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
+  const tabs=make("div","conference-tabs");
+  const tree=make("div","playoff-tree");
+  const title=make("div","title-game");
+  title.append(final);
+  if(trophy)title.append(trophy);
+  if(!sections.length){bracket.replaceChildren(title);return ()=>{};}
+  bracket.classList.add("split-bracket");
+  bracket.replaceChildren(tabs,tree);
+  tabs.setAttribute("role","group");
+  tabs.setAttribute("aria-label","Championship paths");
+  function link(source,target){
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("aria-hidden","true");
+    const path=document.createElementNS(svg.namespaceURI,"path");
+    svg.append(path);
+    source.closest("section").append(svg);
+    links.push({source,target,svg,path});
+  }
+  for(const [i,label] of groups.entries()){
+    const tab=make("button","",label);
+    tab.type="button";
+    tab.onclick=()=>select(i);
+    tab.onkeydown=e=>{
+      if(["ArrowLeft","ArrowRight"].includes(e.key)){
+        e.preventDefault();
+        select(1-i);
+        tabs.children[1-i].focus();
+      }
+    };
+    tabs.append(tab);
+    const wing=make("div","playoff-wing");
+    wing.setAttribute("role","group");
+    wing.setAttribute("aria-label",label);
+    wing.append(make("strong","wing-name",label));
+    const columns=make("div","playoff-rounds");
+    wing.append(columns);
+    wings.push(wing);
+    tree.append(wing);
+    if(!i)tree.append(title);
+    // Sort backwards from each actual winner's next matchup, including byes.
+    const targets=[final.querySelector(".era-match")];
+    for(const section of sections.slice().reverse()){
+      const matches=[...section.querySelectorAll(".era-match,.era-qualifier")]
+        .filter(m=>group(m.dataset.winner)===label);
+      if(!matches.length)continue;
+      const col=section.cloneNode(false);
+      const round=section.querySelector("h4").textContent;
+      const short={"Conference championships":label+" title","Regular season qualification":"Qualification",
+        "Division / conference tiebreak":"Tiebreak"}[round]??round;
+      col.append(make("h4","",short));
+      columns.prepend(col);
+      const next=m=>targets.findIndex(t=>t.dataset.teams?.split(",").includes(m.dataset.winner));
+      matches.sort((a,b)=>next(a)-next(b));
+      for(const m of matches){
+        col.append(m);
+        if(next(m)>=0)link(m,targets[next(m)]);
+      }
+      targets.unshift(...matches);
     }
   }
+  if(trophy)link(final.querySelector(".era-match"),trophy.querySelector(".era-mark"));
   function draw(){
     if(!details.open)return;
-    for(const {match,target,svg,path} of links){
-      const a=match.offsetTop+match.offsetHeight/2;
-      const b=target.offsetTop+target.offsetHeight/2;
-      const width=target.offsetParent.offsetLeft-match.offsetParent.offsetLeft-match.offsetWidth;
-      svg.style.width=width+"px";
-      const bend=width>70?width-12:width/2; // direct qualifiers bypass skipped-round cards
-      path.setAttribute("d","M0 "+a+"H"+bend+"V"+b+"H"+width);
+    for(const {source,target,svg,path} of links){
+      if(!source.offsetWidth)continue;
+      const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
+      const destination=target.closest(".title-game")??target;
+      const parent=source.closest("section").getBoundingClientRect();
+      const vertical=b.top>=a.bottom && target.closest(".title-game");
+      const reverse=b.right<=a.left;
+      const x=vertical?a.left+a.width/2:reverse?a.left:a.right;
+      const y=vertical?a.bottom:a.top+a.height/2;
+      const edge=destination.getBoundingClientRect();
+      const endX=vertical?edge.left+edge.width/2:reverse?edge.right:edge.left;
+      const endY=vertical?edge.top:edge.top+edge.height/2;
+      const dx=endX-x,dy=endY-y;
+      Object.assign(svg.style,{left:(x-parent.left)+"px",top:(y-parent.top)+"px",width:"1px",height:"1px",overflow:"visible"});
+      path.setAttribute("d",vertical?"M0 0V"+(dy-10)+"H"+dx+"V"+dy:"M0 0H"+dx/2+"V"+dy+"H"+dx);
     }
   }
+  function select(i){
+    wings.forEach((w,j)=>{
+      w.classList.toggle("wing-active",j===i);
+      tabs.children[j].setAttribute("aria-pressed",String(i===j));
+    });
+    draw();
+  }
+  let start;
+  tree.addEventListener("touchstart",e=>{start=e.touches[0];},{passive:true});
+  tree.addEventListener("touchend",e=>{
+    if(!start)return;
+    const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+    if(Math.abs(dx)>Math.max(42,Math.abs(end.clientY-start.clientY)))select(dx<0?1:0);
+    start=null;
+  });
+  select(Math.max(0,groups.indexOf(group(selectedTeam))));
   const observer=new ResizeObserver(draw);
-  details.ontoggle=()=>{
-    observer.disconnect();
-    if(details.open){
-      for(const column of columns)observer.observe(column);
-      draw();
-    }
-  };
+  for(const node of [tree,...tree.querySelectorAll("section,.era-match,.era-qualifier")])observer.observe(node);
+  details.ontoggle=draw;
   return ()=>observer.disconnect();
 }
 

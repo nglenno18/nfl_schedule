@@ -7,12 +7,13 @@ const sites=read("history/sites"), events=read("matchup-history").games;
 for(let y=1920;y<1999;y++)events.push(...read("history/results/"+y));
 const teams={}, latest=new Map();
 for(const g of normalize(events,sites).sort((a,b)=>a.season-b.season)){
-  if(!g.site || g.neutral || g.round==="SB")continue;
-  const key=g.home+"|"+g.site.name;
+  if(!g.site || g.neutral || g.venueEvidence?.designationDisputed || g.round==="SB")continue;
+  const name=sites.events[g.id]??g.site.name;
+  const key=g.home+"|"+name;
   const prev=latest.get(key);
   if(prev && prev[1]>=g.season-1)prev[1]=g.season;
   else{
-    const row=[g.season,g.season,g.site.name];
+    const row=[g.season,g.season,name];
     (teams[g.home]??=[]).push(row);
     latest.set(key,row);
   }

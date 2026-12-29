@@ -59,7 +59,7 @@ function calendar(root, games, teams, name, jump) {
   return cells;
 }
 
-// Project the same documented points in every decade. Only the palette changes.
+// Apply period print treatments without changing the underlying geography.
 function seasonAtlas(svg,map,sites,markets,choose){
   const base=svgNode("g",{}), layer=svgNode("g",{"pointer-events":"none"});
   svg.append(svgNode("path",{d:map.land,fill:"var(--land)"}),
@@ -67,16 +67,21 @@ function seasonAtlas(svg,map,sites,markets,choose){
   let current,zoom=1;
   function draw(){
     if(!current||!svg.clientWidth)return;
-    const {site,xy,paths,history}=current;
+    const {site,xy,paths,history,context}=current;
+    const visibleMarkets=xy?markets:context;
+    const points=[...visibleMarkets.values()];
+    const bounds=k=>[Math.min(...points.map(p=>p[k])),Math.max(...points.map(p=>p[k]))];
+    const [west,east]=bounds(0),[north,south]=bounds(1);
     const w=svg.clientWidth,h=svg.clientHeight;
-    const scale=(xy?350/w:Math.max(960/w,600/h))/zoom;
-    const [cx,cy]=xy??[480,300];
+    const scale=(xy?Math.max(.32,200/w):points.length?
+      Math.max(160/w,(east-west)*1.6/w,(south-north)*1.85/h):Math.max(960/w,600/h))/zoom;
+    const [cx,cy]=xy??(points.length?[(east+west)/2,(north+south)/2]:[480,300]);
     const left=cx-w*scale/2,top=cy-h*scale/2;
     svg.setAttribute("viewBox",[left,top,w*scale,h*scale].join(" "));
     base.replaceChildren();
     layer.replaceChildren();
     // Exclude the zoom buttons and legend as well as previously placed text.
-    const occupied=[];
+    const occupied=[[0,112,22],[0,112,39]];
     function dot(p,r,fill,stroke,parent=base){
       const c=svgNode("circle",{cx:p[0],cy:p[1],r:r*scale,fill,stroke,"stroke-width":2*scale});
       parent.append(c);
@@ -86,15 +91,21 @@ function seasonAtlas(svg,map,sites,markets,choose){
       if(!text)return;
       const x=(p[0]-left)/scale,y=(p[1]-top)/scale;
       if(x<0||x>w||y<0||y>h)return;
-      const t=svgNode("text",{fill:selected?"#ffdb82":"white",stroke:"#102538","stroke-width":3*scale,
-        "paint-order":"stroke","font-size":(selected?13:12)*scale,"font-weight":650});
+      const t=svgNode("text",{fill:selected?"var(--pin)":"var(--ink)",stroke:"var(--land)","stroke-width":3*scale,
+        "paint-order":"stroke","font-size":(selected?16:12)*scale,"font-weight":650});
       t.textContent=text;
       layer.append(t);
       const length=t.getComputedTextLength()/scale;
-      for(const dy of (selected?[-18,27]:[-12,21])){
+      for(const dy of (selected?[-19,32]:[-12,21])){
         const a=Math.max(5,Math.min(w-length-5,x-length/2)),b=y+dy;
-        if(b<14||b>h-5||length>w-10||(a+length>w-54&&b<108)||(a<145&&b>h-32)||occupied.some(([l,r,v])=>a<r+8&&a+length>l-8&&Math.abs(v-b)<18))continue;
+        if((!selected&&a+length>w-125&&b>h-80)||b<14||b>h-5||length>w-10||(!selected&&a+length>w-54&&b<108)||(a<145&&b>h-32)||occupied.some(([l,r,v])=>a<r+8&&a+length>l-8&&Math.abs(v-b)<18))continue;
         occupied.push([a,a+length,b]);
+        if(selected&&dy>0){
+          layer.insertBefore(svgNode("rect",{x:left+(a-5)*scale,y:top+(b-16)*scale,
+            width:(length+10)*scale,height:22*scale,rx:3*scale,fill:"var(--ink)"}),t);
+          t.setAttribute("fill","var(--land)");
+          t.setAttribute("stroke","none");
+        }
         t.setAttribute("x",left+a*scale);
         t.setAttribute("y",top+b*scale);
         return;
@@ -102,21 +113,22 @@ function seasonAtlas(svg,map,sites,markets,choose){
       t.remove();
     }
     if(!history){
-      for(const [city,p] of markets){
+      for(const [city,p] of visibleMarkets){
         const title=svgNode("title",{});
         title.textContent=city+" · approximate team market";
-        dot(p,7,"#55caff44","#7edaff").append(title);
+        dot(p,7,"#55caff44","var(--ink)").append(title);
       }
-      for(const [id,{site,point}] of sites){
-        const pin=dot(point,5,"#ffc34b","#10294b");
+      for(const [id,{site,point}] of xy?sites:[]){
+        const pin=dot(point,4,"var(--ink)","var(--land)");
         const title=svgNode("title",{});
         title.textContent=site.name;
         pin.append(title);
+        pin.style.cursor="pointer";
         pin.onclick=()=>choose(id);
       }
     }
     for(const [a,b] of paths){
-      const path=svgNode("path",{d:"M"+a.join(" ")+" L"+b.join(" "),stroke:"#ffce60","stroke-width":2*scale,fill:"none"});
+      const path=svgNode("path",{d:"M"+a.join(" ")+" L"+b.join(" "),stroke:"var(--pin)","stroke-width":2*scale,fill:"none"});
       if(history){
         path.setAttribute("stroke-dasharray",3*scale+" "+5*scale);
         if(b===xy&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -130,22 +142,22 @@ function seasonAtlas(svg,map,sites,markets,choose){
       dot(a,3,"white","#10294b",layer);
     }
     if(xy){
-      dot(xy,9,"#ffc34b","white",layer).setAttribute("class","active-site");
-      label(xy,site.city,true);
+      dot(xy,9,"var(--pin)","white",layer).setAttribute("class","active-site");
+      label(xy,site.city?.split(",")[0].toUpperCase(),true);
       label(xy,site.name,true);
     }
     if(!history){
-      for(const {site:s,point:p} of sites.values()){
+      for(const {site:s,point:p} of xy?sites.values():[]){
         if(s.id!==site?.id)label(p,zoom>1?s.name:s.city?.split(",")[0]);
       }
-      for(const [city,p] of markets)if(city!==site?.city?.split(",")[0])label(p,city);
+      for(const [city,p] of visibleMarkets)if(city!==site?.city?.split(",")[0])label(p,city);
     }
   }
   const observer=new ResizeObserver(draw);
   observer.observe(svg);
   return {
-    select(site,xy,paths=[],history=false){
-      current={site,xy,paths,history};
+    select(site,xy,paths=[],history=false,context=new Map()){
+      current={site,xy,paths,history,context};
       zoom=1;
       draw();
     },
@@ -154,7 +166,7 @@ function seasonAtlas(svg,map,sites,markets,choose){
   };
 }
 
-export function seasonTravel(root,{year,games,teams,name,teamId,map,league,markets,choose,fullSeason,facts,seasonGames,closeTrack,openGame,hideDetails}) {
+export function seasonTravel(root,{year,games,teams,name,teamId,map,league,markets,teamMarkets,choose,fullSeason,facts,seasonGames,closeTrack,openGame,hideDetails}) {
   const panel=node("section","season-map");
   const heading=node("div","season-map-heading");
   const svg=svgNode("svg",{role:"img","aria-label":"Gold game sites and blue approximate markets"});
@@ -166,12 +178,22 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
   function style(y){
     const decade=Math.floor(y/10)*10;
     panel.dataset.era=decade;
-    era.textContent=decade+"s · illustrated map";
-    const colors=["#796046","#796448","#6b6250","#46635a","#365e70","#575574","#415477","#305779","#25547a","#24496d","#24496d"];
-    panel.style.setProperty("--land",colors[(decade-1920)/10]??"#24496d");
+    era.textContent="★ "+y+" "+(y<1922?"APFA":"NFL")+" ★";
+    era.title=decade+"s · illustrated map";
+    era.append(node("small",""," Illustrated map"));
+    const palettes=[
+      ["#efdfbb","#c9bfa5","#433424","#8d2d16"],["#e9dfbd","#abc0b8","#374436","#883920"],
+      ["#efe4c9","#b6c9cf","#273c4e","#903722"],["#fff3cc","#90bbd0","#1c445b","#a0302b"],
+      ["#f5e5bb","#a0c5bf","#243f39","#943321"],["#f4dba8","#87afa9","#403c23","#943517"],
+      ["#f2e4c9","#96bcd4","#14385e","#a12233"],["#f0e9d5","#89b6cb","#1a3951","#a13619"],
+      ["#e7eddd","#accfdc","#144263","#972b17"],["#e8eedf","#b4d9ec","#173d56","#a02c26"],
+      ["#ecf2eb","#b9d8ea","#123753","#a33019"]
+    ];
+    const colors=palettes[(decade-1920)/10]??palettes.at(-1);
+    ["land","water","ink","pin"].forEach((key,i)=>panel.style.setProperty("--"+key,colors[i]));
   }
   const coverage=node("span","",games.filter(point).length+" of "+games.length+" games mapped");
-  heading.append(era,coverage);
+  heading.append(coverage);
   const layout=node("div","season-layout"), canvas=node("div","atlas-canvas");
   const info=node("div","season-info"),stop=node("div","season-stop");
   stop.setAttribute("aria-live","polite");
@@ -191,15 +213,18 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
   const next=button("season-next","›","Next game",()=>show(index+1));
   slider.oninput=()=>show(+slider.value-1);
   slider.onchange=()=>{if(!panel.dataset.game)show(+slider.value-1);};
-  controls.append(prev,slider,next);
+  const positionText=node("span","game-position");
+  controls.append(prev,slider,positionText,next);
   const zoom=node("div","atlas-zoom");
   zoom.append(button("","+","Zoom in",()=>atlas.zoom(2)),button("","−","Zoom out",()=>atlas.zoom(.5)));
   const key=node("small","atlas-key");
   key.append("● Site   ",node("span","market-key","◯ Market area"));
-  canvas.append(svg,zoom,key);
+  canvas.append(svg,era,zoom,key, node("span","atlas-north","N ✥"));
+  era.className="atlas-year";
   info.append(stop);
   layout.append(canvas,info);
-  panel.append(heading,layout);
+  panel.append(layout);
+  canvas.append(heading);
   if(games.length)panel.append(controls);
   root.append(panel);
   const cells=calendar(root,games,teams,name,g=>{
@@ -222,7 +247,8 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
     closeTrack?.();
     index=i;
     panel.dataset.game=g.id;
-    key.hidden=false;
+    key.hidden=!!point(g);
+    key.textContent="○ Approximate team markets";
     svg.setAttribute("aria-label",point(g)?g.site.name+" · "+(g.site.city??""):"Season overview · selected game location unavailable");
     style(year);
     slider.value=i+1;
@@ -242,16 +268,23 @@ export function seasonTravel(root,{year,games,teams,name,teamId,map,league,marke
     const score=node("div","season-score");
     for(const [id,n,role] of [[g.away,g.as,"Away"],[g.home,g.hs,"Home"]]){
       const mark=teamMark(id,name(id),league,{year,periodOnly:true});
-      score.append(mark,node("small","",role),node("span","",name(id)),node("b","",n));
+      const club=node("span","score-club",name(id).endsWith("Football Team")?"Washington":name(id).split(" ").at(-1));
+      club.title=role+" · "+name(id);
+      if(role==="Away")score.append(mark,club,node("b","",n));
+      else score.append(node("span","score-separator","–"),node("b","",n),club,mark);
     }
     const line=node("div","season-date");
-    line.append(node("strong","",position+(g.neutral?" · Neutral":"")),
-      button("game-return","Details ↓","Game details",()=>openGame(g,true)));
-    stop.append(line,score,venueCard(g.site,facts,league,seasonGames));
+    line.append(node("strong","",shortDate(g.date)),score,
+      button("game-return","ⓘ","Game details",()=>openGame(g,true)));
+    positionText.textContent=(i+1)+" / "+games.length;
+    line.setAttribute("aria-label",position+" · "+name(g.away)+" "+g.as+" at "+name(g.home)+" "+g.hs+(g.neutral?" · Neutral":""));
+    stop.append(line,venueCard(g.site,facts,league,seasonGames));
     const xy=point(g),before=games[i-1],last=point(before);
-    if(g.site&&!xy)stop.append(node("small","","Location unmapped"));
+    if(g.site&&!xy)stop.querySelector(".venue-body strong").append(" · unmapped");
     const consecutive=teamId&&last&&xy&&before.date!==g.date&&fullSeason.indexOf(g)===fullSeason.indexOf(before)+1;
-    atlas.select(g.site,xy,consecutive&&String(last)!==String(xy)?[[last,xy]]:[]);
+    const context=new Map([g.away,g.home].map(id=>teamMarkets.get(id)).filter(Boolean));
+    key.hidden=!!xy||!context.size;
+    atlas.select(g.site,xy,consecutive&&String(last)!==String(xy)?[[last,xy]]:[],false,context);
     if(expanded)openGame(g,false);
   }
   function focusVenue(stops,i,open,curated){

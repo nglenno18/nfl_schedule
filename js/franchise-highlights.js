@@ -12,9 +12,17 @@ const types={
   assets:["Asset transfer","Assets were transferred; this is not the same as franchise continuity."],
   "successive-owner":["Shared owner","The same owner held these franchises successively; the clubs remain distinct."]
 };
-export function absenceReason(id,year,rows,links){
+export function absenceReason(id,year,rows,links,evidence){
   const first=rows[0].start,last=rows.at(-1).end-1;
-  if(year<first)return {title:"Not yet in the league",text:"Joined the league in "+first+".",sources:rows[0].sources};
+  if(year<first){
+    const grant=evidence?.events.find(e=>e.type==="franchise"&&e.participants.includes(id)&&Number(e.date.slice(0,4))<=year);
+    if(grant)return {title:"NFL debut in "+first,text:grant.text,sources:grant.sources};
+    return {title:"Not yet in the league",text:"Joined the league in "+first+".",sources:rows[0].sources};
+  }
+  const gap=evidence?.absences.find(g=>g.id===id&&g.start<=year&&year<g.end);
+  if(gap)return gap;
+  const exit=evidence?.departures.find(d=>d.id===id&&d.start<=year);
+  if(exit&&year>last)return exit;
   const combined=links.find(l=>l.type==="combined"&&l.from===id&&l.year===year);
   if(combined)return {title:"Temporary wartime combination",text:"The franchise did not field an independent team in "+year+". Its games belong to the combined club.",sources:combined.sources,related:combined.to};
   if(id==="canton"&&year===1924)return {title:"Franchise held inactive",text:"Canton's franchise was purchased by the Cleveland club's owner and kept inactive for 1924. Canton returned as a separate club in 1925.",urls:["https://www.profootballhof.com/news/from-the-vault-canton-bulldogs"],related:"cle23"};
@@ -26,12 +34,56 @@ export function absenceReason(id,year,rows,links){
 }
 export function sourceLinks(root,event,sources){
   for(const key of event.sources??[]){
-    const s=sources[key]; if(!s)continue;
+    const s=sources[key]; if(!s||!s.url?.startsWith("https://")||s.url.includes("{"))continue;
     root.append(Object.assign(node("a",s.credit,"franchise-source"),{href:s.url,target:"_blank",rel:"noopener noreferrer"}));
   }
   for(const url of event.urls??[])root.append(Object.assign(node("a",url===factbook?"NFL Record and Fact Book":"Historical source","franchise-source"),{href:url,target:"_blank",rel:"noopener noreferrer"}));
 }
-export function franchiseHighlights(root,{id,rows,year,links,sources,league,name,navigate,track}){
+// Merge dated evidence into existing links. A season with two linked clubs
+// keeps both branches on one card. Separations remain distinct events.
+const chronological=(a,b)=>a.year-b.year||(a.date??String(a.year)).localeCompare(b.date??String(b.year));
+export function franchiseEvents(id,links,evidence){
+  const events=[];
+  const replaces={combination:"combined",operations:"operations",purchase:"purchase",assets:"assets",transfer:"transfer"};
+  for(const e of evidence?.events??[]){
+    if(!e.participants.includes(id))continue;
+    const year=Number(e.date.slice(0,4));
+    const related=e.participants.length<=3&&!["merger-announcement","league-entry"].includes(e.type)?
+      e.participants.filter(other=>other!==id):[];
+    events.push({...e,year,related});
+  }
+  for(const link of links){
+    if(link.from!==id&&link.to!==id)continue;
+    const other=link.from===id?link.to:link.from;
+    if(events.some(e=>e.year===link.year&&replaces[e.type]===link.type&&e.related.includes(other)))continue;
+    if(link.type==="combined"){
+      const existing=events.find(e=>e.type==="combination"&&e.year===link.year);
+      if(existing){
+        if(!existing.related.includes(other))existing.related.push(other);
+        existing.sources=[...new Set([...existing.sources,...link.sources])];
+        continue;
+      }
+    }
+    const [title,text]=types[link.type]??["Related franchise","Documented relationship between separately recorded clubs."];
+    events.push({year:link.year,type:link.type==="combined"?"combination":link.type,title,text:link.reason??text,related:[other],sources:link.sources});
+  }
+  for(const item of evidence?.absences??[]){
+    if(item.id!==id)continue;
+    if(events.some(e=>e.year===item.start&&(e.related.includes(item.related)||e.type==="suspension")))continue;
+    events.push({...item,year:item.start,related:item.related?[item.related]:[]});
+  }
+  // A team's first absent season may follow its final transaction. Link to
+  // that exact event while keeping the season boundary for absenceReason.
+  for(const item of evidence?.departures??[]){
+    if(item.id!==id)continue;
+    const date=item.eventDate??String(item.start);
+    if(item.eventType&&events.some(e=>e.date===date&&e.type===item.eventType))continue;
+    events.push({...item,date,year:Number(date.slice(0,4)),related:[]});
+  }
+  return events.sort(chronological);
+}
+
+export function franchiseHighlights(root,{id,rows,year,links,sources,league,name,navigate,track,evidence}){
   const card=node("article","","franchise-event-card");
   card.hidden=true;
   card.setAttribute("aria-live","polite");
@@ -41,11 +93,12 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
     if(active===b&&!card.hidden){card.hidden=true;b.setAttribute("aria-expanded","false");return;}
     active?.setAttribute("aria-expanded","false");
     active=b;b.setAttribute("aria-expanded","true");card.hidden=false;
-    card.replaceChildren(node("small",String(event.year),"muted"),node("strong",event.title),node("p",event.text));
-    card.prepend(teamMark(id,event.period?[event.period.market,event.period.nickname].filter(Boolean).join(" "):name(id,event.year),league));
+    card.replaceChildren(node("small",event.date??String(event.year),"muted"),node("strong",event.title),node("p",event.text));
+    // A pre-entry event may predate the first NFL market or visual identity.
+    if(event.year>=rows[0].start)card.prepend(teamMark(id,event.period?[event.period.market,event.period.nickname].filter(Boolean).join(" "):name(id,event.year),league,{year:event.year,periodOnly:true}));
     for(const related of event.related??[]){
       const branch=node("div","","franchise-branch");
-      branch.append(teamMark(related,name(related,event.year),league),button("Explore "+name(related,event.year),()=>navigate(related)));
+      branch.append(teamMark(related,name(related,event.year),league,{year:event.year,periodOnly:true}),button("Explore "+name(related,event.year),()=>navigate(related)));
       card.append(branch);
     }
     sourceLinks(card,event,sources);
@@ -61,20 +114,16 @@ export function franchiseHighlights(root,{id,rows,year,links,sources,league,name
       b.onclick=()=>show(b,{year:p.start,title,text,sources:p.sources,period:p});
     }
   }
-  const events=links.filter(l=>l.from===id||l.to===id).map(l=>{
-    const other=l.from===id?l.to:l.from;
-    const [title,text]=types[l.type]??["Related franchise","Documented relationship between separately recorded clubs."];
-    return {year:l.year,title,text:l.reason??text,related:[other],sources:l.sources};
-  });
-  if(id==="GB")events.push({year:1921,title:"Joined the APFA",text:"Green Bay entered the league in 1921, after its inaugural season in 1920.",sources:["hall"]},
+  const events=franchiseEvents(id,links,evidence);
+  if(id==="GB")events.push({year:1921,date:"1921-08-27",title:"Joined the APFA",text:"The Packers joined the American Professional Football Association on August 27, 1921.",sources:["hall"]},
     {year:1929,title:"Three consecutive titles",text:"Green Bay won league championships by standings in 1929, 1930 and 1931.",urls:["https://www.packers.com/history/championship-seasons"]},
     {year:1967,title:"Three consecutive titles again",text:"The Packers won the 1965, 1966 and 1967 NFL championships.",urls:["https://www.packers.com/history/championship-seasons"]});
-  if(id==="canton")events.push({year:1924,title:"Inactive after purchase",text:"The Cleveland owner acquired Canton and kept the franchise inactive for the 1924 season. The clubs retain separate records.",related:["cle23"],urls:["https://www.profootballhof.com/news/from-the-vault-canton-bulldogs"]});
-  if(id==="LAR")events.push({year:1943,title:"Wartime suspension",text:"Cleveland suspended operations for one season and returned in 1944.",urls:[factbook]});
-  if(id==="CLE")events.push({year:1999,title:"Returned to the NFL",text:"The Browns resumed league play after the 1996–98 hiatus.",sources:["cle","hall"]});
+  if(id==="canton"&&!events.some(e=>e.year===1924))events.push({year:1924,title:"Inactive after purchase",text:"The Cleveland owner acquired Canton and kept the franchise inactive for the 1924 season. The clubs retain separate records.",related:["cle23"],urls:["https://www.profootballhof.com/news/from-the-vault-canton-bulldogs"]});
+  if(id==="LAR"&&!events.some(e=>e.type==="suspension"))events.push({year:1943,title:"Wartime suspension",text:"Cleveland suspended operations for one season and returned in 1944.",urls:[factbook]});
+  if(id==="CLE"&&!events.some(e=>e.type==="return"))events.push({year:1999,title:"Returned to the NFL",text:"The Browns resumed league play after the 1996–98 hiatus.",sources:["cle","hall"]});
   if(events.length){
     const line=node("div","","franchise-highlights");
-    for(const e of events.sort((a,b)=>a.year-b.year)){
+    for(const e of events.sort(chronological)){
       const b=button("",()=>show(b,e));
       b.className="franchise-dot";
       b.append(node("span","","milestone-dot"),node("b",String(e.year)),node("span",e.title));

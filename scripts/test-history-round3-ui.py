@@ -27,8 +27,8 @@ with sync_playwright() as pw:
         slider_y=slider.bounding_box()["y"]
         slider.press("ArrowRight")
         assert abs(slider.bounding_box()["y"]-slider_y)<3
-        assert "Venue unknown" in q(".season-stop").inner_text()
-        assert not q(".season-stop img,.season-map .active-site,.season-leg").count()
+        assert "Veterans Stadium" in q(".season-stop").inner_text()
+        assert q(".season-map .active-site").count()==1
         slider.evaluate("n=>{for(let i=1;i<=n.max;i++){n.value=i;n.dispatchEvent(new Event('input'))}}")
         assert q(".season-next").is_disabled()
         assert q(".cell.selected").first.get_attribute("data-game")==q(".season-map").get_attribute("data-game")
@@ -51,6 +51,13 @@ with sync_playwright() as pw:
         q(".game-return").click()
         q(".season-next").click()
         assert q(".archive-selected-game .past-game[open]").get_attribute("id")=="game-"+q(".season-map").get_attribute("data-game")
+        # An independently disputed venue follows two mapped games.
+        load(1950,"PHI")
+        q(".season-next").tap()
+        assert "Comiskey Park" in q(".season-stop").inner_text()
+        slider.press("ArrowRight")
+        assert "Venue unknown" in q(".season-stop").inner_text()
+        assert not q(".season-stop img,.season-map .active-site,.season-leg").count()
         load(1940,"CHI")
         assert q(".season-map").get_attribute("data-era")=="1940"
         assert q(".season-map text").count() and q(".season-stop .era-mark").count()==2

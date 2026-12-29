@@ -14,7 +14,7 @@ const {sites}=JSON.parse(readFileSync("data/history/sites.json"));
 const venues=JSON.parse(readFileSync("data/history/venue-facts.json"));
 const names=Object.keys(sites);
 supplement(sites,venues);
-assert.equal(names.filter(n=>sites[n].map||sites[n].point).length,138);
+assert.equal(names.filter(n=>sites[n].map||sites[n].point).length,199);
 assert.equal(sites["Ralph Wilson Stadium"].opened,1973);
 assert.deepEqual(sites["Edward Jones Dome"].point,sites["TWA Dome"].point);
 assert.notDeepEqual(sites["Original City Stadium"].id,sites["City Stadium"].id);

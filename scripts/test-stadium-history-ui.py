@@ -45,8 +45,12 @@ with sync_playwright() as pw:
         assert q(".season-map svg").get_attribute("viewBox")!="0 0 960 600"
         q(".season-evidence > summary").click()
         assert q(".era-match time").count()==11
-        q(".era-match").first.click()
-        q(".season-stop").get_by_text("Venue unknown",exact=False).wait_for()
+        q('.era-match[data-teams="DET,GB"]').click()
+        q(".season-stop").get_by_text("Lambeau Field",exact=False).wait_for()
+        # A second playoff game changes venue and clears the Lambeau photo.
+        if width==375: q(".conference-tabs button").filter(has_text="AFC").click()
+        q('.era-match[data-teams="KC,MIA"]').click()
+        q(".season-stop").get_by_text("Joe Robbie Stadium",exact=False).wait_for()
         assert not q(".season-stop img:not(.pending-media)").count()
         page.goto("http://localhost:8124/#season=2022-2024&teams=CHI")
         page.wait_for_function("document.querySelector('#past-year')?.value==='2022'")

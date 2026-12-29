@@ -1,0 +1,2861 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-28",
+  "events": [
+    {
+      "type": "organization",
+      "title": "Packers organized",
+      "date": "1919-08",
+      "participants": [
+        "GB"
+      ],
+      "text": "Curly Lambeau and George Calhoun organized the team in Green Bay two seasons before it joined the league.",
+      "sources": [
+        "franchise:gb",
+        "franchise:pans"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "league-entry",
+      "title": "First APFA season",
+      "date": "1920",
+      "participants": [
+        "buffalo",
+        "tigers",
+        "columbus",
+        "heralds"
+      ],
+      "text": "The club took part in the league’s inaugural season. The Hall of Fame’s chronology lists it among the four additional teams that joined that year.",
+      "sources": [
+        "franchise:pans",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "APFA franchise",
+      "date": "1920-09-17",
+      "participants": [
+        "ARI"
+      ],
+      "text": "The Chicago Cardinals received their APFA franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-ARI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "APFA franchise",
+      "date": "1920-09-17",
+      "participants": [
+        "CHI"
+      ],
+      "text": "The Decatur Staleys received their APFA franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-CHI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "meeting",
+      "title": "APFA formation",
+      "date": "1920-09-17",
+      "participants": [
+        "akron",
+        "canton",
+        "cle20",
+        "dayton",
+        "hammond",
+        "muncie",
+        "roch",
+        "rock"
+      ],
+      "text": "The club was represented at the September meeting in Canton where the league took the name American Professional Football Association.",
+      "sources": [
+        "franchise:pans",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "opening-game",
+      "title": "Opening weekend",
+      "date": "1920-10-03",
+      "participants": [
+        "dayton",
+        "columbus"
+      ],
+      "text": "Dayton beat Columbus 14–0 at Triangle Park on the first day of competition between APFA teams.",
+      "sources": [
+        "franchise:pans",
+        "franchise:nfl100"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "opening-game",
+      "title": "Opening weekend",
+      "date": "1920-10-03",
+      "participants": [
+        "rock",
+        "muncie"
+      ],
+      "text": "Rock Island beat Muncie 45–0 on the opening day of competition between APFA teams.",
+      "sources": [
+        "franchise:pans",
+        "franchise:nfl100"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1920-10-10",
+      "participants": [
+        "ARI"
+      ],
+      "text": "Chicago Cardinals vs. Chicago Tigers · 0–0. This was the first APFA regular-season game for the Chicago Cardinals.",
+      "sources": [
+        "franchise:team-ARI"
+      ],
+      "confidence": "high",
+      "gameId": "1920-10-10-ARI-tigers"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1921",
+      "participants": [
+        "CHI"
+      ],
+      "text": "The Decatur Staleys moved to Chicago. They became the Bears the following season.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-CHI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "champion",
+      "title": "First league title",
+      "date": "1921-04-30",
+      "participants": [
+        "akron"
+      ],
+      "text": "At its spring meeting, the league awarded the 1920 championship to the unbeaten Akron Pros.",
+      "sources": [
+        "franchise:pans",
+        "franchise:nfl100"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "APFA franchise",
+      "date": "1921-06-18",
+      "participants": [
+        "det21"
+      ],
+      "text": "The league granted a Detroit franchise. Accounts differ on whether the Tigers continued the earlier Heralds team.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:nfl100"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "APFA franchise",
+      "date": "1921-08-27",
+      "participants": [
+        "evansville"
+      ],
+      "text": "The Evansville Crimson Giants received their APFA franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "APFA franchise",
+      "date": "1921-08-27",
+      "participants": [
+        "minn"
+      ],
+      "text": "The Minneapolis Marines received their APFA franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "APFA franchise",
+      "date": "1921-08-27",
+      "participants": [
+        "tonawanda"
+      ],
+      "text": "The Tonawanda Kardex received their APFA franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1921-10-23",
+      "participants": [
+        "GB"
+      ],
+      "text": "Minneapolis Marines vs. Green Bay Packers · 6–7. This was the first APFA regular-season game for the Green Bay Packers.",
+      "sources": [
+        "franchise:team-GB"
+      ],
+      "confidence": "high",
+      "gameId": "1921-10-23-minn-GB"
+    },
+    {
+      "type": "readmission",
+      "title": "League readmission",
+      "date": "1922-06-24",
+      "participants": [
+        "GB"
+      ],
+      "text": "The league readmitted the Green Bay club at the meeting that changed the APFA name to NFL.",
+      "sources": [
+        "franchise:gb",
+        "franchise:pfra",
+        "franchise:apfa"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1922-06-24",
+      "participants": [
+        "milwaukee"
+      ],
+      "text": "The Milwaukee Badgers received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1922-06-24",
+      "participants": [
+        "oorang"
+      ],
+      "text": "The Oorang Indians received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1922-06-24",
+      "participants": [
+        "racine"
+      ],
+      "text": "The Racine Legion received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1922-08-20",
+      "participants": [
+        "toledo"
+      ],
+      "text": "The Toledo Maroons received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "champion",
+      "title": "Repeat champions",
+      "date": "1923",
+      "participants": [
+        "canton"
+      ],
+      "text": "Canton won consecutive league championships in 1922 and 1923.",
+      "sources": [
+        "franchise:nfl100",
+        "franchise:prov"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "league-entry",
+      "date": "1923-07",
+      "title": "Cleveland joins",
+      "participants": [
+        "cle23"
+      ],
+      "text": "The NFL admitted Cleveland in July 1923. The Hall lists July 8, while the league transaction study gives July 28. Contemporary reporting places the Chicago meeting on July 28–29.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:meeting23",
+        "franchise:press23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1923-07-28",
+      "participants": [
+        "duluth"
+      ],
+      "text": "The Duluth Kelleys received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1923-07-28",
+      "participants": [
+        "stars"
+      ],
+      "text": "The St. Louis All-Stars received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "league-entry",
+      "title": "First NFL season",
+      "date": "1924",
+      "participants": [
+        "kenosha",
+        "kc24"
+      ],
+      "text": "Kansas City, Kenosha and Frankford entered the NFL in 1924.",
+      "sources": [
+        "franchise:pans",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "champion",
+      "title": "NFL title",
+      "date": "1924",
+      "participants": [
+        "cle23"
+      ],
+      "text": "Cleveland won the NFL championship after adding players from Canton’s roster.",
+      "sources": [
+        "franchise:pans",
+        "franchise:cle"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1924-07-25",
+      "participants": [
+        "frankford"
+      ],
+      "text": "The Frankford Yellow Jackets received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1925-08-01",
+      "participants": [
+        "NYG"
+      ],
+      "text": "The New York Giants received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-NYG",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1925-08-01",
+      "participants": [
+        "panthers"
+      ],
+      "text": "The Detroit Panthers received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1925-08-01",
+      "participants": [
+        "pottsville"
+      ],
+      "text": "The Pottsville Maroons received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1925-08-01",
+      "participants": [
+        "providence"
+      ],
+      "text": "The Providence Steam Roller received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1925-10-11",
+      "participants": [
+        "NYG"
+      ],
+      "text": "New York Giants vs. Providence Steam Roller · 0–14. This was the first NFL regular-season game for the New York Giants.",
+      "sources": [
+        "franchise:team-NYG"
+      ],
+      "confidence": "high",
+      "gameId": "1925-10-11-NYG-providence"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1926-07-10",
+      "participants": [
+        "hartford"
+      ],
+      "text": "The Hartford Blues received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1926-07-10",
+      "participants": [
+        "lions"
+      ],
+      "text": "The Brooklyn Lions received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1926-07-11",
+      "participants": [
+        "bucs"
+      ],
+      "text": "The Los Angeles Buccaneers received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1927-09-04",
+      "participants": [
+        "yankees"
+      ],
+      "text": "The New York Yankees received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "champion",
+      "title": "NFL title",
+      "date": "1928",
+      "participants": [
+        "providence"
+      ],
+      "text": "Providence won the league championship in its fourth NFL season.",
+      "sources": [
+        "franchise:pans",
+        "franchise:prov"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "withdrawal",
+      "title": "League withdrawal",
+      "date": "1928-08-12",
+      "participants": [
+        "bucs"
+      ],
+      "text": "The Los Angeles traveling team could not secure a full schedule and withdrew.",
+      "sources": [
+        "franchise:pfra",
+        "franchise:buf"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1928-08-17",
+      "participants": [
+        "wolverines"
+      ],
+      "text": "The Detroit Wolverines received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "transfer",
+      "title": "Franchise transfer",
+      "date": "1929-07-27",
+      "participants": [
+        "duluth",
+        "orange"
+      ],
+      "text": "Duluth transferred its franchise rights to Orange. The two clubs have separate records.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1929-07-27",
+      "participants": [
+        "staten"
+      ],
+      "text": "The Stapletons secured NFL rights. They had played as an independent team before joining the league.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:sta"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1929-07-28",
+      "participants": [
+        "pottsville"
+      ],
+      "text": "The Maroons moved to Boston as the Bulldogs.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1930",
+      "participants": [
+        "orange"
+      ],
+      "text": "The Tornadoes moved from Orange to Newark.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "purchase",
+      "title": "Franchise purchase",
+      "date": "1930-07-12",
+      "participants": [
+        "dayton",
+        "brooklyn"
+      ],
+      "text": "Brooklyn bought Dayton’s franchise. This transaction does not combine the two record books.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1930-07-12",
+      "participants": [
+        "DET"
+      ],
+      "text": "The Portsmouth Spartans received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-DET",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1930-09-14",
+      "participants": [
+        "DET"
+      ],
+      "text": "Newark Tornadoes vs. Portsmouth Spartans · 6–13. This was the first NFL regular-season game for the Portsmouth Spartans.",
+      "sources": [
+        "franchise:team-DET"
+      ],
+      "confidence": "high",
+      "gameId": "1930-09-14-orange-DET"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1931-07-12",
+      "participants": [
+        "cle31"
+      ],
+      "text": "The league sponsored a traveling team under the Cleveland name. Jerry Corcoran managed it.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1932-07-09",
+      "participants": [
+        "WAS"
+      ],
+      "text": "George Preston Marshall’s group acquired a franchise for Boston. The team began as the Braves.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-WAS",
+        "franchise:pfra",
+        "franchise:wash"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1932-10-02",
+      "participants": [
+        "WAS"
+      ],
+      "text": "Brooklyn Dodgers vs. Boston Braves · 14–0. This was the first NFL regular-season game for the Boston Braves.",
+      "sources": [
+        "franchise:team-WAS"
+      ],
+      "confidence": "high",
+      "gameId": "1932-10-02-brooklyn-WAS"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1933-07-08",
+      "participants": [
+        "PHI"
+      ],
+      "text": "The Philadelphia Eagles received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-PHI",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1933-07-08",
+      "participants": [
+        "PIT"
+      ],
+      "text": "The Pittsburgh Pirates received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-PIT",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1933-07-08",
+      "participants": [
+        "reds"
+      ],
+      "text": "The Cincinnati Reds received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1933-09-20",
+      "participants": [
+        "PIT"
+      ],
+      "text": "New York Giants vs. Pittsburgh Pirates · 23–2. This was the first NFL regular-season game for the Pittsburgh Pirates.",
+      "sources": [
+        "franchise:team-PIT"
+      ],
+      "confidence": "high",
+      "gameId": "1933-09-20-NYG-PIT"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1933-10-15",
+      "participants": [
+        "PHI"
+      ],
+      "text": "Philadelphia Eagles vs. New York Giants · 0–56. This was the first NFL regular-season game for the Philadelphia Eagles.",
+      "sources": [
+        "franchise:team-PHI"
+      ],
+      "confidence": "high",
+      "gameId": "1933-10-15-PHI-NYG"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1934-06-30",
+      "participants": [
+        "DET"
+      ],
+      "text": "The Portsmouth franchise was transferred and moved to Detroit as the Lions.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "purchase",
+      "title": "Franchise purchase",
+      "date": "1934-11-06",
+      "participants": [
+        "reds",
+        "gunners"
+      ],
+      "text": "After Cincinnati failed to pay its players, the league suspended the Reds. The St. Louis Gunners bought the franchise and finished the schedule.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1937",
+      "participants": [
+        "WAS"
+      ],
+      "text": "The Boston franchise moved to Washington.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-WAS"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1937-02-12",
+      "participants": [
+        "LAR"
+      ],
+      "text": "The Cleveland Rams received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-LAR"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1937-09-10",
+      "participants": [
+        "LAR"
+      ],
+      "text": "Detroit Lions vs. Cleveland Rams · 28–0. This was the first NFL regular-season game for the Cleveland Rams.",
+      "sources": [
+        "franchise:team-LAR"
+      ],
+      "confidence": "high",
+      "gameId": "1937-09-10-DET-LAR"
+    },
+    {
+      "type": "suspension",
+      "title": "Wartime suspension",
+      "date": "1943-04-06",
+      "participants": [
+        "LAR"
+      ],
+      "text": "With both owners serving in World War II, the Cleveland Rams received permission to sit out 1943. They returned the next season.",
+      "sources": [
+        "franchise:pfra",
+        "franchise:hof40"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "combination",
+      "title": "Wartime partnership",
+      "date": "1943-06-19",
+      "participants": [
+        "PHI",
+        "PIT",
+        "joint43"
+      ],
+      "text": "The league authorized one season together as Phil-Pitt, commonly called the Steagles.",
+      "sources": [
+        "franchise:pfra",
+        "franchise:hof40",
+        "franchise:war"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1943-06-19",
+      "participants": [
+        "boston"
+      ],
+      "text": "The Boston Yanks received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "separation",
+      "title": "Partnership ends",
+      "date": "1943-12-05",
+      "participants": [
+        "joint43",
+        "PHI",
+        "PIT"
+      ],
+      "text": "The Phil-Pitt agreement ended. Philadelphia played independently in 1944 and Pittsburgh partnered with the Chicago Cardinals.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "combination",
+      "title": "Wartime partnership",
+      "date": "1944",
+      "participants": [
+        "ARI",
+        "PIT",
+        "joint44"
+      ],
+      "text": "With players away serving in World War II, the Chicago Cardinals and Pittsburgh Steelers combined for the 1944 season as Card-Pitt. Both clubs retained their franchise rights.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:pfra",
+        "franchise:war"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AAFC franchise",
+      "date": "1944-06-04",
+      "participants": [
+        "CLE"
+      ],
+      "text": "The Cleveland Browns received their AAFC franchise. They began NFL play in 1950.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-CLE"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AAFC franchise",
+      "date": "1944-06-04",
+      "participants": [
+        "SF"
+      ],
+      "text": "The San Francisco 49ers received their AAFC franchise. They began NFL play in 1950.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-SF"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "separation",
+      "title": "Partnership ends",
+      "date": "1944-12-03",
+      "participants": [
+        "joint44",
+        "PIT",
+        "ARI"
+      ],
+      "text": "Card-Pitt dissolved. The Chicago Cardinals and Pittsburgh Steelers returned to separate schedules in 1945.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "combination",
+      "title": "Wartime partnership",
+      "date": "1945",
+      "participants": [
+        "boston",
+        "brooklyn",
+        "joint45"
+      ],
+      "text": "The Yanks combined Boston and Brooklyn and used both cities for home games.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1949-01-21",
+      "participants": [
+        "bulldogs"
+      ],
+      "text": "The New York Bulldogs received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "merger-announcement",
+      "title": "AAFC agreement",
+      "date": "1949-12-09",
+      "participants": [
+        "CLE",
+        "SF",
+        "colts50"
+      ],
+      "text": "The agreement announced for 1950 brought Cleveland, San Francisco and the original Baltimore Colts into the NFL.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1950-09-16",
+      "participants": [
+        "CLE"
+      ],
+      "text": "Cleveland Browns vs. Philadelphia Eagles · 35–10. This was the first NFL regular-season game for the Cleveland Browns.",
+      "sources": [
+        "franchise:team-CLE"
+      ],
+      "confidence": "high",
+      "gameId": "1950-09-16-CLE-PHI"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1950-09-17",
+      "participants": [
+        "SF"
+      ],
+      "text": "New York Yanks vs. San Francisco 49ers · 21–17. This was the first NFL regular-season game for the San Francisco 49ers.",
+      "sources": [
+        "franchise:team-SF"
+      ],
+      "confidence": "high",
+      "gameId": "1950-09-17-bulldogs-SF"
+    },
+    {
+      "type": "assets",
+      "title": "Asset transfer",
+      "date": "1952-01-24",
+      "participants": [
+        "bulldogs",
+        "texans"
+      ],
+      "text": "A Dallas group bought former New York assets and received a new franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:hof40"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "assets",
+      "title": "Asset transfer",
+      "date": "1953-01-23",
+      "participants": [
+        "texans",
+        "IND"
+      ],
+      "text": "Carroll Rosenbloom’s Baltimore group acquired the former Dallas assets and received a new franchise. The earlier Baltimore Colts had folded in 1951.",
+      "sources": [
+        "franchise:hof40",
+        "franchise:hall",
+        "franchise:team-IND",
+        "franchise:balt50"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1953-09-27",
+      "participants": [
+        "IND"
+      ],
+      "text": "Chicago Bears vs. Baltimore Colts · 9–13. This was the first NFL regular-season game for the Baltimore Colts.",
+      "sources": [
+        "franchise:team-IND"
+      ],
+      "confidence": "high",
+      "gameId": "1953-09-27-CHI-IND"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1959-08-14",
+      "participants": [
+        "DEN"
+      ],
+      "text": "The Denver Broncos received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-DEN"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1959-08-14",
+      "participants": [
+        "KC"
+      ],
+      "text": "The Dallas Texans received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-KC"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1959-08-14",
+      "participants": [
+        "LAC"
+      ],
+      "text": "The Los Angeles Chargers received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-LAC"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1959-08-14",
+      "participants": [
+        "NYJ"
+      ],
+      "text": "The New York Titans received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-NYJ"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1959-08-14",
+      "participants": [
+        "TEN"
+      ],
+      "text": "The Houston Oilers received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-TEN"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1959-10-28",
+      "participants": [
+        "BUF"
+      ],
+      "text": "The Buffalo Bills received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-BUF"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "date": "1959-11-22",
+      "participants": [
+        "NE"
+      ],
+      "title": "Boston’s AFL founding",
+      "text": "The Patriots recognize November 22, 1959, as their founding date. The owners’ meeting began that day, and the AFL voted to admit Boston on November 23. The Patriots began NFL play in 1970.",
+      "sources": [
+        "franchise:ne-review",
+        "franchise:hall",
+        "franchise:team-NE"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1960",
+      "participants": [
+        "ARI"
+      ],
+      "text": "The Chicago Cardinals moved to St. Louis.",
+      "sources": [
+        "franchise:ari",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "shared-owner",
+      "title": "Shared owner",
+      "date": "1960",
+      "participants": [
+        "duluth",
+        "MIN"
+      ],
+      "text": "Former Duluth owner Ole Haugsrud participated in the Minnesota Vikings founding group. This links ownership only.",
+      "sources": [
+        "franchise:dd",
+        "franchise:vik"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1960-01-28",
+      "participants": [
+        "DAL"
+      ],
+      "text": "The Dallas Cowboys received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-DAL"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1960-01-28",
+      "participants": [
+        "MIN"
+      ],
+      "text": "The Minnesota Vikings received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-MIN"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1960-01-30",
+      "participants": [
+        "LV"
+      ],
+      "text": "The Oakland Raiders received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-LV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1960-09-24",
+      "participants": [
+        "DAL"
+      ],
+      "text": "Pittsburgh Steelers vs. Dallas Cowboys · 35–28. This was the first NFL regular-season game for the Dallas Cowboys.",
+      "sources": [
+        "franchise:team-DAL"
+      ],
+      "confidence": "high",
+      "gameId": "1960-09-24-PIT-DAL"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1961-09-17",
+      "participants": [
+        "MIN"
+      ],
+      "text": "Chicago Bears vs. Minnesota Vikings · 13–37. This was the first NFL regular-season game for the Minnesota Vikings.",
+      "sources": [
+        "franchise:team-MIN"
+      ],
+      "confidence": "high",
+      "gameId": "1961-09-17-CHI-MIN"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1965-06-30",
+      "participants": [
+        "ATL"
+      ],
+      "text": "The Atlanta Falcons received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-ATL"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "AFL franchise",
+      "date": "1965-08-16",
+      "participants": [
+        "MIA"
+      ],
+      "text": "The Miami Dolphins received their AFL franchise. They began NFL play in 1970.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-MIA"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1966-09-11",
+      "participants": [
+        "ATL"
+      ],
+      "text": "Los Angeles Rams vs. Atlanta Falcons · 19–14. This was the first NFL regular-season game for the Atlanta Falcons.",
+      "sources": [
+        "franchise:team-ATL"
+      ],
+      "confidence": "high",
+      "gameId": "1966-09-11-LAR-ATL"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1966-11-01",
+      "participants": [
+        "NO"
+      ],
+      "text": "The New Orleans Saints received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-NO"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1967-09-17",
+      "participants": [
+        "NO"
+      ],
+      "text": "Los Angeles Rams vs. New Orleans Saints · 27–13. This was the first NFL regular-season game for the New Orleans Saints.",
+      "sources": [
+        "franchise:team-NO"
+      ],
+      "confidence": "high",
+      "gameId": "1967-09-17-LAR-NO"
+    },
+    {
+      "type": "league-entry",
+      "title": "AFL–NFL merger",
+      "date": "1970",
+      "participants": [
+        "BUF",
+        "CIN",
+        "DEN",
+        "KC",
+        "LAC",
+        "LV",
+        "MIA",
+        "NE",
+        "NYJ",
+        "TEN"
+      ],
+      "text": "The AFL’s ten clubs joined the NFL in the new American Football Conference.",
+      "sources": [
+        "franchise:hall",
+        "franchise:hof60",
+        "franchise:hof6079"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1974-04-24",
+      "participants": [
+        "TB"
+      ],
+      "text": "The Tampa Bay Buccaneers received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-TB"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1974-06-04",
+      "participants": [
+        "SEA"
+      ],
+      "text": "The Seattle Seahawks received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-SEA"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1976-09-12",
+      "participants": [
+        "SEA"
+      ],
+      "text": "St. Louis Cardinals vs. Seattle Seahawks · 30–24. This was the first NFL regular-season game for the Seattle Seahawks.",
+      "sources": [
+        "franchise:team-SEA"
+      ],
+      "confidence": "high",
+      "gameId": "1976-09-12-ARI-SEA"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1976-09-12",
+      "participants": [
+        "TB"
+      ],
+      "text": "Tampa Bay Buccaneers vs. Houston Oilers · 0–20. This was the first NFL regular-season game for the Tampa Bay Buccaneers.",
+      "sources": [
+        "franchise:team-TB"
+      ],
+      "confidence": "high",
+      "gameId": "1976-09-12-TB-TEN"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1982",
+      "participants": [
+        "LV"
+      ],
+      "text": "The Raiders moved from Oakland to Los Angeles.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-LV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1988",
+      "participants": [
+        "ARI"
+      ],
+      "text": "The St. Louis club moved to Arizona with the Phoenix name.",
+      "sources": [
+        "franchise:hall",
+        "franchise:ari"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1993-10-26",
+      "participants": [
+        "CAR"
+      ],
+      "text": "The Carolina Panthers received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-CAR"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1993-11-30",
+      "participants": [
+        "JAX"
+      ],
+      "text": "The Jacksonville Jaguars received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-JAX"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "rename",
+      "title": "New name",
+      "date": "1994",
+      "participants": [
+        "ARI"
+      ],
+      "text": "The Cardinals adopted Arizona as the geographic designation.",
+      "sources": [
+        "franchise:hall",
+        "franchise:ari"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1995",
+      "participants": [
+        "LAR"
+      ],
+      "text": "The Rams relocated to St. Louis.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-LAR"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1995",
+      "participants": [
+        "LV"
+      ],
+      "text": "The Raiders returned to Oakland.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-LV"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1995-09-03",
+      "participants": [
+        "CAR"
+      ],
+      "text": "Carolina Panthers vs. Atlanta Falcons · 20–23. This was the first NFL regular-season game for the Carolina Panthers.",
+      "sources": [
+        "franchise:team-CAR"
+      ],
+      "confidence": "high",
+      "gameId": "1995-09-03-CAR-ATL"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1995-09-03",
+      "participants": [
+        "JAX"
+      ],
+      "text": "Houston Oilers vs. Jacksonville Jaguars · 10–3. This was the first NFL regular-season game for the Jacksonville Jaguars.",
+      "sources": [
+        "franchise:team-JAX"
+      ],
+      "confidence": "high",
+      "gameId": "1995-09-03-TEN-JAX"
+    },
+    {
+      "type": "operations",
+      "title": "Move to Baltimore",
+      "date": "1996-02-09",
+      "participants": [
+        "CLE",
+        "BAL"
+      ],
+      "text": "The agreement reserved the Browns’ records and identity for Cleveland while Modell took operations to Baltimore.",
+      "sources": [
+        "franchise:hof96",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "1996-09-01",
+      "participants": [
+        "BAL"
+      ],
+      "text": "Oakland Raiders vs. Baltimore Ravens · 14–19. This was the first NFL regular-season game for the Baltimore Ravens.",
+      "sources": [
+        "franchise:team-BAL"
+      ],
+      "confidence": "high",
+      "gameId": "1996-09-01-LV-BAL"
+    },
+    {
+      "type": "relocation",
+      "title": "Relocation",
+      "date": "1997",
+      "participants": [
+        "TEN"
+      ],
+      "text": "The Oilers left Houston and played the Tennessee season in Memphis.",
+      "sources": [
+        "franchise:ten",
+        "franchise:hall"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "return",
+      "title": "NFL return",
+      "date": "1999",
+      "participants": [
+        "CLE"
+      ],
+      "text": "The Browns resumed NFL play following the three-season hiatus.",
+      "sources": [
+        "franchise:hof96",
+        "franchise:hall",
+        "franchise:ret"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "rename",
+      "title": "New name",
+      "date": "1999",
+      "participants": [
+        "TEN"
+      ],
+      "text": "The Oilers began play as the Tennessee Titans.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-TEN"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "franchise",
+      "title": "NFL franchise",
+      "date": "1999-10-06",
+      "participants": [
+        "HOU"
+      ],
+      "text": "The Houston Texans received their NFL franchise.",
+      "sources": [
+        "franchise:hall",
+        "franchise:team-HOU"
+      ],
+      "confidence": "high"
+    },
+    {
+      "type": "first-league-game",
+      "title": "League debut",
+      "date": "2002-09-08",
+      "participants": [
+        "HOU"
+      ],
+      "text": "Dallas Cowboys vs. Houston Texans · 10–19. This was the first NFL regular-season game for the Houston Texans.",
+      "sources": [
+        "franchise:team-HOU"
+      ],
+      "confidence": "high",
+      "gameId": "2002-09-08-DAL-HOU"
+    },
+    {
+      "type": "relocation-announcement",
+      "title": "Return to Los Angeles",
+      "date": "2017-01-12",
+      "participants": [
+        "LAC"
+      ],
+      "text": "The Chargers announced their return to Los Angeles for the 2017 season. The club and NFL announcements correct a 2016 date on the Hall’s team profile.",
+      "sources": [
+        "franchise:lac",
+        "franchise:lac2",
+        "franchise:team-LAC"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "absences": [
+    {
+      "id": "buffalo",
+      "start": 1928,
+      "end": 1929,
+      "title": "No independent team",
+      "text": "After cutting short its 1927 season, Buffalo explored a deal with Duluth but fielded no league team in 1928. Buffalo returned in 1929.",
+      "related": null,
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:buf"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "canton",
+      "start": 1924,
+      "end": 1925,
+      "title": "No independent team",
+      "text": "Cleveland owner Sam Deutsch acquired Canton and selected players for Cleveland. Canton remained inactive until a local company took it back.",
+      "related": "cle23",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:cle"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "louisville",
+      "start": 1924,
+      "end": 1926,
+      "title": "No independent team",
+      "text": "The Brecks played outside the NFL in 1924. Louisville remained represented at league meetings, but the reason for its absence in 1925 remains unknown.",
+      "related": null,
+      "sources": [
+        "franchise:hall",
+        "franchise:lou",
+        "franchise:pfra"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "minn",
+      "start": 1925,
+      "end": 1929,
+      "title": "No independent team",
+      "text": "The Marines struggled financially after 1924. The league approved time off in 1926 and 1927. The owners returned with the Red Jackets in 1929.",
+      "related": null,
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:min"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "racine",
+      "start": 1925,
+      "end": 1926,
+      "title": "No independent team",
+      "text": "Management could not finance a team. The Legion gave up the franchise and the league readmitted Racine under new management in 1926.",
+      "related": null,
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:rac"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "cle23",
+      "start": 1926,
+      "end": 1927,
+      "title": "No independent team",
+      "text": "League permission to sit out followed near insolvency in late 1925. The returning group built around Benny Friedman in 1927.",
+      "related": null,
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:cle"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "LAR",
+      "start": 1943,
+      "end": 1944,
+      "title": "Wartime suspension",
+      "text": "With both owners serving in World War II, the Cleveland Rams received permission to sit out 1943. They returned the next season.",
+      "related": null,
+      "sources": [
+        "franchise:hall",
+        "franchise:hof40",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "PHI",
+      "start": 1943,
+      "end": 1944,
+      "title": "Temporary wartime combination",
+      "text": "Wartime player shortages led to one combined Philadelphia and Pittsburgh entry. The teams retained player rights.",
+      "related": "joint43",
+      "sources": [
+        "franchise:hof40",
+        "franchise:pfra",
+        "franchise:war",
+        "franchise:team-PHI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "PIT",
+      "start": 1943,
+      "end": 1944,
+      "title": "Temporary wartime combination",
+      "text": "Wartime player shortages led to one combined Philadelphia and Pittsburgh entry. The teams retained player rights.",
+      "related": "joint43",
+      "sources": [
+        "franchise:hof40",
+        "franchise:pfra",
+        "franchise:war",
+        "franchise:team-PHI"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ARI",
+      "start": 1944,
+      "end": 1945,
+      "title": "Temporary wartime combination",
+      "text": "Wartime player shortages led Pittsburgh and the Chicago Cardinals to field Card-Pitt together for one year. Both retained franchise rights.",
+      "related": "joint44",
+      "sources": [
+        "franchise:hof40",
+        "franchise:pfra",
+        "franchise:war"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "PIT",
+      "start": 1944,
+      "end": 1945,
+      "title": "Temporary wartime combination",
+      "text": "Wartime player shortages led Pittsburgh and the Chicago Cardinals to field Card-Pitt together for one year. Both retained franchise rights.",
+      "related": "joint44",
+      "sources": [
+        "franchise:hof40",
+        "franchise:pfra",
+        "franchise:war"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "boston",
+      "start": 1945,
+      "end": 1946,
+      "title": "Temporary wartime combination",
+      "text": "Boston and Brooklyn shared one team, the Yanks, with home games in both cities. Only Boston returned to NFL play in 1946.",
+      "related": "joint45",
+      "sources": [
+        "franchise:hof40",
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "brooklyn",
+      "start": 1945,
+      "end": 1946,
+      "title": "Temporary wartime combination",
+      "text": "Boston and Brooklyn shared one team, the Yanks, with home games in both cities. Only Boston returned to NFL play in 1946.",
+      "related": "joint45",
+      "sources": [
+        "franchise:hof40",
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CLE",
+      "start": 1996,
+      "end": 1999,
+      "title": "1996–98 league hiatus",
+      "text": "The league permitted Art Modell to move operations to Baltimore. Cleveland kept the name, colors and historical record pending a stadium and reactivation in 1999.",
+      "related": "BAL",
+      "sources": [
+        "franchise:hof96",
+        "franchise:hall",
+        "franchise:ret"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "rock",
+      "start": 1926,
+      "end": 1927,
+      "title": "League suspension",
+      "text": "The league approved a one-year suspension in 1926. Rock Island then joined the rival American Football League. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "providence",
+      "start": 1932,
+      "end": 1933,
+      "title": "League suspension",
+      "text": "The league granted Providence a one-season suspension in 1932. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "staten",
+      "start": 1933,
+      "end": 1935,
+      "title": "League suspension",
+      "text": "Staten Island received permission to sit out in 1933 and again in 1934. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "bucs",
+      "start": 1927,
+      "end": 1928,
+      "title": "League suspension",
+      "text": "The traveling Buccaneers received permission to suspend operations for 1927. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "departures": [
+    {
+      "id": "akron",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "boston",
+      "start": 1949,
+      "title": "Boston franchise cancelled",
+      "text": "January 21, 1949 · The league cancelled Ted Collins’s Boston franchise and granted him new rights in New York.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra",
+        "franchise:hof40"
+      ],
+      "confidence": "medium",
+      "eventDate": "1949-01-21"
+    },
+    {
+      "id": "bucs",
+      "start": 1928,
+      "title": "League withdrawal",
+      "text": "August 12, 1928 · The Buccaneers withdrew when they could not arrange a full schedule.",
+      "sources": [
+        "franchise:pfra",
+        "franchise:buf"
+      ],
+      "confidence": "high",
+      "eventDate": "1928-08-12",
+      "eventType": "withdrawal"
+    },
+    {
+      "id": "buffalo",
+      "start": 1930,
+      "title": "Franchise forfeited",
+      "text": "July 12, 1930 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1930-07-12"
+    },
+    {
+      "id": "bulldogs",
+      "start": 1952,
+      "title": "Franchise returned",
+      "text": "January 19, 1952 · Ted Collins sold the New York Yanks franchise back to the league.",
+      "sources": [
+        "franchise:hof40"
+      ],
+      "confidence": "medium",
+      "eventDate": "1952-01-19"
+    },
+    {
+      "id": "celts",
+      "start": 1922,
+      "title": "Membership cancelled",
+      "text": "1922 · The league cancelled this membership over unpaid fees. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1922"
+    },
+    {
+      "id": "cle20",
+      "start": 1922,
+      "title": "Membership cancelled",
+      "text": "1922 · The league cancelled this membership over unpaid fees. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1922"
+    },
+    {
+      "id": "cle23",
+      "start": 1928,
+      "title": "League suspension",
+      "text": "August 12, 1928 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown.",
+      "sources": [
+        "franchise:pfra",
+        "franchise:hall"
+      ],
+      "confidence": "medium",
+      "eventDate": "1928-08-12"
+    },
+    {
+      "id": "colts50",
+      "start": 1951,
+      "title": "Franchise dissolved",
+      "text": "January 18, 1951 · The NFL dissolved the original Baltimore Colts after financial losses. A different Baltimore Colts franchise began play in 1953.",
+      "sources": [
+        "franchise:balt50",
+        "franchise:hof40",
+        "franchise:hall"
+      ],
+      "confidence": "high",
+      "eventDate": "1951-01-18"
+    },
+    {
+      "id": "columbus",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "dayton",
+      "start": 1930,
+      "title": "Franchise rights transferred",
+      "text": "July 12, 1930 · Brooklyn bought Dayton’s franchise. This transaction does not combine the two record books.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high",
+      "eventDate": "1930-07-12",
+      "eventType": "purchase"
+    },
+    {
+      "id": "det21",
+      "start": 1922,
+      "title": "Membership cancelled",
+      "text": "1922 · The league cancelled this membership over unpaid fees. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1922"
+    },
+    {
+      "id": "duluth",
+      "start": 1929,
+      "title": "Franchise rights transferred",
+      "text": "July 27, 1929 · Duluth transferred its franchise rights to Orange. The two clubs have separate records.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high",
+      "eventDate": "1929-07-27",
+      "eventType": "transfer"
+    },
+    {
+      "id": "frankford",
+      "start": 1932,
+      "title": "Franchise folded",
+      "text": "July 9, 1932 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1932-07-09"
+    },
+    {
+      "id": "gunners",
+      "start": 1935,
+      "title": "Franchise forfeited",
+      "text": "June 16, 1935 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1935-06-16"
+    },
+    {
+      "id": "hammond",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "hartford",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "kc24",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "louisville",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "milwaukee",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "minn",
+      "start": 1931,
+      "title": "League suspension",
+      "text": "July 12, 1931 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1931-07-12"
+    },
+    {
+      "id": "muncie",
+      "start": 1922,
+      "title": "Membership cancelled",
+      "text": "1922 · The league cancelled this membership over unpaid fees. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1922"
+    },
+    {
+      "id": "ny21",
+      "start": 1922,
+      "title": "Membership cancelled",
+      "text": "1922 · The league cancelled this membership over unpaid fees. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1922"
+    },
+    {
+      "id": "oorang",
+      "start": 1924,
+      "title": "League suspension",
+      "text": "July 25, 1924 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown.",
+      "sources": [
+        "franchise:pfra",
+        "franchise:hall"
+      ],
+      "confidence": "medium",
+      "eventDate": "1924-07-25"
+    },
+    {
+      "id": "orange",
+      "start": 1931,
+      "title": "Franchise forfeited",
+      "text": "July 12, 1931 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1931-07-12"
+    },
+    {
+      "id": "panthers",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "pottsville",
+      "start": 1930,
+      "title": "Franchise forfeited",
+      "text": "July 12, 1930 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1930-07-12"
+    },
+    {
+      "id": "providence",
+      "start": 1933,
+      "title": "Franchise forfeited",
+      "text": "July 8, 1933 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1933-07-08"
+    },
+    {
+      "id": "reds",
+      "start": 1935,
+      "title": "Franchise rights transferred",
+      "text": "November 6, 1934 · After Cincinnati failed to pay its players, the league suspended the Reds. The St. Louis Gunners bought the franchise and finished the schedule.",
+      "sources": [
+        "franchise:hall",
+        "franchise:pfra"
+      ],
+      "confidence": "high",
+      "eventDate": "1934-11-06",
+      "eventType": "purchase"
+    },
+    {
+      "id": "roch",
+      "start": 1927,
+      "title": "League suspension",
+      "text": "July 16, 1927 · The league permitted a one-year suspension. The formal end date of this franchise remains unknown. Joe Horrigan documents the suspension in his study of NFL transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-07-16"
+    },
+    {
+      "id": "rock",
+      "start": 1927,
+      "title": "Franchise forfeited",
+      "text": "February 5, 1927 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1927-02-05"
+    },
+    {
+      "id": "senators",
+      "start": 1922,
+      "title": "Membership cancelled",
+      "text": "1922 · The league cancelled this membership over unpaid fees. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1922"
+    },
+    {
+      "id": "stars",
+      "start": 1924,
+      "title": "Membership cancelled",
+      "text": "July 25, 1924 · The league cancelled this membership.",
+      "sources": [
+        "franchise:pfra",
+        "franchise:hall"
+      ],
+      "confidence": "medium",
+      "eventDate": "1924-07-25"
+    },
+    {
+      "id": "staten",
+      "start": 1935,
+      "title": "Franchise forfeited",
+      "text": "June 16, 1935 · The franchise was forfeited to the league. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1935-06-16"
+    },
+    {
+      "id": "texans",
+      "start": 1953,
+      "title": "Franchise cancelled",
+      "text": "The team returned its franchise to the league during 1952. The NFL operated the Texans for the final five games and cancelled the franchise after the season.",
+      "sources": [
+        "franchise:hof40"
+      ],
+      "confidence": "medium",
+      "eventDate": "1952"
+    },
+    {
+      "id": "tonawanda",
+      "start": 1922,
+      "title": "Membership cancelled",
+      "text": "1922 · The league cancelled this membership over unpaid fees. This date comes from Joe Horrigan’s study of league transactions.",
+      "sources": [
+        "franchise:pfra"
+      ],
+      "confidence": "medium",
+      "eventDate": "1922"
+    },
+    {
+      "id": "heralds",
+      "start": 1921,
+      "title": "Team disbanded",
+      "text": "This team disbanded after its 1920 schedule. The Hall of Fame reports that the APFA cancelled the franchise. The precise date is unknown.",
+      "sources": [
+        "franchise:pans",
+        "franchise:pfra"
+      ],
+      "confidence": "high",
+      "eventDate": "1920"
+    },
+    {
+      "id": "tigers",
+      "start": 1921,
+      "title": "Team disbanded",
+      "text": "This team disbanded after its 1920 schedule. The Hall of Fame reports that the APFA cancelled the franchise. The precise date is unknown.",
+      "sources": [
+        "franchise:pans",
+        "franchise:pfra"
+      ],
+      "confidence": "high",
+      "eventDate": "1920"
+    }
+  ],
+  "sources": {
+    "franchise:apfa": {
+      "credit": "Pro Football Hall of Fame, New league, new names, new beginnings",
+      "url": "https://www.profootballhof.com/news/moments-in-nfl-history-new-league-new-names-new-beginnings",
+      "locator": "June 24, 1922.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:ari": {
+      "credit": "Arizona Cardinals, Cardinals Essentials",
+      "url": "https://www.azcardinals.com/cardinals-essentials",
+      "locator": "1898 origins and 1920 entry.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:balt50": {
+      "url": "https://static.clubs.nfl.com/image/upload/colts/mu2jdaw75lh2lhajc6hk.pdf#page=312",
+      "credit": "Indianapolis Colts, club history",
+      "locator": "Find by subject and quoted year in article or media guide section.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:buf": {
+      "credit": "Bob Carroll and John Hogrogian, PFRA, Steamrollered (1928 season study, published 2009)",
+      "url": "https://profootballresearchers.com/coffin-corner00%27s/CC-31-2.pdf",
+      "locator": "Buffalo and Duluth at the February meeting.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:cle": {
+      "credit": "Case Western Reserve University, Encyclopedia of Cleveland History, Cleveland Bulldogs",
+      "url": "https://case.edu/ech/articles/c/cleveland-bulldogs",
+      "locator": "1925–29 ownership and finances.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:dd": {
+      "url": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FMINVMG-2019-minnesota-vikings-media-guide.pdf#page=184",
+      "credit": "Minnesota Vikings 2019 media guide, Duluth",
+      "locator": "Find by subject and quoted year in article or media guide section.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:gb": {
+      "credit": "Green Bay Packers, team timeline",
+      "url": "https://www.packers.com/history/timeline",
+      "locator": "1919, 1921 and 1922 entries.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:hall": {
+      "credit": "Pro Football Hall of Fame, NFL franchise histories",
+      "url": "https://www.profootballhof.com/football-history/national-footbal-league-franchise-histories/",
+      "locator": "Find by original market, name and first season. Use the franchise date column and all operating seasons.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:hof40": {
+      "credit": "Pro Football Hall of Fame, league chronology 1940–59",
+      "url": "https://www.profootballhof.com/football-history/general-history-chronology-1940-to-1959",
+      "locator": "Year heading and affected teams.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:hof60": {
+      "credit": "Pro Football Hall of Fame, league chronology 1970",
+      "url": "https://www.profootballhof.com/football-history/football-history/1960-1979/1970",
+      "locator": "AFL merger and AFC formation.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:hof6079": {
+      "url": "https://www.profootballhof.com/football-history/general-history-chronology-1960-to-1979",
+      "credit": "Pro Football Hall of Fame, NFL chronology 1960–79",
+      "locator": "Club origins, ownership and dated award entries for the indicated years.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:hof96": {
+      "credit": "Pro Football Hall of Fame, 1996",
+      "url": "https://www.profootballhof.com/football-history/football-history/1980-1999/1996",
+      "locator": "February 9 agreement.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:lac": {
+      "credit": "Los Angeles Chargers, relocation announcement",
+      "url": "https://www.chargers.com/news/chargers-to-relocate-to-los-angeles-145326",
+      "locator": "January 12, 2017.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:lac2": {
+      "credit": "NFL, Chargers relocation",
+      "url": "https://www.nfl.com/news/chargers-announce-decision-to-relocate-to-los-angeles-0ap3000000773179",
+      "locator": "Spanos on first season back.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:lou": {
+      "credit": "Brian S. Butler, PFRA, The Louisville Brecks (1988)",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/10-An-355.pdf",
+      "locator": "Conclusion, FCFF and 1926 road teams.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:min": {
+      "credit": "Jim Quirk, PFRA, The Minneapolis Marines (1998)",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/20-01-732.pdf",
+      "locator": "Origins and final paragraphs before season records.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:ne-review": {
+      "credit": "New England Patriots, Hall of Fame review of AFL minutes",
+      "url": "https://www.patriots.com/news/patriots-official-born-on-date-nov-22-1959",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "locator": "Founding date discussion and November 22–23 meeting."
+    },
+    "franchise:nfl100": {
+      "url": "https://www.nfl.com/100/original-towns/",
+      "credit": "NFL 100, Original Towns",
+      "locator": "Find the corresponding original market. Use only the specific fact cited.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:pans": {
+      "url": "https://www.profootballhof.com/football-history/football-history/1869-1939/1933",
+      "credit": "Pro Football Hall of Fame, early chronology",
+      "locator": "Find by subject and quoted year in article or media guide section.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:pfra": {
+      "credit": "Joe Horrigan, National Football League Franchise Transactions, The Coffin Corner 18(3), 1996",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/18-03-647.pdf",
+      "locator": "Year heading, transaction dates and notes. Consult the next year for postseason dispositions.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:prov": {
+      "url": "https://www.profootballhof.com/football-history/decade-by-decade-the-1920s-and-providence",
+      "credit": "Pro Football Hall of Fame, Providence",
+      "locator": "Find by subject and quoted year in article or media guide section.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:rac": {
+      "credit": "Paul LaRose, PFRA, The Racine Legion (1984)",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/06-11-200.pdf",
+      "locator": "Financial burden and Exchange Club.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:ret": {
+      "credit": "Cleveland Browns, uniforms archive",
+      "url": "https://www.clevelandbrowns.com/photos/photos-browns-uniforms-through-the-years",
+      "locator": "1999 return patch.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:sta": {
+      "url": "https://profootballresearchers.com/articles/The_Packers_Crash_Through.pdf",
+      "credit": "PFRA, The Packers Crash Through",
+      "locator": "Search the article for the team, city or owner in the claim. Compare its season to the team grant date.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:team-ARI": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Arizona Cardinals",
+      "url": "https://www.profootballhof.com/teams/arizona-cardinals/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-ATL": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Atlanta Falcons",
+      "url": "https://www.profootballhof.com/teams/atlanta-falcons/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-BAL": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Baltimore Ravens",
+      "url": "https://www.profootballhof.com/teams/baltimore-ravens/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-BUF": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Buffalo Bills",
+      "url": "https://www.profootballhof.com/teams/buffalo-bills/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-CAR": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Carolina Panthers",
+      "url": "https://www.profootballhof.com/teams/carolina-panthers/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-CHI": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Chicago Bears",
+      "url": "https://www.profootballhof.com/teams/chicago-bears/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-CLE": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Cleveland Browns",
+      "url": "https://www.profootballhof.com/teams/cleveland-browns/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-DAL": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Dallas Cowboys",
+      "url": "https://www.profootballhof.com/teams/dallas-cowboys/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-DEN": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Denver Broncos",
+      "url": "https://www.profootballhof.com/teams/denver-broncos/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-DET": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Detroit Lions",
+      "url": "https://www.profootballhof.com/teams/detroit-lions/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-GB": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Green Bay Packers",
+      "url": "https://www.profootballhof.com/teams/green-bay-packers/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-HOU": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Houston Texans",
+      "url": "https://www.profootballhof.com/teams/houston-texans/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-IND": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Indianapolis Colts",
+      "url": "https://www.profootballhof.com/teams/indianapolis-colts/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-JAX": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Jacksonville Jaguars",
+      "url": "https://www.profootballhof.com/teams/jacksonville-jaguars/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-KC": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Kansas City Chiefs",
+      "url": "https://www.profootballhof.com/teams/kansas-city-chiefs/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-LAC": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Los Angeles Chargers",
+      "url": "https://www.profootballhof.com/teams/los-angeles-chargers/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-LAR": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Los Angeles Rams",
+      "url": "https://www.profootballhof.com/teams/los-angeles-rams/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-LV": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Las Vegas Raiders",
+      "url": "https://www.profootballhof.com/teams/las-vegas-raiders/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-MIA": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Miami Dolphins",
+      "url": "https://www.profootballhof.com/teams/miami-dolphins/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-MIN": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Minnesota Vikings",
+      "url": "https://www.profootballhof.com/teams/minnesota-vikings/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-NE": {
+      "credit": "Pro Football Hall of Fame, Team Facts, New England Patriots",
+      "url": "https://www.profootballhof.com/teams/new-england-patriots/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-NO": {
+      "credit": "Pro Football Hall of Fame, Team Facts, New Orleans Saints",
+      "url": "https://www.profootballhof.com/teams/new-orleans-saints/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-NYG": {
+      "credit": "Pro Football Hall of Fame, Team Facts, New York Giants",
+      "url": "https://www.profootballhof.com/teams/new-york-giants/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-NYJ": {
+      "credit": "Pro Football Hall of Fame, Team Facts, New York Jets",
+      "url": "https://www.profootballhof.com/teams/new-york-jets/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-PHI": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Philadelphia Eagles",
+      "url": "https://www.profootballhof.com/teams/philadelphia-eagles/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-PIT": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Pittsburgh Steelers",
+      "url": "https://www.profootballhof.com/teams/pittsburgh-steelers/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-SEA": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Seattle Seahawks",
+      "url": "https://www.profootballhof.com/teams/seattle-seahawks/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-SF": {
+      "credit": "Pro Football Hall of Fame, Team Facts, San Francisco 49ers",
+      "url": "https://www.profootballhof.com/teams/san-francisco-49ers/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-TB": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Tampa Bay Buccaneers",
+      "url": "https://www.profootballhof.com/teams/tampa-bay-buccaneers/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-TEN": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Tennessee Titans",
+      "url": "https://www.profootballhof.com/teams/tennessee-titans/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:team-WAS": {
+      "credit": "Pro Football Hall of Fame, Team Facts, Washington Commanders",
+      "url": "https://www.profootballhof.com/teams/washington-commanders/team-facts",
+      "locator": "Franchise granted, first season, location changes and regular season firsts.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:ten": {
+      "credit": "Tennessee Titans, stadium history",
+      "url": "https://www.tennesseetitans.com/history/stadium-history",
+      "locator": "Memphis and Nashville headings.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:vik": {
+      "url": "https://www.vikings.com/history/franchise-timeline",
+      "credit": "Minnesota Vikings, franchise timeline",
+      "locator": "Find the year, team or founder in the cited record.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:war": {
+      "credit": "Pittsburgh Steelers, Asked and Answered",
+      "url": "https://www.steelers.com/news/asked-and-answered-april-4-18706026",
+      "locator": "1943 and 1944 roster shortages.",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed",
+      "retrieved": "2026-12-28"
+    },
+    "franchise:wash": {
+      "url": "https://www.commanders.com/team/history/1930-by-the-decade",
+      "credit": "Washington Commanders, 1930s timeline",
+      "locator": "Find the year, team or founder in the cited record.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:meeting23": {
+      "credit": "PFRA, 1923 season review",
+      "url": "https://profootballresearchers.com/articles/Ditto.pdf#page=1",
+      "locator": "Two-day Chicago meeting opening July 28.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    },
+    "franchise:press23": {
+      "credit": "Packers History, 1923 press archive",
+      "url": "https://www.packershistory.net/1923packers",
+      "locator": "July 23 preview and July 28 report from Chicago.",
+      "retrieved": "2026-12-28",
+      "use": "Independent facts and links only",
+      "license": "No permission to republish source content assumed"
+    }
+  }
+}
