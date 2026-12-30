@@ -1,0 +1,2415 @@
+{
+  "source": "https://github.com/nflverse/nfldata/blob/master/data/games.csv",
+  "sha256": "6c5bd5427fa71d23fa221ce5e6640bcac1087319590f5b70fe2f77745476885c",
+  "scope": "2023–26 recorded fixtures. Grouped research observations only. Venue overrides precede feed labels. Reviewed IDs and the remaining 2026 Orchard Park fixture preserve modern photo restrictions. No inferred hosts.",
+  "checks": {
+    "scoresChecked": 1095,
+    "bulkScheduleOnly": 1038,
+    "explicitOverrides": 26,
+    "agreesWithReview": 63,
+    "localDate": 1,
+    "scheduledOnly": 32,
+    "weekOnly": 16
+  },
+  "groups": [
+    {
+      "season": 2023,
+      "id": "acrisure-stadium",
+      "name": "Acrisure Stadium",
+      "vendor": [
+        "PIT00"
+      ],
+      "feedLabels": [
+        "Acrisure Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "allegiant-stadium",
+      "name": "Allegiant Stadium",
+      "vendor": [
+        "VEG00"
+      ],
+      "feedLabels": [
+        "Allegiant Stadium"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 1,
+      "neutral": 1,
+      "selectorIds": [
+        "2024-02-11-SF-KC"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "at&t-stadium",
+      "name": "AT&T Stadium",
+      "vendor": [
+        "DAL00"
+      ],
+      "feedLabels": [
+        "AT&T Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-14-GB-DAL"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "bank-of-america-stadium",
+      "name": "Bank of America Stadium",
+      "vendor": [
+        "CAR00"
+      ],
+      "feedLabels": [
+        "Bank of America Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "caesars-superdome",
+      "name": "Caesars Superdome",
+      "vendor": [
+        "NOR00"
+      ],
+      "feedLabels": [
+        "Mercedes-Benz Superdome"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "deutsche-bank-park",
+      "name": "Deutsche Bank Park",
+      "vendor": [
+        "FRA00"
+      ],
+      "feedLabels": [
+        "Deutsche Bank Park"
+      ],
+      "games": 2,
+      "completed": 2,
+      "playoffs": 0,
+      "neutral": 2,
+      "selectorIds": [
+        "2023-REG-IND-NE",
+        "2023-REG-MIA-KC"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "empower-field-at-mile-high",
+      "name": "Empower Field at Mile High",
+      "vendor": [
+        "DEN00"
+      ],
+      "feedLabels": [
+        "Empower Field at Mile High"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "everbank-stadium",
+      "name": "EverBank Stadium",
+      "vendor": [
+        "JAX00"
+      ],
+      "feedLabels": [
+        "TIAA Bank Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "ford-field",
+      "name": "Ford Field",
+      "vendor": [
+        "DET00"
+      ],
+      "feedLabels": [
+        "Ford Field"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-14-LAR-DET",
+        "2024-01-21-TB-DET"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "geha-field-at-arrowhead-stadium",
+      "name": "GEHA Field at Arrowhead Stadium",
+      "vendor": [
+        "KAN00"
+      ],
+      "feedLabels": [
+        "GEHA Field at Arrowhead Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-13-MIA-KC"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "gillette-stadium",
+      "name": "Gillette Stadium",
+      "vendor": [
+        "BOS00"
+      ],
+      "feedLabels": [
+        "Gillette Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "hard-rock-stadium",
+      "name": "Hard Rock Stadium",
+      "vendor": [
+        "MIA00"
+      ],
+      "feedLabels": [
+        "Hard Rock Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "huntington-bank-field",
+      "name": "Cleveland Browns Stadium",
+      "vendor": [
+        "CLE00"
+      ],
+      "feedLabels": [
+        "FirstEnergy Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "lambeau-field",
+      "name": "Lambeau Field",
+      "vendor": [
+        "GNB00"
+      ],
+      "feedLabels": [
+        "Lambeau Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "levi's-stadium",
+      "name": "Levi's Stadium",
+      "vendor": [
+        "SFO01"
+      ],
+      "feedLabels": [
+        "Levi's Stadium"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-20-GB-SF",
+        "2024-01-28-DET-SF"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "lincoln-financial-field",
+      "name": "Lincoln Financial Field",
+      "vendor": [
+        "PHI00"
+      ],
+      "feedLabels": [
+        "Lincoln Financial Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "lucas-oil-stadium",
+      "name": "Lucas Oil Stadium",
+      "vendor": [
+        "IND00"
+      ],
+      "feedLabels": [
+        "Lucas Oil Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "lumen-field",
+      "name": "Lumen Field",
+      "vendor": [
+        "SEA00"
+      ],
+      "feedLabels": [
+        "Lumen Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "m&t-bank-stadium",
+      "name": "M&T Bank Stadium",
+      "vendor": [
+        "BAL00"
+      ],
+      "feedLabels": [
+        "M&T Bank Stadium"
+      ],
+      "games": 11,
+      "completed": 11,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-20-HOU-BAL",
+        "2024-01-28-KC-BAL"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "mercedes-benz-stadium",
+      "name": "Mercedes-Benz Stadium",
+      "vendor": [
+        "ATL97"
+      ],
+      "feedLabels": [
+        "Mercedes-Benz Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "metlife-stadium",
+      "name": "MetLife Stadium",
+      "vendor": [
+        "NYC01"
+      ],
+      "feedLabels": [
+        "MetLife Stadium"
+      ],
+      "games": 17,
+      "completed": 17,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "nissan-stadium",
+      "name": "Nissan Stadium",
+      "vendor": [
+        "NAS00"
+      ],
+      "feedLabels": [
+        "Nissan Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "northwest-stadium",
+      "name": "FedExField",
+      "vendor": [
+        "WAS00"
+      ],
+      "feedLabels": [
+        "FedExField"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "nrg-stadium",
+      "name": "NRG Stadium",
+      "vendor": [
+        "HOU00"
+      ],
+      "feedLabels": [
+        "NRG Stadium"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-13-CLE-HOU"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "orchard-park-1973",
+      "name": "Highmark Stadium",
+      "vendor": [
+        "BUF00"
+      ],
+      "feedLabels": [
+        "New Era Field"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-15-PIT-BUF",
+        "2024-01-21-KC-BUF"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "paycor-stadium",
+      "name": "Paycor Stadium",
+      "vendor": [
+        "CIN00"
+      ],
+      "feedLabels": [
+        "Paycor Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "raymond-james-stadium",
+      "name": "Raymond James Stadium",
+      "vendor": [
+        "TAM00"
+      ],
+      "feedLabels": [
+        "Raymond James Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2024-01-15-PHI-TB"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "sofi-stadium",
+      "name": "SoFi Stadium",
+      "vendor": [
+        "LAX01"
+      ],
+      "feedLabels": [
+        "SoFi Stadium"
+      ],
+      "games": 17,
+      "completed": 17,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "soldier-field",
+      "name": "Soldier Field",
+      "vendor": [
+        "CHI98"
+      ],
+      "feedLabels": [
+        "Soldier Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "state-farm-stadium",
+      "name": "State Farm Stadium",
+      "vendor": [
+        "PHO00"
+      ],
+      "feedLabels": [
+        "State Farm Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "tottenham-stadium",
+      "name": "Tottenham Hotspur Stadium",
+      "vendor": [
+        "LON02"
+      ],
+      "feedLabels": [
+        "Tottenham Stadium"
+      ],
+      "games": 2,
+      "completed": 2,
+      "playoffs": 0,
+      "neutral": 2,
+      "selectorIds": [
+        "2023-REG-BAL-TEN",
+        "2023-REG-JAX-BUF"
+      ]
+    },
+    {
+      "season": 2023,
+      "id": "u.s.-bank-stadium",
+      "name": "U.S. Bank Stadium",
+      "vendor": [
+        "MIN01"
+      ],
+      "feedLabels": [
+        "U.S. Bank Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2023,
+      "id": "wembley-stadium",
+      "name": "Wembley Stadium",
+      "vendor": [
+        "LON00"
+      ],
+      "feedLabels": [
+        "Wembley Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2023-REG-ATL-JAX"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "acrisure-stadium",
+      "name": "Acrisure Stadium",
+      "vendor": [
+        "PIT00"
+      ],
+      "feedLabels": [
+        "Acrisure Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "allegiant-stadium",
+      "name": "Allegiant Stadium",
+      "vendor": [
+        "VEG00"
+      ],
+      "feedLabels": [
+        "Allegiant Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "allianz-arena",
+      "name": "Allianz Arena",
+      "vendor": [
+        "GER00"
+      ],
+      "feedLabels": [
+        "Allianz Arena"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2024-REG-NYG-CAR"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "arena-corinthians",
+      "name": "Arena Corinthians",
+      "vendor": [
+        "SAO00"
+      ],
+      "feedLabels": [
+        "Arena Corinthians"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2024-REG-GB-PHI"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "at&t-stadium",
+      "name": "AT&T Stadium",
+      "vendor": [
+        "DAL00"
+      ],
+      "feedLabels": [
+        "AT&T Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "bank-of-america-stadium",
+      "name": "Bank of America Stadium",
+      "vendor": [
+        "CAR00"
+      ],
+      "feedLabels": [
+        "Bank of America Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "caesars-superdome",
+      "name": "Caesars Superdome",
+      "vendor": [
+        "NOR00"
+      ],
+      "feedLabels": [
+        "Mercedes-Benz Superdome"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 1,
+      "neutral": 1,
+      "selectorIds": [
+        "2025-02-09-KC-PHI"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "empower-field-at-mile-high",
+      "name": "Empower Field at Mile High",
+      "vendor": [
+        "DEN00"
+      ],
+      "feedLabels": [
+        "Empower Field at Mile High"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "everbank-stadium",
+      "name": "EverBank Stadium",
+      "vendor": [
+        "JAX00"
+      ],
+      "feedLabels": [
+        "TIAA Bank Stadium"
+      ],
+      "games": 7,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "ford-field",
+      "name": "Ford Field",
+      "vendor": [
+        "DET00"
+      ],
+      "feedLabels": [
+        "Ford Field"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-01-18-WAS-DET"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "geha-field-at-arrowhead-stadium",
+      "name": "GEHA Field at Arrowhead Stadium",
+      "vendor": [
+        "KAN00"
+      ],
+      "feedLabels": [
+        "GEHA Field at Arrowhead Stadium"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-01-18-HOU-KC",
+        "2025-01-26-BUF-KC"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "gillette-stadium",
+      "name": "Gillette Stadium",
+      "vendor": [
+        "BOS00"
+      ],
+      "feedLabels": [
+        "Gillette Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "hard-rock-stadium",
+      "name": "Hard Rock Stadium",
+      "vendor": [
+        "MIA00"
+      ],
+      "feedLabels": [
+        "Hard Rock Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "huntington-bank-field",
+      "name": "Huntington Bank Field",
+      "vendor": [
+        "CLE00"
+      ],
+      "feedLabels": [
+        "FirstEnergy Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "lambeau-field",
+      "name": "Lambeau Field",
+      "vendor": [
+        "GNB00"
+      ],
+      "feedLabels": [
+        "Lambeau Field"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "levi's-stadium",
+      "name": "Levi's Stadium",
+      "vendor": [
+        "SFO01"
+      ],
+      "feedLabels": [
+        "Levi's Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "lincoln-financial-field",
+      "name": "Lincoln Financial Field",
+      "vendor": [
+        "PHI00"
+      ],
+      "feedLabels": [
+        "Lincoln Financial Field"
+      ],
+      "games": 11,
+      "completed": 11,
+      "playoffs": 3,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-01-12-GB-PHI",
+        "2025-01-19-LAR-PHI",
+        "2025-01-26-WAS-PHI"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "lucas-oil-stadium",
+      "name": "Lucas Oil Stadium",
+      "vendor": [
+        "IND00"
+      ],
+      "feedLabels": [
+        "Lucas Oil Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "lumen-field",
+      "name": "Lumen Field",
+      "vendor": [
+        "SEA00"
+      ],
+      "feedLabels": [
+        "Lumen Field"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "m&t-bank-stadium",
+      "name": "M&T Bank Stadium",
+      "vendor": [
+        "BAL00"
+      ],
+      "feedLabels": [
+        "M&T Bank Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-01-11-PIT-BAL"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "mercedes-benz-stadium",
+      "name": "Mercedes-Benz Stadium",
+      "vendor": [
+        "ATL97"
+      ],
+      "feedLabels": [
+        "Mercedes-Benz Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "metlife-stadium",
+      "name": "MetLife Stadium",
+      "vendor": [
+        "NYC01"
+      ],
+      "feedLabels": [
+        "MetLife Stadium"
+      ],
+      "games": 17,
+      "completed": 17,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "nissan-stadium",
+      "name": "Nissan Stadium",
+      "vendor": [
+        "NAS00"
+      ],
+      "feedLabels": [
+        "Nissan Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "northwest-stadium",
+      "name": "Northwest Stadium",
+      "vendor": [
+        "WAS00"
+      ],
+      "feedLabels": [
+        "FedExField"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "nrg-stadium",
+      "name": "NRG Stadium",
+      "vendor": [
+        "HOU00"
+      ],
+      "feedLabels": [
+        "NRG Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-01-11-LAC-HOU"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "orchard-park-1973",
+      "name": "Highmark Stadium",
+      "vendor": [
+        "BUF00"
+      ],
+      "feedLabels": [
+        "New Era Field"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-01-12-DEN-BUF",
+        "2025-01-19-BAL-BUF"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "paycor-stadium",
+      "name": "Paycor Stadium",
+      "vendor": [
+        "CIN00"
+      ],
+      "feedLabels": [
+        "Paycor Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "raymond-james-stadium",
+      "name": "Raymond James Stadium",
+      "vendor": [
+        "TAM00"
+      ],
+      "feedLabels": [
+        "Raymond James Stadium"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-01-12-WAS-TB"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "sofi-stadium",
+      "name": "SoFi Stadium",
+      "vendor": [
+        "LAX01"
+      ],
+      "feedLabels": [
+        "SoFi Stadium"
+      ],
+      "games": 17,
+      "completed": 17,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "soldier-field",
+      "name": "Soldier Field",
+      "vendor": [
+        "CHI98"
+      ],
+      "feedLabels": [
+        "Soldier Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "state-farm-stadium",
+      "name": "State Farm Stadium",
+      "vendor": [
+        "PHO00"
+      ],
+      "feedLabels": [
+        "State Farm Stadium"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 1,
+      "neutral": 1,
+      "selectorIds": [
+        "2025-01-13-MIN-LAR"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "tottenham-stadium",
+      "name": "Tottenham Hotspur Stadium",
+      "vendor": [
+        "LON02"
+      ],
+      "feedLabels": [
+        "Tottenham Stadium"
+      ],
+      "games": 2,
+      "completed": 2,
+      "playoffs": 0,
+      "neutral": 2,
+      "selectorIds": [
+        "2024-REG-JAX-CHI",
+        "2024-REG-NYJ-MIN"
+      ]
+    },
+    {
+      "season": 2024,
+      "id": "u.s.-bank-stadium",
+      "name": "U.S. Bank Stadium",
+      "vendor": [
+        "MIN01"
+      ],
+      "feedLabels": [
+        "U.S. Bank Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2024,
+      "id": "wembley-stadium",
+      "name": "Wembley Stadium",
+      "vendor": [
+        "LON00"
+      ],
+      "feedLabels": [
+        "Wembley Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2024-REG-NE-JAX"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "acrisure-stadium",
+      "name": "Acrisure Stadium",
+      "vendor": [
+        "PIT00"
+      ],
+      "feedLabels": [
+        "Acrisure Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-01-12-HOU-PIT"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "allegiant-stadium",
+      "name": "Allegiant Stadium",
+      "vendor": [
+        "VEG00"
+      ],
+      "feedLabels": [
+        "Allegiant Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "arena-corinthians",
+      "name": "Arena Corinthians",
+      "vendor": [
+        "LAX01"
+      ],
+      "feedLabels": [
+        "SoFi Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2025-REG-KC-LAC"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "at&t-stadium",
+      "name": "AT&T Stadium",
+      "vendor": [
+        "DAL00"
+      ],
+      "feedLabels": [
+        "AT&T Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "bank-of-america-stadium",
+      "name": "Bank of America Stadium",
+      "vendor": [
+        "CAR00"
+      ],
+      "feedLabels": [
+        "Bank of America Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-01-10-LAR-CAR"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "caesars-superdome",
+      "name": "Caesars Superdome",
+      "vendor": [
+        "NOR00"
+      ],
+      "feedLabels": [
+        "Mercedes-Benz Superdome"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "croke-park",
+      "name": "Croke Park",
+      "vendor": [
+        "PIT00"
+      ],
+      "feedLabels": [
+        "Acrisure Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2025-REG-MIN-PIT"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "empower-field-at-mile-high",
+      "name": "Empower Field at Mile High",
+      "vendor": [
+        "DEN00"
+      ],
+      "feedLabels": [
+        "Empower Field at Mile High"
+      ],
+      "games": 11,
+      "completed": 11,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-01-17-BUF-DEN",
+        "2026-01-25-NE-DEN"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "everbank-stadium",
+      "name": "EverBank Stadium",
+      "vendor": [
+        "JAX00"
+      ],
+      "feedLabels": [
+        "TIAA Bank Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-01-11-BUF-JAX"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "ford-field",
+      "name": "Ford Field",
+      "vendor": [
+        "DET00"
+      ],
+      "feedLabels": [
+        "Ford Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "geha-field-at-arrowhead-stadium",
+      "name": "GEHA Field at Arrowhead Stadium",
+      "vendor": [
+        "KAN00"
+      ],
+      "feedLabels": [
+        "GEHA Field at Arrowhead Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "gillette-stadium",
+      "name": "Gillette Stadium",
+      "vendor": [
+        "BOS00"
+      ],
+      "feedLabels": [
+        "Gillette Stadium"
+      ],
+      "games": 11,
+      "completed": 11,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-01-11-LAC-NE",
+        "2026-01-18-HOU-NE"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "hard-rock-stadium",
+      "name": "Hard Rock Stadium",
+      "vendor": [
+        "MIA00"
+      ],
+      "feedLabels": [
+        "Hard Rock Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "huntington-bank-field",
+      "name": "Huntington Bank Field",
+      "vendor": [
+        "CLE00"
+      ],
+      "feedLabels": [
+        "FirstEnergy Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "lambeau-field",
+      "name": "Lambeau Field",
+      "vendor": [
+        "GNB00"
+      ],
+      "feedLabels": [
+        "Lambeau Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "levi's-stadium",
+      "name": "Levi's Stadium",
+      "vendor": [
+        "SFO01"
+      ],
+      "feedLabels": [
+        "Levi's Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-02-08-SEA-NE"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "lincoln-financial-field",
+      "name": "Lincoln Financial Field",
+      "vendor": [
+        "PHI00"
+      ],
+      "feedLabels": [
+        "Lincoln Financial Field"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 1,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-REG-CHI-PHI",
+        "2025-REG-DAL-PHI",
+        "2025-REG-DEN-PHI",
+        "2025-REG-DET-PHI",
+        "2025-REG-LAR-PHI",
+        "2025-REG-LV-PHI",
+        "2025-REG-NYG-PHI",
+        "2025-REG-WAS-PHI",
+        "2026-01-11-SF-PHI"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "lucas-oil-stadium",
+      "name": "Lucas Oil Stadium",
+      "vendor": [
+        "IND00"
+      ],
+      "feedLabels": [
+        "Lucas Oil Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "lumen-field",
+      "name": "Lumen Field",
+      "vendor": [
+        "SEA00"
+      ],
+      "feedLabels": [
+        "Lumen Field"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-01-17-SF-SEA",
+        "2026-01-25-LAR-SEA"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "m&t-bank-stadium",
+      "name": "M&T Bank Stadium",
+      "vendor": [
+        "BAL00"
+      ],
+      "feedLabels": [
+        "M&T Bank Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "mercedes-benz-stadium",
+      "name": "Mercedes-Benz Stadium",
+      "vendor": [
+        "ATL97"
+      ],
+      "feedLabels": [
+        "Mercedes-Benz Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "metlife-stadium",
+      "name": "MetLife Stadium",
+      "vendor": [
+        "NYC01"
+      ],
+      "feedLabels": [
+        "MetLife Stadium"
+      ],
+      "games": 16,
+      "completed": 16,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "nissan-stadium",
+      "name": "Nissan Stadium",
+      "vendor": [
+        "NAS00"
+      ],
+      "feedLabels": [
+        "Nissan Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "northwest-stadium",
+      "name": "Northwest Stadium",
+      "vendor": [
+        "WAS00"
+      ],
+      "feedLabels": [
+        "FedExField"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "nrg-stadium",
+      "name": "NRG Stadium",
+      "vendor": [
+        "HOU00"
+      ],
+      "feedLabels": [
+        "NRG Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "olympiastadion-berlin",
+      "name": "Olympiastadion",
+      "vendor": [
+        "IND00"
+      ],
+      "feedLabels": [
+        "Lucas Oil Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2025-REG-ATL-IND"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "orchard-park-1973",
+      "name": "Highmark Stadium",
+      "vendor": [
+        "BUF00"
+      ],
+      "feedLabels": [
+        "New Era Field"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": [
+        "2025-REG-BAL-BUF",
+        "2025-REG-CIN-BUF",
+        "2025-REG-KC-BUF",
+        "2025-REG-MIA-BUF",
+        "2025-REG-NE-BUF",
+        "2025-REG-NO-BUF",
+        "2025-REG-NYJ-BUF",
+        "2025-REG-PHI-BUF",
+        "2025-REG-TB-BUF"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "paycor-stadium",
+      "name": "Paycor Stadium",
+      "vendor": [
+        "CIN00"
+      ],
+      "feedLabels": [
+        "Paycor Stadium"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "raymond-james-stadium",
+      "name": "Raymond James Stadium",
+      "vendor": [
+        "TAM00"
+      ],
+      "feedLabels": [
+        "Raymond James Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "santiago-bernabeu",
+      "name": "Santiago Bernabéu",
+      "vendor": [
+        "MIA00"
+      ],
+      "feedLabels": [
+        "Hard Rock Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2025-REG-WAS-MIA"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "sofi-stadium",
+      "name": "SoFi Stadium",
+      "vendor": [
+        "LAX01"
+      ],
+      "feedLabels": [
+        "SoFi Stadium"
+      ],
+      "games": 16,
+      "completed": 16,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "soldier-field",
+      "name": "Soldier Field",
+      "vendor": [
+        "CHI98"
+      ],
+      "feedLabels": [
+        "Soldier Field"
+      ],
+      "games": 10,
+      "completed": 10,
+      "playoffs": 2,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-01-10-GB-CHI",
+        "2026-01-18-LAR-CHI"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "state-farm-stadium",
+      "name": "State Farm Stadium",
+      "vendor": [
+        "PHO00"
+      ],
+      "feedLabels": [
+        "State Farm Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "tottenham-stadium",
+      "name": "Tottenham Hotspur Stadium",
+      "vendor": [
+        "CLE00",
+        "NYC01"
+      ],
+      "feedLabels": [
+        "FirstEnergy Stadium",
+        "MetLife Stadium"
+      ],
+      "games": 2,
+      "completed": 2,
+      "playoffs": 0,
+      "neutral": 2,
+      "selectorIds": [
+        "2025-REG-DEN-NYJ",
+        "2025-REG-MIN-CLE"
+      ]
+    },
+    {
+      "season": 2025,
+      "id": "u.s.-bank-stadium",
+      "name": "U.S. Bank Stadium",
+      "vendor": [
+        "MIN01"
+      ],
+      "feedLabels": [
+        "U.S. Bank Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2025,
+      "id": "wembley-stadium",
+      "name": "Wembley Stadium",
+      "vendor": [
+        "JAX00"
+      ],
+      "feedLabels": [
+        "TIAA Bank Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2025-REG-LAR-JAX"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "acrisure-stadium",
+      "name": "Acrisure Stadium",
+      "vendor": [
+        "PIT00"
+      ],
+      "feedLabels": [
+        "Acrisure Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "allegiant-stadium",
+      "name": "Allegiant Stadium",
+      "vendor": [
+        "VEG00"
+      ],
+      "feedLabels": [
+        "Allegiant Stadium"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "allianz-arena",
+      "name": "Allianz Arena (FC Bayern Munich Stadium)",
+      "vendor": [
+        "MUN01"
+      ],
+      "feedLabels": [
+        "FC Bayern Munich Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-REG-NE-DET"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "at&t-stadium",
+      "name": "AT&T Stadium",
+      "vendor": [
+        "DAL00"
+      ],
+      "feedLabels": [
+        "AT&T Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "azteca-stadium",
+      "name": "Estadio Banorte",
+      "vendor": [
+        "MEX00"
+      ],
+      "feedLabels": [
+        "Estadio Banorte"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-REG-MIN-SF"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "bank-of-america-stadium",
+      "name": "Bank of America Stadium",
+      "vendor": [
+        "CAR00"
+      ],
+      "feedLabels": [
+        "Bank of America Stadium"
+      ],
+      "games": 9,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "caesars-superdome",
+      "name": "Caesars Superdome",
+      "vendor": [
+        "NOR00"
+      ],
+      "feedLabels": [
+        "Caesars Superdome"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "empower-field-at-mile-high",
+      "name": "Empower Field at Mile High",
+      "vendor": [
+        "DEN00"
+      ],
+      "feedLabels": [
+        "Empower Field at Mile High"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "everbank-stadium",
+      "name": "EverBank Stadium",
+      "vendor": [
+        "JAX00"
+      ],
+      "feedLabels": [
+        "EverBank Stadium"
+      ],
+      "games": 6,
+      "completed": 5,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "ford-field",
+      "name": "Ford Field",
+      "vendor": [
+        "DET00"
+      ],
+      "feedLabels": [
+        "Ford Field"
+      ],
+      "games": 8,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "geha-field-at-arrowhead-stadium",
+      "name": "GEHA Field at Arrowhead Stadium",
+      "vendor": [
+        "KAN00"
+      ],
+      "feedLabels": [
+        "GEHA Field at Arrowhead Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "gillette-stadium",
+      "name": "Gillette Stadium",
+      "vendor": [
+        "BOS00"
+      ],
+      "feedLabels": [
+        "Gillette Stadium"
+      ],
+      "games": 8,
+      "completed": 6,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "hard-rock-stadium",
+      "name": "Hard Rock Stadium",
+      "vendor": [
+        "MIA00"
+      ],
+      "feedLabels": [
+        "Hard Rock Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "huntington-bank-field",
+      "name": "Huntington Bank Field",
+      "vendor": [
+        "CLE00"
+      ],
+      "feedLabels": [
+        "Huntington Bank Field"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "lambeau-field",
+      "name": "Lambeau Field",
+      "vendor": [
+        "GNB00"
+      ],
+      "feedLabels": [
+        "Lambeau Field"
+      ],
+      "games": 9,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "levi's-stadium",
+      "name": "Levi's Stadium",
+      "vendor": [
+        "SFO01"
+      ],
+      "feedLabels": [
+        "Levi's Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "lincoln-financial-field",
+      "name": "Lincoln Financial Field",
+      "vendor": [
+        "PHI00"
+      ],
+      "feedLabels": [
+        "Lincoln Financial Field"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "lucas-oil-stadium",
+      "name": "Lucas Oil Stadium",
+      "vendor": [
+        "IND00"
+      ],
+      "feedLabels": [
+        "Lucas Oil Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "lumen-field",
+      "name": "Lumen Field",
+      "vendor": [
+        "SEA00"
+      ],
+      "feedLabels": [
+        "Lumen Field"
+      ],
+      "games": 9,
+      "completed": 9,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "m&t-bank-stadium",
+      "name": "M&T Bank Stadium",
+      "vendor": [
+        "BAL00"
+      ],
+      "feedLabels": [
+        "M&T Bank Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "maracana-stadium",
+      "name": "Maracanã Stadium",
+      "vendor": [
+        "RIO00"
+      ],
+      "feedLabels": [
+        "Maracana Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-REG-BAL-DAL"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "melbourne-cricket-ground",
+      "name": "Melbourne Cricket Ground",
+      "vendor": [
+        "MEL00"
+      ],
+      "feedLabels": [
+        "Melbourne Cricket Ground"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-REG-SF-LAR"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "mercedes-benz-stadium",
+      "name": "Mercedes-Benz Stadium",
+      "vendor": [
+        "ATL97"
+      ],
+      "feedLabels": [
+        "Mercedes-Benz Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "metlife-stadium",
+      "name": "MetLife Stadium",
+      "vendor": [
+        "NYC01"
+      ],
+      "feedLabels": [
+        "MetLife Stadium"
+      ],
+      "games": 17,
+      "completed": 15,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "nissan-stadium",
+      "name": "Nissan Stadium",
+      "vendor": [
+        "NAS00"
+      ],
+      "feedLabels": [
+        "Nissan Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "northwest-stadium",
+      "name": "Northwest Stadium",
+      "vendor": [
+        "WAS00"
+      ],
+      "feedLabels": [
+        "Northwest Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "nrg-stadium",
+      "name": "Reliant Stadium",
+      "vendor": [
+        "HOU00"
+      ],
+      "feedLabels": [
+        "Reliant Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "orchard-park-2026",
+      "name": "Highmark Stadium",
+      "vendor": [
+        "BUF00"
+      ],
+      "feedLabels": [
+        "Highmark Stadium"
+      ],
+      "games": 8,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": [
+        "2026-REG-BAL-BUF",
+        "2026-REG-CHI-BUF",
+        "2026-REG-DET-BUF",
+        "2026-REG-KC-BUF",
+        "2026-REG-LAC-BUF",
+        "2026-REG-MIA-BUF",
+        "2026-REG-NE-BUF",
+        "2026-REG-NYJ-BUF"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "paycor-stadium",
+      "name": "Paycor Stadium",
+      "vendor": [
+        "CIN00"
+      ],
+      "feedLabels": [
+        "Paycor Stadium"
+      ],
+      "games": 8,
+      "completed": 6,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "raymond-james-stadium",
+      "name": "Raymond James Stadium",
+      "vendor": [
+        "TAM00"
+      ],
+      "feedLabels": [
+        "Raymond James Stadium"
+      ],
+      "games": 9,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "santiago-bernabeu",
+      "name": "Santiago Bernabéu",
+      "vendor": [
+        "MAD01"
+      ],
+      "feedLabels": [
+        "Bernabeu"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-REG-CIN-ATL"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "sofi-stadium",
+      "name": "SoFi Stadium",
+      "vendor": [
+        "LAX01"
+      ],
+      "feedLabels": [
+        "SoFi Stadium"
+      ],
+      "games": 16,
+      "completed": 14,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "soldier-field",
+      "name": "Soldier Field",
+      "vendor": [
+        "CHI98"
+      ],
+      "feedLabels": [
+        "Soldier Field"
+      ],
+      "games": 9,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "stade-de-france",
+      "name": "Stade de France",
+      "vendor": [
+        "PAR00"
+      ],
+      "feedLabels": [
+        "Stade de France"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-REG-PIT-NO"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "state-farm-stadium",
+      "name": "State Farm Stadium",
+      "vendor": [
+        "PHO00"
+      ],
+      "feedLabels": [
+        "State Farm Stadium"
+      ],
+      "games": 9,
+      "completed": 7,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "tottenham-stadium",
+      "name": "Tottenham Hotspur Stadium",
+      "vendor": [
+        "JAX00",
+        "LON02"
+      ],
+      "feedLabels": [
+        "Tottenham Hotspur Stadium"
+      ],
+      "games": 2,
+      "completed": 2,
+      "playoffs": 0,
+      "neutral": 2,
+      "selectorIds": [
+        "2026-REG-IND-WAS",
+        "2026-REG-PHI-JAX"
+      ]
+    },
+    {
+      "season": 2026,
+      "id": "u.s.-bank-stadium",
+      "name": "U.S. Bank Stadium",
+      "vendor": [
+        "MIN01"
+      ],
+      "feedLabels": [
+        "U.S. Bank Stadium"
+      ],
+      "games": 9,
+      "completed": 8,
+      "playoffs": 0,
+      "neutral": 0,
+      "selectorIds": []
+    },
+    {
+      "season": 2026,
+      "id": "wembley-stadium",
+      "name": "Wembley Stadium",
+      "vendor": [
+        "LON00"
+      ],
+      "feedLabels": [
+        "Wembley Stadium"
+      ],
+      "games": 1,
+      "completed": 1,
+      "playoffs": 0,
+      "neutral": 1,
+      "selectorIds": [
+        "2026-REG-HOU-JAX"
+      ]
+    }
+  ]
+}

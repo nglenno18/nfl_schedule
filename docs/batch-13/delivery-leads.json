@@ -1,0 +1,114 @@
+{
+  "checked": "2026-12-29",
+  "method": "Source-page thumbnail links with tracking removed. Same file keys as failed defaults. HTTP and mobile decode at 390 CSS px, DPR 2, no referrer. Some are suitable only for thumbnails. No substitution in either scenario. Recheck attribution, enlargement and builder constraints first.",
+  "leads": [
+    {
+      "id": "orchard-park-1973",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ralph_Wilson_Stadium.jpg",
+      "file": "e/e6/Ralph_Wilson_Stadium.jpg",
+      "scheduledGames": 303,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ralph_Wilson_Stadium.jpg/960px-Ralph_Wilson_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        638
+      ]
+    },
+    {
+      "id": "northwest-stadium",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:FedEx_Field.jpg",
+      "file": "7/7d/FedEx_Field.jpg",
+      "scheduledGames": 246,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/FedEx_Field.jpg/330px-FedEx_Field.jpg",
+      "status": 200,
+      "decoded": [
+        330,
+        172
+      ]
+    },
+    {
+      "id": "memorial-stadium",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Baltimore_Memorial_Stadium_1958.jpeg",
+      "file": "7/7b/Baltimore_Memorial_Stadium_1958.jpeg",
+      "scheduledGames": 210,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Baltimore_Memorial_Stadium_1958.jpeg/330px-Baltimore_Memorial_Stadium_1958.jpeg",
+      "status": 200,
+      "decoded": [
+        330,
+        258
+      ]
+    },
+    {
+      "id": "research-astrodome",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Astrodome_in_Houston,_Texas_-_NARA_-_100310901.jpg",
+      "file": "3/38/Astrodome_in_Houston%2C_Texas_-_NARA_-_100310901.jpg",
+      "scheduledGames": 209,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Astrodome_in_Houston%2C_Texas_-_NARA_-_100310901.jpg/330px-Astrodome_in_Houston%2C_Texas_-_NARA_-_100310901.jpg",
+      "status": 200,
+      "decoded": [
+        330,
+        216
+      ]
+    },
+    {
+      "id": "acrisure-stadium",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Heinz_Field_-_2006.jpg",
+      "file": "5/58/Heinz_Field_-_2006.jpg",
+      "scheduledGames": 180,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Heinz_Field_-_2006.jpg/960px-Heinz_Field_-_2006.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        642
+      ]
+    },
+    {
+      "id": "original-city-stadium",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:City_Stadium_%28NBY_2272%29.jpg",
+      "file": "f/f1/City_Stadium_%28NBY_2272%29.jpg",
+      "scheduledGames": 136,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/City_Stadium_%28NBY_2272%29.jpg/330px-City_Stadium_%28NBY_2272%29.jpg",
+      "status": 200,
+      "decoded": [
+        330,
+        206
+      ]
+    },
+    {
+      "id": "sun-devil-stadium",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Sun_Devil_Stadium_B&W_-_Tempe_Arizona.jpg",
+      "file": "2/20/Sun_Devil_Stadium_B%26W_-_Tempe_Arizona.jpg",
+      "scheduledGames": 130,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sun_Devil_Stadium_B%26W_-_Tempe_Arizona.jpg/500px-Sun_Devil_Stadium_B%26W_-_Tempe_Arizona.jpg",
+      "status": 200,
+      "decoded": [
+        500,
+        613
+      ]
+    },
+    {
+      "id": "milwaukee-county-stadium",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg",
+      "file": "a/af/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg",
+      "scheduledGames": 125,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg/960px-Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        721
+      ]
+    },
+    {
+      "id": "oakland-alameda-county-coliseum",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Oakland_Alameda_Coliseum_Baseball_game_September_30,_2004.jpg",
+      "file": "9/97/Oakland_Alameda_Coliseum_Baseball_game_September_30%2C_2004.jpg",
+      "scheduledGames": 109,
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Oakland_Alameda_Coliseum_Baseball_game_September_30%2C_2004.jpg/330px-Oakland_Alameda_Coliseum_Baseball_game_September_30%2C_2004.jpg",
+      "status": 200,
+      "decoded": [
+        330,
+        247
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2792 @@
+{
+  "checked": "2026-12-29",
+  "method": "Chromium 143.0.7499.0 mobile emulation, 390 × 844, DPR 2, fresh profile, no-referrer Image.decode in groups of four. Retried failures in pairs, timeout 42 seconds. HTTPS proxy with certificate error exception. Unreadable responses have null HTTP code. Pages-hosted Soldier previews also tested in both live cards. No inference about other devices or permanent availability.",
+  "files": {
+    "b/bd/Polo_Grounds_1921.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Polo_Grounds_1921.jpg",
+      "status": 200,
+      "decoded": [
+        1988,
+        1308
+      ],
+      "result": "decoded"
+    },
+    "9/96/1951_World_Series_game_three.jpeg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/1951_World_Series_game_three.jpeg",
+      "status": 200,
+      "decoded": [
+        1216,
+        932
+      ],
+      "result": "decoded"
+    },
+    "9/9a/Yankee_Stadium_%28NBY_5974%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Yankee_Stadium_%28NBY_5974%29.jpg",
+      "status": 200,
+      "decoded": [
+        802,
+        518
+      ],
+      "result": "decoded"
+    },
+    "7/7a/Yankee_Stadium_1956.png": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Yankee_Stadium_1956.png",
+      "status": 200,
+      "decoded": [
+        1066,
+        487
+      ],
+      "result": "decoded"
+    },
+    "6/6a/Yankee_Stadium_Color_1959.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Yankee_Stadium_Color_1959.jpg",
+      "status": 200,
+      "decoded": [
+        999,
+        683
+      ],
+      "result": "decoded"
+    },
+    "b/b8/Yankee_Stadium%2C_Bronx%2C_1970%2C_The_picture_shows_the_old_Yankee_Stadium%2C_which_was_demolished_in_2010_-_panoramio.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Yankee_Stadium%2C_Bronx%2C_1970%2C_The_picture_shows_the_old_Yankee_Stadium%2C_which_was_demolished_in_2010_-_panoramio.jpg/960px-Yankee_Stadium%2C_Bronx%2C_1970%2C_The_picture_shows_the_old_Yankee_Stadium%2C_which_was_demolished_in_2010_-_panoramio.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        517
+      ],
+      "result": "decoded"
+    },
+    "1/13/Ebbets_Field%2C_Brooklyn._NY.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ebbets_Field%2C_Brooklyn._NY.jpg/960px-Ebbets_Field%2C_Brooklyn._NY.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        618
+      ],
+      "result": "decoded"
+    },
+    "d/dd/Aerial_view_of_Municipal_Stadium%2C_Philadelphia%2C_Pa_%2865080%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Aerial_view_of_Municipal_Stadium%2C_Philadelphia%2C_Pa_%2865080%29.jpg/960px-Aerial_view_of_Municipal_Stadium%2C_Philadelphia%2C_Pa_%2865080%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        617
+      ],
+      "result": "decoded"
+    },
+    "0/0b/Forbes_Field._Schenley_Park._Pittsburgh%2C_PA_%2861415%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Forbes_Field._Schenley_Park._Pittsburgh%2C_PA_%2861415%29.jpg/960px-Forbes_Field._Schenley_Park._Pittsburgh%2C_PA_%2861415%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        624
+      ],
+      "result": "decoded"
+    },
+    "7/70/Shibe_Park_1943.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Shibe_Park_1943.jpg",
+      "status": 200,
+      "decoded": [
+        800,
+        536
+      ],
+      "result": "decoded"
+    },
+    "1/15/Shibe_Park_1950.png": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Shibe_Park_1950.png",
+      "status": 200,
+      "decoded": [
+        1066,
+        800
+      ],
+      "result": "decoded"
+    },
+    "d/da/Connie_Mack_Stadium_1955.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Connie_Mack_Stadium_1955.jpg",
+      "status": 200,
+      "decoded": [
+        530,
+        397
+      ],
+      "result": "decoded"
+    },
+    "7/7e/Boston_Braves_field_postcard.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Boston_Braves_field_postcard.jpg",
+      "status": 200,
+      "decoded": [
+        1200,
+        781
+      ],
+      "result": "decoded"
+    },
+    "2/24/19830624_07_Three_Rivers_Stadium%2C_Pittsburgh%2C_PA_%283535970761%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/19830624_07_Three_Rivers_Stadium%2C_Pittsburgh%2C_PA_%283535970761%29.jpg",
+      "status": 200,
+      "decoded": [
+        1800,
+        1201
+      ],
+      "result": "decoded"
+    },
+    "e/e9/ThreeRiversStadium.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/ThreeRiversStadium.jpg",
+      "status": 200,
+      "decoded": [
+        640,
+        480
+      ],
+      "result": "decoded"
+    },
+    "7/7b/Philadelphia_Veterans_Stadium002_%2821631186146%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Philadelphia_Veterans_Stadium002_%2821631186146%29.jpg/960px-Philadelphia_Veterans_Stadium002_%2821631186146%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        674
+      ],
+      "result": "decoded"
+    },
+    "4/44/1994_Army%E2%80%93Navy_Game.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/1994_Army%E2%80%93Navy_Game.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "4/48/Veterans_stade.png": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Veterans_stade.png/960px-Veterans_stade.png",
+      "status": 200,
+      "decoded": [
+        960,
+        677
+      ],
+      "result": "decoded"
+    },
+    "4/4a/Giants_Stadium_%282003%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Giants_Stadium_%282003%29.jpg/960px-Giants_Stadium_%282003%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        719
+      ],
+      "result": "decoded"
+    },
+    "c/ca/Giants_Stadium_aerial.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Giants_Stadium_aerial.jpg/960px-Giants_Stadium_aerial.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "f/f2/Giants_Stadium_2008.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Giants_Stadium_2008.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "0/03/Gillette_Dec_08.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Gillette_Dec_08.jpg/960px-Gillette_Dec_08.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "3/30/Heinz_Field_%282005%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Heinz_Field_%282005%29.jpg/960px-Heinz_Field_%282005%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "5/58/Heinz_Field_-_2006.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/Heinz_Field_-_2006.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "5/5a/US_Navy_031206-N-9693M-002_U.S._Naval_Academy%27s_Midshipman_march_into_the_stadium_at_Lincoln_Financial_Field%2C_Philadelphia%2C_Pa.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/US_Navy_031206-N-9693M-002_U.S._Naval_Academy%27s_Midshipman_march_into_the_stadium_at_Lincoln_Financial_Field%2C_Philadelphia%2C_Pa.jpg/960px-US_Navy_031206-N-9693M-002_U.S._Naval_Academy%27s_Midshipman_march_into_the_stadium_at_Lincoln_Financial_Field%2C_Philadelphia%2C_Pa.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        625
+      ],
+      "result": "decoded"
+    },
+    "e/e6/Ralph_Wilson_Stadium.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ralph_Wilson_Stadium.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "2/2f/New_Meadowlands_Stadium.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/New_Meadowlands_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        512,
+        384
+      ],
+      "result": "decoded"
+    },
+    "a/a3/Cleveland_Municipal_Stadium_%28NBY_6450%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Cleveland_Municipal_Stadium_%28NBY_6450%29.jpg",
+      "status": 200,
+      "decoded": [
+        807,
+        509
+      ],
+      "result": "decoded"
+    },
+    "6/69/Metropolitan_Stadium_1962.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Metropolitan_Stadium_1962.jpeg/960px-Metropolitan_Stadium_1962.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        713
+      ],
+      "result": "decoded"
+    },
+    "5/5c/Soldier_Field_aerial.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Soldier_Field_aerial.jpg",
+      "status": 200,
+      "decoded": [
+        832,
+        810
+      ],
+      "result": "decoded"
+    },
+    "c/cd/Comiskey_Park%2C_Chicago.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Comiskey_Park%2C_Chicago.jpg/960px-Comiskey_Park%2C_Chicago.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        601
+      ],
+      "result": "decoded"
+    },
+    "8/8f/Tichnor_Bros_postcard_of_Wrigley_Field%2C_Chicago%2C_Illinois_%28cropped%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Tichnor_Bros_postcard_of_Wrigley_Field%2C_Chicago%2C_Illinois_%28cropped%29.jpg/960px-Tichnor_Bros_postcard_of_Wrigley_Field%2C_Chicago%2C_Illinois_%28cropped%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        583
+      ],
+      "result": "decoded"
+    },
+    "1/1e/Briggs_Stadium%2C_Detroit%2C_Mich_postcard.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Briggs_Stadium%2C_Detroit%2C_Mich_postcard.jpg/960px-Briggs_Stadium%2C_Detroit%2C_Mich_postcard.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        611
+      ],
+      "result": "decoded"
+    },
+    "9/90/Wrigley_Field%2C_1939_%2852357470512%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Wrigley_Field%2C_1939_%2852357470512%29.jpg/960px-Wrigley_Field%2C_1939_%2852357470512%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        741
+      ],
+      "result": "decoded"
+    },
+    "a/aa/San_Diego_Stadium_1978.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/San_Diego_Stadium_1978.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "7/7b/Baltimore_Memorial_Stadium_1958.jpeg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Baltimore_Memorial_Stadium_1958.jpeg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "5/59/Miami_orange_bowl_stadium_aerial.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Miami_orange_bowl_stadium_aerial.jpg",
+      "status": 200,
+      "decoded": [
+        595,
+        897
+      ],
+      "result": "decoded"
+    },
+    "e/e0/Tulane_Stadium_seen_from_campus_-_Jambaya_1967_-_Day.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Tulane_Stadium_seen_from_campus_-_Jambaya_1967_-_Day.jpg/960px-Tulane_Stadium_seen_from_campus_-_Jambaya_1967_-_Day.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        442
+      ],
+      "result": "decoded"
+    },
+    "2/26/New_Orleans_-_Tulane_Stadium_-_Tulane_vs._Pitt_-_October_1972_A.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/New_Orleans_-_Tulane_Stadium_-_Tulane_vs._Pitt_-_October_1972_A.jpg/960px-New_Orleans_-_Tulane_Stadium_-_Tulane_vs._Pitt_-_October_1972_A.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        638
+      ],
+      "result": "decoded"
+    },
+    "b/bc/Wrigley_Field_%28NBY_10175%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Wrigley_Field_%28NBY_10175%29.jpg/960px-Wrigley_Field_%28NBY_10175%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        608
+      ],
+      "result": "decoded"
+    },
+    "a/a9/Soldier_Field_Chicago_aerial_view.jpg": {
+      "url": "https://nglenno18.github.io/nfl_schedule/media/venues/soldier-field-1988.webp",
+      "status": 200,
+      "decoded": [
+        960,
+        764
+      ],
+      "result": "decoded"
+    },
+    "1/12/19981213_05_Lambeau_Field.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/19981213_05_Lambeau_Field.jpg/960px-19981213_05_Lambeau_Field.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        589
+      ],
+      "result": "decoded"
+    },
+    "4/44/Griffith_Stadium_late_1950s.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Griffith_Stadium_late_1950s.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/d7/Douglas_Park_-_Historical_Society.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Douglas_Park_-_Historical_Society.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "f/f2/1921_Cleveland_Old_Timers_Day.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/1921_Cleveland_Old_Timers_Day.jpg/960px-1921_Cleveland_Old_Timers_Day.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        316
+      ],
+      "result": "decoded"
+    },
+    "e/ed/Frankford_Stadium.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Frankford_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        300,
+        202
+      ],
+      "result": "decoded"
+    },
+    "a/a8/Chicago_Bears_Take_Lessons_In_Forming_Interference%2C_Nov._1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chicago_Bears_Take_Lessons_In_Forming_Interference%2C_Nov._1925.jpg/960px-Chicago_Bears_Take_Lessons_In_Forming_Interference%2C_Nov._1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        579
+      ],
+      "result": "decoded"
+    },
+    "b/bf/Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg/960px-Army_and_Navy_students_in_formation_on_the_field_during_a_pre-game_drill_ahead_of_the_Army%E2%80%93Navy_Game_at_Soldier_Field_in_Chicago_on_November_27%2C_1926.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        515
+      ],
+      "result": "decoded"
+    },
+    "0/0a/Soldier_field_chicago_elgrafico_1927.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Soldier_field_chicago_elgrafico_1927.jpg/960px-Soldier_field_chicago_elgrafico_1927.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        339
+      ],
+      "result": "decoded"
+    },
+    "b/ba/Football_game_at_Providence_Cycledrome_1928.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Football_game_at_Providence_Cycledrome_1928.jpg/960px-Football_game_at_Providence_Cycledrome_1928.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        462
+      ],
+      "result": "decoded"
+    },
+    "6/6b/Red_Faber_follows_through%2C_1929.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Red_Faber_follows_through%2C_1929.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "7/74/CubsDugout1929WS.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/CubsDugout1929WS.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "9/93/FDRBallScrambleAt37ASGame.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/FDRBallScrambleAt37ASGame.jpg/960px-FDRBallScrambleAt37ASGame.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        739
+      ],
+      "result": "decoded"
+    },
+    "6/63/President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington%2C_D._C._The_game_is..._-_NARA_-_199752.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington%2C_D._C._The_game_is..._-_NARA_-_199752.jpg/960px-President_Truman_attends_the_first_baseball_game_of_the_year_at_Griffith_Stadium_in_Washington%2C_D._C._The_game_is..._-_NARA_-_199752.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        773
+      ],
+      "result": "decoded"
+    },
+    "a/a5/Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season%2C_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season%2C_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg/960px-Photograph_of_President_Truman_throwing_out_the_first_ball_to_launch_the_1952_baseball_season%2C_at_Griffith_Stadium_in..._-_NARA_-_200367.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        772
+      ],
+      "result": "decoded"
+    },
+    "4/4d/1954_Baltimore_Orioles_opening_day.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/1954_Baltimore_Orioles_opening_day.jpg/960px-1954_Baltimore_Orioles_opening_day.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        729
+      ],
+      "result": "decoded"
+    },
+    "8/8c/1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg/960px-1955_Ned_Garver_pitching_in_Tiger_Stadum.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        656
+      ],
+      "result": "decoded"
+    },
+    "7/7e/Tiger_Stadium_1961.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tiger_Stadium_1961.jpeg/960px-Tiger_Stadium_1961.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        431
+      ],
+      "result": "decoded"
+    },
+    "8/86/Busch_Memorial_Stadium_1966.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Busch_Memorial_Stadium_1966.jpg/960px-Busch_Memorial_Stadium_1966.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        765
+      ],
+      "result": "decoded"
+    },
+    "0/00/Candlestick_Park_-_7-24-1971.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Candlestick_Park_-_7-24-1971.jpg/960px-Candlestick_Park_-_7-24-1971.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        753
+      ],
+      "result": "decoded"
+    },
+    "4/40/Riverfront_Stadium_Cincinnati_Ohio_1974.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Riverfront_Stadium_Cincinnati_Ohio_1974.jpg/960px-Riverfront_Stadium_Cincinnati_Ohio_1974.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        636
+      ],
+      "result": "decoded"
+    },
+    "c/c0/Louisiana_Superdome_postcard_1970s.png": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Louisiana_Superdome_postcard_1970s.png/960px-Louisiana_Superdome_postcard_1970s.png",
+      "status": 200,
+      "decoded": [
+        960,
+        620
+      ],
+      "result": "decoded"
+    },
+    "b/bc/Anaheim_Stadium%2C_Anaheim%2C_July_1980.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Anaheim_Stadium%2C_Anaheim%2C_July_1980.jpg/960px-Anaheim_Stadium%2C_Anaheim%2C_July_1980.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        663
+      ],
+      "result": "decoded"
+    },
+    "5/56/Oakland_Coliseum_panorama_1981.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Oakland_Coliseum_panorama_1981.jpg/960px-Oakland_Coliseum_panorama_1981.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        291
+      ],
+      "result": "decoded"
+    },
+    "c/c4/Downtown_skyline_with_Kingdome%2C_circa_1981_%283795224211%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Downtown_skyline_with_Kingdome%2C_circa_1981_%283795224211%29.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "c/cb/Exterior_during_1984_Olympics.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Exterior_during_1984_Olympics.jpg/960px-Exterior_during_1984_Olympics.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        670
+      ],
+      "result": "decoded"
+    },
+    "9/98/Kingdome_-_1984.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Kingdome_-_1984.jpg/960px-Kingdome_-_1984.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        703
+      ],
+      "result": "decoded"
+    },
+    "1/1f/Kingdome_and_skyline%2C_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Kingdome_and_skyline%2C_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg/960px-Kingdome_and_skyline%2C_circa_1985_-_Flickr_-_Seattle_Municipal_Archives.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        641
+      ],
+      "result": "decoded"
+    },
+    "0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg/960px-Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        636
+      ],
+      "result": "decoded"
+    },
+    "a/a4/RFK_Stadium_aerial_photo%2C_looking_towards_Capitol%2C_1988.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/RFK_Stadium_aerial_photo%2C_looking_towards_Capitol%2C_1988.jpg/960px-RFK_Stadium_aerial_photo%2C_looking_towards_Capitol%2C_1988.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        633
+      ],
+      "result": "decoded"
+    },
+    "a/a1/Jack_Murphy_Stadium_1990.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Jack_Murphy_Stadium_1990.jpeg/960px-Jack_Murphy_Stadium_1990.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        488
+      ],
+      "result": "decoded"
+    },
+    "6/63/Anaheim_Stadium_1991.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Anaheim_Stadium_1991.jpg/960px-Anaheim_Stadium_1991.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "0/00/ClevelandMunicipalStadium1993Interior.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/ClevelandMunicipalStadium1993Interior.jpg/960px-ClevelandMunicipalStadium1993Interior.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        642
+      ],
+      "result": "decoded"
+    },
+    "e/e3/Graham_Crusade.JPG": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Graham_Crusade.JPG",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "2/27/Mile_High_Stadium_1994.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Mile_High_Stadium_1994.jpg/960px-Mile_High_Stadium_1994.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        634
+      ],
+      "result": "decoded"
+    },
+    "a/a8/1994-07-14_Waterfront_mit_Kingdome.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/1994-07-14_Waterfront_mit_Kingdome.jpg/960px-1994-07-14_Waterfront_mit_Kingdome.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        622
+      ],
+      "result": "decoded"
+    },
+    "d/da/RedsOpeningDay1995.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/RedsOpeningDay1995.jpg/960px-RedsOpeningDay1995.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        613
+      ],
+      "result": "decoded"
+    },
+    "8/81/Mile_High_Stadium_on_July_13%2C_1995.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Mile_High_Stadium_on_July_13%2C_1995.jpg/960px-Mile_High_Stadium_on_July_13%2C_1995.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        457
+      ],
+      "result": "decoded"
+    },
+    "b/bb/10_inside_kindome.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/10_inside_kindome.jpg/960px-10_inside_kindome.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        648
+      ],
+      "result": "decoded"
+    },
+    "d/df/TexasStadiuminterior.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/TexasStadiuminterior.jpg/960px-TexasStadiuminterior.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        570
+      ],
+      "result": "decoded"
+    },
+    "9/97/Oakland_Alameda_Coliseum_Baseball_game_September_30%2C_2004.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Oakland_Alameda_Coliseum_Baseball_game_September_30%2C_2004.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "5/55/Gillette_Stadium_Foxboro_MA.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gillette_Stadium_Foxboro_MA.jpg/960px-Gillette_Stadium_Foxboro_MA.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "a/a8/Cleveland_Browns_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Cleveland_Browns_Stadium.jpg/960px-Cleveland_Browns_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "b/b2/Soldier_Field_-_Home_of_the_Bears_%28326301112%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Soldier_Field_-_Home_of_the_Bears_%28326301112%29.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/db/Texas_Stadiumexte.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Texas_Stadiumexte.jpg/960px-Texas_Stadiumexte.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "8/85/Texas_Stadium_outside.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Texas_Stadium_outside.jpg/960px-Texas_Stadium_outside.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "9/96/Truman_Sports_Complex.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Truman_Sports_Complex.jpg/960px-Truman_Sports_Complex.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        290
+      ],
+      "result": "decoded"
+    },
+    "6/6e/Texas_Stadium.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Texas_Stadium.jpeg/960px-Texas_Stadium.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "b/b1/Candlestick_Park_during_49ers_Family_Day_2009_1.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Candlestick_Park_during_49ers_Family_Day_2009_1.JPG/960px-Candlestick_Park_during_49ers_Family_Day_2009_1.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "4/4e/Oakland_Coliseum_side_1.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Oakland_Coliseum_side_1.JPG/960px-Oakland_Coliseum_side_1.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        1280
+      ],
+      "result": "decoded"
+    },
+    "9/91/New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg/960px-New_Orleans%2C_LA_%28Central_Business_District%29_-_Superdome.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "3/34/CandlestickCFB.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/CandlestickCFB.jpg/960px-CandlestickCFB.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        717
+      ],
+      "result": "decoded"
+    },
+    "e/e3/Lambeau_Field.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lambeau_Field.jpg/960px-Lambeau_Field.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg/960px-Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Soldier_Field%2C_Chicago%2C_Illinois.jpg/960px-Soldier_Field%2C_Chicago%2C_Illinois.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "b/b2/Truman_Sports_Complex_Aerial.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Truman_Sports_Complex_Aerial.jpg/960px-Truman_Sports_Complex_Aerial.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        485
+      ],
+      "result": "decoded"
+    },
+    "6/64/LA_Memorial_Coliseum_aerial_view%2C_August_2017.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/LA_Memorial_Coliseum_aerial_view%2C_August_2017.jpg/960px-LA_Memorial_Coliseum_aerial_view%2C_August_2017.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        660
+      ],
+      "result": "decoded"
+    },
+    "8/8f/Faurot_carrying_the_ball_to_St_Louis_1-yard_line%2C_Oct._20%2C_1923.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Faurot_carrying_the_ball_to_St_Louis_1-yard_line%2C_Oct._20%2C_1923.jpg/960px-Faurot_carrying_the_ball_to_St_Louis_1-yard_line%2C_Oct._20%2C_1923.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        632
+      ],
+      "result": "decoded"
+    },
+    "c/c1/1958PittvsPSU_PittStadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/1958PittvsPSU_PittStadium.jpg/960px-1958PittvsPSU_PittStadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "f/fe/Cotton_Bowl%2C_circa_1965.png": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Cotton_Bowl%2C_circa_1965.png/960px-Cotton_Bowl%2C_circa_1965.png",
+      "status": 200,
+      "decoded": [
+        960,
+        427
+      ],
+      "result": "decoded"
+    },
+    "3/38/Astrodome_in_Houston%2C_Texas_-_NARA_-_100310901.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Astrodome_in_Houston%2C_Texas_-_NARA_-_100310901.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "8/80/COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg/960px-COMMUTER_PARKING_AT_SHEA_STADIUM_-_NARA_-_549852.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        1420
+      ],
+      "result": "decoded"
+    },
+    "d/d7/Rose_Bowl%2C_1976.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Rose_Bowl%2C_1976.jpg/960px-Rose_Bowl%2C_1976.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        638
+      ],
+      "result": "decoded"
+    },
+    "8/8e/Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg/960px-Fulton_County_Stadium_Braves_vs_Giants_1978_GA1.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        1388
+      ],
+      "result": "decoded"
+    },
+    "7/74/Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg/960px-Aerial_view_Shea_Stadium_with_Manhattan_in_background_1981.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "3/30/Atlanta-Fulton_County_Stadium_%282897768910%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Atlanta-Fulton_County_Stadium_%282897768910%29.jpg/960px-Atlanta-Fulton_County_Stadium_%282897768910%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        637
+      ],
+      "result": "decoded"
+    },
+    "d/d1/1996_Georgia_Dome.JPEG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/1996_Georgia_Dome.JPEG/960px-1996_Georgia_Dome.JPEG",
+      "status": 200,
+      "decoded": [
+        960,
+        851
+      ],
+      "result": "decoded"
+    },
+    "2/20/Sun_Devil_Stadium_B%26W_-_Tempe_Arizona.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Sun_Devil_Stadium_B%26W_-_Tempe_Arizona.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "7/7d/FedEx_Field.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/FedEx_Field.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "2/20/Sun_Devil_Stadium_in_Tempe_Arizona.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sun_Devil_Stadium_in_Tempe_Arizona.jpg/960px-Sun_Devil_Stadium_in_Tempe_Arizona.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "b/be/Edward_Jones_Dome.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Edward_Jones_Dome.jpg/960px-Edward_Jones_Dome.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "e/e3/Azteca_008_-_2.png": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Azteca_008_-_2.png",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/d0/Seattle_Stadiums.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Seattle_Stadiums.jpg/960px-Seattle_Stadiums.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "1/14/Invesco_Field_at_Mile_High_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Invesco_Field_at_Mile_High_Stadium.jpg/960px-Invesco_Field_at_Mile_High_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "3/3c/Jacksonville_Municipal_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jacksonville_Municipal_Stadium.jpg/960px-Jacksonville_Municipal_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        467
+      ],
+      "result": "decoded"
+    },
+    "6/64/Ford_Field.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ford_Field.jpg/960px-Ford_Field.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        1284
+      ],
+      "result": "decoded"
+    },
+    "7/78/University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg/960px-University_of_Phoenix_Stadium_in_Glendale_Arizona_from_Flickr_217796482.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "0/04/Dolphin_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Dolphin_Stadium.jpg/960px-Dolphin_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        639
+      ],
+      "result": "decoded"
+    },
+    "f/f6/Image-Metrodome_supercrop.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Image-Metrodome_supercrop.jpg/960px-Image-Metrodome_supercrop.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        287
+      ],
+      "result": "decoded"
+    },
+    "9/9b/Indianapolis_Colts_RCA_Dome_%281564667762%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Indianapolis_Colts_RCA_Dome_%281564667762%29.jpg/960px-Indianapolis_Colts_RCA_Dome_%281564667762%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        644
+      ],
+      "result": "decoded"
+    },
+    "8/82/Wembley_Stadium_-_geograph.org.uk_-_602475.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Wembley_Stadium_-_geograph.org.uk_-_602475.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "2/2b/Georgia_Dome_2008-08-30.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Georgia_Dome_2008-08-30.jpg/960px-Georgia_Dome_2008-08-30.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        362
+      ],
+      "result": "decoded"
+    },
+    "8/89/LucasOilStadiumTheLuke.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/LucasOilStadiumTheLuke.jpg/960px-LucasOilStadiumTheLuke.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        639
+      ],
+      "result": "decoded"
+    },
+    "8/86/Toronto_-_ON_-_Rogers_Centre.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Toronto_-_ON_-_Rogers_Centre.jpg/960px-Toronto_-_ON_-_Rogers_Centre.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        643
+      ],
+      "result": "decoded"
+    },
+    "f/f3/University_of_Phoenix_Stadium_aerial.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/University_of_Phoenix_Stadium_aerial.jpg/960px-University_of_Phoenix_Stadium_aerial.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "d/d2/Wembley_Stadium%2C_Olympic_Way_-_geograph.org.uk_-_3814905.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Wembley_Stadium%2C_Olympic_Way_-_geograph.org.uk_-_3814905.jpg/960px-Wembley_Stadium%2C_Olympic_Way_-_geograph.org.uk_-_3814905.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "2/29/Cowboys_stadium.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Cowboys_stadium.JPG/960px-Cowboys_stadium.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "6/66/Reliant_Stadium_Aerial.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Reliant_Stadium_Aerial.JPG/960px-Reliant_Stadium_Aerial.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        638
+      ],
+      "result": "decoded"
+    },
+    "3/38/Rogers_Centre_%28SkyDome%29_%283541246799%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Rogers_Centre_%28SkyDome%29_%283541246799%29.jpg/960px-Rogers_Centre_%28SkyDome%29_%283541246799%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        643
+      ],
+      "result": "decoded"
+    },
+    "7/79/Wembley_Stadium%2C_London.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Wembley_Stadium%2C_London.jpg/960px-Wembley_Stadium%2C_London.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        319
+      ],
+      "result": "decoded"
+    },
+    "b/b9/RogersCentreOutfield.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/RogersCentreOutfield.jpg/960px-RogersCentreOutfield.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "f/f7/London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg/960px-London_%2C_Wembley_-_Wembley_Stadium_-_geograph.org.uk_-_2112556.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "0/07/Georgia_Dome%2C_Atlanta%2C_Georgia_2011.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Georgia_Dome%2C_Atlanta%2C_Georgia_2011.jpg/960px-Georgia_Dome%2C_Atlanta%2C_Georgia_2011.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "4/4e/Rogers_Centre_May_2011.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Rogers_Centre_May_2011.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "1/1a/Wembley_Stadium_aerial_2011.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Wembley_Stadium_aerial_2011.jpg/960px-Wembley_Stadium_aerial_2011.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        638
+      ],
+      "result": "decoded"
+    },
+    "b/b7/Entrance_to_Rogers_Centre_%287875177234%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Entrance_to_Rogers_Centre_%287875177234%29.jpg/960px-Entrance_to_Rogers_Centre_%287875177234%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "6/62/Wembley_Stadium_arch%2C_November_2012.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Wembley_Stadium_arch%2C_November_2012.jpg/960px-Wembley_Stadium_arch%2C_November_2012.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        959
+      ],
+      "result": "decoded"
+    },
+    "3/3b/LP_Field.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/LP_Field.jpg/960px-LP_Field.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        339
+      ],
+      "result": "decoded"
+    },
+    "1/16/Paul_Brown_Stadium.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Paul_Brown_Stadium.jpeg/960px-Paul_Brown_Stadium.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "a/a3/Toronto_Blue_Jays_-_Rogers_Centre%2C_Toronto.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Toronto_Blue_Jays_-_Rogers_Centre%2C_Toronto.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "e/e4/Wembley-Stadion_2013.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Wembley-Stadion_2013.jpg/960px-Wembley-Stadion_2013.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "3/39/Panoramic_view_of_Levi%27s_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Panoramic_view_of_Levi%27s_Stadium.jpg/960px-Panoramic_view_of_Levi%27s_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        384
+      ],
+      "result": "decoded"
+    },
+    "2/23/Wembley_stadium_-_geograph.org.uk_-_5669364.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Wembley_stadium_-_geograph.org.uk_-_5669364.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "a/a8/Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg/960px-Winter_at_TCF_Bank_Stadium_-_snow_on_seats.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        710
+      ],
+      "result": "decoded"
+    },
+    "d/d3/Wembley_stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Wembley_stadium.jpg/960px-Wembley_stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        793
+      ],
+      "result": "decoded"
+    },
+    "d/d2/Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg/960px-Sobrevuelos_CDMX_IMG_5991_%2840340619252%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "e/e2/Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg/960px-Aerial_view_of_Twickenham_Stadium_and_Twickenham_Stoop_2016-05-23.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        593
+      ],
+      "result": "decoded"
+    },
+    "5/5b/US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg/960px-US_Bank_Stadium_-_Flickr_-_Mac_H_%28media601%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        545
+      ],
+      "result": "decoded"
+    },
+    "6/6a/Wembley_Stadium%2C_London%2C_UK.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Wembley_Stadium%2C_London%2C_UK.jpg/960px-Wembley_Stadium%2C_London%2C_UK.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "8/87/Panoramica_tribuna_lateral_estadio_Azteca.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Panoramica_tribuna_lateral_estadio_Azteca.jpg/960px-Panoramica_tribuna_lateral_estadio_Azteca.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "3/39/Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg/960px-Wembley_Stadium_-_geograph.org.uk_-_5615488.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "b/b2/Mercedes-Benz_Stadium%2C_Jan_2018.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Mercedes-Benz_Stadium%2C_Jan_2018.jpg/960px-Mercedes-Benz_Stadium%2C_Jan_2018.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "5/54/Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg/960px-Wembley_Stadium_from_the_air_-_geograph.org.uk_-_5891299.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        639
+      ],
+      "result": "decoded"
+    },
+    "8/8d/Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg/960px-Bank_of_America_Stadium%2C_Charlotte%2C_North_Carolina_%2847543695591%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "8/8a/Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg/960px-Tottenham_Hotspur_Stadium_-_view_from_High_Road_-_June_2019.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "e/e1/Olympic_Way_in_Wembley_Park.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Olympic_Way_in_Wembley_Park.jpg/960px-Olympic_Way_in_Wembley_Park.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "b/bb/Allegiant_Stadium%2C_Las_Vegas%2C_Nevada_%2852258484672%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Allegiant_Stadium%2C_Las_Vegas%2C_Nevada_%2852258484672%29.jpg/960px-Allegiant_Stadium%2C_Las_Vegas%2C_Nevada_%2852258484672%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "4/40/M%26T_Bank_Stadium_Exterior_at_Night.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/M%26T_Bank_Stadium_Exterior_at_Night.jpg/960px-M%26T_Bank_Stadium_Exterior_at_Night.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "f/ff/Raymond_James_Stadium_Aerial_%282%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Raymond_James_Stadium_Aerial_%282%29.jpg/960px-Raymond_James_Stadium_Aerial_%282%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        510
+      ],
+      "result": "decoded"
+    },
+    "5/5a/SoFi_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/SoFi_Stadium.jpg/960px-SoFi_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "9/9c/Heading_into_the_Tottenham_Hotspur_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Heading_into_the_Tottenham_Hotspur_Stadium.jpg/960px-Heading_into_the_Tottenham_Hotspur_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        637
+      ],
+      "result": "decoded"
+    },
+    "f/f5/Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg/960px-Al_Davis_Memorial_Torch_Allegiant_Stadium_2022.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        571
+      ],
+      "result": "decoded"
+    },
+    "4/4f/20220908_Fr%C3%B6ttmaning_01.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/20220908_Fr%C3%B6ttmaning_01.jpg/960px-20220908_Fr%C3%B6ttmaning_01.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        641
+      ],
+      "result": "decoded"
+    },
+    "f/f3/Panorama_oeste_Estadio_Azteca.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Panorama_oeste_Estadio_Azteca.jpg/960px-Panorama_oeste_Estadio_Azteca.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "7/75/Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg/960px-Tottenham_Hotspur_Stadium_golden_hour_London_01.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        384
+      ],
+      "result": "decoded"
+    },
+    "3/36/Wembley_Stadium_Post_Women%27s_Euro_2022_final_-_geograph.org.uk_-_7395348.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Wembley_Stadium_Post_Women%27s_Euro_2022_final_-_geograph.org.uk_-_7395348.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "pottsville-maroons-minersville-park.jpg": {
+      "url": "https://i0.wp.com/wynninghistory.com/wp-content/uploads/2021/02/pottsville-maroons-minersville-park.jpg?resize=700%2C437&ssl=1",
+      "status": 200,
+      "decoded": [
+        700,
+        437
+      ],
+      "result": "decoded"
+    },
+    "usf-gandy-g34-00240.jpg": {
+      "url": "https://digitalcommons.usf.edu/gandy/1162/preview.jpg",
+      "status": 200,
+      "decoded": [
+        400,
+        319
+      ],
+      "result": "decoded"
+    },
+    "9/99/Foxborostade.png": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Foxborostade.png/960px-Foxborostade.png",
+      "status": 200,
+      "decoded": [
+        960,
+        632
+      ],
+      "result": "decoded"
+    },
+    "5/5b/The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg/960px-The_approach_to_Twickenham_stadium_-_November_2017_-_geograph.org.uk_-_5599018.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        650
+      ],
+      "result": "decoded"
+    },
+    "0/08/Arrowhead_Stadium_exterior.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Arrowhead_Stadium_exterior.jpg/960px-Arrowhead_Stadium_exterior.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "3/34/Kansas_City_Arrowhead_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kansas_City_Arrowhead_Stadium.jpg/960px-Kansas_City_Arrowhead_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        533
+      ],
+      "result": "decoded"
+    },
+    "f/ff/Arrowhead_Stadium_2010.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Arrowhead_Stadium_2010.JPG/960px-Arrowhead_Stadium_2010.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        405
+      ],
+      "result": "decoded"
+    },
+    "0/09/Sailors_Tour_Arrowhead_Stadium_During_Kansas_City_Navy_Week_2021.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Sailors_Tour_Arrowhead_Stadium_During_Kansas_City_Navy_Week_2021.jpg/960px-Sailors_Tour_Arrowhead_Stadium_During_Kansas_City_Navy_Week_2021.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        686
+      ],
+      "result": "decoded"
+    },
+    "2/24/Giants_Stadium_Hosts_the_1994_World_Cup.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Giants_Stadium_Hosts_the_1994_World_Cup.jpg/960px-Giants_Stadium_Hosts_the_1994_World_Cup.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        708
+      ],
+      "result": "decoded"
+    },
+    "b/b4/Giants_stadiums_satellite_view.png": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Giants_stadiums_satellite_view.png/960px-Giants_stadiums_satellite_view.png",
+      "status": 200,
+      "decoded": [
+        960,
+        632
+      ],
+      "result": "decoded"
+    },
+    "7/70/Giants_Stadium_RBNY.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Giants_Stadium_RBNY.jpg/960px-Giants_Stadium_RBNY.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        722
+      ],
+      "result": "decoded"
+    },
+    "5/58/Meadowlands_Sports_Complex_-_kingsley_-_04-JUL-09.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Meadowlands_Sports_Complex_-_kingsley_-_04-JUL-09.JPG/960px-Meadowlands_Sports_Complex_-_kingsley_-_04-JUL-09.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "6/6d/View_over_Kezar_stadium_from_Mt._Olympus_in_San_Francisco.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/View_over_Kezar_stadium_from_Mt._Olympus_in_San_Francisco.jpg",
+      "status": 200,
+      "decoded": [
+        586,
+        392
+      ],
+      "result": "decoded"
+    },
+    "9/9f/LambeauFieldAtriumOutside.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/LambeauFieldAtriumOutside.jpg/960px-LambeauFieldAtriumOutside.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "9/98/2009-0620-WI007-GB-Lambeau.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/2009-0620-WI007-GB-Lambeau.jpg/960px-2009-0620-WI007-GB-Lambeau.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        423
+      ],
+      "result": "decoded"
+    },
+    "7/78/Lambeau_Field_-_panoramio_%281%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Lambeau_Field_-_panoramio_%281%29.jpg/960px-Lambeau_Field_-_panoramio_%281%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "7/71/Lambeau_Field%2C_Green_Bay%2C_Wisconsin_%289179626311%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Lambeau_Field%2C_Green_Bay%2C_Wisconsin_%289179626311%29.jpg/960px-Lambeau_Field%2C_Green_Bay%2C_Wisconsin_%289179626311%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "0/05/Lambeau_Field_%2819951621245%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Lambeau_Field_%2819951621245%29.jpg/960px-Lambeau_Field_%2819951621245%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        576
+      ],
+      "result": "decoded"
+    },
+    "e/ef/Lambeau_Field-_Green_Bay%2C_WI_-_Flickr_-_MichaelSteeber_%283%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Lambeau_Field-_Green_Bay%2C_WI_-_Flickr_-_MichaelSteeber_%283%29.jpg/960px-Lambeau_Field-_Green_Bay%2C_WI_-_Flickr_-_MichaelSteeber_%283%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        781
+      ],
+      "result": "decoded"
+    },
+    "2/26/Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg/960px-Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        560
+      ],
+      "result": "decoded"
+    },
+    "7/71/Lambeau_Field_-_Green_Bay%2C_WI.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Lambeau_Field_-_Green_Bay%2C_WI.jpeg/960px-Lambeau_Field_-_Green_Bay%2C_WI.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "3/3e/RalphwithBuffaloskylineindistance.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/RalphwithBuffaloskylineindistance.jpg/960px-RalphwithBuffaloskylineindistance.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        715
+      ],
+      "result": "decoded"
+    },
+    "2/2f/Ralph_Wilson_Stadium_at_Night_after_2014_renovations%2C_Aug_2015.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Ralph_Wilson_Stadium_at_Night_after_2014_renovations%2C_Aug_2015.jpg/960px-Ralph_Wilson_Stadium_at_Night_after_2014_renovations%2C_Aug_2015.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "3/31/Ralph_Wilson_Stadium_Outside.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ralph_Wilson_Stadium_Outside.jpg/960px-Ralph_Wilson_Stadium_Outside.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "0/04/Highmark_Stadium%2C_autumn_2022.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Highmark_Stadium%2C_autumn_2022.jpg/960px-Highmark_Stadium%2C_autumn_2022.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        706
+      ],
+      "result": "decoded"
+    },
+    "9/9d/Soldier_Field_in_2003_NPS.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Soldier_Field_in_2003_NPS.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "8/8b/The_Refurbished_Soldier_Field.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/The_Refurbished_Soldier_Field.jpg/960px-The_Refurbished_Soldier_Field.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        351
+      ],
+      "result": "decoded"
+    },
+    "5/55/Soldier_Field_%28245174490%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Soldier_Field_%28245174490%29.jpg/960px-Soldier_Field_%28245174490%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "2/26/Soldier_Field_At_Sunset_%282130125208%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Soldier_Field_At_Sunset_%282130125208%29.jpg/960px-Soldier_Field_At_Sunset_%282130125208%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "e/ec/Chicago_City_Views_Summer_2009_Raed_Elaydi_%2832%29.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Chicago_City_Views_Summer_2009_Raed_Elaydi_%2832%29.JPG/960px-Chicago_City_Views_Summer_2009_Raed_Elaydi_%2832%29.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "5/5c/2010-02-19_3000x2000_chicago_soldier_field.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2010-02-19_3000x2000_chicago_soldier_field.jpg/960px-2010-02-19_3000x2000_chicago_soldier_field.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "f/fc/Soldier_Field%2C_Chicago.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Soldier_Field%2C_Chicago.jpg/960px-Soldier_Field%2C_Chicago.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        683
+      ],
+      "result": "decoded"
+    },
+    "d/d0/Laura%27s_Arena_of_Choice.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Laura%27s_Arena_of_Choice.jpg/960px-Laura%27s_Arena_of_Choice.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        458
+      ],
+      "result": "decoded"
+    },
+    "5/51/Soldier-Field-01.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Soldier-Field-01.jpg/960px-Soldier-Field-01.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "e/e3/Soldier_Field_1-5-16_1.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Soldier_Field_1-5-16_1.jpeg/960px-Soldier_Field_1-5-16_1.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        259
+      ],
+      "result": "decoded"
+    },
+    "1/17/170706-D-DB155-001_%2834955119793%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/170706-D-DB155-001_%2834955119793%29.jpg/960px-170706-D-DB155-001_%2834955119793%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "4/4d/Soldier_Field_on_June_26%2C_2020.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Soldier_Field_on_June_26%2C_2020.jpg/960px-Soldier_Field_on_June_26%2C_2020.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "5/55/Soldier_Field_%2851247881374%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Soldier_Field_%2851247881374%29.jpg/960px-Soldier_Field_%2851247881374%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "e/e5/Soldier_Field_S.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Soldier_Field_S.jpg/960px-Soldier_Field_S.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "njogis/giants-stadium-1985.jpg": {
+      "url": "https://img.nj.gov/imagerywms/Infrared1980-1987?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=Infrared1980-1987&STYLES=&SRS=EPSG:3424&BBOX=608255,720405,610175,721685&WIDTH=720&HEIGHT=480&FORMAT=image/jpeg",
+      "status": 200,
+      "decoded": [
+        720,
+        480
+      ],
+      "result": "decoded"
+    },
+    "c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg/960px-Metlife_Stadium%2C_2013_Soccer_International_Champions_Cup_-_panoramio_%281%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "c/c5/MetLife_Stadium_2022.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/MetLife_Stadium_2022.jpg/960px-MetLife_Stadium_2022.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        638
+      ],
+      "result": "decoded"
+    },
+    "f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg/960px-2022_04_19_ind-den-lax_149z_%2852342564248%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        509
+      ],
+      "result": "decoded"
+    },
+    "clinton-library/42-WHPO-P16964-05A.jpg": {
+      "url": "https://nglenno18.github.io/nfl_schedule/media/venues/soldier-field-1994.webp",
+      "status": 200,
+      "decoded": [
+        960,
+        633
+      ],
+      "result": "decoded"
+    },
+    "7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg/960px-Lincoln_Financial_Field_and_Wells_Fargo_Center_from_airplane_approaching_PHL.jpeg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "d/d0/Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg/960px-Wembley_Stadium_from_Olympic_Way_2025-03-06.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "4/42/HighmarkFieldLevel.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/HighmarkFieldLevel.jpg/960px-HighmarkFieldLevel.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "b/bb/MCG_on_2026_AFL_Grand_Final_day_1.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/MCG_on_2026_AFL_Grand_Final_day_1.jpg/960px-MCG_on_2026_AFL_Grand_Final_day_1.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "e/ed/Est%C3%A1dio_Maracan%C3%A3.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Est%C3%A1dio_Maracan%C3%A3.jpg/960px-Est%C3%A1dio_Maracan%C3%A3.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "6/6e/Stade_de_France_5_August_2024.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Stade_de_France_5_August_2024.jpg/960px-Stade_de_France_5_August_2024.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "c/cf/M-estadio-santiago-bernabeu-diciembre-2024-a.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/M-estadio-santiago-bernabeu-diciembre-2024-a.jpg/960px-M-estadio-santiago-bernabeu-diciembre-2024-a.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        640
+      ],
+      "result": "decoded"
+    },
+    "6/6e/Croke_Park_2018.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Croke_Park_2018.jpg/960px-Croke_Park_2018.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        274
+      ],
+      "result": "decoded"
+    },
+    "5/5c/Arena_Corinthians_2.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Arena_Corinthians_2.jpg/960px-Arena_Corinthians_2.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "8/82/MJL_Waldstadion_2006_3.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/MJL_Waldstadion_2006_3.jpg/960px-MJL_Waldstadion_2006_3.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        350
+      ],
+      "result": "decoded"
+    },
+    "b/b1/Aerial_photograph_of_Waldstadion_%28Frankfurt_am_Main%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Aerial_photograph_of_Waldstadion_%28Frankfurt_am_Main%29.jpg/960px-Aerial_photograph_of_Waldstadion_%28Frankfurt_am_Main%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        454
+      ],
+      "result": "decoded"
+    },
+    "d/d1/Olympiastadion_Berlin_-_panorama.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Olympiastadion_Berlin_-_panorama.JPG/960px-Olympiastadion_Berlin_-_panorama.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        355
+      ],
+      "result": "decoded"
+    },
+    "f/f1/City_Stadium_%28NBY_2272%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/City_Stadium_%28NBY_2272%29.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "5/50/Griffith_Stadium_during_1925_World_Series.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Griffith_Stadium_during_1925_World_Series.jpg/960px-Griffith_Stadium_during_1925_World_Series.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        683
+      ],
+      "result": "decoded"
+    },
+    "1/1b/Wrigley_Field,_Chicago.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Wrigley_Field,_Chicago.jpg/960px-Wrigley_Field,_Chicago.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        599
+      ],
+      "result": "decoded"
+    },
+    "a/af/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "7/71/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960-2.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960-2.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "7/78/LambeaufieldGreenbay.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/LambeaufieldGreenbay.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "f/fb/Three_Rivers_Stadium_aerial_view_1996.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Three_Rivers_Stadium_aerial_view_1996.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/da/Pats-Eagles-2007-GiletteStadium.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Pats-Eagles-2007-GiletteStadium.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/d7/Heinz_Field_before_a_Steelers_game_against_the_Dallas_Cowboys_2008-12-7.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Heinz_Field_before_a_Steelers_game_against_the_Dallas_Cowboys_2008-12-7.jpg/960px-Heinz_Field_before_a_Steelers_game_against_the_Dallas_Cowboys_2008-12-7.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "a/ab/Linc12052005.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Linc12052005.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "b/b5/Los_Angeles_Rams_vs._Green_Bay_Packers_December_12%2C_1953.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Los_Angeles_Rams_vs._Green_Bay_Packers_December_12%2C_1953.jpg/960px-Los_Angeles_Rams_vs._Green_Bay_Packers_December_12%2C_1953.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        570
+      ],
+      "result": "decoded"
+    },
+    "3/31/Miami_Orange_Bowl_%28Super_Bowl_V%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Miami_Orange_Bowl_%28Super_Bowl_V%29.jpg/960px-Miami_Orange_Bowl_%28Super_Bowl_V%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        746
+      ],
+      "result": "decoded"
+    },
+    "2/23/Rex_Bumgardner_touchdown_reception_1950_NFL_Championship.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rex_Bumgardner_touchdown_reception_1950_NFL_Championship.jpg/960px-Rex_Bumgardner_touchdown_reception_1950_NFL_Championship.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        895
+      ],
+      "result": "decoded"
+    },
+    "2/29/Dye-Les-451028.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Dye-Les-451028.jpg/960px-Dye-Les-451028.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        536
+      ],
+      "result": "decoded"
+    },
+    "3/35/Cubs_Park_Rendering_1922.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Cubs_Park_Rendering_1922.jpg/960px-Cubs_Park_Rendering_1922.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        482
+      ],
+      "result": "decoded"
+    },
+    "6/67/Cardinals_Defeat_Dayton_Team%2C_October_28%2C_1923.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cardinals_Defeat_Dayton_Team%2C_October_28%2C_1923.jpg/960px-Cardinals_Defeat_Dayton_Team%2C_October_28%2C_1923.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        605
+      ],
+      "result": "decoded"
+    },
+    "8/81/Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg/960px-Touchdown_that_won_game_for_Racine_Legion%2C_Nov._25%2C_1923.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        600
+      ],
+      "result": "decoded"
+    },
+    "f/f3/Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg/960px-Chicago_Cardinals_defeat_Buffalo_All-Americans%2C_September_30%2C_1923.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        537
+      ],
+      "result": "decoded"
+    },
+    "e/e2/Cardinals_Have_Easy_Time_Defeating_Rochester.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Cardinals_Have_Easy_Time_Defeating_Rochester.jpg/960px-Cardinals_Have_Easy_Time_Defeating_Rochester.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        814
+      ],
+      "result": "decoded"
+    },
+    "0/00/Canton_Bulldogs_Defeat_Chicago_Bears%2C_October_21%2C_1923.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Canton_Bulldogs_Defeat_Chicago_Bears%2C_October_21%2C_1923.jpg/960px-Canton_Bulldogs_Defeat_Chicago_Bears%2C_October_21%2C_1923.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        549
+      ],
+      "result": "decoded"
+    },
+    "1/1e/Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg/960px-Chicago_Bears_Turn_Tables_on_Rock_Island%2C_November_18%2C_1923.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        580
+      ],
+      "result": "decoded"
+    },
+    "0/02/One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg/960px-One_Time_The_Cards_Pulled_The_Bears%27_Claws%2C_Nov._29%2C_1923.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        391
+      ],
+      "result": "decoded"
+    },
+    "9/9b/Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg/960px-Bears_Defeat_Cardinals%2C_Oct.19%2C_1924.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        583
+      ],
+      "result": "decoded"
+    },
+    "7/76/Providence_Steam_Roller_%28football_team%29_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Providence_Steam_Roller_%28football_team%29_1925.jpg/960px-Providence_Steam_Roller_%28football_team%29_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        531
+      ],
+      "result": "decoded"
+    },
+    "d/da/Cardinals_23_Bisons_6%2C_Nov._15%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Cardinals_23_Bisons_6%2C_Nov._15%2C_1925.jpg/960px-Cardinals_23_Bisons_6%2C_Nov._15%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        494
+      ],
+      "result": "decoded"
+    },
+    "7/7e/Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants%2C_Oct._18%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants%2C_Oct._18%2C_1925.jpg/960px-Tex_Hamer_of_Frankford_tackled_by_Jim_Thorpe_of_the_NY_Giants%2C_Oct._18%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        526
+      ],
+      "result": "decoded"
+    },
+    "6/61/Lynn_Bomar_gaining_20_yards_vs._Rochester%2C_Nov._11%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Lynn_Bomar_gaining_20_yards_vs._Rochester%2C_Nov._11%2C_1925.jpg/960px-Lynn_Bomar_gaining_20_yards_vs._Rochester%2C_Nov._11%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        577
+      ],
+      "result": "decoded"
+    },
+    "9/9a/Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards%2C_Nov._22%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards%2C_Nov._22%2C_1925.jpg/960px-Hinkey_Haines_of_NY_Giants_tears_through_KC_Cowboys_for_35_yards%2C_Nov._22%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        280
+      ],
+      "result": "decoded"
+    },
+    "3/31/Grid_Giants_Take_Another%2C_23_to_0%2C_Nov._29%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Grid_Giants_Take_Another%2C_23_to_0%2C_Nov._29%2C_1925.jpg/960px-Grid_Giants_Take_Another%2C_23_to_0%2C_Nov._29%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        328
+      ],
+      "result": "decoded"
+    },
+    "2/2e/Joe_Sternaman_getting_around_Hammond_players%2C_Oct._11%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joe_Sternaman_getting_around_Hammond_players%2C_Oct._11%2C_1925.jpg/960px-Joe_Sternaman_getting_around_Hammond_players%2C_Oct._11%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        528
+      ],
+      "result": "decoded"
+    },
+    "7/7f/Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton%2C_Oct._10%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton%2C_Oct._10%2C_1925.jpg/960px-Tex_Hamer_of_Frankford_kicks_the_ball_vs._Canton%2C_Oct._10%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        580
+      ],
+      "result": "decoded"
+    },
+    "7/76/Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford%2C_Oct._17%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford%2C_Oct._17%2C_1925.jpg/960px-Jim_Thorpe_of_the_New_York_Giants_running_ball_vs._Frankford%2C_Oct._17%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        615
+      ],
+      "result": "decoded"
+    },
+    "3/39/Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland%2C_Oct._18%2C_1925.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland%2C_Oct._18%2C_1925.jpg/960px-Joe_Sternaman_of_Chicago_Bears_carries_ball_for_20-yard_run_vs._Cleveland%2C_Oct._18%2C_1925.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        550
+      ],
+      "result": "decoded"
+    },
+    "d/d0/Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_%28first_professional_game_at_stadium%29_November_11%2C_1926.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_%28first_professional_game_at_stadium%29_November_11%2C_1926.jpg/960px-Chicago_Bears_vs._Chicago_Cardinals_at_Soldier_Field_%28first_professional_game_at_stadium%29_November_11%2C_1926.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        776
+      ],
+      "result": "decoded"
+    },
+    "5/5f/Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_%28December_19%2C_1926%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_%28December_19%2C_1926%29.jpg/960px-Chicago_Bears_vs._Green_Bay_Packers_at_Soldier_Field_%28December_19%2C_1926%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        713
+      ],
+      "result": "decoded"
+    },
+    "a/a7/Providence_Steam_Roller_program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Providence_Steam_Roller_program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "a/a2/Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16%2C_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16%2C_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg/960px-Red_Grange_dashes_through_the_Bear_line_in_the_second_quarter_of_the_Oct._16%2C_1927_Chicago-New_York_football_game_at_Wrigley_Field.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        657
+      ],
+      "result": "decoded"
+    },
+    "9/93/Joie_Sternaman_on_a_touchdown_run_vs._Cardinals%2C_Sept._23%2C_1928.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Joie_Sternaman_on_a_touchdown_run_vs._Cardinals%2C_Sept._23%2C_1928.jpg/960px-Joie_Sternaman_on_a_touchdown_run_vs._Cardinals%2C_Sept._23%2C_1928.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        789
+      ],
+      "result": "decoded"
+    },
+    "4/49/Verne_Lewellen_with_pass_caught%2C_Nov._18%2C_1928.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Verne_Lewellen_with_pass_caught%2C_Nov._18%2C_1928.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "2/28/Wally_Diehl_running_against_Dayton_Triangles%2C_Sept._29%2C_1928.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Wally_Diehl_running_against_Dayton_Triangles%2C_Sept._29%2C_1928.jpg/960px-Wally_Diehl_running_against_Dayton_Triangles%2C_Sept._29%2C_1928.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        307
+      ],
+      "result": "decoded"
+    },
+    "e/eb/Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets%2C_Oct._13%2C_1928.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets%2C_Oct._13%2C_1928.jpg/960px-Bill_Kelly_of_New_York_Yanks_ripping_through_Frankford_Yellow_Jackets%2C_Oct._13%2C_1928.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        475
+      ],
+      "result": "decoded"
+    },
+    "f/f9/Chicago_Bears_defeat_New_York_Giants%2C_Oct.14%2C_1928.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Chicago_Bears_defeat_New_York_Giants%2C_Oct.14%2C_1928.jpg/960px-Chicago_Bears_defeat_New_York_Giants%2C_Oct.14%2C_1928.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        682
+      ],
+      "result": "decoded"
+    },
+    "8/8f/George_Trafton_intercepts_a_pass%2C_Oct._28%2C_1928.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/George_Trafton_intercepts_a_pass%2C_Oct._28%2C_1928.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "a/a3/When_the_Yellow_Jacket_Lost_Its_Sting%2C_Dec._2%2C_1928.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/When_the_Yellow_Jacket_Lost_Its_Sting%2C_Dec._2%2C_1928.jpg/960px-When_the_Yellow_Jacket_Lost_Its_Sting%2C_Dec._2%2C_1928.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        497
+      ],
+      "result": "decoded"
+    },
+    "b/bd/Bruce_Caldwell_kicks_winning_field_goal%2C_Oct._28%2C_1928.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Bruce_Caldwell_kicks_winning_field_goal%2C_Oct._28%2C_1928.jpg/960px-Bruce_Caldwell_kicks_winning_field_goal%2C_Oct._28%2C_1928.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        299
+      ],
+      "result": "decoded"
+    },
+    "7/77/Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg/960px-Ernie_Nevers_Strolls_against_Da_Bears%2C_Nov._28%2C_1929.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        811
+      ],
+      "result": "decoded"
+    },
+    "8/83/Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg/960px-Collision_between_Ben_Friedman_of_NY_Giants_and_Doug_Wycoff_of_Staten_Island%2C_Oct._13%2C_1929.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        523
+      ],
+      "result": "decoded"
+    },
+    "9/94/Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford%2C_Oct._20%2C_1929.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford%2C_Oct._20%2C_1929.jpg/960px-Gerald_Snyder_of_the_NY_Giants_gaining_yards_vs._Frankford%2C_Oct._20%2C_1929.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        522
+      ],
+      "result": "decoded"
+    },
+    "f/f6/Ray_Flaherty_intercepting_a_Providence_pass%2C_Oct._27%2C_1929.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Ray_Flaherty_intercepting_a_Providence_pass%2C_Oct._27%2C_1929.jpg/960px-Ray_Flaherty_intercepting_a_Providence_pass%2C_Oct._27%2C_1929.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        741
+      ],
+      "result": "decoded"
+    },
+    "b/bd/Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes%2C_Nov._10%2C_1929.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes%2C_Nov._10%2C_1929.jpg/960px-Leonard_Sedbrooke_of_NY_Giants_on_way_to_touchdown_vs._Orange_Tornadoes%2C_Nov._10%2C_1929.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        458
+      ],
+      "result": "decoded"
+    },
+    "9/9e/Green_Bay_Packers_vs._New_York_Giants_game_November_24%2C_1929_page_311_%28Canadiens_vs._Americans_hockey%2C_Packers_vs._Giants_football_%28Daily_News%29.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Green_Bay_Packers_vs._New_York_Giants_game_November_24%2C_1929_page_311_%28Canadiens_vs._Americans_hockey%2C_Packers_vs._Giants_football_%28Daily_News%29.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "6/6f/Feather_Floats_Through%2C_Dec._8%2C_1929.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Feather_Floats_Through%2C_Dec._8%2C_1929.jpg/960px-Feather_Floats_Through%2C_Dec._8%2C_1929.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        463
+      ],
+      "result": "decoded"
+    },
+    "2/20/Bull_Behman_of_Frankford_Yellow_Jackets_intercepts_Dayton_pass%2C_Sept._28%2C_1929.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Bull_Behman_of_Frankford_Yellow_Jackets_intercepts_Dayton_pass%2C_Sept._28%2C_1929.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/d5/Sternaman-Joe-291013.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Sternaman-Joe-291013.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/d7/Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg/960px-Ernie_Nevers_of_the_Chicago_Cardinals_breaks_through_Chicago_Bears_line%2C_Oct._20%2C_1929.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        378
+      ],
+      "result": "decoded"
+    },
+    "0/0c/1933_NFL_Championship_Program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/1933_NFL_Championship_Program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "f/ff/1935_NFL_Championship.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/1935_NFL_Championship.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "9/94/1937_NFL_Championship.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/1937_NFL_Championship.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "1/14/381016-Lions-Redskins-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/381016-Lions-Redskins-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "2/27/Bears-Packers-program-391105.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Bears-Packers-program-391105.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "c/c7/1942NFLChampionshipGameProgram.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/1942NFLChampionshipGameProgram.jpg",
+      "status": 200,
+      "decoded": [
+        200,
+        273
+      ],
+      "result": "decoded"
+    },
+    "1/14/421115-Bears-Packers-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/421115-Bears-Packers-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "0/00/431031-Dodgers-Redskins-program.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/431031-Dodgers-Redskins-program.jpg/250px-431031-Dodgers-Redskins-program.jpg",
+      "status": 200,
+      "decoded": [
+        250,
+        349
+      ],
+      "result": "decoded"
+    },
+    "d/de/441105-Bears-Packers-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/441105-Bears-Packers-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "f/f3/Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg/960px-Chicago_Cardinals_vs_Philadelphia_Eagles_1947.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        611
+      ],
+      "result": "decoded"
+    },
+    "2/2f/481031-Lions-Packers-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/481031-Lions-Packers-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "c/cd/1948ChampionshipGameProgram.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/1948ChampionshipGameProgram.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "8/8a/481114-Bears-Packers-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/481114-Bears-Packers-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "b/b8/1949NFLChampionshipProgram.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/1949NFLChampionshipProgram.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "6/65/1953_NFL_championship_game_program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/1953_NFL_championship_game_program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "4/44/1954-Browns-Lions-championship-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/1954-Browns-Lions-championship-program.jpg",
+      "status": 200,
+      "decoded": [
+        570,
+        775
+      ],
+      "result": "decoded"
+    },
+    "6/60/Bears-Lions-program-541212.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Bears-Lions-program-541212.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "f/f7/1955ChampionshipGameProgram.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/1955ChampionshipGameProgram.jpg",
+      "status": 200,
+      "decoded": [
+        200,
+        270
+      ],
+      "result": "decoded"
+    },
+    "d/dc/Packers-Lions-program-550925.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Packers-Lions-program-550925.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "f/f8/561028-Cardinals-Redskins-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/561028-Cardinals-Redskins-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "8/85/561014-Bears-49ers-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/561014-Bears-49ers-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "6/6b/1958ChampionshipGameProgram.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/1958ChampionshipGameProgram.jpg",
+      "status": 200,
+      "decoded": [
+        500,
+        372
+      ],
+      "result": "decoded"
+    },
+    "f/f2/611210-Bears-Browns-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/611210-Bears-Browns-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "8/8d/1963ChampionshipGameProgram.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/1963ChampionshipGameProgram.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "6/6e/641227-browns-colts-program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/641227-browns-colts-program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "6/69/1965_NFL_Championship_program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/1965_NFL_Championship_program.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "d/d4/1967_NFL_Championship_Game_Program.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/1967_NFL_Championship_Game_Program.jpg",
+      "status": 200,
+      "decoded": [
+        968,
+        1225
+      ],
+      "result": "decoded"
+    },
+    "f/f8/Chicago_Bears_at_St_Louis_Cardinals_9_25_77.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Chicago_Bears_at_St_Louis_Cardinals_9_25_77.jpg",
+      "status": 200,
+      "decoded": [
+        444,
+        420
+      ],
+      "result": "decoded"
+    },
+    "3/3e/Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg/960px-Atlanta_Falcons_at_Los_Angeles_Rams_1991-12-08_-_01.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        651
+      ],
+      "result": "decoded"
+    },
+    "f/f7/1994_Seahawks_Chargers.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/1994_Seahawks_Chargers.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "b/bf/Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17%2C_1995.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17%2C_1995.jpg/960px-Cleveland_Municipal_Stadium_last_game_played_in_the_stadium_December_17%2C_1995.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        636
+      ],
+      "result": "decoded"
+    },
+    "4/4b/19951112_05_Lambeau_Field%2C_Green_Bay%2C_WI_%285380992968%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/19951112_05_Lambeau_Field%2C_Green_Bay%2C_WI_%285380992968%29.jpg/960px-19951112_05_Lambeau_Field%2C_Green_Bay%2C_WI_%285380992968%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        602
+      ],
+      "result": "decoded"
+    },
+    "d/d2/Mile_High_Stadium_during_a_Broncos_game_on_September_15%2C_1996.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Mile_High_Stadium_during_a_Broncos_game_on_September_15%2C_1996.jpg",
+      "status": 200,
+      "decoded": [
+        896,
+        498
+      ],
+      "result": "decoded"
+    },
+    "e/e2/Arrowhead_Stadium.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Arrowhead_Stadium.jpg/960px-Arrowhead_Stadium.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "a/ac/Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG/960px-Candlestick_Park_during_Rams_at_49ers_2008-11-16.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "1/15/Pre-game_at_Browns_Stadium.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pre-game_at_Browns_Stadium.JPG/960px-Pre-game_at_Browns_Stadium.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "4/49/Oakland_Coliseum_field_from_NE.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Oakland_Coliseum_field_from_NE.JPG/960px-Oakland_Coliseum_field_from_NE.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "b/b6/Oakland_Coliseum_field_from_Mt._Davis.JPG": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Oakland_Coliseum_field_from_Mt._Davis.JPG/960px-Oakland_Coliseum_field_from_Mt._Davis.JPG",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "f/f4/Super_Bowl_XXI_at_the_Rose_Bowl.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Super_Bowl_XXI_at_the_Rose_Bowl.jpg/960px-Super_Bowl_XXI_at_the_Rose_Bowl.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        642
+      ],
+      "result": "decoded"
+    },
+    "9/9f/Chicago_Bears_vs_New_Orleans_Saints%2C_Tiger_Stadium_%28LSU%29%2C_November_2005.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Chicago_Bears_vs_New_Orleans_Saints%2C_Tiger_Stadium_%28LSU%29%2C_November_2005.jpg",
+      "status": 200,
+      "decoded": [
+        604,
+        456
+      ],
+      "result": "decoded"
+    },
+    "5/5c/1986_Jeno%27s_Pizza_-_08_-_Roy_Green.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/1986_Jeno%27s_Pizza_-_08_-_Roy_Green.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "6/6e/Partido_de_NFL_en_M%C3%A9xico_2019.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Partido_de_NFL_en_M%C3%A9xico_2019.jpg/960px-Partido_de_NFL_en_M%C3%A9xico_2019.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        1280
+      ],
+      "result": "decoded"
+    },
+    "c/cf/B-2_Spirit_from_Whiteman_AFB_%EF%AC%82ies_over_Arrowhead_Stadium_during_the_AFC_Championship_game_%286038838%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/B-2_Spirit_from_Whiteman_AFB_%EF%AC%82ies_over_Arrowhead_Stadium_during_the_AFC_Championship_game_%286038838%29.jpg/960px-B-2_Spirit_from_Whiteman_AFB_%EF%AC%82ies_over_Arrowhead_Stadium_during_the_AFC_Championship_game_%286038838%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        686
+      ],
+      "result": "decoded"
+    },
+    "a/a4/Chargers_at_Chiefs_-_September_15%2C_2022_-_Thursday_Night_Football_on_Prime_Video.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Chargers_at_Chiefs_-_September_15%2C_2022_-_Thursday_Night_Football_on_Prime_Video.jpg/960px-Chargers_at_Chiefs_-_September_15%2C_2022_-_Thursday_Night_Football_on_Prime_Video.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "3/3a/KC-135_performs_flyover_at_Kansas_City_Chiefs_game_%287579866%29.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/KC-135_performs_flyover_at_Kansas_City_Chiefs_game_%287579866%29.jpg/960px-KC-135_performs_flyover_at_Kansas_City_Chiefs_game_%287579866%29.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        639
+      ],
+      "result": "decoded"
+    },
+    "8/8e/Giants_Stadion.jpg": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Giants_Stadion.jpg",
+      "status": null,
+      "decoded": null,
+      "result": "two failures, Chromium ERR_BLOCKED_BY_ORB on retry"
+    },
+    "c/c7/Lambeau_Field_panorama.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Lambeau_Field_panorama.jpg/960px-Lambeau_Field_panorama.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        231
+      ],
+      "result": "decoded"
+    },
+    "d/d4/Lambeau_Field_in_December_2016_during_a_game_versus_the_Seattle_Seahawks.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Lambeau_Field_in_December_2016_during_a_game_versus_the_Seattle_Seahawks.jpg/960px-Lambeau_Field_in_December_2016_during_a_game_versus_the_Seattle_Seahawks.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        334
+      ],
+      "result": "decoded"
+    },
+    "0/0a/Jets-Cowboys_Pregame.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jets-Cowboys_Pregame.jpg/960px-Jets-Cowboys_Pregame.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        540
+      ],
+      "result": "decoded"
+    },
+    "b/b0/Highmark-Stadium-old-and-new-2025.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Highmark-Stadium-old-and-new-2025.jpg/960px-Highmark-Stadium-old-and-new-2025.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    },
+    "c/c2/HighmarkDay.jpg": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/HighmarkDay.jpg/960px-HighmarkDay.jpg",
+      "status": 200,
+      "decoded": [
+        960,
+        720
+      ],
+      "result": "decoded"
+    }
+  },
+  "livePages": [
+    "1981-09-06-GB-CHI 1988 reference 200 [960, 764] map and matchup",
+    "1988-09-04-MIA-CHI 1988 approved 200 [960, 764] map and matchup",
+    "1990-09-09-SEA-CHI 1988 reference 200 [960, 764] map and matchup",
+    "1991-09-01-MIN-CHI 1988 reference 200 [960, 764] map and matchup",
+    "1992-09-06-DET-CHI 1994 reference 200 [960, 633] map and matchup",
+    "1993-09-05-NYG-CHI 1994 reference 200 [960, 633] map and matchup",
+    "1994-09-04-TB-CHI 1994 approved 200 [960, 633] map and matchup",
+    "1995-09-03-MIN-CHI 1994 approved 200 [960, 633] map and matchup",
+    "1996-09-02-DAL-CHI 1994 approved 200 [960, 633] map and matchup",
+    "1997-09-07-MIN-CHI 1994 approved 200 [960, 633] map and matchup",
+    "1998-09-06-JAX-CHI 1994 approved 200 [960, 633] map and matchup",
+    "1999-09-12-KC-CHI 1994 approved 200 [960, 633] map and matchup"
+  ]
+}

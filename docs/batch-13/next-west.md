@@ -1,0 +1,27 @@
+# Six stadiums for the next photo review
+
+These dates flag changes worth checking in a particular angle. A construction year may contain more than one configuration. Tenant and temporary seating changes matter for some views only. Existing filenames below identify research leads. No new images, date permissions or gains.
+
+### Los Angeles Memorial Coliseum · `los-angeles-memorial-coliseum`
+
+Start with `Aerial_view_of_Los_Angeles_Memorial_Coliseum%2C_1987.jpg` for the track, peristyle and bowl. [USC](https://usctrojans.com/documents/download/2012/7/20/media-guide-full.pdf#page=185) dates the seating reduction to 1964. [Secondary history](https://en.wikipedia.org/wiki/Los_Angeles_Memorial_Coliseum) places an east stand change in 1977–78 and a west screen in 2011. It dates east scoreboard work to 1983, while the [venue](https://www.lacoliseum.com/watch-the-coliseum-peristyle-restoration-in-real-time/) dates Olympic boards to 1984 and their removal to spring 2017. Verify those phases separately. [USC](https://usctrojans.com/facilities/detail/2) dates track removal, a lower field and 14 new rows to 1993, earthquake repairs to 1994 and the press box to 1995. Preserve Olympic dressing in `Exterior_during_1984_Olympics.jpg`. Separate the August 2017 aerial from construction in 2018 and the [2019 south tower](https://www.lacoliseum.com/coliseum-history/). Retain the 1953 game and 1949/1955 programs as exact events.
+
+### Oakland–Alameda County Coliseum · `oakland-alameda-county-coliseum`
+
+Compare the open outfield in `Oakland_Coliseum_panorama_1981.jpg` first. [SABR](https://sabr.org/bioproj/park/oakland-alameda-county-coliseum/) dates display work to 1986 and the return agreement to 1995. [Oakland’s plan](https://www.oaklandca.gov/files/assets/city/v/1/planning-amp-building/documents/sp/neighborhood-plans/casp/public-review-draft-of-coliseum-area-specific-plan.pdf#page=38) dates the east enclosure blocking hill views to 1996. Check the 2004 baseball interior against baseball tarps by 2006 and football tarps by 2013. Separate [2015 video and ribbon boards](https://www.mlb.com/news/as-to-showcase-new-scoreboards-for-first-time-on-friday-april-3/c-115856154). Review the exterior in `Oakland_Coliseum_side_1.JPG` for dated banners. Leave both 2008 event photos exact.
+
+### Hard Rock Stadium · `hard-rock-stadium`
+
+Start with `Dolphin_Stadium.jpg`, August 2007 Gate H exterior. [Club history](https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FMIADMG-2010-miami-dolphins-media-guide.pdf#page=73) documents the 1993 baseball configuration with retractable north seats, 2006 boards and fascia, 2007 enclosure and club work, then 2009 suites and concessions. Check [2010 east offices](https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FMIADMG-2015-miami-dolphins-media-guide.pdf#page=91) and changing gate signage separately. The [2019 guide](https://media.miamidolphins.com/wp-content/uploads/2019/07/2019-Miami-Dolphins-Media-Guide.pdf#page=65) distinguishes 2015 seats and concourses, the 2016 canopy and four boards, and 2017 suites. Exclude the Orange Bowl.
+
+### Milwaukee County Stadium · `milwaukee-county-stadium`
+
+Check the September 1960 baseball pair `Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg` and `Milwaukee_Braves_at_Milwaukee_County_Stadium_1960-2.jpg` in the selector. [SABR](https://sabr.org/journal/article/milwaukees-county-stadium-a-controversial-construction/) distinguishes the 1954 extensions from the 1953 stands and identifies scoreboard and press changes around the Brewers’ 1970 arrival. [Stadium diagrams](https://andrewclem.com/Baseball/MilwaukeeCountyStadium.html) place phased expansion in 1974–76. Compare individual deck edges and movable football bleachers against the [1975](https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FGBAYMG-1975-green-bay-packers-media-guide.pdf#page=5) and [1977](https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FGBAYMG-1977-green-bay-packers-media-guide.pdf#page=5) Packers capacities. Capacity alone cannot locate a changed section.
+
+### Baltimore Memorial Stadium · `memorial-stadium`
+
+Prioritize `1954_Baltimore_Orioles_opening_day.jpg`. [SABR](https://sabr.org/bioproj/park/memorial-stadium-baltimore/) dates second-deck construction to 1953–54, field-edge boxes and wall changes to 1961, horseshoe extensions and escalators to 1964, electronic scoreboard to 1970 and video board and exterior additions to 1985. Separate the 1950 first stage and 1996–97 Ravens tenancy. Verify the underlying exposure in `Baltimore_Memorial_Stadium_1958.jpeg` independently of the guide date and Colts emblem.
+
+### Houston Astrodome · `research-astrodome`
+
+Prioritize the 1973–80 NARA exterior, NAID 100310901. Check the foreground building against [the National Register inventory, section 7](https://www.thc.texas.gov/public/upload/preserve/national_register/final/Astrodome%20NR.pdf) before using the adjacent arena’s 1974 date. [The Conservancy](https://astrodomeconservancy.org/whats-next/) dates replacement skylights only to the mid-1970s, within the catalog interval. Separate roof detail from the perimeter. The 1988–89 rebuild added exterior ramp and stair towers, east latticework, seats and suites, replacing the original scoreboard. The inventory records additional outfield scoreboards in 1993. Verify the earlier exterior without assigning an exposure year.

@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "soldier-field",
+    "year": 1988,
+    "file": "a/a9/Soldier_Field_Chicago_aerial_view.jpg",
+    "caption": "North stands · 1988, work visible",
+    "alt": "Looking north at Soldier Field, with blue north seating and radial aisles, straight sides and flanking colonnades. The field is bare and work is visible on the south rim.",
+    "byline": "Dale Fisher · USACE",
+    "credit": "Dale Fisher, USACE Digital Visual Library LRE0016 via Wikimedia Commons, catalogued October 10, 1988. Rights review open.",
+    "rights": "Commons marks this as a US federal work. Independent confirmation of LRE0016 photographer status or release needed.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Soldier_Field_Chicago_aerial_view.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Soldier_Field_Chicago_aerial_view.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Soldier_Field_Chicago_aerial_view.jpg/960px-Soldier_Field_Chicago_aerial_view.jpg",
+    "restrictions": "Hold the extension. Verify frame-specific rights before reuse. Credit Fisher and USACE. Do not infer federal authorship from the host.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Original 1500 × 1194 JPEG inspected. Reviewed full image against NIPC 1990 and guide. Existing local derivative delivered on live Pages.",
+      "sha256": "a21371abe7d69a23871beb3fceab7282889db93c0d45dcb4bebe2ce3a4644b5a",
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          764
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          764
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "aliases": [
+      "Soldier Field",
+      "Municipal Grant Park Stadium (original name only)"
+    ],
+    "captureDate": "1988-10-10 per catalog, exact day disputed",
+    "endYear": 1993,
+    "archiveOnly": true,
+    "exactSeason": true,
+    "creator": "Dale Fisher, USACE Digital Visual Library record LRE0016",
+    "confidence": "High for building and source attribution. Moderate for the narrow structural comparison. The catalog date does not prove the stage of work.",
+    "periodNote": "The 1988 changes include south boxes and a return to grass. The photo itself shows apparent work and a bare surface. Compare only the north tier fan, cross aisle and colonnades. A March 1990 NIPC survey confirms that geometry. The 1993 club guide retains the layout after four seats were added in 1992. Stop before World Cup refurbishment. Exclude skybox completion, turf, signage, scoreboard detail, skyline, temporary equipment and event claims. SportsTurf reported sod by June and marking in July. Resolve the date conflict and the rights before considering this extension.",
+    "evidence": [
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1989-chicago-bears-media-guide.pdf#page=195",
+      "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1990/Images/3914/1990_3914_05.zip",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1993-chicago-bears-media-guide.pdf#page=224",
+      "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+      "https://sturf.lib.msu.edu/page/1988aug21-30.pdf#page=6",
+      "https://sturf.lib.msu.edu/page/1988sep21-30.pdf#page=2"
+    ],
+    "subject": "Looking north at Soldier Field, with blue north seating and radial aisles, straight sides and flanking colonnades. The field is bare and work is visible on the south rim.",
+    "applicability": {
+      "firstSeason": 1988,
+      "lastSeason": 1993,
+      "captureDate": "1988-10-10 per catalog, exact day disputed",
+      "basis": "The 1988 changes include south boxes and a return to grass. The photo itself shows apparent work and a bare surface. Compare only the north tier fan, cross aisle and colonnades. A March 1990 NIPC survey confirms that geometry. The 1993 club guide retains the layout after four seats were added in 1992. Stop before World Cup refurbishment. Exclude skybox completion, turf, signage, scoreboard detail, skyline, temporary equipment and event claims.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Soldier_Field_Chicago_aerial_view.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ac/Water_resources_development_in_Michigan%2C_1989_-_USACE-p16021coll7-4830.pdf#page=62"
+    ],
+    "priorApprovedYears": [
+      1988,
+      1988
+    ],
+    "status": "rights-hold",
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "pontiac-silverdome",
+    "aliases": [
+      "Pontiac Stadium",
+      "Pontiac Silverdome"
+    ],
+    "file": "a/ab/Where_Is_Everyone%3F.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Where_Is_Everyone%3F.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Where_Is_Everyone%3F.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Where_Is_Everyone%3F.jpg/960px-Where_Is_Everyone%3F.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "73557115985a2b4d282695029c50ff3b7224d44b8b83d9b0f736d397a1e612aa",
+      "bytes": 1254371,
+      "width": 2592,
+      "height": 1313,
+      "previewStatus": 200,
+      "previewSha256": "6016d699def967ddf980250cb2fc56c5e67399cbae7859e5019502616d696f7d",
+      "previewBytes": 188993,
+      "previewWidth": 960,
+      "previewHeight": 486,
+      "browser": {
+        "version": "Chromium 143.0.7499.0",
+        "method": "No-referrer Image.decode via workspace proxy with its certificate exception and project user agent. Sequential requests returned HTTP 200.",
+        "original": [
+          2592,
+          1313
+        ],
+        "preview": [
+          960,
+          486
+        ]
+      },
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          486
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          486
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "year": 1985,
+    "endYear": 2001,
+    "archiveOnly": true,
+    "exactSeason": true,
+    "captureDate": "2006-02-05",
+    "caption": "Silverdome roof · Feb 5, 2006, after the Lions left",
+    "creator": "Dave Hogg",
+    "subject": "The inflated Silverdome roof and rooftop air units above the dark facade, seen through falling snow from an empty lot in Pontiac.",
+    "alt": "The inflated Silverdome roof and rooftop air units above the dark facade, seen through falling snow from an empty lot in Pontiac.",
+    "credit": "Dave Hogg, “Where Is Everyone?”, February 5, 2006. Flickr via Wikimedia Commons. Roof profile only, photographed after the Lions moved to Ford Field.",
+    "byline": "Dave Hogg · CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "rights": "CC BY 2.0. Commons records a Flickr license review on May 28, 2007.",
+    "restrictions": "Retain title, photographer, source and license links. Identify any edits. No endorsement or claim about a selected event.",
+    "confidence": "High for date, venue and the replacement roof. Flickr and Canon EXIF agree on February 5, 2006. File modification in 2010 is separate. The applicable interval assumes the documented local patch left the visible roof profile unchanged.",
+    "periodNote": "The 1985 replacement lowered the roof and added ten rooftop air units. Detroit’s guide dates reinflation to May 30. The district court describes a January 1999 tear, temporary mesh repair and July permanent repair to that system. No patch detail is discernible in this angle. Restrict to the silhouette and rooftop units, excluding condition, signs, grounds, seating and the 2006 practice turf. The final mapped season is 2001. The photograph predates the 2009 sale, reopening work and 2012–13 roof failure.",
+    "evidence": [
+      "https://www.flickr.com/photos/davehogg/95995216/",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1989-detroit-lions-media-guide.pdf#page=253",
+      "https://cases.justia.com/federal/district-courts/michigan/miedce/2%3A2013cv13382/283548/73/0.pdf#page=2",
+      "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/pontiac-silverdome",
+      "https://news.pollstar.com/2005/04/12/silverdomes-final-days/",
+      "https://www.landscapemanagement.net/athletic-turf-contentnewssilverdome-site-msu-turf-triumph-closing-7305/",
+      "https://www.fox19.com/story/25554424/everything-must-go-silverdomes-assets-for-sale/"
+    ],
+    "applicability": {
+      "firstSeason": 1985,
+      "lastSeason": 2001,
+      "captureDate": "2006-02-05",
+      "basis": "The 1985 replacement lowered the roof and added ten rooftop air units. Detroit’s guide dates reinflation to May 30. The district court describes a January 1999 tear, temporary mesh repair and July permanent repair to that system. No patch detail is discernible in this angle. Restrict to the silhouette and rooftop units, excluding condition, signs, grounds, seating and the 2006 practice turf. The final mapped season is 2001. The photograph predates the 2009 sale, reopening work and 2012–13 roof failure.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Where_Is_Everyone%3F.jpg"
+    ],
+    "priorApprovedYears": null,
+    "status": "proposal-only",
+    "operation": "new-archive-view"
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "f/ff/Metropolitan_Stadium_1963.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1963.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Metropolitan_Stadium_1963.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "e405b66d17d68df53a1bc0bf0943e32badb3c68b12a1913304811369879244a7",
+      "bytes": 165681,
+      "width": 899,
+      "height": 912,
+      "previewStatus": 200,
+      "previewSha256": "e405b66d17d68df53a1bc0bf0943e32badb3c68b12a1913304811369879244a7",
+      "previewBytes": 165681,
+      "previewWidth": 899,
+      "previewHeight": 912,
+      "browser": {
+        "version": "Chromium 143.0.7499.0",
+        "method": "No-referrer Image.decode via workspace proxy with its certificate exception and project user agent. Sequential requests returned HTTP 200.",
+        "original": [
+          899,
+          912
+        ],
+        "preview": [
+          899,
+          912
+        ]
+      },
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          899,
+          912
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          899,
+          912
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "year": 1961,
+    "endYear": 1964,
+    "archiveOnly": true,
+    "exactSeason": true,
+    "captureDate": "1963",
+    "caption": "Metropolitan Stadium · baseball practice, 1963",
+    "creator": "Steve Krahn",
+    "subject": "Empty third-base seating and the edge of Metropolitan Stadium’s stacked grandstand behind a batter and catcher in Bloomington.",
+    "alt": "Empty third-base seating and the edge of Metropolitan Stadium’s stacked grandstand behind a batter and catcher in Bloomington.",
+    "credit": "Steve Krahn, “Metropolitan Stadium 1963,” via Flickr and Wikimedia Commons. Batting practice in baseball configuration.",
+    "byline": "Steve Krahn · CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "rights": "CC BY 2.0. Commons records Flickr license verification by sridhar100 on October 7, 2011.",
+    "restrictions": "Retain title, photographer, source and license links. Identify any edits. No endorsement or claim about a selected event.",
+    "confidence": "The photographer’s title and Commons specify 1963. Flickr’s generic 2006 date cannot be the exposure of a stadium demolished in 1985. Krahn identifies Lenny Green, consistent with the Twins roster. No day-level claim.",
+    "periodNote": "The 1961 expansion combined the existing cantilevered stand with bleachers down the third-base side. This view excludes the opposite first-base extension whose completion dates differ between histories. Limit the comparison to the break between the stacked decks and bleachers. Temporary sections moved for football. The Vikings dedicated the new permanent stand on August 20, 1965. Keep the existing 1962 aerial first in 1962.",
+    "evidence": [
+      "https://www.flickr.com/photos/radiosputnik/315326092/",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline",
+      "https://www.mnhs.org/mnopedia/search/index/structure/metropolitan-stadium-bloomington",
+      "https://sabr.org/journal/article/twin-cities-ballparks-of-the-20th-century-and-beyond/",
+      "https://www.ballparksofbaseball.com/ballparks/metropolitan-stadium/",
+      "https://uminnpressblog.com/2009/09/10/the-vikings-reader-qa/",
+      "https://sabr.org/bioproj/person/lenny-green/"
+    ],
+    "applicability": {
+      "firstSeason": 1961,
+      "lastSeason": 1964,
+      "captureDate": "1963",
+      "basis": "The 1961 expansion combined the existing cantilevered stand with bleachers down the third-base side. This view excludes the opposite first-base extension whose completion dates differ between histories. Limit the comparison to the break between the stacked decks and bleachers. Temporary sections moved for football. The Vikings dedicated the new permanent stand on August 20, 1965. Keep the existing 1962 aerial first in 1962.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1963.jpg"
+    ],
+    "priorApprovedYears": null,
+    "status": "proposal-only",
+    "operation": "new-archive-view"
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "b/bf/Metropolitan_Stadium_1981.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1981.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Metropolitan_Stadium_1981.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Metropolitan_Stadium_1981.jpg/960px-Metropolitan_Stadium_1981.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "f5366a73ccc2abfeb9a854d87e0661d565260f5b6d31bab90fb85071229586c4",
+      "bytes": 2554721,
+      "width": 3839,
+      "height": 2559,
+      "previewStatus": 200,
+      "previewSha256": "e1b05cddef81353f56c7f1d2cafc7f7e9696a0f513fe83546263798109e879ac",
+      "previewBytes": 178647,
+      "previewWidth": 960,
+      "previewHeight": 640,
+      "browser": {
+        "version": "Chromium 143.0.7499.0",
+        "method": "No-referrer Image.decode via workspace proxy with its certificate exception and project user agent. Sequential requests returned HTTP 200.",
+        "original": [
+          3839,
+          2559
+        ],
+        "preview": [
+          960,
+          640
+        ],
+        "note": "First parallel check with default browser user agent failed for the original (ORB). Preview decoded in both passes. All five proposed image URLs decoded on sequential repeat."
+      },
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          640
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          640
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "year": 1965,
+    "endYear": 1981,
+    "archiveOnly": true,
+    "exactSeason": true,
+    "captureDate": "1981",
+    "caption": "Metropolitan Stadium grandstand · baseball, 1981",
+    "creator": "J. Petty (snaebyllej2)",
+    "subject": "From the outfield, the packed three-tier grandstand curves behind home plate between two tall banks of lights at Metropolitan Stadium in Bloomington.",
+    "alt": "From the outfield, the packed three-tier grandstand curves behind home plate between two tall banks of lights at Metropolitan Stadium in Bloomington.",
+    "credit": "J. Petty (snaebyllej2), “81 Jul 37 Metropolitan Stadium,” via Flickr and Wikimedia Commons. Baseball configuration, 1981.",
+    "byline": "J. Petty (snaebyllej2) · CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "rights": "CC BY 2.0. Commons records Flickr license verification on September 29, 2011.",
+    "restrictions": "Retain title, photographer, source and license links. Identify any edits. No endorsement or claim about a selected event.",
+    "confidence": "High for the year and venue. The photographer’s Flickr record says July 1981. Commons has April 9, 1981, and the film scanner supplies no exposure timestamp. Retain year only. No scoreboard or outfield change inferred.",
+    "periodNote": "Use the cantilevered infield stand during the period from the August 1965 expansion through closure on December 20, 1981. The new left-field stand itself and the right-center scoreboard are outside this angle. The 1965 aerial and 1972 film scans show the same main tier arrangement. Exclude capacity, individual seats, railings, advertising, football alignments and the later Metrodome.",
+    "evidence": [
+      "https://www.flickr.com/photos/snaebyllej2/4808493427/",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline",
+      "https://www.mnhs.org/mnopedia/search/index/structure/metropolitan-stadium-bloomington",
+      "https://sabr.org/journal/article/twin-cities-ballparks-of-the-20th-century-and-beyond/",
+      "https://www.ballparksofbaseball.com/ballparks/metropolitan-stadium/",
+      "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1965_(2).jpeg",
+      "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1972-2.jpg",
+      "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1972-3.jpg"
+    ],
+    "applicability": {
+      "firstSeason": 1965,
+      "lastSeason": 1981,
+      "captureDate": "1981",
+      "basis": "Use the cantilevered infield stand during the period from the August 1965 expansion through closure on December 20, 1981. The new left-field stand itself and the right-center scoreboard are outside this angle. The 1965 aerial and 1972 film scans show the same main tier arrangement. Exclude capacity, individual seats, railings, advertising, football alignments and the later Metrodome.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1981.jpg"
+    ],
+    "priorApprovedYears": null,
+    "status": "proposal-only",
+    "operation": "new-archive-view"
+  },
+  {
+    "id": "candlestick-park",
+    "file": "b/b4/1983-APRIL-SF-GIANTS-ROLL-KC64_0034_%288252283340%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:1983-APRIL-SF-GIANTS-ROLL-KC64_0034_(8252283340).jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/1983-APRIL-SF-GIANTS-ROLL-KC64_0034_%288252283340%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/1983-APRIL-SF-GIANTS-ROLL-KC64_0034_%288252283340%29.jpg/960px-1983-APRIL-SF-GIANTS-ROLL-KC64_0034_%288252283340%29.jpg",
+    "originalCatalog": "https://flickr.com/photos/33671002@N00/8252283340",
+    "alt": "Two banks of floodlights rise above Candlestick Park’s crowded upper deck, with the hillside behind and the Giants VIP box to the left.",
+    "byline": "David Prasad · CC BY-SA 2.0",
+    "credit": "David Prasad (niiicedave), 1983-APRIL-SF-GIANTS-ROLL-KC64_0034, Flickr 8252283340 via Wikimedia Commons. CC BY-SA 2.0.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "rights": "Flickr license verified on Commons by FlickreviewR 2 on March 2, 2022. CC BY-SA 2.0 Generic.",
+    "restrictions": "Preserve creator, title, source and license links. Indicate cropping and other changes. Share adaptations alike. No endorsement or selected-event claim.",
+    "year": 1979,
+    "endYear": 1985,
+    "aliases": [
+      "Candlestick Park",
+      "3Com Park",
+      "Monster Park"
+    ],
+    "archiveOnly": true,
+    "exactSeason": true,
+    "captureDate": "1983-04",
+    "creator": "David Prasad",
+    "caption": "Candlestick upper deck · baseball, April 1983",
+    "subject": "Two banks of floodlights rise above Candlestick Park’s crowded upper deck, with the hillside behind and the Giants VIP box to the left.",
+    "periodNote": "The photographer’s roll title and embedded tags say April 1983, Candlestick Park and baseball. December 6, 2012 is also the digitization time recorded by the CanoScan 9000F scanner. The 1979, 1983 and 1985 Giants guides document the same nine 140-foot towers with 865 floodlights. Compare the visible towers and double-deck profile only. The field, movable football sections and scoreboard are outside the frame. Individual seat counts varied.",
+    "evidence": [
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/baseball/yearbooks/BSFGIMG-1979-san-francisco-giants-media-guide.pdf#page=5",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/baseball/yearbooks/BSFGIMG-1983-san-francisco-giants-media-guide.pdf#page=115",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/baseball/yearbooks/BSFGIMG-1985-san-francisco-giants-media-guide.pdf#page=137",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1981-san-francisco-49ers-media-guide.pdf#page=133",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1984-san-francisco-49ers-media-guide.pdf#page=9",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-1988-san-francisco-49ers-media-guide.pdf#page=6",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/baseball/yearbooks/BSFGIMG-1991-san-francisco-giants-media-guide.pdf#page=251"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Web source and Commons-linked original (6,352 × 4,304), 960 × 650 and 330 × 224 previews returned. Both previews inspected visually. Browser decode of the proposed preview recorded separately.",
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          650
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          650
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "confidence": "High for venue, creator and month. Moderate for the tower-only interval.",
+    "applicability": {
+      "captureDate": "1983-04",
+      "firstSeason": 1979,
+      "lastSeason": 1985,
+      "basis": "The photographer’s roll title and embedded tags say April 1983, Candlestick Park and baseball. December 6, 2012 is also the digitization time recorded by the CanoScan 9000F scanner. The 1979, 1983 and 1985 Giants guides document the same nine 140-foot towers with 865 floodlights. Compare the visible towers and double-deck profile only. The field, movable football sections and scoreboard are outside the frame. Individual seat counts varied.",
+      "lower": "The 1979 Giants guide gives the first matched tower specification in this review. Natural grass also returned that spring. Leave the 1972–78 artificial-surface era unassigned.",
+      "upper": "1985 is the last matched specification in this review before a documentation gap in 1986 and the renovation that introduced a new video board in 1987. The football capacity was larger by 1988. No tower replacement is implied.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:1983-APRIL-SF-GIANTS-ROLL-KC64_0034_(8252283340).jpg"
+    ],
+    "priorApprovedYears": null,
+    "status": "proposal-only",
+    "operation": "new-archive-view"
+  },
+  {
+    "id": "candlestick-park",
+    "year": 2010,
+    "file": "3/34/CandlestickCFB.jpg",
+    "caption": "Candlestick bowl · college football, Sep 2011",
+    "alt": "California and Fresno State play at Candlestick Park, with California lettering in the end zone.",
+    "byline": "CASportsFan · CC BY-SA 3.0",
+    "credit": "CASportsFan, September 3, 2011 via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:CandlestickCFB.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/CandlestickCFB.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/CandlestickCFB.jpg/960px-CandlestickCFB.jpg",
+    "rights": "CC BY-SA 3.0",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Web source page, original and 960 px preview returned. Preview inspected visually. Separate shell route returned 403 for existing endpoints. Independent browser result recorded separately.",
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          717
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          717
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "restrictions": "Show creator, source and license. Disclose any crop. Share adaptations alike. Marks may have separate rights. No endorsement implied.",
+    "confidence": "High for date and building. Moderate for bowl details over this interval.",
+    "endYear": 2013,
+    "aliases": [
+      "Candlestick Park",
+      "3Com Park",
+      "Monster Park"
+    ],
+    "archiveOnly": true,
+    "exactSeason": true,
+    "captureDate": "2011-09-03",
+    "creator": "CASportsFan",
+    "subject": "End-zone view of the bowl and scoreboard during California–Fresno State college football.",
+    "periodNote": "The 2010 and 2014 49ers facility comparisons both report 94 suites, a 1,296-square-foot scoreboard and nominal capacity of 69,900. Compare the two decks and end scoreboard position only. College markings, spectators, displays, field furniture and sponsors belong to this 2011 event.",
+    "evidence": [
+      "https://www.49ers.com/news/49ers-unveil-new-look-for-candlestick-park-492294",
+      "https://www.49ers.com/news/49ers-announce-candlestick-upgrades-713388",
+      "https://www.49ers.com/news/49ers-improve-game-day-experience-2782849",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-2010-san-francisco-49ers-media-guide.pdf#page=6",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FSF49MG-2014-san-francisco-49ers-media-guide.pdf#page=28",
+      "https://www.49ers.com/news/thank-you-49ers-faithful-9546962"
+    ],
+    "applicability": {
+      "captureDate": "2011-09-03",
+      "firstSeason": 2010,
+      "lastSeason": 2013,
+      "basis": "The 2010 and 2014 49ers facility comparisons both report 94 suites, a 1,296-square-foot scoreboard and nominal capacity of 69,900. Compare the two decks and end scoreboard position only. College markings, spectators, displays, field furniture and sponsors belong to this 2011 event.",
+      "lower": "The 49ers added a second field suite and lower-bowl field boxes in 2010, after 2008–09 screen and field-suite work. Keep 2009 Family Day and the exact 2008 event separate.",
+      "upper": "2013 was the final 49ers season here. The 2014 club guide distinguishes the replacement in Santa Clara.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:CandlestickCFB.jpg"
+    ],
+    "priorApprovedYears": [
+      2011,
+      2011
+    ],
+    "status": "proposal-only",
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "tampa-stadium",
+    "alt": "Aerial view of Tampa Stadium with enclosed end zones and an adjacent ballpark.",
+    "byline": "George Skip Gandy IV · CC BY 3.0",
+    "credit": "George Skip Gandy IV, Tampa Stadium, USF Libraries G34-00240, Gandy Photographs 163.",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "sourcePage": "https://digitalcommons.usf.edu/gandy/163/",
+    "directUrl": "https://digitalcommons.usf.edu/gandy/1162/preview.jpg",
+    "year": 1976,
+    "endYear": 1982,
+    "exactSeason": true,
+    "file": "usf-gandy-g34-00240.jpg",
+    "caption": "Tampa Stadium aerial · c. 1976–79",
+    "previewUrl": "https://digitalcommons.usf.edu/gandy/1162/preview.jpg",
+    "rights": "CC BY 3.0 per the USF item’s written grant and both license links.",
+    "restrictions": "Preserve title, creator, USF source and license link. Indicate cropping or other changes. No endorsement implied.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Web USF source and linked Medium image returned. Inspected 400 × 319 preview. The same URL serves as direct and preview image. Separate shell route returned 403.",
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          400,
+          319
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          400,
+          319
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "confidence": "Moderate for approximate exposure. High for enclosed-bowl interval.",
+    "periodNote": "USF supplies a circa-1970s period. Its nominal 1970 date conflicts with the enclosed ends. The visible end-zone seats place this exposure after enclosure, circa 1976–79 within that decade. No exact date or event. The 1979 and 1982 guides describe the same enclosure, extra press tier and 24 east boxes. Compare the enclosed silhouette only. Parking and neighboring grounds can differ.",
+    "additionalSource": "https://www.choosewestshore.com/news/kick-off-football-season-with-a-history-of-raymond-james-stadium/",
+    "corroboration": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1979-tampa-bay-buccaneers-media-guide.pdf#page=84",
+    "aliases": [
+      "Tampa Stadium",
+      "Houlihan's Stadium"
+    ],
+    "archiveOnly": true,
+    "captureDate": "Circa 1976–79",
+    "creator": "George Skip Gandy IV",
+    "subject": "The continuous bowl and adjacent baseball park before the east stand expansion.",
+    "evidence": [
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1979-tampa-bay-buccaneers-media-guide.pdf#page=84",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1982-tampa-bay-buccaneers-media-guide.pdf#page=130",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1983-tampa-bay-buccaneers-media-guide.pdf#page=135",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1984-tampa-bay-buccaneers-media-guide.pdf#page=141",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1991-tampa-bay-buccaneers-media-guide.pdf#page=175"
+    ],
+    "applicability": {
+      "captureDate": "Circa 1976–79",
+      "firstSeason": 1976,
+      "lastSeason": 1982,
+      "basis": "USF supplies a circa-1970s period. Its nominal 1970 date conflicts with the enclosed ends. The visible end-zone seats place this exposure after enclosure, circa 1976–79 within that decade. No exact date or event. The 1979 and 1982 guides describe the same enclosure, extra press tier and 24 east boxes. Compare the enclosed silhouette only. Parking and neighboring grounds can differ.",
+      "lower": "The 1982 guide dates the 72,128-seat configuration to the 1976 inaugural season after the two separate sidelines were joined.",
+      "upper": "1982 is the final season before additional boxes over the east stands. The 1983 and 1984 guides describe the 36-box addition, confirmed as a 1983 change by the 1991 guide.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://digitalcommons.usf.edu/gandy/163/"
+    ],
+    "priorApprovedYears": [
+      1976,
+      1979
+    ],
+    "status": "proposal-only",
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "texas-stadium",
+    "year": 2005,
+    "file": "d/db/Texas_Stadiumexte.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Texas_Stadiumexte.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Texas_Stadiumexte.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Texas_Stadiumexte.jpg/960px-Texas_Stadiumexte.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Web source page, original and 960 px preview returned. Preview inspected visually. Separate shell route returned 403 for existing endpoints. Independent browser result recorded separately.",
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          720
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          720
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "caption": "Texas Stadium entrance · Mar 2005",
+    "alt": "Texas Stadium entrance and upper ring viewed from the parking lot in Irving.",
+    "byline": "David Herrera · CC BY 2.0",
+    "credit": "David Herrera, via Wikimedia Commons.",
+    "rights": "CC BY 2.0",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure.",
+    "confidence": "High for dates and matched entrance. Moderate for the intervening season.",
+    "endYear": 2006,
+    "aliases": [
+      "Texas Stadium"
+    ],
+    "archiveOnly": true,
+    "exactSeason": true,
+    "captureDate": "2005-03-23",
+    "creator": "David Herrera",
+    "subject": "Curved gate facade, flanking concrete supports, upper structure and roof edge in Irving.",
+    "periodNote": "Herrera’s March 2005 and Kat’s September 2007 images show the same curved entrance, slanted concrete supports, white upper structure and championship sign. Compare those elements only. Parking, advertisements and traffic are incidental. Neither the playing surface nor the seating tiers are established.",
+    "evidence": [
+      "https://commons.wikimedia.org/wiki/File:Texas_Stadiumexte.jpg",
+      "https://commons.wikimedia.org/wiki/File:Texas_Stadium_outside.jpg",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDALCMG-2015-dallas-cowboys-media-guide.pdf#page=429"
+    ],
+    "applicability": {
+      "captureDate": "2005-03-23",
+      "firstSeason": 2005,
+      "lastSeason": 2006,
+      "basis": "Herrera’s March 2005 and Kat’s September 2007 images show the same curved entrance, slanted concrete supports, white upper structure and championship sign. Compare those elements only. Parking, advertisements and traffic are incidental. Neither the playing surface nor the seating tiers are established.",
+      "lower": "March 2005 is the first dated view in this pair. Avoid backdating to 2004 or earlier based on the roof alone.",
+      "upper": "2006 is the only intervening season. The September 2007 photo brackets it and retains priority in 2007. Preserve the 2008 aerial and exclude Arlington.",
+      "needsSeparateRangeApproval": true
+    },
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Texas_Stadiumexte.jpg"
+    ],
+    "priorApprovedYears": [
+      2005,
+      2005
+    ],
+    "status": "proposal-only",
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "geha-field-at-arrowhead-stadium",
+    "year": 1991,
+    "exactSeason": true,
+    "file": "3/34/Kansas_City_Arrowhead_Stadium.jpg",
+    "caption": "Arrowhead exterior · March 2007, before renovation",
+    "alt": "The back of an oval Arrowhead scoreboard between two exposed concrete wings, with open walkways below.",
+    "byline": "Greenstrat",
+    "credit": "Greenstrat, Kansas City Arrowhead Stadium, via Wikimedia Commons. Public domain dedication by the photographer.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kansas_City_Arrowhead_Stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Kansas_City_Arrowhead_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kansas_City_Arrowhead_Stadium.jpg/960px-Kansas_City_Arrowhead_Stadium.jpg",
+    "rights": "Greenstrat released the photograph worldwide into the public domain per the Commons author declaration. Keep credit and distinguish photographer from uploader.",
+    "restrictions": "Keep the source and credit. Review any separate trademarks and rights outside the US. No endorsement implied.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET Commons record and approved 960 px JPEG twice. Decoded, visually inspected and compared preview SHA-256. Separate full-resolution upload.wikimedia.org attempt returned 429.",
+      "sourceStatus": 200,
+      "previewStatus": 200,
+      "previewSha256": "88d8ae54d885ee3fa5ae0325de4266a41c221654726f9b4216db1099d6ab27b0",
+      "previewBytes": 78312,
+      "previewWidth": 960,
+      "previewHeight": 533,
+      "originalAttemptStatus": 429,
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          533
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          533
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "confidence": "High for source identity and date. Moderate for the specific architectural comparison.",
+    "periodNote": "The camera records March 23, 2007. The original English Wikipedia credit dates to March 30, 2007. The club’s 1991 guide records completed scoreboard work. KCTV dates the football-shaped screens to 1991. Daktronics later describes retrofitting those same housings. The March 2007 photograph predates the August groundbreaking in the Chiefs guide. The last full season before redevelopment was 2006. Do not extend the range into the construction years. Use for the scoreboard silhouette, open circulation and concrete wings only. The 1994 conversion to grass and 1995 concession and locker improvements are outside the frame. Exclude sign lettering dates, parking, sponsor panels, field and event claims.",
+    "creator": "Greenstrat",
+    "subject": "The back of an oval Arrowhead scoreboard between two exposed concrete wings, with open walkways below.",
+    "archiveOnly": true,
+    "aliases": [
+      "Arrowhead Stadium",
+      "GEHA Field at Arrowhead Stadium"
+    ],
+    "endYear": 2006,
+    "captureDate": "2007-03-23",
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Kansas_City_Arrowhead_Stadium.jpg"
+    ],
+    "evidence": [
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FKANCMG-1991-kansas-city-chiefs-media-guide.pdf#page=11",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FKANCMG-1991-kansas-city-chiefs-media-guide.pdf#page=172",
+      "https://www.kctv5.com/2026/09/07/arrowhead-through-years-chiefs-begin-new-season-with-games-numbered-historic-venue/",
+      "https://www.globenewswire.com/news-release/2008/10/21/386606/152541/en/Kansas-City-Chiefs-Contract-With-Industry-Leading-Daktronics-for-High-Definition-Video-Displays.html",
+      "https://static.www.nfl.com/image/upload/league/apps/league-site/media-guides/2023/KC.pdf#page=523",
+      "https://populous.com/projects/arrowhead-stadium",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FKANCMG-1995-kansas-city-chiefs-media-guide.pdf#page=33"
+    ],
+    "applicability": {
+      "firstSeason": 1991,
+      "lastSeason": 2006,
+      "captureDate": "2007-03-23",
+      "firstReason": "The club’s 1991 guide records completed scoreboard work. KCTV dates the football-shaped screens to 1991. Daktronics later describes retrofitting those same housings.",
+      "lastReason": "The March 2007 photograph predates the August groundbreaking in the Chiefs guide. The last full season before redevelopment was 2006. Do not extend the range into the construction years.",
+      "basis": "The club’s 1991 guide records completed scoreboard work. KCTV dates the football-shaped screens to 1991. Daktronics later describes retrofitting those same housings. The March 2007 photograph predates the August groundbreaking in the Chiefs guide. The last full season before redevelopment was 2006. Do not extend the range into the construction years. Use for the scoreboard silhouette, open circulation and concrete wings only. The 1994 conversion to grass and 1995 concession and locker improvements are outside the frame. Exclude sign lettering dates, parking, sponsor panels, field and event claims.",
+      "needsSeparateRangeApproval": true
+    },
+    "existingPhotoYear": 2007,
+    "status": "proposal-only",
+    "selectorNote": "Keep the existing single-season source intact. Add archive-only bounds only after approval. Existing season views and exact game IDs take priority.",
+    "priorApprovedYears": [
+      2007,
+      2007
+    ],
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "geha-field-at-arrowhead-stadium",
+    "year": 2010,
+    "file": "f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium,_Kansas_City,_Missouri,_US.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg/960px-Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET Commons record and approved 960 px JPEG twice. Decoded, visually inspected and compared preview SHA-256. Separate full-resolution upload.wikimedia.org attempt returned 429.",
+      "sourceStatus": 200,
+      "previewStatus": 200,
+      "previewSha256": "0df7235d5d366ad0b24d2cb280f79d82b9557680f9847f5bec03612b56930393",
+      "previewBytes": 221545,
+      "previewWidth": 960,
+      "previewHeight": 720,
+      "originalAttemptStatus": 429,
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          720
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          720
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "caption": "Arrowhead seating bowl · August 2013 aerial",
+    "alt": "The red seating bowl, oval end screens, ramps and enlarged perimeter of Arrowhead Stadium seen from the air.",
+    "byline": "Ichabod · CC BY-SA 3.0",
+    "credit": "Ichabod, Aerial view of Arrowhead Stadium 08-31-2013, via Wikimedia Commons. Cropped version uploaded by Ready2Ride. CC BY-SA 3.0.",
+    "rights": "Both the source photograph and this later Commons version specify CC BY-SA 3.0. The 2026 upload date is not the exposure date.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "confidence": "High for source identity and date. Moderate for the specific architectural comparison.",
+    "aliases": [
+      "Arrowhead Stadium",
+      "GEHA Field at Arrowhead Stadium"
+    ],
+    "endYear": 2018,
+    "exactSeason": true,
+    "archiveOnly": true,
+    "captureDate": "2013-08-31",
+    "subject": "The red seating bowl, oval end screens, ramps and enlarged perimeter of Arrowhead Stadium seen from the air.",
+    "creator": "Ichabod",
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium,_Kansas_City,_Missouri,_US.jpg",
+      "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Arrowhead_Stadium_08-31-2013.jpg"
+    ],
+    "periodNote": "The club dates completion to September 2010. Architect Populous documents the wider concourses, enclosed club level and enlarged exterior around the retained bowl. The Chiefs began replacing upper seats and updating the west screen after the 2018 postseason. Lower seating and the east end followed in 2020. Use for upper-tier configuration and perimeter only. Exclude turf cultivar, field paint, internal rooms, screen technology, the neighboring baseball park and any event. The 2013 grass change and later buried heating system do not define this feature.",
+    "evidence": [
+      "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Arrowhead_Stadium_08-31-2013.jpg",
+      "https://static.www.nfl.com/image/upload/league/apps/league-site/media-guides/2023/KC.pdf#page=523",
+      "https://populous.com/projects/arrowhead-stadium",
+      "https://www.chiefs.com/news/from-enhancing-the-scoreboard-to-new-seats-in-the-upper-bowl-the-chiefs-are-upda",
+      "https://www.chiefs.com/news/new-seats-in-the-lower-bowl-and-scoreboard-upgrades-among-scheduled-renovations-",
+      "https://www.kctv5.com/2026/09/07/arrowhead-through-years-chiefs-begin-new-season-with-games-numbered-historic-venue/",
+      "https://www.chiefs.com/news/chiefs-recently-installed-multi-million-dollar-heating-system-under-pla-18287078"
+    ],
+    "applicability": {
+      "firstSeason": 2010,
+      "lastSeason": 2018,
+      "captureDate": "2013-08-31",
+      "firstReason": "The club dates completion to September 2010. Architect Populous documents the wider concourses, enclosed club level and enlarged exterior around the retained bowl.",
+      "lastReason": "The Chiefs began replacing upper seats and updating the west screen after the 2018 postseason. Lower seating and the east end followed in 2020.",
+      "basis": "The club dates completion to September 2010. Architect Populous documents the wider concourses, enclosed club level and enlarged exterior around the retained bowl. The Chiefs began replacing upper seats and updating the west screen after the 2018 postseason. Lower seating and the east end followed in 2020. Use for upper-tier configuration and perimeter only. Exclude turf cultivar, field paint, internal rooms, screen technology, the neighboring baseball park and any event. The 2013 grass change and later buried heating system do not define this feature.",
+      "needsSeparateRangeApproval": true
+    },
+    "existingPhotoYear": 2013,
+    "status": "proposal-only",
+    "selectorNote": "Keep the existing single-season source intact. Add archive-only bounds only after approval. Existing season views and exact game IDs take priority.",
+    "priorApprovedYears": [
+      2013,
+      2013
+    ],
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 1995,
+    "file": "1/12/19981213_05_Lambeau_Field.jpg",
+    "caption": "Lambeau exterior · December 1998",
+    "alt": "Fans and cars in front of gold Green Bay Packers lettering, dark exterior panels, open bracing and tall floodlights.",
+    "byline": "David Wilson · CC BY 2.0",
+    "credit": "David Wilson, 19981213 05 Lambeau Field, via Flickr and Wikimedia Commons. CC BY 2.0.",
+    "rights": "Commons confirmed the Flickr CC BY 2.0 license on September 14, 2012. Preserve David Wilson’s credit, Commons attribution and license link.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:19981213_05_Lambeau_Field.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/19981213_05_Lambeau_Field.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/19981213_05_Lambeau_Field.jpg/960px-19981213_05_Lambeau_Field.jpg",
+    "restrictions": "Preserve author, source, license and crop disclosure. No endorsement implied.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET Commons record and approved 960 px JPEG twice. Decoded, visually inspected and compared preview SHA-256. Separate full-resolution upload.wikimedia.org attempt returned 429.",
+      "sourceStatus": 200,
+      "previewStatus": 200,
+      "previewSha256": "7052ff95215495f7445ca2fe00e413985c998e2e43ca97b356f1596c0f0a8dab",
+      "previewBytes": 127524,
+      "previewWidth": 960,
+      "previewHeight": 589,
+      "originalAttemptStatus": 429,
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          589
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          589
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "exactSeason": true,
+    "aliases": [
+      "City Stadium",
+      "Lambeau Field"
+    ],
+    "endYear": 2000,
+    "archiveOnly": true,
+    "captureDate": "1998-12-13",
+    "subject": "Fans and cars in front of gold Green Bay Packers lettering, dark exterior panels, open bracing and tall floodlights.",
+    "creator": "David Wilson",
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:19981213_05_Lambeau_Field.jpg",
+      "https://www.flickr.com/photos/32693718@N07/6561261649/"
+    ],
+    "periodNote": "The 1995 addition closed the north end with 90 suites, completing the pre-redevelopment stadium profile. The 2001–03 rebuild changed the facade, lighting and footprint. End with 2000, before construction. Compare the exterior structure only. No specific side, crowd, vehicle, flag, lettering date, interior or event identification applies across the range. Exclude the original City Stadium and all Milwaukee buildings.",
+    "evidence": [
+      "https://www.packers.com/news/happy-70th-season-lambeau-field-july-16-2026",
+      "https://ibmadison.com/a-brief-history-of-lambeau-field-renovations/",
+      "https://www.packers.com/news/lambeau-field-fun-facts-2476152",
+      "https://www.packers.com/history/timeline"
+    ],
+    "applicability": {
+      "firstSeason": 1995,
+      "lastSeason": 2000,
+      "captureDate": "1998-12-13",
+      "firstReason": "The 1995 addition closed the north end with 90 suites, completing the pre-redevelopment stadium profile.",
+      "lastReason": "The 2001–03 rebuild changed the facade, lighting and footprint. End with 2000, before construction.",
+      "basis": "The 1995 addition closed the north end with 90 suites, completing the pre-redevelopment stadium profile. The 2001–03 rebuild changed the facade, lighting and footprint. End with 2000, before construction. Compare the exterior structure only. No specific side, crowd, vehicle, flag, lettering date, interior or event identification applies across the range. Exclude the original City Stadium and all Milwaukee buildings.",
+      "needsSeparateRangeApproval": true
+    },
+    "confidence": "High for source identity and date. Moderate for the specific architectural comparison.",
+    "existingPhotoYear": 1998,
+    "status": "proposal-only",
+    "selectorNote": "Keep the existing single-season source intact. Add archive-only bounds only after approval. Existing season views and exact game IDs take priority.",
+    "priorApprovedYears": [
+      1998,
+      1998
+    ],
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2003,
+    "file": "e/e3/Lambeau_Field.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lambeau_Field.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Lambeau_Field.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Lambeau_Field.jpg/960px-Lambeau_Field.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET Commons record and approved 960 px JPEG twice. Decoded, visually inspected and compared preview SHA-256. Separate full-resolution upload.wikimedia.org attempt returned 429.",
+      "sourceStatus": 200,
+      "previewStatus": 200,
+      "previewSha256": "9e0341f0d65947811c966d71875b5c47a5dc9e9c9fc7086fc97c190af17cda88",
+      "previewBytes": 88177,
+      "previewWidth": 960,
+      "previewHeight": 540,
+      "originalAttemptStatus": 429,
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          540
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          540
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "caption": "Lambeau exterior · April 2011, before expansion",
+    "alt": "The curved green facade, brick piers, exposed concourses, Packers emblem and flags at Lambeau Field.",
+    "byline": "JL1Row · CC BY-SA 3.0",
+    "credit": "JL1Row, Lambeau Field, April 18, 2011, via Wikimedia Commons. CC BY-SA 3.0.",
+    "rights": "The photographer’s Commons own-work statement grants CC BY-SA 3.0. Credit JL1Row. Share adaptations alike.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "exactSeason": true,
+    "confidence": "High for source identity and date. Moderate for the specific architectural comparison.",
+    "aliases": [
+      "City Stadium",
+      "Lambeau Field"
+    ],
+    "endYear": 2010,
+    "archiveOnly": true,
+    "captureDate": "2011-04-18",
+    "subject": "The curved green facade, brick piers, exposed concourses, Packers emblem and flags at Lambeau Field.",
+    "creator": "JL1Row",
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Lambeau_Field.jpg"
+    ],
+    "periodNote": "The rebuilt stadium with its new brick envelope and adjoining Atrium opened in 2003. Exclude the unfinished 2001 and 2002 seasons. The April 2011 view predates September groundbreaking. The new north gate and viewing platform, video boards and south expansion alter the end elevations. Stop at the last full pre-project season in 2010. Structural exterior only. Exclude gate names, playing surface, interior seating and event claims. Keep the independent April 2011 source in its original register.",
+    "evidence": [
+      "https://www.packers.com/news/happy-70th-season-lambeau-field-july-16-2026",
+      "https://www.packers.com/news/lambeau-field-renovations-nearly-complete-2474774",
+      "https://www.packers.com/news/ceremony-complete-construction-begins-5647621",
+      "https://www.packers.com/news/lambeau-field-s-south-north-end-zone-projects-making-progress-6756995",
+      "https://football.ballparks.com/NFL/GreenBayPackers/newindex.htm"
+    ],
+    "applicability": {
+      "firstSeason": 2003,
+      "lastSeason": 2010,
+      "captureDate": "2011-04-18",
+      "firstReason": "The rebuilt stadium with its new brick envelope and adjoining Atrium opened in 2003. Exclude the unfinished 2001 and 2002 seasons.",
+      "lastReason": "The April 2011 view predates September groundbreaking. The new north gate and viewing platform, video boards and south expansion alter the end elevations. Stop at the last full pre-project season in 2010.",
+      "basis": "The rebuilt stadium with its new brick envelope and adjoining Atrium opened in 2003. Exclude the unfinished 2001 and 2002 seasons. The April 2011 view predates September groundbreaking. The new north gate and viewing platform, video boards and south expansion alter the end elevations. Stop at the last full pre-project season in 2010. Structural exterior only. Exclude gate names, playing surface, interior seating and event claims. Keep the independent April 2011 source in its original register.",
+      "needsSeparateRangeApproval": true
+    },
+    "existingPhotoYear": 2011,
+    "status": "proposal-only",
+    "selectorNote": "Keep the existing single-season source intact. Add archive-only bounds only after approval. Existing season views and exact game IDs take priority.",
+    "priorApprovedYears": [
+      2011,
+      2011
+    ],
+    "operation": "supplement-existing-window"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2016,
+    "exactSeason": true,
+    "file": "2/26/Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg",
+    "caption": "Lambeau Atrium facade · January 2017",
+    "alt": "A brick tower with Green Bay Packers lettering beside the upper glass wall and partial entrance sign of Lambeau Field’s Atrium.",
+    "byline": "Tony Webster · CC BY-SA 2.0",
+    "credit": "© 2017 Tony Webster, Lambeau Field - Green Bay Packers - Wisconsin (31664331660), via Wikimedia Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_(31664331660).jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg/960px-Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg/960px-Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg",
+    "rights": "Commons confirmed the Flickr CC BY-SA 2.0 license on January 6, 2017. Keep the embedded copyright credit and share-alike terms. Metadata also carries a general rights reservation.",
+    "restrictions": "Retain the credit, source, license and crop disclosure. Share adaptations alike.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET Commons record and approved 960 px JPEG twice. Decoded, visually inspected and compared preview SHA-256. Separate full-resolution upload.wikimedia.org attempt returned 429.",
+      "sourceStatus": 200,
+      "previewStatus": 200,
+      "previewSha256": "bec71fa64658936456c4424147e70ea28940a421fc81630336818d66064d084d",
+      "previewBytes": 149415,
+      "previewWidth": 960,
+      "previewHeight": 560,
+      "originalAttemptStatus": 429,
+      "mobileProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          560
+        ],
+        "widthCssPx": 390
+      },
+      "desktopProbe": {
+        "http": 200,
+        "decoded": [
+          960,
+          560
+        ],
+        "widthCssPx": 1280
+      }
+    },
+    "confidence": "High for source identity and date. Moderate for the specific architectural comparison.",
+    "periodNote": "The Flickr record and camera agree on January 1, 2017. This exterior detail uses the calendar year. Use the first full calendar year after the 2013–15 Atrium work, including the 2014 plaza and gate changes and the 2015 Hall reopening. The club still identifies the Miller Lite entrance in 2022, the archive ceiling. The 2023 upgrade and later headquarters and Atrium work require separate review. No claim that this tower changed in 2023. Upper Atrium exterior detail only. No plaza, access, field, seating or sponsor-history inference. The 2018 sod change and 2022 east construction area are outside this narrow angle. January 1 dates the exposure only.",
+    "additionalSource": "https://flickr.com/photos/87296837@N00/31664331660",
+    "creator": "Tony Webster",
+    "subject": "A brick tower with Green Bay Packers lettering beside the upper glass wall and partial entrance sign of Lambeau Field’s Atrium.",
+    "archiveOnly": true,
+    "aliases": [
+      "City Stadium",
+      "Lambeau Field"
+    ],
+    "endYear": 2022,
+    "captureDate": "2017-01-01",
+    "rightsEvidence": [
+      "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_(31664331660).jpg",
+      "https://flickr.com/photos/87296837@N00/31664331660"
+    ],
+    "evidence": [
+      "https://www.packers.com/news/happy-70th-season-lambeau-field-july-16-2026",
+      "https://www.packers.com/news/ten-new-features-at-lambeau-field-for-the-2014-season-13720743",
+      "https://www.packers.com/news/green-bay-packers-hall-of-fame-inc-set-to-honor-special-award-winners-thurs-2023",
+      "https://www.packers.com/news/lambeau-field-atrium-to-host-annual-spooktacular-oct-22-2022",
+      "https://www.packers.com/news/lambeau-field-upgrades-add-to-packers-excitement-for-2023"
+    ],
+    "applicability": {
+      "firstSeason": 2016,
+      "lastSeason": 2022,
+      "captureDate": "2017-01-01",
+      "firstReason": "Use the first full calendar year after the 2013–15 Atrium work, including the 2014 plaza and gate changes and the 2015 Hall reopening.",
+      "lastReason": "The club still identifies the Miller Lite entrance in 2022, the archive ceiling. The 2023 upgrade and later headquarters and Atrium work require separate review. No claim that this tower changed in 2023.",
+      "basis": "Use the first full calendar year after the 2013–15 Atrium work, including the 2014 plaza and gate changes and the 2015 Hall reopening. The club still identifies the Miller Lite entrance in 2022, the archive ceiling. The 2023 upgrade and later headquarters and Atrium work require separate review. No claim that this tower changed in 2023. Upper Atrium exterior detail only. No plaza, access, field, seating or sponsor-history inference. The 2018 sod change and 2022 east construction area are outside this narrow angle. January 1 dates the exposure only.",
+      "needsSeparateRangeApproval": true
+    },
+    "existingPhotoYear": 2017,
+    "status": "proposal-only",
+    "selectorNote": "Keep the existing single-season source intact. Add archive-only bounds only after approval. Existing season views and exact game IDs take priority.",
+    "priorApprovedYears": [
+      2017,
+      2017
+    ],
+    "operation": "supplement-existing-window"
+  }
+]

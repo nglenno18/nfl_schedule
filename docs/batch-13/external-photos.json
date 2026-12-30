@@ -1,0 +1,69 @@
+[
+  {
+    "id": "state-fair-park",
+    "aliases": [
+      "State Fair Park",
+      "Wisconsin State Fair Park"
+    ],
+    "location": "West Allis, Wisconsin",
+    "status": "conditional-crop",
+    "recordId": "WX-8-728",
+    "uuid": "c6b70310-47c6-4f9d-a1ca-8d500282135a",
+    "sourcePage": "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Wisconsin_Historic_Aerial_Imagery/FeatureServer/0/query?where=uuid%3D%27c6b70310-47c6-4f9d-a1ca-8d500282135a%27&outFields=uuid,photo_common_name,held_by,source_organization,collection_identifier,jpeg_download_url,acquisition_date_start&returnGeometry=false&f=pjson",
+    "collection": "https://www.sco.wisc.edu/2025/02/07/new-historic-aerial-imagery-finder-now-available/",
+    "directUrl": "https://web.s3.wisc.edu/rml-aerial-imagery/counties/WI/Milwaukee/1937/Milwaukee_WI_WX_8_728_19370726.jpg",
+    "captureDate": "1937-07-26",
+    "creator": "U.S. Department of Agriculture. Individual photographer not recorded.",
+    "credit": "U.S. Department of Agriculture, Milwaukee County, Wisconsin, WX-8-728, July 26, 1937. UW–Madison Arthur H. Robinson Map Library, WHAIFinder. Identify any crop.",
+    "rights": "UW identifies the original WHAIFinder 1930s photography as public domain for unrestricted use. The frame record names USDA and WHAIFinder. This statement does not cover separate county mosaics.",
+    "rightsEvidence": [
+      "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Wisconsin_Historic_Aerial_Imagery/FeatureServer/0/query?where=uuid%3D%27c6b70310-47c6-4f9d-a1ca-8d500282135a%27&outFields=uuid,photo_common_name,held_by,source_organization,collection_identifier,jpeg_download_url,acquisition_date_start&returnGeometry=false&f=pjson",
+      "https://www.sco.wisc.edu/pubs/wisconsin-historic-aerial-imagery-finder/",
+      "https://www.sco.wisc.edu/wp-content/uploads/2018/04/SCO_Wisconsin_Orthophotography_Jan_2015.pdf#page=2"
+    ],
+    "restrictions": "Retain institutional credit, frame and date. No change to pixels beyond a separately reviewed crop. No building substitution or game identification.",
+    "evidence": [
+      "https://www.packers.com/news/part-ii-from-state-fair-park-to-county-stadium",
+      "https://au.motorsport.com/automotive/news/champcar-cart-milwaukee-to-add-grandstand/1828031/",
+      "https://www.sco.wisc.edu/2025/02/07/new-historic-aerial-imagery-finder-now-available/",
+      "https://services.arcgis.com/HRPe58bUyBqyyiCt/arcgis/rest/services/Wisconsin_Historic_Aerial_Imagery/FeatureServer/0/query?where=uuid%3D%27c6b70310-47c6-4f9d-a1ca-8d500282135a%27&outFields=uuid,photo_common_name,held_by,source_organization,collection_identifier,jpeg_download_url,acquisition_date_start&returnGeometry=false&f=pjson"
+    ],
+    "subject": "West Allis fairgrounds, concrete stands along the west straight and a rectangular patch in the southwest of the racing oval. No football event or temporary seating inferred.",
+    "caption": "State Fair Park aerial · July 26, 1937",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET UW index by UUID and original JPEG. Read frame lettering and date on scan. Inspected full composition and a native-resolution crop. Cross-checked adjacent frame WX-8-727 and July 1937 county image.",
+      "width": 5720,
+      "height": 4525,
+      "bytes": 5104372,
+      "sha256": "e48e8269687c478f2d7a6a7b9684edbe2001e0ebfb9b263760f9c8fef4ba9464",
+      "cssWindow": "Full JPEG loaded in Chromium 143 at 390 and 1280 CSS px. Both HTTP 200, 5720 × 4525. Tested native pixel window using CSS clipping in scratch. A 5 MB download is unsuitable as a thumbnail."
+    },
+    "suggestedCrop": {
+      "units": "source pixels from upper left",
+      "x": 3590,
+      "y": 1070,
+      "width": 960,
+      "height": 1040
+    },
+    "applicability": {
+      "firstSeason": 1937,
+      "lastSeason": 1937,
+      "captureDate": "1937-07-26",
+      "conditionalOnly": true,
+      "firstReason": "Construction of the replacement stand began in 1936. Start after that transition because the completion date within 1936 is unclear.",
+      "lastReason": "A roof linked the stands in 1938 and the field moved north in 1939."
+    },
+    "reason": "The entire oval occupies only about 7% of the full frame width. A readable crop is essential. No approved thumbnail, endpoint or local delivery policy.",
+    "nextStep": "Review a lightweight hosted crop, attribution and endpoint before activation. No crop shipped.",
+    "year": 1937,
+    "endYear": 1937,
+    "file": "whaifinder/Milwaukee_WI_WX_8_728_19370726.jpg",
+    "archiveOnly": true,
+    "exactSeason": true,
+    "alt": "West Allis fairgrounds, concrete stands along the west straight and a rectangular patch in the southwest of the racing oval. No football event or temporary seating inferred.",
+    "byline": "USDA · UW–Madison WHAIFinder",
+    "periodNote": "Use only the west stand and oval in 1937. Construction of the replacement stand began in 1936. Start after that transition because the completion date within 1936 is unclear. A roof linked the stands in 1938 and the field moved north in 1939.",
+    "previewUrl": "https://web.s3.wisc.edu/rml-aerial-imagery/counties/WI/Milwaukee/1937/Milwaukee_WI_WX_8_728_19370726.jpg"
+  }
+]

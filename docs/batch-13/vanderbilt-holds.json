@@ -1,0 +1,114 @@
+[
+  {
+    "id": "research-firstbankstadium",
+    "aliases": [
+      "Vanderbilt Stadium",
+      "Dudley Field",
+      "FirstBank Stadium"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null,
+    "file": "1/12/Vanderbilt_Stadium.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Vanderbilt_Stadium.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Vanderbilt_Stadium.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Vanderbilt_Stadium.jpg/960px-Vanderbilt_Stadium.jpg",
+    "creator": "Dieckhmj",
+    "credit": "Dieckhmj at English Wikipedia, via Wikimedia Commons. Public domain dedication.",
+    "captureDate": "2006-10-21",
+    "caption": "Vanderbilt Stadium · college football, Oct 2006",
+    "rights": "Commons records a worldwide public domain release by the photographer with an unconditional fallback grant.",
+    "restrictions": "Credit the creator, identify any crop and preserve the actual date. No use as a view of the 1998 field.",
+    "reason": "Both sideline structure and turf are prominent. The press tower matches the 1991 campus view and the Oilers venue reference in broad form, but the grass was installed after 1998. The full photo is unsuitable.",
+    "nextStep": "Consider only a separately inspected press tower detail, excluding grass, field markings and players. Use a distinct crop endpoint, retain the college date, check period branding and label the crop. No crop or review approval here.",
+    "evidence": [
+      "https://www.tennesseetitans.com/history/stadium-history",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTENTMG-1998-tennessee-titans-media-guide.pdf#page=315",
+      "https://vucommodores.com/wp-content/uploads/2023/01/Final-Files.pdf#page=13",
+      "https://vucommodores.com/news/2012/04/13/stadium-prepares-to-revert-to-artificial-turf-2",
+      "https://vucommodores.com/news/2008/05/19/athletics-announces-facility-upgrade-plan-br-i-view-videos-photos-and-more-i"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Inspected the 960 px image. Original 2048 × 1536 also returned on retry via Commons. EXIF is October 21, 2006. January 31, 2007 is an upload date."
+    }
+  },
+  {
+    "id": "research-firstbankstadium",
+    "aliases": [
+      "Vanderbilt Stadium",
+      "Dudley Field",
+      "FirstBank Stadium"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null,
+    "sourcePage": "https://vucommodores.com/news/2012/04/13/stadium-prepares-to-revert-to-artificial-turf-2",
+    "directUrl": "https://storage.googleapis.com/vucommodores-prod/2012/12/1991_fb_field_41212.jpg",
+    "creator": "Unidentified photographer",
+    "credit": "Vanderbilt Athletics, 1991 season field photograph.",
+    "captureDate": "1991 season",
+    "rights": "Vanderbilt copyright notice. No item-level reuse grant established.",
+    "restrictions": "Reference only. No embed or redistribution cleared.",
+    "reason": "Band on synthetic field, opposite sideline and press tower visible. Similar to the 1998 structure. New 1998 north video display is beyond the frame. Reproduction permission is missing.",
+    "nextStep": "Seek item-specific permission or a rights-cleared period alternative.",
+    "evidence": [
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTENTMG-1998-tennessee-titans-media-guide.pdf#page=315",
+      "https://vucommodores.com/wp-content/uploads/2023/01/Final-Files.pdf#page=13"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Viewed the photo through the official article’s 1991 link."
+    }
+  },
+  {
+    "id": "research-firstbankstadium",
+    "aliases": [
+      "Vanderbilt Stadium",
+      "Dudley Field",
+      "FirstBank Stadium"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null,
+    "sourcePage": "https://www.tennesseetitans.com/history/stadium-history",
+    "directUrl": "https://static.clubs.nfl.com/image/upload/f_auto/titans/mvbw0avz63w94sqt25vf",
+    "creator": "Unidentified photographer",
+    "credit": "Tennessee Titans, stadium history graphic for Vanderbilt Stadium.",
+    "captureDate": "Unverified. The graphic labels a 1998 tenancy.",
+    "rights": "Titans terms limit use to personal, non-commercial use without further authorization. No item-specific republication license established.",
+    "restrictions": "Source-page reference only.",
+    "reason": "The team graphic shows the press tower and opposite stand. The tenancy date alone does not establish the underlying photo date.",
+    "nextStep": "Locate the original exposure, creator and license.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Viewed the stadium graphic through the Titans page."
+    },
+    "evidence": [
+      "https://www.tennesseetitans.com/about-us/terms-of-use"
+    ]
+  },
+  {
+    "id": "research-firstbankstadium",
+    "aliases": [
+      "Vanderbilt Stadium",
+      "Dudley Field",
+      "FirstBank Stadium"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null,
+    "sourcePage": "https://maps.nashville.gov/arcgis/rest/services/Imagery/1996Imagery_WGS84/MapServer",
+    "creator": "Metro GIS and Kucera International, Inc. named in copyright field",
+    "credit": "Metro GIS and Kucera International, Inc.",
+    "captureDate": "Unverified. The 1996 layer label conflicts with comments identifying March 20, 2008.",
+    "rights": "Copyright field names Metro GIS and Kucera. No service-specific open license established.",
+    "restrictions": "No public display or export inferred from discovery.",
+    "reason": "Acquisition year conflicts, no frame inspected, and a 1996 view could predate visible 1998 north end changes.",
+    "nextStep": "Verify flight and tile provenance, image framing and redistribution rights independently.",
+    "evidence": [
+      "https://www.nashville.gov/departments/government/terms-service",
+      "https://vucommodores.com/wp-content/uploads/2023/01/Final-Files.pdf#page=13"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Indexed service metadata only. Direct service retrieval failed."
+    }
+  }
+]
