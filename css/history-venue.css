@@ -165,6 +165,60 @@
   margin-inline-start:0;
 }
 
+/* Treat the move and new roof as one row in the selected stadium summary. */
+.sf-change-tags { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; justify-self:start; }
+.sf-compact-name { display:none; }
+.sf-picked > .sf-toggle.titled:has(.sf-change-tags) { container:stadium / inline-size; }
+.sf-picked > .sf-toggle.titled:not([open]) > summary:has(.sf-change-tags) {
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:center;
+  align-content:center; min-height:3.45rem; line-height:1.24;
+}
+.sf-picked > .sf-toggle.titled:not([open]) > summary:has(.sf-change-tags):has(.modern-venue-thumb) {
+  grid-template-columns:clamp(36px,14cqi,64px) minmax(0,1fr);
+  column-gap:6px; padding-right:2.3rem;
+}
+.sf-picked .sf-change-tags .sf-tag { padding:.06rem .3rem; }
+.sf-picked .sf-change-tags .sf-replacing { border:1px solid transparent; }
+@container stadium (max-width:26rem) {
+  /* Keep the full name available to assistive technology and when opened. */
+  .sf-toggle:not([open]) .sf-full-name {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  .sf-toggle:not([open]) .sf-compact-name { display:inline; }
+}
+@container stadium (max-width:20rem) {
+  .sf-picked .sf-toggle:not([open]) .sf-toggle-sub { font-size:.72rem; }
+  .sf-picked .sf-toggle:not([open]) .sf-change-tags .sf-tag { font:700 .81rem/1.12 "Tour Barlow",sans-serif; }
+}
+@container stadium (max-width:18rem) {
+  .sf-picked .sf-toggle.titled:not([open]) .sf-toggle-name { font:700 .96rem/1.25 "Tour Barlow",sans-serif; }
+  .sf-picked .sf-toggle:not([open]) .sf-change-tags .sf-tag { font-size:.75rem; padding-inline:.18rem; }
+  .sf-picked .sf-toggle:not([open]) .sf-toggle-sub { font:700 .81rem/1.15 "Tour Barlow",sans-serif; }
+}
+/* A conventional card at this width needs two lines each for the name and facts. */
+@container stadium (max-width:16.2rem) {
+  .sf-picked > .sf-toggle.titled:not([open]) > summary:has(.sf-change-tags):has(.modern-venue-thumb) {
+    min-height:4.75rem; align-content:space-evenly;
+  }
+  .sf-picked .sf-toggle:not([open]) .sf-toggle-sub { font:inherit; font-size:.72rem; }
+}
+@container stadium (min-width:22.6rem) {
+  .sf-picked > .sf-toggle.titled:not([open]) > summary:has(.sf-change-tags) {
+    min-height:48px; line-height:1.1;
+  }
+}
+/* When the thumbnail is unavailable, use its space for the change alongside
+   the name, then put the team and current details on the next line. */
+@container stadium (min-width:18.15rem) {
+  .sf-picked > .sf-toggle.titled:not([open]) > summary:has(.sf-change-tags):not(:has(.modern-venue-thumb)) {
+    display:flex; min-height:2.32rem; line-height:1.25; column-gap:5px;
+    & .sf-toggle-name { display:contents; font:700 .96rem/1.25 "Tour Barlow",sans-serif; }
+    & .st-hosts { order:1; }
+    & .sf-toggle-sub { order:2; font-size:.72rem; }
+    & .sf-change-tags .sf-tag { font:700 clamp(.75rem,4cqi,.88rem)/1.12 "Tour Barlow",sans-serif; padding-inline:.18rem; }
+  }
+}
+
 /* In the wide game photo the same tap opens the image and its attribution. */
 #past .venue-card .venue-photo .venue-credit {
   display:block; color:inherit; font:500 .68rem/1.25 system-ui;

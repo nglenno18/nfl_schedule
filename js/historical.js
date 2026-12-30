@@ -494,7 +494,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       window.scrollBy({top:canvas.getBoundingClientRect().top-top,behavior:"instant"});
       canvas.querySelector("svg").focus({preventScroll:true});
     }
-    stopTravel=seasonTravel(content,{year,stories,inlineRow:pages.singleSeason&&!!teamId&&rows.length===1,allTeams:teams,opponentIds,siteId,venues,leagueFilter,teamAt:(id,y)=>periodName(periodAt(id,y)),prepareGame,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
+    stopTravel=seasonTravel(content,{year,stories,singleSeason:pages.singleSeason,allTeams:teams,opponentIds,siteId,venues,leagueFilter,teamAt:(id,y)=>periodName(periodAt(id,y)),prepareGame,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
       fullSeason:games.filter(g=>g.home===teamId||g.away===teamId).sort((a,b)=>a.date.localeCompare(b.date))});
     if(!siteId&&!opponentId&&visible.length)closeTrack?.overview(visible.filter(g=>g.home===teamId&&!g.neutral&&!g.venueEvidence?.designationDisputed));
     if(leagueView)stopTravel.league("stadiums",leagueView);

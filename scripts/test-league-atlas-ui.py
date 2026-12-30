@@ -119,10 +119,13 @@ with sync_playwright() as pw:
         expect(q(".season-calendar button.cell")).to_have_count(4)
         for club in ("GB","DET"):
             expect(q("#chosen-teams [data-opponent="+club+"]")).to_be_visible()
-        expect(q(".season-map + .season-calendar")).to_be_visible()
+        expect(q(".atlas-canvas + .season-calendar")).to_be_visible()
+        expect(q(".season-map + .season-calendar")).to_have_count(0)
         page.goto("http://localhost:8124/#season=1981")
         expect(q(".season-map + .season-calendar")).to_be_visible()
         expect(q(".season-map .season-calendar")).to_have_count(0)
+        expect(q(".season-calendar > small")).to_have_count(0)
+        assert q(".season-controls .game-step").bounding_box()["height"] == 28
         assert not errors, errors
         print("League zoom, Fit, opponents and division realignment passed", width)
         page.close()

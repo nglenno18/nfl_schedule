@@ -1,4 +1,4 @@
-"""Rounds 15–16. Serve the repository at localhost:8124. No third-party requests."""
+"""Rounds 15–17. Serve the repository at localhost:8124. No third-party requests."""
 import os
 from playwright.sync_api import expect, sync_playwright
 
@@ -39,6 +39,7 @@ def check_calendar(page, width):
         assert abs(games.first.bounding_box()["width"] - (76 if width <= 650 else 84.8)) < 1
         assert bounds["width"] >= panel.bounding_box()["width"] - 10
         assert abs(bounds["y"] - panel.locator(".season-calendar").bounding_box()["y"]) <= 1
+        assert not panel.locator(".season-calendar > small").count()
 
     page.goto(site + "#season=1992&archiveTeam=GB")
     expect(games).to_have_count(16)
@@ -64,7 +65,8 @@ def check_calendar(page, width):
         box = button.bounding_box()
         assert row["y"] + row["height"] <= box["y"]
         assert box["y"] + box["height"] <= stadium["y"]
-        assert box["width"] >= 44 and box["height"] >= 44
+        assert box["width"] >= 44 and 24 <= box["height"] <= 28
+    assert stadium["height"] >= 44
 
     # The game arrows move through the entire schedule, including Chicago between matches.
     activate(following)
@@ -115,6 +117,34 @@ def check_calendar(page, width):
     expect(panel.locator(".season-stop .venue-body")).to_contain_text("Douglas Park")
 
 
+def check_range(page):
+    q = page.locator
+    cells = q(".atlas-canvas + .season-calendar button.cell")
+    page.goto(site + "#season=1925-1927&teams=GB")
+    q("#page-season").select_option("1926")
+    expect(q("#past-year")).to_have_value("1926")
+    expect(cells).to_have_count(13)
+    assert not q(".season-calendar > small,.season-map + .season-calendar").count()
+    expect(q(".season-calendar + .season-controls .stadium-step")).to_be_visible()
+    expect(cells.first).to_contain_text("vs ")
+    assert "Designated home" in cells.first.get_attribute("aria-label")
+    assert "Neutral status unknown" in cells.first.get_attribute("aria-label")
+    expect(cells.nth(6)).to_contain_text("@ ")
+    assert "Designated away" in cells.nth(6).get_attribute("aria-label")
+    expect(cells.last).to_contain_text("? ")
+    assert "Home designation disputed" in cells.last.get_attribute("aria-label")
+    # Range filters still constrain the row, unlike single-year highlights.
+    q("#past-opponent").select_option("CHI")
+    expect(cells).to_have_count(3)
+    q(".game-position").press("End")
+    expect(q(".season-map")).to_have_attribute("data-game", "1926-12-19-CHI-GB")
+    expect(q(".game-counter")).to_have_text("Game 3 of 3")
+    page.goto(site + "#season=1939&archiveTeam=PHI")
+    neutral = q('.season-calendar button.cell[data-game="1939-12-03-PHI-LAR"]')
+    expect(neutral).to_contain_text("N ")
+    assert "Neutral site" in neutral.get_attribute("aria-label")
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     for width in (412, 320, 1280):
@@ -124,6 +154,7 @@ with sync_playwright() as pw:
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         check_calendar(page, width)
+        check_range(page)
         assert not errors, errors
         print("Milwaukee full calendar, filtered highlights and stadium controls passed", width)
         page.close()

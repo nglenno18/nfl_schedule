@@ -1571,7 +1571,6 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .season-stack { display:grid; min-width:0; }
 .season-stack .cell { width:100%; padding:.45rem .2rem; min-height:3.6rem; gap:.22rem; }
 .season-opponent { font-size:.72rem; overflow-wrap:anywhere; }
-.season-calendar small { display:block; margin:.45rem 0; }
 @media (max-width:650px) {
   .season-layout { grid-template-columns:1fr; }
   .season-info { padding:.55rem .85rem .85rem; }
