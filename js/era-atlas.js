@@ -4,12 +4,12 @@ const ns="http://www.w3.org/2000/svg";
 const stadium=`
   <g id="atlas-stadium" shape-rendering="crispEdges">
     <path fill="#071328" d="M-12-2h2v-2h3v-5h1v4h5v-6h1v6h6v-4h1v5h3v2h2v8h-2v2h-4v1H-6V8h-4V6h-2Z"/>
-    <path fill="#ffdc16" d="M-6-9h3v2h-3ZM0-11h4v2H0ZM7-9h3v2H7Z"/>
+    <path fill="#efcf84" d="M-6-9h3v2h-3ZM0-11h4v2H0ZM7-9h3v2H7Z"/>
     <path fill="#818491" d="M-11-1h22v6h-2v2H5v1H-5V7h-4V5h-2Z"/>
     <path fill="#fff" d="M-11-1h2v-2h4v-1H5v1h4v2h2v3H9v2H6v1H-6V4h-3V2h-2Z"/>
     <path fill="#182f50" d="M-9-1h3v-1H6v1h3v2H7v2H-7V1h-2Z"/>
-    <path fill="#149024" d="M-5 0H5v4H-5Z"/>
-    <path fill="#c4f96c" d="M-4 1h1v3h-1ZM0 1h1v3H0ZM3 1h1v3H3Z"/>
+    <path fill="#587e5a" d="M-5 0H5v4H-5Z"/>
+    <path fill="#cfe3bf" d="M-4 1h1v3h-1ZM0 1h1v3H0ZM3 1h1v3H3Z"/>
     <path fill="#263248" d="M-9 4h1v3h-1Zm4 1h1v3h-1Zm3 0h1v3h-1Zm3 0h1v3H1Zm3 0h1v3H4Zm4-1h1v3H8Z"/>
   </g>`;
 const jewel=`

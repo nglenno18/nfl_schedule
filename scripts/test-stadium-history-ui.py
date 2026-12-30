@@ -52,27 +52,27 @@ with sync_playwright() as pw:
         q('.era-match[data-teams="DET,GB"]').click()
         q(".season-stop").get_by_text("Lambeau Field",exact=True).wait_for()
         # A second playoff game changes venue and clears the prior selection.
-        if width==375: q(".conference-tabs button").filter(has_text="AFC").click()
+        assert q(".playoff-wing:visible").count()==2
         q('.era-match[data-teams="KC,MIA"]').click()
         q(".season-stop").get_by_text("Joe Robbie Stadium",exact=False).wait_for()
         assert not q(".season-stop img:not(.pending-media)").count()
-        page.goto("http://localhost:8124/#season=2022-2024&teams=CHI")
-        page.wait_for_function("document.querySelector('#past-year')?.value==='2022'")
-        q("#page-season").select_option("2023")
-        q('#schedule [data-season-page="2023"].timeline').wait_for()
-        assert q("#past").is_hidden()
+        page.goto("http://localhost:8124/#season=2009-2011&teams=CHI")
+        page.wait_for_function("document.querySelector('#past-year')?.value==='2009'")
+        assert q("#page-season option").all_text_contents()==["2009","2010–2011"]
         q("#season-pages input").press("ArrowRight")
-        assert q('#schedule [data-season-page="2024"].timeline').is_visible()
-        q("#page-season").select_option("2022")
+        q('#schedule [data-season-page="2010"].timeline').wait_for()
+        assert q("#past").is_hidden()
+        assert q('#schedule [data-season-page="2011"].timeline').is_visible()
+        q("#page-season").select_option("2009")
         assert q("#past-team").input_value()=="CHI"
         assert q(".era-track li").count()==3
         q("#picker-open").click()
         q("#team-search").fill("packers")
         q("#archive-picks .team:visible").click()
-        q("#page-season").select_option("2023")
-        q('#schedule [data-season-page="2023"].timeline').wait_for()
+        q("#page-season").select_option("2010")
+        q('#schedule [data-season-page="2010"].timeline').wait_for()
         assert "Packers" in q("#picker-summary").inner_text()
-        q("#page-season").select_option("2022")
+        q("#page-season").select_option("2009")
         assert q("#past-team").input_value()=="GB"
         page.evaluate("location.hash='season=1920&archiveTeam=akron'")
         q(".era-track").get_by_text("Akron Pros",exact=False).first.wait_for()

@@ -97,8 +97,9 @@ export function interestedGames(league, games) {
   const found = [];
   for (const e of list) {
     let g = byId.get(e.id);
-    if (!g) {
-      g = games.find((x) => x.season === e.season && !found.includes(x) && sideFits(league, e.home, x.home) && sideFits(league, e.away, x.away));
+    // A dated playoff result must never resolve to a regular-season rematch.
+    if (!g && !/^\d{4}-\d{2}-\d{2}-/.test(e.id)) {
+      g = games.find((x) => x.type!=="POST" && x.season === e.season && !found.includes(x) && sideFits(league, e.home, x.home) && sideFits(league, e.away, x.away));
       if (g) { Object.assign(e, { id: g.id, home: g.home, away: g.away }); changed = true; }
     }
     if (g && !found.includes(g)) found.push(g);

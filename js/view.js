@@ -1,3 +1,4 @@
+import { historicalVisits } from "./archive-visits.js";
 import { gameButton } from "./game-open.js";
 import {gameScoreboard,teamMark} from "./era.js";
 import { matchVenue } from "./match-venue.js";
@@ -350,7 +351,24 @@ export function renderSchedule(root, summary, league, view) {
   const seasons = view.filtered ? view.seasons.filter(s => years.has(s.season)) : view.seasons;
   const multi = view.seasons.length > 1;
   if (view.filtered && !seasons.length) root.append(el("p", "muted", "No games match the stadium and opponent filters."));
+  if(view.seasons.some(s=>s.archive)){
+    const history=el("details","range-visits");
+    summary.append(history);
+    const draw=()=>{
+      const visits=historicalVisits().filter(v=>view.seasons.some(s=>s.archive && s.season===v.year));
+      history.hidden=!visits.length;
+      history.replaceChildren(el("summary",null,"Historical visits · "+visits.length));
+      for(const v of visits) {
+        const season=view.seasons.find(s=>s.season===v.year);
+        const game=[...season.games,...season.playoffs].find(g=>g.id===v.id && g.venue?.id===v.site);
+        if(game)history.append(gameButton({...game,season:v.year},"past-visit",v.label));
+      }
+    };
+    draw();
+    document.addEventListener("historical-visits-change",draw,{signal:view.signal});
+  }
   seasons.forEach((season, i) => {
+    const dated=season.league ?? league;
     const games = view.games.filter((g) => g.season === season.season);
     const opts = { focus: view.focus, explain: view.explain, teamIds: view.teamIds, filtered: view.filtered };
 
@@ -366,6 +384,13 @@ export function renderSchedule(root, summary, league, view) {
     } else if (multi) {
       head.append(el("h2", null, `${season.season} season`));
     }
+    if(season.archive){
+      const zoom=el("button","pchip season-map-open",season.season+" stadium map");
+      zoom.type="button";
+      zoom.dataset.mapYear=season.season;
+      zoom.onclick=()=>view.openSeasonMap(season.season);
+      head.append(zoom);
+    }
     const shortStatus = season.status === "in_progress" ? "Official schedule · Scores so far"
       : (SHORT_NOTE[season.status] ?? "").replace(/\.$/, "");
     const note = el("p", "muted note", canGameDay ? shortStatus : (multi && i > 0 ? SHORT_NOTE : STATUS_NOTE)[season.status] ?? "");
@@ -379,8 +404,9 @@ export function renderSchedule(root, summary, league, view) {
     head.append(note);
     if (view.focus) {
       // The record once games are played, and (first season only) a star to favorite the team.
-      const rec = isDecided(season.status) && games.some((g) => isDecided(g.result)) ? record(games, view.focus) : null;
-      const team = i === 0 && league.teamById.get(view.focus);
+      const regular = games.filter(g=>g.type!=="POST");
+      const rec = isDecided(season.status) && regular.some(g=>isDecided(g.result)) ? record(regular, view.focus) : null;
+      const team = i === 0 && dated.teamById.get(view.focus);
       if (rec || team) {
         const line = rec ?? el("p", "record");
         if (team) line.append(favButton(team, "Favorite"));
@@ -389,8 +415,8 @@ export function renderSchedule(root, summary, league, view) {
     }
     // One team, or one whole division (its teams share the same rotation).
     const oneDiv = !view.focus && view.teamIds.size > 1 && league.divisions.find((d) => [...view.teamIds].every((id) => d.teams.includes(id)));
-    if (view.focus) head.append(divisionsPlayed(league, season, view.focus));
-    else if (oneDiv) head.append(divisionsPlayed(league, season, [...view.teamIds][0], oneDiv.name));
+    if (view.focus) head.append(divisionsPlayed(dated, season, view.focus));
+    else if (oneDiv) head.append(divisionsPlayed(dated, season, [...view.teamIds][0], oneDiv.name));
     const next = isAnnounced(season.status) ? upNextWeek(season, games) : null;
     if (next && next > 1 && view.mode !== "timeline") {
       const a = el("a", "jump", `Jump to week ${next} (up next)`);
@@ -413,7 +439,7 @@ export function renderSchedule(root, summary, league, view) {
       return;
     }
     if (view.mode === "timeline") {
-      appendPage(renderTimeline(league, season, games, {
+      appendPage(renderTimeline(dated, season, games, {
         ...opts,
         nextWeek: next,
         legend: i === 0,
@@ -422,7 +448,7 @@ export function renderSchedule(root, summary, league, view) {
         canGameDay,
         gameDayToolbarHost,
         // The tile opens with the explanation showing: that's what it's for.
-        card: (g, team) => gameCard(league, g, { focus: team, explain: true, showWhen: true, favs: true }),
+        card: (g, team) => g.archive ? earlierSheet(league,g) : gameCard(league, g, { focus: team, explain: true, showWhen: true, favs: true }),
       }));
       return;
     }
@@ -533,6 +559,12 @@ function earlierCard(league,meeting) {
   return card;
 }
 
+function earlierSheet(league,game){
+  const sheet=earlierCard(league,game);
+  sheet.classList.add("match-sheet");
+  return sheet;
+}
+
 export async function showMatchup(league, trigger, game) {
   let g=game;
   if(game.type==="POST" && !game.date){
@@ -545,8 +577,6 @@ export async function showMatchup(league, trigger, game) {
     if(!trigger.isConnected)return;
   }
   if(g.season<=2022){
-    const sheet=earlierCard(league,g);
-    sheet.classList.add("match-sheet");
-    showTile(trigger,sheet);
+    showTile(trigger,earlierSheet(league,g));
   }else showTile(trigger,gameCard(league,g,{showWhen:true,favs:true}));
 }

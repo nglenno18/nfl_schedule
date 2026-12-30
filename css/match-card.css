@@ -47,11 +47,6 @@ button.pl-bg { cursor:pointer; font-family:inherit; width:100%; }
 :is(.archive-why,.match-sheet) button.why-h[aria-expanded=true]::after { content:" ▴"; }
 .archive-selected-game .past-game { padding:.25rem .6rem .6rem; }
 .archive-selected-game:not([hidden]) { max-width:44rem; margin-inline:auto; }
-.archive-selected-game .match-sources { font-size:.8rem; color:var(--muted); }
-#past .match-sources summary { display:block; padding:.45rem 0; }
-.match-sources summary::before { content:"▸ "; }
-.match-sources[open] summary::before { content:"▾ "; }
-.archive-selected-game .past-game > button { margin:.2rem .4rem .15rem 0; }
 
 .earlier-game.match-sheet { overflow:auto; }
 .tile .game.earlier-game.match-sheet { padding:2.5rem .75rem .75rem; }
@@ -93,3 +88,60 @@ button.pl-bg { cursor:pointer; font-family:inherit; width:100%; }
 .match-sheet .fav-row { align-items:center; margin:0; gap:.2rem; }
 .match-sheet .fav-row .star { margin:0 0 0 auto; }
 .match-sheet .fav-row .fav-btn { padding-inline:.3rem; }
+
+/* The season's alignment and return fixture are visible even when the
+   full table of meetings is closed. Keep room for long period names. */
+.archive-why button.why-h { display:flex; gap:.35rem; align-items:center; }
+.archive-why .series-index { margin-inline-start:auto; font:600 .72rem/1.25 system-ui,sans-serif; }
+.why-preview { min-width:0; }
+.why-preview .match-division {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .5rem; margin-block:.25rem;
+}
+.why-preview .match-division button.dv { cursor:pointer; font-family:inherit; align-items:baseline; min-height:32px; }
+.why-preview .match-division button.dv::after { content:"▾"; }
+.why-preview .match-division button.dv[aria-expanded=true]::after { content:"▴"; }
+.why-preview .division-clubs { display:flex; flex-wrap:wrap; gap:.2rem; }
+.why-preview .division-clubs > span { display:flex; }
+.why-preview .era-mark {
+  width:1.62rem; height:1.62rem; font-size:.61rem; background:#fff; color:#243955;
+}
+.why-preview .era-mark.playing { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+.why-preview .archive-members { flex-basis:100%; font-size:.8rem; overflow-wrap:anywhere; }
+.why-preview .archive-members div+div { margin-top:.25rem; color:var(--muted); }
+:is(.why-preview,.why) .series-other {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  border-top:1px solid var(--line); margin-top:.42rem; padding-top:.38rem;
+  font-size:.78rem; line-height:1.35; gap:0 .45rem; overflow-wrap:anywhere;
+}
+.series-other .series-next { font-weight:650; }
+.series-other .series-site { grid-row:2; color:var(--muted); }
+.series-other strong { grid-column:2; grid-row:1/3; font-size:.83rem; text-align:end; }
+@media(max-width:420px) {
+  .why-preview .match-division { gap:.2rem .35rem; }
+  .why-preview .match-division button.dv { font-size:.76rem; padding-inline:.35rem; }
+  .why-preview .era-mark { width:1.46rem; height:1.46rem; font-size:.56rem; }
+  :is(.why-preview,.why) .series-other { grid-template-columns:minmax(0,1fr) minmax(0,.92fr); }
+}
+
+@media(max-width:355px) {
+  :is(.why-preview,.why) .series-other { grid-template-columns:minmax(0,1fr); }
+  .series-other strong { grid-column:1; grid-row:auto; text-align:start; }
+}
+
+/* Keep the visit action a real button outside the stadium disclosure. */
+.venue-toggle.venue-card { position:relative; }
+.venue-toggle.venue-card:has(.archive-visit) summary.venue-body { margin-right:2.9rem; }
+.venue-toggle.venue-card button.archive-visit {
+  position:absolute; top:.32rem; right:.36rem; width:44px; height:44px;
+  display:grid; align-content:center; justify-items:center; gap:1px; padding:0;
+  background:transparent; border:none; border-radius:.4rem; font:650 .68rem/1.15 system-ui,sans-serif;
+  color:var(--accent); margin:0; cursor:pointer;
+}
+.venue-toggle.venue-card button.archive-visit:is([aria-pressed=true],:hover) { background:var(--chip); }
+.venue-toggle.venue-card button.archive-visit[aria-pressed=true] { color:var(--accent-fg); background:var(--accent); }
+:is(#past,.game) .venue-toggle .archive-visit svg {
+  width:20px; height:20px; stroke-width:2; stroke:currentColor;
+  stroke-linecap:round; stroke-linejoin:round; fill:none;
+}
+.venue-toggle .venue-note { display:block; padding:.2rem .45rem; font-weight:650; }
+.venue-toggle .venue-sources { display:flex; flex-wrap:wrap; gap:.1rem .65rem; }

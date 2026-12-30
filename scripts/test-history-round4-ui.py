@@ -57,32 +57,18 @@ with sync_playwright() as pw:
         assert q(".season-map").get_attribute("data-game")!=first
         assert not q(".season-leg").count()
         assert "City Stadium" in q(".season-stop").inner_text()
-        for year,n in [(1940,1),(1941,2),(1960,1),(1967,3),(1982,15),(1994,11),(2022,13)]:
+        for year,n in [(1940,1),(1941,2),(1960,1),(1967,3),(1982,15),(1994,11),(2009,11)]:
             load(year)
             q(".season-evidence[open] > summary").wait_for()
             q(".title-game").wait_for()
             assert q(".era-match").count()==n,(year,n)
             assert q(".title-game .era-match").count()==1
-            assert q(".playoff-wing:visible").count()==(1 if w==375 else 2)
-            if w==375:
-                q(".conference-tabs").evaluate("n=>n.scrollIntoView({block:'center'})")
-                q(".conference-tabs button").last.tap()
-                q(".playoff-wing").last.wait_for(state="visible")
-                q(".conference-tabs button").last.press("ArrowLeft")
-                q(".playoff-wing").first.wait_for(state="visible")
-                if year==1994:
-                    wing=q(".playoff-wing").first
-                    wing.scroll_into_view_if_needed()
-                    box=wing.bounding_box()
-                    session=p.context.new_cdp_session(p)
-                    for kind,x in [("touchStart",260),("touchMove",180),("touchMove",90),("touchEnd",None)]:
-                        points=[] if x is None else [{"x":x,"y":box["y"]+60}]
-                        session.send("Input.dispatchTouchEvent",{"type":kind,"touchPoints":points})
-                    q(".playoff-wing").last.wait_for(state="visible")
-                    session.detach()
+            assert q(".playoff-wing:visible").count()==2
+            assert not q(".conference-tabs").count()
+            assert q(".playoff-wing").first.bounding_box()["y"] < q(".title-game").bounding_box()["y"] < q(".playoff-wing").last.bounding_box()["y"]
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"),year
             assert q(".era-bracket").evaluate("b=>b.scrollWidth<=b.clientWidth+2"),year
-            if year in (1941,1994,2022):
+            if year in (1941,1994,2009):
                 q(".era-bracket").screenshot(path=f"/tmp/r4play{w}-{year}.png")
         q(".title-game .era-match").tap()
         assert q(".season-next").is_disabled()

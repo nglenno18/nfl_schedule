@@ -41,7 +41,7 @@ def check(browser, width):
     dialog = page.get_by_role("dialog")
 
     def select(year, team, game):
-        page.goto(f"http://localhost:8124/#season={year}&archiveTeam={team}")
+        page.goto(f"http://localhost:8124/#season={year}&seasonMap={year}&archiveTeam={team}")
         q(f'.cell[data-game="{game}"]').first.click()
         q(f'.season-map[data-game="{game}"]').wait_for()
 

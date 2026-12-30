@@ -1,4 +1,7 @@
 import { gameButton } from "./game-open.js";
+import { teamMark } from "./era.js";
+import { loadArchive } from "./matchup.js";
+import { playoffCode, playoffTree } from "./playoff-tree.js";
 // Playoff Standings: a pop-up that steps (or swipes) through the seasons, like
 // Division Rotation. A finished season shows its final seeds and everyone who
 // missed. The season being played shows (from its halfway point) the seeds if
@@ -51,25 +54,25 @@ function oddsBadge(o) {
   return el("span", `pl-odds ${p >= 0.99 ? "b-in" : p <= 0.01 ? "b-out" : "b-maybe"}`, p <= 0 ? "under 1%" : pctText(p));
 }
 
-function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
+function confCard(league, P, conf, odds, mine, onPick, final, post, year) {
   const rows = today(P, conf);
-  const seedOf = (id) => rows.find((r) => r.team === id)?.seed;
+  const spots = year < 2020 ? 6 : 7;
   const card = el("section", "pl-conf");
   card.dataset.conf = conf;
-  card.append(el("h3", null, conf));
   const standings = final && post.length
     ? el("details", "pl-ranks", el("summary", null, conf + " standings"))
     : card;
-  if (standings !== card) card.append(bracket(league, conf, post, allSeeds(P)), standings);
+  if (standings !== card) card.append(standings);
+  else card.append(el("h3", null, conf));
   const row = (r, note) => {
     const t = league.teamById.get(r.team);
-    const ab = el("span", "pl-ab", t.id);
+    const ab = el("span", "pl-ab", playoffCode(t.id,year));
     paintTeam(ab, t);
     const b = el("button", `pl-row${mine.has(t.id) && !final ? " me" : ""}`,
       el("span", "pl-sn", String(r.seed)), ab,
       el("span", "pl-name", el("b", null, t.name), el("span", "pl-note muted", note)),
       el("span", "pl-rec", rec(r.w, r.l, r.t)),
-      final ? finishBadge(t.id, r.seed, post) : oddsBadge(odds?.get(t.id)));
+      final ? finishBadge(t.id, r.seed, post, spots) : oddsBadge(odds?.get(t.id)));
     if (final) { b.dataset.team = t.id; return b; }
     b.type = "button";
     b.title = `The ${t.location} ${t.name}' full Playoff Picture`;
@@ -77,17 +80,16 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
     return b;
   };
   const list = el("div", "pl-list");
-  rows.slice(0, 7).forEach((r, i) => {
+  rows.slice(0, spots).forEach((r, i) => {
     const where = i < 4 ? `${league.divisionById.get(league.teamById.get(r.team).division).name.split(" ")[1]} leader` : "Wild card";
     list.append(row(r, r.how ? `${where} · ${r.how}` : where));
   });
   standings.append(list);
 
-  // In the hunt: everyone after the 7th seed that can still get in.
-  const seventh = rows[6];
+  const cutoff = rows[spots-1];
   // Games back, the usual way: half the win gap plus half the loss gap.
-  const behind = (r) => ((seventh.w - r.w) + (r.l - seventh.l)) / 2;
-  const rest = rows.slice(7);
+  const behind = (r) => ((cutoff.w - r.w) + (r.l - cutoff.l)) / 2;
+  const rest = rows.slice(spots);
   if (final) {
     const m = el("div", "pl-list");
     for (const r of rest) m.append(row(r, `${league.divisionById.get(league.teamById.get(r.team).division).name.split(" ")[1]} · ${ord(r.seed)} in the ${conf}`));
@@ -112,20 +114,11 @@ function confCard(league, P, conf, odds, mine, onPick, final, post = []) {
 
 // ---- past seasons: the playoff bracket -------------------------------------------------
 
-const ROUND = { WC: "Wild Card", DIV: "Divisional", CON: "title", SB: "Super Bowl" };
 const winner = (g) => (g.result.home > g.result.away ? g.home : g.away);
 const loser = (g) => (g.result.home > g.result.away ? g.away : g.home);
-const roman = (n) => [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
-
-/** Each team's final seed in its conference. */
-function allSeeds(P) {
-  const m = new Map([...today(P, "AFC"), ...today(P, "NFC")].map((r) => [r.team, r.seed]));
-  return (id) => m.get(id);
-}
-
 /** How far a team went: "Won Super Bowl", "Lost Divisional", "Still in"… */
-function finishBadge(id, seed, post) {
-  if (seed > 7) return el("span", "pl-odds b-out", "Out");
+function finishBadge(id, seed, post, spots) {
+  if (seed > spots) return el("span", "pl-odds b-out", "Out");
   const lost = post.find((g) => loser(g) === id);
   const sb = post.find((g) => g.round === "SB");
   if (sb && winner(sb) === id) return el("span", "pl-odds pl-fin b-champ", "Won Super Bowl");
@@ -134,70 +127,25 @@ function finishBadge(id, seed, post) {
   return el("span", `pl-odds pl-fin ${lost.round === "SB" ? "b-runner" : "b-lost"}`, words);
 }
 
-function champBanner(league, season, post) {
-  const sb = post.find((g) => g.round === "SB");
-  if (!sb) return null;
-  const t = league.teamById.get(winner(sb)), o = league.teamById.get(loser(sb));
-  const hi = Math.max(sb.result.home, sb.result.away), lo = Math.min(sb.result.home, sb.result.away);
-  const box = el("div", "pl-champ",
-    el("div", "pl-trophy", "🏆"),
-    el("div", null,
-      el("div", "pl-ch-l", `${season} champions · Super Bowl ${roman(season - 1965)}`),
-      el("div", "pl-ch-n", `${t.location} ${t.name}`),
-      el("div", "pl-ch-s", `Beat the ${o.name} ${hi}–${lo}${sb.result.overtime ? " in overtime" : ""}`)));
-  box.style.setProperty("--c1", t.colors[0]);
-  box.style.setProperty("--c2", t.colors[1] ?? t.colors[0]);
-  return box;
-}
-
-/** Columns of one conference's bracket (Wild Card, Divisional, title), and the Super Bowl's. */
-function bracketCols(league, conf, post, seedOf) {
-  const inConf = (g) => league.teamById.get(g.home).conference === conf;
-  const low = (g) => Math.min(seedOf(g.home) ?? 99, seedOf(g.away) ?? 99);
-  const mini = (g) => {
-    const w = winner(g), l = loser(g), side = (id, won) => {
-      const ab = el("span", "pl-ab", id);
-      paintTeam(ab, league.teamById.get(id));
-      const d = el("div", won ? "w" : null, ab, el("span", "pl-bs", String(seedOf(id) ?? "")), el("b", null, String(id === g.home ? g.result.home : g.result.away)));
-      d.dataset.team = id;
-      return d;
-    };
-    const box = gameButton(g, "pl-bg", side(w, true), side(l, false));
-    box.title = `${league.teamById.get(w).name} beat the ${league.teamById.get(l).name}${g.result.overtime ? " in overtime" : ""}`;
-    return box;
-  };
-  const col = (title, games, lead = null) => el("div", "pl-bcol", el("h5", null, title), el("div", "pl-bgames", lead, ...games.sort((x, y) => low(x) - low(y)).map(mini)));
-  const one = league.teams.find((t) => t.conference === conf && seedOf(t.id) === 1);
-  const ab = el("span", "pl-ab", one.id);
-  paintTeam(ab, one);
-  const byeRow = el("div", "w", ab, el("span", "pl-bs", "1"), el("b", null, "Bye"));
-  byeRow.dataset.team = one.id;
-  const bye = el("div", "pl-bg bye", byeRow);
-  return {
-    cols: [
-      col("Wild Card", post.filter((g) => g.round === "WC" && inConf(g)), bye),
-      col("Divisional", post.filter((g) => g.round === "DIV" && inConf(g))),
-      col(`${conf} title`, post.filter((g) => g.round === "CON" && inConf(g))),
-    ],
-    sb: () => col("Super Bowl", post.filter((g) => g.round === "SB")),
-  };
-}
-
-/** One conference’s bracket: AFC advances left, NFC advances right. */
-function bracket(league, conf, post, seedOf) {
-  const { cols, sb } = bracketCols(league, conf, post, seedOf);
-  if(conf==="AFC"){
-    for(const c of cols)c.classList.add("mirror");
-    return el("div","pl-bracket pl-bracket-one",sb(),...cols.reverse());
-  }
-  return el("div", "pl-bracket pl-bracket-one", ...cols, sb());
-}
-
-/** Both conferences in one bracket, for wide screens: NFC from the left, AFC mirrored from the right, Super Bowl in the middle. */
-function fullBracket(league, post, seedOf) {
-  const afc = bracketCols(league, "AFC", post, seedOf), nfc = bracketCols(league, "NFC", post, seedOf);
-  for (const c of afc.cols) c.classList.add("mirror");
-  return el("div", "pl-bracket pl-bracket-full", ...nfc.cols, afc.sb(), ...afc.cols.reverse());
+function seasonBracket(league, year, post, P) {
+  const lookup = id => league.teamById.get(id);
+  const name = id => [lookup(id).location, lookup(id).name].join(" ");
+  const seeds = new Map([...today(P,"AFC"), ...today(P,"NFC")].map(r=>[r.team,r.seed]));
+  const labels={WC:"Wild card",DIV:"Divisional",CON:"Conference championships",SB:"Super Bowl"};
+  const rounds = Object.entries(labels).map(([round,label])=>({
+    label, games:post.filter(g=>g.round===round).map(g=>({...g,as:g.result.away,hs:g.result.home}))
+  }));
+  // Before the divisional round is played, only the qualifying seeds
+  // establish byes. Keep the championship pending until a result exists.
+  const byes=rounds.at(-1).games.length ? undefined
+    : [...seeds.keys()].filter(id=>seeds.get(id)<=(year<2020?2:1));
+  return playoffTree({
+    year, rounds, name, byes,
+    group:id=>lookup(id).conference,
+    mark:id=>teamMark(id,name(id),league,{year,periodOnly:year<2023}),
+    seed:id=>seeds.get(id),
+    gameButton:g=>gameButton(g,"pl-bg")
+  });
 }
 
 let open = null;
@@ -240,48 +188,33 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
   const back = el("button", "pl-back", "‹ All teams");
   back.hidden = true;
   for (const b of [close, prev, next, back]) b.type = "button";
-  const seg = el("div", "pl-seg");
-  seg.setAttribute("role", "tablist");
+
   const body = el("div", "rot-scroll");
   const dlg = el("dialog", "rot-dialog pl-dialog",
     el("div", "rot-top", el("span", "rot-ic big pl-ic", "🏆"), el("div", "rot-title", titleText, sub), close),
-    stepper, el("div", "pl-bar", back, seg), body);
+    stepper, el("div", "pl-bar", back), body);
   dlg.setAttribute("aria-label", "Playoff standings");
 
-  // Phones show one conference at a time (tabs); wider screens show both.
-  const tabs = ["AFC", "NFC"].map((c) => {
-    const b = el("button", null, c);
-    b.type = "button";
-    b.setAttribute("role", "tab");
-    b.addEventListener("click", () => setConf(c));
-    seg.append(b);
-    return b;
-  });
-  function setConf(c) {
-    dlg.dataset.conf = c;
-    tabs.forEach((b) => { b.classList.toggle("on", b.textContent === c); b.setAttribute("aria-selected", String(b.textContent === c)); });
-  }
-  setConf([...mine].map((id) => league.teamById.get(id)?.conference)[0] ?? "AFC");
-
+  let archive;
   let view = "table", scrollY = 0, cur = null, token = 0; // cur: { season, P, odds, final }
   function showTable(dir = 0) {
     view = "table";
     back.hidden = true;
-    seg.hidden = false;
     stepper.hidden = false;
     titleText.textContent = "Playoff Standings";
-    const { season, P, odds, final } = cur;
-    const post = final ? (season.playoffs ?? []).map(g => ({...g, season:season.season, type:"POST"})) : [];
+    const { season, P, odds, final, post=[] } = cur;
+    const roster = season.league ?? league;
     sub.textContent = final ? (post.length ? "Playoff bracket and final seeds" : "Final seeds") : `If the season ended today, week ${progress(season).week}`;
     const grid = el("div", "pl-grid",
-      confCard(league, P, "AFC", odds, mine, showTeam, final, post),
-      confCard(league, P, "NFC", odds, mine, showTeam, final, post));
+      confCard(roster, P, "AFC", odds, mine, showTeam, final, post, season.season),
+      confCard(roster, P, "NFC", odds, mine, showTeam, final, post, season.season));
     const foot = el("p", "pp-foot muted", final
-      ? `Seeds from the ${season.season} regular season; the number by each team in the bracket is its seed.`
+      ? `Seeds reflect the ${season.season} regular season.`
       : odds
         ? `Odds from ${(3000).toLocaleString()} simulated finishes of the ${P.remaining.length} games left, each a coin flip, seeded with the NFL's tiebreakers. "Out" means they missed in every finish, even winning out. Tap a team for its full picture.`
         : "Working out everyone's odds…");
-    const wrap = el("div", "rot-body", final ? champBanner(league, season.season, post) : null, final && post.length ? fullBracket(league, post, allSeeds(P)) : null, grid, foot);
+    const tree=post.length ? seasonBracket(roster,season.season,post,P) : null;
+    const wrap = el("div", "rot-body", tree, grid, foot);
     if (dir) wrap.classList.add(dir > 0 ? "from-right" : "from-left");
     body.replaceChildren(wrap);
     body.scrollTop = dir ? 0 : scrollY;
@@ -291,7 +224,6 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
     view = "team";
     const t = league.teamById.get(id);
     back.hidden = false;
-    seg.hidden = true;
     stepper.hidden = true;
     titleText.textContent = `${t.location} ${t.name}`;
     sub.textContent = "What they need to make the playoffs";
@@ -313,8 +245,23 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
     if (t !== token) return;
     const { played, total } = progress(season);
     const final = played === total;
-    if (final) cur = { season, P: prepare(league, season), odds: null, final };
-    else {
+    if (final) {
+      const post=(season.playoffs??[]).map(g=>({...g,season:season.season,type:"POST"}));
+      // Some recent files store only playoff rounds and scores. Join the
+      // recorded date and venue by season, round and both teams.
+      if (post.some(g=>!g.date)) {
+        const history=await (archive??=loadArchive().catch(()=>[]));
+        if(t!==token)return;
+        for (const g of post) {
+          const match=history.find(r=>r.season===g.season&&r.round===g.round&&r.home===g.home&&r.away===g.away);
+          if (match) {
+            g.date ??= match.date;
+            g.venue ??= match.venue;
+          }
+        }
+      }
+      cur = { season, P: prepare(season.league??league, season), odds: null, final, post };
+    } else {
       const c = prepared(league, season);
       cur = { season, P: c.P, odds: null, final };
       c.odds.then((o) => { if (t === token && cur.season === season) { cur.odds = o; if (view === "table" && dlg.open) showTable(); } });
@@ -322,7 +269,7 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
     scrollY = 0;
     picked = null;
     showTable(dir);
-    for (const k of [i - 1, i + 1]) if (entries[k]) loadSeason(entries[k]);
+    for (const k of [i - 1, i + 1]) if (entries[k]) loadSeason(entries[k]).catch(()=>{});
   }
   prev.addEventListener("click", () => show(i - 1, -1));
   next.addEventListener("click", () => show(i + 1, 1));
@@ -345,7 +292,7 @@ export async function openLeaguePlayoffs(league, entries, year, mine = new Set()
       for (const n of dlg.querySelectorAll(`[data-team="${l}"]`)) {
         n.classList.add("beat");
         const note = n.querySelector(".pl-note");
-        if (note) { note.dataset.was = note.textContent; note.textContent = `Lost to ${id} · ${ROUND_WORDS[g.round]}`; }
+        if (note) { note.dataset.was = note.textContent; note.textContent = `Lost to ${playoffCode(id,cur.season.season)} · ${ROUND_WORDS[g.round]}`; }
       }
     }
   }

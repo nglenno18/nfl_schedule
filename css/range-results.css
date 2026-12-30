@@ -1,0 +1,12 @@
+#season-pages .return-results, button.season-map-open {
+  font:600 .85rem/1.3 system-ui,sans-serif;
+  color:var(--accent); background:var(--card); border:1px solid var(--line);
+  padding:.5rem .85rem; min-height:40px; border-radius:18px; cursor:pointer;
+}
+#season-pages:has(.return-results) { display:flex; justify-content:flex-start; }
+.season-head:has(.season-map-open) { display:flow-root; }
+.season-head:has(.season-map-open) h2 { display:inline-block; margin-right:.6rem; }
+.season-map-open { vertical-align:middle; margin:.3rem 0; }
+.timeline .cell.cancelled { font-size:.72rem; color:var(--muted); font-style:italic; }
+.range-visits summary { cursor:pointer; font-weight:650; padding:.75rem 0; }
+.range-visits .past-visit { display:block; text-align:left; margin-bottom:.3rem; min-height:40px; }

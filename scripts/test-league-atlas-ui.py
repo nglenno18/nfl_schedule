@@ -1,5 +1,5 @@
 """Serve on localhost:8124. Check the season-wide atlas separately from franchise routes."""
-import os
+import os, re
 from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as pw:
@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     for width in (320, 1280):
         page = browser.new_page(viewport={"width": width, "height": 850},
                                 has_touch=True, reduced_motion="reduce")
-        page.route("https://**", lambda request: request.abort())
+        page.route(re.compile("^https://"), lambda request: request.abort())
         page.set_default_timeout(8000)
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -15,6 +15,17 @@ with sync_playwright() as pw:
         page.goto("http://localhost:8124/#season=1995&archiveTeam=CHI")
         q(".route-pin.selected").wait_for()
         svg = q(".atlas-canvas svg")
+        picker = q(".league-more")
+        expect(q(".league-teams")).to_be_hidden()
+        expect(q(".league-club")).to_have_count(0)
+        expect(picker).to_be_visible()
+        assert picker.bounding_box()["width"] < 120
+        assert q(".league-tools").bounding_box()["height"] < 60
+        assert q(".league-mode").evaluate("e=>e.scrollWidth<=e.clientWidth")
+        def options():
+            return picker.evaluate("s=>Array.from(s.options,o=>o.value).filter(Boolean).sort()")
+        played = q("#past-opponent optgroup").first.evaluate("g=>Array.from(g.children,o=>o.value).sort()")
+        assert options() == played and "TB" in played and "GB" in played
         initial = svg.get_attribute("viewBox")
         page.get_by_role("button", name="Zoom out", exact=True).tap()
         q(".league-pin").first.wait_for()
@@ -42,12 +53,16 @@ with sync_playwright() as pw:
         expect(q("#past-site")).to_have_value("soldier-field")
         expect(q(".season-calendar button.cell")).to_have_count(8)
         q(".league-opponents").tap()
-        expect(q(".league-teams")).to_contain_text("NFC Central")
-        expect(q(".league-club[data-team=TB]")).to_be_visible()
-        for club, count in (("GB", 2), ("DET", 4), ("GB", 2)):
-            q(".league-club[data-team="+club+"]").tap()
+        for club, count in (("GB", 2), ("DET", 4)):
+            picker.select_option(club)
+            chip = q(".league-club[data-team="+club+"]")
+            expect(chip).to_have_accessible_name(re.compile("^Remove "))
+            expect(chip).to_have_attribute("aria-pressed", "true")
+            assert club not in options()
             expect(q(".season-calendar button.cell")).to_have_count(count)
             expect(q(".league-opponents")).to_have_attribute("aria-pressed", "true")
+        q(".league-club[data-team=GB]").tap()
+        expect(q(".season-calendar button.cell")).to_have_count(2)
         expect(q("#past-opponent")).to_have_value("DET")
         q(".league-club[data-team=DET]").press("Enter")
         expect(q(".season-calendar button.cell")).to_have_count(16)
@@ -74,19 +89,24 @@ with sync_playwright() as pw:
         expect(q(".season-map")).to_have_attribute("data-game",chosen.removeprefix("game-"))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto("http://localhost:8124/#season=2002&archiveTeam=CHI")
-        expect(q(".league-teams")).to_contain_text("NFC North")
-        expect(q(".league-club[data-team=TB]")).to_have_count(0)
-        page.goto("http://localhost:8124/#season=2022-2024&teams=CHI")
-        q("#page-season option[value='2023']").wait_for(state="attached")
+        q('.season-map[data-era="2000"]').wait_for()
+        expect(q(".league-teams")).to_be_hidden()
+        # Tampa Bay changed divisions but still played Chicago this season.
+        assert "TB" in options() and "GB" in options()
+        picker.select_option("TB")
+        expect(q(".season-calendar button.cell")).to_have_count(1)
+        page.goto("http://localhost:8124/#season=2009-2011&teams=CHI")
+        q("#page-season option[value='2010']").wait_for(state="attached")
         for club in ("GB","DET"):
-            q(".league-club[data-team="+club+"]").tap()
+            picker.select_option(club)
         expect(q(".season-calendar button.cell")).to_have_count(4)
-        q("#page-season").select_option("2023")
-        expect(q("#schedule .timeline:visible .cell[data-game]")).to_have_count(8)
-        q("#page-season").select_option("2022")
+        q("#page-season").select_option("2010")
+        # Four regular meetings per season plus the 2010 NFC championship.
+        expect(q("#schedule .timeline:visible .cell[data-game]")).to_have_count(9)
+        q("#page-season").select_option("2009")
         expect(q(".season-calendar button.cell")).to_have_count(4)
         for club in ("GB","DET"):
-            expect(q(".league-club[data-team="+club+"]")).to_have_attribute("aria-pressed","true")
+            expect(q(".league-club[data-team="+club+"]")).to_have_attribute("aria-pressed", "true")
         assert not errors, errors
         print("League zoom, Fit, opponents and division realignment passed", width)
         page.close()

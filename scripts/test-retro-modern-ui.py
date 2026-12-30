@@ -26,32 +26,31 @@ with sync_playwright() as pw:
             expect(q(".st-results-h")).to_contain_text("10 upcoming games")
             assert q("#schedule .timeline:visible").count()==10
             assert q("#schedule .timeline:visible .cell[data-game]").count()==10
-            load("season=2021-2024&teams=CHI", "#past .season-map")
-            assert q("#page-season option").all_text_contents()==["2021","2022","2023–2024"], "mixed ranges need one modern range option"
-            q("#page-season").select_option("2023")
+            load("season=2009-2011&teams=CHI", "#past .season-map")
+            assert q("#page-season option").all_text_contents()==["2009","2010–2011"], "mixed ranges need one modern range option"
+            q("#page-season").select_option("2010")
             expect(q("#past")).to_be_hidden()
             assert q("#schedule .timeline:visible").count()==2
-            q("#page-season").select_option("2022")
+            q("#page-season").select_option("2009")
             expect(q("#past")).to_be_visible()
         if mode in ("bracket","all"):
+            def check_tree(selector,edition):
+                tree=q(selector)
+                top=tree.locator('.playoff-wing[aria-label="AFC"]')
+                bottom=tree.locator('.playoff-wing[aria-label="NFC"]')
+                middle=tree.locator('.title-game')
+                expect(top).to_be_visible()
+                expect(bottom).to_be_visible()
+                expect(middle).to_have_count(1)
+                assert top.bounding_box()["y"]<middle.bounding_box()["y"]<bottom.bounding_box()["y"]
+                expect(middle.locator(".super-bowl-mark")).to_contain_text("Super Bowl "+edition)
+                assert tree.locator('[role=tab]').count()==0
+                assert tree.evaluate("n=>n.scrollWidth<=n.clientWidth+2")
             load("season=1994&archiveTeam=GB", ".playoff-tree")
-            if width<980: q(".conference-tabs button").filter(has_text="AFC").click()
-            rounds=q('.playoff-wing[aria-label="AFC"] .playoff-rounds section')
-            assert rounds.first.bounding_box()["x"] > rounds.last.bounding_box()["x"], "AFC title must be left of opening round"
-            if width<980: q(".conference-tabs button").filter(has_text="NFC").click()
-            rounds=q('.playoff-wing[aria-label="NFC"] .playoff-rounds section')
-            assert rounds.first.bounding_box()["x"] < rounds.last.bounding_box()["x"]
+            check_tree("#past .playoff-tree","XXIX")
             load("season=2025&teams=CHI","#schedule .timeline")
             q("#playoffs-open").click()
-            if width<700:
-                q(".pl-seg").get_by_role("tab",name="AFC").click()
-                rounds=q('.pl-conf[data-conf="AFC"] .pl-bcol')
-                assert rounds.first.locator("h5").inner_text()=="Super Bowl"
-                assert rounds.last.locator("h5").inner_text()=="Wild Card"
-            else:
-                rounds=q(".pl-bracket-full .pl-bcol")
-                assert rounds.nth(2).locator("h5").inner_text()=="NFC title"
-                assert rounds.nth(4).locator("h5").inner_text()=="AFC title"
+            check_tree(".pl-dialog .playoff-tree","LX")
             q(".pl-dialog").get_by_role("button",name="Close").click()
         if mode in ("maps","all"):
             themes=[]
@@ -63,7 +62,7 @@ with sync_playwright() as pw:
                 if y in (1995,2005):
                     canvas=q(".atlas-canvas")
                     land=canvas.locator("svg > path").first
-                    expected="rgb(81, 168, 43)" if y==1995 else "rgb(216, 227, 212)"
+                    expected="rgb(144, 178, 140)" if y==1995 else "rgb(216, 227, 212)"
                     assert land.evaluate("e=>getComputedStyle(e).fill")==expected, "turf or light silver map"
                     # The map controls occupy one toolbar, never the map or a separate title banner.
                     toolbar=q(".atlas-zoom").bounding_box()
@@ -73,7 +72,7 @@ with sync_playwright() as pw:
                     assert "Stadium Map" in q(".atlas-year").text_content()
                     assert q(".atlas-year").evaluate("e=>getComputedStyle(e).fontStyle")==("normal" if y==1995 else "italic")
                     leg=q(".stadium-leg").first
-                    assert leg.evaluate("e=>getComputedStyle(e).stroke")==("rgb(255, 221, 41)" if y==1995 else "rgb(223, 87, 15)")
+                    assert leg.evaluate("e=>getComputedStyle(e).stroke")==("rgb(255, 225, 155)" if y==1995 else "rgb(174, 78, 38)")
                     scale=canvas.locator('svg g[stroke="#203e43"]')
                     assert scale.evaluate("e=>getComputedStyle(e).stroke")=="rgb(20, 36, 58)"
                     assert canvas.locator(".route-pin.selected .pin-number").is_visible()

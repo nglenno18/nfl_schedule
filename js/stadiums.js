@@ -63,6 +63,9 @@ export function stadiumOf(league, g) {
  * isn't known yet lists the stadiums it might be at as `maybe`.
  */
 export function stadiumMatch(league, g) {
+  // A dated building alias is valid only when the venue register links it
+  // to this map. Former facilities must not fall back to the team's new home.
+  if (Object.hasOwn(g,"stadiumKey")) return {key:g.stadiumKey,maybe:[]};
   if (isDecided(g.venue)) return { key: null, maybe: [] };
   if (typeof g.home === "string") return { key: homeKey(league, g.home), maybe: [] };
   const div = league.divisionById.get(g.home.division);
@@ -106,9 +109,9 @@ export function filterByOpponent(league, games, teamIds, vs, includePlayed = fal
 }
 
 /** Per opponent team id: how many upcoming games the selected teams play them. */
-export function opponentCounts(league, games, teamIds) {
+export function opponentCounts(league, games, teamIds, includePlayed = false) {
   const n = new Map(league.teams.map((t) => [t.id, 0]));
-  for (const g of games.filter(isUpcoming)) {
+  for (const g of includePlayed ? games : games.filter(isUpcoming)) {
     for (const [a, b] of [[g.home, g.away], [g.away, g.home]]) {
       if (typeof a === "string" && (typeof b !== "string" || teamIds.has(b))) n.set(a, n.get(a) + 1);
     }
@@ -120,9 +123,9 @@ export function opponentCounts(league, games, teamIds) {
 const order = (g) => `${g.season}-${g.date ?? "99"}-${String(g.week ?? 99).padStart(2, "0")}`;
 
 /** Per stadium: upcoming games (and maybes) among the games given, soonest first. */
-export function stadiumRows(league, games) {
+export function stadiumRows(league, games, includePlayed = false) {
   const rows = new Map([...allStadiums(league).values()].map((s) => [s.key, { ...s, visits: [], maybe: [] }]));
-  for (const g of games.filter(isUpcoming)) {
+  for (const g of includePlayed ? games : games.filter(isUpcoming)) {
     const m = stadiumMatch(league, g);
     if (m.key) rows.get(m.key).visits.push(g);
     for (const k of m.maybe) rows.get(k).maybe.push(g);
@@ -178,7 +181,7 @@ export function renderStadiumPanel(league, opts) {
   const joinUp = (xs, many) => (xs.length <= 2 ? xs.join(" and ") : `${xs.length} ${many}`);
   box.append(el("summary", null,
     el("span", "st-title", "Stadium Map"),
-    el("span", "st-count", filtering
+    el("span", "st-count", includePlayed ? "Filter by current stadium or franchise" : filtering
       ? `Every future game ${who} play${vs.size ? ` vs ${joinUp(opps, "teams")}` : ""}${at.size ? ` at ${joinUp(names, "stadiums")}` : ""}`
       : `Tap the map to see every future game ${who} play at a stadium or against a team`)));
 
@@ -221,7 +224,7 @@ export function renderStadiumPanel(league, opts) {
     for (const id of d.teams) {
       const t = league.teamById.get(id);
       const n = oppCounts.get(id) ?? 0;
-      const o = new Option(`${vs.has(id) ? "✓ " : ""}${t.location} ${t.name}${n ? ` · ${n} upcoming` : ""}`, id);
+      const o = new Option(`${vs.has(id) ? "✓ " : ""}${t.location} ${t.name}${n ? ` · ${n} ${includePlayed ? (n===1?"game":"games") : "upcoming"}` : ""}`, id);
       og.append(o);
     }
     pickVs.append(og);
@@ -232,7 +235,7 @@ export function renderStadiumPanel(league, opts) {
   box.append(pickVs);
 
   // Map first, so it stays put while stadiums are tapped; the matches follow.
-  const drawMap = () => (map ? renderMap(league, rows, at, map, homeKeys, visits, mode === "vs" ? { vs, oppCounts, onToggle: onToggleVs } : null, onToggle) : el("div"));
+  const drawMap = () => (map ? renderMap(league, rows, at, map, homeKeys, visits, mode === "vs" ? { vs, oppCounts, onToggle: onToggleVs } : null, onToggle, includePlayed) : el("div"));
   let mapBox = drawMap();
   box.append(mapBox);
 
@@ -248,7 +251,7 @@ export function renderStadiumPanel(league, opts) {
       const m = stadiumMatch(league, g);
       const maybe = m.maybe.filter((k) => !at.size || at.has(k));
       const where = isDecided(g.venue) ? g.venue.name : m.key ? byKey.get(m.key).name : `maybe ${maybe.map((k) => byKey.get(k).name).join(" / ")}`;
-      const name = (side) => (typeof side === "string" ? league.teamById.get(side).name : `${league.divisionById.get(side.division).name} team`);
+      const name = (side) => (typeof side === "string" ? g.teamNames?.[side] ?? league.teamById.get(side).name : `${league.divisionById.get(side.division).name} team`);
       const score = isDecided(g.result) ? ` ${g.result.away}–${g.result.home}` : "";
       ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", gameButton(g, "st-result-open", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)}${score} · `, el("span", "muted", where))));
     }
@@ -296,7 +299,7 @@ export function renderStadiumPanel(league, opts) {
     tick.setAttribute("aria-label", `Filter to ${r.name}`);
     tick.addEventListener("change", () => onToggle(r.key));
     const hosts = homeKeys.has(r.key) ? "Home" : r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
-    const when = r.next
+    const when = includePlayed && r.visits.length ? el("span","st-next",r.visits.length+(r.visits.length===1?" game":" games")+" in these seasons") : r.next
       ? el("span", "st-next", `Next: ${nextText(r.next)}`, r.visits.length > 1 ? el("span", "muted", ` · ${r.visits.length} games through ${lastSeason}`) : null)
       : r.maybe.length
         ? el("span", "st-next maybe", `Maybe ${r.maybe[0].season} (depends on standings)`)
@@ -396,7 +399,7 @@ const STAR = (() => {
   return `M${pts.join("L")}Z`;
 })();
 
-function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
+function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle, includePlayed) {
   const wrap = el("div", "st-map");
   const root = svg("svg", { viewBox: `0 0 ${map.width} ${map.height}`, role: "group", "aria-label": "Stadium map: tap a stadium to filter" });
   root.append(svg("path", { d: map.land, class: "land" }), svg("path", { d: map.borders, class: "borders" }));
@@ -429,7 +432,8 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
       star.style.stroke = t.colors[1] ?? "#fff";
       g.append(svg("g", { class: "home-star-wrap" }, star));
     }
-    g.querySelector("title").textContent = `${label}: ${r.visits.length} upcoming game${r.visits.length === 1 ? "" : "s"}${been ? " · visited" : ""}`;
+    const count=vsMode ? r.hosts.reduce((n,id)=>n+(vsMode.oppCounts.get(id)??0),0) : r.visits.length;
+    g.querySelector("title").textContent = `${label}: ${count} ${includePlayed?"":"upcoming "}game${count === 1 ? "" : "s"}${been ? " · visited" : ""}`;
     if (on || homeKeys.has(r.key)) {
       const t = svg("text", { y: -16, "text-anchor": "middle" });
       const picked = vsMode ? r.hosts.filter((id) => vsMode.vs.has(id)) : [];
@@ -446,7 +450,7 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
       e.preventDefault();
       if (!vsMode) onToggle(r.key);
       else if (r.hosts.length === 1) vsMode.onToggle(r.hosts[0]);
-      else showTile(g, chooser(league, [r], at, visits, vsMode));
+      else showTile(g, chooser(league, [r], at, visits, vsMode, onToggle, includePlayed));
     });
     root.append(g);
     pins.push({ r, g, x: p.x, y: p.y });
@@ -471,14 +475,14 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
     if (clear && !vsMode) { closeTile(); onToggle(near[0].r.key); return; }
     if (clear && near[0].r.hosts.length === 1) { closeTile(); vsMode.onToggle(near[0].r.hosts[0]); return; }
     // Close together, or a shared stadium (MetLife, SoFi) in "vs" mode: pick from a list.
-    showTile(near[0].g, chooser(league, (clear ? near.slice(0, 1) : near.filter((p) => p.d - near[0].d <= 14).slice(0, 5)).map((p) => p.r), at, visits, vsMode, onToggle));
+    showTile(near[0].g, chooser(league, (clear ? near.slice(0, 1) : near.filter((p) => p.d - near[0].d <= 14).slice(0, 5)).map((p) => p.r), at, visits, vsMode, onToggle, includePlayed));
   });
   wrap.append(root);
   const legend = el("div", "tl-legend muted st-legend");
   legend.append(...[
     homeKeys.size ? el("span", null, el("b", "home-sw", "★"), homeKeys.size === 1 ? " Your team's home" : " Your teams' homes") : null,
     el("span", null, el("i", "pin-sw on"), " Selected"),
-    el("span", null, el("i", "pin-sw has"), vsMode ? " Plays them in the future" : " Has upcoming games"),
+    el("span", null, el("i", "pin-sw has"), includePlayed ? " Matching games" : vsMode ? " Plays them in the future" : " Has upcoming games"),
     vsMode ? null : el("span", null, el("i", "pin-sw maybe"), " Maybe (standings)"),
     el("span", null, el("i", "pin-sw none"), " None scheduled"),
     el("span", null, el("i", "pin-sw been"), " Visited"),
@@ -488,7 +492,7 @@ function renderMap(league, rows, at, map, homeKeys, visits, vsMode, onToggle) {
 }
 
 /** Pick one of several close-together stadiums (or, in "vs" mode, their teams). */
-function chooser(league, rows, at, visits, vsMode, onToggle) {
+function chooser(league, rows, at, visits, vsMode, onToggle, includePlayed) {
   const box = el("div", "st-chooser");
   box.append(el("p", "st-chooser-h", vsMode ? "Games vs which team?" : "Games at which stadium?"));
   const choice = (on, name, sub, extra, act) => {
@@ -506,11 +510,11 @@ function chooser(league, rows, at, visits, vsMode, onToggle) {
       for (const id of r.hosts) {
         const t = league.teamById.get(id);
         const n = vsMode.oppCounts.get(id) ?? 0;
-        paintTeam(choice(vsMode.vs.has(id), `vs ${t.location} ${t.name}`, `${n} upcoming game${n === 1 ? "" : "s"} · ${r.name}`, seen, () => vsMode.onToggle(id)), t);
+        paintTeam(choice(vsMode.vs.has(id), `vs ${t.location} ${t.name}`, `${n} ${includePlayed?"":"upcoming "}game${n === 1 ? "" : "s"} · ${r.name}`, seen, () => vsMode.onToggle(id)), t);
       }
     } else {
       const hosts = r.hosts.map((id) => league.teamById.get(id).name).join(" & ");
-      const b = choice(at.has(r.key), r.name, `Home of the ${hosts} · ${r.next ? `Next: ${nextText(r.next)}` : r.maybe.length ? `Maybe ${r.maybe[0].season}` : "None scheduled"}`, seen, () => onToggle(r.key));
+      const b = choice(at.has(r.key), r.name, `Home of the ${hosts} · ${includePlayed && r.visits.length ? r.visits.length+(r.visits.length===1?" game":" games") : r.next ? `Next: ${nextText(r.next)}` : r.maybe.length ? `Maybe ${r.maybe[0].season}` : "None scheduled"}`, seen, () => onToggle(r.key));
       paintTeam(b, league.teamById.get(r.hosts[0]));
     }
   }
@@ -526,7 +530,7 @@ function gameAt(league, games, key, date) {
 }
 
 function gameText(league, g) {
-  const t = (id) => league.teamById.get(id).name;
+  const t = (id) => g.teamNames?.[id] ?? league.teamById.get(id).name;
   const r = g.result;
   return isDecided(r) ? `${t(g.away)} ${r.away} @ ${t(g.home)} ${r.home}` : `${t(g.away)} @ ${t(g.home)}`;
 }

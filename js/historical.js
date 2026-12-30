@@ -2,17 +2,18 @@ import {periodMedia} from "./period-media.js";
 import {timelineEvents,absenceReason,sourceLinks,franchiseHighlights} from "./franchise-highlights.js";
 import {archivePicker} from "./archive-picker.js";
 import {timelineIcon,stadiumTrack,supplement} from "./stadium-history.js";
-import {changes,sharedSeasons,teamMark,lineage,connectRounds} from "./era.js";
+import {changes,sharedSeasons,teamMark,lineage} from "./era.js";
+import {playoffTree} from "./playoff-tree.js";
 import {canShowHistory} from "./history-access.js";
+import {FIRST_RANGE_YEAR} from "./completed-seasons.js";
 import {journey} from "./season-context.js";
 import {seasonTravel} from "./season-travel.js";
 import {marketAt} from "./history-model.js";
-import {archiveReader,archiveDetails} from "./archive-match.js";
+import {archiveReader,archiveDetails,appendTeamHistory} from "./archive-match.js";
 import {records, meetings, percentage, postseason} from "./results.js";
-import {localStorage} from "./storage.js";
+import {historicalVisits} from "./archive-visits.js";
 import {sharedView} from "./shared.js";
 
-const visitsKey = "stadium-season:historical-visits:v1";
 const early = ["akron","CHI","canton","canton","cle23","ARI","frankford","NYG","providence","GB","GB","GB","CHI"];
 
 const el = (tag,text="",cls="") => {
@@ -62,12 +63,6 @@ function recordEvidence(note){
     block.append(a);
   }
   return block;
-}
-function saved() {
-  try {
-    const rows=JSON.parse(localStorage.getItem(visitsKey)??"[]");
-    return rows.filter(v=>typeof v.id==="string" && typeof v.site==="string" && Number.isInteger(v.year));
-  } catch { return []; }
 }
 // Keep the visit private when navigating between historical ranges.
 let pendingVisit;
@@ -144,9 +139,9 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
   const restored=[...new Set((prior.opponent??"").split(","))].filter(id=>id!==teamId&&identities.has(id));
   let opponentId=restored.shift()??"";
   const extraOpponents=new Set(restored);
-  let stopTravel,stopBracket,closeTrack,revealGame;
+  let stopTravel,closeTrack,revealGame;
   const branchStack=[];
-  signal.addEventListener("abort",()=>{stopTravel?.();stopBracket?.();closeTrack?.();},{once:true});
+  signal.addEventListener("abort",()=>{stopTravel?.();closeTrack?.();},{once:true});
   function step(n){ range.selectedIndex+=n; changeYear(); }
   function changeYear(){
     const year=+range.value;
@@ -160,13 +155,18 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
   pages.leaveArchive=()=>{closeTrack?.();stopTravel?.restoreGame();};
   range.onchange=changeYear;
   let fineOpen=false;
+  document.addEventListener("historical-visits-change",visitList,{signal});
   function visitList(){
-    const rows=sharedView()?[]:saved();
+    const rows=historicalVisits();
     visits.hidden=!rows.length;
     visits.replaceChildren(el("summary","My historical visits · "+rows.length));
     for(const v of rows){
       const b=button(v.label,()=>{
-        if(!seasons.has(v.year)){pendingVisit=v;location.hash="season="+v.year;return;}
+        if(!seasons.has(v.year)){
+          pendingVisit=v;
+          location.hash="season="+v.year+(v.year>=FIRST_RANGE_YEAR?"&seasonMap="+v.year:"");
+          return;
+        }
         range.value=v.year;
         teamId=opponentId=conferenceId=divisionId=siteId="";
         render();
@@ -179,7 +179,6 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
   }
   function render(mapMode){
     stopTravel?.();
-    stopBracket?.();
     closeTrack?.();
     closeTrack=null;
     const year=Number(range.value);
@@ -587,16 +586,10 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     bracket.tabIndex=0;bracket.setAttribute("role","region");bracket.setAttribute("aria-label","Championship and playoff bracket");
     evidence.append(bracket);
     evidence.insertBefore(el("p",note,"muted"),bracket);
-    const opening=new Set(rounds[0]?.games.flatMap(g=>[g.home,g.away]));
-    if(rounds.length>1 && year>=1978){
-      const byes=rounds[1].games.flatMap(g=>[g.home,g.away]).filter(id=>!opening.has(id));
-      if(byes.length)evidence.insertBefore(el("p","First-round byes · "+byes.map(name).join(", ")),bracket);
-    }
+    const qualifiers=[];
     // Early title format: observed postseason participants provide evidence of
     // qualification, not invented playoff games or reconstructed seeds.
     if(year>=1933&&year<1967&&rounds.length){
-      const qualification=el("section","","era-qualification");
-      qualification.append(el("h4","Regular season qualification"));
       const first=rounds[0].games;
       const finalists=rounds.at(-1).games.flatMap(g=>[g.away,g.home]);
       const ids=[...new Set([...first.flatMap(g=>[g.away,g.home]),...finalists])];
@@ -615,17 +608,13 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
           standings.append(el("div",member.name+" · "+(line?[line.w,line.l,line.t].join("–"):"Unknown")));
         }
         qualifier.append(standings);
-        qualification.append(qualifier);
+        qualifiers.push({id,qualifier});
       }
-      bracket.append(qualification);
       evidence.insertBefore(el("p","Qualification cards show regular-season records; only played postseason games have scores and dates.","muted"),bracket);
     }
-    for(const round of rounds){
-      const column=el("section");
-      column.append(el("h4",round.label));
-      bracket.append(column);
-      for(const game of round.games){
-        stages.set(game.id,round.label);
+    for(const round of rounds) for(const game of round.games) stages.set(game.id,round.label);
+    if(rounds.length){
+      function gameButton(game){
         const jump=button("",()=>{
           if(!visible.includes(game)){
             teamId=opponentId=conferenceId=divisionId=siteId="";
@@ -634,35 +623,17 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
           }
           revealGame(game.id,true);
         });
-        jump.className="era-match";
+        jump.className="";
         for(const id of [game.home,game.away])matchLinks.set(id,jump);
-        const date=el("time",new Date(game.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}));
-        date.dateTime=game.date;
-        jump.append(date);
-        jump.title=game.site?.name??"Venue unknown";
-        jump.dataset.teams=[game.away,game.home].join(",");
-        if(game.as!==game.hs)jump.dataset.winner=game.as>game.hs?game.away:game.home;
-        for(const [id,score,other] of [[game.away,game.as,game.hs],[game.home,game.hs,game.as]]){
-          const row=el("span","",score>other?"advanced":"");
-          const club=el("span",name(id),"playoff-club");
-          const code=({LAC:year<2017?"SD":"LAC",LAR:year>=1995&&year<=2015?"STL":"LA",LV:year<1982?"OAK":year<1995?"LA":year<2020?"OAK":"LV",TEN:year<1997?"HOU":"TEN",IND:year<1984?"BAL":"IND",ARI:year<1988?"STL":year<1994?"PHX":"ARI"})[id]??id;
-          const compact=el("span",code,"playoff-code");
-          compact.setAttribute("aria-hidden","true");
-          row.append(mark(id),club,compact,el("b",score));
-          jump.append(row);
-        }
-        column.append(jump);
+        return jump;
       }
-    }
-    if(winner){
+      const group=id=>teams.find(t=>t.id===id).division.split("-")[0];
+      bracket.append(playoffTree({year,rounds,qualifiers,group,mark,name,gameButton}));
+    }else if(winner){
       const trophy=el("section","","era-trophy");
-      const champion=mark(winner);
-      champion.dataset.teams=winner;
-      trophy.append(el("h4","🏆 Champion"),champion,el("strong",name(winner)));
+      trophy.append(el("h4","🏆 Champion"),mark(winner),el("strong",name(winner)));
       bracket.append(trophy);
     }
-
-    stopBracket=connectRounds(evidence,bracket,teams,teamId);
     evidence.append(el("small","Logos identify franchises. Current marks, illustrations or initials appear when a period logo is unavailable.","muted"));
     if(venues.size){
       const panel=el("details","","past-box");
@@ -678,7 +649,6 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     if(missing)content.append(el("p",missing+" game venues unknown in this selection.","muted"));
     if(!visible.length)content.append(el("p","No documented games match these filters."));
     let previous="";
-    const log=sharedView()?[]:saved();
     for(const g of visible){
       const deciding=year===1932&&g===last;
       const stage=deciding?"Regular season · title decider":g.round==="REG"?"Regular season":
@@ -702,59 +672,18 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       // every row in the collapsed archive list.
       card.addScoreboard=()=>{
         if(summary.querySelector(".game-scoreboard"))return;
-        const {score,venue,why}=archiveDetails({game:g,league,facts,teams,games,stage,name,adjacent});
+        const {score,venue,why}=archiveDetails({game:g,league,facts,teams,games,stage,name,adjacent,rosterAt:seasons.get(year).rosterAt});
         summary.append(score);
-        summary.after(venue,why,sources);
+        summary.after(venue,why);
         card.removeDetails=()=>{
-          for(const part of [score,venue,why,sources])part.remove();
-          sources.open=false;
+          for(const part of [score,venue,why])part.remove();
           delete card.removeDetails;
         };
       };
-      const evidence=g.venueEvidence;
-      const status=evidence?.designationDisputed?"Home designation disputed":
-        g.neutral?"Neutral":evidence?.alternateHomeSource?"Alternate home":
-        g.neutral===null?"Neutral status unknown":"Designated home: "+name(g.home);
-      const sources=el("details","","match-sources");
-      sources.append(el("summary","Game evidence"),el("p",g.date+" · "+stage+" · "+status));
       card.append(summary);
       if(recordNote)card.append(recordEvidence(recordNote));
-      if(g.venueSource){
-        const addLink=(href,label)=>{
-          const cite=el("a",label+" ↗","franchise-source");
-          cite.href=href;cite.target="_blank";cite.rel="noopener noreferrer";sources.append(cite);
-        };
-        addLink(g.venueSource,"Game venue evidence"+(evidence?" · "+evidence.confidence+" confidence":""));
-        for(const href of evidence?.confirmations??[])addLink(href,"Cross-check · "+new URL(href).hostname.replace(/^www\./,""));
-        if(evidence?.alternateHomeSource&&!evidence.designationDisputed&&!evidence.confirmations.includes(evidence.alternateHomeSource)){
-          addLink(evidence.alternateHomeSource,"Alternate home evidence");
-        }
-      }
       periodMedia(card,mediaRows,{year,game:g});
-      if(g.site&&!sharedView()){
-        const has=v=>v.id===g.id&&v.site===g.site.id;
-        const toggle=button(log.some(has)?"Remove visit":"Save visit",()=>{
-          try{
-            if(sharedView())return;
-            const list=saved(),remove=list.some(has);
-            const item={id:g.id,site:g.site.id,year,label:g.date+" · "+g.site.name+" · "+name(g.away)+" / "+name(g.home)};
-            localStorage.setItem(visitsKey,JSON.stringify(remove?list.filter(v=>!has(v)):[...list,item]));
-            toggle.textContent=remove?"Save visit":"Remove visit";
-            visitList();
-          }catch{toggle.textContent="Storage unavailable · retry";}
-        });
-        card.append(toggle);
-      }
-      if(canShowHistory()){
-        const histories=el("div","","tm-card-links");
-        for(const id of [g.away,g.home]){
-          const a=el("a",name(id)+" history","tm-card-link");
-          a.href=journey(year,id);
-          histories.append(a);
-        }
-        card.append(histories);
-      }
-      card.append(button("Matchup totals",()=>{extraOpponents.clear();teamId=g.away;opponentId=g.home;conferenceId=divisionId=siteId="";render();document.getElementById("past-total").scrollIntoView();}));
+      appendTeamHistory(card,g,name);
       gameList.append(card);
     }
     visitList();

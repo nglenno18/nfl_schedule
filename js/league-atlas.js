@@ -32,37 +32,26 @@ export function leagueAtlas({svg,canvas,zoom,year,teamId,allTeams,seasonGames,fu
   canvas.after(tools);
   choices.setAttribute("aria-live","polite");
   const pressed=(b,value)=>b.setAttribute("aria-pressed",String(value));
-  function clubButton({id,name},label){
-    const b=button("league-club",label,name,()=>leagueFilter("opponents",id));
+  // Keep every scheduled opponent in one picker. Only active filters
+  // need a separate row.
+  const picker=node("select","league-more");
+  picker.setAttribute("aria-label","Add opponent in "+year);
+  picker.add(new Option("+ Team",""));
+  for(const {id,name} of teams){
+    if(!opponentIds.has(id))picker.add(new Option(name,id));
+  }
+  picker.onchange=()=>{if(picker.value)leagueFilter("opponents",picker.value);};
+  if(picker.length>1)mode.append(picker);
+  for(const id of opponentIds){
+    // Use period names for franchises whose modern IDs refer to other cities.
+    const name=allTeams.find(t=>t.id===id)?.name??id;
+    const code=/^[A-Z]{2,3}$/.test(id)&&!["ARI","LV","TEN","LAR","LAC","IND"].includes(id)
+      &&year>=1970?id:name.split(" ").at(-1);
+    const b=button("league-club",code+" ×","Remove "+name,()=>leagueFilter("opponents",id));
     b.dataset.team=id;
-    b.title=name;
-    pressed(b,opponentIds.has(id));
-    return b;
-  }
-  const division=allTeams.find(t=>t.id===teamId)?.division;
-  const peers=teams.filter(t=>division&&t.division===division);
-  if(peers.length){
-    const heading=division.replace(/-([NSEWC])$/,(_,key)=>
-      " "+({N:"North",S:"South",E:"East",W:"West",C:"Central"})[key]).replace("-"," ");
-    row.append(node("span","",heading));
-    // Use full period nicknames for relocated and retired franchises.
-    for(const team of peers){
-      const code=/^[A-Z]{2,3}$/.test(team.id)&&!["ARI","LV","TEN","LAR","LAC","IND"].includes(team.id)
-        &&year>=1970?team.id:team.name.split(" ").at(-1);
-      row.append(clubButton(team,code));
-    }
-  }
-  const others=teams.filter(t=>!peers.includes(t));
-  if(others.length){
-    const picker=node("select","league-more");
-    picker.setAttribute("aria-label","Other opponents in "+year);
-    picker.add(new Option(peers.length?"More":"Pick opponent",""));
-    for(const team of others){
-      if(opponentIds.has(team.id))row.append(clubButton(team,team.name.split(" ").at(-1)));
-      else picker.add(new Option(team.name,team.id));
-    }
-    picker.onchange=()=>{if(picker.value)leagueFilter("opponents",picker.value);};
-    if(picker.length>1)row.append(picker);
+    b.title="Remove "+name;
+    pressed(b,true);
+    row.append(b);
   }
   let active="";
   function setMode(value){

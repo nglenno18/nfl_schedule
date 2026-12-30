@@ -29,6 +29,23 @@ function example(year,away,home,round="REG") {
   return context(games.find(g => g.away===away && g.home===home && g.round===round));
 }
 const explain = (...args) => archiveRotationModel(example(...args), rules);
+// Use the actual intradivision schedule, not a current six-game template.
+// Playoff rematches cannot inflate either the regular-season row or its count.
+const dome = explain(2000,"CHI","MIN");
+assert.match(dome.text,/home and away/i);
+assert.match(dome.text,/Bears.*Vikings.*8 of 16/);
+const selected=example(2000,"CHI","MIN");
+const partial=selected.games.filter(g=>g.home!=="IND"&&g.away!=="IND");
+assert.doesNotMatch(archiveRotationModel({...selected,games:partial},rules).text,/8 of (?!16)/);
+assert.match(explain(2021,"NYG","WAS").text,/Giants.*Washington/);
+assert.deepEqual(dome.series.map(g=>g.date),["2000-09-03","2000-10-15"]);
+assert.equal(explain(2000,"MIN","CHI").series[0].site.name,"Hubert H. Humphrey Metrodome");
+assert.equal(explain(2010,"GB","CHI").series.length,2);
+assert.equal(explain(2010,"GB","CHI").rows.length,3);
+assert.equal(explain(2010,"GB","CHI","CON").series.length,0);
+assert.match(explain(2001,"CLE","PIT").text,/10 of 16/);
+assert.match(explain(2022,"CHI","MIN").text,/6 of 17/);
+assert.doesNotMatch(explain(1977,"MIN","TB").text,/home and away/);
 const bears = explain(1995,"CHI","GB");
 assert.deepEqual(bears.groups,["NFC Central"]);
 assert.deepEqual(bears.rows.map(g=>g.date),["1995-09-11","1995-11-12"]);

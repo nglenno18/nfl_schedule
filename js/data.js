@@ -1,6 +1,8 @@
 // Loading and lookup helpers for the JSON data in /data.
 // See docs/data-model.md. Plain ES module, no dependencies.
 
+import {rangeEntries, completedSeason, completedPlayoffs} from "./completed-seasons.js";
+
 const DATA = new URL("../data/", import.meta.url);
 
 async function getJson(rel) {
@@ -50,20 +52,48 @@ export function loadPastGames() {
 }
 
 export async function loadSeasonIndex() {
-  return (await getJson("seasons/index.json")).seasons;
+  return rangeEntries((await getJson("seasons/index.json")).seasons);
+}
+
+let weekMetadata;
+export function loadWeekMetadata(){
+  return weekMetadata??=getJson("completed-weeks.json").catch(error=>{weekMetadata=null;throw error;});
+}
+
+let completedSources;
+async function loadCompletedSources() {
+  completedSources ??= Promise.all([
+    getJson("matchup-history.json"), loadWeekMetadata(), loadLeague(),
+    getJson("history/periods.json"), getJson("history/sites.json")
+  ]).catch(error=>{completedSources=null; throw error;});
+  const [archive,weeks,league,periods,places] = await completedSources;
+  return {archive,weeks,league,periods,places};
 }
 
 const seasonCache = new Map();
 /** One season file. Cached, so multi-year views can call this freely. */
 export function loadSeason(entry) {
-  if (!seasonCache.has(entry.file)) seasonCache.set(entry.file, getJson(`seasons/${entry.file}`));
-  return seasonCache.get(entry.file);
+  const key = entry.archive ? "archive-"+entry.season : entry.file;
+  if (!seasonCache.has(key)) {
+    const data = entry.archive ? loadCompletedSources().then(data=>completedSeason(entry.season,data)) : getJson(`seasons/${entry.file}`);
+    seasonCache.set(key, data.catch(error=>{seasonCache.delete(key); throw error;}));
+  }
+  return seasonCache.get(key);
 }
 
 /** Several seasons' games merged into one list, each game tagged with its season. */
 export async function loadGames(entries) {
   const seasons = await Promise.all(entries.map(loadSeason));
-  return seasons.flatMap((s) => s.games.map((g) => ({ ...g, season: s.season, seasonStatus: s.status })));
+  const results=await Promise.all(seasons.map(async s=>{
+    let post=s.archive ? s.playoffs : [];
+    if (!s.archive && s.status==="final" && s.playoffs?.length) {
+      try {
+        post=completedPlayoffs(s,await loadCompletedSources());
+      } catch { /* Preserve regular results and the separate bracket if the archive is offline. */ }
+    }
+    return s.games.concat(post).map(g=>({...g,season:s.season,seasonStatus:s.status}));
+  }));
+  return results.flat();
 }
 
 /** True when a value has been decided. Absent or null means undecided: don't show it. */

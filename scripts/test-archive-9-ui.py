@@ -63,7 +63,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
         q = page.locator
         for game, team, site, year in examples:
             row = record(site, year)
-            page.goto(f"{base}{year}&archiveTeam={team}")
+            page.goto(f"{base}{year}&seasonMap={year}&archiveTeam={team}")
             q(f'.cell[data-game="{game}"]').first.click()
             q(f'.season-map[data-game="{game}"]').wait_for()
             card = q(".season-stop .venue-card")

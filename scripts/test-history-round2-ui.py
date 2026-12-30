@@ -48,7 +48,7 @@ with sync_playwright() as pw:
         assert "Qualified for title game" in q(".era-qualifier[data-winner=NYG]").text_content()
         assert q(".era-match").count()==2
         assert "Dec 14, 1941" in q(".playoff-wing .era-match time").first.text_content()
-        assert q(".era-bracket section > svg path").count()==5
+        assert q(".era-bracket section > svg path").count()==4  # Three qualifiers plus the tiebreak winner.
         q(".season-evidence").screenshot(path=f"/tmp/round2-1941-{width}.png")
         page.goto("http://localhost:8124/#season=1943&archiveTeam=LAR")
         q(".inactive-reason").wait_for()
