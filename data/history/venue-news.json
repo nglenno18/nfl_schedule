@@ -1,0 +1,662 @@
+{
+  "links": [
+    {
+      "team": "dayton",
+      "site": "triangle-park",
+      "start": 1920,
+      "end": 1924,
+      "id": "triangle",
+      "title": "Dayton wins its first league game"
+    },
+    {
+      "team": "pottsville",
+      "site": "braves-field",
+      "start": 1929,
+      "end": 1929,
+      "id": "bulldogs29",
+      "title": "The Maroons move to Boston"
+    },
+    {
+      "team": "brooklyn",
+      "site": "ebbets-field",
+      "start": 1930,
+      "end": 1944,
+      "id": "sale",
+      "title": "Brooklyn takes the Dodgers name"
+    },
+    {
+      "team": "WAS",
+      "site": "braves-field",
+      "start": 1932,
+      "end": 1932,
+      "id": "braves",
+      "title": "The Boston Braves join the NFL"
+    },
+    {
+      "team": "WAS",
+      "site": "fenway-park",
+      "start": 1933,
+      "end": 1936,
+      "id": "fenway33",
+      "title": "Boston moves to Fenway Park"
+    },
+    {
+      "team": "brooklyn",
+      "site": "ebbets-field",
+      "start": 1930,
+      "end": 1944,
+      "id": "partners",
+      "title": "Two former Giants buy the Dodgers"
+    },
+    {
+      "team": "WAS",
+      "site": "fenway-park",
+      "start": 1933,
+      "end": 1936,
+      "id": "gate36",
+      "title": "Boston’s home title game moves to New York"
+    },
+    {
+      "team": "WAS",
+      "site": "polo-grounds",
+      "start": 1936,
+      "end": 1936,
+      "id": "gate36",
+      "title": "New York hosts Boston’s title game"
+    },
+    {
+      "team": "WAS",
+      "site": "griffith-stadium",
+      "start": 1937,
+      "end": 1960,
+      "id": "capital",
+      "title": "Washington moves into Griffith Stadium"
+    },
+    {
+      "team": "CHI",
+      "site": "wrigley-field",
+      "start": 1927,
+      "end": 1970,
+      "id": "baugh",
+      "title": "Baugh leads Washington to its first title"
+    },
+    {
+      "team": "brooklyn",
+      "site": "ebbets-field",
+      "start": 1930,
+      "end": 1944,
+      "id": "telecast",
+      "title": "The NFL’s first televised game"
+    },
+    {
+      "team": "brooklyn",
+      "site": "ebbets-field",
+      "start": 1930,
+      "end": 1944,
+      "id": "safety",
+      "title": "Brooklyn upsets unbeaten Washington"
+    },
+    {
+      "team": "WAS",
+      "site": "griffith-stadium",
+      "start": 1937,
+      "end": 1960,
+      "id": "rematch",
+      "title": "Chicago wins the championship 73–0"
+    },
+    {
+      "team": "joint43",
+      "site": "shibe-park",
+      "start": 1943,
+      "end": 1943,
+      "id": "steagles",
+      "title": "Philadelphia and Pittsburgh form the Steagles"
+    },
+    {
+      "team": "joint43",
+      "site": "forbes-field",
+      "start": 1943,
+      "end": 1943,
+      "id": "steagles",
+      "title": "Philadelphia and Pittsburgh form the Steagles"
+    },
+    {
+      "team": "joint44",
+      "site": "forbes-field",
+      "start": 1944,
+      "end": 1944,
+      "id": "cardpitt",
+      "title": "The Cardinals and Steelers form Card-Pitt"
+    },
+    {
+      "team": "joint44",
+      "site": "comiskey-park",
+      "start": 1944,
+      "end": 1944,
+      "id": "cardpitt",
+      "title": "The Cardinals and Steelers form Card-Pitt"
+    },
+    {
+      "team": "brooklyn",
+      "site": "ebbets-field",
+      "start": 1930,
+      "end": 1944,
+      "id": "tigers44",
+      "title": "The Dodgers become the Tigers"
+    },
+    {
+      "team": "joint45",
+      "site": "fenway-park",
+      "start": 1945,
+      "end": 1945,
+      "id": "joint",
+      "title": "The Yanks split home games between two cities"
+    },
+    {
+      "team": "joint45",
+      "site": "yankee-stadium",
+      "start": 1945,
+      "end": 1945,
+      "id": "joint",
+      "title": "The Yanks split home games between two cities"
+    },
+    {
+      "team": "bulldogs",
+      "site": "polo-grounds",
+      "start": 1949,
+      "end": 1949,
+      "id": "polo49",
+      "title": "The Bulldogs rally as visitors at their home field"
+    }
+  ],
+  "stories": {
+    "triangle": {
+      "date": "1920-10-03",
+      "gameId": "1920-10-03-columbus-dayton",
+      "text": "The Dayton Triangles beat the Columbus Panhandles 14–0 at Triangle Park. Lou Partlow scored the opening touchdown and George Kinderdine kicked the extra point.",
+      "why": "Three factories sponsored the team and formed the triangle behind its name. Dayton helped organize a league as clubs sought common rules to curb bidding wars and the use of college players still in school.",
+      "after": "Larger clubs recruited college stars. Dayton relied heavily on local players and spent its final seasons on the road collecting guaranteed payments.",
+      "detail": "Rock Island beat Muncie 45–0 that same Sunday. Both games matched members of the new American Professional Football Association.",
+      "context": "Dayton’s game paired two league members. Rock Island had already played a nonmember. The order of the opening kickoffs is unknown.",
+      "sources": [
+        "franchise:fs1-chron",
+        "franchise:fs1-marker",
+        "franchise:fs1-day",
+        "franchise:fs1-carroll"
+      ]
+    },
+    "bulldogs29": {
+      "date": "1929-07-28",
+      "text": "The Pottsville Maroons moved to Boston as the Bulldogs. One of their four wins that autumn was a 41–0 shutout of Dayton at Braves Field.",
+      "why": "Losses had caught up with the Maroons. According to Joe Horrigan’s transaction study, Providence even backed the check Boston posted against possible claims.",
+      "after": "Boston finished 4–4. Horrigan dates the forfeiture of its franchise to July 12, 1930. The league awarded Boston a fresh franchise in 1932.",
+      "detail": "Back Tony Latone followed the Maroons to Boston, then played his final NFL season for the very club that had helped them, the Providence Steam Roller.",
+      "context": "Joe Horrigan is the sole source here for the guarantee and forfeiture date. The fate of other contracts and liabilities remains unclear.",
+      "sources": [
+        "franchise:fs1-rights",
+        "franchise:fs1-clubs",
+        "franchise:fs1-bulldogs",
+        "franchise:fs1-latone"
+      ]
+    },
+    "sale": {
+      "date": "1930-07-12",
+      "text": "Bill Dwyer and John Depler bought Dayton’s franchise and recruited players for Brooklyn. At Ebbets Field they borrowed a familiar local baseball nickname, the Dodgers.",
+      "why": "Dayton struggled to attract opponents to its small ground. After two winless seasons, the Triangles sold their rights. In Brooklyn, co-owner Depler took the coaching job.",
+      "after": "Brooklyn went 7–4–1 in its first season and edged the Giants 7–6 in November. Former Giant Jack McBride led the league in scoring for Brooklyn.",
+      "detail": "Historian Stan Grosshandler puts the price of Dayton’s rights at $2,500. Three years later, even the lower of two reported prices for Brooklyn was ten times as high.",
+      "context": "Carroll argues for continuity through the sale. The Hall lists separate clubs. The archive keeps their records separate, and a complete roster transfer is unproven.",
+      "sources": [
+        "franchise:fs1-clubs",
+        "franchise:fs1-chron",
+        "franchise:fs1-rights",
+        "franchise:fs1-dodgers",
+        "franchise:fs1-carroll",
+        "franchise:fs1-baseball",
+        "franchise:fs1-day",
+        "franchise:fs1-cagle",
+        "franchise:fs1-parker"
+      ]
+    },
+    "braves": {
+      "date": "1932-07-09",
+      "text": "George Preston Marshall, Vincent Bendix, Jay O’Brien and M. Dorland Doyle secured Boston’s new NFL franchise. Brooklyn spoiled the Braves’ October 2 debut, 14–0.",
+      "why": "Football clubs often borrowed a familiar baseball name to attract fans. These Braves even shared Braves Field. Marshall wanted pro football to have its own version of the World Series.",
+      "after": "Boston broke even on the field at 4–4–2. The Hall of Fame’s profile reports a $46,000 loss. Marshall’s three partners left and he ended the year as sole owner.",
+      "detail": "Seven days after the Brooklyn shutout, Boston beat the Giants 14–6 at Braves Field for the franchise’s first victory.",
+      "context": "The Hall of Fame is the sole source here for Boston’s reported $46,000 loss. The other investors’ motives remain unclear.",
+      "sources": [
+        "franchise:fs1-chron",
+        "franchise:fs1-rights",
+        "franchise:fs1-debut",
+        "franchise:fs1-giants",
+        "franchise:fs1-nameHistory",
+        "franchise:fs1-gpm",
+        "franchise:fs1-runyon"
+      ]
+    },
+    "fenway33": {
+      "date": "1933-07-05",
+      "text": "In July, Marshall announced the Boston Braves would become the Boston Redskins. That fall the football team left Braves Field for Fenway Park.",
+      "why": "Marshall said the two Braves clubs confused fans and that Fenway put spectators closer to the field. Accounts differ on why he chose a racial slur as the new name.",
+      "after": "In Boston’s first game at Fenway, Cliff Battles ran for 215 yards on 16 carries against the Giants. Boston won 21–20.",
+      "detail": "Marshall denied naming the team for coach Lone Star Dietz or Native players. In another interview that month, he described plans to promote the team with stereotyped costumes.",
+      "context": "July 5 marks the announcement. Cheaper rent is a later theory. The museum headline says 21–10, but the quarter scores and league results give 21–20.",
+      "sources": [
+        "franchise:fs1-chron",
+        "franchise:fs1-name",
+        "franchise:fs1-nameHistory",
+        "franchise:fs1-fenway",
+        "franchise:fs1-runyon",
+        "franchise:fs1-battles",
+        "franchise:fs1-game33"
+      ]
+    },
+    "partners": {
+      "date": "1933-08",
+      "text": "Former Giants Chris “Red” Cagle and John “Shipwreck” Kelly bought the Brooklyn Dodgers from Bill Dwyer’s group. Their old club shut them out 10–0 at Ebbets Field that November.",
+      "why": "Historian Stan Grosshandler estimates Dwyer lost $30,000 in three seasons. The buyers’ reasons for taking the risk are less clear.",
+      "after": "Dan Topping bought into the club in 1934 and later gained control. The league recorded a separate corporate title transfer in 1937.",
+      "detail": "Cagle sold his stake to Topping and kept playing in the Brooklyn backfield, according to Grosshandler.",
+      "context": "The Albany report estimated about $50,000. Grosshandler gives $25,000. Neither published a signed agreement. August dates the announcement. The closing date is unknown.",
+      "sources": [
+        "franchise:fs1-dodgers",
+        "franchise:fs1-cagle",
+        "franchise:fs1-parker",
+        "franchise:fs1-topping",
+        "franchise:fs1-rights"
+      ]
+    },
+    "gate36": {
+      "date": "1936-12-13",
+      "gameId": "1936-12-13-GB-WAS",
+      "text": "Boston shut out Pittsburgh 30–0 at Fenway and beat the Giants to win the East. Then the league sent Boston’s home championship game to New York.",
+      "why": "Boston’s crowds had been thin. League president Joe Carr said players’ pay depended on ticket sales. At the Polo Grounds, covered stands and lights also offered insurance against bad weather.",
+      "after": "Green Bay won 21–6. Within days Marshall announced plans to play in Washington. The vote allowing the franchise to move came in February.",
+      "detail": "The Boston Globe gave its own explanation for those empty seats. Marshall had raised prices without warning while the rival Boston Shamrocks offered winning football for less.",
+      "context": "The game took place December 13. Carr gave his explanation six days earlier. The Globe attributed the weak turnout to pricing and competition.",
+      "sources": [
+        "franchise:fs1-polo",
+        "franchise:fs1-chron",
+        "franchise:fs1-fenway",
+        "franchise:fs1-gpm",
+        "franchise:fs1-move",
+        "franchise:fs1-rights"
+      ]
+    },
+    "capital": {
+      "date": "1937-02-13",
+      "text": "The NFL gave Marshall permission to take his team from Boston to Washington. He had already announced arrangements to lease Griffith Stadium.",
+      "why": "Even a division winner had struggled to sell tickets in Boston. A deal for the Senators’ ballpark gave Marshall a place to start over in the city where he ran his laundry business.",
+      "after": "On September 16 the Giants came to Griffith Stadium under the lights. Washington won 13–3 in its first league game in the city after the move.",
+      "detail": "Riley Smith scored all 13 Washington points. He kicked two field goals and returned an interception 60 yards for a touchdown.",
+      "context": "The club announced the move in December 1936. League approval followed in February and the home opener came in September.",
+      "sources": [
+        "franchise:fs1-rights",
+        "franchise:fs1-chron",
+        "franchise:fs1-move",
+        "franchise:fs1-polo",
+        "franchise:fs1-gpm",
+        "franchise:fs1-opener"
+      ]
+    },
+    "baugh": {
+      "date": "1937-12-12",
+      "gameId": "1937-12-12-WAS-CHI",
+      "text": "Exactly a year after Boston drafted Sammy Baugh sixth overall, the rookie led Washington past the Chicago Bears 28–21 for the franchise’s first championship.",
+      "why": "Cliff Battles scored three touchdowns against the Giants to put Washington in the final. Then Baugh found Wayne Millner for touchdowns of 55 and 78 yards against Chicago.",
+      "after": "The partnership with Battles lasted just that season. The league’s leading rusher left for a coaching job at Columbia after Marshall turned down his request for a raise.",
+      "detail": "The winning throw went to Ed Justice. This time Baugh used Millner as a decoy.",
+      "context": "The 1937 draft took place on December 12, 1936, the day before Boston lost the championship.",
+      "sources": [
+        "franchise:fs1-draft37",
+        "franchise:fs1-chron",
+        "franchise:fs1-battles",
+        "franchise:fs1-millner"
+      ]
+    },
+    "telecast": {
+      "date": "1939-10-22",
+      "gameId": "1939-10-22-PHI-brooklyn",
+      "text": "Brooklyn beat Philadelphia 23–14 in the first televised NFL game. At times the audience had to follow the action by ear.",
+      "why": "NBC’s experimental station used two cameras, one near the 40-yard line and one in the mezzanine. Announcer Skip Walz remembered the picture fading as the sun slipped behind the stadium.",
+      "after": "Walz switched to radio-style play-by-play when the screen went dark. On the field, Ace Parker’s 47-yard touchdown pass to Perry Schwartz helped put the game away.",
+      "detail": "Walz recalled an eight-person crew. He called the game without a monitor or a spotter.",
+      "context": "Audience and attendance estimates vary. No surviving broadcast footage has been established.",
+      "sources": [
+        "franchise:fs1-chron",
+        "franchise:fs1-television",
+        "franchise:fs1-nbc"
+      ]
+    },
+    "safety": {
+      "date": "1940-11-10",
+      "gameId": "1940-11-10-WAS-brooklyn",
+      "text": "Washington arrived at Ebbets Field unbeaten in seven games. Brooklyn led 16–0 after three quarters and held on for a 16–14 upset.",
+      "why": "Dick Cassiano tackled Dick Todd in the end zone for a second-quarter safety. Those two points made the difference when Washington scored twice in the fourth.",
+      "after": "Brooklyn won its last four, including a rematch with the Giants, but still finished one game behind Washington. The Eastern title sent Washington to face Chicago.",
+      "detail": "Ace Parker caught a 36-yard touchdown pass and kicked both extra points. That season’s league MVP also tied for the NFL lead with six interceptions on defense.",
+      "sources": [
+        "franchise:fs1-safety",
+        "franchise:fs1-dodgers",
+        "franchise:fs1-score40",
+        "franchise:fs1-mvp"
+      ]
+    },
+    "rematch": {
+      "date": "1940-12-08",
+      "gameId": "1940-12-08-CHI-WAS",
+      "text": "Washington beat Chicago 7–3 in November. Three weeks later, on the same field at Griffith Stadium, the Bears won the championship 73–0.",
+      "why": "The Bears disputed a missed interference call in November. George Halas showed his players clippings of Marshall mocking them. In the rematch Chicago intercepted eight passes and returned three for touchdowns.",
+      "after": "The rout helped popularize Chicago’s T formation. When these clubs met for the title again in 1942, Washington beat an 11–0 Bears team 14–6.",
+      "detail": "The Bears recall so many extra points sailing into the stands that officials asked Chicago to stop kicking to preserve the last football.",
+      "context": "The Bears later recalled the clipping and the football. The evidence cannot explain the margin of victory.",
+      "sources": [
+        "franchise:fs1-bears",
+        "franchise:fs1-hof40"
+      ]
+    },
+    "steagles": {
+      "date": "1943-06-19",
+      "text": "Philadelphia and Pittsburgh pooled their players for one season. Earle Neale and Walt Kiesling shared the head coaching job. Fans called Phil-Pitt the Steagles.",
+      "why": "Military service had stripped both rosters. Many of the men who remained worked in factories or shipyards. Practice had to fit around those jobs and travel between cities.",
+      "after": "The Steagles went 5–4–1, playing four home games at Shibe Park and two at Forbes Field. Their agreement expired December 5. Each club had drafted separately and retained its player rights.",
+      "detail": "End Tony Bova caught five touchdown passes for the Steagles. On Halloween they beat the Cardinals 34–13. The next fall Bova played alongside his former opponents on Card-Pitt.",
+      "sources": [
+        "franchise:fs1-hof40",
+        "franchise:fs1-phil",
+        "franchise:fs1-war",
+        "franchise:fs1-rights",
+        "franchise:fs1-draft43",
+        "franchise:fs1-league43",
+        "franchise:fs1-phi43",
+        "franchise:fs1-bova"
+      ]
+    },
+    "cardpitt": {
+      "date": "1944-04",
+      "text": "Pittsburgh joined the Chicago Cardinals as Card-Pitt for 1944. The partners played in the West and kept their separate franchise rights.",
+      "why": "Wartime shortages persisted. Cleveland’s return and Boston’s arrival left eleven clubs to schedule. Commissioner Elmer Layden asked the Steelers to pair up again.",
+      "after": "The Army drafted quarterback Coley McDonough after a 30–28 opening loss to Cleveland. Card-Pitt went 0–10. The league says the agreement ended December 3. The clubs played separately in 1945.",
+      "detail": "End Tony Bova wore 85 for the Steagles, then 41 with Card-Pitt and again in Pittsburgh. In Washington, Card-Pitt even tried blue jerseys to end its losing streak.",
+      "context": "The league lists April 21. Horrigan gives April 22. The league dates the end to December 3, while Dvorchak describes a December 4 split.",
+      "sources": [
+        "franchise:fs1-hof40",
+        "franchise:fs1-rights",
+        "franchise:fs1-card",
+        "franchise:fs1-cardPress",
+        "franchise:fs1-draft44",
+        "franchise:fs1-bova"
+      ]
+    },
+    "tigers44": {
+      "date": "1944-05-10",
+      "text": "General manager Tom Gallery announced a new name for Brooklyn’s football Dodgers. They would play one last season at Ebbets Field as the Tigers.",
+      "why": "A Brooklyn dispatch noted the confusion with baseball’s Dodgers. The football team had also lost players to military service, including its star, Ace Parker, who joined the Navy.",
+      "after": "The Tigers went 0–10. The next season they joined forces with one of the teams that had swept them, the Boston Yanks.",
+      "detail": "Brooklyn lost 17–14 at Ebbets Field and 13–6 at Fenway Park. Those were Boston’s only wins of the season.",
+      "context": "May 10 marks the announcement. The report explains the confusion with baseball but leaves the choice of Tigers unexplained.",
+      "sources": [
+        "franchise:fs1-tigers",
+        "franchise:fs1-parker",
+        "franchise:fs1-hof40",
+        "franchise:fs1-dodgers",
+        "franchise:fs1-fenway40"
+      ]
+    },
+    "joint": {
+      "date": "1945-04-10",
+      "text": "Boston and Brooklyn voted to field one team, the Yanks. Four home games went to Fenway Park. The fifth took place at Yankee Stadium in the Bronx.",
+      "why": "The war had thinned both rosters. Brooklyn faced a short lease at Ebbets Field, and Giants owner Tim Mara held territorial rights in New York. The compromise allowed one game at Yankee Stadium.",
+      "after": "Boston ran the club and Herb Kopf coached it to a 3–6–1 finish. The clubs retained separate player rights and expected to split up again. December changed that plan.",
+      "detail": "The Giants were the visitors in the Bronx. Ace Parker, back from the Navy, completed three of four passes as the Yanks and Giants tied 13–13.",
+      "context": "Despite the Hall’s wording, the schedule shows no home game in Brooklyn.",
+      "sources": [
+        "franchise:fs1-spring",
+        "franchise:fs1-reports",
+        "franchise:fs1-hof40",
+        "franchise:fs1-fenway40",
+        "franchise:fs1-bronx",
+        "franchise:fs1-topping",
+        "franchise:fs1-draft45",
+        "franchise:fs1-dodgers",
+        "franchise:fs1-parker"
+      ]
+    },
+    "polo49": {
+      "date": "1949-11-06",
+      "gameId": "1949-11-06-bulldogs-NYG",
+      "text": "The New York Bulldogs trailed the Giants 24–7 at halftime. Playing as visitors at the Polo Grounds they shared with the Giants, the Bulldogs scored 24 unanswered points to win 31–24.",
+      "why": "NFL owners wanted a second team to keep football in New York every Sunday. The league granted Collins his franchise without a fee, but he owed the Giants $25,000 a year for territorial rights.",
+      "after": "It was the Bulldogs’ only win of 1949. The Tax Court later recorded a first-season operating loss of $252,732.25.",
+      "detail": "Bobby Layne’s 13-yard touchdown pass to Bill Chipley started the comeback. The previous November, Layne had thrown a touchdown against Chipley’s Boston club.",
+      "context": "The territorial payment covered rights. No rent amount is established.",
+      "sources": [
+        "franchise:fs1-ny49",
+        "franchise:fs1-rally",
+        "franchise:fs1-hof40",
+        "franchise:fs1-court",
+        "franchise:fs1-chipley",
+        "franchise:fs1-dec48"
+      ]
+    }
+  },
+  "sources": {
+    "franchise:fs1-chron": {
+      "credit": "Pro Football Hall of Fame · Chronology of Professional Football",
+      "url": "https://www.profootballhof.com/football-history/chronology-of-professional-football"
+    },
+    "franchise:fs1-marker": {
+      "credit": "Ohio History Connection · Marker 9-57, Triangle Park",
+      "url": "https://remarkableohio.org/marker/9-57-site-of-first-game-in-the-nfl/"
+    },
+    "franchise:fs1-day": {
+      "credit": "Ritter Collett and Steve Presar · Dayton Played Large Founding Role in NFL · Dayton Daily News, reprinted in The Coffin Corner 12(1), 1990",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/12-01-392.pdf"
+    },
+    "franchise:fs1-carroll": {
+      "credit": "Bob Carroll · How to Get from Dayton to Indianapolis · The Coffin Corner 31(6), 2009 reprint",
+      "url": "https://profootballresearchers.com/coffin-corner00%27s/CC-31-6.pdf#page=11"
+    },
+    "franchise:fs1-rights": {
+      "credit": "Joe Horrigan · National Football League Franchise Transactions · The Coffin Corner 18(3), 1996 revision",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/18-03-647.pdf"
+    },
+    "franchise:fs1-clubs": {
+      "credit": "Pro Football Hall of Fame · National Football League Franchise Histories",
+      "url": "https://www.profootballhof.com/football-history/national-football-league-franchise-histories"
+    },
+    "franchise:fs1-bulldogs": {
+      "credit": "Christian A. Guarino · History of Football in Boston, Part II · Post-Gazette, March 20, 2015",
+      "url": "https://www.bostonpostgazette.com/gazette_3-20-15.pdf#page=14"
+    },
+    "franchise:fs1-latone": {
+      "credit": "Joe Zagorski · Tony Latone, The Hero of Pottsville · The Coffin Corner 9(10), 1987",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/09-10-319.pdf#page=2"
+    },
+    "franchise:fs1-dodgers": {
+      "credit": "Stan Grosshandler · The Brooklyn Dodgers · The Coffin Corner 12(3), 1990",
+      "url": "https://www.profootballresearchers.com/archives/Website_Files/Coffin_Corner/12-03-399.pdf"
+    },
+    "franchise:fs1-baseball": {
+      "credit": "MLB Cut4 · Stories behind major league club names",
+      "url": "https://www.mlb.com/cut4/stories-behind-mlb-team-names-c160483276"
+    },
+    "franchise:fs1-cagle": {
+      "credit": "Albany Democrat-Herald, Oregon · August 23, 1933",
+      "url": "https://oregonnews.uoregon.edu/lccn/sn96088460/1933-08-23/ed-1/seq-6.pdf"
+    },
+    "franchise:fs1-parker": {
+      "credit": "Pro Football Hall of Fame · NFL’s Brooklyn Dodgers · May 17, 2012",
+      "url": "https://www.profootballhof.com/news/nfl-s-brooklyn-dodgers"
+    },
+    "franchise:fs1-debut": {
+      "credit": "Pro Football Hall of Fame · Washington Commanders Team Facts",
+      "url": "https://www.profootballhof.com/teams/washington-commanders/team-facts"
+    },
+    "franchise:fs1-giants": {
+      "credit": "Washington club · 2020 schedule release, historical matchup notes",
+      "url": "https://www.commanders.com/news/washington-redskins-release-2020-schedule"
+    },
+    "franchise:fs1-nameHistory": {
+      "credit": "Andrew Jeong · The Washington Post · August 2, 2025",
+      "url": "https://www.washingtonpost.com/history/2025/08/02/redskins-washington-commanders-name-boston-braves/"
+    },
+    "franchise:fs1-gpm": {
+      "credit": "Pro Football Hall of Fame · G.P.M., George Preston Marshall · The Coffin Corner 6(11–12), 1984",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/06-12-202.pdf"
+    },
+    "franchise:fs1-runyon": {
+      "credit": "Damon Runyon · Chester Times, Pennsylvania · July 18, 1933",
+      "url": "https://theaxisofego.com/wp-content/uploads/2014/05/chesterpatimes18july1933-2.pdf"
+    },
+    "franchise:fs1-name": {
+      "credit": "Associated Press · Boston dispatch of July 5, 1933 · Hartford Courant, July 6, reproduced by Chris Creamer",
+      "url": "https://news.sportslogos.net/2020/07/05/the-history-and-the-controversy-of-the-washington-redskins-name-and-logo/football/"
+    },
+    "franchise:fs1-fenway": {
+      "credit": "Boston Red Sox · Fenway Park Living Museum, 1930–1939",
+      "url": "https://www.mlb.com/redsox/ballpark/museum/timeline/1930-1939"
+    },
+    "franchise:fs1-battles": {
+      "credit": "Pro Football Hall of Fame · Cliff Battles",
+      "url": "https://www.profootballhof.com/players/cliff-battles"
+    },
+    "franchise:fs1-game33": {
+      "credit": "Pro Football Reference · New York Giants at Boston, October 8, 1933",
+      "url": "https://www.pro-football-reference.com/boxscores/193310080was.htm"
+    },
+    "franchise:fs1-topping": {
+      "credit": "Mark Armour and Daniel R. Levitt · Dan Topping · SABR BioProject, 2012",
+      "url": "https://sabr.org/bioproj/person/dan-topping/"
+    },
+    "franchise:fs1-polo": {
+      "credit": "PackersHistory · Contemporary coverage of the 1936 championship",
+      "url": "https://www.packershistory.net/_files/ugd/9213bc_14390d4d731e47fda3679312e3113999.pdf"
+    },
+    "franchise:fs1-move": {
+      "credit": "PackersHistory · Washington Gets Boston Franchise · December 17, 1936 transcription",
+      "url": "https://www.packershistory.net/1936packers"
+    },
+    "franchise:fs1-opener": {
+      "credit": "Scott Allen · The Washington Post · September 25, 2014",
+      "url": "https://www.washingtonpost.com/news/dc-sports-bog/wp/2014/09/25/redskins-first-game-in-d-c-was-on-a-thursday-against-the-giants-in-1937/"
+    },
+    "franchise:fs1-draft37": {
+      "credit": "Pro Football Hall of Fame · 1937 National Football League Draft",
+      "url": "https://www.profootballhof.com/news/1937-national-football-league-draft"
+    },
+    "franchise:fs1-millner": {
+      "credit": "Pro Football Hall of Fame · Wayne Millner",
+      "url": "https://www.profootballhof.com/players/wayne-millner"
+    },
+    "franchise:fs1-television": {
+      "credit": "Pro Football Hall of Fame · The 1930s and the First Televised Game",
+      "url": "https://www.profootballhof.com/football-history/the-1930s-and-the-first-televised-game"
+    },
+    "franchise:fs1-nbc": {
+      "credit": "NFL · 80th anniversary of the first televised NFL game · October 22, 2019",
+      "url": "https://www.nfl.com/news/nfl-celebrates-80th-anniversary-of-first-televised-game-0ap3000001068673"
+    },
+    "franchise:fs1-safety": {
+      "credit": "Pro Football Archives · Washington at Brooklyn, November 10, 1940",
+      "url": "https://profootballarchives.com/nflboxscores1/1940nfl038.html"
+    },
+    "franchise:fs1-score40": {
+      "credit": "1940 National Football League · Game summaries hosted by the Eagles",
+      "url": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28133004/1940.pdf#page=4"
+    },
+    "franchise:fs1-mvp": {
+      "credit": "Pro Football Hall of Fame · Ace Parker dead at 101 · November 6, 2013",
+      "url": "https://www.profootballhof.com/news/ace-parker-dead-at-101"
+    },
+    "franchise:fs1-bears": {
+      "credit": "Chicago Bears · Bears crushed Redskins 73-0 to win 1940 title",
+      "url": "https://www.chicagobears.com/news/bears-crushed-redskins-73-0-to-win-1940-title"
+    },
+    "franchise:fs1-hof40": {
+      "credit": "Pro Football Hall of Fame · Chronology of Football, 1940–1959",
+      "url": "https://www.profootballhof.com/football-history/football-history/1940-1959/1943"
+    },
+    "franchise:fs1-phil": {
+      "credit": "Ray Didinger · The Steagles, An Unforgettable 1943 Season · Philadelphia Eagles, November 8, 2018",
+      "url": "https://www.philadelphiaeagles.com/news/the-steagles-an-unforgettable-1943-season"
+    },
+    "franchise:fs1-war": {
+      "credit": "Cory Graff · Jack Sanders and the NFL Join the Fight · National WWII Museum, February 4, 2025",
+      "url": "https://www.nationalww2museum.org/war/articles/nfl-steagles-and-world-war-ii"
+    },
+    "franchise:fs1-draft43": {
+      "credit": "Jim Campbell · 1943 NFL Draft · The Coffin Corner 8(6), 1986",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/08-06-273.pdf"
+    },
+    "franchise:fs1-league43": {
+      "credit": "PackersHistory · 1943 season and historical chronology",
+      "url": "https://www.packershistory.net/1943packers"
+    },
+    "franchise:fs1-phi43": {
+      "credit": "Philadelphia Eagles · 2021 Media Guide",
+      "url": "https://static.www.nfl.com/league/apps/league-site/media-guides/2021/PHI.pdf#page=469"
+    },
+    "franchise:fs1-bova": {
+      "credit": "Pro Football Archives · Tony Bova",
+      "url": "https://profootballarchives.com/players/b/bova00200.html"
+    },
+    "franchise:fs1-card": {
+      "credit": "Robert Dvorchak · Pittsburgh Post-Gazette · January 25, 2009",
+      "url": "https://www.post-gazette.com/sports/steelers/2009/01/25/Not-so-super-Cardinals-Steelers-weren-t-so-Super-in-1944/stories/200901250258/"
+    },
+    "franchise:fs1-cardPress": {
+      "credit": "Associated Press · Springfield Sunday Republican · April 23, 1944, sports front",
+      "url": "https://www.rarenewspapers.com/newspaper/729292-1944-steelers-cardinals-merge-in-the-nfl"
+    },
+    "franchise:fs1-draft44": {
+      "credit": "Jim Campbell · 1944 Draft · The Coffin Corner 8(8), 1986",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/08-08-279.pdf"
+    },
+    "franchise:fs1-tigers": {
+      "credit": "PackersHistory · Brooklyn dispatch, May 10, 1944",
+      "url": "https://www.packershistory.net/1944packers"
+    },
+    "franchise:fs1-fenway40": {
+      "credit": "Boston Red Sox · Fenway Park Living Museum, 1940–1949",
+      "url": "https://www.mlb.com/redsox/ballpark/museum/timeline/1940-1949"
+    },
+    "franchise:fs1-spring": {
+      "credit": "The Oregon Statesman · Boston-Brook Duet on Again · April 11, 1945",
+      "url": "https://oregonnews.uoregon.edu/lccn/sn85042470/1945-04-11/ed-1/seq-8/ocr/"
+    },
+    "franchise:fs1-reports": {
+      "credit": "PackersHistory · 1945 press transcriptions",
+      "url": "https://www.packershistory.net/1945packers"
+    },
+    "franchise:fs1-bronx": {
+      "credit": "Pro Football Archives · New York Giants at Boston Yanks, October 14, 1945",
+      "url": "https://profootballarchives.com/nflboxscores1/1945nfl013.html"
+    },
+    "franchise:fs1-draft45": {
+      "credit": "Jim Campbell · 1945 Draft · The Coffin Corner 8(10), 1986",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/08-10-284.pdf"
+    },
+    "franchise:fs1-ny49": {
+      "credit": "Pro Football Archives · 1949 New York Bulldogs",
+      "url": "https://www.profootballarchives.com/1949nflnyb.html"
+    },
+    "franchise:fs1-rally": {
+      "credit": "Pro Football Reference · New York Bulldogs at New York Giants, November 6, 1949",
+      "url": "https://www.pro-football-reference.com/boxscores/194911060nyg.htm"
+    },
+    "franchise:fs1-court": {
+      "credit": "U.S. Tax Court · Collins v. Commissioner, 34 T.C. 592, Docket 69165 · June 27, 1960, via Athena Tax",
+      "url": "https://athena.tax/case/collins-v-commissioner-cap-6066341/"
+    },
+    "franchise:fs1-chipley": {
+      "credit": "Pro Football Archives · New York Bulldogs at New York Giants, November 6, 1949",
+      "url": "https://www.profootballarchives.com/nflboxscores1/1949nfl033.html"
+    },
+    "franchise:fs1-dec48": {
+      "credit": "Pro Football Archives · Chicago Bears at Boston Yanks, November 21, 1948",
+      "url": "https://profootballarchives.com/nflboxscores1/1948nfl042.html"
+    }
+  }
+}

@@ -21,7 +21,7 @@ const hash = (rel) => crypto.createHash("sha256").update(fs.readFileSync(path.jo
 const js = fs.readdirSync(path.join(root, "js")).filter((f) => f.endsWith(".js")).sort().map((f) => `js/${f}`);
 // These JSON files change together with the historical UI. An older unversioned
 // response can otherwise pair a new postponement notice with an obsolete pin.
-const venueFiles = ["sites", "stadium-history", "playback-index", "game-stories"].map(name => "data/history/" + name + ".json");
+const venueFiles = ["sites", "stadium-history", "playback-index", "game-stories", "venue-news"].map(name => "data/history/" + name + ".json");
 const map = Object.fromEntries([...js, ...venueFiles].map((f) => [`./${f}`, `./${f}?v=${hash(f)}`]));
 const styles = ["css/style.css", "css/history-venue.css", "css/league-atlas.css", "css/match-card.css", "css/era-atlas.css", "css/range-results.css", "css/playoff-tree.css", "css/rotation.css"];
 const block = [

@@ -1,5 +1,12 @@
 # Stadium Season backlog
 
+## Stadium card · News from this era
+
+- [x] Add the reviewed newspaper icon and count to stadium summaries with documented activity. Keep the dated list, story text and sources inside the expanded stadium card below the photo and facts. Preserve the Round 18 map borders, calendar game stories and franchise timeline. Check split venues, repeated tenures and cards without news.
+- [x] Local build `63293f0` on `feature/stadium-era-news-6f58` from #159 (`97ae73e`). Verified 17 sourced stories across 21 stadium links. Tested touch and keyboard at 320, 375, 412 and 1280 px. Confirmed 28 pre-1990 map frame cases, existing game stories, a scroll preview followed by Game details, and 1995 Chicago back to Wrigley Field. Tested imagery with a cached postcard and the unavailable-photo fallback.
+- [x] Owner approved publication, merge and Pages deployment after checks.
+- [ ] Verify the published PR, merge result and live Pages assets.
+
 ## Review 18 · Guided tour, map frames and division rotation
 
 Build on `feature/eras-18-2193` in `review-eras-18` after local review. Verified #158 at `bfd8360e` as the main branch tip and matched the Pages homepage before building. Preserve open work on #106 and #102, the Round 17 release record and concurrent archive research. Keep build, publication, merge and deployment approvals separate.
