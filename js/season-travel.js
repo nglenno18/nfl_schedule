@@ -50,8 +50,8 @@ function calendar(root, games, teams, name, jump, highlights, stories) {
         cell.dataset.game=g.id;
         const label = (disputed?"? ":g.neutral?"N ":home?"vs ":"@ ")+name(opponent);
         cell.title = team.name+" · "+date+" · "+label+" · "+result+" "+us+"–"+them;
-        if(disputed)cell.title+=" · Home designation disputed";
-        else if(g.neutral===null)cell.title+=" · Neutral status unknown";
+        cell.title+=" · "+(disputed?"Home designation disputed":g.neutral?"Neutral site":home?"Designated home":"Designated away");
+        if(!disputed&&g.neutral===null)cell.title+=" · Neutral status unknown";
         if(highlights?.has(g)){
           cell.classList.add("filter-match");
           cell.title+=" · Matches filters";
@@ -71,8 +71,7 @@ function calendar(root, games, teams, name, jump, highlights, stories) {
     }
   }
   scroll.append(grid);
-  timeline.append(scroll,node("small","muted","vs designated home · @ designated away · N neutral"+
-    (games.some(g=>g.venueEvidence?.designationDisputed)?" · ? disputed home designation":"")));
+  timeline.append(scroll);
   root.append(timeline);
   return cells;
 }
@@ -382,12 +381,14 @@ function seasonAtlas(svg,map,sites,markets,choose,setContext,explorer,onLeague,o
   };
 }
 
-export function seasonTravel(root,{year,stories,inlineRow,teamAt,games:matches,teams,name,teamId,map,league,markets,teamMarkets,choose,fullSeason,
+export function seasonTravel(root,{year,stories,singleSeason,teamAt,games:matches,teams,name,teamId,map,league,markets,teamMarkets,choose,fullSeason,
   facts,seasonGames,closeTrack,prepareGame,allTeams,opponentIds,siteId,venues,leagueFilter}) {
-  // The map calendar keeps season order. Pickers, lists and map coverage
-  // still describe only games that match both filters.
-  const games=inlineRow?fullSeason:matches;
-  const highlights=inlineRow&&(siteId||opponentIds.size)?new Set(matches):null;
+  // A single team always sits under the map. A range still lists only
+  // matching games, while one selected season highlights matches in place.
+  const inlineRow=!!teamId&&teams.length===1;
+  const showFullSeason=inlineRow&&singleSeason;
+  const games=showFullSeason?fullSeason:matches;
+  const highlights=showFullSeason&&(siteId||opponentIds.size)?new Set(matches):null;
   const homeMatches=matches.filter(g=>g.home===teamId);
   const panel=node("section","season-map");
   const heading=node("div","season-map-heading");

@@ -260,7 +260,11 @@ export function renderStadiumPanel(league, opts) {
     // A facts card for each stadium picked on the map.
     if (facts && at.size) {
       const cards = el("div", "sf-picked");
-      for (const k of at) { const r = byKey.get(k); const c = r && factToggle(league, facts, r, { title: true, storeKey: `map-${k}` }); if (c) {cards.append(c);if(canShowHistory())cards.append(historyLink(r));} }
+      for (const k of at) {
+        const r = byKey.get(k);
+        const c = r && factToggle(league, facts, r, { title: true, mapPick: true, storeKey: `map-${k}` });
+        if (c) {cards.append(c);if(canShowHistory())cards.append(historyLink(r));}
+      }
       if (cards.childElementCount) box.append(cards);
     }
     // The list of matching games only once a team is picked: for all 32 teams it's just noise.

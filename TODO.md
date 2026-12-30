@@ -1,5 +1,42 @@
 # Stadium Season backlog
 
+## Review 17 · Eras calendar spacing and placement
+
+Review in `review-eras-17` on `review/eras-17-2193` from #157 at `1a298ba9`. Main and the live Pages homepage match. Preserve the Round 16 release record, concurrent research and separate approval steps for build, publication, merge and deployment.
+
+### What to test
+
+Check below the stadium map on mobile and desktop. Use Green Bay 1992 first, then select Milwaukee County Stadium in Game venue. Compare 1926 alone with 1926 reached through the season picker in a range.
+
+- [x] **17A · Legend.** Remove the small home, away and neutral explanation row in Eras. Preserve the individual game prefixes and accessible labels, including disputed and unknown designations.
+- [x] **17B · Game position.** Make the Game 1 of 16 row very short. Keep previous and next game, match count, the three Milwaukee highlights, horizontal scrolling and independent stadium era controls.
+- [x] **17C · Placement.** For one selected team, keep the calendar directly under the map and above the stadium controls and card even when browsing a season within a range. The owner confirmed the range was the triggering setup. Preserve the separate league grid and current filters.
+- [x] **17D · Selected stadium cards.** On the modern stadium map, pick Kansas City, Denver and Dallas. Keep Moving out 2031 beside → Dome or → Retractable on one line. Match the collapsed height of AT&T Stadium without increasing Dallas’s height. Keep content-width tags, thumbnails, current stadium facts, team identity and expand controls. Verify mobile and desktop with loaded and unavailable photos.
+
+### Baseline on #157 and retest criteria
+
+Live signed-out Chromium review at 412 px with touch emulation and 1280 px desktop. No browser errors. The owner confirmed the 1926 range case.
+
+- **17A · Fail.** The legend adds 26 px in Green Bay 1992 and wraps to 42 px on a phone in Green Bay and Chicago 1926 when the disputed designation appears. Retest with no legend and keep home, away, neutral and disputed status on the applicable game itself.
+- **17B · Fail.** The game controls measure 45 px on the map and 44 px in the range layout. Target a 28 px single line with wide arrows, no overlap and visible keyboard focus. At 1992 default text size, this and removing the legend should save about 43 px. Leave stadium controls full size.
+- **17C · Fail in a range.** Green Bay’s 13 games and Chicago’s 16 appear above the stadium when 1926 is the only year. Selecting 1925–27 and stepping to 1926 sends the same 13 Green Bay games below the stadium. The layout uses the number of selected seasons. The 22-team 1926 schedule correctly uses the separate grid. Retest one team in both paths, including transitions back and forth and a venue or opponent filter.
+- **17D · Fail.** The owner screenshot shows stacked badges. In Chromium at 412 px with local thumbnail fixtures, both tagged cards measure 110 px versus 67 px for Dallas. The grid places each tag in its own row and each full venue name wraps. Proposed collapsed labels are Arrowhead Stadium and Empower Field where space is tight. Keep full names in the expanded and accessible labels. Recheck 320, 375, 390, 412 and 1280 px, including the longest roof label. Keep the existing stadium list and Visits intact.
+- **Regression checks.** Separate placement from full-season filtering in `js/historical.js` and `js/season-travel.js`. Preserve all 16 games with three Milwaukee highlights in single-season 1992 and the existing filtered results for multi-year selections. Cover the 2009–11 Chicago range with Green Bay and Detroit, modern results and projections, game deselection and linked stories. Update the existing layout and control-size tests with the approved expectations.
+
+### Local checks on Round 17
+
+The owner approved building 17A–D and merging through a PR. The [implementation plan](docs/superpowers/plans/2026-12-30-eras-17.md) and local changes are on `feature/eras-17-2193` in `review-eras-17`. Tested code at `a6a2f30` against `1a298ba9`. Main and the live homepage matched at the pre-publication check.
+
+- **17A · Pass.** The legend is gone in the inline and league calendars. Individual game prefixes and accessible labels preserve home, away, disputed, neutral and unknown status. Checked Green Bay 1926 and Philadelphia on Dec 3, 1939.
+- **17B · Pass.** The 28 px game row touches the calendar. Arrows remain 44 px wide and the stadium controls are at least 44 px tall. In 1992 all 16 games remain scrollable, with three highlighted in Milwaukee. Selecting the Nov 22 trip to Chicago keeps the venue filter.
+- **17C · Pass.** Choosing 1926 in 1925–27 places Green Bay’s 13 games under the map. Filtering to Chicago leaves three. Chicago in 2009–11 retains both opponents and four 2009 games after paging to modern results and back. The league grid remains separate.
+- **17D · Pass.** Kansas City and Denver show the two tags side by side at 320, 340, 360, 375, 390, 412, 480 and 1280 px. Measured the summaries independently of desktop grid stretching. They match Dallas within 1 px with thumbnails and without. Only selected map cards use the short names where needed. Opening restores the full name, also exposed to assistive technology while closed.
+- **Regression checks · Pass.** The calendar, navigation, league map, game selection, in-card stories, sources, modern planning, years with results and account transitions passed in Chromium. Chicago at Green Bay still shows ten projected trips and rows in 2027–36. Verified 17 archive and model checks, the intro and Packers parks tests, game story export, period photos, playback index, JavaScript syntax, asset versions and whitespace. Independent review identified the intro fixture regression and a grid measurement gap. Both were fixed and rechecked.
+- **Simulated owner · Pass.** At 412 and 1280 px, verified the tagged cards with City history links, the 1926 Chicago and Green Bay calendars, the 22-team grid and the 1992 Milwaukee filter. The three opening tour cards passed at 320, 375 and 1280 px.
+- [ ] **Deferred · Guided tour.** At 375 × 812, `scripts/test-tour-ui.py` fails on the starting lineup because the Playoffs button extends outside the frame. Reproduced identically on #157 and Round 17. Review the tour viewport separately. The later slides were not reached by this test.
+- **Untested.** Physical phones, real sign-in and live image hosts for Round 17. Local tests use Chromium, simulated accounts and image responses.
+- [ ] **Release.** Verify PR checks, base and head before merge. Merge approval is recorded. Wait for separate deployment approval because main automatically triggers Pages. After release compare the live homepage and retest 17A–D.
+
 ## Review 16 · Eras calendar feedback
 
 Review started on `review/eras-16-2193` in `review-eras-16` from #155 at `a7b8537c`. Owner approved the [Round 16 local build](docs/superpowers/plans/2026-12-29-eras-16.md) on `feature/eras-16-2193`. Keep publication, merge and deployment approvals separate.
@@ -26,9 +63,12 @@ On phone and desktop, choose Green Bay in Eras for 1992. Compare the game row be
 - **Story scope confirmed by owner.** Only games with their own story qualify, including all seven exact matches in the [franchise research](docs/franchise-stories-01.md#how-to-review-the-data). Those narratives and 21 existing league debuts match canonical game IDs. Games mentioned for context stay unmarked. The owner included the six narratives described as editorial proposals in this build. Research files and owner permissions are unchanged.
 - **Coverage.** A 390 px touch sweep opened and deselected all 28 games with a single stadium card. The registry offers a venue preview or dated reference image for 25. The 1921 Hagemeister Park story now includes a link to the Neville Public Museum photo from 1921 or 1922 through #156. Triangle Park (1920) and Universal Stadium (1930) still need imagery.
 - **Verification.** 17 Chromium suites and 17 Node checks passed. The photo test in `a6383e8` verified the nested viewer and credits at 320, 412 and 1280 px. The results, access, Time Machine, Visits, projection and bracket checks passed, including ten projected Chicago visits at Green Bay in 2027–36. Verified game story export, playback index, asset stamps, JavaScript syntax and whitespace.
-- **Untested.** Physical devices, real account sign-in and live third-party image delivery. Local tests use Chromium, simulated accounts and local image responses.
+- **Untested.** Physical devices and real account sign-in. Local tests use Chromium, simulated accounts and local image responses. Live image checks follow below.
 - [x] **Publication approval.** The owner approved publishing the Round 16 branch and opening a PR. Reconciled the backlog and styles with #156 at `046d1f8`, verified that Pages matched that base and regenerated asset versions.
-- [ ] **Release.** Verify the PR checks. Obtain separate merge and deployment approvals before changing main. Retest 16A–C on Pages after deployment.
+- [x] **Release.** [PR #157](https://github.com/nglenno18/nfl_schedule/pull/157) at `0ff4baa2` passed [archive checks](https://github.com/nglenno18/nfl_schedule/actions/runs/52691815550). With separate merge and deployment approvals, GitHub merged it into `046d1f8b` as `1a298ba9`. [Pages deployment](https://github.com/nglenno18/nfl_schedule/actions/runs/52692036369) succeeded. The merged files match the tested tree and the live homepage matches the merge. Local release record in `release-157` on `review/release-157-2193`.
+- [x] **Live 16A–B.** Signed-out Chromium at 412 and 1280 px passed the pinned team and date labels, full Green Bay 1992 calendar, three Milwaukee highlights, Nov 22 in Chicago, both scroll endpoints, deselection, opponent filtering, League → Fit and separate stadium controls. Simulated touch swipes and desktop wheel input moved the calendar while preserving the venue filter.
+- [x] **Live 16C.** At both widths, Green Bay’s 1921 debut and the 1940 Bears championship opened one expanded stadium inside the game story, including Why They Play. The 1921–22 Hagemeister choice, photo link and Bellevue connection were present. The Sep 17, 2000 game retained the normal Lambeau card and dated source. Tapping each game again deselected it.
+- [x] **Live images.** At 412 px, the 1940 game story loaded the Griffith Stadium reference from 1937 (960 × 739). The 2000 regular card loaded the December 1998 Lambeau reference (960 × 589). Both image hosts returned HTTP 200 and the credit buttons opened the viewer with image record links.
 
 ## Packers ballparks · Hagemeister to Bellevue and dated home views
 

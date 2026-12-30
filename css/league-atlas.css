@@ -21,10 +21,11 @@
 .season-map .season-calendar .tl-grid { width:min-content; }
 .season-map .season-calendar .tl-scroll { border-radius:0; border-inline:none; }
 .season-calendar .game-step {
-  display:flex; align-items:center; justify-content:center; border-top:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center;
 }
+.season-map .game-step button { min-width:44px; min-height:28px; line-height:1; }
 .season-calendar .game-step button {
-  min-width:44px; min-height:44px; padding:0; margin:0; background:none; color:var(--accent);
+  padding:0; margin:0; background:none; color:var(--accent);
   font:700 22px/1 system-ui,sans-serif;
 }
 .season-calendar .game-step .game-position {
@@ -40,7 +41,6 @@
   background:#ffedb9; color:#352506; box-shadow:inset 0 -4px #bd7500;
 }
 .season-map .season-calendar .filter-match.selected { outline-color:#124d83; }
-.season-map .season-calendar small { margin:0; padding:5px 8px; font-size:.72rem; }
 .season-map .season-calendar .tl-week { padding-block:.2rem; flex-direction:row; gap:4px; align-items:baseline; justify-content:center; }
 .season-map .season-calendar .season-stack .cell { padding:.28rem .125rem; gap:.15rem; }
 .season-map .season-calendar button:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }

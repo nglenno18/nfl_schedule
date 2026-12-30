@@ -46,7 +46,9 @@ def check_controls(page, width):
         expect(q(".season-calendar .tl-corner")).to_be_visible()
         row = q(".season-calendar .tl-scroll").bounding_box()
         games = q(".game-step").bounding_box()
-        assert row["y"] + row["height"] <= games["y"]
+        assert abs(row["y"] + row["height"] - games["y"]) < 1
+        assert games["height"] == 28, games
+        assert era.bounding_box()["height"] >= 44
         assert games["y"] + games["height"] <= era.bounding_box()["y"]
         # Show the lower part, then the entire map, then just fit the arrows at the bottom.
         for top in (150, 630, 835):

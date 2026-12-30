@@ -26,6 +26,10 @@ const FUTURE = {
   exploring: "Plans in talks",
   upgrades: "Upgrades planned",
 };
+const compactNames = {
+  "GEHA Field at Arrowhead Stadium": "Arrowhead Stadium",
+  "Empower Field at Mile High": "Empower Field"
+};
 const nf = new Intl.NumberFormat();
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -123,8 +127,14 @@ export function changing(facts, rows) {
 }
 
 // Shared map/tour disclosure. Each caller supplies facts for its own era.
-export function stadiumSummary({name,hosts,description,extras=[]}){
-  const title=el("span","sf-toggle-name",name?el("span",null,name):"Stadium facts");
+export function stadiumSummary({name,compactName,hosts,description,extras=[]}){
+  const title=el("span","sf-toggle-name",name?el("span",compactName?"sf-full-name":null,name):"Stadium facts");
+  if (compactName) {
+    const short = el("span", "sf-compact-name", compactName);
+    short.title = name;
+    short.setAttribute("aria-hidden", "true");
+    title.append(short);
+  }
   if(hosts)title.append(el("span","st-hosts",hosts));
   return el("summary",null,title,...extras,el("span","sf-toggle-sub muted",description),el("span","sf-more"));
 }
@@ -134,16 +144,20 @@ export function stadiumSummary({name,hosts,description,extras=[]}){
  * tap to expand. `title` shows the stadium name in the summary (on the map);
  * the Stadium List already names it.
  */
-export function factToggle(league, facts, r, { title = false, open = false, storeKey = null, showTag = title } = {}) {
+export function factToggle(league, facts, r, { title = false, open = false, storeKey = null, showTag = title, mapPick = false } = {}) {
   const f = facts?.stadiums[r.name];
   if (!f) return null;
   const d = el("details", `sf-toggle${title ? " titled" : ""}`);
   const tag = futureTag(f);
+  const status = tag && showTag ? el("span", `sf-tag sf-${f.future.status}`, tag) : null;
+  const roof = status && futureRoofChip(f);
+  const pair = mapPick && roof ? el("span", "sf-change-tags", status, roof) : null;
   d.append(stadiumSummary({
     name:title?r.name:null,
+    compactName:pair && compactNames[r.name],
     hosts:title?r.hosts.map(id=>league.teamById.get(id).name).join(" & "):null,
     description:`${nf.format(f.capacity)} seats · ${f.opened} · ${ROOF[f.roof]} · ${SURFACE[f.surface]}`,
-    extras:[tag&&showTag?el("span",`sf-tag sf-${f.future.status}`,tag):null,tag&&showTag?futureRoofChip(f):null]
+    extras:pair ? [pair] : [status, roof]
   }));
   // The modern map and tour use this disclosure, not the historical one.
   // Keep the full figure inside the details so it is hidden when collapsed.
