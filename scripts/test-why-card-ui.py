@@ -14,6 +14,16 @@ with sync_playwright() as pw:
         page.set_default_timeout(6500)
         q = page.locator
         base = "http://127.0.0.1:8124/#season="
+        page.goto(base+"1981&archiveTeam=CHI")
+        q('.season-calendar [data-game="1981-09-06-GB-CHI"]').click()
+        q(".archive-selected-game .match-division button").first.click()
+        members=q(".archive-selected-game .archive-members > div")
+        assert members.count()==5
+        for index in (0,1,3):
+            assert sorted(members.nth(index).locator("strong.playing").all_text_contents())==["Chicago Bears","Green Bay Packers"]
+        for index in (2,4):
+            assert members.nth(index).locator(".playing").count()==0
+            expect(members.nth(index).locator(".realigned")).to_have_text("Tampa Bay Buccaneers")
         page.goto(base+"2000&archiveTeam=CHI")
         q('.season-calendar [data-game="2000-09-03-CHI-MIN"]').click()
         card = q(".archive-selected-game .past-game[open]")

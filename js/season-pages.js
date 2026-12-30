@@ -38,7 +38,7 @@ export function seasonPages(years,initial, mapYear=null){
     touch=null;
   };
   const past=document.getElementById("past");
-  const api={show,year:initial};
+  const api={show,year:initial,singleSeason:years.length===1};
   function show(year){
     if(!years.includes(year))return;
     if(mapYear) year=mapYear;

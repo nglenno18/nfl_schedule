@@ -47,7 +47,8 @@ with sync_playwright() as pw:
             card.locator("summary").click()
             image = card.locator(".venue-photo img")
             image.wait_for()
-            assert image.get_attribute("src") == row["previewUrl"]
+            displayed = "http://localhost:8124/media/venues/soldier-field-1988.webp" if year == 1988 else row["previewUrl"]
+            assert image.get_attribute("src") == displayed
             assert image.get_attribute("alt") == row["alt"] and image.evaluate("i=>i.naturalWidth>0")
             assert card.evaluate("n=>n.scrollWidth<=n.clientWidth+1")
             assert card.locator(".venue-credit").inner_text() == row["byline"]

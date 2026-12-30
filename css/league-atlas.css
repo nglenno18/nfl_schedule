@@ -1,22 +1,24 @@
 /* Keep the full toolbar inside the space reserved by routeFrame. */
 #past .season-map .atlas-zoom button { min-height:35px; min-width:44px; padding:0 3px; }
 #past .season-map .atlas-zoom .atlas-league { font-size:.69rem; }
-.season-map[data-league] { --atlas-height:clamp(315px,37vw,425px); }
 .season-map[data-league] :is(.atlas-key,.season-map-heading) { display:none; }
-.league-tools { background:#edf3f6; color:#152b40; font:700 .8rem system-ui,sans-serif; padding:5px 8px; }
-.league-tools > div { display:flex; justify-content:center; align-items:center; gap:4px; flex-wrap:wrap; }
-.league-tools > div:empty { display:none; }
-.league-tools > div:not(:first-child,:empty) { margin-top:4px; }
-.league-tools .league-mode { flex-wrap:nowrap; }
-.league-tools .league-mode button { flex:1; max-width:240px; }
-.league-tools :is(button,select) { border:1px solid #93a8b7; background:#fff; color:#13354a; font:inherit; min-height:39px; border-radius:6px; padding:3px 7px; cursor:pointer; }
-#past .league-tools .league-more { width:100px; min-width:0; padding:3px 4px; font:inherit; }
-.league-tools button[aria-pressed=true] { background:#15536c; color:#fff; }
-.league-tools :is(button,select):focus-visible { outline:3px solid #db7304; }
-.league-tools .league-choice:disabled { cursor:default; background:#dee7ee; color:#485662; }
 .league-pin { cursor:pointer; }
 .league-pin:focus-visible .league-target { stroke:#102b3f; stroke-width:3; }
-@media(max-width:520px){
-  .league-tools .league-mode button { padding-inline:3px; }
-  #past .league-tools .league-more { width:90px; }
+/* Transient actions when a pin has more than one possible destination. */
+.league-choices:not(:empty) {
+  position:absolute; inset:auto 6px 6px; z-index:5;
+  display:flex; gap:5px; justify-content:center; flex-wrap:wrap; padding:5px;
+  max-height:50%; overflow:auto; background:var(--card); border:1px solid var(--line);
+  border-radius:8px; box-shadow:0 2px 8px #10294144;
 }
+.season-map .league-choice { font:700 .82rem/1.2 system-ui,sans-serif; padding:5px 9px; }
+.season-map .league-choice:disabled { opacity:.7; cursor:default; }
+.season-map .league-choice[aria-pressed=true] { background:var(--accent); color:var(--accent-fg); }
+#past .season-map .season-calendar {
+  margin:0; background:var(--card); color:var(--fg); font:inherit;
+}
+.season-map .season-calendar .tl-scroll { border-radius:0; border-inline:none; }
+.season-map .season-calendar small { margin:0; padding:5px 8px; font-size:.72rem; }
+.season-map .season-calendar .tl-week { padding-block:.2rem; flex-direction:row; gap:4px; align-items:baseline; justify-content:center; }
+.season-map .season-calendar .season-stack .cell { padding:.28rem .16rem; gap:.15rem; }
+.season-map .season-calendar .cell:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }

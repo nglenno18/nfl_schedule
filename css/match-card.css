@@ -107,6 +107,11 @@ button.pl-bg { cursor:pointer; font-family:inherit; width:100%; }
 }
 .why-preview .era-mark.playing { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
 .why-preview .archive-members { flex-basis:100%; font-size:.8rem; overflow-wrap:anywhere; }
+.archive-members .playing {
+  font-weight:800; color:var(--fg); background:color-mix(in srgb,var(--accent) 14%,transparent);
+  box-decoration-break:clone; -webkit-box-decoration-break:clone; border-radius:3px; padding:0 .12em;
+}
+.archive-members .realigned { color:var(--fg); text-decoration:underline dotted; text-underline-offset:3px; }
 .why-preview .archive-members div+div { margin-top:.25rem; color:var(--muted); }
 :is(.why-preview,.why) .series-other {
   display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;

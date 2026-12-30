@@ -61,6 +61,23 @@ export function periodPhoto(...args){
   return periodViews(...args)[0];
 }
 
+// Display-only references must never increase verified period coverage.
+// Rank by the photo's own year (or earliest dated estimate), not by the
+// last season of a structural interval. Keep the original caption and date.
+export function displayViews(id,year,a,b,gameId){
+  const views=periodViews(id,year,a,b,gameId);
+  if(!Number.isInteger(year)||views.some(p=>p.kind!=="program"))return views;
+  const target=a==null?year:Math.max(a,Math.min(year,b));
+  // The registry retains one ID across the Soldier Field rebuild. The Bears
+  // played elsewhere in 2002. A January playoff still uses its season year.
+  if(id==="soldier-field"&&target===2002)return views;
+  const candidates=(bySite.get(id)??[]).filter(p=>!p.gameId&&!p.kind&&
+    (id!=="soldier-field"||(p.year<2002)===(target<2002)));
+  const [nearest]=candidates.sort((x,y)=>Math.abs(x.year-target)-Math.abs(y.year-target)||x.year-y.year);
+  if(nearest)views.push({...nearest,reference:true,caption:"Reference · "+nearest.caption});
+  return views;
+}
+
 const packers="https://www.packers.com/news/";
 const milwaukee=packers+"part-ii-from-state-fair-park-to-county-stadium";
 const earlier=packers+"letters-to-lee-remmel-2452860";

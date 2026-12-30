@@ -21,59 +21,116 @@ def pinch(page, svg, distances):
     session.detach()
 
 
+def box(svg):
+    return list(map(float, svg.get_attribute("viewBox").split()))
+
+
+def anchor(view, u=.5, v=.5):
+    return view[0] + view[2]*u, view[1] + view[3]*v
+
+
+def widened(svg, start, factor, u=.5, v=.5):
+    svg.evaluate("()=>new Promise(requestAnimationFrame)")
+    end = box(svg)
+    assert abs(end[2] / start[2] - factor) < .01, (start, end, factor)
+    # Tolerate one pixel of touch rounding at the new scale.
+    scale = end[2] / svg.bounding_box()['width']
+    for a, b in zip(anchor(start, u, v), anchor(end, u, v)):
+        assert abs(a - b) < scale * 2, (a, b, scale)
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     for width in (390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 850},
                                 has_touch=True, reduced_motion="reduce")
         page.route(re.compile("^https://"), lambda request: request.abort())
-        page.set_default_timeout(8000)
+        page.set_default_timeout(4500)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
         q = page.locator
-        for season in (1995, 2000):
+        svg = q(".atlas-canvas svg")
+        fit = q(".atlas-fit")
+        league = q(".atlas-league")
+        choices = q(".league-choice")
+        for season in (1981, 1995, 2000):
             page.goto(f"http://127.0.0.1:8124/#season={season}&archiveTeam=CHI")
             q(".route-pin.selected").wait_for()
-            svg = q(".atlas-canvas svg")
-            fit = q(".atlas-fit")
             fit.tap()
-            route = svg.get_attribute("viewBox")
-            q(".atlas-league").tap()
-            pins = q(".league-pin")
-            pins.first.wait_for()
-            overview = svg.get_attribute("viewBox")
-            count = pins.count()
-            assert count > 4
+            route = box(svg)
+            page.get_by_role("button", name="Zoom out", exact=True).tap()
+            widened(svg, route, 1.25)
+            expect(q(".route-pin.selected")).to_have_count(1)
+            svg.press("Home")
+            svg.press("-")
+            widened(svg, route, 1.25)
             for gesture in ((200, 100), (200, 184, 170, 158, 142, 126, 114, 100)):
                 fit.tap()
-                expect(svg).to_have_attribute("viewBox", route)
                 pinch(page, svg, gesture)
-                expect(svg).to_have_attribute("viewBox", overview, timeout=1250)
-                assert pins.count() == count
-            # A separate gesture should still zoom the league normally.
+                widened(svg, route, 2)
+                expect(q(".season-map[data-league]")).to_have_count(1)
             pinch(page, svg, (125, 180))
-            expect(svg).not_to_have_attribute("viewBox", overview)
+            widened(svg, route, 2*125/180)
+            # A trackpad gesture keeps its off-center anchor across the overlay switch.
             fit.tap()
-            expect(svg).to_have_attribute("viewBox", route)
-            pinch(page, svg, (200, 192, 185))
-            expect(pins).to_have_count(0)
-            svg.press("Home")
-            expect(svg).to_have_attribute("viewBox", route)
-            svg.press("-")
-            expect(svg).to_have_attribute("viewBox", overview)
-            svg.press("Home")
-            expect(svg).to_have_attribute("viewBox", route)
-            # Trackpads send a stream of Ctrl+wheel events for a single pinch.
             svg.evaluate("""e=>{
                 const r=e.getBoundingClientRect()
-                for(let i=0;i<6;i++)e.dispatchEvent(new WheelEvent('wheel',{
-                    deltaY:45,ctrlKey:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2
+                for(let i=0;i<5;i++)e.dispatchEvent(new WheelEvent('wheel',{
+                    deltaY:18,ctrlKey:true,clientX:r.x+r.width*.35,clientY:r.y+r.height*.6
                 }))
             }""")
-            expect(svg).to_have_attribute("viewBox", overview, timeout=1250)
-            assert pins.count() == count
+            svg.evaluate("()=>new Promise(requestAnimationFrame)")
+            end = box(svg)
+            assert 1 < end[2] / route[2] < 3
+            widened(svg, route, end[2] / route[2], .35, .6)
             fit.tap()
-            expect(svg).to_have_attribute("viewBox", route)
+            svg.evaluate("()=>new Promise(requestAnimationFrame)")
+            assert box(svg) == route
             # Scrolling down the page over an unfocused map must still work.
             assert svg.evaluate("""e=>e.dispatchEvent(new WheelEvent('wheel',{deltaY:100,cancelable:true}))""")
-            print("Fit, deliberate pinch, input reset and wheel passed", season, width)
+            league.tap()
+            overview = box(svg)
+            assert overview[2] > route[2] * 3
+            cluster = q(".league-pin").filter(has=q("text")).first
+            cluster.wait_for()
+            if width == 390:
+                cluster.tap()
+            else:
+                cluster.press("Enter")
+            assert box(svg)[2] < overview[2] / 2
+            assert q(".league-pin").count() > 1
+            assert not choices.count()
+            fit.tap()
+            expect(q(".route-pin.selected")).to_have_count(1)
+            if season == 1981:
+                # Candlestick and Oakland share a dot on the full travel leg.
+                game = "1981-09-13-CHI-SF"
+                q(f'.season-calendar [data-game="{game}"]').tap()
+                fit.tap()
+                cluster = q('.game-pin[aria-label*="Candlestick"][aria-label*="Oakland"]')
+                cluster.wait_for()
+                before = box(svg)
+                cluster.tap()
+                assert box(svg)[2] < before[2] / 2
+                expect(q(".season-map")).to_have_attribute("data-game", game)
+                assert q('.game-pin[data-site="candlestick-park"]').count()
+                assert q('.game-pin[data-site="oakland-alameda-county-coliseum"]').count()
+            print("Gradual anchored zoom, League, cluster and Fit passed", season, width)
+
+        # Selecting a numbered group zooms to the area. Choosing coincident
+        # grounds requires an explicit second action. Neither changes filters.
+        page.goto("http://127.0.0.1:8124/#season=1956&archiveTeam=GB")
+        group = q('.route-pin[data-group="1,3,8"], .route-pin[data-group="1,2,3,8"]').first
+        group.wait_for()
+        start = box(svg)
+        original = q(".season-stop").inner_text()
+        group.press("Enter")
+        assert box(svg)[2] < start[2] / 2
+        assert q(".season-stop").inner_text() == original
+        q('.route-pin[data-group="1,3"]').tap()
+        expect(choices).to_have_count(2)
+        svg.press("Home")
+        expect(choices).to_have_count(0)
+        assert not errors, errors
         page.close()
     browser.close()

@@ -47,6 +47,7 @@ def image(route):
 with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_port}/#season="
+    local_1994 = f"http://127.0.0.1:{server.server_port}/media/venues/soldier-field-1994.webp"
     proxy = os.getenv("HTTPS_PROXY")
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"),
                                  **({"proxy": {"server": proxy, "bypass": "localhost,127.0.0.1"}} if proxy and not cache else {}))
@@ -84,23 +85,26 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
                 expect(photo).to_be_visible()
                 print(width,"4D delayed account and enlarged Soldier Field passed",flush=True)
             card = q(".season-stop .venue-card")
-            expect(card.locator(".venue-thumb")).to_have_attribute("src", row["previewUrl"])
+            displayed = local_1994 if site == "soldier-field" else row["previewUrl"]
+            expect(card.locator(".venue-thumb")).to_have_attribute("src", displayed)
             card.locator("summary").tap()
             card.locator(".venue-enlarge").tap()
             dialog = q(".venue-viewer")
             expect(card.locator(".venue-credit")).to_have_text(row["byline"])
             expect(dialog.locator("p")).to_contain_text(row["credit"])
             expect(dialog.locator("b")).to_have_text(row["caption"])
-            expect(dialog.locator("img")).to_have_attribute("src", row["previewUrl"])
+            expect(dialog.locator("img")).to_have_attribute("src", displayed)
+            if site == "soldier-field":
+                expect(dialog.get_by_role("link", name="Full resolution")).to_have_attribute("href", row["previewUrl"])
             expect(dialog.get_by_role("link", name="Image record")).to_have_attribute("href", row["sourcePage"])
             if row.get("license"):
                 expect(dialog.get_by_role("link", name=row["license"][0])).to_have_attribute("href", row["license"][1])
             page.wait_for_function("document.querySelector('.venue-viewer img')?.naturalWidth > 0")
             assert dialog.evaluate("n=>n.scrollWidth<=n.clientWidth+1")
-            print(width, game, row["caption"], statuses.get(row["previewUrl"]),
+            print(width, game, row["caption"], statuses.get(displayed,"local"),
                   dialog.locator("img").evaluate("n=>[n.naturalWidth,n.naturalHeight]"), flush=True)
             page.keyboard.press("Escape")
         assert not errors, errors
-        assert all(statuses.get(u) in (200, 304) for u in by_url), statuses
+        assert all(statuses.get(u) in (200, 304) for u in by_url if by_url[u]["id"] != "soldier-field"), statuses
         page.close()
     browser.close()

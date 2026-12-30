@@ -13,6 +13,7 @@ def check_tree(root, games, byes, conferences=True):
     assert root.locator(".era-match:visible").count() == games
     assert root.locator(".era-bye:visible").count() == byes
     assert root.locator(".title-game .super-bowl-mark").count() == int(conferences)
+    assert root.locator(".title-game a").count()==0
     title = root.locator(".title-game").bounding_box()
     wings = root.locator(".playoff-wing")
     for i, label in enumerate(("AFC", "NFC")):
@@ -50,23 +51,43 @@ with sync_playwright() as pw:
         errors=[]
         page.on("pageerror", lambda e:errors.append(str(e)))
         q=page.locator
-        for year, games, byes in [(1941,2,0), (1969,3,0), (1970,7,0), (1978,9,6), (1982,15,0), (1994,11,4)]:
+        for year, games, byes in [(1941,2,0), (1969,3,0), (1970,7,0), (1978,9,6), (1981,9,6), (1982,15,0), (1994,11,4)]:
             page.goto(f"http://localhost:8124/#season={year}&archiveTeam=GB")
             page.wait_for_function(f"document.querySelector('#past-year')?.value==='{year}'")
             q(".season-evidence[open] .title-game").wait_for()
             check_tree(q(".era-bracket"),games,byes,year>=1970)
+            if year==1981:
+                mark=q(".super-bowl-mark")
+                expect(mark).to_have_accessible_name("Super Bowl XVI")
+                logo=mark.locator("img")
+                expect(logo).to_be_visible()
+                logo.evaluate("img=>img.decode()")
+                box=logo.bounding_box()
+                title=q(".title-game").bounding_box()
+                assert abs((box["x"]+box["width"]/2)-(title["x"]+title["width"]/2))<1
+                assert box["width"]>=90 and box["height"]>=38
+                # A missing asset must restore the readable title without an error icon.
+                logo.evaluate("img=>img.src='data:image/svg+xml,invalid'")
+                expect(logo).to_have_count(0)
+                expect(mark.locator("strong")).to_be_visible()
+                assert mark.locator("strong").bounding_box()["width"]>45
             if year==1994:
                 # Wild card #4 Green Bay advanced to play Dallas, not the other NFC game.
                 assert q('.playoff-rounds path[data-club="GB"][data-target="GB,DAL"]').count()==1
                 assert not q(".archive-ranks").evaluate("el=>el.open")
-        for year,edition,spots in [(2010,"XLV",6),(2015,"50",6),(2020,"LV",7),(2025,"LX",7)]:
+        for year,edition,spots in [(2010,"XLV",6),(2011,"XLVI",6),(2012,"XLVII",6),(2015,"50",6),(2020,"LV",7),(2025,"LX",7)]:
             page.goto(f"http://localhost:8124/#season={year}&teams=CHI")
             q(f'#schedule .timeline[data-season-page="{year}"]').first.wait_for()
             q("#playoffs-open").click()
             q(f'.pl-dialog .playoff-tree[data-season="{year}"]').wait_for()
             check_tree(q(".pl-dialog .rot-body"),spots*2-1,2*(8-spots))
             expect(q(".super-bowl-mark strong")).to_have_text("Super Bowl "+edition)
-            assert f"/{year}/" in q(".super-bowl-mark a").get_attribute("href")
+            expect(q(".super-bowl-mark")).to_have_accessible_name("Super Bowl "+edition)
+            if year in (2011,2012):
+                expect(q(".super-bowl-mark img")).to_be_visible()
+                q(".super-bowl-mark img").evaluate("img=>img.decode()")
+            else:
+                assert q(".super-bowl-mark img").count()==0
             assert not q(".pl-ranks[open]").count()
             assert not q(".pl-row:visible").count()
             q(".pl-dialog .title-game .era-match").press("Enter")
