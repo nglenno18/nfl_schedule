@@ -16,7 +16,7 @@ with sync_playwright() as pw:
         assert not q(".season-map input[type=range]").count()
         q(".season-calendar button.cell").nth(3).tap()
         q(".venue-track button").filter(has_text="1957–1964").tap()
-        expect(q(".game-position")).to_have_text("4 / 12")
+        expect(q(".game-counter")).to_have_text("Game 4 of 12")
         expect(q(".stadium-step")).to_contain_text("Home 1957–1964")
         controls = q(".season-controls")
         assert controls.evaluate("""c=>c.scrollWidth<=c.clientWidth+1 && c.offsetHeight<=50 &&
@@ -42,7 +42,7 @@ with sync_playwright() as pw:
         q(".game-position").tap()
         expect(q(".season-map")).to_have_attribute("data-game",q(".season-calendar button.cell").nth(3).get_attribute("data-game"))
         q(".season-next").tap()
-        expect(q(".game-position")).to_have_text("5 / 12")
+        expect(q(".game-counter")).to_have_text("Game 5 of 12")
         q(".stadium-step button").first.tap()
         expect(q(".season-stop")).to_contain_text("Milwaukee County Stadium")
         assert not errors, errors

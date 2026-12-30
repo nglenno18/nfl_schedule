@@ -71,6 +71,7 @@ def check(browser, origin, width):
     card.get_by_text("City Stadium", exact=True).wait_for()
     assert stat("Seats · 1960") == "32,154" and stat("Games · 1960") == "4"
     assert stat("Renamed") == "1965" and not card.locator(".venue-photo").count()
+    card.locator(".venue-source-toggle").click()
     assert card.locator('.venue-more a[href*="lambeaus-return-to-green-bay"]').is_visible()
     visit("Lambeau Field")
     assert stat("Former name") == "City Stadium"

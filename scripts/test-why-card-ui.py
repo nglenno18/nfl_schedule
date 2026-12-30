@@ -73,6 +73,8 @@ with sync_playwright() as pw:
             summary.click()
             expect(card.get_by_text("Home designation disputed", exact=True)).to_be_visible()
             expect(why.locator(".era-mark")).to_have_count(0)
+            expect(card.locator(".venue-more a[href*=nflskybox]").first).to_be_hidden()
+            card.locator(".venue-source-toggle").click()
             expect(card.locator(".venue-more a[href*=nflskybox]").first).to_be_visible()
             page.goto(base+"2026&teams=CHI")
             q('#schedule [data-game="2026-REG-CHI-BUF"]').click()

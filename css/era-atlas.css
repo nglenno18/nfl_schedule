@@ -57,7 +57,11 @@
 #past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-zoom,.league-choices,.season-controls) button:focus-visible {
   outline:3px solid #ffe19b; outline-offset:-4px;
 }
-.season-map:is([data-era="1990"],[data-era="2000"]) .season-controls { background:none; margin-inline:0; }
+#past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.season-controls,.season-calendar) { margin-inline:0; }
+.season-map:is([data-era="1990"],[data-era="2000"]) .season-controls { background:none; }
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .game-step :is(.season-prev,.season-next) {
+  background:var(--atlas-face); border-color:var(--atlas-line); box-shadow:var(--atlas-edge); color:#0a0c15;
+}
 .season-map:is([data-era="1990"],[data-era="2000"]) .season-stop>small { color:inherit; }
 .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-context { top:6px; }
 .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-context,.season-map-heading,.atlas-key,.atlas-north) {

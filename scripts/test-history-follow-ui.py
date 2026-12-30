@@ -39,9 +39,9 @@ with sync_playwright() as pw:
         rail = q(".season-calendar .tl-scroll")
         if width == 375:
             rail.evaluate("s=>s.scrollLeft=s.scrollWidth")
-            expect(q(".game-position")).to_have_text("13 / 13")
+            expect(q(".game-counter")).to_have_text("Game 13 of 13")
             rail.evaluate("s=>s.scrollLeft=0")
-            expect(q(".game-position")).to_have_text("1 / 13")
+            expect(q(".game-counter")).to_have_text("Game 1 of 13")
         q('.cell[data-game="1960-11-20-LAR-GB"]').click()
         assert card.bounding_box()["height"] <= 84
         expect(card.locator(".venue-photo img")).to_be_hidden()

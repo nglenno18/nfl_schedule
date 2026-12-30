@@ -94,7 +94,7 @@ function enlarge(card,photos,img){
 }
 
 // Insert the figure and credit together only after the image loads.
-function showPhoto(card,body,foot,photos){
+function showPhoto(card,body,foot,photos,compact){
   const [photo]=photos;
   if(!card.isConnected||!photo)return;
   const img=new Image();
@@ -106,22 +106,52 @@ function showPhoto(card,body,foot,photos){
     const view=()=>enlarge(card,photos,img);
     const button=action("",view);
     button.className="venue-enlarge";
-    button.setAttribute("aria-label","Enlarge archived image · "+photo.caption);
-    button.append(img,el("span","",photo.caption+" ↗︎"));
+    button.setAttribute("aria-label","Enlarge archived image · "+photo.caption+(compact?" · "+photo.byline:""));
+    const caption=el("span","",photo.caption+" ↗︎");
+    if(compact){
+      caption.append(el("small","venue-credit",photo.byline));
+    }else{
+      const credit=action(photo.byline,view);
+      credit.className="venue-credit";
+      foot.prepend(credit);
+    }
+    button.append(img,caption);
     figure.append(button);
     body.prepend(figure);
-    const credit=action(photo.byline,view);
-    credit.className="venue-credit";
-    foot.prepend(credit);
   };
-  img.onerror=()=>showPhoto(card,body,foot,photos.slice(1));
+  img.onerror=()=>showPhoto(card,body,foot,photos.slice(1),compact);
   img.src=imageUrl(photo);
 }
 
-function historyFacts(record,year,count,seats){
+// Keep a single disclosure stable as dated stadium facts load after game sources.
+function venueSupport(){
+  const bar=el("div","venue-support");
+  const panel=el("div","venue-source-panel");
+  const toggle=action("",()=>{
+    panel.hidden=!panel.hidden;
+    toggle.setAttribute("aria-expanded",String(!panel.hidden));
+  });
+  toggle.className="venue-source-toggle";
+  toggle.setAttribute("aria-expanded","false");
+  panel.hidden=toggle.hidden=true;
+  panel.append(el("div","game-refs"),el("div","history-refs"));
+  bar.append(toggle,panel);
+  return bar;
+}
+
+export function setVenueSources(bar,group,refs){
+  const panel=bar.querySelector(".venue-source-panel");
+  const toggle=bar.querySelector(".venue-source-toggle");
+  panel.querySelector("."+group+"-refs").replaceChildren(refs);
+  const count=panel.querySelectorAll("a").length;
+  toggle.hidden=!count;
+  toggle.textContent="Sources ("+count+")";
+}
+
+function historyFacts(record,year,count,seats,support){
   const fragment=document.createDocumentFragment();
   const line=text=>fragment.append(el("small","",text));
-  if(count)line(count+" documented "+(count===1?"game":"games")+" here in "+year);
+  if(count&&!support)line(count+" documented "+(count===1?"game":"games")+" here in "+year);
   const dates=[["Opened",record.opened],["Closed",record.closed],["Demolished",record.demolished]]
     .filter(([,date])=>date).map(([label,date])=>label+" "+date);
   if(dates.length)line(dates.join(" · "));
@@ -133,11 +163,12 @@ function historyFacts(record,year,count,seats){
   for(const href of record.sources){
     let url;
     try{url=new URL(href);}catch{continue;}
-    if(references.childElementCount)references.append(" · ");
+    if(!support&&references.childElementCount)references.append(" · ");
     const label=record.labels?.[href]??url.hostname.replace(/^www\./,"");
     references.append(link(label+" ↗︎",href));
   }
-  if(references.childElementCount)fragment.append(references);
+  if(support)setVenueSources(support,"history",references);
+  else if(references.childElementCount)fragment.append(references);
   return fragment;
 }
 
@@ -189,7 +220,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     const more=el("details","venue-more sf-toggle titled");
     const summary=stadiumSummary({name:"Venue unknown",description:"No location recorded"});
     summary.className="venue-body";
-    more.append(summary,el("div","venue-foot"));
+    more.append(summary,el("div","venue-foot"),venueSupport());
     card.append(more);
     return card;
   }
@@ -210,6 +241,8 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   const period=el("div","venue-period");
   const foot=el("div","venue-foot");
   more.append(toggle,period,foot,evidence);
+  const support=!match&&(gameId||timeline)?venueSupport():null;
+  if(support)more.append(support);
   card.append(more);
   function render(register){
     const record=venueRecord(site,opened,register);
@@ -218,7 +251,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     if(seats)details.push(seats.seats.toLocaleString("en-US")+" seats ("+seats.year+")");
     if(record.opened)details.push("Opened "+String(record.opened).slice(0,4));
     description.textContent=details.filter(Boolean).join(" · ");
-    evidence.replaceChildren(historyFacts(record,year,count,seats));
+    evidence.replaceChildren(historyFacts(record,year,count,seats,support));
     if(!evidence.childElementCount&&timeline){
       const span=a===b?a:a+"–"+b;
       evidence.append(el("small","",(curated?"Home period · ":"Designated home games · ")+span));
@@ -266,7 +299,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   async function load(){
     if(!card.isConnected||started)return;
     started=true;
-    showPhoto(card,period,foot,photos);
+    showPhoto(card,period,timeline&&support?support:foot,photos,gameId&&!match);
     photos=[];
     const register=await facilityEvidence();
     if(register&&card.isConnected)render(register);
@@ -411,10 +444,20 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus,rest
     center(items[i]);
     focus(stops,i,open,curated,pause,initial);
   }
+  function activeStop(games,mappedOnly){
+    const active=stops.filter(s=>(!mappedOnly||s.point)&&s.a<=year&&year<=s.b);
+    // When two home tenures overlap, prefer the documented game site.
+    const first=games.find(g=>g.site?.id&&!g.neutral&&!g.venueEvidence?.designationDisputed&&
+      active.some(s=>s.site.id===g.site.id));
+    return active.find(s=>first&&s.site.id===first.site.id)??active[0];
+  }
+  close.navigation=(games,bind)=>{
+    if(!stops.length)return;
+    const home=activeStop(games,false)??stops.findLast(s=>s.b<year)??stops[0];
+    bind(stops,stops.indexOf(home),open,curated);
+  };
   close.overview=games=>{
-    const active=stops.filter(s=>s.point&&s.a<=year&&year<=s.b);
-    const first=games.find(g=>g.site?.id&&active.some(s=>s.site.id===g.site.id));
-    const home=active.find(s=>first&&s.site.id===first.site.id)??active[0];
+    const home=activeStop(games,true);
     if(home)open(stops.indexOf(home),false,true);
   };
   return close;
