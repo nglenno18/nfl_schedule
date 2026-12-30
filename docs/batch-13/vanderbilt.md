@@ -1,0 +1,20 @@
+# Vanderbilt Stadium, Nashville · 1998 only
+
+**Eight named cards remain open.** The archive uses `research-firstbankstadium` and the period name Vanderbilt Stadium. The [Titans’ venue history](https://www.tennesseetitans.com/history/stadium-history) also calls it Dudley Field. The [1998 Oilers guide, PDF pages 315–16](https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTENTMG-1998-tennessee-titans-media-guide.pdf#page=315) dates the lease to April 24 and describes a one-season move into the campus stadium with a football capacity of 41,600. Exclude the 1997 Memphis Liberty Bowl, the East Bank site opened in 1999 as Adelphia Coliseum and later FirstBank branding. No previously approved image was found for this ID at the checked base.
+
+## What changed
+
+- **1980–81**. Vanderbilt [reconstructed most of the old field](https://vucommodores.com/firstbankstadium-history). The Fred Russell Press Box was added. The Oilers guide documents its 17,000 square feet, four levels and two elevators in 1998. The 1922 horseshoe cannot establish this later structure.
+- **1998**. The [university timeline, PDF page 13](https://vucommodores.com/wp-content/uploads/2023/01/Final-Files.pdf#page=13) places the new north-end video screen in the last season of the older synthetic surface. No exact screen commissioning date established. Avoid inferring every game’s equipment or field decoration.
+- **1999**. [Vanderbilt’s turf manager](https://vucommodores.com/news/2012/04/13/stadium-prepares-to-revert-to-artificial-turf-2) describes removing the AstroTurf in 1999. [The university’s separate account](https://vucommodores.com/news/2011/07/06/vanderbilt-stadium-turf-removal) agrees. These take precedence over the [secondary listing of grass for 1998](https://www.pro-football-reference.com/stadiums/NAS99.htm).
+- **2008 onward**. The [first upgrade phase](https://vucommodores.com/news/2008/05/19/athletics-announces-facility-upgrade-plan-br-i-view-videos-photos-and-more-i) included facade, concourse and press tower paint work. Later [north hillside work](https://vucommodores.com/news/2012/04/04/hillside-seating-coming-to-vanderbilt-stadium), the 2022 renaming and subsequent end-zone reconstruction preclude using present-day imagery.
+
+## Four [holds](vanderbilt-holds.json)
+
+The strongest matching period reference is Vanderbilt's [1991 season photograph](https://storage.googleapis.com/vucommodores-prod/2012/12/1991_fb_field_41212.jpg). The synthetic field and press tower are visible, while the later north board is outside the frame. The university gives no item-specific reuse grant. Seek permission or a licensed equivalent from the [university archive](https://www.library.vanderbilt.edu/specialcollections/universityarchives/vanderbiltphotographicarchives/). The [Titans’ stadium graphic](https://static.clubs.nfl.com/image/upload/f_auto/titans/mvbw0avz63w94sqt25vf) supports the shape of the press tower. The graphic’s 1998 label identifies the tenure, not a verified exposure. The [club terms](https://www.tennesseetitans.com/about-us/terms-of-use) reserve reuse.
+
+[Dieckhmj’s public-domain photograph](https://commons.wikimedia.org/wiki/File:Vanderbilt_Stadium.jpg) is dated October 21, 2006 by EXIF, uploaded in January 2007. Both its 960 px preview and original returned through web retrieval. The full frame prominently shows later grass. A separate detail of the press box may warrant review against the two earlier views. The university marks differ. No crop was produced and neither the original nor a detail is included in projected coverage.
+
+[Metro’s 1996 aerial service](https://maps.nashville.gov/arcgis/rest/services/Imagery/1996Imagery_WGS84/MapServer) has conflicting collection metadata, a copyright field naming Metro GIS and Kucera International and no verified reuse grant. The [Metro terms](https://www.nashville.gov/departments/government/terms-service) do not establish permission for this layer. No aerial pixels verified. The university and team pictures above were visually inspected. No live application or browser delivery test.
+
+No proposed records or activation.

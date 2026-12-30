@@ -1,0 +1,181 @@
+{
+  "rejected": [
+    {
+      "file": "a/a9/Soldier_Field_Chicago_aerial_view.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "a/ab/Where_Is_Everyone%3F.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "f/ff/Metropolitan_Stadium_1963.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "b/bf/Metropolitan_Stadium_1981.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "b/b4/1983-APRIL-SF-GIANTS-ROLL-KC64_0034_%288252283340%29.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "3/34/CandlestickCFB.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "usf-gandy-g34-00240.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "d/db/Texas_Stadiumexte.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "3/34/Kansas_City_Arrowhead_Stadium.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "f/fb/Arrowhead_Stadium%2C_Kansas_City%2C_Missouri%2C_US.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "1/12/19981213_05_Lambeau_Field.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "e/e3/Lambeau_Field.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "2/26/Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_%2831664331660%29.jpg",
+      "check": "archive interval"
+    },
+    {
+      "file": "whaifinder/Milwaukee_WI_WX_8_728_19370726.jpg",
+      "check": "file or endpoint"
+    }
+  ],
+  "rows": 16492,
+  "photos": 2802,
+  "illustrated": 2829,
+  "risks": {
+    "lambeau-field": {
+      "games": 169,
+      "years": [
+        1957,
+        1958,
+        1959,
+        1960,
+        1961,
+        1962,
+        1963,
+        1964,
+        1965,
+        1966,
+        1967,
+        1968,
+        1969,
+        1970,
+        1971,
+        1972,
+        1973,
+        1974,
+        1975,
+        1976,
+        1977,
+        1978,
+        1979,
+        1980,
+        1981,
+        1982,
+        1983,
+        1984,
+        1985,
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994
+      ],
+      "fileChanges": 0
+    },
+    "metropolitan-stadium": {
+      "games": 2,
+      "years": [
+        1959
+      ],
+      "fileChanges": 2
+    },
+    "geha-field-at-arrowhead-stadium": {
+      "games": 141,
+      "years": [
+        1972,
+        1973,
+        1974,
+        1975,
+        1976,
+        1977,
+        1978,
+        1979,
+        1980,
+        1981,
+        1982,
+        1983,
+        1984,
+        1985,
+        1986,
+        1987,
+        1988,
+        1989,
+        1990
+      ],
+      "fileChanges": 141
+    },
+    "pontiac-silverdome": {
+      "games": 75,
+      "years": [
+        1975,
+        1976,
+        1977,
+        1978,
+        1979,
+        1980,
+        1981,
+        1982,
+        1983,
+        1984
+      ],
+      "fileChanges": 75
+    },
+    "candlestick-park": {
+      "games": 103,
+      "years": [
+        1976,
+        1977,
+        1978,
+        1986,
+        1987,
+        1988,
+        1989,
+        1990,
+        1991,
+        1992,
+        1993,
+        1994
+      ],
+      "fileChanges": 103
+    }
+  },
+  "playoffs": 39,
+  "aliases": {
+    "New Era Field": 4,
+    "Mercedes-Benz Superdome": 1,
+    "TIAA Bank Stadium": 1
+  }
+}

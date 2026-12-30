@@ -1,0 +1,609 @@
+{
+  "archiveIds": 167,
+  "ids": 176,
+  "unknownGames": 25,
+  "historical": {
+    "games": 16492,
+    "photo": 2108,
+    "event": 70,
+    "reference": 13374,
+    "program": 27,
+    "illustration": 8,
+    "illustrated": 2135,
+    "afterPhoto": 2802,
+    "afterIllustrated": 2829
+  },
+  "mobileFiles": {
+    "total": 328,
+    "general": 228,
+    "generalFailures": 28,
+    "otherFailures": 32
+  },
+  "gains": [
+    {
+      "id": "pontiac-silverdome",
+      "from": 1985,
+      "to": 2001,
+      "capture": "2006-02-05",
+      "seasons": 17,
+      "games": 137
+    },
+    {
+      "id": "metropolitan-stadium",
+      "from": 1961,
+      "to": 1964,
+      "capture": "1963",
+      "seasons": 3,
+      "games": 21
+    },
+    {
+      "id": "metropolitan-stadium",
+      "from": 1965,
+      "to": 1981,
+      "capture": "1981",
+      "seasons": 17,
+      "games": 132
+    },
+    {
+      "id": "candlestick-park",
+      "from": 1979,
+      "to": 1985,
+      "capture": "1983-04",
+      "seasons": 7,
+      "games": 58
+    },
+    {
+      "id": "candlestick-park",
+      "from": 2010,
+      "to": 2013,
+      "capture": "2011-09-03",
+      "seasons": 3,
+      "games": 24
+    },
+    {
+      "id": "tampa-stadium",
+      "from": 1976,
+      "to": 1982,
+      "capture": "Circa 1976–79",
+      "seasons": 3,
+      "games": 21
+    },
+    {
+      "id": "texas-stadium",
+      "from": 2005,
+      "to": 2006,
+      "capture": "2005-03-23",
+      "seasons": 1,
+      "games": 8
+    },
+    {
+      "id": "geha-field-at-arrowhead-stadium",
+      "from": 1991,
+      "to": 2006,
+      "capture": "2007-03-23",
+      "seasons": 15,
+      "games": 125
+    },
+    {
+      "id": "geha-field-at-arrowhead-stadium",
+      "from": 2010,
+      "to": 2018,
+      "capture": "2013-08-31",
+      "seasons": 6,
+      "games": 50
+    },
+    {
+      "id": "lambeau-field",
+      "from": 1995,
+      "to": 2000,
+      "capture": "1998-12-13",
+      "seasons": 5,
+      "games": 44
+    },
+    {
+      "id": "lambeau-field",
+      "from": 2003,
+      "to": 2010,
+      "capture": "2011-04-18",
+      "seasons": 5,
+      "games": 41
+    },
+    {
+      "id": "lambeau-field",
+      "from": 2016,
+      "to": 2022,
+      "capture": "2017-01-01",
+      "seasons": 4,
+      "games": 35
+    }
+  ],
+  "conditionalStateFair": {
+    "seasons": 1,
+    "games": 2
+  },
+  "scope": {
+    "archive": {
+      "before": {
+        "facilityBest": {
+          "period": 85,
+          "reference": 0,
+          "failure": 5,
+          "none": 78
+        },
+        "all": {
+          "facilities": 168,
+          "seasons": 2294,
+          "games": 16467,
+          "completed": 16467
+        },
+        "eligible": {
+          "facilities": 90,
+          "seasons": 289,
+          "games": 2051,
+          "completed": 2051
+        },
+        "fullyEligibleFacilities": 5,
+        "referenceEligible": {
+          "facilities": 85,
+          "seasons": 1774,
+          "games": 13425,
+          "completed": 13425
+        },
+        "delivery": {
+          "period": {
+            "seasons": 254,
+            "games": 1824,
+            "completed": 1824,
+            "facilitiesTouched": 85
+          },
+          "reference": {
+            "seasons": 1509,
+            "games": 11659,
+            "completed": 11659,
+            "facilitiesTouched": 80
+          },
+          "none": {
+            "seasons": 231,
+            "games": 991,
+            "completed": 991,
+            "facilitiesTouched": 79
+          },
+          "failure": {
+            "seasons": 300,
+            "games": 1993,
+            "completed": 1993,
+            "facilitiesTouched": 23
+          }
+        }
+      },
+      "after": {
+        "facilityBest": {
+          "period": 86,
+          "reference": 0,
+          "failure": 5,
+          "none": 77
+        },
+        "all": {
+          "facilities": 168,
+          "seasons": 2294,
+          "games": 16467,
+          "completed": 16467
+        },
+        "eligible": {
+          "facilities": 91,
+          "seasons": 375,
+          "games": 2747,
+          "completed": 2747
+        },
+        "fullyEligibleFacilities": 5,
+        "referenceEligible": {
+          "facilities": 85,
+          "seasons": 1705,
+          "games": 12866,
+          "completed": 12866
+        },
+        "delivery": {
+          "period": {
+            "seasons": 340,
+            "games": 2520,
+            "completed": 2520,
+            "facilitiesTouched": 86
+          },
+          "reference": {
+            "seasons": 1442,
+            "games": 11117,
+            "completed": 11117,
+            "facilitiesTouched": 80
+          },
+          "none": {
+            "seasons": 214,
+            "games": 854,
+            "completed": 854,
+            "facilitiesTouched": 79
+          },
+          "failure": {
+            "seasons": 298,
+            "games": 1976,
+            "completed": 1976,
+            "facilitiesTouched": 23
+          }
+        }
+      },
+      "includingHolds": {
+        "facilityBest": {
+          "period": 86,
+          "reference": 0,
+          "failure": 5,
+          "none": 77
+        },
+        "all": {
+          "facilities": 168,
+          "seasons": 2294,
+          "games": 16467,
+          "completed": 16467
+        },
+        "eligible": {
+          "facilities": 91,
+          "seasons": 380,
+          "games": 2789,
+          "completed": 2789
+        },
+        "fullyEligibleFacilities": 5,
+        "referenceEligible": {
+          "facilities": 85,
+          "seasons": 1700,
+          "games": 12824,
+          "completed": 12824
+        },
+        "delivery": {
+          "period": {
+            "seasons": 345,
+            "games": 2562,
+            "completed": 2562,
+            "facilitiesTouched": 86
+          },
+          "reference": {
+            "seasons": 1437,
+            "games": 11075,
+            "completed": 11075,
+            "facilitiesTouched": 80
+          },
+          "none": {
+            "seasons": 214,
+            "games": 854,
+            "completed": 854,
+            "facilitiesTouched": 79
+          },
+          "failure": {
+            "seasons": 298,
+            "games": 1976,
+            "completed": 1976,
+            "facilitiesTouched": 23
+          }
+        }
+      }
+    },
+    "modern": {
+      "before": {
+        "facilityBest": {
+          "period": 4,
+          "reference": 36,
+          "failure": 3,
+          "none": 0
+        },
+        "all": {
+          "facilities": 43,
+          "seasons": 141,
+          "games": 1127,
+          "completed": 1095
+        },
+        "eligible": {
+          "facilities": 4,
+          "seasons": 4,
+          "games": 19,
+          "completed": 18
+        },
+        "fullyEligibleFacilities": 2,
+        "referenceEligible": {
+          "facilities": 41,
+          "seasons": 137,
+          "games": 1108,
+          "completed": 1077
+        },
+        "delivery": {
+          "period": {
+            "seasons": 4,
+            "games": 19,
+            "completed": 18,
+            "facilitiesTouched": 4
+          },
+          "reference": {
+            "seasons": 123,
+            "games": 1009,
+            "completed": 979,
+            "facilitiesTouched": 37
+          },
+          "none": {
+            "seasons": 0,
+            "games": 0,
+            "completed": 0,
+            "facilitiesTouched": 0
+          },
+          "failure": {
+            "seasons": 14,
+            "games": 99,
+            "completed": 98,
+            "facilitiesTouched": 4
+          }
+        }
+      },
+      "after": {
+        "facilityBest": {
+          "period": 4,
+          "reference": 36,
+          "failure": 3,
+          "none": 0
+        },
+        "all": {
+          "facilities": 43,
+          "seasons": 141,
+          "games": 1127,
+          "completed": 1095
+        },
+        "eligible": {
+          "facilities": 4,
+          "seasons": 4,
+          "games": 19,
+          "completed": 18
+        },
+        "fullyEligibleFacilities": 2,
+        "referenceEligible": {
+          "facilities": 41,
+          "seasons": 137,
+          "games": 1108,
+          "completed": 1077
+        },
+        "delivery": {
+          "period": {
+            "seasons": 4,
+            "games": 19,
+            "completed": 18,
+            "facilitiesTouched": 4
+          },
+          "reference": {
+            "seasons": 123,
+            "games": 1009,
+            "completed": 979,
+            "facilitiesTouched": 37
+          },
+          "none": {
+            "seasons": 0,
+            "games": 0,
+            "completed": 0,
+            "facilitiesTouched": 0
+          },
+          "failure": {
+            "seasons": 14,
+            "games": 99,
+            "completed": 98,
+            "facilitiesTouched": 4
+          }
+        }
+      },
+      "includingHolds": {
+        "facilityBest": {
+          "period": 4,
+          "reference": 36,
+          "failure": 3,
+          "none": 0
+        },
+        "all": {
+          "facilities": 43,
+          "seasons": 141,
+          "games": 1127,
+          "completed": 1095
+        },
+        "eligible": {
+          "facilities": 4,
+          "seasons": 4,
+          "games": 19,
+          "completed": 18
+        },
+        "fullyEligibleFacilities": 2,
+        "referenceEligible": {
+          "facilities": 41,
+          "seasons": 137,
+          "games": 1108,
+          "completed": 1077
+        },
+        "delivery": {
+          "period": {
+            "seasons": 4,
+            "games": 19,
+            "completed": 18,
+            "facilitiesTouched": 4
+          },
+          "reference": {
+            "seasons": 123,
+            "games": 1009,
+            "completed": 979,
+            "facilitiesTouched": 37
+          },
+          "none": {
+            "seasons": 0,
+            "games": 0,
+            "completed": 0,
+            "facilitiesTouched": 0
+          },
+          "failure": {
+            "seasons": 14,
+            "games": 99,
+            "completed": 98,
+            "facilitiesTouched": 4
+          }
+        }
+      }
+    },
+    "league": {
+      "before": {
+        "facilityBest": {
+          "period": 87,
+          "reference": 7,
+          "failure": 5,
+          "none": 78
+        },
+        "all": {
+          "facilities": 177,
+          "seasons": 2435,
+          "games": 17594,
+          "completed": 17562
+        },
+        "eligible": {
+          "facilities": 92,
+          "seasons": 293,
+          "games": 2070,
+          "completed": 2069
+        },
+        "fullyEligibleFacilities": 4,
+        "referenceEligible": {
+          "facilities": 95,
+          "seasons": 1911,
+          "games": 14533,
+          "completed": 14502
+        },
+        "delivery": {
+          "period": {
+            "seasons": 258,
+            "games": 1843,
+            "completed": 1842,
+            "facilitiesTouched": 87
+          },
+          "reference": {
+            "seasons": 1632,
+            "games": 12668,
+            "completed": 12638,
+            "facilitiesTouched": 89
+          },
+          "none": {
+            "seasons": 231,
+            "games": 991,
+            "completed": 991,
+            "facilitiesTouched": 79
+          },
+          "failure": {
+            "seasons": 314,
+            "games": 2092,
+            "completed": 2091,
+            "facilitiesTouched": 23
+          }
+        }
+      },
+      "after": {
+        "facilityBest": {
+          "period": 88,
+          "reference": 7,
+          "failure": 5,
+          "none": 77
+        },
+        "all": {
+          "facilities": 177,
+          "seasons": 2435,
+          "games": 17594,
+          "completed": 17562
+        },
+        "eligible": {
+          "facilities": 93,
+          "seasons": 379,
+          "games": 2766,
+          "completed": 2765
+        },
+        "fullyEligibleFacilities": 4,
+        "referenceEligible": {
+          "facilities": 95,
+          "seasons": 1842,
+          "games": 13974,
+          "completed": 13943
+        },
+        "delivery": {
+          "period": {
+            "seasons": 344,
+            "games": 2539,
+            "completed": 2538,
+            "facilitiesTouched": 88
+          },
+          "reference": {
+            "seasons": 1565,
+            "games": 12126,
+            "completed": 12096,
+            "facilitiesTouched": 89
+          },
+          "none": {
+            "seasons": 214,
+            "games": 854,
+            "completed": 854,
+            "facilitiesTouched": 79
+          },
+          "failure": {
+            "seasons": 312,
+            "games": 2075,
+            "completed": 2074,
+            "facilitiesTouched": 23
+          }
+        }
+      },
+      "includingHolds": {
+        "facilityBest": {
+          "period": 88,
+          "reference": 7,
+          "failure": 5,
+          "none": 77
+        },
+        "all": {
+          "facilities": 177,
+          "seasons": 2435,
+          "games": 17594,
+          "completed": 17562
+        },
+        "eligible": {
+          "facilities": 93,
+          "seasons": 384,
+          "games": 2808,
+          "completed": 2807
+        },
+        "fullyEligibleFacilities": 4,
+        "referenceEligible": {
+          "facilities": 95,
+          "seasons": 1837,
+          "games": 13932,
+          "completed": 13901
+        },
+        "delivery": {
+          "period": {
+            "seasons": 349,
+            "games": 2581,
+            "completed": 2580,
+            "facilitiesTouched": 88
+          },
+          "reference": {
+            "seasons": 1560,
+            "games": 12084,
+            "completed": 12054,
+            "facilitiesTouched": 89
+          },
+          "none": {
+            "seasons": 214,
+            "games": 854,
+            "completed": 854,
+            "facilitiesTouched": 79
+          },
+          "failure": {
+            "seasons": 312,
+            "games": 2075,
+            "completed": 2074,
+            "facilitiesTouched": 23
+          }
+        }
+      }
+    }
+  }
+}

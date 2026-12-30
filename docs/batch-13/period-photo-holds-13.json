@@ -1,0 +1,999 @@
+[
+  {
+    "id": "pontiac-silverdome",
+    "aliases": [
+      "Pontiac Stadium",
+      "Pontiac Silverdome"
+    ],
+    "status": "hold",
+    "archiveId": "GAO Review · Winter 1979 · The Detroit Region · printed page 9, PDF page 13",
+    "sourcePage": "https://www.gao.gov/assets/GAO_REVIEW_1979_WINTER.pdf#page=13",
+    "directUrl": "https://www.gao.gov/assets/GAO_REVIEW_1979_WINTER.pdf",
+    "captureDate": "Undated. Published Winter 1979.",
+    "creator": "Photographer not credited on the page",
+    "credit": "U.S. General Accounting Office, The GAO Review, Winter 1979, p. 9.",
+    "subject": "Black-and-white oblique aerial of the original air-supported roof, exterior walls, entrances and full parking lots.",
+    "rights": "GAO allows complete products to circulate in the US but warns about separate reuse of individual images. No item-level photo grant identified.",
+    "restrictions": "Do not extract for display. Verify the original negative, creator, date and reuse rights.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Visually inspected the federal PDF page and caption. No separate image delivery established."
+    },
+    "applicability": {
+      "firstSeason": null,
+      "lastSeason": null,
+      "basis": "Opening in 1975 preceded full inflation before the first mapped regular-season appearance. Collapse on March 4, 1985 ended the original roof. Accounts of earlier storm damage cite 1976 and 1978. Check repair history before grouping 1975–84."
+    },
+    "evidence": [
+      "https://www.gao.gov/copyright",
+      "https://www.upi.com/amp/Archives/1982/01/09/Super-Bowl-Heads-North-To-Pontiac-Silverdome/9390379400400/",
+      "https://www.latimes.com/archives/la-xpm-1985-03-05-sp-12550-story.html",
+      "https://www.upi.com/Archives/1985/03/04/Silverdome-roof-collapses/6639478760400/",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1989-detroit-lions-media-guide.pdf#page=253",
+      "https://cases.justia.com/federal/district-courts/michigan/miedce/2%3A2013cv13382/283548/73/0.pdf#page=2",
+      "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/pontiac-silverdome"
+    ]
+  },
+  {
+    "id": "pontiac-silverdome",
+    "aliases": [
+      "Pontiac Stadium",
+      "Pontiac Silverdome"
+    ],
+    "file": "9/9b/Silverdome_2.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Silverdome_2.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Silverdome_2.jpg",
+    "previewUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Silverdome_2.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "2fc7e1f606c7fb741d1ceb71b678a1d8444e9287a41dc44a75210567a338ccf6",
+      "bytes": 25032,
+      "width": 500,
+      "height": 196,
+      "previewStatus": 200,
+      "previewSha256": "2fc7e1f606c7fb741d1ceb71b678a1d8444e9287a41dc44a75210567a338ccf6",
+      "previewBytes": 25032,
+      "previewWidth": 500,
+      "previewHeight": 196
+    },
+    "status": "alternate",
+    "captureDate": "2011-08-05",
+    "subject": "Sunlit front elevation with roof panels and air units over the dark facade.",
+    "creator": "Alex simple",
+    "credit": "Alex simple, Silverdome 2, via Wikimedia Commons.",
+    "rights": "CC BY-SA 3.0, author’s own work.",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Retain attribution and license. Identify changes and share derivatives under compatible terms.",
+    "reason": "Postdates the 2009 sale and reopening work and is only 500 × 196. Supports a visual comparison of roof profile but adds no coverage over Hogg. Do not infer unchanged exterior finish, signs or playing surface.",
+    "evidence": [
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDETLMG-1989-detroit-lions-media-guide.pdf#page=253",
+      "https://cases.justia.com/federal/district-courts/michigan/miedce/2%3A2013cv13382/283548/73/0.pdf#page=2",
+      "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/pontiac-silverdome"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "status": "hold",
+    "archiveId": "HHJ-22",
+    "catalogObjectId": 107543,
+    "captureDate": "1956-05-07",
+    "sourcePage": "https://experience.arcgis.com/experience/796e25ad77bc4657aa6ab4f61b126ecc",
+    "directUrl": "https://geo.lib.umn.edu/Hennepin_County/y1956/HHJ-22.jpg",
+    "creator": "Minnesota highway flight HHJ. Individual photographer unidentified.",
+    "credit": "Minnesota highway flight HHJ, frame HHJ-22, John R. Borchert Map Library, University of Minnesota, MHAPO.",
+    "subject": "Vertical monochrome aerial, pre-expansion Metropolitan Stadium in Bloomington, Minnesota. Original curved stand and diamond visible upper left.",
+    "rights": "Verify rights to the state or contractor photograph and university scan. No item-level grant established.",
+    "restrictions": "Reference only. Obtain permission and a stable stadium-scale detail for small screens. No football layout claim.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET original JPEG and decode. Visually inspected full-frame thumbnail and date in margin.",
+      "sha256": "c8bd93e600d6f8a86c2c2c5b3eed19bf2c96856ba922392f7b93da5e986baa71",
+      "bytes": 2800712,
+      "width": 5371,
+      "height": 5406
+    },
+    "applicability": {
+      "firstSeason": null,
+      "lastSeason": null,
+      "basis": "The original 1956 grandstand predates the 1959 appearances. The May 1960 aerial still shows the compact stand before the 1961 major-league expansion. The stadium spans only about 11 percent of this frame width."
+    },
+    "evidence": [
+      "https://geo.lib.umn.edu/collections/aerial_photos/hennepin.pdf#page=1",
+      "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Minnesota_Historical_Aerial_Photographs_Online_Centroids/FeatureServer/1/query?geometry=-93.264,44.839,-93.219,44.870&geometryType=esriGeometryEnvelope&inSR=4326&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://sabr.org/journal/article/twin-cities-ballparks-of-the-20th-century-and-beyond/"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "status": "hold",
+    "archiveId": "WN-2T-26",
+    "catalogObjectId": 58360,
+    "captureDate": "1957-05-07",
+    "sourcePage": "https://experience.arcgis.com/experience/796e25ad77bc4657aa6ab4f61b126ecc",
+    "directUrl": "https://geo.lib.umn.edu/hennepin_county/y1957/wn-2t-26.jpg",
+    "creator": "USDA ASCS flight WN. Individual photographer unidentified.",
+    "credit": "USDA ASCS flight WN, frame WN-2T-26, John R. Borchert Map Library, University of Minnesota, MHAPO.",
+    "subject": "Vertical monochrome aerial, pre-expansion Metropolitan Stadium in Bloomington, Minnesota. Original curved stand and diamond visible above center.",
+    "rights": "The university identifies federal ASCS provenance. Verify any contractor rights and reuse of this scan before redistribution.",
+    "restrictions": "Reference only. Obtain permission and a stable stadium-scale detail for small screens. No football layout claim.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET original JPEG and decode. Visually inspected full-frame thumbnail and date in margin.",
+      "sha256": "308695f060bf4a605c7ffe142c7daaf8670341dfa317d0894c6babf18f19c97f",
+      "bytes": 3178369,
+      "width": 5512,
+      "height": 5464
+    },
+    "applicability": {
+      "firstSeason": null,
+      "lastSeason": null,
+      "basis": "The original 1956 grandstand predates the 1959 appearances. The May 1960 aerial still shows the compact stand before the 1961 major-league expansion. The stadium spans only about 6 percent of this frame width."
+    },
+    "evidence": [
+      "https://geo.lib.umn.edu/collections/aerial_photos/hennepin.pdf#page=1",
+      "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Minnesota_Historical_Aerial_Photographs_Online_Centroids/FeatureServer/1/query?geometry=-93.264,44.839,-93.219,44.870&geometryType=esriGeometryEnvelope&inSR=4326&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://sabr.org/journal/article/twin-cities-ballparks-of-the-20th-century-and-beyond/"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "status": "hold",
+    "archiveId": "MCY-1-66",
+    "catalogObjectId": 9563,
+    "captureDate": "1960-05-08",
+    "sourcePage": "https://experience.arcgis.com/experience/796e25ad77bc4657aa6ab4f61b126ecc",
+    "directUrl": "https://geo.lib.umn.edu/hennepin_county/y1960/mcy-1-66.jpg",
+    "creator": "Minnesota highway flight MCY. Individual photographer unidentified.",
+    "credit": "Minnesota highway flight MCY, frame MCY-1-66, John R. Borchert Map Library, University of Minnesota, MHAPO.",
+    "subject": "Vertical monochrome aerial, pre-expansion Metropolitan Stadium in Bloomington, Minnesota. Original curved stand and diamond visible left of center below the highway interchange.",
+    "rights": "Verify rights to the state or contractor photograph and university scan. No item-level grant established.",
+    "restrictions": "Reference only. Obtain permission and a stable stadium-scale detail for small screens. No football layout claim.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET original JPEG and decode. Visually inspected full-frame thumbnail and date in margin.",
+      "sha256": "e0f649f9571f0e6c4d33ebcec758359f234b11642e32a1ac4223db3b262c9436",
+      "bytes": 3107460,
+      "width": 5411,
+      "height": 5527
+    },
+    "applicability": {
+      "firstSeason": null,
+      "lastSeason": null,
+      "basis": "The original 1956 grandstand predates the 1959 appearances. The May 1960 aerial still shows the compact stand before the 1961 major-league expansion. The stadium spans only about 12 percent of this frame width."
+    },
+    "evidence": [
+      "https://geo.lib.umn.edu/collections/aerial_photos/hennepin.pdf#page=1",
+      "https://services.arcgis.com/8df8p0NlLFEShl0r/arcgis/rest/services/Minnesota_Historical_Aerial_Photographs_Online_Centroids/FeatureServer/1/query?geometry=-93.264,44.839,-93.219,44.870&geometryType=esriGeometryEnvelope&inSR=4326&outFields=*&returnGeometry=true&outSR=4326&f=json",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://sabr.org/journal/article/twin-cities-ballparks-of-the-20th-century-and-beyond/"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "8/8e/Metropolitan_Stadium_1965_%282%29.jpeg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1965_(2).jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Metropolitan_Stadium_1965_%282%29.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Metropolitan_Stadium_1965_%282%29.jpeg/960px-Metropolitan_Stadium_1965_%282%29.jpeg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "c3e44672e739a1f72a3476465c12e381dcb51e3956e1cf26b92fcb2a379b57b1",
+      "bytes": 289940,
+      "width": 1497,
+      "height": 684,
+      "previewStatus": 200,
+      "previewSha256": "ea721b01854fd6ac79f3324d6e1aa17895a6f2958f090818f700a98ce909a112",
+      "previewBytes": 163822,
+      "previewWidth": 960,
+      "previewHeight": 439
+    },
+    "status": "reference-only",
+    "captureDate": "1965, month unconfirmed",
+    "creator": "Unknown photographer",
+    "credit": "The Sporting News Archives, via Wikimedia Commons.",
+    "rights": "Commons gives US public domain by publication without notice.",
+    "restrictions": "Verify publication and territory. No use as a completed 1965 stadium.",
+    "subject": "Oblique aerial over snowy lots toward the infield stand with a partial structure in left field.",
+    "reason": "Construction continued in spring. The August 20 dedication means this undated winter scene cannot establish the exact left-field build stage for fall. Main infield tiers serve as a comparison only.",
+    "evidence": [
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "b/b8/Metropolitan_Stadium_-_DPLA_-_2a26187cab56938fbeae3b88d0b714ab.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_-_DPLA_-_2a26187cab56938fbeae3b88d0b714ab.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Metropolitan_Stadium_-_DPLA_-_2a26187cab56938fbeae3b88d0b714ab.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Metropolitan_Stadium_-_DPLA_-_2a26187cab56938fbeae3b88d0b714ab.jpg/500px-Metropolitan_Stadium_-_DPLA_-_2a26187cab56938fbeae3b88d0b714ab.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "50c2291d6ae8dada1966e8fb663cc51846653e1b3771eb64869274e88c6e0669",
+      "bytes": 958302,
+      "width": 2176,
+      "height": 2739,
+      "previewStatus": 200,
+      "previewSha256": "e2806b2a2ac07163204d18d48fb8d3f27a10d25f684163e0fea25dd340f1cac8",
+      "previewBytes": 77756,
+      "previewWidth": 500,
+      "previewHeight": 629
+    },
+    "status": "hold",
+    "archiveId": "P17024",
+    "captureDate": "Undated",
+    "creator": "Colourpicture Publishers, Inc., photographer unknown",
+    "credit": "Colourpicture Publishers, Inc., Hennepin County Library via Minnesota Digital Library, DPLA and Wikimedia Commons.",
+    "rights": "Hennepin County Library states No Copyright – United States on Commons.",
+    "restrictions": "No rights determination outside the US. Verify original exposure. Preserve the postcard as a document.",
+    "subject": "Color postcard of the stacked infield stand, with press enclosure above the seats.",
+    "reason": "The back names the Twins. The view may be older. It does not reliably date the 1959 configuration. Direct library metadata request returned HTTP 403.",
+    "evidence": [
+      "https://digitalcollections.hclib.org/cdm/ref/collection/p17208coll15/id/1289",
+      "https://dp.la/item/2a26187cab56938fbeae3b88d0b714ab",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "8/89/Home_of_the_Minnesota_Twins_-_DPLA_-_62abcd69e85fd0c00ed23906f09bd21b.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Home_of_the_Minnesota_Twins_-_DPLA_-_62abcd69e85fd0c00ed23906f09bd21b.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Home_of_the_Minnesota_Twins_-_DPLA_-_62abcd69e85fd0c00ed23906f09bd21b.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Home_of_the_Minnesota_Twins_-_DPLA_-_62abcd69e85fd0c00ed23906f09bd21b.jpg/500px-Home_of_the_Minnesota_Twins_-_DPLA_-_62abcd69e85fd0c00ed23906f09bd21b.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "27d1b1d617ec2bc69d483b121425a10516b407f482d60880e06c25dc13cfe191",
+      "bytes": 1112989,
+      "width": 2185,
+      "height": 2760,
+      "previewStatus": 200,
+      "previewSha256": "0f5b596aeb1470135cbaf8cb134a3166319d15baee193e4f71ca754a5daefd92",
+      "previewBytes": 103551,
+      "previewWidth": 500,
+      "previewHeight": 632
+    },
+    "status": "hold",
+    "archiveId": "P51190",
+    "captureDate": "Undated",
+    "creator": "Colourpicture Publishers, Inc., photographer unknown",
+    "credit": "Colourpicture Publishers, Inc., Hennepin County Library via Minnesota Digital Library, DPLA and Wikimedia Commons.",
+    "rights": "Hennepin County Library states No Copyright – United States on Commons.",
+    "restrictions": "No rights determination outside the US. Verify original exposure. Preserve the postcard as a document.",
+    "subject": "Color aerial postcard of the right-field extension and single outfield bleachers.",
+    "reason": "Printed capacity cannot establish the capture year before the 1965 addition. Direct library metadata request returned HTTP 403.",
+    "evidence": [
+      "https://digitalcollections.hclib.org/cdm/ref/collection/p17208coll15/id/1141",
+      "https://dp.la/item/62abcd69e85fd0c00ed23906f09bd21b",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "e/ee/Home_of_the_Minnesota_Twins_-_DPLA_-_e78afcc4800a1de2741e4c7576cd2b55.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Home_of_the_Minnesota_Twins_-_DPLA_-_e78afcc4800a1de2741e4c7576cd2b55.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Home_of_the_Minnesota_Twins_-_DPLA_-_e78afcc4800a1de2741e4c7576cd2b55.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Home_of_the_Minnesota_Twins_-_DPLA_-_e78afcc4800a1de2741e4c7576cd2b55.jpg/500px-Home_of_the_Minnesota_Twins_-_DPLA_-_e78afcc4800a1de2741e4c7576cd2b55.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "308b2bbc8c9f02e06ec31ce7c92b02e28b2f87ab68f9e6652c8848190576858b",
+      "bytes": 1085989,
+      "width": 2176,
+      "height": 2696,
+      "previewStatus": 200,
+      "previewSha256": "1185668878eefe8c110aea701b4e46332feab8fb4597b8cae0a8294e4bd52b67",
+      "previewBytes": 113141,
+      "previewWidth": 500,
+      "previewHeight": 619
+    },
+    "status": "hold",
+    "archiveId": "P66294",
+    "captureDate": "Undated",
+    "creator": "Russell Schweizer credited for color, Colourpicture Publishers, Inc.",
+    "credit": "Colourpicture Publishers, Inc., Hennepin County Library via Minnesota Digital Library, DPLA and Wikimedia Commons. Color by Russell Schweizer.",
+    "rights": "Hennepin County Library states No Copyright – United States on Commons.",
+    "restrictions": "No rights determination outside the US. Verify original exposure. Preserve the postcard as a document.",
+    "subject": "Color aerial postcard showing the back of the permanent left-field deck.",
+    "reason": "The reverse mentions July 1965. This dates text, not the photograph. Seek dated originals of the new deck. Direct library metadata request returned HTTP 403.",
+    "evidence": [
+      "https://digitalcollections.hclib.org/cdm/ref/collection/p17208coll15/id/1184",
+      "https://dp.la/item/e78afcc4800a1de2741e4c7576cd2b55",
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "b/ba/Metropolitan_Stadium_1972-2.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1972-2.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Metropolitan_Stadium_1972-2.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Metropolitan_Stadium_1972-2.jpg/960px-Metropolitan_Stadium_1972-2.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "3b7bbaa525a14f7373b9c4330efb01e742e8c80f001e4fa2a2fe406a49cb4b5f",
+      "bytes": 914723,
+      "width": 2544,
+      "height": 1696,
+      "previewStatus": 200,
+      "previewSha256": "7041e9561be98ccc2c31d82fb5a2fa004f31ddfa68dc7ee1c3595ca14f2ffa2d",
+      "previewBytes": 220188,
+      "previewWidth": 960,
+      "previewHeight": 640
+    },
+    "status": "alternate",
+    "captureDate": "Spring 1972",
+    "creator": "Steven R. Swanson",
+    "credit": "Steven R. Swanson, Armed Forces Day, Metropolitan Stadium, spring 1972. Negative scan via Flickr and Wikimedia Commons.",
+    "rights": "CC BY-SA 2.0 per Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "restrictions": "Retain creator, source and license. Identify changes and share derivatives under compatible terms. No event use.",
+    "subject": "Color guard and Twins baseball infield, looking toward the dugout and stacked seating.",
+    "reason": "Narrower view of the same stadium as the 1981 photograph. Use for comparison only, with no incremental count. No evidence of the football layout.",
+    "evidence": [
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline",
+      "https://www.mnhs.org/mnopedia/search/index/structure/metropolitan-stadium-bloomington"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "e/ef/Metropolitan_Stadium_1972-3.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1972-3.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Metropolitan_Stadium_1972-3.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Metropolitan_Stadium_1972-3.jpg/960px-Metropolitan_Stadium_1972-3.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "8d118970f45ec9e6735cd33fa1099ef20d757625bbeb366a99f3bfc4a0328212",
+      "bytes": 986788,
+      "width": 2544,
+      "height": 1696,
+      "previewStatus": 200,
+      "previewSha256": "ec453cdf5b4d152de5c567cb78cf579bc176d3c89ec9fb3cec530dc84e458b67",
+      "previewBytes": 222555,
+      "previewWidth": 960,
+      "previewHeight": 640
+    },
+    "status": "alternate",
+    "captureDate": "Spring 1972",
+    "creator": "Steven R. Swanson",
+    "credit": "Steven R. Swanson, Armed Forces Day, Metropolitan Stadium, spring 1972. Negative scan via Flickr and Wikimedia Commons.",
+    "rights": "CC BY-SA 2.0 per Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "restrictions": "Retain creator, source and license. Identify changes and share derivatives under compatible terms. No event use.",
+    "subject": "Batting practice and press windows at the main stand.",
+    "reason": "Narrower view of the same stadium as the 1981 photograph. Use for comparison only, with no incremental count. No evidence of the football layout.",
+    "evidence": [
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline",
+      "https://www.mnhs.org/mnopedia/search/index/structure/metropolitan-stadium-bloomington"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "e/e3/Metropolitan_Stadium_1972-4.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1972-4.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Metropolitan_Stadium_1972-4.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Metropolitan_Stadium_1972-4.jpg/960px-Metropolitan_Stadium_1972-4.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "2f382f9ab8ef716b71020f305dd769c264d07c6033cb9dcf3413fba7b060a23a",
+      "bytes": 936936,
+      "width": 2544,
+      "height": 1696,
+      "previewStatus": 200,
+      "previewSha256": "72441ce1a7eef94eef063a493bf3bf4ff518a90b9078c1e53bc68d3c90723931",
+      "previewBytes": 206640,
+      "previewWidth": 960,
+      "previewHeight": 640
+    },
+    "status": "alternate",
+    "captureDate": "Spring 1972",
+    "creator": "Steven R. Swanson",
+    "credit": "Steven R. Swanson, Armed Forces Day, Metropolitan Stadium, spring 1972. Negative scan via Flickr and Wikimedia Commons.",
+    "rights": "CC BY-SA 2.0 per Commons.",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "restrictions": "Retain creator, source and license. Identify changes and share derivatives under compatible terms. No event use.",
+    "subject": "Baseball ceremony with right-field seating and the first-base extension.",
+    "reason": "Narrower view of the same stadium as the 1981 photograph. Use for comparison only, with no incremental count. No evidence of the football layout.",
+    "evidence": [
+      "https://sabr.org/bioproj/park/metropolitan-stadium-mn/",
+      "https://www.vikings.com/history/franchise-timeline",
+      "https://www.mnhs.org/mnopedia/search/index/structure/metropolitan-stadium-bloomington"
+    ]
+  },
+  {
+    "id": "metropolitan-stadium",
+    "aliases": [
+      "Metropolitan Stadium"
+    ],
+    "file": "d/d5/Metropolitan_Stadium_1965.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Metropolitan_Stadium_1965.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Metropolitan_Stadium_1965.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Metropolitan_Stadium_1965.jpg/960px-Metropolitan_Stadium_1965.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET source, decoded original and preview. Visually inspected preview at its delivered size. Compared image metadata and source attribution.",
+      "status": 200,
+      "sha256": "53e057e884359af543c5f191e08b58f78d0f849cf487ab2f0712df16fca45caf",
+      "bytes": 16061100,
+      "width": 5488,
+      "height": 3827,
+      "previewStatus": 200,
+      "previewSha256": "1dcba67e16b5a63d4c364f92e81a7e0831011c690aeada0a32c27f32b1f00f1a",
+      "previewBytes": 115438,
+      "previewWidth": 960,
+      "previewHeight": 669
+    },
+    "status": "hold",
+    "captureDate": "Circa July 30, 1964 per Commons. Filename and Flickr title say 1965.",
+    "subject": "Baseball scoreboard, outfield wall and right-field bleachers from under the infield stand.",
+    "creator": "Martin J. Walsh Jr.",
+    "credit": "Martin J. Walsh Jr., slide via Paul Walsh, Flickr and Wikimedia Commons.",
+    "rights": "CC BY 2.0 per Commons.",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "reason": "Unresolved year crosses a structural boundary. The new left-field grandstand is out of frame.",
+    "restrictions": "Check the original slide date. Preserve creator, source and license. No assignment from filename.",
+    "evidence": [
+      "https://www.flickr.com/photos/69805768@N00/3026033707/",
+      "https://www.vikings.com/history/franchise-timeline"
+    ]
+  },
+  {
+    "id": "candlestick-park",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Candlestick_Park_2006-08-11.jpg",
+    "file": "8/8a/Candlestick_Park_2006-08-11.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Candlestick_Park_2006-08-11.jpg",
+    "captureDate": "2006-08-11",
+    "creator": "Fds527",
+    "credit": "Fds527 at English Wikipedia, via Wikimedia Commons.",
+    "rights": "Public domain dedication by the author on Commons.",
+    "restrictions": "No venue-wide assignment. Preserve author credit.",
+    "reason": "The metadata and caption identify a specific preseason setup. The archive covers regular and postseason cards. Preserve the event restriction. The August 2007 upload is not the capture.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Commons metadata and 330 px preview visually checked."
+    },
+    "nextStep": "Seek a separate non-event view of the post-1999, pre-2008 bowl.",
+    "aliases": [
+      "Candlestick Park",
+      "3Com Park",
+      "Monster Park"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null
+  },
+  {
+    "id": "tampa-stadium",
+    "file": "f/f8/Tampa_Stadium1.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tampa_Stadium1.jpg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Tampa_Stadium1.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Tampa_Stadium1.jpg/960px-Tampa_Stadium1.jpg",
+    "captureDate": "January 1999. Commons gives January 8. Original description gives month only.",
+    "creator": "Zeng8r",
+    "credit": "Zeng8r at English Wikipedia, via Wikimedia Commons.",
+    "rights": "CC BY 3.0 Unported option on Commons.",
+    "license": [
+      "CC BY 3.0",
+      "https://creativecommons.org/licenses/by/3.0/"
+    ],
+    "restrictions": "Credit creator, source and license. Identify any modifications. No endorsement.",
+    "reason": "Post-tenancy east exterior. Tampa Sports Authority dates demolition from January 18 through April 11, 1999. The enlarged lounge box survives here. A structure at the far left may be Raymond James, and the TampaPix illustration appears to be a crop of this exposure rather than an independently dated comparison. No assignment to earlier seasons or the new stadium.",
+    "evidence": [
+      "https://www.tampasportsauthority.com/timeline",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FTAMBMG-1991-tampa-bay-buccaneers-media-guide.pdf#page=175",
+      "https://www.tampapix.com/tampastadium.htm",
+      "https://www.tampapix.com/Tampa-stadium-new-skyboxes.jpg",
+      "https://commons.wikimedia.org/wiki/File:Tampa_Stadium_demolition.jpg"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Commons source, full-size link (on retry), 330 and 960 px previews returned. Inspected 960 px preview, TampaPix crop and demolition photograph."
+    },
+    "nextStep": "Find a separately dated, in-tenancy facade comparison and establish the identity of the neighboring structure.",
+    "aliases": [
+      "Tampa Stadium",
+      "Houlihan's Stadium"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null
+  },
+  {
+    "id": "texas-stadium",
+    "year": 1996,
+    "file": "d/df/TexasStadiuminterior.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:TexasStadiuminterior.jpg",
+    "directUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/TexasStadiuminterior.jpg/960px-TexasStadiuminterior.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/TexasStadiuminterior.jpg/960px-TexasStadiuminterior.jpg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Commons source, original and 960 px preview returned through web source links. Preview visually inspected."
+    },
+    "caption": "Interior · Aug 1996",
+    "alt": "Inside Texas Stadium in Irving, looking past the Cowboys end zone.",
+    "byline": "Father of Nehrams2020 · CC BY-SA 3.0",
+    "credit": "Father of Nehrams2020, via Wikimedia Commons.",
+    "rights": "CC BY-SA 3.0",
+    "license": [
+      "CC BY-SA 3.0",
+      "https://creativecommons.org/licenses/by-sa/3.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "confidence": "high",
+    "captureDate": "1996-08",
+    "creator": "Father of Nehrams2020",
+    "scope": "Hold expansion only. Preserve approved season.",
+    "reason": "The end-zone interior shows both decks, turf and suite tiers. Club guides list 65,846 in 1994, 65,921 in 1996 and 65,675 in 1997. The seat changes have not been localized. The October 2002 surface transition also precludes a generic full-season extension.",
+    "evidence": [
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDALCMG-1994-dallas-cowboys-media-guide.pdf#page=237",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDALCMG-1996-dallas-cowboys-media-guide.pdf#page=2",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDALCMG-1997-dallas-cowboys-media-guide.pdf#page=4",
+      "https://www.chron.com/sports/texans/article/around-the-nfc-2098672.php"
+    ],
+    "nextStep": "Identify seat and suite changes on period seating plans before widening.",
+    "aliases": [
+      "Texas Stadium"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null
+  },
+  {
+    "id": "texas-stadium",
+    "year": 2008,
+    "file": "6/6e/Texas_Stadium.jpeg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Texas_Stadium.jpeg",
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Texas_Stadium.jpeg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Texas_Stadium.jpeg/960px-Texas_Stadium.jpeg",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Commons source, original and 960 px preview returned through web source links. Preview visually inspected."
+    },
+    "caption": "Aerial · 2008",
+    "alt": "Overhead view of the open center in the roof of Texas Stadium.",
+    "byline": "Allspamme · CC BY-SA 4.0",
+    "credit": "Allspamme, via Wikimedia Commons.",
+    "rights": "CC BY-SA 4.0",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "restrictions": "Preserve attribution, source, license and crop disclosure. Share adaptations alike.",
+    "confidence": "high",
+    "captureDate": "2008",
+    "creator": "Allspamme",
+    "scope": "Hold expansion only. Preserve approved season.",
+    "reason": "The roof opening is recognizable, but the oblique aerial also shows the upper structure, driveways, signs and parking. No dated earlier view checked establishes this same exterior over a specific interval.",
+    "evidence": [
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FDALCMG-2015-dallas-cowboys-media-guide.pdf#page=429"
+    ],
+    "nextStep": "Seek earlier, independently dated aerial imagery of the same elevation.",
+    "aliases": [
+      "Texas Stadium"
+    ],
+    "status": "hold",
+    "proposedSeasonRange": null
+  },
+  {
+    "id": "state-fair-park",
+    "aliases": [
+      "State Fair Park",
+      "Wisconsin State Fair Park"
+    ],
+    "location": "West Allis, Wisconsin",
+    "status": "hold",
+    "recordId": "MCLIO-aerial_1937",
+    "creator": "Photographer not identified in the county item record.",
+    "credit": "Milwaukee County Land Information Office, aerial_1937, West Allis geographic selection.",
+    "rights": "No image-specific license or creator in item metadata. County guidance distinguishes uses and does not establish a public display grant here.",
+    "rightsEvidence": [
+      "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1937/ImageServer/info/iteminfo",
+      "https://county.milwaukee.gov/ImageLibrary/Groups/MCLIO/documents/DataRequisitionGuidelinesRevised2016.pdf#page=3"
+    ],
+    "restrictions": "Reference only. Do not transfer the UW public-domain finding to this county service.",
+    "sourcePage": "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1937/ImageServer/info/iteminfo",
+    "directUrl": "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1937/ImageServer/exportImage?bbox=-88.017,43.015,-88.006,43.025&bboxSR=4326&imageSR=3857&size=800,994&format=jpg&f=image",
+    "captureDate": "1937-07",
+    "subject": "West concrete stands with a dark southern section next to the racetrack, before the combined roof.",
+    "evidence": [
+      "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1937/ImageServer/info/iteminfo",
+      "https://www.packers.com/news/part-ii-from-state-fair-park-to-county-stadium",
+      "https://au.motorsport.com/automotive/news/champcar-cart-milwaukee-to-add-grandstand/1828031/"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET ImageServer metadata and fixed extent JPEG. Decoded and inspected the race oval, west stand and infield.",
+      "width": 800,
+      "height": 994,
+      "bytes": 157316,
+      "sha256": "3b4cabe5411a273fd18f90a91a6f055ee20adc018640a85659cf24c13d3c0681"
+    },
+    "applicability": {
+      "firstSeason": 1937,
+      "lastSeason": 1937,
+      "conditionalOnly": true,
+      "firstReason": "The WPA replacement began during 1936.",
+      "lastReason": "Roof and north seating work followed in 1938."
+    },
+    "reason": "County render reuse, source photographer and public delivery remain unresolved. No event association.",
+    "nextStep": "Obtain an item-level reuse statement or a cleared source frame. Verify acquisition date and construction boundary for that frame."
+  },
+  {
+    "id": "state-fair-park",
+    "aliases": [
+      "State Fair Park",
+      "Wisconsin State Fair Park"
+    ],
+    "location": "West Allis, Wisconsin",
+    "status": "hold",
+    "recordId": "MCLIO-aerial_1951",
+    "creator": "Photographer not identified in the county item record.",
+    "credit": "Milwaukee County Land Information Office, aerial_1951, West Allis geographic selection.",
+    "rights": "No image-specific license or creator in item metadata. County guidance distinguishes uses and does not establish a public display grant here.",
+    "rightsEvidence": [
+      "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1951/ImageServer/info/iteminfo",
+      "https://county.milwaukee.gov/ImageLibrary/Groups/MCLIO/documents/DataRequisitionGuidelinesRevised2016.pdf#page=3"
+    ],
+    "restrictions": "Reference only. Do not transfer the UW public-domain finding to this county service.",
+    "sourcePage": "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1951/ImageServer/info/iteminfo",
+    "directUrl": "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1951/ImageServer/exportImage?bbox=-88.017,43.015,-88.006,43.025&bboxSR=4326&imageSR=3857&size=800,994&format=jpg&f=image",
+    "captureDate": "1951",
+    "subject": "North–south gridiron markings between the covered west grandstand across the track and the east stand inside the oval.",
+    "evidence": [
+      "https://lio.milwaukeecountywi.gov/imagery/rest/services/aerial/aerial_1951/ImageServer/info/iteminfo",
+      "https://www.packers.com/news/part-ii-from-state-fair-park-to-county-stadium",
+      "https://au.motorsport.com/automotive/news/champcar-cart-milwaukee-to-add-grandstand/1828031/"
+    ],
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "GET ImageServer metadata and fixed extent JPEG. Decoded and inspected the race oval, west stand and infield.",
+      "width": 800,
+      "height": 994,
+      "bytes": 173636,
+      "sha256": "c12ce5e773af6beb6aed5309d8bdd89d52cf671921d94ee4ef503aafbb71b2b1"
+    },
+    "applicability": {
+      "firstSeason": 1946,
+      "lastSeason": 1951,
+      "conditionalOnly": true,
+      "firstReason": "The large east seating bank arrived from Stagg Field in 1946. Verify installation timing before using for any 1946 assignment.",
+      "lastReason": "The east stands came down after the final 1951 appearance. The stands remain in this image."
+    },
+    "reason": "County render reuse, source photographer and public delivery remain unresolved. No event association.",
+    "nextStep": "Obtain an item-level reuse statement or a cleared source frame. Verify acquisition date and construction boundary for that frame."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "NIPC 1975_3914_05, grid 391415, FID 463",
+    "captureDate": "1975-04-26",
+    "creator": "Chicago Aerial Survey",
+    "credit": "Chicago Aerial Survey for Northeastern Illinois Planning Commission, via CMAP. Individual photographer unidentified.",
+    "sourcePage": "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+    "directUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1975/Images/3914/1975_3914_05.zip",
+    "previewUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1975/Images/3914/1975_3914_05.png",
+    "evidence": [
+      "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Imagery_Explorer_Reference_Layers/FeatureServer/13/query?geometry=-87.6167%2C41.8623&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+      "https://researchguides.uic.edu/aerials",
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1980-chicago-bears-media-guide.pdf#page=80",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1981-chicago-bears-media-guide.pdf#page=77",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1984-chicago-bears-media-guide.pdf#page=93",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1993-chicago-bears-media-guide.pdf#page=224"
+    ],
+    "rights": "No positive image-specific reproduction or derivative grant found. Public download is research access.",
+    "rightsEvidence": [
+      "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+      "https://www.arcgis.com/sharing/rest/content/items/f2515ce87d39455d8c6608a4b11b6520?f=json"
+    ],
+    "restrictions": "Do not embed or distribute derivatives without confirmation. No display years approved.",
+    "availability": {
+      "checked": "2026-12-29",
+      "status": 200,
+      "bytes": 98885139,
+      "sha256": "7f4576e700488aba5aa25bfcc9601e7752d5f3a6072ecde546f82836cbf3b092",
+      "mobilePreview": [
+        200,
+        [
+          486,
+          515
+        ]
+      ],
+      "method": "Downloaded ZIP, inspected scan, printed exposure and survey firm. Small whole-sheet PNG decoded separately in mobile Chromium."
+    },
+    "inspectionWindow": {
+      "x": 6600,
+      "y": 5850,
+      "width": 1060,
+      "height": 1180
+    },
+    "subject": "Straight movable north bank, south-shifted field, open spaces beyond the field and straight colonnades.",
+    "reason": "Use 1975 only for comparison. Do not bridge the 1978 chair or 1979 construction work."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "NIPC 1980_3914_05, grid 391415, FID 463",
+    "captureDate": "1980-05-03",
+    "creator": "The Sidwell Company",
+    "credit": "The Sidwell Company for Northeastern Illinois Planning Commission, via CMAP. Individual photographer unidentified.",
+    "sourcePage": "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+    "directUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1980/Images/3914/1980_3914_05.zip",
+    "previewUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1980/Images/3914/1980_3914_05.png",
+    "evidence": [
+      "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Imagery_Explorer_Reference_Layers/FeatureServer/13/query?geometry=-87.6167%2C41.8623&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+      "https://researchguides.uic.edu/aerials",
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1980-chicago-bears-media-guide.pdf#page=80",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1981-chicago-bears-media-guide.pdf#page=77",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1984-chicago-bears-media-guide.pdf#page=93",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1993-chicago-bears-media-guide.pdf#page=224"
+    ],
+    "rights": "No positive image-specific reproduction or derivative grant found. Public download is research access.",
+    "rightsEvidence": [
+      "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+      "https://www.arcgis.com/sharing/rest/content/items/f2515ce87d39455d8c6608a4b11b6520?f=json"
+    ],
+    "restrictions": "Do not embed or distribute derivatives without confirmation. No display years approved.",
+    "availability": {
+      "checked": "2026-12-29",
+      "status": 200,
+      "bytes": 64218904,
+      "sha256": "921123470de69d3a3f8ed73fca28eb6d1cb8787d84986e959a358c06ec21c901",
+      "mobilePreview": [
+        200,
+        [
+          500,
+          515
+        ]
+      ],
+      "method": "Downloaded ZIP, inspected scan, printed exposure and survey firm. Small whole-sheet PNG decoded separately in mobile Chromium."
+    },
+    "inspectionWindow": {
+      "x": 5480,
+      "y": 4930,
+      "width": 1060,
+      "height": 1180
+    },
+    "subject": "Straight dark north seating block with open corner work and light steel framing on the east. No finished rounded aisle fan.",
+    "reason": "Spring construction. The season guide describes completed corner connections, then the 1981 guide reports further progress. Do not project this image to the 1981 bowl or a completed fall 1980 stadium."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "NIPC 1985_3914_05, grid 391415, FID 463",
+    "captureDate": "1985-04-21",
+    "creator": "Chicago Aerial Survey",
+    "credit": "Chicago Aerial Survey for Northeastern Illinois Planning Commission, via CMAP. Individual photographer unidentified.",
+    "sourcePage": "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+    "directUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1985/Images/3914/1985_3914_05.zip",
+    "previewUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1985/Images/3914/1985_3914_05.png",
+    "evidence": [
+      "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Imagery_Explorer_Reference_Layers/FeatureServer/13/query?geometry=-87.6167%2C41.8623&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+      "https://researchguides.uic.edu/aerials",
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1980-chicago-bears-media-guide.pdf#page=80",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1981-chicago-bears-media-guide.pdf#page=77",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1984-chicago-bears-media-guide.pdf#page=93",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1993-chicago-bears-media-guide.pdf#page=224"
+    ],
+    "rights": "No positive image-specific reproduction or derivative grant found. Public download is research access.",
+    "rightsEvidence": [
+      "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+      "https://www.arcgis.com/sharing/rest/content/items/f2515ce87d39455d8c6608a4b11b6520?f=json"
+    ],
+    "restrictions": "Do not embed or distribute derivatives without confirmation. No display years approved.",
+    "availability": {
+      "checked": "2026-12-29",
+      "status": 200,
+      "bytes": 108630808,
+      "sha256": "79f2027cc82574276c9475b46e105b696917c0bc449441aa6256f9ccf1153925",
+      "mobilePreview": [
+        200,
+        [
+          500,
+          500
+        ]
+      ],
+      "method": "Downloaded ZIP, inspected scan, printed exposure and survey firm. Small whole-sheet PNG decoded separately in mobile Chromium."
+    },
+    "inspectionWindow": {
+      "x": 7230,
+      "y": 6210,
+      "width": 1060,
+      "height": 1180
+    },
+    "subject": "North corner tiers connect into a continuous fan. Chicago lettering at both ends, colonnades and curved south end.",
+    "reason": "Investigate 1982–87 after press and seating work, before the 1988 south boxes and grass. One dated view alone does not establish all six seasons."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "NIPC 1990_3914_05, grid 391415, FID 463",
+    "captureDate": "1990-03-20",
+    "creator": "Geonex CAS / Chicago Aerial Survey, Inc.",
+    "credit": "Geonex CAS / Chicago Aerial Survey, Inc. for Northeastern Illinois Planning Commission, via CMAP. Individual photographer unidentified.",
+    "sourcePage": "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+    "directUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1990/Images/3914/1990_3914_05.zip",
+    "previewUrl": "https://starcgis01.blob.core.windows.net/cmap-aerials-blob/1990/Images/3914/1990_3914_05.png",
+    "evidence": [
+      "https://services1.arcgis.com/wQnFk5ouCfPzTlPw/arcgis/rest/services/Imagery_Explorer_Reference_Layers/FeatureServer/13/query?geometry=-87.6167%2C41.8623&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&f=json",
+      "https://researchguides.uic.edu/aerials",
+      "https://www.isfauthority.com/facilities/soldier-field-renovation-timeline/",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1980-chicago-bears-media-guide.pdf#page=80",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1981-chicago-bears-media-guide.pdf#page=77",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1984-chicago-bears-media-guide.pdf#page=93",
+      "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1993-chicago-bears-media-guide.pdf#page=224"
+    ],
+    "rights": "No positive image-specific reproduction or derivative grant found. Public download is research access.",
+    "rightsEvidence": [
+      "https://cmap.illinois.gov/data/land-use/imagery-explorer/",
+      "https://www.arcgis.com/sharing/rest/content/items/f2515ce87d39455d8c6608a4b11b6520?f=json"
+    ],
+    "restrictions": "Do not embed or distribute derivatives without confirmation. No display years approved.",
+    "availability": {
+      "checked": "2026-12-29",
+      "status": 200,
+      "bytes": 85108743,
+      "sha256": "10f76d492eeef25486abb07c6532b5c79d0d9b532b8e217d36f65123999ca021",
+      "mobilePreview": [
+        200,
+        [
+          486,
+          515
+        ]
+      ],
+      "method": "Downloaded ZIP, inspected scan, printed exposure and survey firm. Small whole-sheet PNG decoded separately in mobile Chromium."
+    },
+    "inspectionWindow": {
+      "x": 6440,
+      "y": 6080,
+      "width": 1060,
+      "height": 1180
+    },
+    "subject": "Straight sidelines and curved tiers, transverse walkway, radial north aisles, dark band at south rim.",
+    "reason": "Independent layout comparison for 1988–93. No generalization to skybox finishes or World Cup refurbishment."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "Chicago Park District 125_004_001",
+    "captureDate": "1982",
+    "sourcePage": "https://www.chipublib.org/chicago-park-district-records-soldier-field/",
+    "creator": "Chicago Park District, photographer unconfirmed",
+    "credit": "Chicago Park District, photographer unconfirmed",
+    "rights": "https://www.chipublib.org/digital-collections-copyright-and-takedown-policy/",
+    "reason": "Torch ceremony, event context. Collection search returned 403 in workspace. No usable full-frame verification."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "Daley Library G4102 .N6A4 1980 .S5 and G4102.N6A4 s4 .G46",
+    "captureDate": "May 1980 onward and March–April 1990",
+    "sourcePage": "https://researchguides.uic.edu/aerials",
+    "creator": "NIPC",
+    "credit": "NIPC",
+    "rights": "No image license in finding aid.",
+    "reason": "Print finding aid. Same survey lineage as CMAP. No additional view counted. See four digital sheets."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "1292273916",
+    "captureDate": "1981-10-02",
+    "sourcePage": "https://www.gettyimages.co.uk/detail/news-photo/soldier-field-in-chicago-illinois-on-october-2-1981-news-photo/1292273916",
+    "creator": "Jim Steinfeldt / Michael Ochs Archives / Getty Images",
+    "credit": "Jim Steinfeldt / Michael Ochs Archives / Getty Images",
+    "rights": "Editorial licensing offered on item page.",
+    "reason": "Exact-year caption only. Linked preview could not be inspected. No license acquired."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "Flickr 6011095887, Museum Campus crop",
+    "captureDate": "September 1974 print stamp",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Chicago_from_the_Air_(1974)_(6011095887)_(the_future_Museum_Campus).jpg",
+    "creator": "Roger W via Wikimedia Commons",
+    "credit": "Roger W via Wikimedia Commons",
+    "rights": "CC BY-SA 2.0 per Commons Flickr review.",
+    "reason": "Inspected original and 509 × 320 crop via web. Stadium too small and indistinct near Meigs to corroborate seating. Separate direct GET returned 429."
+  },
+  {
+    "id": "soldier-field",
+    "aliases": [
+      "Soldier Field"
+    ],
+    "status": "source-only",
+    "archiveId": "1981 Bears Media Guide, printed p. 74",
+    "captureDate": "Published 1981, exposure not established",
+    "sourcePage": "https://library.sfo2.cdn.digitaloceanspaces.com/publications/football/yearbooks/FCHIBMG-1981-chicago-bears-media-guide.pdf#page=77",
+    "creator": "Chicago Bears, photographer not identified",
+    "credit": "Chicago Bears, photographer not identified",
+    "rights": "No image-specific display license identified.",
+    "reason": "Panorama above the stadium text also appears in 1982 guide. Do not date the view by its publication. Use the text to check construction only."
+  }
+]
