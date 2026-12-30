@@ -1,5 +1,23 @@
 # Stadium Season backlog
 
+## Review 19 · Same conference starting view
+
+Owner approved 19A for both the tour and the regular view, including when a team is selected. Local build in `build-eras-19` on `feature/eras-19-2193` from #160 at `f329ab4`. The live homepage matched main. Preserve stadium card news and the Round 18 release record. Publication, merge and deployment remain separate.
+
+### What to test
+
+- [x] **19A · Same conference.** Open Division rotation → Same conference in 2026 on a phone and desktop. Try no team, Chicago and Buffalo separately. Expect All teams, all eight division rows and no expanded matchups. Choose a division or team, switch rotation tabs, clear the selection and reopen. Only deliberate choices in the dialog should focus a division. Keep the main schedule filters, wheel views and playoff bracket intact.
+- [x] **19A · Guided tour.** Advance to Division Rotation with Green Bay as the example team. Expect all eight rows collapsed and the standings explanation highlighted. Continue to Playoff Picture.
+- **Baseline · Pass with no team, fail with an inherited division.** On #159 at 412 and 1280 px, no selection showed eight collapsed rows. Chicago showed only NFC North expanded. Buffalo showed only AFC East expanded. All teams restored the eight collapsed rows. The live tour used NFC North because the tour starts with Green Bay.
+
+### Round 19 local results
+
+- **19A · Pass.** Reproduced NFC North opening in both tests on #160. With the fix, the tour and Same conference opened with All teams and all eight divisions collapsed at 320, 375, 412 and 1280 px in Chromium. Checked Chicago and Buffalo filters, no team, 2020 before the 17th game, manual choices, switching tabs, clearing, reopening and all eight tour steps. Confirmed the highlight surrounds the standings explanation at 412 and 1280 px.
+- **Regression checks · Pass.** Both wheels still inherit the schedule division. Explicit choices take precedence until the dialog closes. Verified return-year recovery, keyboard and touch controls, 27 seasons of rotation data, tour navigation, stadium news and asset versions. Independent review found no material issues.
+- **Untested.** Physical devices, account sign-in and production behavior of 19A. The previous 18C, 18E and 18F items remain open.
+- [x] **Publication approved.** The owner approved publishing 19A and opening a PR. Rechecked main at `f329ab4`, the live homepage, the shared backlog and open PRs. The tested app and browser tests at `c127af1` are unchanged.
+- [ ] **Release.** Verify the published files and PR checks. Obtain separate merge and automatic deployment approvals before changing main.
+
 ## Stadium card · News from this era
 
 - [x] Add the reviewed newspaper icon and count to stadium summaries with documented activity. Keep the dated list, story text and sources inside the expanded stadium card below the photo and facts. Preserve the Round 18 map borders, calendar game stories and franchise timeline. Check split venues, repeated tenures and cards without news.
@@ -48,9 +66,14 @@ Use a narrow phone (320, 375 and 412 px) and a 1280 px desktop. Compare the same
 - **18D · Interactions.** Chromium at all four widths covered taps, collapse, selection, home and away, repeat hosting, return years and a change of era. Checked touch rotation at 412 px and arrow navigation, focus through a host change, reopen and reload on desktop. Ring order alternates per browser tab with a memory fallback if storage is blocked.
 - **18D · Review fixes.** A premature tap could reach an uninitialized ring. A missed 2030 download could leave the return list stale after retry. The picker could capture year-navigation arrows. Delayed load, failed preload, successful retry and keyboard checks now pass. Affected controls stay hidden until the first schedule loads. Gaps are labeled until recovered.
 - **Regressions · Pass.** Modern planning retains ten CHI visits to Green Bay and ten rows in 2027–36. The mixed 2009–11 range, brackets, Why They Play, stadium expansion and Visits passed. Thirteen Node checks passed, plus playback and asset stamp verification.
-- **Untested.** Physical devices, real account sign-in and post-deployment behavior. Chromium tests used desktop and emulated mobile views.
+- **Untested.** Physical devices and real account sign-in. Chromium tests used desktop and emulated mobile views.
 - [x] **Publication approved.** The owner approved publishing the Round 18 branch and opening a PR. The tested app and tests at `e849cf8` are unchanged. Main is still `bfd8360e` and the shared backlog matches the reviewed base. Keep #106 and #102 separate.
-- [ ] **Release.** Check the published tree and PR status. Await separate owner approvals for merge and automatic Pages deployment. Recheck main before merging and verify Pages afterward.
+- [x] **Release.** [PR #159](https://github.com/nglenno18/nfl_schedule/pull/159) at `b6af13cf` passed [Historical archive checks](https://github.com/nglenno18/nfl_schedule/actions/runs/52832851027). After separate merge and deployment approvals, the verified branch merged into `bfd8360e` as `97ae73e5`. [Pages deployment](https://github.com/nglenno18/nfl_schedule/actions/runs/52837097072) succeeded. The merge, published branch and tested local build have the same tree. The live homepage and eight updated CSS and JavaScript files matched byte for byte.
+- [x] **Live 18A · Pass.** In the public tour at 320, 375 and 1280 px, all four controls including Playoff standings fit with aligned highlights. Back and Start tour worked. The 2026 rotation step showed the 2025 division rank explanation.
+- [x] **Live 18B · Pass.** Green Bay in 1926, 1935, 1945, 1955, 1965, 1975 and 1989 retained the baseline sizes and continuous frames at all four widths. Rechecked the 1975 Milwaukee and Bloomington labels at 320 and 412 px.
+- [x] **Live 18D · Pass at 375, 412 and 1280 px after load.** Checked red AFC and blue NFC, alternating outer rings, 2026 team matchups, 2030 unresolved rosters, home/away splits, consecutive hosting and the 2020–21 transition. Verified touch rotation at 412 px and keyboard controls and reload at 1280 px. At 320 px, tapping AFC South at NFC North opened all four correct team pairings. The remaining 320 px checks were blocked by 18F.
+- [ ] **18E · Startup tap · Fail.** On a cold 2026 load, tap Division rotation while team data is pending. The enabled button should open once ready or indicate that it is still loading. The first tap can be lost. Reproduced at 320 px on both #158 and #159 by delaying teams.json. Retapping after the schedule appears works. Retest with a delayed response and a normal load in the next approved build.
+- [ ] **18F · Narrow phone outside the tour · Fail.** At 320 × 568 in mobile Chromium, the main Playoffs button extends to 376 px and the rotation dialog inherits the wider layout. Reproduced on #158 and #159. A shifted viewport clips the heading and interferes with automated taps. Keep the page and dialog within the screen, then recheck both buttons, touch targets and all three rotation views at 320 px. Preserve the passing guided tour.
 
 ## Review 17 · Eras calendar spacing and placement
 
