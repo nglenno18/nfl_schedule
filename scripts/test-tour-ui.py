@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright, expect
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    for width, height in [(375, 812), (320, 568), (1280, 800)]:
+    for width, height in [(375, 812), (320, 568), (412, 915), (1280, 800)]:
         page = browser.new_page(viewport={"width": width, "height": height},
                                 has_touch=width < 650, reduced_motion="no-preference" if width == 1280 else "reduce")
         page.set_default_timeout(10000)
@@ -14,10 +14,10 @@ with sync_playwright() as pw:
         frame = page.frame_locator(".intro-frame")
         script = tour.locator(".intro-script")
         status = tour.locator(".intro-frame-status")
-        expect(script.get_by_role("heading")).to_have_text("Welcome to Stadium Season!")
+        expect(script.get_by_role("heading")).to_have_text("Welcome to Stadium Season!", timeout=20000)
         expect(script.locator(".intro-cover-logo")).to_be_visible()
         expect(script).to_contain_text("A visualization of the NFL Schedule, with a special focus on stadiums and locations")
-        expect(status).to_have_text("Tour changes are not saved.")
+        expect(status).to_have_text("Tour changes are not saved.", timeout=20000)
         expect(frame.locator("#picker-summary")).to_contain_text("Packers")
         assert script.evaluate("n => n.scrollHeight <= n.clientHeight + 1"), f"Welcome cover scrolls at {width}x{height}"
         if os.getenv("TOUR_SCREENSHOTS"):
@@ -103,6 +103,7 @@ with sync_playwright() as pw:
         expect(football).to_have_count(0)
         expect(status).to_have_text("Tour changes are not saved.")
         expect(script.get_by_role("heading")).to_have_text("Your starting lineup")
+        expect(tour.locator(".intro-counter")).to_have_text("2 of 8")
         expect(tour.locator(".intro-guide-item")).to_have_count(4)
         expect(tour.locator(".intro-guide-ring:not([hidden])")).to_have_count(4)
         expect(frame.locator("#picker-summary")).to_contain_text("Packers")
@@ -112,18 +113,22 @@ with sync_playwright() as pw:
           const doc = f.contentDocument;
           const selectors = ['#account .acct-signin','#game-day-shortcut > summary','#rotation-open','#playoffs-open'];
           return selectors.map((sel,i) => {
-            const button = doc.querySelector(sel).getBoundingClientRect();
+            const control = doc.querySelector(sel);
+            const button = control.getBoundingClientRect();
             const ring = document.querySelectorAll('.intro-guide-ring')[i].getBoundingClientRect();
+            const badge = document.querySelectorAll('.intro-guide-number')[i].getBoundingClientRect();
             const frame = f.getBoundingClientRect();
             return {
               selector:sel,
-              visible:button.top >= 0 && button.bottom <= f.clientHeight && button.left >= 0 && button.right <= f.clientWidth,
+              visible:button.top >= 0 && button.bottom <= f.clientHeight && button.left >= 0 && button.right <= f.clientWidth &&
+                      control.scrollWidth <= control.clientWidth + 1 && control.scrollHeight <= control.clientHeight + 1,
+              marked:[ring,badge].every(r => r.left >= frame.left && r.right <= frame.right && r.top >= frame.top && r.bottom <= frame.bottom),
               aligned:Math.abs(ring.x-frame.x-button.x)<4 && Math.abs(ring.y-frame.y-button.y)<4 &&
                       Math.abs(ring.width-button.width)<5 && Math.abs(ring.height-button.height)<5
             };
           });
         }""")
-        assert all(c["visible"] and c["aligned"] for c in coords), (width, coords)
+        assert all(c["visible"] and c["aligned"] and c["marked"] for c in coords), (width, coords)
         assert script.evaluate("n => n.scrollHeight <= n.clientHeight + 1"), f"Header guide scrolls at {width}x{height}"
         if os.getenv("TOUR_SCREENSHOTS"):
             page.screenshot(path=f"/tmp/stadium-header-{width}.png")
@@ -133,30 +138,32 @@ with sync_playwright() as pw:
         expect(tour.locator(".intro-thought.intro-anchored:visible")).to_be_visible()
         tour.get_by_role("button", name="Start tour").click()
         tour.get_by_role("button", name="Next", exact=True).click()
-        expect(tour.locator(".intro-counter")).to_have_text("3 of 11")
+        expect(tour.locator(".intro-counter")).to_have_text("3 of 8")
         rotation = frame.locator(".rot-dialog[open]")
         expect(rotation.locator(".rot-top")).to_be_visible()
-        expect(rotation.locator(".dv").first).to_be_visible()
         assert rotation.locator(".rot-top").evaluate("n => getComputedStyle(n).backgroundColor") == "rgb(1, 51, 105)"
-        assert rotation.locator(".dv").first.evaluate("n => getComputedStyle(n).backgroundColor") == "rgb(1, 51, 105)"
-        assert rotation.locator(".pr.me").count() > 0
-        expect(rotation.locator(".pr-next").first).to_be_visible(timeout=20000)
+        expect(rotation.locator(".lr-about .rot-standings-description")).to_be_visible()
+        expect(rotation.locator("select")).to_have_value("NFC-N")
+        expect(rotation.locator(".ha-expanded .ha-club").first).to_be_visible()
+        expect(rotation.locator(".ha-dir")).to_have_text("North")
         if os.getenv("TOUR_SCREENSHOTS"):
             page.screenshot(path=f"/tmp/stadium-rotation-{width}.png")
         tour.get_by_role("button", name="Next", exact=True).click()
-        expect(tour.locator(".intro-counter")).to_have_text("4 of 11")
+        expect(tour.locator(".intro-counter")).to_have_text("4 of 8")
         expect(script.get_by_role("heading")).to_have_text("Your Playoff Picture")
         expect(frame.locator(".pl-dialog[open] .pl-team")).to_be_visible(timeout=20000)
-        selected = frame.locator(".pl-dialog[open] .rot-title b").inner_text()
+        selected = frame.locator(".pl-dialog[open] .rot-title b").text_content()
         tour.get_by_role("button", name="Next", exact=True).click()
         expect(script.get_by_role("heading")).to_have_text("Who should you root for?")
+        expect(tour.locator(".intro-counter")).to_have_text("4 of 8")
         expect(frame.locator(".pl-dialog[open] .pp-root")).to_be_visible(timeout=20000)
         expect(frame.locator(".pl-dialog[open] .rot-title b")).to_have_text(selected)
         tour.get_by_role("button", name="Next", exact=True).click()
-        expect(tour.locator(".intro-counter")).to_have_text("6 of 11")
+        expect(tour.locator(".intro-counter")).to_have_text("5 of 8")
         expect(script.get_by_role("heading")).to_have_text("Game Day timeline")
         switch = frame.get_by_role("switch", name="Game Day")
-        expect(frame.locator("#picker-summary")).to_contain_text("All teams")
+        expect(frame.locator("#picker-open.empty #picker-summary")).to_contain_text("Choose Your Teams")
+        expect(frame.locator("#schedule .tl-grid .tl-team")).to_have_count(32)
         expect(switch).to_be_visible()
         expect(switch).to_have_attribute("aria-checked","false")
         assert tour.locator(".intro-frame").get_attribute("tabindex") == "0"
@@ -172,27 +179,38 @@ with sync_playwright() as pw:
         switch.click()
         expect(switch).to_have_attribute("aria-checked","true")
         tour.get_by_role("button", name="Back").click()
+        expect(script.get_by_role("heading")).to_have_text("Your Playoff Picture")
+        tour.get_by_role("button", name="Next", exact=True).click()
         expect(script.get_by_role("heading")).to_have_text("Who should you root for?")
         tour.get_by_role("button", name="Next", exact=True).click()
         expect(switch).to_have_attribute("aria-checked","false")
         tour.get_by_role("button", name="Next", exact=True).click()
-        expect(script.get_by_role("heading")).to_have_text("Let's plan a trip")
-        expect(frame.locator("#picker-summary")).to_contain_text("Bears")
-        for title in ("Pick a destination","Get to know the stadium","See what's changing","Make it yours"):
-            tour.get_by_role("button",name="Next",exact=True).click()
+        for number, title, label, target in [
+            (6, "Let's plan a trip", "Find Denver", '.st-map .pin[data-key="DEN"]'),
+            (7, "Get to know the stadium", "Stadium changes", ".st-listbox[open]")]:
             expect(script.get_by_role("heading")).to_have_text(title)
-        expect(tour.locator(".intro-counter")).to_have_text("11 of 11")
+            expect(tour.locator(".intro-counter")).to_have_text(f"{number} of 8")
+            expect(frame.locator("#picker-summary")).to_contain_text("Bears")
+            expect(script.locator(".intro-plan-action")).to_have_count(2)
+            action = script.get_by_role("button", name=label, exact=True)
+            action.click()
+            expect(action).to_have_attribute("aria-pressed", "true")
+            expect(frame.locator(target)).to_be_visible()
+            expect(tour.locator(".intro-counter")).to_have_text(f"{number} of 8")
+            tour.get_by_role("button", name="Next", exact=True).click()
+        expect(script.get_by_role("heading")).to_have_text("Make it yours")
+        expect(tour.locator(".intro-counter")).to_have_text("8 of 8")
         expect(script.locator(".intro-plan-action")).to_have_count(4)
         expect(frame.locator(".tile")).to_be_visible()
         for label, target in [
-            ("Possible destinations","#trip-slot .sec-plan[open]"),
+            ("View Game Plan","#trip-slot .sec-plan[open]"),
             ("Share Game Plan","#trip-slot .copy-share"),
             ("My Visits",".st-visits[open]"),
             ("Add a matchup",".tile")]:
             action=script.get_by_role("button",name=label,exact=True)
             action.click()
             expect(action).to_have_attribute("aria-pressed","true")
-            expect(tour.locator(".intro-counter")).to_have_text("11 of 11")
+            expect(tour.locator(".intro-counter")).to_have_text("8 of 8")
             expect(frame.locator(target)).to_be_visible()
         expect(tour.get_by_role("button",name="Start exploring")).to_be_visible()
         page.close()

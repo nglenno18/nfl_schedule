@@ -575,7 +575,8 @@ for (const season of allSeasons) {
     assert.equal(pairs.conference_standings.filter(r => r.y.id === d.id).length, 1);
   }
 }
-await openRotation(league, 2026, "NFC-N");
+await openRotation(league, 2026, "NFC-N", {focusStandings:true});
+assert.match(document.querySelector(".rot-standings-description").textContent, /Same division rank in 2025/);
 await wait();
 const rot = document.querySelector(".rot-dialog");
 assert.equal(rot.querySelector(".rot-year").textContent, "2026");

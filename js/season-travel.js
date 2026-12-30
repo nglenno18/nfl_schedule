@@ -254,8 +254,9 @@ function seasonAtlas(svg,map,sites,markets,choose,setContext,explorer,onLeague,o
     current.frame={cx,cy,scale:held?held.scale:extent};
     const left=cx-(w/2+x)*scale,top=cy-(h/2+y)*scale;
     svg.setAttribute("viewBox",[left,top,w*scale,h*scale].join(" "));
-    // Exclude the zoom buttons and legend as well as previously placed text.
-    const occupied=[[0,112,22],[0,112,39]];
+    const printed=svg.closest(".printed-map");
+    const edge=printed?9:5;
+    const occupied=printed?[]:[[0,112,22],[0,112,39]];
     function dot(p,r,fill,stroke,parent=base){
       const c=svgNode("circle",{cx:p[0],cy:p[1],r:r*scale,fill,stroke,"stroke-width":2*scale});
       parent.append(c);
@@ -270,9 +271,16 @@ function seasonAtlas(svg,map,sites,markets,choose,setContext,explorer,onLeague,o
       t.textContent=text;
       layer.append(t);
       const length=t.getComputedTextLength()/scale;
+      const a=Math.max(edge,Math.min(w-length-edge,x-length/2));
+      // Match the printed map's route and League reservations. Leave
+      // space for text above its baseline and for the stadium label's inset.
+      let minBaseline=printed&&a<142?79+16:14;
+      if(a+length>w-(printed?59:54))minBaseline=printed?148+16:148;
       for(const dy of (selected?[-19,32]:[-12,21])){
-        const a=Math.max(5,Math.min(w-length-5,x-length/2)),b=y+dy;
-        if(b<14||b>h-5||length>w-10||(a+length>w-54&&b<148)||(a<145&&b>h-32)||occupied.some(([l,r,v])=>a<r+8&&a+length>l-8&&Math.abs(v-b)<18))continue;
+        // Slide a nearby caption by at most one line, never the pin.
+        let b=y+dy;
+        if(printed&&dy>0&&b>=minBaseline-24)b=Math.max(b,minBaseline);
+        if(b<minBaseline||b>h-5||length>w-2*edge||(a<145&&b>h-32)||occupied.some(([l,r,v])=>a<r+8&&a+length>l-8&&Math.abs(v-b)<18))continue;
         occupied.push([a,a+length,b]);
         if(selected&&dy>0){
           layer.insertBefore(svgNode("rect",{x:left+(a-5)*scale,y:top+(b-16)*scale,
@@ -403,6 +411,7 @@ export function seasonTravel(root,{year,stories,singleSeason,teamAt,games:matche
     styledYear=y;
     const decade=Math.floor(y/10)*10;
     panel.dataset.era=decade;
+    panel.classList.toggle("printed-map",decade<1990);
     era.textContent=y+" "+(y<1922?"APFA":"NFL");
     era.title=decade+"s · illustrated map";
     era.append(node("small",""," Illustrated map"));

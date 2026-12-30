@@ -1,5 +1,17 @@
-/* The controls sit above the map, outside its pan and zoom coordinates.
-   Leave the year cartouche and paper textures of earlier eras untouched. */
+/* Carry the calendar's 4px side rails around the printed map. Painting
+   over the edges keeps the SVG's size, projection and hit targets intact. */
+.printed-map .atlas-canvas::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  border:solid var(--atlas-frame); border-width:2px 4px; border-radius:14px 14px 0 0;
+}
+.printed-map .atlas-canvas svg:focus-visible { outline-offset:-7px; }
+/* Keep both the year stamp and two lines of context in the map's
+   reserved upper-left corner (142 × 79 px), including the 1980s stripe. */
+#past .printed-map .atlas-year { padding-block:4px; line-height:14px; }
+.printed-map .atlas-year small { line-height:12px; }
+.printed-map .atlas-context { top:51px; padding-block:2px; }
+
+/* The controls sit above the map, outside its pan and zoom coordinates. */
 #past [data-era="1990"] {
   --atlas-face:#dadbd9;
   --atlas-line:#455365;
