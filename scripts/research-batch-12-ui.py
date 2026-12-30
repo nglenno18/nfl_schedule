@@ -41,7 +41,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Quiet) as server, sync_playwright() a
         q = page.locator
 
         def choose(year, game):
-            page.goto(f"http://127.0.0.1:{server.server_port}/#season={year}&archiveTeam={game.split('-')[-1]}")
+            page.goto(f"http://127.0.0.1:{server.server_port}/#season={year}&seasonMap={year}&archiveTeam={game.split('-')[-1]}")
             q(f'.cell[data-game="{game}"]').first.click()
             q(f'.season-map[data-game="{game}"]').wait_for()
 
@@ -69,7 +69,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Quiet) as server, sync_playwright() a
 
         for link in [media[0], media[7], media[8], media[-1]]:
             choose(link["start"], link["gameId"])
-            card = q('.archive-selected-game .past-game[open]')
+            card = q(".season-map[data-game] .season-stop")
+            card.locator(".venue-more > summary").tap()
             card.get_by_role("button", name="Archive links").click()
             ref = card.locator(".archive-media-links a", has_text=link["label"])
             expect(ref).to_have_attribute("href", link["source"])

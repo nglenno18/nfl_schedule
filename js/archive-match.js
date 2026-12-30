@@ -49,16 +49,8 @@ export function appendTeamHistory(card,game,name){
   card.append(links);
 }
 
-export function archiveDetails({game:g,league,facts,teams,games,stage,name,adjacent,rosterAt}) {
-  const year=g.season;
-  const side=(id,score)=>({name:name(id),score,mark:teamMark(id,name(id),league,{year,periodOnly:true})});
-  const date=new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
-  const score=gameScoreboard({
-    away:side(g.away,g.as),home:side(g.home,g.hs),
-    status:"Final · "+(g.hs===g.as?"Tie · ":"")+year+" · "+stage,
-    detail:date+(g.neutral?" · Neutral site":""),divider:"–"
-  });
-  const venue=venueCard(g.site,facts,league,games,{year,gameId:g.id,match:true});
+// Shared by the compact Eras venue and standalone historical matchups.
+export function addArchiveActions(venue,g,name){
   venue.classList.add("venue-toggle");
   const evidence=g.venueEvidence;
   const warning=evidence?.designationDisputed?"Home designation disputed":
@@ -67,7 +59,7 @@ export function archiveDetails({game:g,league,facts,teams,games,stage,name,adjac
     const note=document.createElement("small");
     note.className="venue-note";
     note.textContent=warning;
-    venue.append(note);
+    (venue.querySelector(".venue-body:not(.game-archive-media)")??venue).append(note);
   }
   // Store venue sources alongside stadium facts, outside the game summary.
   if(g.venueSource){
@@ -90,6 +82,23 @@ export function archiveDetails({game:g,league,facts,teams,games,stage,name,adjac
     venue.querySelector(".venue-foot")?.append(refs);
   }
   addVisitControl(venue,g,name);
+}
+
+export function gameStatus(g,stage){
+  return "Final · "+(g.hs===g.as?"Tie · ":"")+g.season+" · "+stage;
+}
+
+export function archiveDetails({game:g,league,facts,teams,games,stage,name,adjacent,rosterAt}) {
+  const year=g.season;
+  const side=(id,score)=>({name:name(id),score,mark:teamMark(id,name(id),league,{year,periodOnly:true})});
+  const date=new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+  const score=gameScoreboard({
+    away:side(g.away,g.as),home:side(g.home,g.hs),
+    status:gameStatus(g,stage),
+    detail:date+(g.neutral?" · Neutral site":""),divider:"–"
+  });
+  const venue=venueCard(g.site,facts,league,games,{year,gameId:g.id,match:true});
+  addArchiveActions(venue,g,name);
   const why=archiveRotation({year,game:g,teams,games,stage,name,adjacent,league,rosterAt});
   return {score,venue,why};
 }

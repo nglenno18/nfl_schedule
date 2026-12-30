@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         q=page.locator
         q("#past .archive-refine summary").wait_for()
         assert q("#past .timeline button.cell").count()==232
-        assert q(".season-map svg").is_visible()
+        assert q(".atlas-canvas svg").is_visible()
         assert "106 of 116 games mapped" in q(".season-map").inner_text()
         expand_team_filters(page)
         q("#past-team").select_option("CHI")
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
         assert "Venue unknown" in q(".season-stop").inner_text()
         assert not q(".active-site,.season-leg").count()
         q("#past button.cell").first.click()
-        assert q(".past-game[open]").count()==1
+        assert q(".season-map[data-game] .season-stop .venue-card").count()==1
         q("#season").select_option("1921")
         q("#past .archive-refine summary").wait_for()
         assert not q("#past .season-history").count()

@@ -1,7 +1,7 @@
 """Serve root on port 8124; CHROMIUM points to a Chromium executable."""
 import os
 from history_fixture import mock_account
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 BASE="http://localhost:8124/"
 with sync_playwright() as pw:
@@ -65,8 +65,12 @@ with sync_playwright() as pw:
         page.locator('#tm-map [role=button][aria-label="Chicago Stadium documented venue"]').focus()
         page.locator('#tm-map [role=button][aria-label="Chicago Stadium documented venue"]').press("Enter")
         page.get_by_role("button",name="Open documented game 1932-12-18").click()
-        card=page.locator("#past .past-game[open]").first
+        card=page.locator('#past .season-map[data-game="1932-12-18-DET-CHI"] .season-stop .venue-more[open]')
         card.wait_for()
+        links=card.locator(".tm-card-links a")
+        expect(links).to_have_count(2)
+        for team in ("DET","CHI"):
+            expect(card.locator(f'.tm-card-links a[href*="year=1932"][href*="entity={team}"]')).to_be_visible()
         card.get_by_text("Why They Play",exact=True).click()
         card.locator(".archive-explanation").filter(has_text="Portsmouth Spartans").wait_for()
         page.go_back()
