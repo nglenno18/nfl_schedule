@@ -10,7 +10,7 @@ with sync_playwright() as pw:
                              has_touch=True, reduced_motion="reduce")
         p.set_default_timeout(8000)
         p.route("https://**", lambda r: r.abort())
-        p.route("**/Milwaukee_Braves_at_Milwaukee_County_Stadium_1960.jpg",
+        p.route("**/960px-County_Stadium_*24031694709*.jpg",
                 lambda r: r.fulfill(content_type="image/svg+xml",
                     body='<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"/>'))
         errors = []
@@ -35,12 +35,13 @@ with sync_playwright() as pw:
         expect(card.locator(".venue-sources a:visible")).to_have_count(0)
         expect(card.get_by_text("Alternate home venue", exact=True)).to_be_visible()
         expect(card).to_contain_text("Club accounts disagree")
+        expect(card.locator(".park-archive a")).to_contain_text("1992 · August exterior")
         expect(card.locator(".sf-stat").filter(has_text="All games").locator("dd")).to_have_text("3")
         assert "3 documented games" not in card.inner_text()
         photo = card.locator(".venue-enlarge")
-        expect(photo).to_contain_text("Reference · Braves · Sep 1960")
+        expect(photo).to_contain_text("Reference · Baseball · Aug 1988")
         credit = photo.locator(".venue-credit")
-        expect(credit).to_have_text("R. Jahnke’s grandfather · CC BY 2.0")
+        expect(credit).to_have_text("Joel Dinda · CC BY 2.0")
         credit.tap()
         viewer = card.locator(".venue-viewer")
         expect(viewer).to_contain_text("Thumbnail cropped to fit")
@@ -70,7 +71,7 @@ with sync_playwright() as pw:
         timeline = q(".season-map[data-route] .season-stop .venue-card")
         timeline.locator(".venue-body").tap()
         expect(timeline.locator(".venue-credit")).to_be_visible()
-        expect(timeline.locator(".venue-support .venue-credit")).to_have_text("R. Jahnke’s grandfather · CC BY 2.0")
+        expect(timeline.locator(".venue-support .venue-credit")).to_have_text("Joel Dinda · CC BY 2.0")
         timeline.get_by_role("button", name="Sources (3)", exact=True).tap()
         expect(timeline.locator(".venue-sources a:visible")).to_have_count(3)
         assert timeline.evaluate("e=>e.scrollWidth<=e.clientWidth+1")

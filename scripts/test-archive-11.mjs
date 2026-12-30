@@ -41,6 +41,9 @@ const sites=read('data/history/sites');supplement(sites.sites,read('data/history
 const recent=read('data/matchup-history').games;
 const expected=Object.fromEntries(approved.map(p=>[p.file,[...plan.era.matchedGameIds[p.file]].sort()]));
 const matched={}, gained=[], restored1995=[];
+const later=new Set(active.filter(p=>p.research==='packers-ballparks').map(p=>p.file));
+const general=new Set();
+let illustratedCards=0,photoEligible=0;
 const temp=mkdtempSync(join(tmpdir(),'archive11-baseline-'));
 try{
   cpSync('js',join(temp,'js'),{recursive:true});
@@ -55,6 +58,11 @@ try{
       const a=before(g.site?.id,y,null,null,g.id),b=periodViews(g.site?.id,y,null,null,g.id);
       assert(a.every(p=>b.some(q=>q.file===p.file)),g.id+' existing image lost');
       if(!a.length&&b.length)gained.push(g.id);
+      // Retain the Batch 11 census independently from later dated additions.
+      const snapshot=b.filter(p=>!later.has(p.file));
+      if(snapshot.length)illustratedCards++;
+      if(snapshot.some(p=>!p.kind))photoEligible++;
+      if(snapshot.some(p=>!p.kind&&!p.gameId))general.add(g.site.id);
       for(const p of b.filter(p=>files.has(p.file))){
         assert.equal(p.id,g.site?.id);if(p.gameId)assert.equal(p.gameId,g.id);
         (matched[p.file]??=[]).push(g.id);
@@ -101,8 +109,8 @@ try{
   check(approved[0].file,{endYear:approved[0].year+1});
 }finally{rmSync(rejectTemp,{recursive:true,force:true});}
 const verified=read('docs/verified-coverage');
-assert.deepEqual(verified.totals,{...plan.baseline.totals,illustratedCards:2135,photoEligible:2108,eventPhotos:70});
+assert.deepEqual({...verified.totals,illustratedCards,photoEligible},{...plan.baseline.totals,illustratedCards:2135,photoEligible:2108,eventPhotos:70});
 assert.deepEqual(verified.display.datedDesigns,plan.baseline.display.datedDesigns);
-assert.equal(verified.display.venuesWithGeneralView,89);
+assert.equal(general.size,89);
 assert.equal(gained.length,117);
 console.log('Five authorized photos, 117 new illustrated games, eight 1995 Soldier Field games, exact events, dates, and exclusions verified.');

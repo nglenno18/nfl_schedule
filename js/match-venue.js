@@ -1,3 +1,4 @@
+import {modernParkSource,parkArchive} from "./packers-ballparks.js";
 import {loadFacts} from "./data.js";
 import {factCard,stadiumSummary} from "./facts.js";
 import {allStadiums,stadiumOf} from "./stadiums.js";
@@ -35,7 +36,9 @@ export function matchVenue(league,g,{exactOnly=false}={}) {
   details.append(summary);
   block.append(details);
   const id=g.id??(g.date && [g.date,g.away,g.home].join("-"));
-  if(id)attachModernVenuePhoto(details,name,g.season,{summary,gameId:id,compact:true,exactOnly});
+  const source=modernParkSource(name,g.season,id);
+  if(source)details.append(parkArchive(source));
+  else if(id)attachModernVenuePhoto(details,name,g.season,{summary,gameId:id,compact:true,exactOnly});
   details.addEventListener("toggle",async()=>{
     if(!details.open || details.dataset.started)return;
     details.dataset.started="true";

@@ -5,6 +5,10 @@ const rows=JSON.parse(readFileSync("data/history/period-photos.json"));
 // External archives have different URL layouts. Pin both pages and image
 // endpoints so adding a record cannot silently introduce a new fetch target.
 const external=new Map([
+  ["whaifinder/Milwaukee_WI_WX_8_728_19370726.jpg",{
+    id:"state-fair-park",year:1937,
+    source:"https://www.sco.wisc.edu/2025/02/07/new-historic-aerial-imagery-finder-now-available/",
+    image:"https://web.s3.wisc.edu/rml-aerial-imagery/counties/WI/Milwaukee/1937/Milwaukee_WI_WX_8_728_19370726.jpg"}],
   // The official 1994 World Cup photograph is a structural-era reference
   // only through the end of the 2001 season; never the rebuilt stadium.
   ["clinton-library/42-WHPO-P16964-05A.jpg",{

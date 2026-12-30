@@ -70,7 +70,11 @@ assert.equal(await modernVenuePhoto('Melbourne Cricket Ground',2025),undefined);
 assert.equal((await modernVenuePhoto('Highmark Stadium',2025,2026)),undefined);
 for(const change of audit.changedReferenceChoicesIfHistoricalRowsAppended){
  for(const year of Object.keys(change.bySeason)){
-   assert.equal((await modernVenuePhoto(change.venue,+year)).file,change.oldFile);
+   const photo=await modernVenuePhoto(change.venue,+year);
+   if(change.venue==='Lambeau Field' && +year>=2024){
+     assert.equal(photo.year,+year);
+     assert.deepEqual(photo.eligibleGames,change.bySeason[year]);
+   }else assert.equal(photo.file,change.oldFile);
  }
 }
 // Count regular game selections across every season. A generic building view

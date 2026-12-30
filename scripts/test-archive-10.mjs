@@ -41,7 +41,9 @@ const recent=read('data/matchup-history').games;
 const gains=[],individual=[];
 // Preserve the frozen Batch 10 recount when subsequent reviewed archive
 // photos are active; the current total is checked independently below.
-const afterBatch10=new Set([...read('docs/batch-11/period-photos'),...read('docs/batch-11/external-photos')].map(p=>p.file));
+const afterBatch10=new Set([...read('docs/batch-11/period-photos'),...read('docs/batch-11/external-photos'),
+  ...active.filter(p=>p.research==='packers-ballparks')].map(p=>p.file));
+const originalGeneral=new Set(),currentGeneral=new Set();
 let count=0,illustrated=0,batch10Illustrated=0;
 for(let y=1920;y<=2022;y++){
   const rows=y<1999?read('data/history/results/'+y):recent.filter(r=>r[0]===y);
@@ -49,6 +51,10 @@ for(let y=1920;y<=2022;y++){
     count++;
     const pictures=periodViews(game.site?.id,y,null,null,game.id);
     if(pictures.length)illustrated++;
+    for(const p of pictures.filter(p=>!p.gameId&&!p.kind)){
+      currentGeneral.add(game.site.id);
+      if(!afterBatch10.has(p.file))originalGeneral.add(game.site.id);
+    }
     if(pictures.some(p=>!afterBatch10.has(p.file)))batch10Illustrated++;
     if(pictures.length && pictures.every(p=>files.has(p.file))) gains.push(game.id);
     for(const p of pictures.filter(p=>files.has(p.file)&&p.gameId)){
@@ -63,7 +69,8 @@ assert.equal(batch10Illustrated,plan.withExternal.illustrated);
 assert.deepEqual(gains.sort(),[...plan.newGameIds,...plan.additionalExternalGameIds].sort());
 assert.deepEqual(individual.sort(),additions.filter(p=>p.gameId).map(p=>p.gameId).sort());
 const verified=read('docs/verified-coverage');
-assert.equal(verified.display.venuesWithGeneralView,plan.standardOnly.venuesWithGeneralView);
+assert.equal(originalGeneral.size,plan.standardOnly.venuesWithGeneralView);
+assert.equal(verified.display.venuesWithGeneralView,currentGeneral.size);
 assert.equal(verified.totals.illustratedCards,illustrated);
 assert.equal(verified.totals.datedMarkAppearances,plan.marks.appearancesProposed);
 assert.equal(new Set(marks.map(m=>m.directUrl)).size,plan.marks.distinctProposed);
