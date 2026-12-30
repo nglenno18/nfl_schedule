@@ -4,6 +4,7 @@ import {atlasControls,zoomStep} from "./atlas-controls.js";
 import {stadiumRoute,drawStadiumRoute,routeFrame,routeGeography,routeGroups,clusterFrame,closestScale} from "./stadium-route.js";
 import {teamMark} from "./era.js";
 import {coordinates,venueCard} from "./stadium-history.js";
+import {addVenueNews} from "./venue-news.js";
 import {gameStory} from "./franchise-highlights.js";
 // Dates are the common unit across the archive. Empty dates do not imply byes.
 const node = (tag, cls, text = "") => Object.assign(document.createElement(tag), {className:cls,textContent:text});
@@ -389,7 +390,7 @@ function seasonAtlas(svg,map,sites,markets,choose,setContext,explorer,onLeague,o
   };
 }
 
-export function seasonTravel(root,{year,stories,singleSeason,teamAt,games:matches,teams,name,teamId,map,league,markets,teamMarkets,choose,fullSeason,
+export function seasonTravel(root,{year,stories,venueNews,singleSeason,teamAt,games:matches,teams,name,teamId,map,league,markets,teamMarkets,choose,fullSeason,
   facts,seasonGames,closeTrack,prepareGame,allTeams,opponentIds,siteId,venues,leagueFilter}) {
   // A single team always sits under the map. A range still lists only
   // matching games, while one selected season highlights matches in place.
@@ -676,6 +677,7 @@ export function seasonTravel(root,{year,stories,singleSeason,teamAt,games:matche
     const xy=point(g),before=games[i-1],last=point(before);
     const hosts=g.neutral||disputed?null:name(g.home);
     const venue=venueCard(g.site,facts,league,seasonGames,{year,teamId,gameId:g.id,hosts,unmapped:!xy});
+    addVenueNews(venue,venueNews,teamId,g.site?.id,year,stories.has(g.id)?g.id:null);
     const status=prepareGame(venue,g);
     line.setAttribute("role","group");
     line.setAttribute("aria-label",position+" · "+status+" · "+name(g.away)+" "+g.as+versus+name(g.home)+" "+g.hs+(disputed?qualifier:""));
@@ -701,6 +703,7 @@ export function seasonTravel(root,{year,stories,singleSeason,teamAt,games:matche
     setStadium(stops,i,open,curated);
     const hosts=teamAt(teamId,year>=a&&year<=b?year:a);
     const card=venueCard(site,facts,league,seasonGames,{year,teamId,a,b,curated,hosts});
+    addVenueNews(card,venueNews,teamId,site.id,a);
     // Let the visitor inspect a source, photograph or statistic without
     // having the tour replace the card mid-interaction.
     card.addEventListener("click",pause);
