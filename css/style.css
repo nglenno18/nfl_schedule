@@ -1685,7 +1685,7 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .atlas-key,.atlas-zoom { position:absolute; background:#091e34ed; border-radius:8px; }
 .atlas-key { bottom:5px; left:6px; color:#ffda87; padding:.2rem .45rem; font-size:.71rem; white-space:pre; }
 .atlas-zoom { right:5px; top:5px; display:grid; }
-.season-map button { color:white; background:#284d70; border:0; border-radius:8px; min-width:44px; min-height:44px; cursor:pointer; font:bold 1.1rem system-ui; }
+.season-map button:where(:not(.cell)) { color:white; background:#284d70; border:0; border-radius:8px; min-width:44px; min-height:44px; cursor:pointer; font:bold 1.1rem system-ui; }
 .atlas-zoom button { background:none; }
 .season-map button:focus-visible { outline:2px solid #ffcc58; outline-offset:-2px; }
 .season-info { padding:.45rem .8rem; min-width:0; }

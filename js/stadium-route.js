@@ -51,6 +51,19 @@ export function routeGroups(pins,left,top,scale,origin){
   return groups;
 }
 
+// Fit only the tapped group. Protect the year, toolbar, caption and pin
+// targets without changing the marker locations or the selected stadium.
+export const closestScale=.0015;
+export function clusterFrame(members,w,h,scale,toolbarAbove=false){
+  const xs=members.map(p=>p.point[0]),ys=members.map(p=>p.point[1]);
+  const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+  if(l===r&&t===b)return null;
+  const x1=36,x2=w-(toolbarAbove?36:86),y1=toolbarAbove?60:108,y2=h-54;
+  const next=Math.max(closestScale,(r-l)/Math.max(1,x2-x1),(b-t)/Math.max(1,y2-y1));
+  if(next>=scale*.999)return null;
+  return {cx:(l+r+(w-x1-x2)*next)/2,cy:(t+b+(h-y1-y2)*next)/2,scale:next};
+}
+
 function add(parent,tag,attrs,text){
   const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
   for(const [name,value] of Object.entries(attrs))el.setAttribute(name,value);
@@ -252,7 +265,7 @@ function travelTrail(plot,a,b){
   };
 }
 
-export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,settling}){
+export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,settling,expand}){
   const plot=add(layer,"g",{transform:"translate("+left+" "+top+") scale("+scale+")","pointer-events":"none"});
   const groups=routeGroups(route.pins,left,top,scale,origin);
   const anchors=new Map(groups.flatMap(group=>group.members.map(pin=>[pin,group])));
@@ -312,9 +325,8 @@ export function drawStadiumRoute(layer,route,{left,top,scale,w,h,open,origin,set
     }
     function choose(){
       const focused=document.activeElement===button;
-      const ordered=members.slice().sort((a,b)=>a.number-b.number);
-      const next=ordered[(ordered.indexOf(pin)+(selected?1:0))%ordered.length];
-      open(next.index);
+      if(members.length>1)return expand(members,member=>open(member.index));
+      open(pin.index);
       if(focused)layer.querySelector(".route-pin.selected")?.focus({preventScroll:true});
     }
     button.onclick=choose;

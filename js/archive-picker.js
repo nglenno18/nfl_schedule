@@ -2,7 +2,7 @@ import {paintTeam} from "./colors.js";
 import {teamMark} from "./era.js";
 
 // Use the schedule's existing trigger, search, Done button and chip tray.
-export function archivePicker({league,year,teams,conf,team,conference,division,opponent,venue,clear}){
+export function archivePicker({league,year,teams,conf,team,conference,division,opponent,venue,clear,opponentIds,name:clubName,toggleOpponent}){
   const get=id=>document.getElementById(id);
   const active=team.value||division.value||conference.value;
   const name=team.value?team.selectedOptions[0].text:active;
@@ -22,7 +22,17 @@ export function archivePicker({league,year,teams,conf,team,conference,division,o
   }
   for(const field of [conference,division,team,opponent,venue]){
     if(!field.value)continue;
-    const prefix=field===opponent?"vs ":field===venue?"@ ":"";
+    if(field===opponent){
+      for(const id of opponentIds){
+        const label=clubName(id);
+        const remove=chip("vs "+label,()=>toggleOpponent(id),"on removable");
+        remove.dataset.opponent=id;
+        remove.setAttribute("aria-label","Remove "+label);
+        chips.append(remove);
+      }
+      continue;
+    }
+    const prefix=field===venue?"@ ":"";
     const b=chip(prefix+field.selectedOptions[0].text.split(" · ")[0],()=>choose(field,""),"on removable");
     if(field===team)paintTeam(b,league.teamById.get(field.value));
     chips.append(b);

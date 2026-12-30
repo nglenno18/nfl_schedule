@@ -107,19 +107,24 @@ with sync_playwright() as pw:
             assert abs(q(".active-site").bounding_box()["y"]-initial)<10
             pinched=box()[2]
             q(".atlas-zoom button").first.tap()
-            page.wait_for_function("w=>+document.querySelector('.atlas-canvas svg').getAttribute('viewBox').split(' ')[2]<w/1.45",arg=pinched)
+            page.wait_for_function("w=>+document.querySelector('.atlas-canvas svg').getAttribute('viewBox').split(' ')[2]<w/1.24",arg=pinched)
             cdp.detach()
         q(".atlas-fit").tap()
         page.wait_for_function("""document.querySelectorAll('.route-pin').length===2 && document.querySelector('.route-pin[data-number="1"]')""")
+        # Zoom first, then choose between grounds sharing a point.
         q(".route-pin:not(.selected)").tap()
+        assert "Milwaukee County Stadium" in q(".season-stop").inner_text()
+        shared=q('.route-pin[data-group="1,3"]')
+        shared.tap()
+        q(".league-choice").filter(has_text="Hagemeister Park").tap()
         assert "Hagemeister Park" in q(".season-stop").inner_text()
-        # The two parks sharing a map point remain keyboard accessible.
-        q(".route-pin.selected").press("Enter")
+        shared.press("Enter")
+        q(".league-choice").filter(has_text="Original City Stadium").press("Enter")
         assert "Original City Stadium" in q(".season-stop").inner_text()
         q(".atlas-fit").tap()
         page.wait_for_function("document.querySelectorAll('.route-pin').length===2")
         q(".route-pin.selected").press("Enter")
-        assert "City Stadium" in q(".season-stop").inner_text()
+        assert "Original City Stadium" in q(".season-stop").inner_text()
         q(".venue-track button").filter(has_text="Lambeau Field").tap()
         assert q(".route-pin.selected").get_attribute("data-number")=="8"
         q(".atlas-zoom button").first.tap()

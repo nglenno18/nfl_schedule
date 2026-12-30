@@ -1,6 +1,6 @@
 import {stadiumSummary} from "./facts.js";
 import {paintTeam} from "./colors.js";
-import {facilityEvidence,periodViews,venueRecord} from "./venue-evidence.js";
+import {facilityEvidence,displayViews,venueRecord} from "./venue-evidence.js";
 
 // Extra coordinates use the same Albers projection as scripts/build-history-map.py.
 // Distinguish the original Green Bay building from the name used in 1957–64.
@@ -33,7 +33,15 @@ export const coordinates=(site,map,league)=>site?.point??map.stadiums[league.tea
 const commons="https://upload.wikimedia.org/wikipedia/commons/";
 const imageRecord=file=>"https://commons.wikimedia.org/wiki/File:"+file.split("/").pop();
 
+// Local derivatives are keyed to the reviewed source files, never to a
+// year or team. A visitor can still open the original from the viewer.
+const localPreview=new Map([
+  ["a/a9/Soldier_Field_Chicago_aerial_view.jpg","soldier-field-1988.webp"],
+  ["clinton-library/42-WHPO-P16964-05A.jpg","soldier-field-1994.webp"]
+]);
+
 function imageUrl({file,previewUrl,thumb}){
+  if(localPreview.has(file))return new URL("../media/venues/"+localPreview.get(file),import.meta.url).href;
   return previewUrl??commons+(thumb?"thumb/"+file+"/960px-"+file.split("/").pop():file);
 }
 
@@ -49,9 +57,14 @@ function enlarge(card,photos,img){
   function credit(photo){
     dialog.setAttribute("aria-label",photo.caption);
     heading.textContent=photo.caption;
-    description.replaceChildren(photo.credit+" ");
+    const context=photo.reference?"This view is from another year. The stadium may look different. ":"";
+    description.replaceChildren(context+photo.credit+" ");
     if(photo.license)description.append(link(...photo.license),". ");
     description.append("Thumbnail cropped to fit. ",link("Image record ↗︎",photo.sourcePage??imageRecord(photo.file)));
+    if(localPreview.has(photo.file)){
+      const full=photo.file.startsWith("clinton-library/")?photo.previewUrl:commons+photo.file;
+      description.append(" · ",link("Full resolution ↗︎",full));
+    }
   }
   credit(views[0]);
   if(views.length>1){
@@ -211,11 +224,18 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   render();
   // A single cached local register supplies the compact facts. Photos stay lazy.
   if(hosts)facilityEvidence().then(register=>{if(register&&card.isConnected)render(register);});
-  let started=false,photos=periodViews(site.id,year,a,b,gameId);
+  let started=false,photos=displayViews(site.id,year,a,b,gameId);
   const preview=photos.find(p=>p.kind!=="program");
   if(match){
     toggle.classList.add("game-archive-media");
     toggle.append(el("span","game-archive-credit muted",preview?[preview.caption,preview.byline].join(" · "):"No verified stadium photo for "+year));
+  }else if(preview?.reference){
+    // Keep the collapsed map card compact. Keep ranges and uncertain
+    // dates as written on the image, including an earlier capture year.
+    const date=preview.caption.match(/(?:c\. )?\b(?:19|20)\d{2}(?:s|–\d{2}| or \d{4})?/)?.[0]??preview.year;
+    const badge=el("span","venue-reference","Ref. "+date);
+    badge.title=preview.caption;
+    toggle.append(badge);
   }
   if(preview){
     const thumb=el("img","venue-thumb");
@@ -225,6 +245,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
     thumb.title=preview.caption+" · "+preview.byline;
     thumb.onerror=()=>{
       thumb.remove();
+      toggle.querySelector(".venue-reference")?.remove();
       const credit=toggle.querySelector(".game-archive-credit");
       if(credit)credit.textContent="Stadium photo unavailable";
     };

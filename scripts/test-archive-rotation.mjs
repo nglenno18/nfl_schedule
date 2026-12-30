@@ -31,6 +31,13 @@ function example(year,away,home,round="REG") {
 const explain = (...args) => archiveRotationModel(example(...args), rules);
 // Use the actual intradivision schedule, not a current six-game template.
 // Playoff rematches cannot inflate either the regular-season row or its count.
+// Milwaukee as an alternate host must not obscure the actual NFC Central count.
+const central=explain(1981,"GB","CHI");
+assert.match(central.text,/Packers.*Bears.*NFC Central.*twice.*8 of 16/);
+assert.doesNotMatch(central.text,/home and away/);
+const incomplete=example(1981,"GB","CHI");
+incomplete.games=incomplete.games.filter(g=>g.id!=="1981-09-27-MIN-GB");
+assert.doesNotMatch(archiveRotationModel(incomplete,rules).text,/8 of 16/);
 const dome = explain(2000,"CHI","MIN");
 assert.match(dome.text,/home and away/i);
 assert.match(dome.text,/Bears.*Vikings.*8 of 16/);

@@ -55,6 +55,8 @@ with sync_playwright() as pw:
         expect(box.locator("button")).to_have_count(1)
         q("#past-site").select_option("")
         q("#past-opponent").select_option("CHI")
+        expect(box).to_have_count(1)  # Brooklyn is still in the multi-selection.
+        q('#chosen-teams [data-opponent="brooklyn"]').click()
         expect(box).to_have_count(0)
         load("1926-1935&archiveTeam=cle23&archiveOpponent=yankees")
         expect(box.locator("button")).to_have_count(1)

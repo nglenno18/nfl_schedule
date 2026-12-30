@@ -1,7 +1,7 @@
 // Primary-logo reference IDs, credited to Chris Creamer's SportsLogos.Net.
 // https://www.sportslogos.net/logos/list_by_team/593/Super-Bowl-Logos/
-// A source link only, in line with docs/period-media.md. Seasons I–IV have
-// NFL-only archive brackets, so their Super Bowl source is never an NFL title.
+// Research references only. These URLs are never fetched by the bracket.
+// The 1966–69 results contain the separate NFL title games, not Super Bowls I–IV.
 const records = {
   1966: ["I","59362791966"],
   1967: ["II","59340681967"],
@@ -66,10 +66,18 @@ const records = {
   2026: ["LXI","59326552026"],
 };
 
+// The local archive is intentionally explicit. See docs/super-bowl-marks.md
+// for edition-specific credits, display review and missing artwork.
+const artwork = new Set([
+  "V","VI","VII","VIII","IX","X","XI","XIII","XIV","XV","XVI","XXII","XXIV","XXV","XXXVIII","XL","XLVI"
+]);
+
 export function superBowlRecord(season) {
   if (!Object.hasOwn(records,season)) return null;
   const [edition, id] = records[season];
-  return {edition,url:"https://www.sportslogos.net/logos/view/"+id+"/Super-Bowl-Logo/"+season+"/Primary-Logo"};
+  const image = edition==="XLVII" ? "data/super-bowl/XLVII.jpg"
+    : artwork.has(edition) ? "data/super-bowl/"+edition+".svg" : null;
+  return {edition,image,url:"https://www.sportslogos.net/logos/view/"+id+"/Super-Bowl-Logo/"+season+"/Primary-Logo"};
 }
 
 export function superBowlMark(season) {
@@ -78,15 +86,22 @@ export function superBowlMark(season) {
   mark.className = "super-bowl-mark";
   if (!record || season<1970) return mark;
   const name = "Super Bowl "+record.edition;
-  const source = document.createElement("a");
-  source.href = record.url;
-  source.rel = "noopener noreferrer";
-  source.target = "_blank";
-  source.textContent = "Logo ↗";
-  source.title = name+" logo · SportsLogos.Net";
-  source.setAttribute("aria-label",source.title);
   const title = document.createElement("strong");
   title.textContent = name;
-  mark.append(title,source);
+  mark.append(title);
+  if (record.image) {
+    const image = document.createElement("img");
+    image.alt = ""; // The title supplies the accessible name in both states.
+    image.setAttribute("aria-hidden","true");
+    if(record.edition==="XLVII") {
+      image.className = "field-logo";
+      image.title = "Super Bowl XLVII · New Orleans, Feb 3, 2013 · J. Stevenson / Voice of America";
+    }
+    image.hidden = true;
+    image.onload = () => { image.hidden = false; };
+    image.onerror = () => image.remove();
+    mark.prepend(image);
+    image.src = record.image;
+  }
   return mark;
 }

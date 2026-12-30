@@ -101,11 +101,11 @@ def check(browser, width):
     select(1944, "CHI", "1944-11-05-GB-CHI")
     visible(place)
     failed.clear()
-    # A venue photo follows its building and date. A game photo additionally needs that event.
+    # Undated gaps can show a clearly labeled venue reference, never another game.
     for year, team, game, site in [
-        (1964, "DAL", "1964-10-11-NYG-DAL", None),
+        (1964, "DAL", "1964-10-11-NYG-DAL", "cotton-bowl"),
         (1965, "DAL", "1965-09-19-NYG-DAL", "cotton-bowl"),
-        (1966, "DAL", "1966-09-18-NYG-DAL", None),
+        (1966, "DAL", "1966-09-18-NYG-DAL", "cotton-bowl"),
         (2005, "NO", "2005-11-06-CHI-NO", "tiger-stadium-(lsu)"),
         (2005, "NO", "2005-12-04-TB-NO", None),
         (2010, "SF", "2010-10-31-DEN-SF", "wembley-stadium"),
@@ -118,7 +118,10 @@ def check(browser, width):
             expect(card.locator(".sf-stats")).to_be_visible()
             expect(card.locator(".venue-photo,.venue-credit")).to_have_count(0)
             continue
-        row = next(r for r in catalog if r["id"] == site and r["year"] == year)
+        capture = 1965 if site=="cotton-bowl" else year
+        row = next(r for r in catalog if r["id"] == site and r["year"] == capture)
+        if capture != year:
+            row = {**row, "caption": "Reference · " + row["caption"]}
         visible(row)
         card.locator(".venue-enlarge").tap()
         viewer(row)

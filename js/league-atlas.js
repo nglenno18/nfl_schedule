@@ -17,77 +17,78 @@ export function leagueAtlas({svg,canvas,zoom,year,teamId,allTeams,seasonGames,fu
   }
   const sites=[...facilities.values()].sort((a,b)=>Number(b.enabled)-Number(a.enabled));
   const teams=allTeams.filter(t=>clubs.has(t.id)).sort((a,b)=>a.name.localeCompare(b.name));
-  const rivals=sites.flatMap(site=>teams.filter(t=>site.hosts.has(t.id)).map(t=>({
-    id:t.id,short:t.name.split(" ").at(-1),label:t.name+" · "+site.label,point:site.point,selected:opponentIds.has(t.id),enabled:true
-  })));
-  const tools=node("div","league-tools"),mode=node("div","league-mode");
-  const choices=node("div","league-choices"),row=node("div","league-teams");
-  const stadiums=button("league-stadiums","Stadiums","Stadiums",()=>activate("stadiums"));
-  const opponents=button("league-opponents","Opponents","Opponents",()=>activate("opponents"));
+  for(const site of sites){
+    site.rivals=teams.filter(team=>site.hosts.has(team.id));
+    site.title=site.label;
+    if(site.rivals.length)site.label+=" · "+site.rivals.map(t=>t.name).join(", ");
+  }
+  const choices=node("div","league-choices");
+  choices.setAttribute("aria-live","polite");
   const league=button("atlas-league","League","League map",()=>activate("stadiums"));
   zoom.append(league);
-  mode.append(stadiums);
-  if(teams.length)mode.append(opponents);
-  tools.append(mode,choices,row);
-  canvas.after(tools);
-  choices.setAttribute("aria-live","polite");
+  canvas.append(choices);
+  choices.onkeydown=e=>{
+    if(e.key==="Escape"){
+      choices.replaceChildren();
+      svg.focus({preventScroll:true});
+    }
+  };
   const pressed=(b,value)=>b.setAttribute("aria-pressed",String(value));
-  // Keep every scheduled opponent in one picker. Only active filters
-  // need a separate row.
-  const picker=node("select","league-more");
-  picker.setAttribute("aria-label","Add opponent in "+year);
-  picker.add(new Option("+ Team",""));
-  for(const {id,name} of teams){
-    if(!opponentIds.has(id))picker.add(new Option(name,id));
-  }
-  picker.onchange=()=>{if(picker.value)leagueFilter("opponents",picker.value);};
-  if(picker.length>1)mode.append(picker);
-  for(const id of opponentIds){
-    // Use period names for franchises whose modern IDs refer to other cities.
-    const name=allTeams.find(t=>t.id===id)?.name??id;
-    const code=/^[A-Z]{2,3}$/.test(id)&&!["ARI","LV","TEN","LAR","LAC","IND"].includes(id)
-      &&year>=1970?id:name.split(" ").at(-1);
-    const b=button("league-club",code+" ×","Remove "+name,()=>leagueFilter("opponents",id));
-    b.dataset.team=id;
-    b.title="Remove "+name;
-    pressed(b,true);
-    row.append(b);
-  }
   let active="";
   function setMode(value){
     active=value;
     choices.replaceChildren();
     pressed(league,!!active);
-    pressed(stadiums,active==="stadiums");
-    pressed(opponents,active==="opponents");
   }
   setMode("");
+  // One map pin per stadium. A visiting team's opponents can be picked
+  // at their documented home grounds, including those shared by two clubs.
   function choose(members){
-    if(members.length===1&&members[0].enabled)return leagueFilter(active,members[0].id);
+    const [site]=members;
+    if(members.length===1&&site.enabled&&!site.rivals.length)return leagueFilter("stadiums",site.id);
     choices.replaceChildren();
+    const shown=new Set();
     for(const item of members){
-      const b=button("league-choice",item.label,item.label,()=>leagueFilter(active,item.id));
-      if(active==="opponents")b.dataset.team=item.id;
+      const b=button("league-choice",item.title,item.title,()=>leagueFilter("stadiums",item.id));
       pressed(b,item.selected);
       b.disabled=!item.enabled;
       if(b.disabled)b.append(" · No matching games");
       choices.append(b);
+      for(const team of item.rivals){
+        if(shown.has(team.id))continue;
+        shown.add(team.id);
+        const pick=button("league-choice","vs "+team.name,"Toggle "+team.name,()=>leagueFilter("opponents",team.id));
+        pick.dataset.team=team.id;
+        pressed(pick,opponentIds.has(team.id));
+        choices.append(pick);
+      }
     }
     choices.querySelector("button:enabled")?.focus({preventScroll:true});
   }
-  function draw(layer,{value,x,y}){
+  function chooseShared(members,open){
+    choices.replaceChildren();
+    for(const item of members){
+      const label=item.number?item.number+" · "+item.site.name:item.site.name;
+      choices.append(button("league-choice",label,label,()=>open(item)));
+    }
+    choices.firstElementChild.focus({preventScroll:true});
+  }
+  function frame(){
+    return routeFrame(sites,svg.clientWidth,svg.clientHeight,undefined,zoom.offsetTop<0);
+  }
+  function draw(layer,{value,x,y},zoomGroup){
     layer.replaceChildren();
     const w=svg.clientWidth,h=svg.clientHeight;
     // The two console-era toolbars are above the map, freeing the right
     // edge of the projection for East Coast locations on narrow screens.
     const toolbarAbove=zoom.offsetTop<0;
-    const frame=routeFrame(sites,w,h,undefined,toolbarAbove);
-    const scale=frame.scale/value;
-    const left=frame.cx-(w/2+x)*scale,top=frame.cy-(h/2+y)*scale;
+    const overview=frame();
+    const scale=overview.scale/value;
+    const left=overview.cx-(w/2+x)*scale,top=overview.cy-(h/2+y)*scale;
     svg.setAttribute("viewBox",[left,top,w*scale,h*scale].join(" "));
     const plot=svgNode("g",{transform:"translate("+left+" "+top+") scale("+scale+")"});
     layer.append(plot);
-    const pins=active==="opponents"?rivals:sites;
+    const pins=sites;
     const visible=routeGroups(pins,left,top,scale).filter(({x,y})=>
       x>=18&&x<=w-18&&y>=18&&y<=h-22&&(toolbarAbove||x<=w-72||y>=164)&&!(x<158&&y<(toolbarAbove?45:94)));
     const occupied=visible.map(({x,y})=>[x-19,x+19,y-19,y+19]);
@@ -127,15 +128,18 @@ export function leagueAtlas({svg,canvas,zoom,year,teamId,allTeams,seasonGames,fu
         count.textContent=members.length;
         mark.append(count);
       }
-      mark.onclick=()=>choose(members);
+      mark.onclick=()=>{
+        if(members.length>1&&zoomGroup(members,toolbarAbove))return;
+        choose(members);
+      };
       mark.onkeydown=e=>{
         if(e.key!=="Enter"&&e.key!==" ")return;
         e.preventDefault();
-        choose(members);
+        mark.onclick();
       };
       plot.append(mark);
     }
-    return active==="opponents"?clubs.size+" opponents":sites.length+" mapped stadiums";
+    return sites.length+" mapped stadiums";
   }
-  return {setMode,draw,get active(){return active;}};
+  return {setMode,draw,frame,chooseShared,clearChoices:()=>choices.replaceChildren(),get active(){return active;}};
 }

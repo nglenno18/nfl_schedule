@@ -78,8 +78,12 @@ with sync_playwright() as pw:
             if soldier:
                 thumb=card.locator(".venue-thumb")
                 expect(thumb).to_be_visible()
+                def expected(row):
+                    if row["file"]=="clinton-library/42-WHPO-P16964-05A.jpg":
+                        return "/media/venues/soldier-field-1994.webp"
+                    return row.get("previewUrl",row["file"])
                 assert any(row["caption"] in card.locator(".game-archive-credit").inner_text()
-                           and row.get("previewUrl",row["file"]) in thumb.get_attribute("src") for row in soldier)
+                           and thumb.get_attribute("src").endswith(expected(row)) for row in soldier)
             else:
                 expect(card.locator(".venue-thumb")).to_have_count(0)
                 expect(card.locator(".venue-toggle")).to_contain_text("No verified stadium photo for 1995")

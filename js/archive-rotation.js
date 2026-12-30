@@ -88,19 +88,19 @@ export function archiveRotationModel({year,game,teams,games,stage,name},rules) {
     const rivals=teams.filter(t=>t.division===x);
     const total=rivals.length-1;
     const schedules=both.map(id=>games.filter(g=>g.round==="REG"&&(g.away===id||g.home===id)));
-    const paired=schedules.every((schedule,i)=>rivals.every(t=>{
-      const id=both[i];
-      if (t.id===id) return true;
-      const pair=meetings(schedule,id,t.id);
-      return pair.length===2 && pair[0].home!==pair[1].home &&
-        pair.every(g=>!g.neutral&&!g.venueEvidence?.designationDisputed&&!g.venueEvidence?.alternateHomeSource);
-    }));
+    const pairs=schedules.flatMap((schedule,i)=>rivals.filter(t=>t.id!==both[i])
+      .map(t=>meetings(schedule,both[i],t.id)));
+    const paired=pairs.every(pair=>pair.length===2);
+    // An alternate site can rule out a home-and-away description without
+    // changing the verified meeting count (e.g. Green Bay in Milwaukee).
+    const homeAway=paired&&pairs.every(pair=>pair[0].home!==pair[1].home &&
+      pair.every(g=>!g.neutral&&!g.venueEvidence?.designationDisputed&&!g.venueEvidence?.alternateHomeSource));
     const seasonLength=year<1978?14:year<2021?16:17;
     if (paired && schedules.every(schedule=>schedule.length===seasonLength)) {
       const keys=year>=1978&&year<1995 ? ["hallLengths"] : era.sources;
       const [away,home]=both.map(id=>shortName(name(id)));
       const clubs=away==="Washington"?"Washington and the "+home:"The "+away+" and "+home;
-      return explain("division",clubs+" played all "+total+" "+groupName(x)+" rivals home and away. That accounted for "+(total*2)+" of "+seasonLength+" regular-season games.",keys);
+      return explain("division",clubs+" played all "+total+" "+groupName(x)+" rivals "+(homeAway?"home and away":"twice")+". That accounted for "+(total*2)+" of "+seasonLength+" regular-season games.",keys);
     }
   }
   if (year===1967)

@@ -26,15 +26,18 @@ with sync_playwright() as pw:
         page.get_by_text("Go to 1921",exact=True).click()
         page.wait_for_function("document.querySelector('#past-year')?.value==='1921'")
         assert q("#past-team").input_value()=="GB"
-        q("#past-opponent").select_option("akron")
+        expand_team_filters(page)
+        q("#past-compare").select_option("akron")
         page.get_by_text("View 1921–1926",exact=True).click()
         page.wait_for_function("document.querySelectorAll('#past-year option').length===6")
         assert q("#past-opponent").input_value()=="akron"
         assert "No recorded meetings" in q("#past-total").inner_text()
         expand_team_filters(page)
         q("#past-team").select_option("akron")
-        q("#past-opponent").select_option("MIA")
+        q("#past-compare").select_option("MIA")
         assert "No shared league seasons" in q("#past-total").inner_text()
+        q('#chosen-teams [data-opponent="MIA"]').click()
+        assert not q("#past-opponent").input_value()
         expand_team_filters(page)
         q("#past-team").select_option("CHI")
         assert q(".era-track li").count()==3

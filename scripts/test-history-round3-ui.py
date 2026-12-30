@@ -17,7 +17,7 @@ with sync_playwright() as pw:
         load(1994,"GB")
         counter=q(".game-position")
         assert counter.count()==1 and not q(".season-play,.venue-path").count()
-        assert q(".season-map + .season-calendar").count()==1
+        assert q(".atlas-canvas + .season-calendar").count()==1
         q(".season-map").evaluate("n=>n.scrollIntoView()")
         assert q(".season-calendar .cell").first.bounding_box()["y"]<740
         top=p.evaluate("scrollY")
@@ -34,7 +34,11 @@ with sync_playwright() as pw:
         assert q(".cell.selected").first.get_attribute("data-game")==q(".season-map").get_attribute("data-game")
         assert abs(p.evaluate("scrollY")-top)<3
         q(".venue-tour").tap()
+        # Switching from the 1990s frame to 1921 widens the game row.
+        # Wait through the scroll-follow debounce for a false game selection.
+        p.wait_for_timeout(240)
         assert q(".venue-tour").inner_text()=="Pause"
+        assert not q(".season-map[data-game]").count()
         q(".venue-tour").tap()
         q(".venue-track button").first.tap()
         assert "Hagemeister Park" in q(".season-stop").inner_text()

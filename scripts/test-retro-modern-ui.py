@@ -84,7 +84,7 @@ with sync_playwright() as pw:
                     marker=q(".league-pin .era-marker").first
                     expect(marker).to_be_visible()
                     assert marker.get_attribute("href")==("#atlas-stadium" if y==1995 else "#atlas-jewel")
-                    assert q(".league-more").bounding_box()["width"] < 120
+                    assert not q(".league-more,.league-mode").count()
                     q(".atlas-fit").click()
                     expect(q(".route-pin.selected")).to_be_visible()
             assert len({tuple(t) for t in themes})==4, themes

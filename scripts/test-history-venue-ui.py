@@ -98,7 +98,7 @@ def check(browser, origin, width):
     before = len(requests)
     visit("Milwaukee County Stadium")
     assert "1994" in card.inner_text() and not card.locator(".venue-photo").count()
-    assert not any("Milwaukee_Braves" in url for url in requests[before:])
+    assert any("Milwaukee_Braves_at_Milwaukee_County_Stadium_1960" in url for url in requests[before:])
     assert not errors, errors
     page.close()
 

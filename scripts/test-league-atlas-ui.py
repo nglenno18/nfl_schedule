@@ -15,63 +15,65 @@ with sync_playwright() as pw:
         page.goto("http://localhost:8124/#season=1995&archiveTeam=CHI")
         q(".route-pin.selected").wait_for()
         svg = q(".atlas-canvas svg")
-        picker = q(".league-more")
-        expect(q(".league-teams")).to_be_hidden()
-        expect(q(".league-club")).to_have_count(0)
+        picker = q("#past-opponent")
+        venue = q("#past-site")
+        assert not q(".league-tools,.league-stadiums,.league-opponents,.league-more").count()
         expect(picker).to_be_visible()
-        assert picker.bounding_box()["width"] < 120
-        assert q(".league-tools").bounding_box()["height"] < 60
-        assert q(".league-mode").evaluate("e=>e.scrollWidth<=e.clientWidth")
+        expect(venue).to_be_visible()
+        assert picker.bounding_box()["y"] < svg.bounding_box()["y"]
+        assert q(".season-calendar").count()==1
+        rail=q(".atlas-canvas + .season-calendar")
+        expect(rail).to_be_visible()
+        atlas=q(".atlas-canvas").bounding_box()
+        assert abs(rail.bounding_box()["y"]-atlas["height"]-atlas["y"]) <= 1
+        expect(q(".season-calendar + .season-controls")).to_be_visible()
         def options():
             return picker.evaluate("s=>Array.from(s.options,o=>o.value).filter(Boolean).sort()")
         played = q("#past-opponent optgroup").first.evaluate("g=>Array.from(g.children,o=>o.value).sort()")
         assert options() == played and "TB" in played and "GB" in played
-        initial = svg.get_attribute("viewBox")
-        page.get_by_role("button", name="Zoom out", exact=True).tap()
-        q(".league-pin").first.wait_for()
-        assert float(svg.get_attribute("viewBox").split()[2]) > float(initial.split()[2])
-        assert q(".league-pin").count() > 4
-        expect(q(".league-stadiums")).to_have_attribute("aria-pressed", "true")
+        initial=svg.get_attribute("viewBox")
+        page.get_by_role("button",name="Zoom out",exact=True).tap()
+        page.wait_for_function("before=>document.querySelector('.atlas-canvas svg').getAttribute('viewBox')!==before",arg=initial)
+        assert 1 < float(svg.get_attribute("viewBox").split()[2])/float(initial.split()[2]) < 1.5
         q(".atlas-fit").tap()
         expect(svg).to_have_attribute("viewBox", initial)
         expect(q(".route-pin.selected")).to_have_count(1)
-        # A two-finger zoom out from the route overview opens the same map.
-        if width == 320:
-            svg.scroll_into_view_if_needed()
-            rect = svg.bounding_box()
-            session = page.context.new_cdp_session(page)
-            for kind, xs in (("touchStart", (42, 235)), ("touchMove", (90, 185)), ("touchEnd", ())):
-                session.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [
-                    {"x": rect["x"] + x, "y": rect["y"] + 130, "id": i} for i, x in enumerate(xs)]})
-            session.detach()
-        else:
-            q(".atlas-league").click()
-        soldier = q('.league-pin[aria-label*="Soldier Field"]').first
-        soldier.tap()
-        if q(".league-choices button").count():
-            q(".league-choices button").filter(has_text="Soldier Field").tap()
-        expect(q("#past-site")).to_have_value("soldier-field")
+        venue.select_option("soldier-field")
         expect(q(".season-calendar button.cell")).to_have_count(8)
-        q(".league-opponents").tap()
-        for club, count in (("GB", 2), ("DET", 4)):
+        assert len(options())==8
+        for club, count in (("GB", 1), ("DET", 2)):
+            picker.focus()
             picker.select_option(club)
-            chip = q(".league-club[data-team="+club+"]")
-            expect(chip).to_have_accessible_name(re.compile("^Remove "))
-            expect(chip).to_have_attribute("aria-pressed", "true")
-            assert club not in options()
+            expect(picker).to_be_focused()
+            expect(venue).to_have_value("soldier-field")
             expect(q(".season-calendar button.cell")).to_have_count(count)
-            expect(q(".league-opponents")).to_have_attribute("aria-pressed", "true")
-        q(".league-club[data-team=GB]").tap()
+        expect(q("#past-total")).to_contain_text("2 games")
+        venue.select_option("")
+        expect(q(".season-calendar button.cell")).to_have_count(4)
+        q('#chosen-teams [data-opponent="GB"]').tap()
         expect(q(".season-calendar button.cell")).to_have_count(2)
-        expect(q("#past-opponent")).to_have_value("DET")
-        q(".league-club[data-team=DET]").press("Enter")
+        expect(picker).to_have_value("DET")
+        q('#chosen-teams [data-opponent="DET"]').press("Enter")
         expect(q(".season-calendar button.cell")).to_have_count(16)
-        # Select an opponent using the map, including crowded touch targets.
-        marker = q('.league-pin[aria-label*="Green Bay Packers"]').first
-        marker.press("Enter")
-        if q(".league-choices button").count():
-            q(".league-choices button[data-team=GB]").tap()
-        expect(q("#past-opponent")).to_have_value("GB")
+        # Select an opponent at a League stadium, zooming into groups first.
+        q(".atlas-league").tap()
+        def pin(label):
+            mark=q('.league-pin[aria-label*="'+label+'"]').first
+            for _ in range(6):
+                clustered=mark.locator("text").count()
+                mark.press("Enter")
+                page.wait_for_timeout(180)
+                if not clustered or q(".league-choices button").count(): return
+            raise AssertionError("unresolved cluster "+label)
+        pin("Soldier Field")
+        expect(venue).to_have_value("soldier-field")
+        venue.select_option("")
+        q(".atlas-league").tap()
+        pin("Green Bay Packers")
+        before=svg.get_attribute("viewBox")
+        q(".league-choices button[data-team=GB]").tap()
+        expect(svg).to_have_attribute("viewBox",before)
+        expect(picker).to_have_value("GB")
         expect(q(".season-calendar button.cell")).to_have_count(2)
         q(".atlas-fit").tap()
         expect(q(".route-pin.selected")).to_have_count(1)
@@ -83,14 +85,14 @@ with sync_playwright() as pw:
         q(".season-calendar button.cell").last.tap()
         match=q(".archive-selected-game .past-game[open]")
         chosen=match.get_attribute("id")
-        q(".league-stadiums").tap()
+        q(".atlas-league").tap()
         q(".atlas-fit").tap()
         expect(match).to_have_attribute("id",chosen)
         expect(q(".season-map")).to_have_attribute("data-game",chosen.removeprefix("game-"))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto("http://localhost:8124/#season=2002&archiveTeam=CHI")
         q('.season-map[data-era="2000"]').wait_for()
-        expect(q(".league-teams")).to_be_hidden()
+        expect(q(".league-teams")).to_have_count(0)
         # Tampa Bay changed divisions but still played Chicago this season.
         assert "TB" in options() and "GB" in options()
         picker.select_option("TB")
@@ -106,7 +108,11 @@ with sync_playwright() as pw:
         q("#page-season").select_option("2009")
         expect(q(".season-calendar button.cell")).to_have_count(4)
         for club in ("GB","DET"):
-            expect(q(".league-club[data-team="+club+"]")).to_have_attribute("aria-pressed", "true")
+            expect(q("#chosen-teams [data-opponent="+club+"]")).to_be_visible()
+        expect(q(".season-map + .season-calendar")).to_be_visible()
+        page.goto("http://localhost:8124/#season=1981")
+        expect(q(".season-map + .season-calendar")).to_be_visible()
+        expect(q(".season-map .season-calendar")).to_have_count(0)
         assert not errors, errors
         print("League zoom, Fit, opponents and division realignment passed", width)
         page.close()

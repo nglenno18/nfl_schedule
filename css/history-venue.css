@@ -15,20 +15,21 @@
   display:inline-flex; align-items:center; min-height:30px; margin:0; padding:0;
   background:none; color:var(--accent); font:600 .75rem system-ui; text-decoration:underline; text-underline-offset:2px;
 }
+.venue-card button.venue-credit { border:0; white-space:normal; text-align:left; }
 .venue-card .venue-evidence { display:grid; gap:.35rem; overflow-wrap:anywhere; }
 .venue-card .venue-evidence small { font-size:.8rem; color:inherit; }
 .venue-card .venue-evidence { border-top:1px solid #d6dfe6; padding-top:8px; }
 .venue-card :is(button,summary,a):focus-visible { outline:2px solid #147878; outline-offset:1px; }
-#past .venue-card .venue-photo {
+:is(#past .venue-card,.venue-card.venue-toggle) .venue-photo {
   margin:0; position:relative; width:42%; min-height:90px; max-height:none;
   height:auto; overflow:visible; background:none; padding:0;
 }
 .venue-card .venue-photo button {
-  margin:0; padding:0; position:absolute; inset:0; width:100%; height:100%; background:none;
+  margin:0; padding:0; border:0; position:absolute; inset:0; width:100%; height:100%; background:none;
 }
-#past .venue-card .venue-photo img { display:block; width:100%; height:100%; max-height:none; object-fit:cover; }
+:is(#past .venue-card,.venue-card.venue-toggle) .venue-photo img { display:block; width:100%; height:100%; max-height:none; object-fit:cover; }
 .venue-card .venue-photo span {
-  position:absolute; left:4px; bottom:4px; max-width:calc(100% - 8px);
+  position:absolute; left:4px; bottom:4px; max-width:calc(100% - 8px); white-space:normal; overflow-wrap:anywhere;
   font:600 .66rem system-ui; background:#0b253def; color:white; padding:2px 5px; border-radius:4px;
 }
 .venue-card .venue-viewer {
@@ -43,10 +44,10 @@
 .season-map[data-game] .season-info { padding:0; }
 .season-map[data-game] .season-date { padding-inline:10px; }
 .season-map[data-game] .venue-evidence .sf-stats { margin-bottom:6px; }
-#past .season-map[data-game] .venue-photo { width:100%; min-height:140px; }
+:is(#past .season-map[data-game],.venue-card.venue-toggle) .venue-photo { width:100%; min-height:140px; }
 @media(min-width:760px){
   #past .venue-card .venue-photo { min-height:120px; }
-  #past .season-map[data-game] .venue-photo { min-height:220px; }
+  :is(#past .season-map[data-game],.venue-card.venue-toggle) .venue-photo { min-height:220px; }
 }
 
 /* The icon occupies the same track as the small generic milestone dots. */
@@ -110,7 +111,13 @@
   display:grid; grid-template-columns:clamp(46px,14vw,72px) minmax(0,1fr); column-gap:.55rem;
 }
 .venue-thumb { width:100%; height:48px; grid-row:1/3; object-fit:cover; border-radius:5px; }
-.venue-more[open] .venue-thumb { display:none; }
+.venue-body:has(.venue-reference) .venue-thumb,.venue-reference { grid-area:1/1/3/2; }
+.venue-reference {
+  z-index:1; align-self:center; transform:translateY(calc(24px - 50%)); border-radius:0 0 5px 5px;
+  padding:2px 0; color:white; background:#0b253def; text-align:center;
+  font:600 .625rem/1.15 system-ui,sans-serif;
+}
+.venue-more[open] :is(.venue-thumb,.venue-reference) { display:none; }
 
 .archive-ranks .rank-group { margin:.75rem 0; border-radius:9px; border:1px solid var(--line); overflow:hidden; }
 #past .archive-ranks .rank-group h4 { margin:0; padding:.4rem .7rem; color:#ffcf72; background:#102b43; font:700 1.1rem "Barlow Condensed",sans-serif; }
@@ -141,7 +148,7 @@
 .modern-venue-photo.compact { grid-template-columns:76px minmax(0,1fr); align-items:center; }
 .modern-venue-photo.compact img { height:56px; object-fit:cover; }
 /* Give routes a geographic canvas, not the smaller single-game preview. */
-.season-map[data-route] { --atlas-height:clamp(315px,37vw,425px); }
+.season-map[data-route]:not([data-league]),.season-map[data-league="route"] { --atlas-height:clamp(315px,37vw,425px); }
 .atlas-context { position:absolute; z-index:2; left:9px; top:48px; max-width:122px;
   color:var(--ink); background:var(--land); font:700 10px/1.2 system-ui,sans-serif;
   padding:3px 5px; border-radius:3px; overflow-wrap:anywhere; pointer-events:none; }

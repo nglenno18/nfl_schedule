@@ -177,7 +177,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       visits.append(b);
     }
   }
-  function render(mapMode){
+  function render(leagueView){
     stopTravel?.();
     closeTrack?.();
     closeTrack=null;
@@ -236,36 +236,24 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     if(absent)team.add(new Option(name(teamId)+" · inactive",teamId));
     if(!teamId||opponentId===teamId||!identities.has(opponentId))opponentId="";
     team.value=teamId;
-    const opponents=new Map();
-    for(const g of games){
-      const id=g.home===teamId?g.away:g.away===teamId?g.home:null;
-      if(id) opponents.set(id,(opponents.get(id)??0)+1);
-    }
-    const opponent=select("Opponent","past-opponent",[["","All opponents"]]);
-    function groupOptions(label,items){
-      if(!items.length)return;
-      const group=el("optgroup");
-      group.label=label;
-      for(const [id,text] of items)group.append(new Option(text,id));
-      opponent.append(group);
-    }
-    groupOptions("Played in "+year,sorted.filter(t=>opponents.has(t.id)).map(t=>[t.id,t.name+" · "+opponents.get(t.id)]));
-    groupOptions("Other teams in "+year,sorted.filter(t=>t.id!==teamId&&!opponents.has(t.id)).map(option));
-    groupOptions("Other eras",Array.from(identities).filter(([id])=>id!==teamId&&!names.has(id))
-      .map(([id,rows])=>[id,[...new Set(rows.map(periodName))].join(" / ")+" · "+rows[0].start+"–"+(rows.at(-1).end-1)])
-      .sort((a,b)=>a[1].localeCompare(b[1])));
+    const rival=g=>g.home===teamId?g.away:g.away===teamId?g.home:null;
+    const opponents=new Set(games.map(rival).filter(Boolean));
     if(!opponentId)extraOpponents.clear();
     const opponentIds=new Set(opponentId?[opponentId,...extraOpponents]:[]);
-    if(extraOpponents.size){
-      const summary=new Option(opponentIds.size+" opponents",[...opponentIds].join(","));
-      summary.disabled=true;
-      opponent.add(summary);
-      summary.selected=true;
-    }else opponent.value=opponentId;
-    opponent.disabled=!teamId;
+    function changeOpponent(id,compare=false){
+      // Historical comparisons are exclusive. Scheduled opponents can be combined.
+      if(!id)opponentIds.clear();
+      else if(!opponentIds.delete(id)){
+        if(compare||!opponents.has(opponentId))opponentIds.clear();
+        opponentIds.add(id);
+      }
+      const [first,...others]=opponentIds;
+      opponentId=first??"";
+      extraOpponents.clear();
+      for(const other of others)extraOpponents.add(other);
+    }
     division.onchange=()=>{divisionId=division.value;teamId=opponentId=siteId="";render();};
     team.onchange=()=>{branchStack.length=0;teamId=team.value;opponentId=siteId="";render();};
-    opponent.onchange=()=>{opponentId=opponent.value;extraOpponents.clear();siteId="";render();};
     const involved=new Set(teamId?[teamId]:eligible.map(t=>t.id));
     const filtered=opponentId?games.filter(g=>g.home===teamId&&opponentIds.has(g.away)||g.away===teamId&&opponentIds.has(g.home))
       :games.filter(g=>involved.has(g.away)||involved.has(g.home));
@@ -275,19 +263,63 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       venues.get(g.site.id).count++;
     }
     if(!venues.has(siteId))siteId="";
+    const visible=(siteId?filtered.filter(g=>g.site?.id===siteId):filtered).slice().sort((a,b)=>a.date.localeCompare(b.date));
+    // Intersect the two pickers by game, never by team market or assumed home field.
+    const counts=new Map();
+    for(const g of games){
+      const id=rival(g);
+      if(id&&(!siteId||g.site?.id===siteId))counts.set(id,(counts.get(id)??0)+1);
+    }
+    const opponent=select("Opponents","past-opponent",[["","All opponents"]]);
+    function addGroup(field,label,items){
+      if(!items.length)return;
+      const group=el("optgroup");
+      group.label=label;
+      for(const [id,text] of items)group.append(new Option(text,id));
+      field.append(group);
+    }
+    addGroup(opponent,"Played in "+year,sorted.filter(t=>counts.has(t.id))
+      .map(t=>[t.id,(opponentIds.has(t.id)?"✓ ":"")+t.name+" · "+counts.get(t.id)]));
+    if(extraOpponents.size || opponentId&&!counts.has(opponentId)){
+      const summary=new Option(extraOpponents.size?opponentIds.size+" opponents":name(opponentId),[...opponentIds].join(","));
+      summary.disabled=true;
+      opponent.add(summary);
+    }
+    opponent.value=[...opponentIds].join(",");
+    opponent.disabled=!teamId;
+    const toggleOpponent=id=>{
+      changeOpponent(id);
+      render();
+    };
+    function updatePicker(field,update){
+      const focused=document.activeElement===field;
+      update();
+      if(focused)document.getElementById(field.id)?.focus({preventScroll:true});
+    }
+    opponent.onchange=()=>updatePicker(opponent,()=>toggleOpponent(opponent.value));
     const venue=select("Game venue","past-site",[["",venues.size?"All venues":"No known venues"],
       ...[...venues].sort((a,b)=>b[1].count-a[1].count).map(([id,v])=>[id,v.site.name+" · "+(v.site.city??"City unknown")+" · "+v.count])]);
     venue.disabled=!venues.size;
     venue.value=siteId;
     const choose=id=>{siteId=id;render();};
-    venue.onchange=()=>choose(venue.value);
+    venue.onchange=()=>updatePicker(venue,()=>choose(venue.value));
     filters.append(opponent,venue);
     const secondary=el("details","","archive-refine");
     secondary.open=fineOpen;
     secondary.ontoggle=()=>{if(secondary.isConnected)fineOpen=secondary.open;};
-    secondary.append(el("summary","Team, conference and division"));
+    secondary.append(el("summary",teamId?"Team, conference, division and comparisons":"Team, conference and division"));
     const fine=el("div","","past-filters");
     fine.append(conference,division,team);
+    if(teamId){
+      const compare=select("Compare outside this schedule","past-compare",[["","Compare other teams"]]);
+      addGroup(compare,"Other teams in "+year,sorted.filter(t=>t.id!==teamId&&!opponents.has(t.id)).map(option));
+      addGroup(compare,"Other eras",Array.from(identities).filter(([id])=>id!==teamId&&!names.has(id))
+        .map(([id,rows])=>[id,[...new Set(rows.map(periodName))].join(" / ")+" · "+rows[0].start+"–"+(rows.at(-1).end-1)])
+        .sort((a,b)=>a[1].localeCompare(b[1])));
+      if(!opponents.has(opponentId))compare.value=opponentId;
+      compare.onchange=()=>{changeOpponent(compare.value,true);render();};
+      fine.append(compare);
+    }
     secondary.append(fine);
     const total=el("div");total.id="past-total";
     const overview=el("div","","team-evidence");
@@ -343,7 +375,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       }
     }
     if(extraOpponents.size){
-      total.append(el("strong",filtered.length+" games · "+[...opponentIds].map(name).join(", ")));
+      total.append(el("strong",visible.length+(visible.length===1?" game · ":" games · ")+[...opponentIds].map(name).join(", ")));
     }else if(opponentId){
       const overlap=sharedSeasons(periods,teamId,opponentId);
       const suggestion=el("div","","era-suggestion");
@@ -373,13 +405,12 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     content.replaceChildren(filters,secondary);
     if(!root.hidden)pages.selected?.(teamId,opponent.value,divisionId||conferenceId?eligible.map(t=>t.id):[]);
     const clear=()=>{branchStack.length=0;conferenceId=divisionId=teamId=opponentId=siteId="";render();};
-    pages.restorePicker=()=>archivePicker({league,year,teams:sorted,conf,team,conference,division,opponent,venue,clear});
+    pages.restorePicker=()=>archivePicker({league,year,teams:sorted,conf,team,conference,division,opponent,venue,clear,opponentIds,name,toggleOpponent});
     if(!root.hidden)pages.restorePicker();
     if(pages.year!==year && !root.hidden)pages.show(year);
     const logo=document.querySelector(".brand a");
     if (logo) logo.href=journey(year,teamId);
     content.append(selection,total);
-    const visible=(siteId?filtered.filter(g=>g.site?.id===siteId):filtered).slice().sort((a,b)=>a.date.localeCompare(b.date));
     const rows=eligible.filter(t=>involved.has(t.id));
     const markets=new Map(),teamMarkets=new Map();
     if(moves && areas) for(const t of teams){
@@ -455,26 +486,18 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     }
     function leagueFilter(mode,id){
       const top=content.querySelector(".atlas-canvas").getBoundingClientRect().top;
-      if(mode==="opponents"){
-        if(opponentIds.has(id))opponentIds.delete(id);
-        else if(opponents.has(id))opponentIds.add(id);
-        const [first,...others]=opponentIds;
-        opponentId=first??"";
-        extraOpponents.clear();
-        for(const other of others)extraOpponents.add(other);
-        siteId="";
-      }else siteId=id===siteId?"":id;
-      render(mode);
+      if(mode==="opponents")changeOpponent(id);
+      else siteId=id===siteId?"":id;
+      render(stopTravel.leagueView());
       // Replacing the archive also changes the height of its meeting summary.
       const canvas=content.querySelector(".atlas-canvas");
       window.scrollBy({top:canvas.getBoundingClientRect().top-top,behavior:"instant"});
-      const button=[...content.querySelectorAll(".league-club")].find(b=>b.dataset.team===id);
-      (button??canvas.querySelector("svg")).focus({preventScroll:true});
+      canvas.querySelector("svg").focus({preventScroll:true});
     }
-    stopTravel=seasonTravel(content,{year,allTeams:teams,opponentIds,siteId,venues,leagueFilter,teamAt:(id,y)=>periodName(periodAt(id,y)),hideDetails,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
+    stopTravel=seasonTravel(content,{year,inlineRow:pages.singleSeason&&!!teamId&&rows.length===1,allTeams:teams,opponentIds,siteId,venues,leagueFilter,teamAt:(id,y)=>periodName(periodAt(id,y)),hideDetails,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
       openGame:(g,scroll)=>revealGame(g.id,scroll,false),fullSeason:games.filter(g=>g.home===teamId||g.away===teamId).sort((a,b)=>a.date.localeCompare(b.date))});
     if(!siteId&&!opponentId&&visible.length)closeTrack?.overview(visible.filter(g=>g.home===teamId&&!g.neutral&&!g.venueEvidence?.designationDisputed));
-    if(mapMode)stopTravel.league(mapMode);
+    if(leagueView)stopTravel.league("stadiums",leagueView);
     content.append(gameOutlet);
     const evidence=el("details","","past-box season-evidence");
     if(overview.childElementCount)evidence.append(overview);
