@@ -41,6 +41,13 @@ def check_controls(page, width):
     ]:
         page.goto(f"{site}#season={year}&archiveTeam={team}")
         expect(era.locator(".era-dates")).to_contain_text(start)
+        # The game controls never flank the calendar or share the stadium row.
+        expect(q(".season-calendar .tl-team")).to_be_visible()
+        expect(q(".season-calendar .tl-corner")).to_be_visible()
+        row = q(".season-calendar .tl-scroll").bounding_box()
+        games = q(".game-step").bounding_box()
+        assert row["y"] + row["height"] <= games["y"]
+        assert games["y"] + games["height"] <= era.bounding_box()["y"]
         # Show the lower part, then the entire map, then just fit the arrows at the bottom.
         for top in (150, 630, 835):
             controls.evaluate("(el, y) => scrollBy(0, el.getBoundingClientRect().top - y)", top)

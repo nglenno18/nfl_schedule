@@ -1,4 +1,4 @@
-"""Round 15B–D. Serve the repository at localhost:8124. No third-party requests."""
+"""Rounds 15–16. Serve the repository at localhost:8124. No third-party requests."""
 import os
 from playwright.sync_api import expect, sync_playwright
 
@@ -27,11 +27,27 @@ def check_calendar(page, width):
         expect(venue).to_have_value("milwaukee-county-stadium")
         assert matches.evaluate_all("xs=>xs.map(x=>x.dataset.game)") == milwaukee
 
+    def check_row():
+        # The club and Game date share the same fixed column, even at the far end.
+        bounds = rail.bounding_box()
+        for label in (rail.locator(".tl-corner"), rail.locator(".tl-team")):
+            expect(label).to_be_visible()
+            assert abs(label.bounding_box()["x"] - bounds["x"]) < 2
+        expect(rail.locator(".tl-team")).to_have_text("Green Bay Packers")
+        expect(rail.locator(".tl-corner")).to_have_text("Game date")
+        # Restore the 4.75rem mobile and 5.3rem desktop date widths.
+        assert abs(games.first.bounding_box()["width"] - (76 if width <= 650 else 84.8)) < 1
+        assert bounds["width"] >= panel.bounding_box()["width"] - 10
+        assert abs(bounds["y"] - panel.locator(".season-calendar").bounding_box()["y"]) <= 1
+
     page.goto(site + "#season=1992&archiveTeam=GB")
     expect(games).to_have_count(16)
+    check_row()
     venue.select_option("milwaukee-county-stadium")
     expect(games).to_have_count(16)
     check_game(10, milwaukee[0])
+    check_row()
+    expect(counter.locator(".calendar-matches")).to_have_text("3 matches")
     expect(era).to_contain_text("Milwaukee County Stadium")
     expect(era).to_contain_text("1953–1994")
     # Fit should use the filtered home period even when the two tenures overlap.
@@ -42,11 +58,13 @@ def check_calendar(page, width):
     activate(counter)
     check_game(10, milwaukee[0])
     assert rail.evaluate("s=>s.scrollWidth>s.clientWidth")
-    left, center, right = [item.bounding_box() for item in (previous, rail, following)]
-    assert left["x"] + left["width"] <= center["x"] + 1
-    assert right["x"] >= center["x"] + center["width"] - 1
-    for arrow in (left, right):
-        assert center["y"] <= arrow["y"] + arrow["height"]/2 <= center["y"] + center["height"]
+    row = rail.bounding_box()
+    stadium = era.bounding_box()
+    for button in (previous, counter, following):
+        box = button.bounding_box()
+        assert row["y"] + row["height"] <= box["y"]
+        assert box["y"] + box["height"] <= stadium["y"]
+        assert box["width"] >= 44 and box["height"] >= 44
 
     # The game arrows move through the entire schedule, including Chicago between matches.
     activate(following)
@@ -71,9 +89,11 @@ def check_calendar(page, width):
     # End-to-end scroll still selects the first and last game and keeps the venue filter.
     rail.evaluate("s=>s.scrollLeft=0")
     check_game(1, "1992-09-06-MIN-GB")
+    check_row()
     expect(previous).to_be_disabled()
     rail.evaluate("s=>s.scrollLeft=s.scrollWidth")
     check_game(16, "1992-12-27-GB-MIN")
+    check_row()
     expect(following).to_be_disabled()
     q("#past-opponent").select_option("DET")
     expect(games).to_have_count(16)

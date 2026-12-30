@@ -1,5 +1,35 @@
 # Stadium Season backlog
 
+## Review 16 · Eras calendar feedback
+
+Review started on `review/eras-16-2193` in `review-eras-16` from #155 at `a7b8537c`. Owner approved the [Round 16 local build](docs/superpowers/plans/2026-12-29-eras-16.md) on `feature/eras-16-2193`. Keep publication, merge and deployment approvals separate.
+
+### What to test
+
+On phone and desktop, choose Green Bay in Eras for 1992. Compare the game row below the map with #154, first with All venues and then Milwaukee County Stadium in Game venue.
+
+- [x] **16A · Layout and interaction.** Restore the #154 compact game row, Game date and team at left. Remove the new top bar and side arrows, retain separate stadium navigation and keep the existing swipe behavior.
+- [x] **16B · Preserve the season.** Keep all 16 games scrollable. Highlight Nov 15, Nov 29 and Dec 6 in Milwaukee. Confirm the Nov 22 trip to Chicago remains accessible without losing the filter. Preserve stadium controls, compact sources, deselection, modern planning and concurrent research.
+- [x] **16C · Game stories.** Tap the book-marked Oct 23 game for Green Bay in 1921 and the Dec 8 championship for Chicago in 1940. Open the story with one expanded stadium card inside it. Check score, venue, stats, sources, Visit and Why They Play. Tap again to deselect. Compare with Sep 17, 2000 in Green Bay, which should keep the regular Lambeau Field card.
+
+### Baseline and decisions
+
+- **16A · Baseline fail.** The live #155 homepage matched main. In Chromium at 412 and 1280 px the All venues calendar grew from 118 px in local #154 to 146 px in #155. The 36 px header and two 44 px side arrows left room for three complete games on phone and eleven on desktop, the same counts as before. The owner requested the earlier layout with separate stadium controls.
+- **16B · Baseline pass.** With Milwaukee selected, #154 left only three games and no horizontal travel at either width. #155 keeps all 16 games scrollable. Preserve #155's matching and stadium behavior when revising the presentation.
+- **16C · Baseline fail.** The map does not attach a story to a game. The September 2000 Eagles–Packers screenshot is the reference for a normal game and its Lambeau Field card. It has no linked story.
+
+### Local retest at `9190408`
+
+- **16A · Pass.** Game date and the team stay pinned as the row scrolls to the end at 320, 412 and 1280 px. Date columns returned to 76 px on phones and about 85 px on desktop. Game controls are below the row. The stadium name, dates and stadium arrows retain their own line, including at the 1999–2000 change.
+- **16B · Pass.** Milwaukee opens at game 10 of 16. Only Philadelphia, Tampa Bay and Detroit are gold. Game 11 in Chicago remains selectable, and both season endpoints are reachable without clearing the filter. Adding Detroit leaves all 16 games and one highlight. Chromium touch swipes and a horizontal desktop wheel moved the row.
+- **16C · Pass.** The first tap opens the linked story and the existing stadium card together. Verified Hagemeister Park, Griffith Stadium and the 1936 championship at the Polo Grounds. Also exercised game list, bracket, keyboard, game controls, attribution links, deselection and the ordinary Eagles 3–6 Packers card. Review caught two regressions. Switching Houston from 2002 to 2010 and back now leaves a preview unopened. Game details followed by League → Fit retains the opened story.
+- **Story scope confirmed by owner.** Only games with their own story qualify, including all seven exact matches in the [franchise research](docs/franchise-stories-01.md#how-to-review-the-data). Those narratives and 21 existing league debuts match canonical game IDs. Games mentioned for context stay unmarked. The owner included the six narratives described as editorial proposals in this build. Research files and owner permissions are unchanged.
+- **Coverage.** A 390 px touch sweep opened and deselected all 28 games with a single stadium card. The registry offers a venue preview or dated reference image for 25. The 1921 Hagemeister Park story now includes a link to the Neville Public Museum photo from 1921 or 1922 through #156. Triangle Park (1920) and Universal Stadium (1930) still need imagery.
+- **Verification.** 17 Chromium suites and 17 Node checks passed. The photo test in `a6383e8` verified the nested viewer and credits at 320, 412 and 1280 px. The results, access, Time Machine, Visits, projection and bracket checks passed, including ten projected Chicago visits at Green Bay in 2027–36. Verified game story export, playback index, asset stamps, JavaScript syntax and whitespace.
+- **Untested.** Physical devices, real account sign-in and live third-party image delivery. Local tests use Chromium, simulated accounts and local image responses.
+- [x] **Publication approval.** The owner approved publishing the Round 16 branch and opening a PR. Reconciled the backlog and styles with #156 at `046d1f8`, verified that Pages matched that base and regenerated asset versions.
+- [ ] **Release.** Verify the PR checks. Obtain separate merge and deployment approvals before changing main. Retest 16A–C on Pages after deployment.
+
 ## Packers ballparks · Hagemeister to Bellevue and dated home views
 
 Local build `67eec1dbeee0` in the isolated `packers-eras` clone on `feature/packers-ballparks-a4f8`, based on `a7b8537c63e4052ec6bd106333662fedccadce7e` (#155). See [the photo and source review](docs/packers-ballparks.md).
@@ -41,9 +71,12 @@ Checked live Pages with Chromium using 320, 390 and 412 px touch viewports and a
 - **15C · Pass.** The side arrows reach the Nov 22 game in Chicago between Milwaukee games. The team, game position and match count stay visible. First and last positions disable the appropriate arrow. Repeated activation deselects the game and leaves the filter highlights intact.
 - **15D · Pass.** Independent review reproduced the wrong Fit destination and Detroit count. Fit now uses the filtered home games. The Milwaukee 1953–1994 label survives League → Fit and the game can be reopened. Rock Island's only home period shows Douglas Park 1920–1925 with both movement arrows disabled. At 320, 390 and 1280 px all six controls held position and size within one CSS pixel across the 1999–2000 theme change and stadium transitions for Chicago, Cincinnati and Washington.
 - **Regression checks.** 21 Chromium suites and 16 Node checks passed during the build, plus JavaScript syntax, playback index, asset versions and whitespace checks. Covered unknown venues, Visits, access controls, 2010–11 results and all ten projected CHI at GB visits and rows in 2027–36. Changes are limited to the archive UI, stylesheet and script versions, tests and documentation.
-- **Untested and deferred.** Physical device, real sign-in and third-party photo hosting. Local checks used controlled images and simulated account state. 13F and 13G research remain separate.
+- **Untested and deferred.** Physical device and real sign-in. Local checks used controlled images and simulated account state. 13F and 13G research remain separate.
 - [x] **Publication preflight.** Owner approved publishing the branch and opening a PR. Main remains at `c163bb62`, the live Pages homepage matches main and the shared backlog is unchanged. Open PRs #102 and #106 remain independent. Rechecked all 16 Node checks, playback data and asset versions.
-- [ ] **Release.** Verify the PR checks, then obtain separate merge and Pages deployment approvals. Retest 15A–D on the live site after release.
+- [x] **Release.** With separate approvals for publication, merge and deployment, [PR #155](https://github.com/nglenno18/nfl_schedule/pull/155) at `7b16d50c` passed [archive checks](https://github.com/nglenno18/nfl_schedule/actions/runs/52684450980) and merged into `c163bb62` as `a7b8537c`. [Pages deployment](https://github.com/nglenno18/nfl_schedule/actions/runs/52686233051) succeeded. Isolated release review in `release-155` on `review/release-155-2193` at `a7b8537c` verified an identical tree to the tested branch and byte-for-byte matches for the live homepage and all eight changed scripts and styles.
+- [x] **Live 15A–C.** Signed-out Chromium at 320, 412 and 1280 px passed the full 16-game Green Bay calendar, the three Milwaukee highlights, the combined Detroit filter and one-game count, both endpoints, deselection, League → Fit, stadium return, Sources (6), hidden owner links and last-position Why They Play. A simulated 412 px touch swipe moved beyond the Eagles game to Tampa Bay and a 1280 px horizontal wheel reached the final game. Both retained the venue filter.
+- [x] **Live 15D.** Verified the single Douglas Park period and 75 navigation steps at 320, 390 and 1280 px across Chicago, Cincinnati and Washington, including 1999–2000. Maximum change in button position or size was 0.44 CSS pixels on the narrowest phone and zero at the other widths.
+- [x] **Live photo.** The Nov 15 Milwaukee card loaded the 1024 × 769 Wikimedia Commons image at 412 px. It identified the Braves photo as a September 1960 reference. Tapping the creator credit opened the viewer with the CC BY 2.0 and image record links.
 
 ## Review 14 · Eras game selection, stadium details and navigation
 

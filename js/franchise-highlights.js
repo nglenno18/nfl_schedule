@@ -39,6 +39,39 @@ export function sourceLinks(root,event,sources){
   }
   for(const url of event.urls??[])root.append(Object.assign(node("a",url===factbook?"NFL Record and Fact Book":"Historical source","franchise-source"),{href:url,target:"_blank",rel:"noopener noreferrer"}));
 }
+
+// Do not infer a story from a shared team, year, venue or related game.
+export function gameStories(...collections){
+  const stories=new Map();
+  for(const collection of collections){
+    for(const event of collection?.events??[]){
+      if(event.gameId)stories.set(event.gameId,{event,sources:collection.sources});
+    }
+  }
+  return stories;
+}
+
+export function gameStory({event,sources},venue){
+  const story=node("details","","game-story");
+  const heading=node("summary");
+  heading.append(node("span","Game story"),node("b",event.title));
+  story.append(heading);
+  // The live scoreboard already supplies the matchup and scores on debut cards.
+  const lead=event.type==="first-league-game"?event.text.replace(/^.*? · \d+–\d+\. /,""):event.text;
+  const copy=node("div","","game-story-copy");
+  copy.append(node("p",lead));
+  for(const text of [event.why,event.after,event.detail])if(text)copy.append(node("p",text));
+  const refs=node("details","","game-story-sources");
+  sourceLinks(refs,event,sources);
+  if(refs.childElementCount){
+    refs.prepend(node("summary","Story sources ("+refs.childElementCount+")"));
+    copy.append(refs);
+  }
+  story.append(copy,venue);
+  story.open=true;
+  venue.querySelector(".venue-more").open=true;
+  return story;
+}
 // Merge dated evidence into existing links. A season with two linked clubs
 // keeps both branches on one card. Separations remain distinct events.
 const chronological=(a,b)=>a.year-b.year||(a.date??String(a.year)).localeCompare(b.date??String(b.year));

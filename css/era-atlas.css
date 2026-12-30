@@ -50,7 +50,7 @@
   font:bold 22px Arial,sans-serif;
 }
 #past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-zoom,.league-choices,.season-controls) button:is([aria-pressed=true],:active),
-#past .season-map:is([data-era="1990"],[data-era="2000"])[data-game] .game-position,
+#past .season-map:is([data-era="1990"],[data-era="2000"])[data-game] .season-controls .game-position,
 #past .season-map:is([data-era="1990"],[data-era="2000"]):not([data-game]) .era-range {
   background:var(--atlas-active); color:white; text-shadow:0 1px 1px #071b32;
 }
@@ -59,9 +59,6 @@
 }
 #past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.season-controls,.season-calendar) { margin-inline:0; }
 .season-map:is([data-era="1990"],[data-era="2000"]) .season-controls { background:none; }
-#past .season-map:is([data-era="1990"],[data-era="2000"]) .game-step :is(.season-prev,.season-next) {
-  background:var(--atlas-face); border-color:var(--atlas-line); box-shadow:var(--atlas-edge); color:#0a0c15;
-}
 .season-map:is([data-era="1990"],[data-era="2000"]) .season-stop>small { color:inherit; }
 .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-context { top:6px; }
 .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-context,.season-map-heading,.atlas-key,.atlas-north) {

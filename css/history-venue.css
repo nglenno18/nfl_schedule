@@ -217,3 +217,33 @@
 :is(#past .venue-card,.venue-card.venue-toggle) .venue-photo img[src$="state-fair-1937.webp"] {
   object-fit:contain; background:var(--chip); padding-bottom:1.8rem; box-sizing:border-box;
 }
+
+/* A small open book marks the game without adding a row to the calendar. */
+.season-calendar .has-game-story .res::after {
+  content:""; display:inline-block; vertical-align:-1px; margin-left:3px; width:12px; height:10px;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M1 1Q4 0 7 2V12Q4 10 1 11ZM15 1Q12 0 9 2V12Q12 10 15 11Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#past .game-story {
+  min-width:0; background:var(--card); color:var(--fg); border-radius:9px; padding:0;
+  overflow-wrap:anywhere; font:400 .88rem/1.42 system-ui,sans-serif;
+}
+#past .game-story > summary {
+  display:grid; grid-template-columns:1fr auto; align-items:center; padding:9px 14px;
+  line-height:1.25; list-style:none; column-gap:.6rem; color:var(--accent);
+}
+#past .game-story > summary::-webkit-details-marker { display:none; }
+.game-story > summary span {
+  font-size:.67rem; color:var(--muted); letter-spacing:.075em; text-transform:uppercase; margin-bottom:3px;
+}
+.game-story > summary b { grid-column:1; font-size:1.05rem; }
+.game-story > summary::after {
+  content:""; width:8px; height:8px; grid-area:1/2/3; margin:0 5px 4px;
+  border-right:2px solid; border-bottom:2px solid; transform:rotate(45deg);
+}
+.game-story[open] > summary::after { transform:rotate(225deg); margin-block:4px 0; }
+.game-story-copy { padding:0 14px; }
+#past .game-story-copy p { margin:0 0 .45rem; max-width:75ch; }
+#past .game-story-sources > summary { min-height:32px; padding:4px 0; font-size:.77rem; color:var(--accent); }
+#past .game-story-sources a { font-size:.8rem; margin:.4rem 0; }
+#past .game-story .venue-card { border:1px solid var(--line); margin:0 6px 6px; }

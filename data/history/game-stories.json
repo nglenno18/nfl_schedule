@@ -1,0 +1,212 @@
+{
+  "events": [
+    {
+      "gameId": "1920-10-03-columbus-dayton",
+      "date": "1920-10-03",
+      "title": "The factory team at Triangle Park",
+      "text": "The Dayton Triangles beat the Columbus Panhandles 14–0 at Triangle Park. Lou Partlow scored the opening touchdown and George Kinderdine kicked the extra point.",
+      "why": "Three factories sponsored the team and formed the triangle behind its name. Dayton helped organize a league as clubs sought common rules to curb bidding wars and the use of college players still in school.",
+      "after": "Larger clubs recruited college stars. Dayton relied heavily on local players and spent its final seasons on the road collecting guaranteed payments.",
+      "detail": "Rock Island beat Muncie 45–0 that same Sunday. Both games matched members of the new American Professional Football Association.",
+      "sources": [
+        "franchise:fs1-chron",
+        "franchise:fs1-marker",
+        "franchise:fs1-day",
+        "franchise:fs1-carroll"
+      ]
+    },
+    {
+      "gameId": "1936-12-13-GB-WAS",
+      "date": "1936-12-13",
+      "title": "The home championship Boston never saw",
+      "text": "Boston shut out Pittsburgh 30–0 at Fenway and beat the Giants to win the East. Then the league sent Boston’s home championship game to New York.",
+      "why": "Boston’s crowds had been thin. League president Joe Carr said players’ pay depended on ticket sales. At the Polo Grounds, covered stands and lights also offered insurance against bad weather.",
+      "after": "Green Bay won 21–6. Within days Marshall announced plans to play in Washington. The vote allowing the franchise to move came in February.",
+      "detail": "The Boston Globe gave its own explanation for those empty seats. Marshall had raised prices without warning while the rival Boston Shamrocks offered winning football for less.",
+      "sources": [
+        "franchise:fs1-polo",
+        "franchise:fs1-chron",
+        "franchise:fs1-fenway",
+        "franchise:fs1-gpm",
+        "franchise:fs1-move",
+        "franchise:fs1-rights"
+      ]
+    },
+    {
+      "gameId": "1937-12-12-WAS-CHI",
+      "date": "1937-12-12",
+      "title": "Boston’s draft pick wins Washington’s first title",
+      "text": "Exactly a year after Boston drafted Sammy Baugh sixth overall, the rookie led Washington past the Chicago Bears 28–21 for the franchise’s first championship.",
+      "why": "Cliff Battles scored three touchdowns against the Giants to put Washington in the final. Then Baugh found Wayne Millner for touchdowns of 55 and 78 yards against Chicago.",
+      "after": "The partnership with Battles lasted just that season. The league’s leading rusher left for a coaching job at Columbia after Marshall turned down his request for a raise.",
+      "detail": "The winning throw went to Ed Justice. This time Baugh used Millner as a decoy.",
+      "sources": [
+        "franchise:fs1-draft37",
+        "franchise:fs1-chron",
+        "franchise:fs1-battles",
+        "franchise:fs1-millner"
+      ]
+    },
+    {
+      "gameId": "1939-10-22-PHI-brooklyn",
+      "date": "1939-10-22",
+      "title": "When the picture vanished at Ebbets Field",
+      "text": "Brooklyn beat Philadelphia 23–14 in the first televised NFL game. At times the audience had to follow the action by ear.",
+      "why": "NBC’s experimental station used two cameras, one near the 40-yard line and one in the mezzanine. Announcer Skip Walz remembered the picture fading as the sun slipped behind the stadium.",
+      "after": "Walz switched to radio-style play-by-play when the screen went dark. On the field, Ace Parker’s 47-yard touchdown pass to Perry Schwartz helped put the game away.",
+      "detail": "Walz recalled an eight-person crew. He called the game without a monitor or a spotter.",
+      "sources": [
+        "franchise:fs1-chron",
+        "franchise:fs1-television",
+        "franchise:fs1-nbc"
+      ]
+    },
+    {
+      "gameId": "1940-11-10-WAS-brooklyn",
+      "date": "1940-11-10",
+      "title": "Two points separate Brooklyn and Washington",
+      "text": "Washington arrived at Ebbets Field unbeaten in seven games. Brooklyn led 16–0 after three quarters and held on for a 16–14 upset.",
+      "why": "Dick Cassiano tackled Dick Todd in the end zone for a second-quarter safety. Those two points made the difference when Washington scored twice in the fourth.",
+      "after": "Brooklyn won its last four, including a rematch with the Giants, but still finished one game behind Washington. The Eastern title sent Washington to face Chicago.",
+      "detail": "Ace Parker caught a 36-yard touchdown pass and kicked both extra points. That season’s league MVP also tied for the NFL lead with six interceptions on defense.",
+      "sources": [
+        "franchise:fs1-safety",
+        "franchise:fs1-dodgers",
+        "franchise:fs1-score40",
+        "franchise:fs1-mvp"
+      ]
+    },
+    {
+      "gameId": "1940-12-08-CHI-WAS",
+      "date": "1940-12-08",
+      "title": "Three weeks from 7–3 to 73–0",
+      "text": "Washington beat Chicago 7–3 in November. Three weeks later, on the same field at Griffith Stadium, the Bears won the championship 73–0.",
+      "why": "The Bears disputed a missed interference call in November. George Halas showed his players clippings of Marshall mocking them. In the rematch Chicago intercepted eight passes and returned three for touchdowns.",
+      "after": "The rout helped popularize Chicago’s T formation. When these clubs met for the title again in 1942, Washington beat an 11–0 Bears team 14–6.",
+      "detail": "The Bears recall so many extra points sailing into the stands that officials asked Chicago to stop kicking to preserve the last football.",
+      "sources": [
+        "franchise:fs1-bears",
+        "franchise:fs1-hof40"
+      ]
+    },
+    {
+      "gameId": "1949-11-06-bulldogs-NYG",
+      "date": "1949-11-06",
+      "title": "Visitors in their own ballpark",
+      "text": "The New York Bulldogs trailed the Giants 24–7 at halftime. Playing as visitors at the Polo Grounds they shared with the Giants, the Bulldogs scored 24 unanswered points to win 31–24.",
+      "why": "NFL owners wanted a second team to keep football in New York every Sunday. The league granted Collins his franchise without a fee, but he owed the Giants $25,000 a year for territorial rights.",
+      "after": "It was the Bulldogs’ only win of 1949. The Tax Court later recorded a first-season operating loss of $252,732.25.",
+      "detail": "Bobby Layne’s 13-yard touchdown pass to Bill Chipley started the comeback. The previous November, Layne had thrown a touchdown against Chipley’s Boston club.",
+      "sources": [
+        "franchise:fs1-ny49",
+        "franchise:fs1-rally",
+        "franchise:fs1-hof40",
+        "franchise:fs1-court",
+        "franchise:fs1-chipley",
+        "franchise:fs1-dec48"
+      ]
+    }
+  ],
+  "sources": {
+    "franchise:fs1-chron": {
+      "credit": "Pro Football Hall of Fame · Chronology of Professional Football",
+      "url": "https://www.profootballhof.com/football-history/chronology-of-professional-football"
+    },
+    "franchise:fs1-marker": {
+      "credit": "Ohio History Connection · Marker 9-57, Triangle Park",
+      "url": "https://remarkableohio.org/marker/9-57-site-of-first-game-in-the-nfl/"
+    },
+    "franchise:fs1-day": {
+      "credit": "Ritter Collett and Steve Presar · Dayton Played Large Founding Role in NFL · Dayton Daily News, reprinted in The Coffin Corner 12(1), 1990",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/12-01-392.pdf"
+    },
+    "franchise:fs1-carroll": {
+      "credit": "Bob Carroll · How to Get from Dayton to Indianapolis · The Coffin Corner 31(6), 2009 reprint",
+      "url": "https://profootballresearchers.com/coffin-corner00%27s/CC-31-6.pdf#page=11"
+    },
+    "franchise:fs1-polo": {
+      "credit": "PackersHistory · Contemporary coverage of the 1936 championship",
+      "url": "https://www.packershistory.net/_files/ugd/9213bc_14390d4d731e47fda3679312e3113999.pdf"
+    },
+    "franchise:fs1-fenway": {
+      "credit": "Boston Red Sox · Fenway Park Living Museum, 1930–1939",
+      "url": "https://www.mlb.com/redsox/ballpark/museum/timeline/1930-1939"
+    },
+    "franchise:fs1-gpm": {
+      "credit": "Pro Football Hall of Fame · G.P.M., George Preston Marshall · The Coffin Corner 6(11–12), 1984",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/06-12-202.pdf"
+    },
+    "franchise:fs1-move": {
+      "credit": "PackersHistory · Washington Gets Boston Franchise · December 17, 1936 transcription",
+      "url": "https://www.packershistory.net/1936packers"
+    },
+    "franchise:fs1-rights": {
+      "credit": "Joe Horrigan · National Football League Franchise Transactions · The Coffin Corner 18(3), 1996 revision",
+      "url": "https://profootballresearchers.com/archives/Website_Files/Coffin_Corner/18-03-647.pdf"
+    },
+    "franchise:fs1-draft37": {
+      "credit": "Pro Football Hall of Fame · 1937 National Football League Draft",
+      "url": "https://www.profootballhof.com/news/1937-national-football-league-draft"
+    },
+    "franchise:fs1-battles": {
+      "credit": "Pro Football Hall of Fame · Cliff Battles",
+      "url": "https://www.profootballhof.com/players/cliff-battles"
+    },
+    "franchise:fs1-millner": {
+      "credit": "Pro Football Hall of Fame · Wayne Millner",
+      "url": "https://www.profootballhof.com/players/wayne-millner"
+    },
+    "franchise:fs1-television": {
+      "credit": "Pro Football Hall of Fame · The 1930s and the First Televised Game",
+      "url": "https://www.profootballhof.com/football-history/the-1930s-and-the-first-televised-game"
+    },
+    "franchise:fs1-nbc": {
+      "credit": "NFL · 80th anniversary of the first televised NFL game · October 22, 2019",
+      "url": "https://www.nfl.com/news/nfl-celebrates-80th-anniversary-of-first-televised-game-0ap3000001068673"
+    },
+    "franchise:fs1-safety": {
+      "credit": "Pro Football Archives · Washington at Brooklyn, November 10, 1940",
+      "url": "https://profootballarchives.com/nflboxscores1/1940nfl038.html"
+    },
+    "franchise:fs1-dodgers": {
+      "credit": "Stan Grosshandler · The Brooklyn Dodgers · The Coffin Corner 12(3), 1990",
+      "url": "https://www.profootballresearchers.com/archives/Website_Files/Coffin_Corner/12-03-399.pdf"
+    },
+    "franchise:fs1-score40": {
+      "credit": "1940 National Football League · Game summaries hosted by the Eagles",
+      "url": "https://media.eagles.1rmg.com/wp-content/uploads/2022/02/28133004/1940.pdf#page=4"
+    },
+    "franchise:fs1-mvp": {
+      "credit": "Pro Football Hall of Fame · Ace Parker dead at 101 · November 6, 2013",
+      "url": "https://www.profootballhof.com/news/ace-parker-dead-at-101"
+    },
+    "franchise:fs1-bears": {
+      "credit": "Chicago Bears · Bears crushed Redskins 73-0 to win 1940 title",
+      "url": "https://www.chicagobears.com/news/bears-crushed-redskins-73-0-to-win-1940-title"
+    },
+    "franchise:fs1-hof40": {
+      "credit": "Pro Football Hall of Fame · Chronology of Football, 1940–1959",
+      "url": "https://www.profootballhof.com/football-history/football-history/1940-1959/1943"
+    },
+    "franchise:fs1-ny49": {
+      "credit": "Pro Football Archives · 1949 New York Bulldogs",
+      "url": "https://www.profootballarchives.com/1949nflnyb.html"
+    },
+    "franchise:fs1-rally": {
+      "credit": "Pro Football Reference · New York Bulldogs at New York Giants, November 6, 1949",
+      "url": "https://www.pro-football-reference.com/boxscores/194911060nyg.htm"
+    },
+    "franchise:fs1-court": {
+      "credit": "U.S. Tax Court · Collins v. Commissioner, 34 T.C. 592, Docket 69165 · June 27, 1960, via Athena Tax",
+      "url": "https://athena.tax/case/collins-v-commissioner-cap-6066341/"
+    },
+    "franchise:fs1-chipley": {
+      "credit": "Pro Football Archives · New York Bulldogs at New York Giants, November 6, 1949",
+      "url": "https://www.profootballarchives.com/nflboxscores1/1949nfl033.html"
+    },
+    "franchise:fs1-dec48": {
+      "credit": "Pro Football Archives · Chicago Bears at Boston Yanks, November 21, 1948",
+      "url": "https://profootballarchives.com/nflboxscores1/1948nfl042.html"
+    }
+  }
+}
