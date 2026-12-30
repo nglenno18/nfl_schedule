@@ -68,13 +68,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
             page.goto(f"{base}{year}&seasonMap={year}&archiveTeam={game.split('-')[-1]}")
             q(f'.cell[data-game="{game}"]').first.click()
             q(f'.season-map[data-game="{game}"]').wait_for()
+            card = q(".season-stop .venue-card")
+            displayed = local_1994 if site == "soldier-field" else row["previewUrl"]
+            expect(card.locator(".venue-thumb")).to_have_attribute("src", displayed)
+            card.locator(".venue-more > summary").tap()
             if game=="1995-09-11-GB-CHI":
                 # Deliver the first account result *after* opening the venue.
-                selected=q(".archive-selected-game .past-game[open]")
-                selected.locator(".venue-toggle summary").tap()
                 page.wait_for_function("!!window.testAccount")
                 page.evaluate("window.testAccount(null)")
-                photo=selected.locator(".venue-enlarge")
+                photo=card.locator(".venue-enlarge")
                 photo.tap()
                 page.wait_for_function("document.querySelector('.venue-viewer img')?.naturalWidth > 0")
                 page.evaluate("window.testAccount('other')")
@@ -84,10 +86,6 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
                 page.keyboard.press("Escape")
                 expect(photo).to_be_visible()
                 print(width,"4D delayed account and enlarged Soldier Field passed",flush=True)
-            card = q(".season-stop .venue-card")
-            displayed = local_1994 if site == "soldier-field" else row["previewUrl"]
-            expect(card.locator(".venue-thumb")).to_have_attribute("src", displayed)
-            card.locator("summary").tap()
             card.locator(".venue-enlarge").tap()
             dialog = q(".venue-viewer")
             expect(card.locator(".venue-credit")).to_have_text(row["byline"])

@@ -38,26 +38,30 @@ with sync_playwright() as pw:
         page.locator(f'.season-map[data-game="{game}"]').wait_for()
         capture=1988 if year<=1991 else 1994
         reference=year<1994 and year!=1988
-        for section in ['.season-stop','.archive-selected-game']:
-            card=page.locator(section+' .venue-card')
-            img=card.locator('.venue-thumb')
-            img.scroll_into_view_if_needed()
-            expect(img).to_be_visible()
-            url=ROOT+f'media/venues/soldier-field-{capture}.webp'
-            assert img.get_attribute('src')==url
-            dims=img.evaluate('async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}')
-            assert dims[0]==960 and responses[url]==200
-            assert (('Ref.' if section=='.season-stop' else 'Reference') in card.inner_text())==reference
-            card.locator('summary').tap()
-            card.locator('.venue-enlarge').tap()
-            dialog=card.locator('.venue-viewer')
-            expect(dialog).to_contain_text(str(capture))
-            expect(dialog).to_contain_text('Dale Fisher' if capture==1988 else 'Bob McNeely')
-            assert ('from another year' in dialog.inner_text())==reference
-            assert dialog.locator('img').evaluate('async i=>{await i.decode();return i.naturalWidth}')==960
-            assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
-            page.keyboard.press('Escape')
-            card.locator('summary').tap()
-        print(game,capture,'reference' if reference else 'approved',responses[url],dims,'map and matchup',flush=True)
+        card=page.locator('.season-map[data-game] .season-stop .venue-card')
+        expect(page.locator('#past .venue-card')).to_have_count(1)
+        expect(page.locator('.archive-selected-game')).to_have_count(0)
+        img=card.locator('.venue-thumb')
+        img.scroll_into_view_if_needed()
+        expect(img).to_be_visible()
+        url=ROOT+f'media/venues/soldier-field-{capture}.webp'
+        assert img.get_attribute('src')==url
+        dims=img.evaluate('async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight]}')
+        assert dims[0]==960 and responses[url]==200
+        assert ('Ref.' in card.inner_text())==reference
+        card.locator('summary').tap()
+        why=card.locator('.venue-more > .archive-why:last-child')
+        expect(why).to_be_visible()
+        card.locator('.venue-enlarge').tap()
+        dialog=card.locator('.venue-viewer')
+        expect(dialog).to_contain_text(str(capture))
+        expect(dialog).to_contain_text('Dale Fisher' if capture==1988 else 'Bob McNeely')
+        assert ('from another year' in dialog.inner_text())==reference
+        assert dialog.locator('img').evaluate('async i=>{await i.decode();return i.naturalWidth}')==960
+        assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        page.keyboard.press('Escape')
+        card.locator('summary').tap()
+        expect(why).to_be_hidden()
+        print(game,capture,'reference' if reference else 'approved',responses[url],dims,'single map card',flush=True)
     assert not errors,errors
     browser.close()

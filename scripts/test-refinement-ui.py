@@ -72,9 +72,9 @@ with sync_playwright() as pw:
         if run("archive"):
             load("season=1995&archiveTeam=CHI",".season-calendar")
             q('.season-calendar [data-game="1995-09-11-GB-CHI"]').click()
-            card=q(".archive-selected-game .past-game[open]")
-            expect(card.locator(".score-status")).to_contain_text("Final")
-            expect(card.locator(".venue-toggle")).to_contain_text("Soldier Field")
+            card=q('.season-map[data-game="1995-09-11-GB-CHI"] .season-stop')
+            expect(card.locator(".season-date")).to_have_attribute("aria-label",re.compile("Final"))
+            expect(card.locator(".venue-body")).to_contain_text("Soldier Field")
             if soldier:
                 thumb=card.locator(".venue-thumb")
                 expect(thumb).to_be_visible()
@@ -82,13 +82,17 @@ with sync_playwright() as pw:
                     if row["file"]=="clinton-library/42-WHPO-P16964-05A.jpg":
                         return "/media/venues/soldier-field-1994.webp"
                     return row.get("previewUrl",row["file"])
-                assert any(row["caption"] in card.locator(".game-archive-credit").inner_text()
-                           and thumb.get_attribute("src").endswith(expected(row)) for row in soldier)
+                preview=next(row for row in soldier if thumb.get_attribute("src").endswith(expected(row)))
+                expect(thumb).to_have_attribute("alt",preview["caption"])
             else:
                 expect(card.locator(".venue-thumb")).to_have_count(0)
-                expect(card.locator(".venue-toggle")).to_contain_text("No verified stadium photo for 1995")
-            card.locator(".venue-toggle summary").click()
+                expect(card.locator(".venue-card")).to_contain_text("No verified stadium photo for 1995")
+            card.locator(".venue-more > summary").click()
             card.locator(".venue-evidence dl").wait_for()
+            expect(card.locator(".archive-stage")).to_have_text("Final · 1995 · Regular season")
+            if soldier:
+                expect(card.locator(".venue-enlarge")).to_contain_text(preview["caption"])
+                expect(card.locator(".venue-credit")).to_have_text(preview["byline"])
             card.get_by_role("button",name="Why They Play").click()
             expect(card.locator(".archive-why .match-division")).to_contain_text("NFC Central")
             card.get_by_text("Nearby seasons").click()

@@ -91,10 +91,11 @@ with sync_playwright() as pw:
         if mode in ("cards","all"):
             load("season=1994&archiveTeam=GB", ".season-calendar")
             q(".season-calendar .cell").first.click()
-            card=q(".archive-selected-game .past-game[open]")
-            expect(card.locator(".game-scoreboard")).to_be_visible()
-            assert card.locator(".game-scoreboard .era-mark").count()==2
-            assert card.locator(".game-scoreboard .score-value").count()==2
+            card=q('.season-map[data-game="1994-09-04-MIN-GB"] .season-stop')
+            expect(card.locator(".season-score")).to_be_visible()
+            expect(card.locator(".season-score .era-mark")).to_have_count(2)
+            expect(card.locator(".season-score b")).to_have_text(["10","16"])
+            card.locator(".season-date .game-return").click()
             expect(card.get_by_role("button",name="Why They Play")).to_be_visible()
             load("season=2027&teams=CHI", "#schedule .timeline")
             q('#schedule .cell[data-game*="GB"]').first.click()
@@ -106,10 +107,12 @@ with sync_playwright() as pw:
                 lambda r:r.fulfill(content_type="image/svg+xml",body='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"/>'))
             load("season=1995&archiveTeam=GB",".season-calendar")
             q('.season-calendar .cell[data-game="1995-11-12-CHI-GB"]').click()
-            photo=q(".archive-selected-game .game-archive-media img")
+            card=q('.season-map[data-game="1995-11-12-CHI-GB"] .season-stop')
+            photo=card.locator(".venue-thumb")
             expect(photo).to_be_visible()
             assert "19951112" in photo.get_attribute("src")
-            assert "David Wilson" in q(".archive-selected-game .game-archive-media").inner_text()
+            card.locator(".venue-body").click()
+            expect(card.locator(".venue-credit")).to_contain_text("David Wilson")
         assert not errors, errors
         print("Retro/modern refinement passed", mode, width)
     browser.close()

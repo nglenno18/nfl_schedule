@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         q("#past-team").select_option("GB")
         assert q('#past-opponent optgroup').first.get_attribute('label')=="Played in 1994"
         assert q("#past-site option").count()>1
-        svg=q(".season-map svg")
+        svg=q(".atlas-canvas svg")
         page.wait_for_timeout(550)
         box=svg.get_attribute("viewBox")
         q(".season-next").click()

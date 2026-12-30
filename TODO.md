@@ -1,5 +1,44 @@
 # Stadium Season backlog
 
+## Review 14 · Eras game selection, stadium details and navigation
+
+Review on `review/eras-14-2193` in `review-eras-14`, based on #152 at `1e88529f`. The live Pages homepage matched main. The Round 13 release checkpoint is preserved. Build approved on `feature/eras-14-2193` in the same isolated checkout. [Build plan](docs/superpowers/plans/2026-12-29-eras-14.md). Keep publication, merge and deployment approvals separate.
+
+### What to test
+
+Use [Chicago 1977](https://nglenno18.github.io/nfl_schedule/#season=1977&archiveTeam=CHI) in Eras on a phone and desktop. Select Sep 25 at the St. Louis Cardinals in the map's schedule. Repeat selection with touch, click and keyboard.
+
+- [x] 14A · Selecting the same game again clears its selection and details. Keep the schedule, filters and map usable. Selecting another game shows its own details.
+- [x] 14B · Keep the score, date and stadium attached to the map. Remove the second score and stadium block marked in red. Preserve Visits, team history and source access. Keep standalone game views intact.
+- [x] 14C · Put the full Why They Play section at the very end of expanded stadium stats in the map card. Collapse it with the stadium. Keep historical divisions, participating team highlights and the evidence limit on 1977 opponent selection.
+- [x] 14D · Open [Cincinnati 1999](https://nglenno18.github.io/nfl_schedule/#season=1999&archiveTeam=CIN) or Washington. Use the stadium arrows between the periods ending in 1999 and starting in 2000. Repeat with only the lower part of the map visible, then with the whole map visible. Keep the game and stadium controls in the same screen position both ways, including when title styles or venue names change. Also check Chicago 1977 Home 1971–2001 → Home 2002 and Chicago's 1999–2000 season selector.
+
+### Baseline on #152 and scoped retests
+
+Signed-out Chromium on live Pages at 390 and 1280 px. The owner’s marked screenshot is the reference for 14A–C. The scope is the Eras selection and its map. Preserve modern scheduling, Explore, Visits and concurrent stadium research.
+
+| ID | Actual result | Expected after approval |
+| --- | --- | --- |
+| 14A · Fail | A second activation by touch, click or Enter leaves Sep 25 active. The calendar always opens the game. | Clear the highlight, current game marker, timeline selection and game details without moving the user's map or changing their filters. Avoid immediate reselection after a pending scroll. Reopen the game or choose a different cell. |
+| 14B · Fail | Two score and stadium presentations for the same Bears 13–16 Cardinals game. | Show one map card with the date, score and Civic Center Busch Memorial Stadium. Keep the compact Visit action. Keep permitted history, sources, venue caveats and game information accessible. List and playoff entry points must still open game details. |
+| 14C · Fail | Expanded stadium stats have no Why They Play section. The explanation appears separately below the duplicate stadium. | Expand the stadium once to see Why They Play last, after all stats and photo details. Show NFC Central and NFC East, with participants highlighted, the two of five opponents count and the unverified-rule qualification. Close to hide it. Changing games must refresh this content. Preserve an explanation for unknown venues without inventing a location or offering a visit there. |
+| 14D · Fail | With the controls at y=150, Next stadium scrolls the entire panel into view, moving the row to y=487 on mobile and y=598 on desktop for CIN and WAS. With the panel fully visible, the row held at y=630. Chicago's season picker held vertically while Next game shifted right by 14 px and 9 px respectively. | Keep visible controls anchored, including repeated taps, keyboard, Previous and Next. Preserve distinct era styling and intentional navigation from the timeline. |
+
+An additional check against the unchanged local build at both widths found Chicago's Home 1971–2001 → Home 2002 stadium arrow moved from y=630 to y=688 even with no page scroll. The themed header, frame and control padding change the layout independently of automatic scrolling.
+
+### Round 14 local retests
+
+Local code at `f6fe8c0` on `feature/eras-14-2193`. Selection, stadium and navigation changes are in the archive and map modules, their styles, asset versions and browser tests. No media, historical records or source registers changed.
+
+- **14A · Pass.** In local Chromium at 320, 390 and 1280 px, a second activation cleared the game, marker, route leg and row highlight. The 15-game calendar stayed available and the panned, zoomed view stayed put. Touch, mouse, Enter and Space worked. The one-game 1995 Chicago filter kept Green Bay and Soldier Field through deselection and reselection.
+- **14B · Pass.** Sep 25 showed Bears 13–16 Cardinals and Civic Center Busch Memorial Stadium once. Calendar, game list, playoff, visit and discrepancy paths opened the same map details. Verified Visit, photo expansion, sources, the 1927 unknown venue with no visit action and a compact alternate-home notice for Milwaukee at 375 px.
+- **14C · Pass.** The stadium opens to stats ending in Why They Play. Chicago and St. Louis are highlighted in NFC Central and NFC East. The 1977 explanation gives two of five and retains the unverified-rule note. Closing hides it. Next game switches to NFC West and Previous restores NFC East. Also checked 1981 Chicago, 2000 Minnesota, and 1995 Soldier Field with its 1994 pre-rebuild photo.
+- **14D · Pass.** At 320, 390 and 1280 px, all six buttons held position and size within one CSS pixel for Cincinnati and Washington across 1999–2000, Chicago Home 1971–2001 ↔ Home 2002 and the Chicago 1999–2000 season picker. Tested partial and full map views, repeated taps, keyboard and return from a stadium to a game. Selecting a stadium on the timeline still brings the map into view.
+- **Regression checks.** Twenty-two Chromium suites and sixteen Node checks passed, plus JavaScript syntax, playback index, asset versions and whitespace checks. Modern multi-year results and the ten projected CHI at GB visits and rows for 2027–36 passed. Two additional offline media checks passed for Batch 11 and the temporary Batch 12 projection. The Batch 12 test now explicitly opens the map for 2010 onward. The research work in 13F and 13G remains separate.
+- **Untested.** Physical devices, real sign-in and live third-party photo delivery. Local photos were exercised directly. Browser tests blocked or simulated external images and account responses.
+- [x] **Publication preflight.** The owner approved the Round 14 branch and pull request. Combined the tested build at `24c22fb` with [Batch 13](https://github.com/nglenno18/nfl_schedule/pull/153) at `195b514`. The Pages homepage matched main. Preserved the research and updated the new mobile photo test for the single map card. Its local run passed for 1981, 1988 and 1990–99 Chicago, including image decoding, attribution, reference labels and the final Why They Play section. All sixteen Node checks and the selection, navigation and period media browser tests passed again.
+- [ ] **Release.** Obtain separate merge and deployment approvals before merging. After the automatic Pages deployment, verify the assets and repeat 14A–D and the Chicago photo checks on Pages.
+
 ## Review 13 · Eras map, division names, images and Super Bowl artwork
 
 Review in isolated `review-eras-13` on `review/eras-13-2193`, based on #151 at `7479e9dd`. The Pages homepage matched main before review. Prior release log retained. The owner’s new feedback supersedes the 9A, 9C and 11B interaction targets. Local build approved. [Plan](docs/superpowers/plans/2026-12-29-eras-13.md) on feature/eras-13-2193 in review-eras-13 at the same base. The owner approved publication, merge and the automatic GitHub Pages deployment.
@@ -12,7 +51,7 @@ Review in isolated `review-eras-13` on `review/eras-13-2193`, based on #151 at `
 - [x] 13F · Diagnose missing stadium pictures in Eras, including Soldier Field 1981. Check the map, matchup and stats view against 1995. Prefer verified period imagery. The owner approved the nearest reviewed same-building photo while research continues. Identify the actual capture date, credit and difference from the selected season. Check 1990–99 Chicago, including failed image hosts. Keep fallbacks out of period coverage. Prepare a research prompt spanning all renovation eras. Preserve concurrent media research.
 - [ ] 13G · Show the authentic edition-specific Super Bowl logo at bracket center and remove the Logo link from that space. Verify sources and display terms. Retain accessible edition text, score, date, game action and the separate NFL title games of 1966–69.
 
-### Review 13 checks on the deployed site
+### Review 13 baseline on the deployed site at #151
 
 Signed-out Chromium at 390 and 1280 px. Start with [Chicago 1981](https://nglenno18.github.io/nfl_schedule/#season=1981&archiveTeam=CHI) and Fit. Use the same IDs for retests and owner screenshots or freeform reports.
 
@@ -35,7 +74,7 @@ Signed-out Chromium at 390 and 1280 px. Start with [Chicago 1981](https://nglenn
 
 ### Round 13 local retests
 
-Build `80a2272` on `feature/eras-13-2193` in the isolated `review-eras-13` checkout. Base `7479e9dd`. Local only. The deployed checks above remain the baseline until release.
+Build `80a2272` on `feature/eras-13-2193` in the isolated `review-eras-13` checkout. Base `7479e9dd`. Live retests for #152 follow the local results.
 
 - **13A · Pass.** Chromium at 390 and 1280 px in 1981, 1995 and 2000. One minus tap from Fit now expands width 1.25×. Slow and quick two-finger input over the same distance both give 2×. Keyboard, wheel, off-center anchoring and explicit League and Fit tested.
 - **13B · Pass.** Touch and keyboard groups zoom to their bounds. The 1981 Bay Area game group, Green Bay route and shared-ground chooser retain the selection until a destination is picked. Filtering from a zoomed League view keeps its position.
@@ -47,7 +86,8 @@ Build `80a2272` on `feature/eras-13-2193` in the isolated `review-eras-13` check
 - **Untested.** Physical phones, real sign-in and delivery of every external image. No concurrent historical source data changed.
 - [ ] **13F research.** The owner has a separate all-era renovation research prompt. Record range evidence independently of reference images. Prioritize pre-1982 Soldier Field, early 1990s Chicago, Pontiac Silverdome and Vanderbilt Stadium. Chicago has candidates for 15/16 games in 1981 and 154/165 in the 1990s including postseason. The remaining eleven 1990s gaps are road games.
 - [ ] **13G research.** Source displayable images for 39 remaining editions and full graphics for XLVI and XLVII. Keep actual artwork distinct from fallback text.
-- [ ] **Release verification.** Publication, merge and deployment approved. Release preflight at `7b1e8c3` confirmed a clean branch, unchanged main and matching Pages homepage at `7479e9dd`. Local checks passed at 390 and 1280 px for the 1981 map, cluster, calendar, division names, XVI logo, 1995 venue filters and photo, 2010–11 return navigation, LX title fallback and CHI at GB and BUF projections. Confirm the PR checks and the automatic deployment against the merged commit. Recheck 13A–G on Pages.
+- [x] **Release verification.** [PR #152](https://github.com/nglenno18/nfl_schedule/pull/152) published at `68f75c0e` from base `7479e9dd` and merged at `1e88529f`. All 63 changed files matched the tested local branch at `0f124a3f`. [Archive checks](https://github.com/nglenno18/nfl_schedule/actions/runs/52665500744) and [Pages deployment](https://github.com/nglenno18/nfl_schedule/actions/runs/52665585412) passed. In isolated `release-152` on `review/release-152-2193` based on `1e88529f`, all 39 live runtime files matched the merge.
+- [x] **Live retests.** Signed-out Chromium at 390 and 1280 px passed 13A–F on [Chicago 1981](https://nglenno18.github.io/nfl_schedule/#season=1981&archiveTeam=CHI) and 1995. One step widened Fit by 1.25×, clusters zoomed in, the 16-game row replaced the toolbar, and both participants were highlighted across three division rows. The 1988 reference and 1994 period photo loaded on the map and game cards. Green Bay and Detroit at Soldier Field narrowed 1995 to two games. 13G remains partial. XVI displayed its logo, LX displayed its title without a link. Both conference wings and collapsed standings passed. The 2010–11 map return preserved five games. The 2027–36 projection check kept ten CHI at GB rows and only 2032, 2034 and 2036 at BUF. No page errors. Physical phones and real sign-in remain untested.
 
 ## Refinement after #150 · maps, matchup context and playoffs
 
@@ -695,7 +735,7 @@ The research-only checkpoint merged in #144 at `820aab6`.
 - [x] Verified 17 official Eagles poster links, three vintage broadsides, one handbill and three newspaper ads. Keep unlicensed reproductions and unapproved source hosts outside the projection. Two additional artifacts remain held.
 - [ ] Review each stadium range and the 17 source-page links before activation. The three Commons ranges and conditional California aerial need explicit builder pins. Recheck the California delivery and attribution. No app changes, publication, merge or deployment in this local checkpoint.
 - [ ] Prioritize Pontiac roof eras and Franklin Field surface eras. Continue zero-image venues, especially State Fair Park, Lakeside Park and Civic Stadium. Seek additional original poster records with display rights. Revisit Bellevue publication details and the held 1931 and 1951 items.
-- [ ] In the separate UI test workstream, reconcile `scripts/test-period-media-ui.py:37` with existing venue and matchup disclosures. It fails on unmodified main. Preserve the no-nested-disclosure requirement within the archive links control itself.
+- [x] Round 14 reconciled `scripts/test-period-media-ui.py` with the single game disclosure. Archive links remain free of nested disclosures. The test passed at 375 and 1280 px.
 
 #### Batch 13 • Stadium configuration and delivery audit • December 29, 2026
 

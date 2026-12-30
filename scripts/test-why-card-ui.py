@@ -16,8 +16,12 @@ with sync_playwright() as pw:
         base = "http://127.0.0.1:8124/#season="
         page.goto(base+"1981&archiveTeam=CHI")
         q('.season-calendar [data-game="1981-09-06-GB-CHI"]').click()
-        q(".archive-selected-game .match-division button").first.click()
-        members=q(".archive-selected-game .archive-members > div")
+        card = q(".season-map[data-game] .season-stop")
+        summary = card.locator(".venue-more > summary.venue-body")
+        why = card.locator(".venue-more > .archive-why:last-child")
+        summary.click()
+        why.locator(".match-division button").first.click()
+        members=why.locator(".archive-members > div")
         assert members.count()==5
         for index in (0,1,3):
             assert sorted(members.nth(index).locator("strong.playing").all_text_contents())==["Chicago Bears","Green Bay Packers"]
@@ -26,11 +30,10 @@ with sync_playwright() as pw:
             expect(members.nth(index).locator(".realigned")).to_have_text("Tampa Bay Buccaneers")
         page.goto(base+"2000&archiveTeam=CHI")
         q('.season-calendar [data-game="2000-09-03-CHI-MIN"]').click()
-        card = q(".archive-selected-game .past-game[open]")
-        why = card.locator(".archive-why")
+        expect(why).to_be_hidden()
+        summary.click()
         expect(why.get_by_role("button", name="Why They Play")).to_have_attribute("aria-expanded", "false")
-        # The screenshot case must explain the two-game series and show
-        # the original alignment without requiring an expansion.
+        # The series and alignment appear as soon as stadium stats open.
         expect(why.get_by_role("button", name="NFC Central teams in 2000")).to_be_visible()
         expect(why.get_by_text("Game 1 of 2")).to_be_visible()
         expect(why.get_by_role("button", name="Why They Play")).to_have_accessible_description("Game 1 of 2")
@@ -46,14 +49,18 @@ with sync_playwright() as pw:
         assert not card.get_by_text("Game evidence").count()
         assert not card.get_by_text("Matchup totals").count()
         assert card.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        summary.click()
+        expect(why).to_be_hidden()
         visit = card.get_by_role("button", name="Save visit", exact=True)
         area = visit.bounding_box()
-        stadium = card.locator(".venue-toggle summary").bounding_box()
+        stadium = summary.bounding_box()
         assert 43 <= area["height"] <= 48 and 43 <= area["width"] <= 48
         assert stadium["y"] <= area["y"] + area["height"]/2 <= stadium["y"]+stadium["height"]
         visit.click()
         assert not card.locator(".sf-toggle").evaluate("e=>e.open")
         expect(q(".past-visit")).to_have_count(1)
+        summary.click()
+        expect(why.get_by_text("Game 1 of 2")).to_be_visible()
         q('.season-calendar [data-game="2000-10-15-MIN-CHI"]').click()
         expect(why.get_by_text("Game 2 of 2")).to_be_visible()
         assert "Sep 3" in why.inner_text() and "Metrodome" in why.inner_text()
@@ -63,10 +70,10 @@ with sync_playwright() as pw:
         if width != 320:
             page.goto(base+"1923&archiveTeam=columbus")
             q('.season-calendar [data-game="1923-10-28-columbus-toledo"]').click()
+            summary.click()
             expect(card.get_by_text("Home designation disputed", exact=True)).to_be_visible()
             expect(why.locator(".era-mark")).to_have_count(0)
-            card.locator(".venue-toggle summary").click()
-            expect(card.locator(".venue-toggle a[href*=nflskybox]").first).to_be_visible()
+            expect(card.locator(".venue-more a[href*=nflskybox]").first).to_be_visible()
             page.goto(base+"2026&teams=CHI")
             q('#schedule [data-game="2026-REG-CHI-BUF"]').click()
             modern = q(".matchup-dialog .why")

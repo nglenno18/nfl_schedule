@@ -57,8 +57,7 @@
 #past .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-zoom,.league-choices,.season-controls) button:focus-visible {
   outline:3px solid #ffe19b; outline-offset:-4px;
 }
-.season-map:is([data-era="1990"],[data-era="2000"]) .season-controls { background:none; padding-block:4px; gap:6px; }
-.season-map:is([data-era="1990"],[data-era="2000"]) :is(.game-position,.era-range) { flex:1; }
+.season-map:is([data-era="1990"],[data-era="2000"]) .season-controls { background:none; margin-inline:0; }
 .season-map:is([data-era="1990"],[data-era="2000"]) .season-stop>small { color:inherit; }
 .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-context { top:6px; }
 .season-map:is([data-era="1990"],[data-era="2000"]) :is(.atlas-context,.season-map-heading,.atlas-key,.atlas-north) {
@@ -94,10 +93,10 @@
     repeating-linear-gradient(#0324160f 0 22px,#eef7de11 22px 44px);
   box-shadow:inset 1px 1px 3px #041c16;
 }
-.season-map[data-era="1990"] svg>path:first-child {
+.season-map[data-era="1990"] .atlas-canvas svg>path:first-child {
   stroke:#375c51; stroke-width:1.5px; vector-effect:non-scaling-stroke; shape-rendering:crispEdges;
 }
-.season-map[data-era="1990"] svg>path:nth-child(2) { stroke:#4b725f; stroke-dasharray:none; stroke-width:1.25px; }
+.season-map[data-era="1990"] .atlas-canvas svg>path:nth-child(2) { stroke:#4b725f; stroke-dasharray:none; stroke-width:1.25px; }
 .season-map[data-era="1990"] .era-marker.chosen { filter:drop-shadow(0 0 2px #fff); }
 .season-map[data-era="1990"] .stadium-leg { filter:drop-shadow(1px 1px #082445); }
 
@@ -114,8 +113,8 @@
   background:repeating-linear-gradient(-42deg,#fff1 0 1px,transparent 1px 5px),
     radial-gradient(ellipse at 75% 75%,#fff7,transparent 65%);
 }
-.season-map[data-era="2000"] svg>path:first-child { stroke:#fff; stroke-width:1.5px; vector-effect:non-scaling-stroke; }
-.season-map[data-era="2000"] svg>path:nth-child(2) { stroke:#5c6878; stroke-dasharray:none; stroke-width:1.4px; }
+.season-map[data-era="2000"] .atlas-canvas svg>path:first-child { stroke:#fff; stroke-width:1.5px; vector-effect:non-scaling-stroke; }
+.season-map[data-era="2000"] .atlas-canvas svg>path:nth-child(2) { stroke:#5c6878; stroke-dasharray:none; stroke-width:1.4px; }
 .season-map[data-era="2000"] :is(.route-label,.route-place,svg text[stroke="var(--land)"]) { font-style:italic; }
 .season-map[data-era="2000"] .era-marker { color:#365d8d; filter:drop-shadow(0 1px 2px #111826a6); }
 .season-map[data-era="2000"] .era-marker.chosen { color:#286c4d; filter:drop-shadow(0 0 2px white); }
@@ -127,7 +126,6 @@
 @container (width < 333px) {
   #past .season-map[data-era="1990"] .atlas-year span { display:none; }
   #past .season-map:is([data-era="1990"],[data-era="2000"]) .season-score { font-size:13px; gap:3px; }
-  #past .season-map:is([data-era="1990"],[data-era="2000"]) .season-controls button { min-width:30px; }
 }
 @container (width < 365px) {
   #past .season-map:is([data-era="1990"],[data-era="2000"]) .atlas-zoom button { min-width:36px; padding:0 5px; }
@@ -167,12 +165,11 @@
 }
 #past [data-era="2000"] .season-score { background:radial-gradient(ellipse,#fff,#e4e7f0); }
 #past [data-era="2000"] .score-status { border-bottom:1px solid #7c869d; padding-bottom:4px; }
-#past .past-game:is([data-era="1990"],[data-era="2000"]) .score-team { background:none; border:none; }
 #past [data-era="2000"] .game-scoreboard .era-mark { background:#fff; color:#001e4c; border:1px solid #77819b; }
-#past .past-game:is([data-era="1990"],[data-era="2000"]) .archive-why {
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .archive-why {
   border-radius:var(--atlas-radius); border:1px solid var(--atlas-line); padding:0; overflow:hidden;
 }
-#past .past-game:is([data-era="1990"],[data-era="2000"]) .archive-why .why-h {
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .archive-why .why-h {
   color:#fff; background:var(--atlas-active); font:var(--atlas-type); padding:10px 12px;
 }
-#past .past-game:is([data-era="1990"],[data-era="2000"]) .archive-why .why-h+* { padding:.4rem .6rem; }
+#past .season-map:is([data-era="1990"],[data-era="2000"]) .archive-why .why-h+* { padding:.4rem .6rem; }

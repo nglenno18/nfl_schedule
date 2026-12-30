@@ -82,13 +82,18 @@ with sync_playwright() as pw:
         expect(q(".season-map[data-game]")).to_have_count(1)
         # A user who already opened a game must return to that game, even
         # when the club has a separate stadium route for the same season.
-        q(".season-calendar button.cell").last.tap()
-        match=q(".archive-selected-game .past-game[open]")
-        chosen=match.get_attribute("id")
+        game=q(".season-calendar button.cell:not(.selected)").last
+        chosen=game.get_attribute("data-game")
+        game.tap()
+        match=q(".season-map[data-game]")
+        expect(match).to_have_attribute("data-game",chosen)
+        match.locator(".season-stop .venue-body").tap()
+        expect(match.locator(".archive-why")).to_be_visible()
         q(".atlas-league").tap()
         q(".atlas-fit").tap()
-        expect(match).to_have_attribute("id",chosen)
-        expect(q(".season-map")).to_have_attribute("data-game",chosen.removeprefix("game-"))
+        expect(match).to_have_attribute("data-game",chosen)
+        expect(match.locator(".season-calendar .cell.selected")).to_have_attribute("data-game",chosen)
+        expect(match.locator(".venue-more[open] .archive-why")).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.goto("http://localhost:8124/#season=2002&archiveTeam=CHI")
         q('.season-map[data-era="2000"]').wait_for()

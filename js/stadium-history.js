@@ -182,7 +182,17 @@ export async function pastVenueStats(site,year){
 }
 
 export function venueCard(site,facts,league,games=[],{year=games[0]?.season,teamId,a,b,curated,gameId,hosts,unmapped,match=false}={}){
-  if(!site)return el("small","","Venue unknown · no location recorded");
+  if(!site){
+    if(!gameId||match)return el("small","","Venue unknown · no location recorded");
+    // Keep the game accessible without assigning a stadium or coordinates.
+    const card=el("article","venue-card sf-picked");
+    const more=el("details","venue-more sf-toggle titled");
+    const summary=stadiumSummary({name:"Venue unknown",description:"No location recorded"});
+    summary.className="venue-body";
+    more.append(summary,el("div","venue-foot"));
+    card.append(more);
+    return card;
+  }
   const timeline=a!=null;
   const card=el("article","venue-card sf-picked");
   const current=league.teamById.get(site.map)?.stadium.name;
@@ -248,6 +258,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
       toggle.querySelector(".venue-reference")?.remove();
       const credit=toggle.querySelector(".game-archive-credit");
       if(credit)credit.textContent="Stadium photo unavailable";
+      else if(gameId)toggle.append(el("small","venue-failure muted","Stadium photo unavailable"));
     };
     thumb.src=imageUrl(preview);
     toggle.prepend(thumb);
@@ -369,7 +380,11 @@ export function stadiumTrack(root,{rows,sites,year,map,league,curated,focus,rest
   function close(game,label){
     pause();
     deselect();
-    if(!game)return;
+    if(!game){
+      moment.hidden=true;
+      delete moment.dataset.game;
+      return;
+    }
     dismissEvent();
     moment.hidden=false;
     moment.dataset.game=game.id;

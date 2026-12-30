@@ -20,8 +20,10 @@ with sync_playwright() as pw:
         assert q(".atlas-canvas + .season-calendar").count()==1
         q(".season-map").evaluate("n=>n.scrollIntoView()")
         assert q(".season-calendar .cell").first.bounding_box()["y"]<740
-        top=p.evaluate("scrollY")
+        initial_y=counter.bounding_box()["y"]
         q(".season-next").tap()
+        assert abs(counter.bounding_box()["y"]-initial_y)<2
+        top=p.evaluate("scrollY")
         assert "Milwaukee County Stadium" in q(".season-stop").inner_text()
         assert counter.inner_text().startswith("2 /")
         counter_y=counter.bounding_box()["y"]
@@ -54,7 +56,8 @@ with sync_playwright() as pw:
         assert "Lambeau Field" in q(".season-stop").inner_text()
         q(".game-return").click()
         q(".season-next").click()
-        assert q(".archive-selected-game .past-game[open]").get_attribute("id")=="game-"+q(".season-map").get_attribute("data-game")
+        q(".season-stop .venue-more[open] .archive-why").wait_for()
+        assert q(".season-calendar .selected").first.get_attribute("data-game")==q(".season-map").get_attribute("data-game")
         # An independently disputed venue follows two mapped games.
         load(1950,"PHI")
         q(".season-next").tap()
@@ -71,7 +74,12 @@ with sync_playwright() as pw:
         q(".season-map").screenshot(path=f"/tmp/round3-{width}.png")
         load(2022,"")
         second=q(".season-calendar .selected").last
+        active=second.get_attribute("data-game")
         second.press("Enter")
+        assert not q(".season-calendar .selected, .season-map[data-game]").count()
+        second=q(f'.season-calendar button[data-game="{active}"]').last
+        second.press("Enter")
+        assert q(".season-calendar .selected").count()==2
         assert second.evaluate("""n=>{
           const box=n.closest('.tl-scroll').getBoundingClientRect(), rect=n.getBoundingClientRect()
           return rect.top>=box.top && rect.bottom<=box.bottom

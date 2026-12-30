@@ -17,8 +17,8 @@ with sync_playwright() as pw:
         if len(sys.argv)==1 or "refresh" in sys.argv:
             load("season=2000&archiveTeam=CHI",".season-calendar")
             q('[data-game="2000-09-03-CHI-MIN"].cell').click()
-            card=q('.archive-selected-game .past-game[open]')
-            card.locator(".venue-toggle summary").click()
+            card=q('.season-map[data-game="2000-09-03-CHI-MIN"] .season-stop')
+            card.locator(".venue-more > summary").click()
             expect(card.locator(".venue-evidence dl")).to_be_visible()
             page.evaluate("document.dispatchEvent(new CustomEvent('account-change'))")
             page.wait_for_timeout(350)
