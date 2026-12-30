@@ -1,81 +1,14 @@
-// Division Rotation: a pop-up that steps (or swipes) through the seasons and
-// shows which divisions meet in each one: full conference rotations, the two
-// same-conference standings games and the cross-conference 17th game. Opened from the Division rotation button beside the Seasons
-// and Teams pickers. Pairings are read from each season's own games.
+// The full schedule remains available under the wheel. Both views use the
+// same regular-season games, with designated hosts rather than a year formula.
+import {loadSeasonIndex, loadSeason} from "./data.js";
+import {sessionStorage} from "./storage.js";
+import {rotationModel, pairings, rotationHistory, laterPairings, KINDS, directed} from "./rotation-model.js";
+import {el, chip, interconference, sameConference} from "./rotation-details.js";
+import {rotationWheel, wheelAngle} from "./rotation-wheel.js";
 
-import { loadSeasonIndex, loadSeason } from "./data.js";
+export {pairings, rotationHistory, laterPairings, chip};
 
-function el(tag, cls, ...children) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  for (const c of children) if (c != null && c !== false) e.append(c);
-  return e;
-}
-
-const KINDS = [
-  ["conference_rotation", "In conference · 4 games", "Face all four teams in one other division in your conference. Two home, two away. Repeats every 3 years."],
-  ["interconference_rotation", "Cross conference · 4 games", "Face all four teams in a division of the other conference. Two home, two away. Repeats every 4 years."],
-  ["conference_standings", "Same-conference standings · 2 games", "Face the same-place team from each of the two remaining divisions in your conference, based on last season. One home and one away."],
-  ["interconference_17th", "Cross-conference standings · 17th game", "Face one team matching last season's division finish, from the opposite conference outside the four-team rotation."],
-];
-
-const STATUS = { final: "Played", in_progress: "This season", projected: "Projected from the NFL scheduling formula" };
-const directed = kind => kind === "conference_standings" || kind === "interconference_17th";
-const pairKey = (kind, x, y) => [kind, ...[x.id, y.id].sort()].join(":");
-
-/** { kind: [{ x, y }] } for one season. Standings pairings read away at home. */
-export function pairings(league, season) {
-  const divOf = (side) => (typeof side === "string"
-    ? league.divisions.find((d) => d.teams.includes(side))
-    : league.divisionById.get(side?.division)) ?? null;
-  const order = (d) => league.divisions.indexOf(d);
-  const out = {};
-  for (const [kind] of KINDS) {
-    const seen = new Map();
-    for (const g of season.games) {
-      if (g.matchup !== kind || (g.type && g.type !== "REG")) continue;
-      const a = divOf(g.away), h = divOf(g.home);
-      if (!a || !h) continue;
-      const key = directed(kind) ? [a.id, h.id].join() : [a.id, h.id].sort().join();
-      if (!seen.has(key)) seen.set(key, { away: a, home: h });
-    }
-    out[kind] = [...seen.values()]
-      .map(({ away, home }) => (directed(kind) || order(away) < order(home) ? { x: away, y: home } : { x: home, y: away }))
-      .sort((m, n) => order(directed(kind) ? m.y : m.x) - order(directed(kind) ? n.y : n.x)
-        || order(m.x) - order(n.x));
-  }
-  return out;
-}
-
-/** Build recurrence lookup from the same published/projected games as the timeline.
- * Match on division pair and matchup type, but preserve the actual host by year. */
-export function rotationHistory(league, seasons) {
-  const pairs = new Map();
-  const years = [...new Set(seasons.map(s => s.season))].sort((a,b) => a-b);
-  for (const season of seasons) {
-    const p = pairings(league, season);
-    for (const [kind] of KINDS) {
-      for (const { x, y } of p[kind]) {
-        const key = pairKey(kind, x, y), list = pairs.get(key) ?? [];
-        list.push({ year: season.season, host: directed(kind) ? y : null });
-        pairs.set(key, list);
-      }
-    }
-  }
-  for (const list of pairs.values()) list.sort((a,b) => a.year-b.year);
-  return { pairs, years };
-}
-
-export function laterPairings(history, kind, x, y, year) {
-  return (history?.pairs.get(pairKey(kind,x,y)) ?? []).filter(r => r.year > year);
-}
-
-export function chip(d) {
-  const [conf, part] = d.name.split(" ");
-  return el("span", `dv dv-${part[0]}`, el("span", "dv-c", conf), ` ${part}`);
-}
-
-export function seasonBody(league, season, mine, history = null) {
+export function seasonBody(league, season, mine, history = null, select = null) {
   const body = el("div", "rot-body");
   const p = pairings(league, season);
   if (!KINDS.some(([k]) => p[k].length)) {
@@ -94,8 +27,12 @@ export function seasonBody(league, season, mine, history = null) {
     const host = kind === "interconference_17th" ? p[kind][0].y.conference : null;
     const list = el("div", "pr-list");
     for (const { x, y } of p[kind]) {
-      const row = el("div", `pr${x.id === mine || y.id === mine ? " me" : ""}`,
-        el("div", "pr-pair", chip(x), el("span", "pr-v", directed(kind) ? "at" : "and"), chip(y)));
+      const link = el(select ? "button" : "div", "pr-pair", chip(x), el("span", "pr-v", directed(kind) ? "at" : "and"), chip(y));
+      const row = el("div", `pr${x.id === mine || y.id === mine ? " me" : ""}`, link);
+      if (select) {
+        link.setAttribute("aria-label", `Show ${x.name} vs ${y.name} teams for ${title}`);
+        link.addEventListener("click", () => select(kind,x.id,y.id));
+      }
       if (history && lastYear > season.season) {
         const later = laterPairings(history, kind, x, y, season.season);
         if (!later.length) row.append(el("div", "pr-next muted", "No later pairing in loaded seasons"));
@@ -119,78 +56,258 @@ export function seasonBody(league, season, mine, history = null) {
   return body;
 }
 
-let open = null;
+let open, request = 0, lastOutside;
+function outsideConference() {
+  const key = "nfl-schedule:rotation-outer";
+  try { lastOutside ??= sessionStorage.getItem(key); } catch { /* tab storage disabled */ }
+  lastOutside = lastOutside === "AFC" ? "NFC" : "AFC";
+  try { sessionStorage.setItem(key, lastOutside); } catch { /* use memory for this page */ }
+  return lastOutside;
+}
 
-export async function openRotation(league, year, mine, { focusStandings = false } = {}) {
+function control(cls, text, name) {
+  const button = el("button",cls,text);
+  button.setAttribute("aria-label",name);
+  return button;
+}
+
+function options(select, league, same, value) {
+  const divisions = el("optgroup");
+  divisions.label = "Divisions";
+  const groups = [];
+  for (const d of league.divisions) {
+    divisions.append(new Option(d.name,d.id));
+    if (same) {
+      const group = el("optgroup");
+      group.label = d.name;
+      for (const code of d.teams) group.append(new Option(league.teamById.get(code).name,code));
+      groups.push(group);
+    }
+  }
+  select.replaceChildren(new Option(same ? "All teams" : "All divisions",""),divisions,...groups);
+  select.setAttribute("aria-label",same ? "Follow a division or team" : "Follow a division");
+  select.value = value;
+}
+
+export async function openRotation(league, year, mine, {focusStandings=false}={}) {
+  const ticket = ++request;
   open?.close();
   const index = await loadSeasonIndex();
-  let i = Math.max(0, index.findIndex((e) => e.season === year));
-
-  const prev = el("button", "rot-step", "‹"), next = el("button", "rot-step", "›");
-  prev.setAttribute("aria-label", "Previous season");
-  next.setAttribute("aria-label", "Next season");
-  const yr = el("b", "rot-year"), status = el("p", "rot-status muted");
-  const close = el("button", "rot-close", "×");
-  close.setAttribute("aria-label", "Close");
-  for (const b of [prev, next, close]) b.type = "button";
-  const myName = mine ? league.divisionById.get(mine)?.name : null;
-  const body = el("div", "rot-scroll");
-  const dlg = el("dialog", "rot-dialog",
-    el("div", "rot-top", el("span", "rot-ic big", "⟳"), el("div", "rot-title", el("b", null, "Division Rotation"), el("span", "muted", myName ? `${myName} highlighted` : "Which divisions meet each season")), close),
-    el("div", "rot-stepper", prev, yr, next), status, body);
-  dlg.setAttribute("aria-label", "Division rotation");
-
-  let token = 0, history = null, historyPromise = null;
-  // Load recurrence data only after opening this dialog. Missing files do not
-  // prevent browsing available years, and the first view does not await them.
-  function getHistory() {
-    return historyPromise ??= Promise.allSettled(index.map(loadSeason)).then(results => {
-      history = rotationHistory(league, results.filter(r => r.status === "fulfilled").map(r => r.value));
-      return history;
+  if (ticket !== request) return;
+  const years = index.map(e=>e.season);
+  const first = years[0], last = years.at(-1);
+  let position = Math.max(0, years.indexOf(year)), base = Math.min(years[position],last-5);
+  const previous = control("rot-step","‹","Previous season"), next = control("rot-step","›","Next season");
+  const yearText = el("strong","rot-year"), stepper = el("div","lr-year",previous,yearText,next);
+  const status = el("span","rot-status lr-key"), summary = el("small");
+  const again = el("button","sr-next"), center = el("div","lr-center",status,stepper,summary,again);
+  const inline = el("div","ha-inline");
+  const close = control("rot-close","×","Close");
+  close.autofocus = true; // Leave native arrow navigation to an intentionally focused picker.
+  const picker = el("select");
+  const top = el("div","rot-top",el("span","rot-ic big","⟳"),el("b","","Division Rotation"),picker,close);
+  const nav = el("div","lr-nav"), view = el("div","lr-about");
+  nav.setAttribute("role","group");
+  nav.setAttribute("aria-label","Matchup type");
+  view.setAttribute("aria-live","polite");
+  const modes = {cross:"AFC vs NFC",same:"Same conference",extra:"17th game"};
+  const tabs = {};
+  const models = new Map(), seasons = new Map();
+  let history = null, model = null, sequence = 0, picked = league.divisionById.has(mine) ? mine : "";
+  let team = "", mode = focusStandings ? "same" : "extra", expanded = null;
+  const wheel = rotationWheel(league,focusStandings ? "AFC" : outsideConference(),id=>follow(id===picked ? "" : id),changeYear);
+  wheel.dial.append(center);
+  const archive = el("details","rot-years",el("summary","","All matchups and return years"));
+  const loading = el("p","rot-loading","Loading season…");
+  loading.setAttribute("role","status");
+  const missing = el("div","rot-missing");
+  missing.setAttribute("role","status");
+  missing.hidden = true;
+  const scroll = el("div","rot-scroll",nav,missing,wheel.dial,inline,view,archive);
+  scroll.hidden = picker.disabled = true;
+  const dlg = el("dialog","rot-dialog rotation",top,loading,scroll);
+  dlg.setAttribute("aria-label","Division rotation");
+  dlg.setAttribute("aria-busy","true");
+  for (const [key,label] of Object.entries(modes)) {
+    const b = tabs[key] = el("button","",label);
+    b.dataset.mode = key;
+    b.addEventListener("click",()=> {
+      if (key === mode || !model) return;
+      mode = key;
+      if (mode === "same") base = Math.min(model.year,last-5);
+      resetExpansion();
+      render();
     });
+    nav.append(b);
   }
-  async function show(n, dir = 0) {
-    i = Math.min(index.length - 1, Math.max(0, n));
-    const entry = index[i], t = ++token;
-    yr.textContent = entry.season;
-    status.textContent = STATUS[entry.status] ?? "";
-    prev.disabled = i === 0;
-    next.disabled = i === index.length - 1;
-    const season = await loadSeason(entry);
-    if (t !== token) return;
-    const b = seasonBody(league, season, mine, history);
-    if (dir) b.classList.add(dir > 0 ? "from-right" : "from-left");
-    body.replaceChildren(b);
-    const focusDescription = () => body.querySelector(".rot-standings-description")?.scrollIntoView({block:"center"});
-    body.scrollTop = 0;
-    if (focusStandings) focusDescription();
-    if (!history) getHistory().then(h => {
-      if (t !== token || !dlg.open) return;
-      const scroll = body.scrollTop;
-      body.replaceChildren(seasonBody(league, season, mine, h));
-      if (focusStandings) focusDescription();
-      else body.scrollTop = scroll;
-    });
-  }
-  prev.addEventListener("click", () => show(i - 1, -1));
-  next.addEventListener("click", () => show(i + 1, 1));
-  close.addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // tap outside the card
-  dlg.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") show(i - 1, -1);
-    if (e.key === "ArrowRight") show(i + 1, 1);
-  });
-  // Swipe left or right anywhere on the card to change season.
-  let sx = 0, sy = 0;
-  dlg.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  dlg.addEventListener("touchend", (e) => {
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) dx < 0 ? show(i + 1, 1) : show(i - 1, -1);
-  });
-  dlg.addEventListener("close", () => { dlg.remove(); if (open === dlg) open = null; });
 
+  function resetExpansion() {
+    expanded = picked && !team ? {id:picked,other:null} : null;
+  }
+  function follow(value) {
+    team = league.teamById.has(value) ? value : "";
+    picked = team ? league.teamById.get(team).division : value;
+    resetExpansion();
+    render();
+  }
+  function expand(item) { expanded = item; render(); }
+  function showPair(kind,x,y) {
+    mode = kind === "interconference_17th" ? "extra" : kind === "interconference_rotation" ? "cross" : "same";
+    picked = picked === y ? y : x;
+    team = "";
+    expanded = {id:picked, other:picked === y ? x : y};
+    archive.open = false;
+    render();
+    scroll.scrollTop = 0;
+    tabs[mode].focus({preventScroll:true});
+  }
+  function updateReturn() {
+    const angle = wheelAngle(model,mode);
+    const repeats = [...models.values()].filter(s=>s.year!==model.year && wheelAngle(s,mode)===angle)
+      .sort((a,b)=>a.year-b.year);
+    const target = repeats.find(s=>s.year>model.year) ?? repeats.at(-1);
+    again.hidden = !target;
+    if (target) {
+      const prefix = !missing.hidden ? "View " : target.year > model.year ? "Next " : "Previous ";
+      again.textContent = prefix + target.year;
+      again.onclick = ()=>changeYear(target.year);
+    }
+  }
+  function render() {
+    const restore = document.activeElement?.dataset?.focus;
+    const m = model;
+    const hasExtra = wheelAngle(m,"extra") != null;
+    if (mode === "extra" && !hasExtra) mode = "cross";
+    const same = mode === "same";
+    const value = same && team ? team : picked;
+    if (picker.dataset.options !== m.year + mode) {
+      options(picker,m.league,same,value);
+      picker.dataset.options = m.year + mode;
+    } else picker.value = value;
+    dlg.dataset.view = mode;
+    tabs.extra.disabled = !hasExtra;
+    tabs.extra.title = hasExtra ? "" : "No 17th game this season";
+    for (const [k,b] of Object.entries(tabs)) b.setAttribute("aria-pressed", k === mode);
+    yearText.textContent = m.year;
+    status.textContent = m.status === "projected" ? "Projected" : m.status === "final" ? "Played" : "Season";
+    inline.hidden = !same;
+    if (same && stepper.parentElement !== inline) inline.append(stepper,status);
+    if (!same && stepper.parentElement !== center) center.replaceChildren(status,stepper,summary,again);
+    wheel.update(m,mode,picked,models);
+    view.replaceChildren();
+    const state = {model:m, models, mode, picked, team, base, expanded, changeYear, follow, expand};
+    if (same) sameConference(view,state);
+    else if (wheel.dial.hidden) view.append(el("p","","Division pairings unavailable for this season."));
+    else {
+      const host = m.league.divisions.find(d=>m.byDivision.get(d.id).extraSite==="home");
+      summary.textContent = mode === "cross" ? "2 home · 2 away" : host.conference + " hosts";
+      updateReturn();
+      interconference(view,state);
+    }
+    archive.querySelector(".rot-body")?.remove();
+    archive.append(seasonBody(m.league,seasons.get(m.year),picked,history,showPair));
+    if (restore) {
+      const control = [...view.querySelectorAll("[data-focus]")].find(b=>b.dataset.focus===restore);
+      (control ?? tabs[mode]).focus({preventScroll:!restore.startsWith("season-")});
+    }
+  }
+
+  function read(season) {
+    const m = rotationModel(league,season,seasons.get(season.season-1));
+    m.status = season.status;
+    m.cancelled = season.cancelled;
+    models.set(m.year,m);
+    return m;
+  }
+  // A successful retry changes both the latest return years and possibly
+  // the next season's prior-place evidence. Refresh both from one snapshot.
+  function rebuildHistory() {
+    const gaps = years.filter(year=>!seasons.has(year));
+    missing.hidden = gaps.length === 0;
+    missing.textContent = gaps.length ? "Incomplete schedule · Missing " + gaps.join(", ") : "";
+    for (const season of seasons.values()) read(season);
+    history = rotationHistory(league,[...seasons.values()]);
+  }
+
+  // Display the requested year first. Load return years independently, so a
+  // missing archive cannot block the current schedule or undo a rapid step.
+  async function show(n) {
+    position = Math.max(0,Math.min(index.length-1,n));
+    const entry = index[position], token = ++sequence;
+    previous.disabled = position === 0;
+    next.disabled = position === index.length-1;
+    let season;
+    try {
+      season = await loadSeason(entry);
+    } catch (err) {
+      if (!dlg.open || token !== sequence) return;
+      if (!model) { dlg.close(); throw err; }
+      position = years.indexOf(model.year);
+      previous.disabled = position === 0;
+      next.disabled = position === index.length-1;
+      missing.hidden = false;
+      missing.textContent = "Unable to load "+entry.season+". Choose another season or retry.";
+      return;
+    }
+    if (!dlg.open || token !== sequence) return;
+    if (!seasons.has(entry.season)) {
+      seasons.set(entry.season,season);
+      if (history) rebuildHistory();
+    }
+    model = models.get(entry.season) ?? read(season);
+    base = Math.max(first,Math.min(model.year,Math.max(base,model.year-5)));
+    render();
+    picker.disabled = scroll.hidden = false;
+    loading.remove();
+    dlg.setAttribute("aria-busy","false");
+  }
+  function changeYear(y) {
+    const n = years.indexOf(y);
+    if (n >= 0) show(n);
+  }
+  picker.addEventListener("change",()=>follow(picker.value));
+  previous.addEventListener("click",()=>show(position-1));
+  next.addEventListener("click",()=>show(position+1));
+  close.addEventListener("click",()=>dlg.close());
+  dlg.addEventListener("click",e=>{ if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown",e=>{
+    if (!model || e.target === picker || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      const forward = e.key === "ArrowRight";
+      if (archive.contains(e.target)) {
+        scroll.scrollTop = 0;
+        (forward ? next : previous).focus({preventScroll:true});
+      }
+      show(position + (forward ? 1 : -1));
+    }
+  });
+  let touch;
+  dlg.addEventListener("touchstart",e=>{
+    touch = model && e.touches.length === 1 && !wheel.dial.contains(e.target) ? e.touches[0] : null;
+  },{passive:true});
+  dlg.addEventListener("touchend",e=>{
+    if (!touch) return;
+    const dx = e.changedTouches[0].clientX-touch.clientX, dy = e.changedTouches[0].clientY-touch.clientY;
+    touch = null;
+    if (Math.abs(dx)>50 && Math.abs(dx)>1.5*Math.abs(dy)) show(position + (dx<0 ? 1 : -1));
+  });
+  dlg.addEventListener("close",()=>{
+    wheel.stop();
+    dlg.remove();
+    if (open === dlg) open = null;
+  });
   document.body.append(dlg);
   open = dlg;
   dlg.showModal();
-  await show(i);
+  resetExpansion();
+  await show(position);
+  if (!dlg.open) return;
+  Promise.allSettled(index.map(loadSeason)).then(results=>{
+    if (!dlg.open) return;
+    for (const r of results) if (r.status === "fulfilled") seasons.set(r.value.season,r.value);
+    rebuildHistory();
+    model = models.get(model.year);
+    render();
+  });
 }

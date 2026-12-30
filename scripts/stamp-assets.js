@@ -23,7 +23,7 @@ const js = fs.readdirSync(path.join(root, "js")).filter((f) => f.endsWith(".js")
 // response can otherwise pair a new postponement notice with an obsolete pin.
 const venueFiles = ["sites", "stadium-history", "playback-index", "game-stories"].map(name => "data/history/" + name + ".json");
 const map = Object.fromEntries([...js, ...venueFiles].map((f) => [`./${f}`, `./${f}?v=${hash(f)}`]));
-const styles = ["css/style.css", "css/history-venue.css", "css/league-atlas.css", "css/match-card.css", "css/era-atlas.css", "css/range-results.css", "css/playoff-tree.css"];
+const styles = ["css/style.css", "css/history-venue.css", "css/league-atlas.css", "css/match-card.css", "css/era-atlas.css", "css/range-results.css", "css/playoff-tree.css", "css/rotation.css"];
 const block = [
   "<!-- assets:start (written by scripts/stamp-assets.js, do not edit by hand) -->",
   ...styles.map(file => `  <link rel="stylesheet" href="${file}?v=${hash(file)}">`),
