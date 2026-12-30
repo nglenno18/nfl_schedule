@@ -75,7 +75,7 @@ function addKickoff(cell, g) {
   const line = el("span", `tl-game-when ${info.category}`);
   if (info.holiday) line.append(el("span", "tl-holiday-name", info.holiday));
   line.append(el("span", "tl-kickoff-time", info.day ? `${info.day} ${info.compactTime ?? "TBD"}` : "Date TBD"));
-  line.append(el("span", "tl-network", info.network));
+  if((!g.archive && !g.round) || g.network) line.append(el("span", "tl-network", info.network));
   cell.append(line);
 }
 
@@ -84,18 +84,18 @@ function markGame(cell, g, starred) {
   cell.dataset.game = g.id;
   if (starred.has(g.id)) cell.classList.add("int");
   if (isDecided(g.venue)) {
-    cell.classList.add("neutral");
-    cell.title = `${g.venue.name}, ${g.venue.city}`;
+    if (g.neutral ?? !g.archive) cell.classList.add("neutral");
+    cell.title = [g.venue.name,g.venue.city].filter(Boolean).join(", ");
   }
 }
 
-function cellFor(teamId, g, starred, hasWeeks) {
+function cellFor(teamId, g, starred, hasWeeks, league) {
   const home = g.home === teamId;
   const opp = home ? g.away : g.home;
   const cell = el("button", `cell ${home ? "home" : "away"}`);
   markGame(cell, g, starred);
   cell.dataset.team = teamId;
-  cell.append(el("span", "opp", `${home ? "" : "@"}${oppCode(opp)}`));
+  cell.append(el("span", "opp", `${home ? "" : "@"}${league.teamById.get(opp)?.code ?? oppCode(opp)}`));
   if (isDecided(g.result)) {
     const us = home ? g.result.home : g.result.away;
     const them = home ? g.result.away : g.result.home;
@@ -144,6 +144,16 @@ function weekColumns(season, games, nextWeek) {
     cols.push({
       top, label: String(w), sub: d ? fmtShortUTC.format(d) : "TBD", next: w === nextWeek,
       pick: (mine, id, byes) => mine.find((g) => g.week === w) ?? (byes[id] === w ? "bye" : null),
+    });
+  }
+  // Playoff weeks vary by season and are never regular-season byes.
+  for (const round of ["WC", "DIV", "CON", "SB"]) {
+    const rows = games.filter(g=>g.round===round);
+    if (!rows.length) continue;
+    const day = new Date(rows.map(g=>g.date).sort()[0]+"T12:00:00Z");
+    cols.push({
+      top:fmtMonthUTC.format(day), label:round, sub:fmtShortUTC.format(day),
+      pick:mine=>mine.find(g=>g.round===round)
     });
   }
   return cols;
@@ -299,13 +309,16 @@ function renderTimelineGrid(league, season, games, opts) {
       for (const id of groupTeams) {
         if (opts.filtered && !groupGames.some((g) => g.home === id || g.away === id)) continue;
         const t = league.teamById.get(id);
-        const label = el("div", "tl-team", el("span", "code", id), el("span", "name", t.name));
+        const label = el("div", "tl-team", el("span", "code", t.code ?? id), el("span", "name", t.name));
         label.title = `${t.location} ${t.name}`;
         grid.append(label);
         const mine = groupGames.filter((g) => g.home === id || g.away === id);
         for (const c of cols) {
           const g = c.pick(mine, id, byes);
-          const slot = g === "bye" ? el("div", "cell bye", "BYE") : g ? cellFor(id, g, starred, hasWeeks) : el("div", "cell empty");
+          const cancelled = !opts.filtered && season.cancelled?.[id] === Number(c.label);
+          const slot = cancelled ? el("div", "cell cancelled", "Canceled")
+            : g === "bye" ? el("div", "cell bye", "BYE")
+            : g ? cellFor(id, g, starred, hasWeeks, league) : el("div", "cell empty");
           if (c.next) slot.classList.add("next");
           grid.append(slot);
         }

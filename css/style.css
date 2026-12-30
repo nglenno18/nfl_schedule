@@ -971,15 +971,9 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pl-bar { display: flex; align-items: center; justify-content: center; padding: 0.2rem 0.9rem 0.5rem; }
 .pl-bar:not(:has(> :not([hidden]))) { display: none; }
 .pl-back { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 0.4rem 0.7rem; cursor: pointer; margin-right: auto; }
-.pl-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.pl-seg[hidden] { display: none; }
-.pl-seg button { font: inherit; font-size: 0.9rem; font-weight: 700; border: 0; background: var(--card); color: var(--fg); padding: 0.4rem 1.4rem; cursor: pointer; }
-.pl-seg button.on { background: var(--accent); color: var(--accent-fg); }
 .pl-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
-@media (max-width: 699px) { .pl-dialog[data-conf="AFC"] .pl-conf[data-conf="NFC"], .pl-dialog[data-conf="NFC"] .pl-conf[data-conf="AFC"] { display: none; } }
 @media (min-width: 700px) {
   .pl-dialog { width: min(980px, calc(100% - 2rem)); }
-  .pl-seg { display: none; }
   .pl-grid { grid-template-columns: 1fr 1fr; }
 }
 .pl-conf h3 { margin: 0.3rem 0 0.4rem; font-size: 1rem; }
@@ -998,40 +992,14 @@ body.viewing-shared { padding-bottom: 7rem; }
 .pl-hunt { margin: 0.8rem 0 0.35rem; font-size: 0.9rem; padding-top: 0.5rem; border-top: 2px dashed #c0392b; }
 .pl-out { font-size: 0.8rem; margin: 0.6rem 0 0; }
 .pl-team .sec { margin-top: 0.2rem; }
-/* Past seasons: champion banner, bracket, and how far each seed went. */
-.pl-champ { display: flex; gap: 0.8rem; align-items: center; padding: 0.9rem 1rem; border-radius: 14px; color: #fff; background: linear-gradient(120deg, var(--c1), color-mix(in srgb, var(--c1) 70%, #000)); box-shadow: inset 0 -4px 0 var(--c2); margin: 0.2rem 0 0.6rem; }
-.pl-trophy { font-size: 2.2rem; }
-.pl-ch-l { font-size: 0.75rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
-.pl-ch-n { font-size: 1.25rem; font-weight: 800; }
-.pl-ch-s { font-size: 0.85rem; opacity: 0.9; }
-.pl-bracket { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; margin-bottom: 0.8rem; }
-.pl-bcol { display: flex; flex-direction: column; gap: 0.3rem; }
-.pl-bgames { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 0.4rem; }
-.pl-bcol h5 { margin: 0; font-size: 0.68rem; color: var(--muted); text-align: center; }
-.pl-bg { border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 0.72rem; padding: 0.15rem 0.25rem; }
-.pl-bg > div { display: flex; align-items: center; gap: 0.2rem; color: var(--muted); padding: 0.05rem 0; }
-.pl-bg > div.w { color: var(--fg); font-weight: 800; }
-.pl-bg b { margin-left: auto; }
-.pl-bg .pl-ab { font-size: 0.56rem; width: 1.9rem; padding: 0.1rem 0; }
-.pl-bs { font-size: 0.6rem; min-width: 0.5rem; }
 .pl-fin { font-size: 0.66rem; white-space: normal; line-height: 1.15; }
 .pl-row:has(.pl-fin) { grid-template-columns: 1.5rem 2.7rem 1fr auto 5.4rem; }
 .b-champ { background: linear-gradient(90deg, #b8860b, #e0b100); }
 .b-runner { background: #6b7280; }
 .b-lost { background: #9ca3af; }
 @media (prefers-color-scheme: dark) { .b-lost { background: #4b5563; } .b-runner { background: #374151; } }
-/* Wide screens: one bracket across the top, AFC mirrored, Super Bowl in the middle; phones keep one per conference. */
-.pl-bracket-full { display: none; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin: 0.2rem 0 1rem; }
-.pl-bracket-full .pl-bcol:nth-child(4) .pl-bg { border-color: #b8860b; box-shadow: 0 0 0 1px #b8860b; }
-.pl-bcol.mirror .pl-bg > div { flex-direction: row-reverse; }
-.pl-bcol.mirror .pl-bg b { margin-left: 0; margin-right: auto; }
-@media (min-width: 700px) {
-  .pl-bracket-full { display: grid; }
-  .pl-bracket-one { display: none; }
-}
 /* A team tapped (or hovered) in the bracket or the list lights up in both. */
 .pl-dialog [data-team] { cursor: pointer; }
-.pl-bg > div.hl, .pl-bg > div.hov { background: color-mix(in srgb, #e0b100 30%, transparent); border-radius: 5px; color: var(--fg); }
 .pl-row.hl, .pl-row.hov { border-color: #b8860b; box-shadow: inset 0 0 0 1px #b8860b; background: color-mix(in srgb, #e0b100 14%, var(--card)); }
 /* ---- favorite teams: a quiet star on the open game and a team's schedule, and a Favorites row on top of the picker */
 .fav-btn { display: inline-flex; align-items: center; gap: 0.3rem; font: inherit; font-size: 0.9rem; font-weight: 600; min-height: 2.2rem;
@@ -1066,7 +1034,6 @@ body.viewing-shared { padding-bottom: 7rem; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z'/%3E%3C/svg%3E") center / contain no-repeat; }
 /* Teams the highlighted team beat in the playoffs. */
-.pl-bg > div.beat { background: color-mix(in srgb, #c0392b 16%, transparent); border-radius: 5px; }
 .pl-row.beat { border-color: #c0392b; border-style: dashed; background: color-mix(in srgb, #c0392b 6%, var(--card)); }
 .pl-row.beat .pl-note { color: #c0392b; font-weight: 700; }
 
@@ -1631,26 +1598,10 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .era-track [aria-current] .era-mark { border:3px solid #efa611; }
 .era-selection button { margin:.35rem .3rem 0 0; }
 .era-suggestion { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; font-size:.9rem; margin-bottom:.6rem; }
-.era-bracket { display:flex; gap:1.6rem; overflow:auto; padding:.6rem 0 1rem; }
-.era-bracket section { display:flex; flex-direction:column; justify-content:space-around; flex:0 0 14rem; gap:.55rem; position:relative; padding-top:2.7rem; }
-.era-bracket h4 { position:absolute; top:0; margin:0; }
-.era-match { display:grid; gap:.25rem; border-radius:.6rem; padding:.42rem; color:inherit; border:1px solid var(--line); background:var(--card); text-align:left; font:inherit; cursor:pointer; position:relative; }
-.era-match:hover,.era-match:focus-visible { border-color:#cd9018; }
-.era-bracket section>svg { position:absolute; left:100%; top:0; height:100%; fill:none; stroke:#8098b4; stroke-width:1.6; pointer-events:none; }
 .past-banner .era-track { grid-column:1/-1; }
 .past-banner .era-track .era-mark { width:2.4rem; height:2.4rem; }
 .past-banner .era-track li { flex-basis:6rem; font-size:.72rem; }
 .past-banner .era-track li+li:before { width:3.2rem; }
-.era-bracket section h4 { font-size:.76rem; white-space:normal; }
-.era-bracket section:not(.era-trophy) { flex-basis:13rem; }
-.era-bracket .era-trophy { flex-basis:8rem; }
-.era-match>span { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.35rem; font-size:.8rem; padding:.16rem; }
-.era-match .era-mark { width:1.7rem; height:1.7rem; font-size:.58rem; }
-.era-match .advanced { font-weight:750; background:#ecaf252e; border-radius:.35rem; }
-.era-bracket .era-trophy { align-items:center; justify-content:center; text-align:center; }
-.era-trophy .era-mark { width:4rem; height:4rem; }
-.era-bracket>p { min-width:9rem; }
-
 /* Season navigator, shared filter panel and venue history */
 #season-pages:not([hidden]) { display:flex; align-items:center; gap:.55rem; margin:.6rem auto; padding:.5rem; background:var(--card); border:1px solid var(--line); border-radius:14px; touch-action:pan-y; }
 #season-pages input { min-width:3rem; flex:1; accent-color:var(--accent); }
@@ -1675,8 +1626,6 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .venue-card strong { color:#ffd16b; }
 .venue-photo { width:8rem; max-width:100%; font-size:.7rem; color:#bfd2e2; }
 .venue-photo img { width:100%; max-height:7rem; object-fit:contain; display:block; border-radius:6px; }
-.era-match time { font-size:.7rem; color:var(--muted); padding-left:.2rem; }
-.era-bracket .era-mark img { width:95%; height:95%; }
 .season-evidence[open] { padding-bottom:.8rem; }
 @media (max-width:680px) {
  #season-pages:not([hidden]) { gap:.25rem; }
@@ -1712,7 +1661,6 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .archive-game-list { margin-top:.6rem; }
 .era-mark,.venue-photo { position:relative; }
 .era-mark img.pending-media,.venue-photo img.pending-media { position:absolute; width:2px; height:2px; opacity:0; pointer-events:none; }
-.era-bracket section { padding-top:3.25rem; }
 #past .qualifier-standings > summary { padding:.4rem 0; }
 
 /* Shared franchise and stadium rail. */
@@ -1890,62 +1838,6 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
  .season-map .season-controls { padding-inline:15%; }
 }
 
-/* Each path follows actual results into one common championship card. */
-#past .era-bracket { display:block; overflow:visible; padding:0; }
-.playoff-tree { display:grid; grid-template-columns:minmax(0,1fr) minmax(155px,18%) minmax(0,1fr); gap:18px; align-items:center; }
-.playoff-wing { --team-ink:#175c9a; min-width:0; }
-.playoff-wing:last-child { --team-ink:#a44132; }
-.wing-name { display:block; text-align:center; font:700 22px "Barlow Condensed",sans-serif; }
-.playoff-rounds { display:flex; gap:14px; }
-.playoff-wing:last-child .playoff-rounds { flex-direction:row-reverse; }
-#past .playoff-rounds section { flex:1 1 0; min-width:0; padding-top:35px; justify-content:space-around; gap:14px; }
-#past .playoff-rounds h4 { margin:0; width:100%; text-align:center; font:700 14px "Barlow Condensed",sans-serif; top:8px; }
-.era-match,.era-qualifier { min-width:0; overflow-wrap:anywhere; box-shadow:0 2px 3px #102c4710; }
-.era-match .advanced { background:var(--chip); }
-.era-match .advanced b { color:var(--team-ink,var(--accent)); }
-.era-match b { font:700 18px "Barlow Condensed",sans-serif; }
-.playoff-rounds .era-match { padding:.32rem; }
-.playoff-rounds .era-match>span { gap:3px; font:700 16px "Barlow Condensed",sans-serif; }
-.playoff-rounds .era-match .era-mark { width:21px; height:21px; font-size:9px; }
-.playoff-rounds .playoff-club { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
-.playoff-code,.conference-tabs { display:none; }
-.playoff-rounds .playoff-code { display:block; }
-.playoff-rounds section:last-child .era-match { border-top:3px solid var(--team-ink); }
-.title-game { border-top:3px solid #f4b340; border-radius:12px; background:#102c47; color:white; padding:12px; max-width:420px; margin:0 auto; width:100%; }
-#past .title-game section { padding:0; gap:6px; }
-#past .title-game h4 { position:static; font:700 21px "Barlow Condensed",sans-serif; color:#ffce70; margin:0; text-align:center; }
-.title-game .era-match { background:transparent; color:white; border:0; padding:0; }
-.title-game .era-match .advanced { background:#ffffff16; color:#ffda87; }
-.title-game .era-match b { color:inherit; }
-.title-game time { color:white; text-align:center; }
-#past .title-game .era-trophy { margin-top:12px; border-top:1px solid #ffffff42; padding-top:10px; }
-.title-game .era-trophy .era-mark { width:2rem; height:2rem; }
-#past .title-game .era-trophy h4 { font-size:14px; }
-.title-game svg { visibility:hidden; }
-@media(max-width:979px){
- .playoff-tree { display:flex; flex-direction:column; align-items:stretch; gap:22px; touch-action:pan-y pinch-zoom; }
- .conference-tabs { display:flex; border-radius:10px; padding:4px; background:var(--chip); }
- .conference-tabs button { flex:1; min-height:40px; border-radius:7px; border:none; background:none; color:var(--fg); font:700 17px "Barlow Condensed",sans-serif; cursor:pointer; }
- .conference-tabs [aria-pressed=true] { background:var(--card); box-shadow:0 2px 4px #0002; color:var(--accent); }
- .playoff-wing:not(.wing-active),.wing-name { display:none; }
- .playoff-wing:last-child:not([aria-label="AFC"]) .playoff-rounds { flex-direction:row; }
- .playoff-rounds { gap:12px; }
- .playoff-rounds .era-match { padding:4px; }
- .playoff-rounds .era-match>span { font-size:14px; gap:2px; }
- .playoff-rounds .era-match time { font:700 12px "Barlow Condensed",sans-serif; }
- .title-game { order:2; }
- .title-game .era-match>span { font-size:15px; }
- #past .title-game .era-trophy { flex-direction:row; flex-wrap:wrap; font-size:13px; }
-}
-.playoff-rounds .era-mark { white-space:nowrap; }
-.playoff-rounds .playoff-code { white-space:nowrap; }
-.playoff-rounds .era-match .advanced { padding-inline:1px; }
-.playoff-rounds .era-match .era-mark { font-size:8px; }
-@media(max-width:440px){
- .playoff-rounds .era-match>span { padding-inline:0; }
- .playoff-rounds .era-match .era-mark { width:19px; height:19px; }
- .playoff-rounds .era-match b { font-size:16px; }
-}
 .atlas-year small { display:block; text-align:center; font:10px system-ui; letter-spacing:0; }
 #past .season-map .atlas-year { font-size:13px; letter-spacing:.2px; padding:5px 7px; max-width:105px; }
 

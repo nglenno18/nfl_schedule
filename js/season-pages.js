@@ -1,9 +1,10 @@
+import {FIRST_RANGE_YEAR} from "./completed-seasons.js";
 // One range navigator. Leave horizontal calendar and bracket gestures alone.
-export function seasonPages(years,initial){
+export function seasonPages(years,initial, mapYear=null){
   const bar=document.getElementById("season-pages");
   bar.replaceChildren();
-  const archiveYears=years.filter(year=>year<2023);
-  const modernYears=years.filter(year=>year>=2023);
+  const archiveYears=mapYear?[mapYear]:years.filter(year=>year<FIRST_RANGE_YEAR);
+  const modernYears=mapYear?[]:years.filter(year=>year>=FIRST_RANGE_YEAR);
   // Historical seasons are individual pages; modern planning is one range.
   const pageYears=[...archiveYears,...modernYears.slice(0,1)];
   bar.hidden=pageYears.length<2;
@@ -11,7 +12,7 @@ export function seasonPages(years,initial){
   select.setAttribute("aria-label","Season in selected range");
   select.id="page-season";
   for(const year of pageYears){
-    const label=year>=2023&&modernYears.length>1?year+"–"+modernYears.at(-1):year;
+    const label=year>=FIRST_RANGE_YEAR&&modernYears.length>1?year+"–"+modernYears.at(-1):year;
     select.add(new Option(label,year));
   }
   const progress=document.createElement("output");
@@ -40,9 +41,10 @@ export function seasonPages(years,initial){
   const api={show,year:initial};
   function show(year){
     if(!years.includes(year))return;
-    if(year>=2023)year=modernYears[0];
+    if(mapYear) year=mapYear;
+    else if(year>=FIRST_RANGE_YEAR)year=modernYears[0];
     api.year=year;
-    const historical=year<2023;
+    const historical=!!mapYear || year<FIRST_RANGE_YEAR;
     select.value=year;
     const i=select.selectedIndex;
     prev.disabled=i===0;

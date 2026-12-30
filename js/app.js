@@ -1,3 +1,4 @@
+import {FIRST_RANGE_YEAR, LAST_ARCHIVE_YEAR} from "./completed-seasons.js";
 import {seasonPages} from "./season-pages.js";
 import { canShowHistory } from "./history-access.js";
 // Page logic: filters, state and URL. Rendering lives in view.js.
@@ -30,7 +31,7 @@ const $ = (sel) => document.querySelector(sel);
 const STORE = "nfl-schedule:view";
 
 let league, seasonIndex;
-const historicalYears = Array.from({length:103}, (_,i)=>1920+i);
+const historicalYears = Array.from({length:FIRST_RANGE_YEAR-1920}, (_,i)=>1920+i);
 const selectableYears = () => [...historicalYears, ...seasonIndex.map(e=>e.season)];
 let archiveRequest;
 let historyRequest, historyController, historyPending, historyRouteToken=0;
@@ -41,7 +42,7 @@ function scheduleFromHistory({back,year,team,game}){
   if(!canShowHistory() || !isHistoryHash(location.hash))return;
   lastHistory={hash:location.hash,nav:historyController?.snapshot()};
   const p=new URLSearchParams({season:String(year??defaultYear())});
-  if(team)p.set(year<2023?"archiveTeam":"teams",team);
+  if(team)p.set(year<FIRST_RANGE_YEAR?"archiveTeam":"teams",team);
   if(game)p.set("historyGame",game);
   const hash=back?(lastSchedule??"#season=current"):"#"+p;
   history.pushState(null,"",hash);
@@ -101,6 +102,7 @@ function toHash(s) {
   if (s.teams.size) p.set("teams", compress(s.teams).join(","));
   if (s.at?.size) p.set("at", [...s.at].join(","));
   if (s.vs?.size) p.set("vs", [...s.vs].join(","));
+  if(s.mapYear)p.set("seasonMap",s.mapYear);
   if(s.archiveTeam)p.set("archiveTeam",s.archiveTeam);
   if(s.archiveOpponent)p.set("archiveOpponent",s.archiveOpponent);
   if(s.historyGame)p.set("historyGame",s.historyGame);
@@ -127,6 +129,12 @@ function fromHash(hash) {
   if (p.has("why")) s.explain = p.get("why") === "1";
   s.archiveTeam=p.get("archiveTeam");
   s.archiveOpponent=p.get("archiveOpponent");
+  s.mapYear=Number(p.get("seasonMap"));
+  // Preserve team/opponent intent in links copied before the modern cutoff moved.
+  if(s.years?.[0]>=FIRST_RANGE_YEAR && s.archiveTeam && (!s.teams.size || (s.teams.size===1 && s.teams.has(s.archiveTeam)))){
+    s.teams.add(s.archiveTeam);
+    if(s.archiveOpponent && !s.vs.size) s.vs=new Set(s.archiveOpponent.split(","));
+  }
   s.historyGame=p.get("historyGame");
   return s;
 }
@@ -221,11 +229,12 @@ function sanitize(s) {
   const stadiums = allStadiums(league);
   const at = new Set([...(s.at ?? [])].filter((k) => stadiums.has(k)));
   const vs = new Set([...(s.vs ?? [])].filter((id) => league.teamById.has(id)));
-  const archiveTeam=years[0]<2023&&/^[a-zA-Z0-9_-]{1,32}$/.test(s.archiveTeam??"")?s.archiveTeam:"";
+  const archiveTeam=years[0]<FIRST_RANGE_YEAR&&/^[a-zA-Z0-9_-]{1,32}$/.test(s.archiveTeam??"")?s.archiveTeam:"";
   const archiveOpponent=archiveTeam ? [...new Set((s.archiveOpponent??"").split(",")
     .filter(id=>id!==archiveTeam && /^[a-zA-Z0-9_-]{1,32}$/.test(id)))].slice(0,31).join(",") : "";
+  const mapYear=years.includes(s.mapYear) && s.mapYear>=FIRST_RANGE_YEAR && s.mapYear<=LAST_ARCHIVE_YEAR ? s.mapYear : null;
   const historyGame=canShowHistory() && /^[a-zA-Z0-9_-]{1,100}$/.test(s.historyGame??"")?s.historyGame:"";
-  return { years, current, teams, at, vs, archiveTeam, archiveOpponent, historyGame, explain: !!s.explain, mode: "timeline" };
+  return { years, current, teams, at, vs, mapYear, archiveTeam, archiveOpponent, historyGame, explain: !!s.explain, mode: "timeline" };
 }
 
 /** The season under way, else the latest one with real games, else the first. */
@@ -315,7 +324,7 @@ function buildPicker() {
       return;
     }
     const teams=toggle(state.teams,b.dataset.pick);
-    apply({ ...state,teams,archiveTeam:state.years[0]<2023&&teams.size===1?[...teams][0]:"",archiveOpponent:"" }).catch(showError);
+    apply({ ...state,teams,archiveTeam:state.years[0]<FIRST_RANGE_YEAR&&teams.size===1?[...teams][0]:"",archiveOpponent:"" }).catch(showError);
   });
   $("#picker-open").addEventListener("click", () => setPickerOpen($("#picker").hidden));
   $("#picker-done").addEventListener("click", () => setPickerOpen(false));
@@ -540,11 +549,13 @@ function readControls() {
   // From and To are a plain range. Moving From past To pulls To along;
   // otherwise neither control changes the other.
   const from = Number($("#season").value);
-  const to = from < 2023 && state.years[0] >= 2023 ? from : Math.max(from, Number($("#through").value));
+  const to = from < FIRST_RANGE_YEAR && state.years[0] >= FIRST_RANGE_YEAR ? from : Math.max(from, Number($("#through").value));
   const years = selectableYears().filter((y) => y >= from && y <= to);
   const pick=document.body.classList.contains("past-only")?$("#past-team")?.value:null;
-  const teams=from>=2023 && pick && league.teamById.has(pick)?new Set([pick]):state.teams;
-  return { ...state, teams, years, current: false, archiveTeam:$("#past-team")?.value??"", archiveOpponent:$("#past-opponent")?.value??"", historyGame:"" };
+  const carry=from>=FIRST_RANGE_YEAR && pick && league.teamById.has(pick);
+  const teams=carry?new Set([pick]):state.teams;
+  const vs=carry?new Set(($("#past-opponent")?.value??"").split(",").filter(Boolean)):state.vs;
+  return { ...state, teams, vs, years, current: false, mapYear:null, archiveTeam:$("#past-team")?.value??"", archiveOpponent:$("#past-opponent")?.value??"", historyGame:"" };
 }
 
 // ---- render ----------------------------------------------------------------
@@ -562,8 +573,9 @@ async function apply(next,requestedPage) {
 
   const token = ++renderToken;
   archiveRequest?.abort();
-  const past = state.years.filter(y=>y<2023);
-  const entries = seasonIndex.filter(e=>state.years.includes(e.season));
+  const request = archiveRequest = new AbortController();
+  const past = state.mapYear ? [state.mapYear] : state.years.filter(y=>y<FIRST_RANGE_YEAR);
+  const entries = state.mapYear ? [] : seasonIndex.filter(e=>state.years.includes(e.season));
   const archive = $("#past");
   $("#archive-picks").replaceChildren();
   const priorFilters = archive.dataset.schedule === hash
@@ -578,11 +590,26 @@ async function apply(next,requestedPage) {
     }
     brandLink.href = "#"+params;
   }
+  delete $("#season-pages").dataset.refreshLists;
   const previousPage=Number(requestedPage??$("#page-season")?.value);
   const keepPage=!!requestedPage || state.years.join(",")===$("#season-pages").dataset.range;
   $("#season-pages").dataset.range=state.years.join(",");
-  const pages=seasonPages(state.years,keepPage && state.years.includes(previousPage)?previousPage:state.years[0]);
+  const pages=seasonPages(state.years,keepPage && state.years.includes(previousPage)?previousPage:state.years[0],state.mapYear);
   let selected;
+  if(state.mapYear){
+    const back=btn("return-results","‹ Back to results");
+    const bar=$("#season-pages");
+    bar.hidden=false;
+    bar.replaceChildren(back);
+    back.onclick=()=>{
+      const teams=selected?.id ? new Set([selected.id]) : state.teams;
+      const vs=selected?.id ? new Set(selected.opponent.split(",").filter(Boolean)) : state.vs;
+      const year=state.mapYear;
+      apply({...state,mapYear:null,teams,vs,historyGame:""},year).then(()=>{
+        document.querySelector('.season-map-open[data-map-year="'+year+'"]')?.focus();
+      }).catch(showError);
+    };
+  }
   pages.selected=(id,opponent,group)=>{selected={id,opponent,group};};
   pages.switchEra=historical=>{
     setPickerOpen(false);
@@ -590,23 +617,26 @@ async function apply(next,requestedPage) {
       if(selected && (!selected.id||league.teamById.has(selected.id))){
         const teams=new Set(selected.id?[selected.id]:selected.group.filter(id=>league.teamById.has(id)));
         const vs=new Set(selected.opponent.split(",").filter(id=>league.teamById.has(id)));
-        if([...teams].join()!==[...state.teams].join()||[...vs].join()!==[...state.vs].join()){
+        if($("#season-pages").dataset.refreshLists || [...teams].join()!==[...state.teams].join()||[...vs].join()!==[...state.vs].join()){
           apply({...state,teams,vs,archiveTeam:selected.id,archiveOpponent:selected.opponent},pages.year).catch(showError);
           return;
         }
+      }
+      if($("#season-pages").dataset.refreshLists){
+        apply(state,pages.year).catch(showError);
+        return;
       }
       syncControls();
     }
   };
   archive.replaceChildren();
-  archive.hidden = pages.year>=2023;
+  archive.hidden = !state.mapYear && pages.year>=FIRST_RANGE_YEAR;
   if (past.length) {
     closeTile();
-    const request = archiveRequest = new AbortController();
     const focus = state.historyGame ? "" : state.archiveTeam || (state.teams.size===1 ? [...state.teams][0] : state.teams.size?"":priorFilters.team??"");
     archive.textContent = "Loading historical results…";
     import("./historical.js").then(module=>{
-      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,priorFilters.year ? "" : state.historyGame,{opponent:state.historyGame?"":state.archiveOpponent,...priorFilters},league,pages);
+      if (!request.signal.aborted) return module.renderArchive(archive,past,focus,request.signal,priorFilters.year ? "" : state.historyGame,{opponent:state.historyGame?"":state.archiveOpponent||[...state.vs].join(","),...priorFilters},league,pages);
     }).catch(()=>{
       if (request.signal.aborted) return;
       const retry = document.createElement("button");
@@ -642,19 +672,22 @@ async function apply(next,requestedPage) {
     needPast ? loadPastGames().catch(() => []) : [],
     loadFacts().catch(() => null),
   ]);
-  const visitGames = [...recentVisitGames, ...pastGames];
+  const visitGames = [...recentVisitGames, ...pastGames.filter(g=>g.season<FIRST_RANGE_YEAR)];
   // Games within a week or so of a day, for adding a visit by team or to check a stadium's day.
   const findVisitGames = async (date) => {
     const y = Number(date.slice(0, 4)) - (Number(date.slice(5, 7)) <= 2 ? 1 : 0);
     const entries = seasonIndex.filter((e) => Math.abs(e.season - y) <= 1);
     const [recent, past] = await Promise.all([loadGames(entries), y <= seasonIndex[0].season ? loadPastGames() : []]);
-    return [...recent, ...past];
+    return [...recent, ...past.filter(g=>g.season<FIRST_RANGE_YEAR)];
   };
   if (token !== renderToken) return;
   const focus = state.teams.size === 1 ? [...state.teams][0] : null;
   const who = focus ? `the ${league.teamById.get(focus).name}` : state.teams.size ? "these teams" : "NFL teams";
+  const includePlayed = entries[0].season < defaultYear();
+  const mapGames = gamesInView(league, includePlayed ? games : future, teamIds);
   const stadiumPanel = {
-    rows: stadiumRows(league, gamesInView(league, future, teamIds)),
+    includePlayed,
+    rows: stadiumRows(league, mapGames, includePlayed),
     at: state.at,
     map,
     facts,
@@ -664,7 +697,7 @@ async function apply(next,requestedPage) {
     onToggle: (key) => apply(toggleStadium(key)).catch(showError),
     onClear: () => apply({ ...state, at: new Set(), vs: new Set() }).catch(showError),
     vs: state.vs,
-    oppCounts: opponentCounts(league, gamesInView(league, future, teamIds), teamIds),
+    oppCounts: opponentCounts(league, mapGames, teamIds, includePlayed),
     onToggleVs: (id) => apply(toggleOpponent(id)).catch(showError),
     visits,
     visitGames,
@@ -674,7 +707,6 @@ async function apply(next,requestedPage) {
     onModeSwitch: (m) => apply(switchMapMode(m)).catch(showError),
   };
   // A view that starts in a past season shows those seasons' played games too.
-  const includePlayed = state.years[0] < defaultYear();
   let shown = gamesInView(league, games, teamIds);
   if (state.at.size) shown = filterByStadium(league, shown, state.at, includePlayed);
   if (state.vs.size) shown = filterByOpponent(league, shown, teamIds, state.vs, includePlayed);
@@ -690,7 +722,10 @@ async function apply(next,requestedPage) {
     focus: state.teams.size === 1 ? [...state.teams][0] : null,
     explain: state.explain,
     mode: state.mode,
-    stadiumPanel,
+    stadiumPanel, signal:request.signal,
+    openSeasonMap: year => apply({...state,mapYear:year,historyGame:""}).then(()=>{
+      $("#season-pages .return-results")?.focus();
+    }).catch(showError),
   });
   pages.show(pages.year);
   if (state.at.size || state.vs.size) {
@@ -823,7 +858,7 @@ async function main() {
   const openLinkedIntroduction = tourPreview ? null : initIntroduction($("#intro-open"));
   if (tourPreview) $("#intro-open").hidden = true;
   document.addEventListener("open-matchup", e => showMatchup(league, e.target, e.detail));
-  $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season), current: false }).catch(showError));
+  $("#all-years").addEventListener("click", () => apply({ ...state, years: seasonIndex.map((e) => e.season), mapYear:null, historyGame:"", current: false }).catch(showError));
   $("#rotation-open").addEventListener("click", () => {
     // Opens on the first season in view, with the picked team's (or whole division's) pairs outlined.
     const ids = [...state.teams];
@@ -840,7 +875,7 @@ async function main() {
       openLeaguePlayoffs(league, entries, at.season, new Set(state.teams)).catch(showError);
     });
   }).catch(showError);
-  $("#this-season").addEventListener("click", () => apply({ ...state, years: [defaultYear()], current: true }).catch(showError));
+  $("#this-season").addEventListener("click", () => apply({ ...state, years: [defaultYear()], mapYear:null, historyGame:"", current: true }).catch(showError));
 
   $("#filters").addEventListener("change", (e) => {
     apply(readControls()).catch(showError);
@@ -849,8 +884,18 @@ async function main() {
   document.addEventListener("interested-change", () => showInterested().catch(showError));
   document.addEventListener("favorites-change", drawFavorites);
   // Lists changed on another device (or merged in at sign-in): redraw.
-  document.addEventListener("lists-synced", () => apply(state).catch(showError));
-  document.addEventListener("account-change", () => apply(state).catch(showError));
+  // An account notification updates the modern lists. Replacing the public
+  // archive here would discard its selected game and an open stadium viewer.
+  // Owner access has its own revocation and route handler below.
+  function refreshLists(){
+    if(document.body.classList.contains("past-only")) {
+      $("#season-pages").dataset.refreshLists="yes";
+      return;
+    }
+    apply(state).catch(showError);
+  }
+  document.addEventListener("lists-synced",refreshLists);
+  document.addEventListener("account-change",refreshLists);
   document.addEventListener("shared-locked", nudgeSharedBar);
   window.addEventListener("hashchange", (event) => {
     const oldHash=new URL(event.oldURL).hash;

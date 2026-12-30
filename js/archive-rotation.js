@@ -1,12 +1,13 @@
 // The schedule establishes meetings. Only the reviewed era register can
 // establish an opponent-selection rule (docs/why-checkpoint.md).
 import {meetings} from "./results.js";
-import {chip} from "./rotation.js";
+import {divisionRow, groupName, otherMeeting} from "./match-alignment.js";
 
-const groupName = code => code.replace(/-([NSEWC])$/, (_,letter) =>
-  " "+({N:"North",S:"South",E:"East",W:"West",C:"Central"})[letter]).replace("-"," ");
 const cohort = (games,game) => meetings(games,game.away,game.home)
   .slice().sort((a,b)=>a.date.localeCompare(b.date));
+// Short labels on the return score should preserve multiword names.
+const shortName = name => name==="Washington Football Team" ? "Washington"
+  : name.match(/(?:Crimson Giants|(?:Red|Yellow) Jackets|Steam Roller|\S+)$/)?.[0] ?? name;
 const seasonSource = year => new URL(year<1999 ? "../data/history/results/"+year+".json"
   : "../data/matchup-history.json", import.meta.url).href;
 
@@ -34,12 +35,13 @@ export function archiveRotationModel({year,game,teams,games,stage,name},rules) {
   const selected = [...new Set([x,y].filter(Boolean))];
   const members = Object.fromEntries(selected.map(code=>[groupName(code),
     teams.filter(t=>t.division===code).map(t=>t.name).sort()]));
+  const rows=cohort(games,game);
+  const post=game.round!=="REG";
   const result = {
     groups:selected.map(groupName),members,
-    rows:cohort(games,game), sources:[seasonSource(year)], category:"unclassified",
+    rows,series:post?[]:rows.filter(g=>g.round==="REG"), sources:[seasonSource(year)], category:"unclassified",
     text:"The season record confirms this meeting. The specific scheduling rule is unavailable."
   };
-  const post = game.round!=="REG";
   const era = rules?.[post?"postseason":"regular"]?.find(e=>e.start<=year && year<e.end);
   if (!era || !rules.sources || !Array.isArray(rules.exceptions)) return result;
   const exception = rules.exceptions.find(e=>e.season===year && (!e.phase||e.phase===game.round) &&
@@ -80,6 +82,27 @@ export function archiveRotationModel({year,game,teams,games,stage,name},rules) {
   }
   if (year===1968 && exception && both.some(id=>["GB","NO","NYG"].includes(id)) && x.split("-")[0]!==y.split("-")[0])
     return explain("alignment","The Giants and Saints traded divisions in 1968. This cross-conference game appears on the schedule, but the exact opponent-selection rule is unverified.",exception.sources);
+  // Describe both clubs’ actual regular schedules. Never count a playoff
+  // rematch, a disputed designation or a neutral site as a return fixture.
+  if (same && year>=1970 && result.series.length===2) {
+    const rivals=teams.filter(t=>t.division===x);
+    const total=rivals.length-1;
+    const schedules=both.map(id=>games.filter(g=>g.round==="REG"&&(g.away===id||g.home===id)));
+    const paired=schedules.every((schedule,i)=>rivals.every(t=>{
+      const id=both[i];
+      if (t.id===id) return true;
+      const pair=meetings(schedule,id,t.id);
+      return pair.length===2 && pair[0].home!==pair[1].home &&
+        pair.every(g=>!g.neutral&&!g.venueEvidence?.designationDisputed&&!g.venueEvidence?.alternateHomeSource);
+    }));
+    const seasonLength=year<1978?14:year<2021?16:17;
+    if (paired && schedules.every(schedule=>schedule.length===seasonLength)) {
+      const keys=year>=1978&&year<1995 ? ["hallLengths"] : era.sources;
+      const [away,home]=both.map(id=>shortName(name(id)));
+      const clubs=away==="Washington"?"Washington and the "+home:"The "+away+" and "+home;
+      return explain("division",clubs+" played all "+total+" "+groupName(x)+" rivals home and away. That accounted for "+(total*2)+" of "+seasonLength+" regular-season games.",keys);
+    }
+  }
   if (year===1967)
     return explain("alignment",same ? "Six of the 14 games were against division rivals."
       : "The 1967 schedule included four games against the conference’s other division and four across conferences.");
@@ -169,30 +192,37 @@ export function archiveRotation(context) {
   const {year,game,teams,adjacent}=context;
   const explanation=el("p","archive-explanation");
   const rotation=el("section","match-rotation");
-  const section=el("section","archive-why",explanation,rotation);
-  const heading=el("h3","",year<1933 ? "League matchups" : "Division Rotation");
+  const preview=el("div","why-preview");
+  const toggle=el("button","why-h","Why They Play");
+  toggle.type="button";
+  toggle.setAttribute("aria-label",toggle.textContent);
+  toggle.setAttribute("aria-expanded","false");
+  rotation.hidden=true;
+  toggle.onclick=()=>{
+    rotation.hidden=!rotation.hidden;
+    toggle.setAttribute("aria-expanded",String(!rotation.hidden));
+  };
+  const section=el("section","archive-why",toggle,preview,rotation);
+  const heading=el("h3","",year+" · Recorded meetings");
   const prior=el("div",""), later=el("div",""), citations=el("div","archive-sources");
   const model=archiveRotationModel(context,null);
-  const pair=el("div","pr-pair"), members=el("div","archive-members");
   for (const group of model.groups) {
-    if (pair.childElementCount) pair.append(" ↔ ");
-    const badge=chip({name:group});
-    const control=el("button",badge.className,...badge.childNodes," ▾");
-    const roster=el("p","",year+" "+group+" · "+model.members[group].join(", "));
-    control.type="button";
-    control.setAttribute("aria-label",group+" teams in "+year);
-    control.setAttribute("aria-expanded","false");
-    roster.hidden=true;
-    control.onclick=()=>{
-      roster.hidden=!roster.hidden;
-      control.setAttribute("aria-expanded",String(!roster.hidden));
-      control.lastChild.textContent=roster.hidden ? " ▾" : " ▴";
-    };
-    pair.append(control);
-    members.append(roster);
+    const clubs=teams.filter(t=>groupName(t.division)===group).sort((a,b)=>a.name.localeCompare(b.name));
+    preview.append(divisionRow(group,clubs,context));
   }
-  if (!model.groups.length) pair.append(year<1933 ? "No divisions in "+year : "Alignment unavailable");
-  rotation.append(heading,pair,members,el("p","muted",year+" · Recorded meetings"),
+  if (!model.groups.length) preview.append(el("small","muted",year<1933 ? "No divisions in "+year : "Alignment unavailable"));
+  preview.append(explanation);
+  if(model.series.length===2){
+    const first=model.series[0].id===game.id;
+    const other=model.series[first?1:0];
+    const index=first?"Game 1 of 2":"Game 2 of 2";
+    toggle.setAttribute("aria-description",index);
+    toggle.append(el("span","series-index",index));
+    preview.append(otherMeeting({year,first,date:other.date,venue:other.site?.name,
+      away:shortName(context.name(other.away)),home:shortName(context.name(other.home)),
+      awayScore:other.as,homeScore:other.hs}));
+  }
+  rotation.append(heading,
     el("div","match-row muted",...["Season","Away","","Home"].map(t=>el("span","",t))),prior,
     ...model.rows.map(g=>matchupRow(g,game,teams)),later);
   if (adjacent) {

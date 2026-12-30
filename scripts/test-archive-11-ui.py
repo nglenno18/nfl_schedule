@@ -8,6 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from history_fixture import mock_account
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -49,11 +50,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
     proxy = os.getenv("HTTPS_PROXY")
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"),
                                  **({"proxy": {"server": proxy, "bypass": "localhost,127.0.0.1"}} if proxy and not cache else {}))
-    for width in (375, 1280):
+    for width in (390, 1280):
         page = browser.new_page(viewport={"width": width, "height": 850},
                                 has_touch=True, reduced_motion="reduce")
         page.set_default_timeout(15000)
         page.route(re.compile(r"^https://"), image)
+        mock_account(page, "deferred")
         errors = []
         statuses = {}
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -62,9 +64,25 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
         for game, year, site in examples:
             row = next(r for r in photos if r["id"] == site and
                        (site == "soldier-field" or r["year"] == year))
-            page.goto(f"{base}{year}&archiveTeam={game.split('-')[-1]}")
+            page.goto(f"{base}{year}&seasonMap={year}&archiveTeam={game.split('-')[-1]}")
             q(f'.cell[data-game="{game}"]').first.click()
             q(f'.season-map[data-game="{game}"]').wait_for()
+            if game=="1995-09-11-GB-CHI":
+                # Deliver the first account result *after* opening the venue.
+                selected=q(".archive-selected-game .past-game[open]")
+                selected.locator(".venue-toggle summary").tap()
+                page.wait_for_function("!!window.testAccount")
+                page.evaluate("window.testAccount(null)")
+                photo=selected.locator(".venue-enlarge")
+                photo.tap()
+                page.wait_for_function("document.querySelector('.venue-viewer img')?.naturalWidth > 0")
+                page.evaluate("window.testAccount('other')")
+                page.evaluate("document.dispatchEvent(new Event('lists-synced'))")
+                expect(q('.venue-viewer')).to_be_visible()
+                expect(q('#history-nav')).to_be_hidden()
+                page.keyboard.press("Escape")
+                expect(photo).to_be_visible()
+                print(width,"4D delayed account and enlarged Soldier Field passed",flush=True)
             card = q(".season-stop .venue-card")
             expect(card.locator(".venue-thumb")).to_have_attribute("src", row["previewUrl"])
             card.locator("summary").tap()

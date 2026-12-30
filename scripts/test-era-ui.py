@@ -51,7 +51,7 @@ with sync_playwright() as pw:
         assert box!=svg.get_attribute("viewBox")
         q(".season-evidence[open] > summary").wait_for()
         assert q(".era-match").count()==11
-        assert q(".era-bracket section > svg path").count()==11
+        assert q(".era-bracket section > svg path").count()==14  # Ten winners and four byes feed the next game.
         q(".era-bracket").screenshot(path=f"/tmp/bracket{width}.png")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors

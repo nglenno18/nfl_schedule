@@ -84,6 +84,11 @@ function seasonAtlas(svg,map,sites,markets,choose,setContext,explorer,onLeague,o
     }
   },
     {maxZoom:()=>explorer.active?32:current?.route?Math.max(8,current.extent/.0015):8,stepZoom,
+      onZoomOut(){
+        if(explorer.active)return false;
+        league("stadiums");
+        return true;
+      },
       onInput(){
         // Stop synchronously. A queued settle frame could overwrite Fit,
         // pan or pinch before the next controls redraw.
@@ -175,9 +180,6 @@ function seasonAtlas(svg,map,sites,markets,choose,setContext,explorer,onLeague,o
     if(!current||!svg.clientWidth)return;
     const {site,xy,paths,route,context,fit}=current;
     base.replaceChildren();
-    // Pinching past the full route opens the same overview as the minus
-    // button. Leave a little hysteresis for a two-finger pan at 1x.
-    if(!explorer.active&&controls.view.value<.86)return league("stadiums");
     if(explorer.active){
       setContext(explorer.draw(layer,controls.view));
       return;
@@ -309,7 +311,7 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
   facts,seasonGames,closeTrack,openGame,hideDetails,allTeams,opponentIds,siteId,venues,leagueFilter}) {
   const panel=node("section","season-map");
   const heading=node("div","season-map-heading");
-  const svg=svgNode("svg",{role:"group",tabindex:0,"aria-description":"Use plus and minus to zoom, arrows to pan and Home to fit the map.","aria-label":"Gold game sites and blue approximate markets"});
+  const svg=svgNode("svg",{role:"group",tabindex:0,"aria-description":"Use plus, minus or the wheel to zoom, arrows to pan and Home to fit the map.","aria-label":"Gold game sites and blue approximate markets"});
   const point=g=>g?.site&&coordinates(g.site,map,league);
   const sites=new Map();
   for(const g of games)if(point(g))sites.set(g.site.id,{site:g.site,point:point(g)});
@@ -327,8 +329,8 @@ export function seasonTravel(root,{year,teamAt,games,teams,name,teamId,map,leagu
       ["#efdfbb","#c9bfa5","#433424","#8d2d16"],["#e9dfbd","#abc0b8","#374436","#883920"],
       ["#efe4c9","#b6c9cf","#273c4e","#903722"],["#fff3cc","#90bbd0","#1c445b","#a0302b"],
       ["#f5e5bb","#a0c5bf","#243f39","#943321"],["#f3d49a","#98a993","#403c23","#943517"],
-      ["#e5e0d1","#82b6d9","#14385e","#a12233"],["#51a82b","#1474df","#082445","#ffe84d"],
-      ["#d8e3d4","#74aed9","#14243a","#ffd166"],["#e8eedf","#b4d9ec","#173d56","#a02c26"],
+      ["#e5e0d1","#82b6d9","#14385e","#a12233"],["#90b28c","#a5c1d3","#17344a","#ffe19b"],
+      ["#d8e3d4","#b1c9dc","#14243a","#e0a458"],["#e8eedf","#b4d9ec","#173d56","#a02c26"],
       ["#ecf2eb","#b9d8ea","#123753","#a33019"]
     ];
     const colors=palettes[(decade-1920)/10]??palettes.at(-1);

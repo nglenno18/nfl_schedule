@@ -44,9 +44,9 @@ with sync_playwright() as pw:
                 expect(card.locator(":scope > summary")).to_contain_text("Oct 22")
                 expect(card.locator(":scope > summary")).to_contain_text("University of Detroit Stadium")
                 expect(q(".season-map .active-site")).to_have_count(1)
-                expect(card).to_contain_text("Save visit")
+                expect(card.get_by_role("button", name="Save visit")).to_be_visible()
             else:
-                assert "Save visit" not in card.inner_text()
+                expect(card.get_by_role("button", name="Save visit")).to_have_count(0)
                 expect(q(".season-map .active-site")).to_have_count(0)
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
         load("1934&archiveTeam=DET&archiveOpponent=brooklyn")

@@ -16,7 +16,7 @@ def mock_account(page, initial="owner"):
             export const getAuth = () => ({});
             export function onAuthStateChanged(auth, callback) {
               window.testAccount = id => callback(id ? { uid:id, displayName:id } : null);
-              window.testAccount(INITIAL);
+              if (INITIAL !== "deferred") window.testAccount(INITIAL);
             }
             export async function getIdTokenResult({uid}) {
               if (uid === 'slow') await new Promise(resolve => window.finishToken = resolve);

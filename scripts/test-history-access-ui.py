@@ -55,6 +55,11 @@ with sync_playwright() as pw:
         public()
         page.evaluate("window.testAccount('owner')")
         page.locator("#history-open").wait_for()
+        page.evaluate("location.hash='season=2010&teams=CHI'")
+        page.locator('#schedule .cell[data-game="2011-01-23-GB-CHI"]').click()
+        page.locator('.matchup-dialog .tm-card-link[href*="entity=CHI"]').wait_for()
+        assert page.locator('.matchup-dialog .tm-card-link').count()==2
+        page.keyboard.press("Escape")
         page.locator("#season").select_option("1920")
         page.locator(".past-game").first.wait_for(state="attached")
         page.evaluate("window.testAccount(null)")

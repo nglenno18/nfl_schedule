@@ -4,18 +4,30 @@ import {normalize, roster, postseason} from "./results.js";
 import {gameScoreboard, teamMark} from "./era.js";
 import {venueCard, supplement} from "./stadium-history.js";
 import {archiveRotation} from "./archive-rotation.js";
-import {loadFacts} from "./data.js";
+import {loadFacts,loadWeekMetadata} from "./data.js";
+import {FIRST_RANGE_YEAR,LAST_ARCHIVE_YEAR} from "./completed-seasons.js";
+import {canShowHistory} from "./history-access.js";
+import {journey} from "./season-context.js";
+import {addVisitControl} from "./archive-visits.js";
 
 export function archiveReader(read, periods, alignments, sites) {
   const cache=new Map();
+  const rosterAt=year=>roster(year,periods,alignments);
   let archive;
   async function load(year) {
     const rows=year<1999 ? await read("history/results/"+year+".json")
       : (await (archive??=read("matchup-history.json"))).games.filter(g=>g[0]===year);
-    const teams=roster(year,periods,alignments);
+    const teams=rosterAt(year);
     const games=normalize(rows,sites);
     if(!games.length) throw Error("Missing season");
-    return {games,teams,names:new Map(teams.map(t=>[t.id,t.name]))};
+    if(year>=FIRST_RANGE_YEAR && year<=LAST_ARCHIVE_YEAR){
+      const weeks=await loadWeekMetadata().catch(()=>null);
+      for(const g of games){
+        const row=weeks?.games[g.id];
+        if(row && g.neutral===null) g.neutral=!!row[2];
+      }
+    }
+    return {games,teams,rosterAt,names:new Map(teams.map(t=>[t.id,t.name]))};
   }
   return year=>{
     if(!cache.has(year))cache.set(year,load(year).catch(error=>{cache.delete(year);throw error;}));
@@ -23,7 +35,21 @@ export function archiveReader(read, periods, alignments, sites) {
   };
 }
 
-export function archiveDetails({game:g,league,facts,teams,games,stage,name,adjacent}) {
+export function appendTeamHistory(card,game,name){
+  if(!canShowHistory())return;
+  const links=document.createElement("div");
+  links.className="tm-card-links";
+  for(const id of [game.away,game.home]){
+    const link=document.createElement("a");
+    link.textContent=name(id)+" history";
+    link.className="tm-card-link";
+    link.href=journey(game.season,id);
+    links.append(link);
+  }
+  card.append(links);
+}
+
+export function archiveDetails({game:g,league,facts,teams,games,stage,name,adjacent,rosterAt}) {
   const year=g.season;
   const side=(id,score)=>({name:name(id),score,mark:teamMark(id,name(id),league,{year,periodOnly:true})});
   const date=new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
@@ -34,20 +60,37 @@ export function archiveDetails({game:g,league,facts,teams,games,stage,name,adjac
   });
   const venue=venueCard(g.site,facts,league,games,{year,gameId:g.id,match:true});
   venue.classList.add("venue-toggle");
-  const why=archiveRotation({year,game:g,teams,games,stage,name,adjacent});
-  const rotation=why.querySelector(".match-rotation");
-  rotation.hidden=true;
-  const toggle=document.createElement("button");
-  toggle.type="button";
-  toggle.className="why-h";
-  toggle.textContent="Why They Play";
-  toggle.setAttribute("aria-label",toggle.textContent);
-  toggle.setAttribute("aria-expanded","false");
-  toggle.onclick=()=>{
-    rotation.hidden=!rotation.hidden;
-    toggle.setAttribute("aria-expanded",String(!rotation.hidden));
-  };
-  why.prepend(toggle);
+  const evidence=g.venueEvidence;
+  const warning=evidence?.designationDisputed?"Home designation disputed":
+    evidence?.alternateHomeSource?"Alternate home venue":"";
+  if(warning){
+    const note=document.createElement("small");
+    note.className="venue-note";
+    note.textContent=warning;
+    venue.append(note);
+  }
+  // Store venue sources alongside stadium facts, outside the game summary.
+  if(g.venueSource){
+    const refs=document.createElement("div");
+    refs.className="venue-sources";
+    const add=(href,label)=>{
+      const cite=document.createElement("a");
+      cite.textContent=label+" ↗";
+      cite.href=href;
+      cite.target="_blank";
+      cite.rel="noopener noreferrer";
+      refs.append(cite);
+    };
+    if(g.neutral===null && !warning)refs.append("Neutral status unknown");
+    add(g.venueSource,"Venue record"+(evidence?" · "+evidence.confidence+" confidence":""));
+    for(const href of evidence?.confirmations??[])add(href,new URL(href).hostname.replace(/^www\./,""));
+    if(evidence?.alternateHomeSource&&!evidence.designationDisputed&&!evidence.confirmations?.includes(evidence.alternateHomeSource)){
+      add(evidence.alternateHomeSource,"Alternate home record");
+    }
+    venue.querySelector(".venue-foot")?.append(refs);
+  }
+  addVisitControl(venue,g,name);
+  const why=archiveRotation({year,game:g,teams,games,stage,name,adjacent,league,rosterAt});
   return {score,venue,why};
 }
 
@@ -71,11 +114,12 @@ async function context() {
 
 export async function fillEarlierCard(card,league,meeting) {
   const {facts,adjacent}=await (lookup??=context().catch(error=>{lookup=null;throw error;}));
-  const {games,teams,names}=await adjacent(meeting.season);
+  const {games,teams,names,rosterAt}=await adjacent(meeting.season);
   const game=games.find(g=>g.away===meeting.away && g.home===meeting.home && g.date===meeting.date);
   if(!game)throw Error("Missing meeting");
   if(!card.isConnected)return;
   const stage=game.round==="REG"?"Regular season":postseason(games).find(r=>r.games.includes(game))?.label??"Postseason";
-  const {score,venue,why}=archiveDetails({game,league,facts,teams,games,stage,name:id=>names.get(id)??id,adjacent});
+  const {score,venue,why}=archiveDetails({game,league,facts,teams,games,stage,name:id=>names.get(id)??id,adjacent,rosterAt});
   card.replaceChildren(score,venue,why);
+  appendTeamHistory(card,game,id=>names.get(id)??id);
 }

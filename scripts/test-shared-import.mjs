@@ -42,7 +42,7 @@ globalThis.history = { replaceState(_, __, url) { location.search = new URL(url,
 const { openFromUrl, addSharedToMine, closeSharedView } = await import("../js/backup.js");
 const { openShared, sharedView } = await import("../js/shared.js");
 const { openSharedImport } = await import("../js/shared-import.js");
-const { loadOwnInterested, saveOwnInterested } = await import("../js/interested.js");
+const { loadOwnInterested, saveOwnInterested, interestedGames } = await import("../js/interested.js");
 const { loadOwnVisits, saveOwnVisits } = await import("../js/visits.js");
 const { renderSchedule } = await import("../js/view.js");
 const league = JSON.parse(readFileSync(new URL("../data/teams.json", import.meta.url)));
@@ -179,4 +179,12 @@ for (const { focus, ids, seasons } of [
     assert.ok(section.querySelector(".divs-mini"));
   }
 }
+// An unavailable playoff date must not silently change an existing Game Plan.
+const wildCard = { id:"2026-01-10-GB-CHI", season:2025, away:"GB", home:"CHI" };
+const regular = { ...wildCard, type:"REG", id:"2025-REG-GB-CHI" };
+saveOwnInterested([wildCard]);
+assert.deepEqual(interestedGames(league,[regular]),[]);
+assert.deepEqual(loadOwnInterested(),[wildCard]);
+const playoff = { ...wildCard, type:"POST", round:"WC" };
+assert.deepEqual(interestedGames(league,[regular,playoff]),[playoff]);
 console.log("✓ selective shares, cancel, duplicates, legacy links, visits-only links, and collapsed division sections");

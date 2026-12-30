@@ -58,7 +58,7 @@ with sync_playwright() as pw:
             page.goto(f"http://localhost:8124/#season={year}&archiveTeam={team}")
             page.wait_for_function("id=>document.querySelector('#past-team')?.value===id",arg=team)
             assert q('[data-kind="ownership"]').filter(has_text=str(year)).count()==count
-        page.goto("http://localhost:8124/#season=2022")
+        page.goto("http://localhost:8124/#season=2022&seasonMap=2022")
         q(".season-map[data-game^='2022-']").wait_for()
         rail.evaluate("s=>s.scrollTop=0")
         page.wait_for_timeout(220)

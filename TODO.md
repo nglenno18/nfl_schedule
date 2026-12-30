@@ -1,8 +1,26 @@
 # Stadium Season backlog
 
+## Refinement after #150 · maps, matchup context and playoffs
+
+Local build on `feature/2010-map-brackets-2193` in the isolated `stadium` checkout. [Design and verification](docs/superpowers/plans/2026-12-29-map-bracket-results.md). Main and live HTML matched #150 at `5aaab788` before the build. The code checkpoint is `6d58a89`. The earlier 1C cutoff and 2A conference direction are superseded by 12A and 11A. Publication, merge and deployment await separate approvals.
+
+- [x] 9A · Recovered the permanent division row. All scheduled opponents including division rivals appear under + Team. A row appears only for active selections. League, opponents, multiple selections, removal and Fit passed at 320 and 1280 px.
+- [x] 9B · Muted the 1990s desktop turf and the 2000s console palette. Verified distinct 1975, 1985, 1995 and 2005 maps and checked Chicago at 390 px. Final aesthetic review is the owner's.
+- [x] 9C · Previously a fast vs gradual pinch produced 13 vs 9 pin groups at 390 px and 25 vs 14 at 1280 px. Both gestures now stop at the same league extent and count. Verified separate gestures, mouse, keyboard, clusters, filters and Fit return.
+- [x] 10A · Why They Play shows dated division membership, series order, specific reasoning and a known other meeting. In the Sep 3, 2000 CHI at MIN case the card shows NFC Central, five teams, eight divisional games and the Oct 15 return at Soldier Field. Expansion years, strikes, incomplete evidence, postseason and modern rotation checked.
+- [x] 10B · Removed Game evidence and Matchup totals from cards. Moved the visit action beside the stadium. Save, remove, reopen, venue caveats, period photo attribution, Game Plan, owner links and the 4D refresh retest passed using isolated storage.
+- [x] 11A · Replaced facing conference tabs with AFC above, NFC below and one central championship. Tested all 630 recorded postseason games from 1933–2025, first-round byes, actual winners, partial updates, earlier title formats and collapsed standings. The live race retains its odds and team breakdown.
+- [x] 11B · Sourced 61 distinct Super Bowl records, I–LXI by season. Eligible brackets have an edition title and a Logo link. 2015 uses 50. NFL-only title games for 1966–69 remain NFL championships.
+- [ ] 11B follow-up · Inline artwork is blocked pending display rights or approved files. The source links grant no reuse permission. No proprietary images bundled or hotlinked.
+- [x] 12A · 2009 and earlier remain separate pages. From 2010 onward a range shows all matching years. Checked 2009–11, all 27 seasons in 2010–36, five CHI–GB meetings in 2010–11, 214 Chicago results in 2010–22, and 41 KC results across 2022–23.
+- [x] 12B · Joined 3,508 dated games through 2022 plus 39 later playoff dates. Verified all 416 earlier team-seasons, byes, the 2022 cancellation, former venues, dated names, neutral games, game IDs and links. Still ten CHI at GB visits and rows for 2027–36, only 2032, 2034 and 2036 at BUF.
+- [x] 12C · Each 2010–22 season opens its own map and returns to the range with opponents. Verified public access, simulated owner entry, sign-out, hidden history controls and historical visit round trips. Existing research and Batch 12 activation decisions remain unchanged.
+- [ ] Retest 9–12 on physical Android and iOS devices, Safari, genuine owner sign-in and private cross-device saves. Verify the approved build on Pages after publication, merge and deployment.
+- [ ] Track the separate Buffalo map identity follow-up. Legacy 2023–25 regular-season stadium filters use the modern host key. Keep the old and replacement buildings distinct without reassigning anyone's saved visits or changing parallel venue research.
+
 ## History and Time Machine refinement after #148
 
-Local build on `feature/era-map-cards-2193` in the isolated `stadium` checkout. Started at `2da3c9c0` and reconciled with #148 at `c3232517`. [Scope and checks](docs/superpowers/plans/2026-12-29-era-map-cards.md). PR #146 shipped at `3a778395`, followed by #147. Live Pages matched the #147 asset stamps at the start and the #148 HTML on recheck. Refinement results below are local. Publication, merge and Pages deployment each require owner approval.
+PR #149 from `feature/era-map-cards-2193` merged at `9ac0aa19` and deployed on Pages. Started at `2da3c9c0` and reconciled with #148 at `c3232517`. [Scope and checks](docs/superpowers/plans/2026-12-29-era-map-cards.md). PR #146 shipped at `3a778395`, followed by #147. Live Pages matched the #147 asset stamps at the start and the #148 HTML on recheck. The historical archive checks and [Pages workflow](https://github.com/nglenno18/nfl_schedule/actions/runs/52600292268) passed. Local verification is listed below, followed by the live retest.
 
 - [x] 1A–C Keep all ten CHI at GB opportunities for 2027–36. Show only matching years after filtering, including projected and conditional slots. CHI at BUF now shows 2032, 2034 and 2036 instead of ten headings. The 2022–24 round trip keeps both selected opponents and a single archive season.
 - [x] 2A–B Keep AFC moving left and NFC right. Collapse the standings only when below a bracket. Check 1920, 1994/95 and 2025.
@@ -13,7 +31,9 @@ Local build on `feature/era-map-cards-2193` in the isolated `stadium` checkout. 
 - [x] 6A–D Verify CHI at BUF 2026, the 2030/34 rotation, actual period divisions and sourced explanations. Model checks covered 16,492 games, 1976/77 exceptions and recorded meetings separate from scheduling rules.
 - [x] 7 Diagnose the separate Round 8 Fit collision and restore both route labels at 320, 375 and 1280 px. Keep active venue dates when a cluster has room.
 - [x] 8 Public schedule, owner simulation and account transitions passed. The standalone History card remains removed.
-- [ ] After authorized deployment, verify #148 imagery and the refined UI together on Pages. Retest on physical phones, including genuine owner sign-in and private save/share flows. Preserve independent media, venue and franchise research, deferred navigation and phases 5–6.
+- [x] Live retest on #149. The homepage and all 21 changed stylesheets and scripts matched the merged files. Verified ten CHI at GB rows, three matching Buffalo years, Denver label widths and the 1995 and 2001 maps. Zoom, GB plus DET selection and Fit passed at 390 and 1280 px. The Sep 11, 1995 matchup displayed the dated Soldier Field credit and its verified thumbnail decoded at 3400 × 2243.
+- [x] 4D · Local follow-up after #150 preserved the open game and stadium details through a delayed account refresh. On a fresh signed-out page, open Chicago 1995 → Sep 11 vs GB → Soldier Field during startup. The live photo button detached before enlargement. After the initial account refresh, opening the same game and enlarging the image passed at 390 px. Locally, dispatching `account-change` after opening the same details removed the selected game at 390 and 1280 px. The local retest passed at 390 and 1280 px with a delayed signed-out response, simulated sign-in and list refresh while the enlarged 3400 × 2243 image remained open. Owner access revocation tested separately. Live retest pending.
+- [ ] Retest on physical phones, including genuine owner sign-in and private save/share flows. Preserve independent media, venue and franchise research, deferred navigation and phases 5–6.
 - [ ] Research follow-up for 6C. The 1987 strike source in `docs/why-eras.json` points to 1982. The UI uses the schedule-length evidence for 1987 pending a corrected source.
 
 ## Retro map and modern planning refinement

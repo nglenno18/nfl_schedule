@@ -34,7 +34,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
         source = target.locator("a[href*='1940NFLChampionshipGameProgram']")
         assert source.count() == 1 and source.is_visible()
         assert "Cover artist unknown" in target.inner_text()
-        assert target.locator("details").count() == 0
+        # Only the archive links panel must be free of nested disclosure
+        # controls. Stadium stats are a separate, independently usable panel.
+        media = target.locator(".archive-media-links")
+        assert media.is_visible() and media.locator("details,summary").count() == 0
+        assert media.locator("a[href*='1940NFLChampionshipGameProgram']").is_visible()
         assert p.evaluate("document.documentElement.scrollWidth") <= width
         toggle.click()
         assert not source.is_visible()

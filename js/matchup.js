@@ -1,6 +1,7 @@
 import { rotationHistory, laterPairings, chip } from "./rotation.js";
 import { loadSeasonIndex, loadSeason, MATCHUP_LABELS } from "./data.js";
 import { paintTeam } from "./colors.js";
+import { divisionRow, otherMeeting } from "./match-alignment.js";
 
 const rounds = { WC: "Wild Card", DIV: "Divisional round", CON: "Conference championship", SB: "Super Bowl" };
 const samePair = (a,b) => (a.home === b.home && a.away === b.away) ||
@@ -202,10 +203,44 @@ function historySection(league,game,seasons,openDetail) {
   return section;
 }
 
+// Use the actual, dated regular-season pair. The expanded rotation may
+// include undated projections or playoff history that do not belong here.
+async function showReturnGame(section,league,game,season) {
+  if(!season){
+    const entry=(await loadSeasonIndex()).find(e=>e.season===game.season);
+    if(!entry)return;
+    season=await loadSeason(entry);
+  }
+  const pair=season.games.filter(g=>g.type==="REG" && g.date && samePair(game,g));
+  const other=pair.find(g=>g.date!==game.date);
+  if(pair.length!==2 || !other || !pair.some(g=>g.date===game.date))return;
+  section.append(otherMeeting({year:game.season,first:game.date<other.date,date:other.date,
+    venue:venue(league,other),away:league.teamById.get(other.away).name,
+    home:league.teamById.get(other.home).name,awayScore:other.result?.away,homeScore:other.result?.home}));
+}
+
+function showAlignment(why,league,game,season) {
+  if(!why || !game.season || game.season<2023)return;
+  const divisions=new Set([division(league,game.away),division(league,game.home)]);
+  const overview=el("div","why-preview");
+  for(const d of divisions){
+    if(!d)continue;
+    const clubs=d.teams.map(id=>{
+      const t=league.teamById.get(id);
+      return {id,name:t.location+" "+t.name};
+    });
+    overview.append(divisionRow(d.name,clubs,{league,game,year:game.season}));
+  }
+  why.after(overview);
+  if(game.matchup==="division" && game.type==="REG" && game.date)
+    showReturnGame(why.parentElement,league,game,season).catch(()=>{});
+}
+
 export function prepareSheet(card,league,game,detailsCard) {
   card.classList.add("match-sheet");
   const header = el("button","match-grip","Explore matchup");
   const why=card.querySelector("button.why-h");
+  showAlignment(why,league,game);
   const toggle = el("button","match-action");
   const extra = el("div","match-extra");
   const content = el("div","match-scroll",...card.childNodes,extra);
@@ -219,6 +254,7 @@ export function prepareSheet(card,league,game,detailsCard) {
     content.hidden = toggle.hidden = header.hidden = true;
     detail.hidden = false;
     detail.replaceChildren(back,detailsCard(g,seasons));
+    showAlignment(detail.querySelector(".why-h"),league,g,seasons.find(s=>s.season===g.season));
     back.focus();
     function restore() {
       window.removeEventListener("popstate",restore);
@@ -238,7 +274,11 @@ export function prepareSheet(card,league,game,detailsCard) {
   async function load() {
     extra.textContent = "Loading rotation…";
     try {
-      const seasons = await Promise.all((await loadSeasonIndex()).map(loadSeason));
+      // The extra historical dates must not block modern rotation when
+      // the companion archive is unavailable.
+      const index=await loadSeasonIndex();
+      const seasons=(await Promise.all(index.map(entry=>entry.archive
+        ? loadSeason(entry).catch(()=>null) : loadSeason(entry)))).filter(Boolean);
       seasons.sort((a,b)=>a.season-b.season);
       if (!seasons.length) throw new Error("No seasons available");
       extra.replaceChildren(rotation(league,game,seasons));

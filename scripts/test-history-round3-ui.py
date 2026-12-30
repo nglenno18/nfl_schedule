@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         p.on("pageerror",lambda e:errors.append(str(e)))
         q=p.locator
         def load(year,team):
-            p.goto(f"http://localhost:8124/#season={year}&archiveTeam={team}")
+            p.goto(f"http://localhost:8124/#season={year}&seasonMap={year}&archiveTeam={team}")
             p.wait_for_function(f"document.querySelector('#past-year')?.value==='{year}'")
         load(1994,"GB")
         counter=q(".game-position")

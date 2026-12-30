@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         page.on("pageerror",lambda e:errors.append(str(e)))
         q=page.locator
         def load(year,team):
-            page.goto(f"http://localhost:8124/#season={year}&archiveTeam={team}")
+            page.goto(f"http://localhost:8124/#season={year}&seasonMap={year}&archiveTeam={team}")
             page.wait_for_function(f"document.querySelector('#past-year')?.value==='{year}'")
             q(".season-map").wait_for()
         def moment(game):

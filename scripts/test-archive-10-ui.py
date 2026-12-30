@@ -64,7 +64,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
         for game, year, site in examples:
             event = next((r for r in photos if r.get("gameId") == game), None)
             row = event or next(r for r in photos if r["id"] == site and r["year"] == year)
-            page.goto(f"{base}{year}&archiveTeam={game.split('-')[-1]}")
+            page.goto(f"{base}{year}&seasonMap={year}&archiveTeam={game.split('-')[-1]}")
             q(f'.cell[data-game="{game}"]').first.click()
             q(f'.season-map[data-game="{game}"]').wait_for()
             card = q(".season-stop .venue-card")
@@ -84,7 +84,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler) as server, sync_playwri
             page.keyboard.press("Escape")
             print(width, game, row["caption"], flush=True)
         for year in (1921, 1922, 1923):
-            page.goto(f"{base}{year}&archiveTeam=dayton")
+            page.goto(f"{base}{year}&seasonMap={year}&archiveTeam=dayton")
             dayton = q(".archive-ranks .rank-row").filter(has_text="Dayton Triangles").first
             dayton.scroll_into_view_if_needed()
             badge = dayton.locator(f'img[src="{url(mark)}"]')
