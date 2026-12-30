@@ -45,7 +45,7 @@ with sync_playwright() as pw:
                 q(".season-map").screenshot(path=f"/tmp/r4map{w}.png")
         assert len(views)==3
         q('[data-game="1960-11-24-GB-DET"].cell').tap()
-        assert counter.inner_text().startswith("9 /")
+        assert counter.locator(".game-counter").inner_text().startswith("Game 9 of ")
         q(".venue-track button").filter(has_text="Milwaukee County").first.tap()
         assert "County Stadium" in q(".season-stop").inner_text()
         q(".game-return").click()

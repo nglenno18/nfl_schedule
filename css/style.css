@@ -1812,39 +1812,30 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .season-map .route-pin:focus { outline:none; }
 .season-map .route-pin:focus-visible .pin-target { stroke:#17638b; stroke-width:2; }
 .season-map .route-pin.selected .active-site { stroke:#16384a; stroke-width:2px; stroke-dasharray:none; }
-/* Match the 4px frame inset across eras. Reserve the same extra space for
-   stadium dates even when a single year replaces a range or the font changes. */
+/* Keep a fixed inset and two lines for stadium names and tenures across themes. */
 .season-map .season-controls {
-  container-type:inline-size; margin-inline:4px; padding:3px 0;
-  background:inherit; justify-content:center; gap:6px;
+  display:grid; grid-template-columns:minmax(0,1fr); margin-inline:4px; padding:3px 0;
+  background:inherit; gap:3px;
 }
 .season-map .season-controls:empty { display:none; }
-.season-controls :is(.game-step,.stadium-step) { display:flex; align-items:center; justify-content:space-between; }
-.season-controls .game-step { flex:1 1 0; }
-.season-controls .stadium-step { flex:1 1 64px; }
-.season-controls .game-step + .stadium-step { position:relative; }
-.season-controls .game-step + .stadium-step::before { content:""; position:absolute; left:0; height:20px; border-left:1px solid #ffffff42; }
+.season-controls :is(.game-step,.stadium-step) {
+  display:grid; grid-template-columns:44px minmax(0,1fr) 44px;
+}
 .season-map .season-controls button { background:none; margin:0; padding:0; font-size:25px; border-radius:6px; }
 .season-map .season-controls button:disabled { opacity:.35; }
-.season-map .season-controls :is(.game-position,.era-range) { flex:1; font:700 16px "Barlow Condensed",sans-serif; white-space:nowrap; }
+.season-map .season-controls :is(.game-position,.era-range) { font:700 16px/1.15 "Barlow Condensed",sans-serif; }
+.season-map .era-range {
+  display:grid; align-content:center; gap:2px; min-height:44px; overflow:hidden;
+}
+.era-range .era-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-inline:4px; }
+.era-range .era-dates { font:600 12px/1.15 system-ui,sans-serif; }
 .season-map:not([data-game]) .era-range,.season-map[data-game] .game-position { color:#ffce75; }
 .season-map .game-position.game-return,.season-map[data-game] .era-range { color:#c4e1f3; }
-@container (width < 340px) {
-  /* Leave 158px for the two labels, plus their 6px gap. */
-  .season-map .season-controls button { min-width:clamp(30px,calc((100cqw - 164px) / 4),44px); }
-  .season-map .season-controls :is(.game-position,.era-range) { font-size:14px; }
-}
 .season-map[data-game] .season-stop { min-height:68px; align-content:start; }
 .season-map[data-game] .season-stop>small { font-size:.74rem; }
 .season-map:not([data-game]) .season-stop { padding:0; gap:0; }
 .season-map:not([data-game]) .season-info { padding:0; }
 .season-map:not([data-game]) .season-stop>small { padding:.35rem .75rem; }
-@media(min-width:800px){
-
- .season-map .season-controls > :first-child { margin-inline-start:15%; }
- .season-map .season-controls > :last-child { margin-inline-end:15%; }
-}
-
 .atlas-year small { display:block; text-align:center; font:10px system-ui; letter-spacing:0; }
 #past .season-map .atlas-year { font-size:13px; letter-spacing:.2px; padding:5px 7px; max-width:105px; }
 

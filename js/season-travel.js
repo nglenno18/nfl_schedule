@@ -13,7 +13,7 @@ const svgNode = (tag,attrs) => {
   return n;
 };
 
-function calendar(root, games, teams, name, jump) {
+function calendar(root, games, teams, name, jump, highlights) {
   const cells = new Map();
   const dates = [...new Set(games.map(g=>g.date))].sort();
   if (!dates.length) return cells;
@@ -51,6 +51,10 @@ function calendar(root, games, teams, name, jump) {
         cell.title = team.name+" · "+date+" · "+label+" · "+result+" "+us+"–"+them;
         if(disputed)cell.title+=" · Home designation disputed";
         else if(g.neutral===null)cell.title+=" · Neutral status unknown";
+        if(highlights?.has(g)){
+          cell.classList.add("filter-match");
+          cell.title+=" · Matches filters";
+        }
         cell.setAttribute("aria-label",cell.title);
         cell.append(node("span","season-opponent",label),node("span","res",result+" "+us+"–"+them));
         cell.onclick=()=>jump(g);
@@ -373,14 +377,19 @@ function seasonAtlas(svg,map,sites,markets,choose,setContext,explorer,onLeague,o
   };
 }
 
-export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId,map,league,markets,teamMarkets,choose,fullSeason,
+export function seasonTravel(root,{year,inlineRow,teamAt,games:matches,teams,name,teamId,map,league,markets,teamMarkets,choose,fullSeason,
   facts,seasonGames,closeTrack,prepareGame,allTeams,opponentIds,siteId,venues,leagueFilter}) {
+  // The map calendar keeps season order. Pickers, lists and map coverage
+  // still describe only games that match both filters.
+  const games=inlineRow?fullSeason:matches;
+  const highlights=inlineRow&&(siteId||opponentIds.size)?new Set(matches):null;
+  const homeMatches=matches.filter(g=>g.home===teamId);
   const panel=node("section","season-map");
   const heading=node("div","season-map-heading");
   const svg=svgNode("svg",{role:"group",tabindex:0,"aria-description":"Use plus, minus or the wheel to zoom, arrows to pan and Home to fit the map.","aria-label":"Gold game sites and blue approximate markets"});
   const point=g=>g?.site&&coordinates(g.site,map,league);
   const sites=new Map();
-  for(const g of games)if(point(g))sites.set(g.site.id,{site:g.site,point:point(g)});
+  for(const g of matches)if(point(g))sites.set(g.site.id,{site:g.site,point:point(g)});
   const geo=node("small","atlas-context");
   let styledYear,pauseTour;
   const era=node("strong","");
@@ -410,7 +419,7 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
     // at its far end must not stop a stadium tour or reselect the last game.
     if(inlineRow)cancelFollow();
   }
-  const mapped=games.filter(point).length+" of "+games.length+" games mapped";
+  const mapped=matches.filter(point).length+" of "+matches.length+(highlights?" matches mapped":" games mapped");
   const coverage=node("span","",mapped);
   heading.append(coverage);
   const layout=node("div","season-layout"), canvas=node("div","atlas-canvas");
@@ -427,35 +436,59 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
   // Changes of theme and map height must not move a visible button out
   // from under the user's finger. Timeline jumps still reveal the map.
   let stepping=false;
-  function step(action){
-    const bounds=controls.getBoundingClientRect();
+  function step(action,anchor=controls){
+    const bounds=anchor.getBoundingClientRect();
     if(bounds.bottom<=0||bounds.top>=innerHeight)return action();
     stepping=true;
     try{action();}finally{stepping=false;}
-    const shift=controls.getBoundingClientRect().top-bounds.top;
+    const shift=anchor.getBoundingClientRect().top-bounds.top;
     if(shift)window.scrollBy({top:shift,behavior:"instant"});
   }
-  const stepGame=to=>step(()=>show(to));
+  const stepGame=to=>step(()=>show(to),gameStep);
   let index=0,explicitSelection=false;
   const prev=button("season-prev","‹","Previous game",()=>stepGame(index-1));
   const next=button("season-next","›","Next game",()=>stepGame(index+1));
   const positionText=button("game-position","","Return to selected game",()=>stepGame(index));
   const gameStep=node("div","game-step");
+  gameStep.setAttribute("role","group");
+  gameStep.setAttribute("aria-label","Game navigation");
+  const counter=node("span","game-counter");
+  if(inlineRow){
+    positionText.append(node("span","calendar-team",teams[0].name),counter);
+    if(highlights)positionText.append(node("span","calendar-matches",matches.length+(matches.length===1?" match":" matches")));
+  }else positionText.append(counter);
   gameStep.append(prev,positionText,next);
   gameStep.onkeydown=e=>{
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest(".tl-scroll"))return;
     const to={Home:0,End:games.length-1,ArrowLeft:index-1,ArrowRight:index+1}[e.key];
     if(!Number.isInteger(to))return;
     e.preventDefault();
     stepGame(to);
   };
-  if(games.length)controls.append(gameStep);
+  if(games.length&&!inlineRow)controls.append(gameStep);
   const eraStep=node("div","stadium-step");
   const back=button("","‹","Previous stadium",()=>browse(eraIndex-1));
   const range=button("era-range","","Show stadium history",()=>browse(eraIndex));
   const forward=button("","›","Next stadium",()=>browse(eraIndex+1));
   let browse,eraIndex;
+  eraStep.setAttribute("role","group");
+  eraStep.setAttribute("aria-label","Stadium eras");
   eraStep.append(back,range,forward);
+  const eraName=node("span","era-name"),eraDates=node("span","era-dates");
+  range.append(eraName,eraDates);
+  function setStadium(stops,i,open,curated){
+    const {a,b,site}=stops[i];
+    browse=to=>step(()=>open(to));
+    eraIndex=i;
+    back.disabled=!i;
+    forward.disabled=i===stops.length-1;
+    const span=a+(a===b?"":"–"+b);
+    eraName.textContent=site.name;
+    eraDates.textContent="Stadium era · "+(curated?"Home ":"Listed ")+span;
+    range.title=site.name+" · "+eraDates.textContent;
+    range.setAttribute("aria-label","Show "+range.title);
+    if(!eraStep.parentNode)controls.append(eraStep);
+  }
   const zoom=node("div","atlas-zoom");
   zoom.append(button("","+","Zoom in",()=>atlas.zoom(zoomStep)),button("","−","Zoom out",()=>atlas.zoom(1/zoomStep)),
     button("atlas-fit","Fit","Fit map",()=>atlas.fit()));
@@ -488,7 +521,7 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
     // Fit the route for a filter-only overview. Keep an explicitly opened
     // game in place, including any stadium information the visitor expanded.
     if(!route&&panel.dataset.game&&!explicitSelection){
-      closeTrack?.overview(fullSeason.filter(g=>g.home===teamId&&!g.neutral&&!g.venueEvidence?.designationDisputed));
+      closeTrack?.overview(homeMatches);
     }
   });
   const cells=calendar(inlineRow?layout:root,games,teams,name,g=>{
@@ -500,15 +533,20 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
       if(panel.dataset.league)previousLabel=label;
       else svg.setAttribute("aria-label",label);
       key.hidden=true;
-      positionText.textContent="– / "+games.length;
+      counter.textContent="Game – of "+games.length;
       positionText.setAttribute("aria-label","Return to game "+positionText.title);
       atlas.deselect();
       return;
     }
     show(games.indexOf(g));
     stop.querySelector("summary").scrollIntoView({block:"nearest"});
-  });
-  if(inlineRow&&cells.size)canvas.after(layout.querySelector(".season-calendar"));
+  },highlights);
+  if(inlineRow&&cells.size){
+    const timeline=layout.querySelector(".season-calendar");
+    gameStep.insertBefore(timeline.querySelector(".tl-scroll"),next);
+    timeline.prepend(gameStep);
+    canvas.after(timeline);
+  }
   // Only user scrolling should change the game. Programmatic centering can
   // clamp at either end, where the nearest visible game may be a different one.
   const scroller=cells.values().next().value?.[0].closest(".tl-scroll");
@@ -587,7 +625,9 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
     positionText.removeAttribute("aria-description");
     const position=(i+1)+" / "+games.length+" · "+shortDate(g.date);
     positionText.title=position+" · "+name(g.away)+versus+name(g.home)+qualifier;
-    positionText.setAttribute("aria-label","Center game "+positionText.title);
+    positionText.setAttribute("aria-label","Center game "+positionText.title+
+      (highlights?" · "+matches.length+" matching games":""));
+    positionText.disabled=false;
     prev.disabled=i===0;
     next.disabled=i===games.length-1;
     const selected=cells.get(g.id)??[];
@@ -611,7 +651,7 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
     const line=node("div","season-date");
     line.append(node("strong","",shortDate(g.date)),score,
       button("game-return","ⓘ","Game details",openDetails));
-    positionText.textContent=(i+1)+" / "+games.length;
+    counter.textContent="Game "+(i+1)+" of "+games.length;
     const xy=point(g),before=games[i-1],last=point(before);
     const hosts=g.neutral||disputed?null:name(g.home);
     const venue=venueCard(g.site,facts,league,seasonGames,{year,teamId,gameId:g.id,hosts,unmapped:!xy});
@@ -636,14 +676,7 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
     style(year>=a&&year<=b?year:a);
     key.hidden=true;
     svg.setAttribute("aria-label",site.name+(point?" · home venue":" · location unmapped"));
-    browse=to=>step(()=>open(to));
-    eraIndex=i;
-    back.disabled=!i;
-    forward.disabled=i===stops.length-1;
-    const span=a+(a===b?"":"–"+b);
-    range.textContent=(curated?"Home ":"Listed ")+span;
-    range.setAttribute("aria-label","Show "+site.name+" · "+range.textContent);
-    if(!eraStep.parentNode)controls.append(eraStep);
+    setStadium(stops,i,open,curated);
     const hosts=teamAt(teamId,year>=a&&year<=b?year:a);
     const card=venueCard(site,facts,league,seasonGames,{year,teamId,a,b,curated,hosts});
     // Let the visitor inspect a source, photograph or statistic without
@@ -653,7 +686,7 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
     stop.append(card);
     if(focused&&(!eraStep.contains(document.activeElement)||document.activeElement.disabled))range.focus({preventScroll:true});
     if(!point)stop.append(node("small","","Location unmapped"));
-    if(games.length){
+    if(games[index]){
       positionText.classList.add("game-return");
       positionText.setAttribute("aria-label","Return to selected game");
       positionText.setAttribute("aria-description",positionText.title);
@@ -674,8 +707,15 @@ export function seasonTravel(root,{year,inlineRow,teamAt,games,teams,name,teamId
     openDetails();
   }
   style(year);
-  if(games.length){show(0);explicitSelection=false;}
+  // Populate stadium arrows independently of opening the stadium overview.
+  closeTrack?.navigation(homeMatches,setStadium);
+  if(matches.length){show(games.indexOf(matches[0]));explicitSelection=false;}
   else {
+    if(games.length){
+      index=-1;
+      prev.disabled=positionText.disabled=true;
+      counter.textContent="Game – of "+games.length;
+    }
     atlas.select();
     stop.append(node("small","","No games match these filters. Select a stadium to view its location."));
   }

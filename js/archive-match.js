@@ -2,7 +2,7 @@
 // season, including its own team names, divisions, venue evidence and marks.
 import {normalize, roster, postseason} from "./results.js";
 import {gameScoreboard, teamMark} from "./era.js";
-import {venueCard, supplement} from "./stadium-history.js";
+import {venueCard, supplement, setVenueSources} from "./stadium-history.js";
 import {archiveRotation} from "./archive-rotation.js";
 import {loadFacts,loadWeekMetadata} from "./data.js";
 import {FIRST_RANGE_YEAR,LAST_ARCHIVE_YEAR} from "./completed-seasons.js";
@@ -39,14 +39,21 @@ export function appendTeamHistory(card,game,name){
   if(!canShowHistory())return;
   const links=document.createElement("div");
   links.className="tm-card-links";
+  const support=card.querySelector(".venue-support");
+  if(support)links.append("History");
   for(const id of [game.away,game.home]){
     const link=document.createElement("a");
-    link.textContent=name(id)+" history";
+    const team=name(id);
+    link.textContent=team+" history";
+    if(support){
+      link.setAttribute("aria-label",link.textContent);
+      link.textContent=team==="Washington Football Team"?"Washington":team.split(" ").at(-1);
+    }
     link.className="tm-card-link";
     link.href=journey(game.season,id);
     links.append(link);
   }
-  card.append(links);
+  (support??card).append(links);
 }
 
 // Shared by the compact Eras venue and standalone historical matchups.
@@ -73,13 +80,16 @@ export function addArchiveActions(venue,g,name){
       cite.rel="noopener noreferrer";
       refs.append(cite);
     };
-    if(g.neutral===null && !warning)refs.append("Neutral status unknown");
+    const foot=venue.querySelector(".venue-foot");
+    if(g.neutral===null&&!warning)foot?.append("Neutral status unknown");
     add(g.venueSource,"Venue record"+(evidence?" · "+evidence.confidence+" confidence":""));
     for(const href of evidence?.confirmations??[])add(href,new URL(href).hostname.replace(/^www\./,""));
     if(evidence?.alternateHomeSource&&!evidence.designationDisputed&&!evidence.confirmations?.includes(evidence.alternateHomeSource)){
       add(evidence.alternateHomeSource,"Alternate home record");
     }
-    venue.querySelector(".venue-foot")?.append(refs);
+    const support=venue.querySelector(".venue-support");
+    if(support)setVenueSources(support,"game",refs);
+    else foot?.append(refs);
   }
   addVisitControl(venue,g,name);
 }

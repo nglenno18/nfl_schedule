@@ -374,8 +374,9 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
         }));
       }
     }
+    const quantity=(n,one,many=one+"s")=>n+" "+(n===1?one:many);
     if(extraOpponents.size){
-      total.append(el("strong",visible.length+(visible.length===1?" game · ":" games · ")+[...opponentIds].map(name).join(", ")));
+      total.append(el("strong",quantity(visible.length,"game")+" · "+[...opponentIds].map(name).join(", ")));
     }else if(opponentId){
       const overlap=sharedSeasons(periods,teamId,opponentId);
       const suggestion=el("div","","era-suggestion");
@@ -394,12 +395,14 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
         }
       }
       total.append(suggestion);
-      const series=meetings(all,teamId,opponentId);
+      const series=siteId&&pages.singleSeason?visible:meetings(all,teamId,opponentId);
       const wins=series.filter(g=>(g.home===teamId?g.hs-g.as:g.as-g.hs)>0).length;
       const ties=series.filter(g=>g.hs===g.as).length;
-      if(!series.length)total.append(el("p","No recorded meetings in "+(years.length===1?year:years[0]+"–"+years.at(-1))+"."));
-      else total.append(el("strong",series.length+" meetings · "+years[0]+"–"+years.at(-1)),
-        el("p",name(teamId)+" · "+wins+" wins, "+(series.length-wins-ties)+" losses, "+ties+" ties · includes playoffs"));
+      const losses=series.length-wins-ties;
+      const span=years.length===1?year:years[0]+"–"+years.at(-1);
+      if(!series.length)total.append(el("p","No recorded meetings in "+span+"."));
+      else total.append(el("strong",quantity(series.length,"meeting")+" · "+span),
+        el("p",name(teamId)+" · "+[quantity(wins,"win"),quantity(losses,"loss","losses"),quantity(ties,"tie")].join(", ")+" · includes playoffs"));
     }
 
     content.replaceChildren(filters,secondary);
@@ -658,7 +661,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     }
     const missing=filtered.filter(g=>!g.site).length;
     const gameList=el("details","","past-box archive-game-list");
-    gameList.append(el("summary","Browse game list · "+visible.length+" games (calendar above)"));
+    gameList.append(el("summary","Browse game list · "+quantity(visible.length,"game")+" (calendar above)"));
     content.append(gameList);
     if(missing)content.append(el("p",missing+" game venues unknown in this selection.","muted"));
     if(!visible.length)content.append(el("p","No documented games match these filters."));

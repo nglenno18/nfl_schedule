@@ -8,7 +8,7 @@ expect.set_options(timeout=12000)
 
 def positions(page):
     page.evaluate("document.fonts.ready")
-    return page.locator(".season-controls button").evaluate_all("""buttons => buttons.map(button => {
+    return page.locator(".game-step > button, .stadium-step > button").evaluate_all("""buttons => buttons.map(button => {
         const {x, y, width, height} = button.getBoundingClientRect();
         return [x, y, width, height];
     })""")
@@ -40,7 +40,7 @@ def check_controls(page, width):
         ("CHI", 1977, "Home 1971–2001", "Home 2002"),
     ]:
         page.goto(f"{site}#season={year}&archiveTeam={team}")
-        expect(era).to_have_text(start)
+        expect(era.locator(".era-dates")).to_contain_text(start)
         # Show the lower part, then the entire map, then just fit the arrows at the bottom.
         for top in (150, 630, 835):
             controls.evaluate("(el, y) => scrollBy(0, el.getBoundingClientRect().top - y)", top)
@@ -51,14 +51,14 @@ def check_controls(page, width):
             for direction, label in steps:
                 button = page.get_by_role("button", name=f"{direction} stadium", exact=True)
                 activate(button, keyboard=top == 630)
-                expect(era).to_have_text(label)
+                expect(era.locator(".era-dates")).to_contain_text(label)
                 check_stationary(page, before, (width, team, top, direction))
 
     # Opening a stadium from the timeline should still bring the map into view.
     page.evaluate("scrollTo(0, 0)")
     expect(controls).not_to_be_in_viewport()
     activate(q('.venue-track button[aria-label*="2002"]').first)
-    expect(era).to_have_text("Home 2002")
+    expect(era.locator(".era-dates")).to_contain_text("Home 2002")
     expect(controls).to_be_in_viewport()
 
     # Opening the 2002 stop changes the map theme. Jumping back to the

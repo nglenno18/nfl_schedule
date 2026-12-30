@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         assert abs(counter.bounding_box()["y"]-initial_y)<2
         top=p.evaluate("scrollY")
         assert "Milwaukee County Stadium" in q(".season-stop").inner_text()
-        assert counter.inner_text().startswith("2 /")
+        assert counter.locator(".game-counter").inner_text().startswith("Game 2 of ")
         counter_y=counter.bounding_box()["y"]
         counter.press("ArrowRight")
         assert abs(counter.bounding_box()["y"]-counter_y)<3

@@ -164,3 +164,28 @@
   max-inline-size:100%;
   margin-inline-start:0;
 }
+
+/* In the wide game photo the same tap opens the image and its attribution. */
+#past .venue-card .venue-photo .venue-credit {
+  display:block; color:inherit; font:500 .68rem/1.25 system-ui;
+  text-decoration:none; min-height:0;
+}
+.venue-support { display:flex; align-items:center; flex-wrap:wrap; gap:0 .6rem; }
+#past .venue-support button.venue-source-toggle {
+  padding:0; margin:0; background:none; color:var(--accent); font:650 .77rem system-ui;
+  border:0; min-height:40px;
+}
+.venue-source-toggle::after {
+  content:""; display:inline-block; margin-left:.28rem; vertical-align:middle;
+  border-inline:4px solid transparent; border-top:5px solid currentColor;
+}
+.venue-source-toggle[aria-expanded=true]::after { transform:rotate(180deg); }
+.venue-support .tm-card-links {
+  align-items:center; margin:0 0 0 auto; font:500 .76rem system-ui; color:var(--muted);
+}
+#past .venue-support a {
+  display:inline-flex; align-items:center; min-height:36px; margin:0; padding:0;
+  color:var(--accent); font:600 .77rem system-ui; text-underline-offset:2px;
+}
+.venue-source-panel { flex-basis:100%; order:1; }
+.venue-source-panel .venue-sources { display:flex; gap:0 .8rem; flex-wrap:wrap; }

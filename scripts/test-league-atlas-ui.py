@@ -38,20 +38,23 @@ with sync_playwright() as pw:
         q(".atlas-fit").tap()
         expect(svg).to_have_attribute("viewBox", initial)
         expect(q(".route-pin.selected")).to_have_count(1)
+        def highlighted(count):
+            expect(q(".season-calendar button.cell")).to_have_count(16)
+            expect(q(".season-calendar button.cell.filter-match")).to_have_count(count)
         venue.select_option("soldier-field")
-        expect(q(".season-calendar button.cell")).to_have_count(8)
+        highlighted(8)
         assert len(options())==8
         for club, count in (("GB", 1), ("DET", 2)):
             picker.focus()
             picker.select_option(club)
             expect(picker).to_be_focused()
             expect(venue).to_have_value("soldier-field")
-            expect(q(".season-calendar button.cell")).to_have_count(count)
+            highlighted(count)
         expect(q("#past-total")).to_contain_text("2 games")
         venue.select_option("")
-        expect(q(".season-calendar button.cell")).to_have_count(4)
+        highlighted(4)
         q('#chosen-teams [data-opponent="GB"]').tap()
-        expect(q(".season-calendar button.cell")).to_have_count(2)
+        highlighted(2)
         expect(picker).to_have_value("DET")
         q('#chosen-teams [data-opponent="DET"]').press("Enter")
         expect(q(".season-calendar button.cell")).to_have_count(16)
@@ -74,15 +77,17 @@ with sync_playwright() as pw:
         q(".league-choices button[data-team=GB]").tap()
         expect(svg).to_have_attribute("viewBox",before)
         expect(picker).to_have_value("GB")
-        expect(q(".season-calendar button.cell")).to_have_count(2)
+        highlighted(2)
         q(".atlas-fit").tap()
         expect(q(".route-pin.selected")).to_have_count(1)
-        expect(q(".season-calendar button.cell")).to_have_count(2)
+        highlighted(2)
         q(".game-position").tap()
         expect(q(".season-map[data-game]")).to_have_count(1)
         # A user who already opened a game must return to that game, even
         # when the club has a separate stadium route for the same season.
-        game=q(".season-calendar button.cell:not(.selected)").last
+        # Tap a nearby game. Scrolling to the far end already selects the
+        # last game, in which case a tap would correctly deselect it.
+        game=q(".season-calendar button.cell:not(.selected)").first
         chosen=game.get_attribute("data-game")
         game.tap()
         match=q(".season-map[data-game]")
@@ -101,7 +106,7 @@ with sync_playwright() as pw:
         # Tampa Bay changed divisions but still played Chicago this season.
         assert "TB" in options() and "GB" in options()
         picker.select_option("TB")
-        expect(q(".season-calendar button.cell")).to_have_count(1)
+        highlighted(1)
         page.goto("http://localhost:8124/#season=2009-2011&teams=CHI")
         q("#page-season option[value='2010']").wait_for(state="attached")
         for club in ("GB","DET"):
