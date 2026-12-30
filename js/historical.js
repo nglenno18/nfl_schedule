@@ -1,5 +1,5 @@
 import {periodMedia} from "./period-media.js";
-import {timelineEvents,absenceReason,sourceLinks,franchiseHighlights} from "./franchise-highlights.js";
+import {timelineEvents,absenceReason,sourceLinks,franchiseHighlights,gameStories} from "./franchise-highlights.js";
 import {archivePicker} from "./archive-picker.js";
 import {timelineIcon,stadiumTrack,supplement} from "./stadium-history.js";
 import {changes,sharedSeasons,teamMark,lineage} from "./era.js";
@@ -75,14 +75,16 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     if(!response.ok) throw Error(file);
     return response.json();
   }
-  const [periods,alignments,sites,map,moves,areas,historySites,facts,venueFacts,historyLinks,sourceData,franchiseEvidence,mediaRows,ownership]=await Promise.all([
+  const [periods,alignments,sites,map,moves,areas,historySites,facts,venueFacts,historyLinks,sourceData,franchiseEvidence,mediaRows,ownership,storyData]=await Promise.all([
     ...["history/periods.json","history/alignments.json","history/sites.json","us-map.json"].map(read),
     read("history/moves.json").catch(()=>null),read("history/city-areas.json").catch(()=>null),
     read("history/stadium-history.json").catch(()=>({teams:{}})),read("stadium-facts.json").catch(()=>null),
     read("history/venue-facts.json").catch(()=>({})),read("history/links.json"),read("history/sources.json"),
     read("history/franchise-evidence.json").catch(()=>null),read("history/period-media.json").catch(()=>[]),
-    canShowHistory()?read("history/ownership.json").catch(()=>null):null
+    canShowHistory()?read("history/ownership.json").catch(()=>null):null,
+    years.some(y=>y<=1949)?read("history/game-stories.json").catch(()=>null):null
   ]);
+  const stories=gameStories(franchiseEvidence,storyData);
   Object.assign(sourceData.sources,franchiseEvidence?.sources);
   supplement(sites.sites,venueFacts);
   const identities=new Map();
@@ -153,7 +155,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
     if(+range.value!==year){range.value=year;render();}
     else if(pages.restorePicker)pages.restorePicker();
   };
-  pages.leaveArchive=()=>{closeTrack?.();stopTravel?.restoreGame();};
+  pages.leaveArchive=()=>{closeTrack?.();stopTravel?.restoreGame("preview");};
   range.onchange=changeYear;
   let fineOpen=false;
   document.addEventListener("historical-visits-change",visitList,{signal});
@@ -492,7 +494,7 @@ export async function renderArchive(root,years,focus,signal,focusGame="",prior={
       window.scrollBy({top:canvas.getBoundingClientRect().top-top,behavior:"instant"});
       canvas.querySelector("svg").focus({preventScroll:true});
     }
-    stopTravel=seasonTravel(content,{year,inlineRow:pages.singleSeason&&!!teamId&&rows.length===1,allTeams:teams,opponentIds,siteId,venues,leagueFilter,teamAt:(id,y)=>periodName(periodAt(id,y)),prepareGame,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
+    stopTravel=seasonTravel(content,{year,stories,inlineRow:pages.singleSeason&&!!teamId&&rows.length===1,allTeams:teams,opponentIds,siteId,venues,leagueFilter,teamAt:(id,y)=>periodName(periodAt(id,y)),prepareGame,games:visible,teams:rows,name,teamId,map,league,markets,teamMarkets,choose,facts,seasonGames:games,closeTrack,
       fullSeason:games.filter(g=>g.home===teamId||g.away===teamId).sort((a,b)=>a.date.localeCompare(b.date))});
     if(!siteId&&!opponentId&&visible.length)closeTrack?.overview(visible.filter(g=>g.home===teamId&&!g.neutral&&!g.venueEvidence?.designationDisputed));
     if(leagueView)stopTravel.league("stadiums",leagueView);
