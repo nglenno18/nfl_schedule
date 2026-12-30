@@ -247,5 +247,85 @@ export const modernPhotos=[
     ],
     "sourcePage": "https://commons.wikimedia.org/wiki/File:Olympiastadion_Berlin_-_panorama.JPG",
     "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Olympiastadion_Berlin_-_panorama.JPG/960px-Olympiastadion_Berlin_-_panorama.JPG"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2024,
+    "exactSeason": true,
+    "file": "9/9d/Lambeau_Field_from_Titletown.jpg",
+    "caption": "Titletown view · Apr 2024",
+    "alt": "Lambeau Field across the lawn at Titletown.",
+    "byline": "Gonzo fan2007 · CC BY-SA 4.0",
+    "credit": "Gonzo fan2007, April 17, 2024, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_from_Titletown.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Lambeau_Field_from_Titletown.jpg/960px-Lambeau_Field_from_Titletown.jpg",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "eligibleGames": [
+      "2024-REG-IND-GB",
+      "2024-REG-MIN-GB",
+      "2024-REG-ARI-GB",
+      "2024-REG-HOU-GB",
+      "2024-REG-DET-GB",
+      "2024-REG-SF-GB",
+      "2024-REG-MIA-GB",
+      "2024-REG-NO-GB",
+      "2024-REG-CHI-GB"
+    ]
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2025,
+    "exactSeason": true,
+    "file": "3/3f/Lambeau_Field_at_night.jpg",
+    "caption": "Night exterior · Sep 2025",
+    "alt": "A flag and the illuminated Lambeau Field sign at night.",
+    "byline": "MisawaSakura · CC BY-SA 4.0",
+    "credit": "MisawaSakura, September 6, 2025, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_at_night.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Lambeau_Field_at_night.jpg/960px-Lambeau_Field_at_night.jpg",
+    "license": [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ],
+    "eligibleGames": [
+      "2025-REG-DET-GB",
+      "2025-REG-WAS-GB",
+      "2025-REG-CIN-GB",
+      "2025-REG-CAR-GB",
+      "2025-REG-PHI-GB",
+      "2025-REG-MIN-GB",
+      "2025-REG-CHI-GB",
+      "2025-REG-BAL-GB"
+    ]
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2026,
+    "exactSeason": true,
+    "file": "e/e4/Empty_Lambeau_Field_from_stands_2026.jpg",
+    "caption": "Seating bowl · Dec 2026",
+    "alt": "The full field and empty seating bowl from high in the end-zone stands.",
+    "byline": "Gonzo fan2007 · CC BY 4.0",
+    "credit": "Gonzo fan2007, December 19, 2026, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Empty_Lambeau_Field_from_stands_2026.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Empty_Lambeau_Field_from_stands_2026.jpg/960px-Empty_Lambeau_Field_from_stands_2026.jpg",
+    "license": [
+      "CC BY 4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "eligibleGames": [
+      "2026-REG-ATL-GB",
+      "2026-REG-CHI-GB",
+      "2026-REG-DAL-GB",
+      "2026-REG-CAR-GB",
+      "2026-REG-MIN-GB",
+      "2026-REG-BUF-GB",
+      "2026-REG-MIA-GB",
+      "2026-REG-HOU-GB",
+      "2026-REG-DET-GB"
+    ]
   }
 ];

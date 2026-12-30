@@ -1,6 +1,7 @@
 // Run at repo root. A reference photo is never a coverage claim.
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
+import {parkSource} from "../js/packers-ballparks.js";
 import * as archive from "../js/venue-evidence.js";
 import {normalize} from "../js/results.js";
 import {reviewedPhotos} from "../js/period-photos.js";
@@ -31,7 +32,8 @@ assert.equal(view(chicago,undefined),undefined);
 assert.equal(view("orchard-park-2026",2026),undefined);
 assert.equal(view("pontiac-silverdome",1981),undefined);
 assert.equal(view("tiger-stadium-(lsu)",2005),undefined);
-assert.equal(view("lambeau-field",1981).year,1998);
+assert.equal(view("lambeau-field",1981),undefined);
+assert.match(parkSource("lambeau-field",1981)[2],/1974/);
 assert.equal(view("lambeau-field",1995,null,null,"1995-11-12-CHI-GB").gameId,"1995-11-12-CHI-GB");
 assert.equal(view("lambeau-field",1995).year,1998,"A game photo must stay with that game");
 assert.match(view("tampa-stadium",1981).caption,/1976–79/);
@@ -40,10 +42,15 @@ assert.equal(view("original-city-stadium",1944).year,1948);
 assert.equal(view("wrigley-field",1921).kind,undefined,"Skip illustrations as substitutes");
 const program=archive.displayViews("lambeau-field",1965,null,null,"1966-01-02-CLE-GB");
 assert.equal(program[0].kind,"program");
-assert.equal(program[1].year,1998);
-assert.equal(program[1].reference,true);
+assert.equal(program.length,1,"Do not pair a 1965 program with the 1998 exterior");
+assert.match(parkSource("lambeau-field",1965)[2],/1965/);
 assert(!reviewedPhotos.some(p=>p.reference));
 const bears=games(1981).filter(g=>g.home==="CHI"||g.away==="CHI");
-assert.equal(bears.filter(g=>view(g.site.id,g.season,null,null,g.id)).length,15);
+assert.equal(bears.filter(g=>view(g.site.id,g.season,null,null,g.id)).length,14);
+assert.equal(bears.filter(g=>view(g.site.id,g.season,null,null,g.id)||parkSource(g.site.id,g.season)).length,15);
+for(const year of [2001,2002]){
+  assert.equal(view("lambeau-field",year),undefined,"Do not show the completed facade during construction");
+  assert.match(parkSource("lambeau-field",year)[2],/Reconstruction/);
+}
 assert.equal(bears.filter(g=>archive.periodViews(g.site.id,g.season,null,null,g.id).length).length,1);
 console.log("Reference selection passed for 1981 and all 1990s Soldier Field seasons, distinct stadiums, exact games and coverage");

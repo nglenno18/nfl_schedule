@@ -189,3 +189,31 @@
 }
 .venue-source-panel { flex-basis:100%; order:1; }
 .venue-source-panel .venue-sources { display:flex; gap:0 .8rem; flex-wrap:wrap; }
+
+/* Same grounds, different ballparks. Keep the year choices inside the
+   stadium disclosure, distinct from the map's stadium and game arrows. */
+.venue-card .park-history,.park-archive {
+  border-inline-start:3px solid var(--accent); padding-inline-start:.75rem;
+  margin:.6rem 0; min-width:0; text-align:left; overflow-wrap:anywhere;
+}
+.park-years {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px;
+  padding:3px; background:var(--chip); border-radius:9px; max-width:22rem; margin-bottom:.5rem;
+}
+.venue-card .park-years button {
+  padding:.3rem 0; margin:0; border:0; border-radius:6px; min-height:38px;
+  background:transparent; color:var(--fg); font:650 .82rem system-ui;
+}
+.venue-card .park-years [aria-pressed=true] { background:var(--accent); color:var(--accent-fg); }
+.park-detail,.park-archive { font-size:.82rem; line-height:1.45; }
+.park-detail p { margin:.15rem 0 0; }
+.park-detail small,.park-archive small { display:inline-block; color:var(--muted); font-size:.73rem; }
+:is(#past,.match-sheet) .venue-card :is(.park-detail,.park-archive) a,
+.modern-game-media .park-archive a {
+  display:inline-flex; min-height:38px; color:var(--accent); font:650 .8rem system-ui;
+  align-items:center; margin:0 .5rem 0 0; text-underline-offset:3px; white-space:normal;
+}
+/* The portrait aerial needs the full oval visible above the caption. */
+:is(#past .venue-card,.venue-card.venue-toggle) .venue-photo img[src$="state-fair-1937.webp"] {
+  object-fit:contain; background:var(--chip); padding-bottom:1.8rem; box-sizing:border-box;
+}

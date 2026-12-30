@@ -1,3 +1,4 @@
+import {hagemeister,bellevue} from "./packers-ballparks.js";
 import {reviewedPhotos} from "./period-photos.js";
 
 // Only separately reviewed embeds. The archive's period-media links and site
@@ -71,6 +72,13 @@ export function displayViews(id,year,a,b,gameId){
   // The registry retains one ID across the Soldier Field rebuild. The Bears
   // played elsewhere in 2002. A January playoff still uses its season year.
   if(id==="soldier-field"&&target===2002)return views;
+  // The 1937 aerial predates a roof and a field relocation. Even as a
+  // reference it must stay with that single configuration.
+  if(id==="state-fair-park"&&target!==1937)return views;
+  // Use dated source links instead of substituting a later bowl or
+  // crossing the 1970 and 1974–76 County Stadium alterations.
+  if(id==="lambeau-field"&&(target<1995||target===2001||target===2002))return views;
+  if(id==="milwaukee-county-stadium"&&(target===1953||target>=1970&&target<1977))return views;
   const candidates=(bySite.get(id)??[]).filter(p=>!p.gameId&&!p.kind&&
     (id!=="soldier-field"||(p.year<2002)===(target<2002)));
   const [nearest]=candidates.sort((x,y)=>Math.abs(x.year-target)-Math.abs(y.year-target)||x.year-y.year);
@@ -83,16 +91,23 @@ const milwaukee=packers+"part-ii-from-state-fair-park-to-county-stadium";
 const earlier=packers+"letters-to-lee-remmel-2452860";
 const citySeats=packers+"lambeaus-return-to-green-bay-was-money-in-the-bank";
 const rename=packers+"yes-lambeau-field-was-dedicated-in-1965";
+const ballparks=packers+"tale-of-two-hagemeister-ballparks-13197116";
+const lumber=packers+"when-did-packers-start-wearing-face-guards-here-s-a-detailed-history";
+const brewery=packers+"why-no-championship-trophies-from-1929-31-in-packers-hall-of-fame-18988690";
 const labels={
+  [brewery]:"Across the East River",
+  [ballparks]:"Hagemeister photographs",[lumber]:"Lumber and locations",
   [milwaukee]:"Milwaukee history",[earlier]:"Earlier account",
   [citySeats]:"1960 seating",[rename]:"1965 name change",
   [packers+"happy-70th-season-lambeau-field-july-16-2026"]:"Stadium history",
   [packers+"lambeau-field-started-with-a-chain-link-fence-around-it-18566151"]:"Expansions"
 };
 const extra={
-  "research-hagemeisterpark":{sources:[packers+"tale-of-two-hagemeister-ballparks-13197116"],
-    capacity:[{year:1921,seats:3600,configuration:"football"}]},
-  "research-bellevueparkstadium":{sources:[packers+"letters-to-lee-remmel-2459862"]},
+  "research-hagemeisterpark":{sources:[ballparks,lumber],parkYears:hagemeister,
+    note:"In 1923, workers dismantled the grandstand to make way for East High School and reused its lumber at Bellevue Park.",
+    capacity:[1921,1922].map(year=>({year,seats:3600,configuration:"football, approximate"}))},
+  "research-bellevueparkstadium":{sources:[packers+"letters-to-lee-remmel-2459862",lumber,brewery],parkYears:bellevue,
+    note:"Builders used lumber from Hagemeister Park to build Bellevue Park near the Acme Packing plant in 1923."},
   "original-city-stadium":{location:"East High",sources:[packers+"packers-plaques-unveiled-at-green-bay-east-high-2472730"]},
   "research-borchertfield":{sources:[earlier]},
   "state-fair-park":{sources:[milwaukee],capacity:[{year:1939,seats:24700,configuration:"football, including temporary seating"}]},
@@ -123,7 +138,7 @@ export function venueRecord(site,opened,register){
   const sources=new Set([...(details?.sources??[]),...(record?.sources??[]),site.source]);
   const capacity=[...(details?.capacity??[]),...(record?.capacity??[])]
     .filter(c=>c?.configuration?.startsWith("football")&&Number.isInteger(c.year)&&c.seats>0);
-  return {...record,capacity,labels,location:details?.location,opened:record?.opened??site.opened??opened,
+  return {...record,capacity,labels,parkYears:details?.parkYears,location:details?.location,opened:record?.opened??site.opened??opened,
     note:[details?.note,record?.note].filter(Boolean).join(" "),
     sources:[...sources].filter(href=>href?.startsWith("https://"))};
 }

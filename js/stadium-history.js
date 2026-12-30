@@ -1,3 +1,4 @@
+import {parkSource,parkArchive} from "./packers-ballparks.js";
 import {stadiumSummary} from "./facts.js";
 import {paintTeam} from "./colors.js";
 import {facilityEvidence,displayViews,venueRecord} from "./venue-evidence.js";
@@ -36,6 +37,7 @@ const imageRecord=file=>"https://commons.wikimedia.org/wiki/File:"+file.split("/
 // Local derivatives are keyed to the reviewed source files, never to a
 // year or team. A visitor can still open the original from the viewer.
 const localPreview=new Map([
+  ["whaifinder/Milwaukee_WI_WX_8_728_19370726.jpg","state-fair-1937.webp"],
   ["a/a9/Soldier_Field_Chicago_aerial_view.jpg","soldier-field-1988.webp"],
   ["clinton-library/42-WHPO-P16964-05A.jpg","soldier-field-1994.webp"]
 ]);
@@ -62,7 +64,7 @@ function enlarge(card,photos,img){
     if(photo.license)description.append(link(...photo.license),". ");
     description.append("Thumbnail cropped to fit. ",link("Image record ↗︎",photo.sourcePage??imageRecord(photo.file)));
     if(localPreview.has(photo.file)){
-      const full=photo.file.startsWith("clinton-library/")?photo.previewUrl:commons+photo.file;
+      const full=/^(clinton-library|whaifinder)\//.test(photo.file)?photo.previewUrl:commons+photo.file;
       description.append(" · ",link("Full resolution ↗︎",full));
     }
   }
@@ -146,6 +148,31 @@ export function setVenueSources(bar,group,refs){
   const count=panel.querySelectorAll("a").length;
   toggle.hidden=!count;
   toggle.textContent="Sources ("+count+")";
+}
+
+// Keep the pre-league park independent of the selected schedule and map.
+// These photos open at their archives. A public card never fetches them.
+function parkHistory(years,year){
+  const block=el("section","park-history");
+  const view=el("div","park-detail");
+  view.setAttribute("aria-live","polite");
+  const choices=el("div","park-years");
+  choices.setAttribute("role","group");
+  choices.setAttribute("aria-label","Hagemeister Park through the years");
+  function select(era){
+    years.forEach((p,i)=>choices.children[i].setAttribute("aria-pressed",String(p===era)));
+    const heading=years.length>1?era.title:era.label+" · "+era.title;
+    view.replaceChildren(el("b","",heading),el("p","",era.text));
+    if(era.photo){
+      const photo=link("Photo · "+era.caption+" ↗",era.photo);
+      view.append(photo,el("small","",era.credit));
+    }
+  }
+  for(const era of years)choices.append(action(era.label,()=>select(era)));
+  if(years.length>1)block.append(choices);
+  block.append(view);
+  select(years.find(p=>p.year<=year&&p.last>=year)??years.at(-1));
+  return block;
 }
 
 function historyFacts(record,year,count,seats,support){
@@ -238,14 +265,21 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   toggle.className="venue-body";
   const description=toggle.querySelector(".sf-toggle-sub");
   const evidence=el("div","venue-evidence");
+  const displayedYear=otherPeriod?a:year;
+  const initial=venueRecord(site,opened);
+  const {parkYears}=initial;
+  const source=parkSource(site.id,displayedYear);
   const period=el("div","venue-period");
   const foot=el("div","venue-foot");
-  more.append(toggle,period,foot,evidence);
+  more.append(toggle,period,foot);
+  if(parkYears)more.append(parkHistory(parkYears,displayedYear));
+  if(source)more.append(parkArchive(source));
+  more.append(evidence);
   const support=!match&&(gameId||timeline)?venueSupport():null;
   if(support)more.append(support);
   card.append(more);
   function render(register){
-    const record=venueRecord(site,opened,register);
+    const record=register?venueRecord(site,opened,register):initial;
     const seats=record.capacity.find(c=>otherPeriod?a<=c.year&&c.year<=b:c.year===year);
     const details=[site.city,unmapped?"Unmapped":null];
     if(seats)details.push(seats.seats.toLocaleString("en-US")+" seats ("+seats.year+")");
@@ -271,7 +305,7 @@ export function venueCard(site,facts,league,games=[],{year=games[0]?.season,team
   const preview=photos.find(p=>p.kind!=="program");
   if(match){
     toggle.classList.add("game-archive-media");
-    toggle.append(el("span","game-archive-credit muted",preview?[preview.caption,preview.byline].join(" · "):"No verified stadium photo for "+year));
+    toggle.append(el("span","game-archive-credit muted",preview?[preview.caption,preview.byline].join(" · "):parkYears||source?"Historical photo available":"No verified stadium photo for "+year));
   }else if(preview?.reference){
     // Keep the collapsed map card compact. Keep ranges and uncertain
     // dates as written on the image, including an earlier capture year.

@@ -7311,5 +7311,103 @@
       "needsSeparateRangeApproval": false
     },
     "endYear": 2001
+  },
+  {
+    "id": "state-fair-park",
+    "year": 1937,
+    "file": "whaifinder/Milwaukee_WI_WX_8_728_19370726.jpg",
+    "captureDate": "1937-07-26",
+    "caption": "State Fair Park aerial · July 26, 1937",
+    "byline": "USDA · UW–Madison WHAIFinder",
+    "rights": "UW identifies the original WHAIFinder 1930s photography as public domain for unrestricted use. The frame record names USDA and WHAIFinder. This statement does not cover separate county mosaics.",
+    "restrictions": "Retain institutional credit, frame and date. No change to pixels beyond a separately reviewed crop. No building substitution or game identification.",
+    "periodNote": "Use only the west stand and oval in 1937. Construction of the replacement stand began in 1936. Start after that transition because the completion date within 1936 is unclear. A roof linked the stands in 1938 and the field moved north in 1939.",
+    "archiveOnly": true,
+    "exactSeason": true,
+    "directUrl": "https://web.s3.wisc.edu/rml-aerial-imagery/counties/WI/Milwaukee/1937/Milwaukee_WI_WX_8_728_19370726.jpg",
+    "previewUrl": "https://web.s3.wisc.edu/rml-aerial-imagery/counties/WI/Milwaukee/1937/Milwaukee_WI_WX_8_728_19370726.jpg",
+    "sourcePage": "https://www.sco.wisc.edu/2025/02/07/new-historic-aerial-imagery-finder-now-available/",
+    "alt": "The west grandstand and racetrack oval at Wisconsin State Fair Park in West Allis.",
+    "credit": "USDA, July 26, 1937. Crop of frame WX-8-728, UW–Madison Arthur H. Robinson Map Library, WHAIFinder. Public domain.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Verified the original scan against the Batch 13 SHA-256 and inspected the 960 × 1040 crop."
+    },
+    "research": "packers-ballparks"
+  },
+  {
+    "id": "milwaukee-county-stadium",
+    "year": 1988,
+    "exactSeason": true,
+    "file": "2/21/County_Stadium_%28Dave_Bergman%29_%2824031694709%29.jpg",
+    "caption": "Baseball · Aug 1988",
+    "alt": "Fans in the two decks along Milwaukee County Stadium’s baseball diamond.",
+    "byline": "Joel Dinda · CC BY 2.0",
+    "credit": "Joel Dinda, August 27, 1988, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:County_Stadium_%28Dave_Bergman%29_%2824031694709%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/County_Stadium_%28Dave_Bergman%29_%2824031694709%29.jpg/960px-County_Stadium_%28Dave_Bergman%29_%2824031694709%29.jpg",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "archiveOnly": true,
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/County_Stadium_%28Dave_Bergman%29_%2824031694709%29.jpg",
+    "rights": "CC BY 2.0",
+    "restrictions": "Retain attribution, source, license link and display crop notice. Stadium context only.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Retrieved the 960 pixel Commons preview and visually checked the stadium and image date against the record."
+    },
+    "research": "packers-ballparks"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2010,
+    "exactSeason": true,
+    "file": "3/38/Sports_Lambeau_%280910%29_%285058040808%29.jpg",
+    "caption": "Atrium · Oct 2010",
+    "alt": "Lambeau Field’s glass Atrium and the plaza outside its doors.",
+    "byline": "Jason Dean · CC BY 2.0",
+    "credit": "Jason Dean, October 6, 2010, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Sports_Lambeau_%280910%29_%285058040808%29.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sports_Lambeau_%280910%29_%285058040808%29.jpg/960px-Sports_Lambeau_%280910%29_%285058040808%29.jpg",
+    "license": [
+      "CC BY 2.0",
+      "https://creativecommons.org/licenses/by/2.0/"
+    ],
+    "archiveOnly": true,
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Sports_Lambeau_%280910%29_%285058040808%29.jpg",
+    "rights": "CC BY 2.0",
+    "restrictions": "Retain attribution, source, license link and display crop notice. Stadium context only.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Retrieved the 960 pixel Commons preview and visually checked the stadium and image date against the record."
+    },
+    "research": "packers-ballparks"
+  },
+  {
+    "id": "lambeau-field",
+    "year": 2020,
+    "exactSeason": true,
+    "file": "f/f9/Lambeau_Field_-_49312047751.jpg",
+    "caption": "New Year’s fireworks · Jan 2020",
+    "alt": "Fireworks above the glass front of Lambeau Field at midnight.",
+    "byline": "Chad Davis · CC BY-SA 2.0",
+    "credit": "Chad Davis, January 1, 2020, via Wikimedia Commons.",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_49312047751.jpg",
+    "previewUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Lambeau_Field_-_49312047751.jpg/960px-Lambeau_Field_-_49312047751.jpg",
+    "license": [
+      "CC BY-SA 2.0",
+      "https://creativecommons.org/licenses/by-sa/2.0/"
+    ],
+    "archiveOnly": true,
+    "directUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Lambeau_Field_-_49312047751.jpg",
+    "rights": "CC BY-SA 2.0",
+    "restrictions": "Retain attribution, source, license link and display crop notice. Stadium context only.",
+    "availability": {
+      "checked": "2026-12-29",
+      "method": "Retrieved the 960 pixel Commons preview and visually checked the stadium and image date against the record."
+    },
+    "research": "packers-ballparks"
   }
 ]

@@ -1,5 +1,15 @@
 # Stadium Season backlog
 
+## Packers ballparks · Hagemeister to Bellevue and dated home views
+
+Local build `67eec1dbeee0` in the isolated `packers-eras` clone on `feature/packers-ballparks-a4f8`, based on `a7b8537c63e4052ec6bd106333662fedccadce7e` (#155). See [the photo and source review](docs/packers-ballparks.md).
+
+- [x] Show 1919, 1920 and 1921–22 inside one Hagemeister stop with the two correct Neville photo links. Document the reused lumber at both Hagemeister and Bellevue. Preserved nine and twelve league games respectively.
+- [x] Add seven year-specific venue photos, including a local 1937 aerial, and 42 dated references for Green Bay and Milwaukee. The archive gained 23 illustrated cards. The modern photos cover 25 regular-season games.
+- [x] Check the photo registers, playback, schedule, routes, coverage, asset stamp and historical models. Five browser suites passed across phone and desktop widths, including touch navigation, source credits and failed media.
+- [ ] Confirm Neville website rights before embedding either photo. Retain the Bellevue link pending original publication evidence. Seek full stadium views for 1963–64 and more same-year images where only period references exist.
+- [x] Owner authorized publication, PR merge and Pages deployment. Use the PR and Pages deployment records to verify release status. Keep the museum photos linked.
+
 ## Review 15 · Eras citations, calendar scrolling and navigation
 
 Local review on `review/eras-15-2193` in `review-eras-15`, based on #154 at `c163bb62`. Main and the live Pages homepage matched. Kept Round 14 release verification. Two owner screenshots show 1992 Philadelphia and Detroit at Green Bay in Milwaukee. Build approved on `feature/eras-15-2193` in the same isolated checkout. Keep publication, merge and deployment separate. [Build plan](docs/superpowers/plans/2026-12-29-eras-15.md).

@@ -61,10 +61,18 @@ with ThreadingHTTPServer(("127.0.0.1", 0), Quiet) as server, sync_playwright() a
             card.locator("summary").tap()
             expect(card.locator(".archive-why")).to_be_hidden()
             expect(thumb).to_be_visible()
-        # A failed external preview must not leave an image with a misleading credit.
+        # The dated expansion source replaces the misleading 1998 exterior.
         page.goto(f"{root}1981&archiveTeam=CHI")
         q('.cell[data-game="1981-11-15-CHI-GB"]').first.click()
         venue = q('.season-map[data-game="1981-11-15-CHI-GB"] .venue-card')
+        venue.scroll_into_view_if_needed()
+        expect(venue.locator(".venue-thumb")).to_have_count(0)
+        venue.locator("summary").tap()
+        expect(venue.locator(".park-archive a")).to_contain_text("1974 · Expanded seating")
+        # An unavailable preview must not leave a misleading credit.
+        page.goto(f"{root}1995&archiveTeam=CHI")
+        q('.cell[data-game="1995-11-12-CHI-GB"]').first.click()
+        venue = q('.season-map[data-game="1995-11-12-CHI-GB"] .venue-card')
         venue.scroll_into_view_if_needed()
         expect(venue).to_contain_text("Stadium photo unavailable")
         expect(venue.locator(".venue-thumb")).to_have_count(0)
