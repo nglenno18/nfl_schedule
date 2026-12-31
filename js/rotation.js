@@ -1,10 +1,9 @@
 // The full schedule remains available under the wheel. Both views use the
 // same regular-season games, with designated hosts rather than a year formula.
 import {loadSeasonIndex, loadSeason} from "./data.js";
-import {sessionStorage} from "./storage.js";
 import {rotationModel, pairings, rotationHistory, laterPairings, KINDS, directed} from "./rotation-model.js";
-import {el, chip, interconference, sameConference} from "./rotation-details.js";
-import {rotationWheel, wheelAngle} from "./rotation-wheel.js";
+import {el, chip, rotationDetails} from "./rotation-details.js";
+import {rotationWheel} from "./rotation-wheel.js";
 
 export {pairings, rotationHistory, laterPairings, chip};
 
@@ -56,37 +55,12 @@ export function seasonBody(league, season, mine, history = null, select = null) 
   return body;
 }
 
-let open, request = 0, lastOutside;
-function outsideConference() {
-  const key = "nfl-schedule:rotation-outer";
-  try { lastOutside ??= sessionStorage.getItem(key); } catch { /* tab storage disabled */ }
-  lastOutside = lastOutside === "AFC" ? "NFC" : "AFC";
-  try { sessionStorage.setItem(key, lastOutside); } catch { /* use memory for this page */ }
-  return lastOutside;
-}
+let open, request = 0;
 
 function control(cls, text, name) {
   const button = el("button",cls,text);
   button.setAttribute("aria-label",name);
   return button;
-}
-
-function options(select, league, same, value) {
-  const divisions = el("optgroup");
-  divisions.label = "Divisions";
-  const groups = [];
-  for (const d of league.divisions) {
-    divisions.append(new Option(d.name,d.id));
-    if (same) {
-      const group = el("optgroup");
-      group.label = d.name;
-      for (const code of d.teams) group.append(new Option(league.teamById.get(code).name,code));
-      groups.push(group);
-    }
-  }
-  select.replaceChildren(new Option(same ? "All teams" : "All divisions",""),divisions,...groups);
-  select.setAttribute("aria-label",same ? "Follow a division or team" : "Follow a division");
-  select.value = value;
 }
 
 export async function openRotation(league, year, mine, {focusStandings=false}={}) {
@@ -96,33 +70,32 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
   if (ticket !== request) return;
   const years = index.map(e=>e.season);
   const first = years[0], last = years.at(-1);
-  let position = Math.max(0, years.indexOf(year)), base = Math.min(years[position],last-5);
+  let position = Math.max(0,years.indexOf(year)), base = Math.min(years[position],last-5);
   const previous = control("rot-step","‹","Previous season"), next = control("rot-step","›","Next season");
   const yearText = el("strong","rot-year"), stepper = el("div","lr-year",previous,yearText,next);
-  const status = el("span","rot-status lr-key"), summary = el("small");
-  const again = el("button","sr-next"), center = el("div","lr-center",status,stepper,summary,again);
-  const inline = el("div","ha-inline");
+  yearText.setAttribute("aria-live","polite");
+  const key = el("b","lr-key"), status = el("small","rot-status");
+  const center = el("div","lr-center",key,stepper,status);
   const close = control("rot-close","×","Close");
-  close.autofocus = true; // Leave native arrow navigation to an intentionally focused picker.
+  close.autofocus = true;
   const picker = el("select");
-  const top = el("div","rot-top",el("span","rot-ic big","⟳"),el("b","","Division Rotation"),picker,close);
-  const nav = el("div","lr-nav"), view = el("div","lr-about");
-  nav.setAttribute("role","group");
-  nav.setAttribute("aria-label","Matchup type");
-  view.setAttribute("aria-live","polite");
-  const modes = {cross:"AFC vs NFC",same:"Same conference",extra:"17th game"};
-  const tabs = {};
+  picker.setAttribute("aria-label","Follow a division");
+  picker.append(new Option("All divisions",""));
+  for (const conf of league.conferences) {
+    const group = el("optgroup");
+    group.label = conf.id;
+    for (const d of league.divisions) if (d.conference===conf.id) group.append(new Option(d.name,d.id));
+    picker.append(group);
+  }
+  const top = el("div","rot-top",el("b","","Division rotation"),picker,close);
+  const view = el("div","lr-about"), guide = el("p","lr-guide");
   const models = new Map(), seasons = new Map();
   let history = null, model = null, sequence = 0;
-  // Only the wheels inherit the schedule filter. An explicit choice in this
-  // dialog, including "" for All teams, takes precedence across tabs.
-  const scheduleDivision = league.divisionById.has(mine) ? mine : "";
-  let chosenDivision = null;
-  let team = "", mode = focusStandings ? "same" : "extra", expanded = null;
-  function selectedDivision() {
-    return chosenDivision ?? (mode === "same" ? "" : scheduleDivision);
-  }
-  const wheel = rotationWheel(league,focusStandings ? "AFC" : outsideConference(),id=>follow(id===selectedDivision() ? "" : id),changeYear);
+  // A fresh opening reads Your Teams. The isolated tour stays league-wide.
+  // Manual choices, including clearing the picker, live only in this dialog.
+  let picked = !focusStandings && league.divisionById.has(mine) ? mine : "";
+  let expanded = null;
+  const wheel = rotationWheel(league,follow,changeYear);
   wheel.dial.append(center);
   const archive = el("details","rot-years",el("summary","","All matchups and return years"));
   const loading = el("p","rot-loading","Loading season…");
@@ -130,94 +103,50 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
   const missing = el("div","rot-missing");
   missing.setAttribute("role","status");
   missing.hidden = true;
-  const scroll = el("div","rot-scroll",nav,missing,wheel.dial,inline,view,archive);
+  const scroll = el("div","rot-scroll",missing,wheel.dial,guide,view,archive);
   scroll.hidden = picker.disabled = true;
   const dlg = el("dialog","rot-dialog rotation",top,loading,scroll);
   dlg.setAttribute("aria-label","Division rotation");
   dlg.setAttribute("aria-busy","true");
-  for (const [key,label] of Object.entries(modes)) {
-    const b = tabs[key] = el("button","",label);
-    b.dataset.mode = key;
-    b.addEventListener("click",()=> {
-      if (key === mode || !model) return;
-      mode = key;
-      if (mode === "same") base = Math.min(model.year,last-5);
-      resetExpansion();
-      render();
-    });
-    nav.append(b);
-  }
 
-  function resetExpansion() {
-    const picked = selectedDivision();
-    expanded = picked && !team ? {id:picked,other:null} : null;
-  }
-  function follow(value) {
-    team = league.teamById.has(value) ? value : "";
-    chosenDivision = team ? league.teamById.get(team).division : value;
-    resetExpansion();
-    render();
-  }
-  function expand(item) { expanded = item; render(); }
-  function showPair(kind,x,y) {
-    chosenDivision = selectedDivision() === y ? y : x;
-    mode = kind === "interconference_17th" ? "extra" : kind === "interconference_rotation" ? "cross" : "same";
-    team = "";
-    expanded = {id:chosenDivision, other:chosenDivision === y ? x : y};
+  function follow(id) {
+    picked = id;
+    expanded = null;
     archive.open = false;
     render();
     scroll.scrollTop = 0;
-    tabs[mode].focus({preventScroll:true});
   }
-  function updateReturn() {
-    const angle = wheelAngle(model,mode);
-    const repeats = [...models.values()].filter(s=>s.year!==model.year && wheelAngle(s,mode)===angle)
-      .sort((a,b)=>a.year-b.year);
-    const target = repeats.find(s=>s.year>model.year) ?? repeats.at(-1);
-    again.hidden = !target;
-    if (target) {
-      const prefix = !missing.hidden ? "View " : target.year > model.year ? "Next " : "Previous ";
-      again.textContent = prefix + target.year;
-      again.onclick = ()=>changeYear(target.year);
-    }
+  function expand(other) {
+    expanded = other;
+    render();
+    if (expanded) view.querySelector(".tm-block")?.scrollIntoView({block:"nearest"});
+  }
+  function showPair(kind,x,y) {
+    picked = picked===y ? y : x;
+    expanded = picked===y ? x : y;
+    archive.open = false;
+    render();
+    const active = view.querySelector('[aria-expanded="true"]');
+    if (active) active.focus();
   }
   function render() {
     const restore = document.activeElement?.dataset?.focus;
     const m = model;
-    const hasExtra = wheelAngle(m,"extra") != null;
-    if (mode === "extra" && !hasExtra) mode = "cross";
-    const same = mode === "same";
-    const picked = selectedDivision();
-    const value = same && team ? team : picked;
-    if (picker.dataset.options !== m.year + mode) {
-      options(picker,m.league,same,value);
-      picker.dataset.options = m.year + mode;
-    } else picker.value = value;
-    dlg.dataset.view = mode;
-    tabs.extra.disabled = !hasExtra;
-    tabs.extra.title = hasExtra ? "" : "No 17th game this season";
-    for (const [k,b] of Object.entries(tabs)) b.setAttribute("aria-pressed", k === mode);
+    picker.value = picked;
+    const d = m.league.divisionById.get(picked);
+    key.textContent = d?.name ?? "AFC vs NFC";
+    key.dataset.conf = d?.conference ?? "";
     yearText.textContent = m.year;
     status.textContent = m.status === "projected" ? "Projected" : m.status === "final" ? "Played" : "Season";
-    inline.hidden = !same;
-    if (same && stepper.parentElement !== inline) inline.append(stepper,status);
-    if (!same && stepper.parentElement !== center) center.replaceChildren(status,stepper,summary,again);
-    wheel.update(m,mode,picked,models);
+    wheel.update(m,picked);
+    guide.textContent = picked ? "Top pair · Four games each, two home and two away" : "Tap a division to follow both rotations.";
     view.replaceChildren();
-    const state = {model:m, models, mode, picked, team, base, expanded, changeYear, follow, expand};
-    if (same) sameConference(view,state);
-    else if (wheel.dial.hidden) view.append(el("p","","Division pairings unavailable for this season."));
-    else {
-      const host = m.league.divisions.find(d=>m.byDivision.get(d.id).extraSite==="home");
-      summary.textContent = mode === "cross" ? "2 home · 2 away" : host.conference + " hosts";
-      updateReturn();
-      interconference(view,state);
-    }
+    rotationDetails(view,{model:m,models,picked,base,expanded,changeYear,expand,incomplete:!missing.hidden});
     archive.querySelector(".rot-body")?.remove();
     archive.append(seasonBody(m.league,seasons.get(m.year),picked,history,showPair));
     if (restore) {
       const control = [...view.querySelectorAll("[data-focus]")].find(b=>b.dataset.focus===restore);
-      (control ?? tabs[mode]).focus({preventScroll:!restore.startsWith("season-")});
+      (control ?? close).focus({preventScroll:true});
     }
   }
 
@@ -238,22 +167,27 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
     history = rotationHistory(league,[...seasons.values()]);
   }
 
+  function setPosition(n) {
+    const focused = document.activeElement;
+    position = Math.max(0,Math.min(index.length-1,n));
+    previous.disabled = position === 0;
+    next.disabled = position === index.length-1;
+    if (focused === previous && previous.disabled) next.focus({preventScroll:true});
+    if (focused === next && next.disabled) previous.focus({preventScroll:true});
+  }
+
   // Display the requested year first. Load return years independently, so a
   // missing archive cannot block the current schedule or undo a rapid step.
   async function show(n) {
-    position = Math.max(0,Math.min(index.length-1,n));
+    setPosition(n);
     const entry = index[position], token = ++sequence;
-    previous.disabled = position === 0;
-    next.disabled = position === index.length-1;
     let season;
     try {
       season = await loadSeason(entry);
     } catch (err) {
       if (!dlg.open || token !== sequence) return;
       if (!model) { dlg.close(); throw err; }
-      position = years.indexOf(model.year);
-      previous.disabled = position === 0;
-      next.disabled = position === index.length-1;
+      setPosition(years.indexOf(model.year));
       missing.hidden = false;
       missing.textContent = "Unable to load "+entry.season+". Choose another season or retry.";
       return;
@@ -263,8 +197,16 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
       seasons.set(entry.season,season);
       if (history) rebuildHistory();
     }
-    model = models.get(entry.season) ?? read(season);
-    base = Math.max(first,Math.min(model.year,Math.max(base,model.year-5)));
+    const nextModel = models.get(entry.season) ?? read(season);
+    // Preserve the six-season same-conference comparison. Cross-conference
+    // details only apply while the same opponent occupies the same slot.
+    if (model && expanded && expanded.slice(0,3)!==picked.slice(0,3)) {
+      const role = model.byDivision.get(picked).cross===expanded ? "cross" : "extra";
+      if (nextModel.byDivision.get(picked)[role]!==expanded) expanded = null;
+    }
+    model = nextModel;
+    const comparing = expanded && expanded.slice(0,3)===picked.slice(0,3);
+    base = comparing ? Math.max(first,Math.min(model.year,Math.max(base,model.year-5))) : Math.min(model.year,last-5);
     render();
     picker.disabled = scroll.hidden = false;
     loading.remove();
@@ -272,7 +214,7 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
   }
   function changeYear(y) {
     const n = years.indexOf(y);
-    if (n >= 0) show(n);
+    return n < 0 ? false : show(n);
   }
   picker.addEventListener("change",()=>follow(picker.value));
   previous.addEventListener("click",()=>show(position-1));
@@ -309,7 +251,6 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
   document.body.append(dlg);
   open = dlg;
   dlg.showModal();
-  resetExpansion();
   await show(position);
   if (!dlg.open) return;
   Promise.allSettled(index.map(loadSeason)).then(results=>{

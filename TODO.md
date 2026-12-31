@@ -1,5 +1,30 @@
 # Stadium Season backlog
 
+## Review 19 · Linked division wheel
+
+19B–E were design studies. 19F–G approved the linked rings and curved labels. 19I requests release and supersedes 19A’s starting view when the active teams share a division. Isolated build in `release-rotation` on `feature/linked-rotation-2193` from #161 at `49e148bc`. Main, live homepage and wheel script matched on entry.
+
+### What to test
+
+Use 320, 375, 412 and 1280 px. Start in Explore → Division Rotation in 2026.
+
+- [x] **19I.1 · Initial division.** Try Chicago, Chicago with Green Bay, Buffalo, mixed divisions and no selection. Follow one unambiguous division from Your Teams. Favorites alone should not select one. Change the division or clear it, then reopen. The underlying filters must stay intact. The tour stays neutral.
+- [x] **19I.2 · Year control.** Follow NFC North. From 2026 to 2027 the inner ring moves from NFC South to NFC West and the outer from AFC East to AFC West. Reverse, drag either ring, or use arrow keys. Keep curved labels upright and return to the same division.
+- [x] **19I.3 · Matchups.** Expand the full divisions and same-place games. Check host repeats, 2026 Jaguars at Bears, unnamed projected slots, no 17th game in 2020, the 2022 cancellation and the return-year list.
+
+### Local verification
+
+- **Pass · 19I.1–3.** Chromium at all four widths opened on NFC North for CHI and CHI+GB, AFC East for BUF and All divisions for mixed or empty selections. Overrides stayed local. Touch dragging, keyboard reversal at both year limits, home and away lists, return years and recovery after a missing 2030 file passed. The 27-season model, all 216 division-seasons, archive rotation, intro and asset checks passed.
+- **Retested.** Corrected the neutral 17th-game explanation, restored keyboard focus and return-year navigation, and separated the away and home names. The jump to 2030 now starts a new six-year comparison there.
+- **Release checkpoint.** Owner approved publication, merge and Pages deployment for the linked wheel tested at local commit `7750f7d`. Check the PR and Pages run for the release result. Physical devices untested.
+
+### Deferred work
+
+- [ ] **19I.4 · Existing tour badge.** The full tour UI check fails on slide 2. The sign-in number extends 2 px above its frame at 375 px on both main and the branch. Keep the assertion. The isolated slide 3 checks passed at all four widths with no division selected.
+- [ ] **19H · Division history. Backlog only.** Keep the season arrows for one-year steps. Add a compact, optional “Division history” control with previous and next arrows that jump to changes in the division. Start with the 2002 realignment. From NFC North, step back to the final NFC Central season (2001). Show the four clubs that stayed together and Tampa Bay joining NFC South. Explain the shift from eight division games to six for each of the four continuing clubs. Next returns to the modern alignment. Restore the original season on exit.
+  - Reuse the dated roster lookup and comparison in `js/results.js` and `js/match-alignment.js`. Verify against the NFL [2001](https://www.nfl.com/standings/division/2001/REG) and [2002](https://www.nfl.com/standings/division/2002/REG) standings. Show actual era names, members, departures and arrivals. For divisions assembled from several others, show the split instead of assigning an arbitrary predecessor.
+  - Separate research follow-up for older schedule rules and explanatory text. Use documented formats or observed matchups and label uncertainty. Never carry the modern rotation or the 17th game backward. No historical control or production changes authorized.
+
 ## Review 19 · Same conference starting view
 
 Owner approved 19A for both the tour and the regular view, including when a team is selected. Local build in `build-eras-19` on `feature/eras-19-2193` from #160 at `f329ab4`. The live homepage matched main. Preserve stadium card news and the Round 18 release record. Publication, merge and deployment remain separate.

@@ -144,9 +144,9 @@ with sync_playwright() as pw:
         assert rotation.locator(".rot-top").evaluate("n => getComputedStyle(n).backgroundColor") == "rgb(1, 51, 105)"
         expect(rotation.locator(".lr-about .rot-standings-description")).to_be_visible()
         expect(rotation.locator("select")).to_have_value("")
-        expect(rotation.locator(".ha-dir")).to_have_count(8)
-        expect(rotation.locator(".ha-expanded")).to_have_count(0)
-        expect(rotation.locator(".ha-table [aria-expanded=true]")).to_have_count(0)
+        expect(rotation.locator(".lr-tile")).to_have_count(8)
+        expect(rotation.locator("select option")).to_have_count(9)
+        expect(rotation.locator(".tm-block")).to_have_count(0)
         if os.getenv("TOUR_SCREENSHOTS"):
             page.screenshot(path=f"/tmp/stadium-rotation-{width}.png")
         tour.get_by_role("button", name="Next", exact=True).click()
