@@ -113,9 +113,16 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
   const modes = {cross:"AFC vs NFC",same:"Same conference",extra:"17th game"};
   const tabs = {};
   const models = new Map(), seasons = new Map();
-  let history = null, model = null, sequence = 0, picked = league.divisionById.has(mine) ? mine : "";
+  let history = null, model = null, sequence = 0;
+  // Only the wheels inherit the schedule filter. An explicit choice in this
+  // dialog, including "" for All teams, takes precedence across tabs.
+  const scheduleDivision = league.divisionById.has(mine) ? mine : "";
+  let chosenDivision = null;
   let team = "", mode = focusStandings ? "same" : "extra", expanded = null;
-  const wheel = rotationWheel(league,focusStandings ? "AFC" : outsideConference(),id=>follow(id===picked ? "" : id),changeYear);
+  function selectedDivision() {
+    return chosenDivision ?? (mode === "same" ? "" : scheduleDivision);
+  }
+  const wheel = rotationWheel(league,focusStandings ? "AFC" : outsideConference(),id=>follow(id===selectedDivision() ? "" : id),changeYear);
   wheel.dial.append(center);
   const archive = el("details","rot-years",el("summary","","All matchups and return years"));
   const loading = el("p","rot-loading","Loading season…");
@@ -142,20 +149,21 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
   }
 
   function resetExpansion() {
+    const picked = selectedDivision();
     expanded = picked && !team ? {id:picked,other:null} : null;
   }
   function follow(value) {
     team = league.teamById.has(value) ? value : "";
-    picked = team ? league.teamById.get(team).division : value;
+    chosenDivision = team ? league.teamById.get(team).division : value;
     resetExpansion();
     render();
   }
   function expand(item) { expanded = item; render(); }
   function showPair(kind,x,y) {
+    chosenDivision = selectedDivision() === y ? y : x;
     mode = kind === "interconference_17th" ? "extra" : kind === "interconference_rotation" ? "cross" : "same";
-    picked = picked === y ? y : x;
     team = "";
-    expanded = {id:picked, other:picked === y ? x : y};
+    expanded = {id:chosenDivision, other:chosenDivision === y ? x : y};
     archive.open = false;
     render();
     scroll.scrollTop = 0;
@@ -179,6 +187,7 @@ export async function openRotation(league, year, mine, {focusStandings=false}={}
     const hasExtra = wheelAngle(m,"extra") != null;
     if (mode === "extra" && !hasExtra) mode = "cross";
     const same = mode === "same";
+    const picked = selectedDivision();
     const value = same && team ? team : picked;
     if (picker.dataset.options !== m.year + mode) {
       options(picker,m.league,same,value);

@@ -1,4 +1,4 @@
-"""Round 18 division rotation. Run against the static site with ROTATION_PORT (8124)."""
+"""Division rotation. Run against the static site with ROTATION_PORT (8124)."""
 import os
 from playwright.sync_api import sync_playwright, expect
 
@@ -23,6 +23,11 @@ with sync_playwright() as pw:
             page.goto(url + "#" + query)
             page.locator("#rotation-open").click()
             expect(dlg).to_be_visible()
+        def check_all_teams():
+            expect(follow).to_have_value("")
+            expect(q(".ha-dir")).to_have_count(8)
+            expect(q(".ha-expanded")).to_have_count(0)
+            expect(q(".ha-table [aria-expanded=true]")).to_have_count(0)
         def check_width():
             assert dlg.evaluate("""d => [d,...d.querySelectorAll('.rot-scroll,.lr-nav,.ha-row,.tm-full,.tm-row,.rot-top,.lr-about')]
                 .every(el=>el.scrollWidth<=el.clientWidth+1)"""), width
@@ -109,7 +114,7 @@ with sync_playwright() as pw:
             tap_top(ring)
             expect(q(".tm-schedule")).to_have_count(0)
         mode("same").click()
-        expect(q(".ha-dir")).to_have_count(8)
+        check_all_teams()
         q('[data-division="NFC-N"] [data-kind=home]').click()
         expect(q(".lr-strip button")).to_have_count(6)
         expect(q(".lr-strip button").first).to_have_text("2030Home")
@@ -129,11 +134,41 @@ with sync_playwright() as pw:
         expect(year).to_have_text("2026")
         assert order()!=first
         q(".rot-close").click()
+        # A schedule filter can guide the wheels without narrowing Same conference.
+        for code, division in (("CHI", "NFC-N"), ("BUF", "AFC-E")):
+            launch("season=2026&teams=" + code)
+            expect(follow).to_have_value(division)
+            mode("same").click()
+            check_all_teams()
+            mode("cross").click()
+            expect(follow).to_have_value(division)
+            mode("same").click()
+            check_all_teams()
+            follow.select_option(division)
+            expect(q(".ha-expanded")).to_have_count(1)
+            expect(q(".ha-dir")).to_have_count(1)
+            mode("extra").click()
+            mode("same").click()
+            expect(follow).to_have_value(division)
+            follow.select_option("")
+            check_all_teams()
+            mode("extra").click()
+            expect(follow).to_have_value("")
+            q(".rot-close").click()
+            assert page.url.endswith("teams=" + code)
+            page.locator("#rotation-open").click()
+            expect(follow).to_have_value(division)
+            mode("same").click()
+            check_all_teams()
+            q(".rot-close").click()
         launch("season=2020&teams=CHI")
         expect(year).to_have_text("2020")
         expect(follow).to_have_value("NFC-N")
         expect(mode("extra")).to_be_disabled()
         expect(q(".tm-schedule")).to_have_count(4)
+        mode("same").click()
+        check_all_teams()
+        mode("cross").click()
         q(".rot-step").last.click()
         expect(year).to_have_text("2021")
         mode("extra").click()
