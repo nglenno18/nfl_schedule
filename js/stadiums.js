@@ -187,11 +187,10 @@ export function renderStadiumPanel(league, opts) {
 
   // What a tap on the map does: games at a stadium, or games against its team.
   let mode = sessionStorage.getItem("nfl-schedule:map-mode") === "vs" ? "vs" : "at";
-  const seg = el("div", "st-mode");
+  const seg = el("div", "st-mode st-map-choice");
   seg.setAttribute("role", "radiogroup");
   seg.setAttribute("aria-label", "Tapping the map shows");
-  seg.append(el("span", "muted", "Tap the map for:"));
-  for (const [m, text] of [["at", "Games at this stadium"], ["vs", "Games vs this team"]]) {
+  for (const [m, text] of [["at", "Games at this Stadium"], ["vs", "Games vs this Team"]]) {
     const b = el("button", `pchip${mode === m ? " on" : ""}`, text);
     b.type = "button";
     b.setAttribute("role", "radio");
@@ -230,7 +229,7 @@ export function renderStadiumPanel(league, opts) {
     pickVs.append(og);
   }
   pickVs.addEventListener("change", () => { if (pickVs.value) onToggleVs(pickVs.value); });
-  // Only offered in "Games vs this team" mode; picking stadiums doesn't need it.
+  // Only offered in "Games vs this Team" mode; picking stadiums doesn't need it.
   pickVs.hidden = mode !== "vs";
   box.append(pickVs);
 

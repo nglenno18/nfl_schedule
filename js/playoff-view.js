@@ -378,7 +378,13 @@ function rootFor(A) {
   const sw = gameSwing(A, ctx.goal);
   const R = ctx.P.remaining;
   const rows = R.map((g, i) => ({ g, i, s: sw[i] })).filter((r) => r.s).map((r) => ({ ...r, d: Math.abs(r.s[0] - r.s[1]) }))
+    // Smaller swings fall within simulation noise. Filter before pagination.
+    .filter(r => r.d >= 0.02)
     .sort((x, y) => y.d - x.d || (x.g.week ?? 99) - (y.g.week ?? 99));
+  if (!rows.length) {
+    card.append(el("p", "pp-hint muted", "No remaining game changes these odds by 2 percentage points or more."));
+    return card;
+  }
   const ul = el("ul");
   const SHOW = 6;
   rows.forEach((r, k) => {
@@ -397,16 +403,13 @@ function rootFor(A) {
   return card;
 }
 
-function rowFor({ g, s, d }) {
+function rowFor({ g, s }) {
   const [ifHome, ifAway] = s;
   const fav = ifHome >= ifAway ? g.home : g.away;
   const other = fav === g.home ? g.away : g.home;
   const [hi, lo] = ifHome >= ifAway ? [ifHome, ifAway] : [ifAway, ifHome];
   const own = g.home === ctx.team || g.away === ctx.team;
-  // Differences this small are within the simulation's noise.
-  const what = d < 0.02
-    ? el("span", "pp-what", el("span", null, `${teamName(g.away)} at ${teamName(g.home)}`), el("span", "pp-delta none", "Doesn't matter"))
-    : el("span", "pp-what",
+  const what = el("span", "pp-what",
       el("span", null, el("b", null, teamName(fav)), own && fav === ctx.team ? " win" : ` over ${teamName(other)}`),
       el("span", "pp-delta", `${pctText(hi)} if so, ${pctText(lo)} if not`));
   const pick = el("span", "pp-pick");
