@@ -409,16 +409,16 @@ button.cell:hover { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-next.been { color: #2e9d5b; display: block; }
 .st-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.4rem 0; }
 .st-map-choice {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch;
-  gap: 4px; padding: 4px; margin: .65rem auto; max-width: 32rem;
-  background: var(--chip); border: 1px solid var(--line); border-radius: 1.65rem;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0; max-width: 24rem; margin: 0 auto .35rem; border-bottom: 1px solid var(--line);
 }
-.st-map-choice .pchip {
-  min-height: 44px; padding: .35rem .55rem; font-size: .85rem; font-weight: 600;
-  line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere;
+.st-map-choice button {
+  background: transparent; color: var(--muted); border: 0; border-radius: 0;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; padding: .25rem .125rem;
+  min-height: 36px; font: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer;
 }
-.st-map-choice .pchip.on { font-weight: 750; box-shadow: 0 2px 4px #0002; }
-.st-map-choice .pchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.st-map-choice button.on { color: var(--accent); border-bottom-color: currentColor; }
+.st-map-choice button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .st-vs-select { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; min-height: 2.5rem; max-width: 100%; margin-bottom: 0.3rem; }
 
 /* which divisions the team plays this season: a row per matchup type with a

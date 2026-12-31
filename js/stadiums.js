@@ -190,8 +190,8 @@ export function renderStadiumPanel(league, opts) {
   const seg = el("div", "st-mode st-map-choice");
   seg.setAttribute("role", "radiogroup");
   seg.setAttribute("aria-label", "Tapping the map shows");
-  for (const [m, text] of [["at", "Games at this Stadium"], ["vs", "Games vs this Team"]]) {
-    const b = el("button", `pchip${mode === m ? " on" : ""}`, text);
+  for (const [m, text] of [["at", "At this stadium"], ["vs", "Vs this team"]]) {
+    const b = el("button", mode === m ? "on" : "", text);
     b.type = "button";
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", String(mode === m));
@@ -229,7 +229,7 @@ export function renderStadiumPanel(league, opts) {
     pickVs.append(og);
   }
   pickVs.addEventListener("change", () => { if (pickVs.value) onToggleVs(pickVs.value); });
-  // Only offered in "Games vs this Team" mode; picking stadiums doesn't need it.
+  // Only offered in "Vs this team" mode; picking stadiums doesn't need it.
   pickVs.hidden = mode !== "vs";
   box.append(pickVs);
 

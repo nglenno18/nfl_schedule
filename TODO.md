@@ -2,7 +2,8 @@
 
 ## Cheer Chart and map controls · ui/cheer-map-04d48 · 7b0022c3
 
-- [x] Isolated Chromium checks passed for 0, 1, 6 and 7 relevant games, expansion and map switching in light and dark at 320, 375, 412 and 1280 px. Local source subset only. Publication pending.
+- [x] Isolated Chromium checks passed for 0, 1, 6 and 7 relevant games, expansion and map switching in light and dark at 320, 375, 412 and 1280 px. Deployed via #163.
+- [x] Compact map controls on ui/compact-map-04d48 from 65b3e218. Isolated Chromium checks passed for 36px height, alignment and switching at 320, 375, 412 and 1280px in both themes. Pending publication.
 - [ ] Resolve misleading All games label for team-filtered venue counts. Houlihan’s in 1996 had eight regular-season games including one Packers visit.
 - [ ] Review display rights and coverage for Tampa Bay’s Bucco Bruce through 1996, the flag starting in 1997 and Super Bowl XXXI artwork for the 1996 bracket.
 
