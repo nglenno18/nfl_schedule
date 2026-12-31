@@ -66,6 +66,8 @@ globalThis.document = Object.assign(new EventTarget(), {
   querySelector: selector => document.body.querySelector(selector),
 });
 globalThis.window = new EventTarget();
+window.matchMedia = () => ({matches:true});
+globalThis.cancelAnimationFrame = () => {};
 globalThis.location = new URL("https://example.test/nfl_schedule/?s=private&by=Nolan#season=current&teams=GB");
 globalThis.history = { state: null, replaceState(_, __, value) { globalThis.location = new URL(value, location.origin); } };
 let clipboard = "", blockClipboard = false;
