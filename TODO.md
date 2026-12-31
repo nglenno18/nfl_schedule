@@ -1,5 +1,11 @@
 # Stadium Season backlog
 
+## Cheer Chart and map controls · ui/cheer-map-04d48 · 7b0022c3
+
+- [x] Isolated Chromium checks passed for 0, 1, 6 and 7 relevant games, expansion and map switching in light and dark at 320, 375, 412 and 1280 px. Local source subset only. Publication pending.
+- [ ] Resolve misleading All games label for team-filtered venue counts. Houlihan’s in 1996 had eight regular-season games including one Packers visit.
+- [ ] Review display rights and coverage for Tampa Bay’s Bucco Bruce through 1996, the flag starting in 1997 and Super Bowl XXXI artwork for the 1996 bracket.
+
 ## Review 19 · Linked division wheel
 
 19B–E were design studies. 19F–G approved the linked rings and curved labels. 19I requests release and supersedes 19A’s starting view when the active teams share a division. Isolated build in `release-rotation` on `feature/linked-rotation-2193` from #161 at `49e148bc`. Main, live homepage and wheel script matched on entry.
