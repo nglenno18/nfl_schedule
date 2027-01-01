@@ -1,5 +1,9 @@
 # Stadium Season backlog
 
+## Selected matchup first · feat/selected-host-a62c2 · 462d657
+
+- [x] Lead with the selected pairing, host and eligible odds for standings and 17th games. Keep full rotation below, including home and away assignments. Verified mobile and desktop, 2027 CLE–IND and CHI–CLE, later hosts without estimates, and a neutral site. Local checks passed.
+
 ## Projected cells · feat/conditional-cells-a62c2 · 7521b9f
 
 - [x] Restore division cells for distant 17th games. Keep percentages for ordinary standings and 17th games in the following season after every team has played 12 games. Verify the 2027 Cleveland–Chicago and Cleveland–Indianapolis estimates and 2031 division cells in both searches.

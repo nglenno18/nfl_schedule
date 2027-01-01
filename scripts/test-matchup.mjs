@@ -53,3 +53,21 @@ for (const season of seasons) {
   }
 }
 console.log("Matchup data checks passed");
+
+// Search context narrows the rotation without changing a conditional slot.
+const slot = division => ({division,finish:"same"});
+const projected = {season:2027,seasonStatus:"projected",type:"REG"};
+const colts = {...projected,home:"CLE",away:slot("AFC-S"),matchup:"conference_standings",
+  rotationPicks:["IND"],rankNotes:[{opponent:"IND",kind:"possible",estimate:"55%"}]};
+const indy = matchupModel(league,colts,seasons);
+assert.deepEqual(indy.selected.map(r=>[r.away,r.home,r.odds]),[["IND","CLE","55%"]]);
+assert.equal(indy.guaranteed.find(g=>g.season===2029).home,"IND");
+assert.equal(indy.guaranteed.find(g=>g.season===2026).home,"CLE");
+assert.equal(colts.away.finish,"same");
+const bears = {...projected,away:"CHI",home:slot("AFC-N"),matchup:"interconference_17th",rotationPicks:["CLE"]};
+const chicago = matchupModel(league,bears,seasons);
+assert.equal(chicago.selected[0].home,"CLE");
+assert.equal(chicago.guaranteed.find(g=>g.season===2033).home,"CHI");
+assert.equal(matchupModel(league,{...bears,rotationPicks:["CLE","BAL"]},seasons).selected.length,2);
+assert.equal(matchupModel(league,{...bears,rotationPicks:undefined},seasons).selected.length,4);
+assert.equal(matchupModel(league,{...colts,season:2028,rankNotes:undefined},seasons).selected[0].odds,undefined);

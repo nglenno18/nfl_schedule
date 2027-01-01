@@ -1,3 +1,4 @@
+import { rankSearch } from "./rank-search.js";
 import { rotationHistory, laterPairings, chip } from "./rotation.js";
 import { loadSeasonIndex, loadSeason, MATCHUP_LABELS } from "./data.js";
 import { paintTeam } from "./colors.js";
@@ -21,24 +22,34 @@ export function matchupModel(league, game, seasons) {
   const annual = x === y, cross = x.conference !== y.conference;
   const kind = annual ? "division" : cross ? "interconference_rotation" : "conference_rotation";
   const slot = cross ? "interconference_17th" : "conference_standings";
-  const guaranteed = [], conditional = [], pairingYears = [];
+  // Apply the search only to this preview. The actual game stays unresolved.
+  const pending = typeof game.home !== "string" || typeof game.away !== "string";
+  const candidates = typeof game.home === "string" ? x.teams : y.teams;
+  const picks = game.rotationPicks ?? game.rankNotes?.map(n=>n.opponent) ?? candidates;
+  const selected = (pending ? picks.filter(id=>candidates.includes(id)) : [null]).map(id=>{
+    const note = game.rankNotes?.find(n=>n.opponent===id);
+    const odds = note?.kind==="out" ? "Ruled out" : note?.kind==="locked" ? "Clinched" : note?.estimate;
+    return {home:pending && typeof game.home!=="string" ? id : game.home,
+      away:pending && typeof game.away!=="string" ? id : game.away, odds};
+  });
+  const matches = g => selected.some(pair=>samePair(pair,g));
+  const guaranteed = [], conditional = [];
   if (!annual) {
     const history = rotationHistory(league,seasons);
-    pairingYears.push(...laterPairings(history,kind,x,y,0).map(r=>r.year));
     for (const row of laterPairings(history,slot,x,y,0)) {
       const s = seasons.find(s=>s.season===row.year);
       conditional.push({ ...row, projected:s.status==="projected",
-        meeting:s.games.find(g=>g.matchup===slot && samePair(game,g)) });
+        meeting:s.games.find(g=>g.matchup===slot && matches(g)) });
     }
   }
   for (const s of seasons) {
     for (const g of s.games) {
-      if (g.matchup === kind && (!g.type || g.type==="REG") && samePair(game,g))
+      if (g.matchup === kind && (!g.type || g.type==="REG") && matches(g))
         guaranteed.push({...g,season:s.season,seasonStatus:s.status});
     }
   }
   guaranteed.sort((a,b)=>a.season-b.season || (a.date??"").localeCompare(b.date??""));
-  return {x,y,annual,cross,guaranteed,conditional,pairingYears};
+  return {x,y,annual,cross,guaranteed,conditional,selected,pending};
 }
 
 // A playoff result may have only its season and round. Never invent a kickoff.
@@ -120,38 +131,52 @@ export function rotation(league,game,seasons) {
     return box;
   }
   if(game.type==="POST")box.append(el("p","muted","Regular-season rotation only. Playoff matchups depend on postseason results and seeding."));
-  const {x,y,annual,cross,guaranteed,conditional} = model;
-  box.append(el("div","pr-pair",chip(x),...(annual ? [] : [" ↔ ",chip(y)])),
-    el("p","muted",annual ? "Every season · Home and away" :
-      "Guaranteed · Full division every " + (cross ? 4 : 3) + " seasons"));
+  const {x,y,annual,cross,guaranteed,conditional,selected,pending} = model;
   const year = n => el("span","match-year",String(n),el("small","",
     n===game.season ? "Selected" : n<game.season ? "Prior" : "Later"));
   const rowClass = n => "match-row" + (n===game.season ? " current" : "");
-  if (guaranteed.length) box.append(el("div","match-row muted",...["Season","Away","","Home"].map(t=>el("span","",t))));
-  else {
-    box.append("Team assignments unavailable until opponents are known.");
-    for (const n of model.pairingYears) {
-      const projected = seasons.find(s=>s.season===n).status==="projected";
-      box.append(el("div",rowClass(n),year(n),el("span","match-slot",
-        projected ? "Projected rotation" : "Full rotation")));
+  const isSelected = g => game.type!=="POST" && g.season===game.season &&
+    g.home===game.home && g.away===game.away;
+  const scheduled = g => el("div",rowClass(g.season),year(g.season),badge(league,g.away),"@",badge(league,g.home),
+    el("small","match-venue",(g.seasonStatus==="projected" ? "Projected · " : "")+venue(league,g)));
+
+  if (game.type!=="POST" && game.type!=="PRE") {
+    const label = MATCHUP_LABELS[game.matchup] ?? "Regular season";
+    const choices = el("div","match-choices",
+      el("small","muted",label+(pending ? " · Conditional" : "")));
+    const commonHome = selected.length>1 && selected.every(pair=>pair.home===game.home);
+    if (commonHome) choices.append(el("small","match-host",league.teamById.get(game.home).location+" hosts"));
+    for (const pair of selected) {
+      const host = league.teamById.get(pair.home);
+      const line = el("div","match-choice",badge(league,pair.away),"@",badge(league,pair.home));
+      if (pair.odds) line.append(el("strong","match-odds",pair.odds));
+      choices.append(line);
+      if (!commonHome) choices.append(el("small","match-host",
+        (game.neutral || game.venue?.neutral) ? host.name+" designated home · Neutral site" : host.location+" hosts"));
     }
+    if (!pending && game.venue?.name) choices.append(el("small","muted",game.venue.name));
+    box.append(el("div","match-row current match-selected",year(game.season),choices));
   }
-  for (const g of guaranteed) {
-    const row = el("div",rowClass(g.season),year(g.season),badge(league,g.away),"@",badge(league,g.home),
-      el("small","match-venue",(g.seasonStatus==="projected" ? "Projected · " : "")+venue(league,g)));
-    box.append(row);
+  box.append(el("div","pr-pair",chip(x),...(annual ? [] : [" ↔ ",chip(y)])),
+    el("p","muted",annual ? "Every season · Home and away" :
+      "Full division rotation · Every " + (cross ? 4 : 3) + " seasons"));
+  const others = guaranteed.filter(g=>!isSelected(g));
+  if (others.length) {
+    box.append(el("div","match-row muted",...["Season","Away","","Home"].map(t=>el("span","",t))));
+    for (const g of others) box.append(scheduled(g));
   }
   if (conditional.length) {
     box.append(el("h4","",cross ? "Conditional · 17th game" : "Conditional · Same-conference standings"),
-      el("p","muted","These divisions pair teams with matching finishes from the previous season. Only a matching finish produces this game."));
+      el("p","muted","Teams must finish in the same division place the previous season."));
     for (const c of conditional) {
-      const g = c.meeting;
-      if (g && !c.projected) {
-        box.append(el("div",rowClass(c.year),year(c.year),badge(league,g.away),"@",badge(league,g.home),
-          el("small","match-venue",venue(league,g))));
+      if (c.year===game.season && game.type!=="POST" &&
+          (game.matchup==="conference_standings" || game.matchup==="interconference_17th")) continue;
+      if (c.meeting) {
+        box.append(scheduled({...c.meeting,season:c.year,seasonStatus:c.projected?"projected":"final"}));
       } else {
-        const host = [game.away,game.home].find(id=>c.host.teams.includes(id));
-        const label = c.projected ? (host ?? c.host.name)+" would host · Projected" : "Different opponents";
+        const hosts = [...new Set(selected.map(pair=>c.host.teams.includes(pair.home) ? pair.home : pair.away))];
+        const host = hosts.length===1 ? hosts[0] : c.host.name;
+        const label = c.projected ? host+" would host" : host+" hosted · Different opponents";
         box.append(el("div",rowClass(c.year),year(c.year),el("span","match-slot",label)));
       }
     }
@@ -281,7 +306,16 @@ export function prepareSheet(card,league,game,detailsCard) {
         ? loadSeason(entry).catch(()=>null) : loadSeason(entry)))).filter(Boolean);
       seasons.sort((a,b)=>a.season-b.season);
       if (!seasons.length) throw new Error("No seasons available");
-      extra.replaceChildren(rotation(league,game,seasons));
+      let preview = game;
+      const live = seasons.find(s=>s.status==="in_progress");
+      // Opening a division slot outside a search shows each possible opponent.
+      if (!game.rankNotes && live && game.season===live.season+1 &&
+          (game.home?.finish==="same" || game.away?.finish==="same")) {
+        const slot = typeof game.home==="string" ? game.away : game.home;
+        const picks = game.rotationPicks ?? division(league,slot).teams;
+        [preview] = await rankSearch(league,live,[game],new Set(),new Set(picks));
+      }
+      extra.replaceChildren(rotation(league,preview,seasons));
       if ([game.home,game.away].every(t=>typeof t==="string"))
         extra.append(historySection(league,game,seasons,openDetail));
     } catch {
