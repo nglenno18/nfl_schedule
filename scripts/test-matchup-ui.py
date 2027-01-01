@@ -80,9 +80,9 @@ with sync_playwright() as pw:
                                     ("KC", ["NFC North", "AFC West"])]:
             page.locator(f'.cell[data-game*="{opponent}"]').first.click()
             toggle.click()
-            page.wait_for_selector(".match-slot")
+            page.wait_for_selector(".rotation-full")
             assert sorted(dialog.locator(".match-rotation .dv").all_text_contents()) == sorted(divisions)
-            assert "2027" in dialog.locator(".match-row.current").inner_text()
+            assert "2027" in dialog.locator(".match-selected").inner_text()
             assert not dialog.locator(".match-history").evaluate("n=>n.open")
             dialog.locator(".tile-close").click()
         # The selected game comes before the full rotation even for a
@@ -102,6 +102,27 @@ with sync_playwright() as pw:
             assert dialog.locator(".match-rotation .match-row").first.evaluate(
                 "row => row.classList.contains('match-selected')")
             assert selected.evaluate("row => row.scrollWidth <= row.clientWidth")
+            if "same" in key:
+                conditional=dialog.locator(".rotation-conditional")
+                assert conditional.locator(".rotation-year.selected").inner_text()==str(season)
+                assert str(season-1) in conditional.locator("p").inner_text()
+                assert dialog.locator(".rotation-full .rotation-host").count()==2
+                assert dialog.locator(".rotation-full").bounding_box()["height"] < 215
+                assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth")
+                if key=="AFC-S-same-CLE":
+                    assert "2027" in conditional.locator('[data-host="CLE"]').first.inner_text()
+                    assert "2028" in conditional.locator('[data-host="IND"]').first.inner_text()
+                    missed = conditional.locator(".rotation-missed")
+                    dots = missed.locator(".rotation-dot")
+                    assert dots.count()==10
+                    assert len(set(dots.evaluate_all("els=>els.map(e=>e.offsetTop)")))==1
+                    assert not missed.locator('[data-year="2012"]').count()
+                    first=missed.locator('[data-year="2010"]')
+                    first.click()
+                    assert "2010 · IND hosted" in missed.inner_text()
+                    missed.locator('[data-year="2013"]').click()
+                    assert "2013 · CLE hosted" in missed.inner_text()
+                    assert first.get_attribute("aria-pressed")=="false"
             if season == 2031:
                 assert "%" not in selected.inner_text()
             if season == 2025:

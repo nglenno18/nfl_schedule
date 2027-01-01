@@ -123,6 +123,43 @@ function venue(league,g) {
   return league.teamById.get(g.stadiumKey ?? g.home)?.stadium?.name ?? "Venue unavailable";
 }
 
+// Each dot is a year when the two clubs drew different opponents.
+// Look up the host’s real game so the dot never implies the pair met.
+function otherOpponents(league,seasons,missed,kind) {
+  const title = el("output","rotation-caption","Different opponents");
+  const head = el("div","rotation-dot-head",title);
+  const track = el("div","rotation-dot-track");
+  const bar = el("div","rotation-missed",head,track);
+  const hosts = new Set();
+  for (const {season,home} of missed) {
+    const team = league.teamById.get(home);
+    const actual = seasons.find(s=>s.season===season)?.games.find(g=>g.matchup===kind && g.home===home);
+    if (!actual || typeof actual.away!=="string") continue;
+    if (!hosts.has(home)) {
+      const key = el("span","rotation-dot-key",home);
+      paintTeam(key,team);
+      head.append(key);
+      hosts.add(home);
+    }
+    const label = season+" · "+home+" hosted "+actual.away;
+    const dot = el("button","rotation-dot",String(season).slice(-2));
+    dot.type = "button";
+    dot.dataset.year = season;
+    dot.title = label;
+    dot.setAttribute("aria-label",label);
+    dot.setAttribute("aria-pressed","false");
+    paintTeam(dot,team);
+    dot.onclick = () => {
+      const active = dot.getAttribute("aria-pressed")==="true";
+      for (const item of track.children) item.setAttribute("aria-pressed","false");
+      if (!active) dot.setAttribute("aria-pressed","true");
+      title.textContent = active ? "Different opponents" : label;
+    };
+    track.append(dot);
+  }
+  return track.childElementCount ? bar : document.createDocumentFragment();
+}
+
 export function rotation(league,game,seasons) {
   const model = matchupModel(league,game,seasons);
   const box = el("section","match-rotation",el("h3","","Division Rotation"));
@@ -157,30 +194,85 @@ export function rotation(league,game,seasons) {
     if (!pending && game.venue?.name) choices.append(el("small","muted",game.venue.name));
     box.append(el("div","match-row current match-selected",year(game.season),choices));
   }
-  box.append(el("div","pr-pair",chip(x),...(annual ? [] : [" ↔ ",chip(y)])),
-    el("p","muted",annual ? "Every season · Home and away" :
-      "Full division rotation · Every " + (cross ? 4 : 3) + " seasons"));
-  const others = guaranteed.filter(g=>!isSelected(g));
-  if (others.length) {
-    box.append(el("div","match-row muted",...["Season","Away","","Home"].map(t=>el("span","",t))));
-    for (const g of others) box.append(scheduled(g));
+  box.append(el("div","pr-pair",chip(x),...(annual ? [] : [" ↔ ",chip(y)])));
+  if (annual) {
+    box.append(el("p","muted","Division rivals play twice each season, once at each team’s stadium."));
+    const history = el("details","rotation-archive",el("summary","","Other seasons"));
+    for (const g of guaranteed.filter(g=>!isSelected(g))) {
+      (g.season===game.season ? box : history).append(scheduled(g));
+    }
+    if (history.childElementCount>1) box.append(history);
+    return box;
   }
-  if (conditional.length) {
-    box.append(el("h4","",cross ? "Conditional · 17th game" : "Conditional · Same-conference standings"),
-      el("p","muted","Teams must finish in the same division place the previous season."));
-    for (const c of conditional) {
-      if (c.year===game.season && game.type!=="POST" &&
-          (game.matchup==="conference_standings" || game.matchup==="interconference_17th")) continue;
-      if (c.meeting) {
-        box.append(scheduled({...c.meeting,season:c.year,seasonStatus:c.projected?"projected":"final"}));
-      } else {
-        const hosts = [...new Set(selected.map(pair=>c.host.teams.includes(pair.home) ? pair.home : pair.away))];
-        const host = hosts.length===1 ? hosts[0] : c.host.name;
-        const label = c.projected ? host+" would host" : host+" hosted · Different opponents";
-        box.append(el("div",rowClass(c.year),year(c.year),el("span","match-slot",label)));
+
+  // Use each game's actual designation, including exceptions to the usual alternation.
+  function byHost(parent, rows, verb="hosts") {
+    const groups = new Map();
+    for (const {home,away,season,projected} of rows) {
+      const key = selected.length>1 ? home+"-"+away : home;
+      if (!groups.has(key)) {
+        const years = el("div","rotation-years");
+        const label = el("div","rotation-club",badge(league,home),
+          el("small","",selected.length>1 ? verb+" "+away : verb));
+        const row = el("div","rotation-host",label,years);
+        row.dataset.host = home;
+        parent.append(row);
+        groups.set(key,years);
       }
+      const tag = el("span","rotation-year",String(season));
+      if (projected) tag.classList.add("projected");
+      if (game.season===season && game.type!=="POST") {
+        tag.classList.add("selected");
+        tag.setAttribute("aria-current","true");
+      }
+      groups.get(key).append(tag);
     }
   }
+
+  const full = el("section","rotation-full",el("h4","","Full division rotation · Every "+(cross ? 4 : 3)+" years"));
+  byHost(full,guaranteed.map(g=>({...g,projected:g.seasonStatus==="projected"})));
+  const venues = [...guaranteed,...conditional.flatMap(c=>c.meeting ? [{...c.meeting,season:c.year,seasonStatus:c.projected?"projected":"final"}] : [])]
+    .filter(g=>g.seasonStatus!=="projected").sort((a,b)=>a.season-b.season);
+  if (venues.length) {
+    const details = el("details","rotation-archive",el("summary","","Past and scheduled venues"));
+    for (const g of venues) details.append(scheduled(g));
+    full.append(details);
+  }
+  if (conditional.length) {
+    const section = el("section","rotation-conditional",el("h4","",cross ? "17th game" : "Standings games"));
+    const pair = selected[0];
+    const example = ["","first","second","third","fourth"][game.rankNotes?.[0]?.path?.place];
+    const explanation = pending && selected.length===1
+      ? "The "+league.teamById.get(pair.home).name+" host the "+league.teamById.get(pair.away).name+" in "+game.season+
+        " if their "+(game.season-1)+" division rankings match."+
+        (example ? " For example, both could finish "+example+"." : "")
+      : "Each team plays the team that finished in the same place in the other division the year before. First plays first, second plays second, and so on.";
+    section.append(el("p","muted",explanation));
+    const future = [], missed = [], played = [];
+    for (const c of conditional) {
+      if (c.meeting) {
+        played.push({...c.meeting,season:c.year,seasonStatus:c.projected?"projected":"final"});
+      } else {
+        for (const {home,away} of selected) {
+          const sides = c.host.teams.includes(home) ? {home,away} : {home:away,away:home};
+          (c.projected ? future : missed).push({...sides,season:c.year,projected:c.projected});
+        }
+      }
+    }
+    if (future.length) {
+      section.append(el("small","rotation-caption","Possible matchups by host"));
+      byHost(section,future);
+    }
+    if (played.length) {
+      section.append(el("small","rotation-caption","Confirmed matchups"));
+      byHost(section,played,played.every(g=>g.result) ? "hosted" : "hosts");
+    }
+    if (missed.length) section.append(otherOpponents(league,seasons,missed,
+      cross ? "interconference_17th" : "conference_standings"));
+    box.append(section);
+  }
+  if (guaranteed.some(g=>g.seasonStatus==="projected")) full.append(el("small","rotation-key","Blue years are projected."));
+  box.append(full);
   return box;
 }
 
