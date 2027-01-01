@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {withHost} from "../js/host17.js";
+
+const league=JSON.parse(readFileSync(new URL("../data/teams.json",import.meta.url)));
+league.teamById=new Map(league.teams.map(t=>[t.id,t]));
+league.divisionById=new Map(league.divisions.map(d=>[d.id,d]));
+const game=(away,home)=>({away,home,matchup:"interconference_17th"});
+const slot=division=>({division,finish:"same"});
+const visit=game("CHI",slot("AFC-N"));
+const pick=(g,at=[],vs=[])=>withHost(league,g,new Set(at),new Set(vs));
+assert.equal(pick(visit,["CLE"]).host17,"CLE");
+assert.equal(pick(visit,[],["CLE"]).host17,"CLE");
+assert.equal(pick(game(slot("NFC-N"),"CLE"),[],["CHI"]).host17,"CLE");
+assert.equal(pick(game("CLE",slot("NFC-N")),["CHI"]).host17,"CHI");
+assert.equal(pick(visit,["CLE","PIT"]).host17,"AFC N");
+assert.equal(pick(game("CHI",slot("AFC-E")),["NYG"]).host17,"NYJ");
+assert.equal(pick(game("CHI","CLE"),["CLE"]).host17,"CLE");
+const regular={...visit,matchup:"conference_standings"};
+assert.equal(pick(regular,["CLE"]),regular);
+assert.equal(visit.host17,undefined);
+assert.equal(pick(visit,[],["CLE"]).searchedOpponent,"CLE");
+assert.equal(pick(game(slot("NFC-N"),"CLE"),[],["CHI"]).searchedOpponent,"CHI");
+assert.equal(pick(visit,[],["CLE","PIT"]).searchedOpponent,undefined);

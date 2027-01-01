@@ -90,13 +90,15 @@ function markGame(cell, g, starred) {
   }
 }
 
-function cellFor(teamId, g, starred, hasWeeks, league) {
+function cellFor(teamId, g, starred, hasWeeks, league, sharedHost) {
   const home = g.home === teamId;
   const opp = home ? g.away : g.home;
   const cell = el("button", `cell ${home ? "home" : "away"}`);
   markGame(cell, g, starred);
   cell.dataset.team = teamId;
-  cell.append(el("span", "opp", `${home ? "" : "@"}${league.teamById.get(opp)?.code ?? oppCode(opp)}`));
+  const opponent = g.searchedOpponent && typeof opp !== "string"
+    ? g.searchedOpponent + (g.rankNotes ? "" : "?") : league.teamById.get(opp)?.code ?? oppCode(opp);
+  cell.append(el("span", "opp", `${home ? "" : "@"}${opponent}`));
   if (isDecided(g.result)) {
     const us = home ? g.result.home : g.result.away;
     const them = home ? g.result.away : g.result.home;
@@ -115,6 +117,11 @@ function cellFor(teamId, g, starred, hasWeeks, league) {
       : note.kind === "out" ? "Out" : note.kind === "long" ? "Long shot" : note.estimate;
     cell.append(el("span","res",label));
   }
+  if (g.host17) {
+    const host = g.host17+" hosts";
+    if (!sharedHost) cell.append(el("span","res host17",host));
+    cell.setAttribute("aria-label", "17th game · "+host+" · "+(cell.getAttribute("aria-label") || cell.textContent));
+  }
   if (hasWeeks) addKickoff(cell, g);
   return cell;
 }
@@ -125,6 +132,7 @@ function matchupCell(g, starred) {
   const cell = el("button", "cell kickoff-cell");
   markGame(cell, g, starred);
   cell.append(el("span", "opp matchup-opp", oppCode(g.away), el("span", "matchup-at", "@"), oppCode(g.home)));
+  if (g.host17) cell.append(el("span","res host17",g.host17+" hosts"));
   if (isDecided(g.result)) {
     const { away, home } = g.result;
     cell.append(el("span", "res matchup-score", `${away}–${home} · Final`));
@@ -281,12 +289,19 @@ function renderTimelineGrid(league, season, games, opts) {
   const byId = new Map(games.map((g) => [g.id, g]));
   const cols = hasWeeks ? weekColumns(season, games, opts.nextWeek) : typeColumns();
   // A stadium filter shows only matching games: byes would just be noise.
+  const hosts = new Set(games.map(g => g.host17).filter(Boolean));
+  const sharedHost = !hasWeeks && hosts.size === 1 ? [...hosts][0] : null;
+  if (!hasWeeks && hosts.size) {
+    const column = cols.find(c => c.group === "interconference_17th");
+    column.label = sharedHost ? sharedHost+" hosts" : "Host by row";
+  }
   const byes = opts.filtered ? {} : season.byes ?? {};
 
   const starred = new Set(loadInterested().map((e) => e.id));
   const gameDay = hasWeeks && opts.gameDay;
   const grid = el("div", `tl-grid${hasWeeks ? " by-date" : " by-type"}${gameDay ? " by-kickoff" : ""}`);
   grid.style.setProperty("--weeks", cols.length);
+  if (!hasWeeks && hosts.size) grid.classList.add("with-host17");
 
   // Header rows: month (or game type), then week number and start date (or home/away).
   if (!gameDay) grid.append(el("div", "tl-corner tl-month-row"));
@@ -296,6 +311,7 @@ function renderTimelineGrid(league, season, games, opts) {
     const header = el("div", `tl-week${c.next ? " next" : ""}`,
       hasWeeks ? el("span", "n", gameDay ? `Week ${c.label}` : c.label) : el("span", "d", c.label),
       c.sub ? el("span", "d", c.sub) : null);
+    if (hosts.size && c.group === "interconference_17th") header.classList.add("host17");
     if (hasWeeks) header.dataset.week = c.label;
     grid.append(header);
   }
@@ -329,7 +345,7 @@ function renderTimelineGrid(league, season, games, opts) {
           const cancelled = !opts.filtered && season.cancelled?.[id] === Number(c.label);
           const slot = cancelled ? el("div", "cell cancelled", "Canceled")
             : g === "bye" ? el("div", "cell bye", "BYE")
-            : g ? cellFor(id, g, starred, hasWeeks, league) : el("div", "cell empty");
+            : g ? cellFor(id, g, starred, hasWeeks, league, sharedHost) : el("div", "cell empty");
           if (c.next) slot.classList.add("next");
           grid.append(slot);
         }

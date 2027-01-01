@@ -250,11 +250,17 @@ export function renderStadiumPanel(league, opts) {
     for (const g of sortedResults.slice(0, 25)) {
       const m = stadiumMatch(league, g);
       const maybe = m.maybe.filter(k => (!at.size || at.has(k)) &&
-        (!g.rankNotes || g.rankNotes.some(note => homeKey(league,note.opponent) === k)));
+        (!g.rankNotes || g.rankNotes.some(note => homeKey(league,note.opponent) === k)) &&
+        (!g.searchedOpponent || homeKey(league,g.searchedOpponent) === k));
       const where = isDecided(g.venue) ? g.venue.name : m.key ? byKey.get(m.key).name : `maybe ${maybe.map((k) => byKey.get(k).name).join(" / ")}`;
       const name = (side) => (typeof side === "string" ? g.teamNames?.[side] ?? league.teamById.get(side).name : `${league.divisionById.get(side.division).name} team`);
       const score = isDecided(g.result) ? ` ${g.result.away}–${g.result.home}` : "";
-      ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", gameButton(g, "st-result-open", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)}${score} · `, el("span", "muted", where))));
+      const when = g.host17 && g.seasonStatus === "projected" ? g.season : nextText(g);
+      const heading = g.host17 ? `${when} · 17th game · ${g.host17} hosts` : when;
+      const pairing = g.searchedOpponent
+        ? (g.rankNotes ? "" : ` · Possible ${typeof g.away === "string" ? g.away : g.searchedOpponent} @ ${g.host17}`)
+        : ` · ${name(g.away)} @ ${name(g.home)}${score}`;
+      ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", gameButton(g, "st-result-open", el("b", null, heading), pairing+" · ", el("span", "muted", where))));
       addRankNotes(ul.lastElementChild,g);
     }
     if (sortedResults.length > 25) ul.append(el("li", "muted", `+ ${sortedResults.length - 25} more below`));

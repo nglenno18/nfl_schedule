@@ -1,3 +1,4 @@
+import { withHost } from "./host17.js";
 import { rankSearch } from "./rank-search.js";
 import {FIRST_RANGE_YEAR, LAST_ARCHIVE_YEAR} from "./completed-seasons.js";
 import {seasonPages} from "./season-pages.js";
@@ -719,6 +720,7 @@ async function apply(next,requestedPage) {
       shown = await rankSearch(league, current, shown, state.at, state.vs);
       if (token !== renderToken) return;
     }
+    shown = shown.map(g => withHost(league,g,state.at,state.vs));
     Object.assign(stadiumPanel, { results: shown, includePlayed });
   }
 

@@ -114,6 +114,7 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, priorSe
       divider:final?"–":"VS"
     }));
   }else card.append(line);
+  if (g.host17 && !detailed) card.append(el("strong","host17","17th game · "+g.host17+" hosts"));
   if (g.rankNotes) {
     const info = el("div","rank-info");
     addRankNotes(info,g);
