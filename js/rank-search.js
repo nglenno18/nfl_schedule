@@ -1,3 +1,4 @@
+import { slotOpponents } from "./host17.js";
 import { prepare, standings, rng, order, breakDivTie } from "./playoffs.js";
 
 const cache = new WeakMap();
@@ -131,12 +132,7 @@ export async function rankSearch(league, season, games, at, vs) {
     const slot = homeSlot ? g.home : g.away;
     if (slot?.finish !== "same" || (!vs.size && !(homeSlot && at.size))) continue;
     const team = homeSlot ? g.away : g.home;
-    const opponents = league.divisionById.get(slot.division).teams.filter(id => {
-      if (vs.size && !vs.has(id)) return false;
-      if (!homeSlot || !at.size) return true;
-      const stadium = league.teamById.get(id).stadium.name;
-      return [...at].some(key => league.teamById.get(key)?.stadium.name === stadium);
-    });
+    const opponents = slotOpponents(league,g,at,vs);
     if (opponents.length) pending.set(g,{team,opponents});
   }
   if (!pending.size) return games;

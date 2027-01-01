@@ -85,6 +85,28 @@ with sync_playwright() as pw:
             assert "2027" in dialog.locator(".match-row.current").inner_text()
             assert not dialog.locator(".match-history").evaluate("n=>n.open")
             dialog.locator(".tile-close").click()
+        # The selected game comes before the full rotation even for a
+        # conditional slot. Later years keep the host without current odds.
+        for season, filters, key, host in [
+            (2027, "CLE&vs=IND", "AFC-S-same-CLE", "Cleveland hosts"),
+            (2027, "CHI&at=CLE", "CHI-AFC-N-same", "Cleveland hosts"),
+            (2031, "CLE&vs=CHI", "CLE-NFC-N-same", "Chicago hosts"),
+            (2025, "KC", "KC-LAC", "Chargers designated home · Neutral site"),
+        ]:
+            page.goto(f"http://localhost:8124/?check={key}#season={season}&teams={filters}")
+            page.locator(f'.cell[data-game="{season}-REG-{key}"]').click(timeout=15000)
+            dialog.locator(".match-action").first.click()
+            selected = dialog.locator(".match-selected")
+            selected.wait_for(timeout=15000)
+            assert host in selected.inner_text()
+            assert dialog.locator(".match-rotation .match-row").first.evaluate(
+                "row => row.classList.contains('match-selected')")
+            assert selected.evaluate("row => row.scrollWidth <= row.clientWidth")
+            if season == 2031:
+                assert "%" not in selected.inner_text()
+            if season == 2025:
+                assert "Arena Corinthians" in selected.inner_text()
+            dialog.locator(".tile-close").click()
         assert not errors, errors
         page.close()
         print("Matchup interaction checks passed at", width)

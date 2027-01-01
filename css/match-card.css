@@ -190,3 +190,13 @@ button.pl-bg { cursor:pointer; font-family:inherit; width:100%; }
 }
 .rank-note.rank-locked { color:var(--win); }
 .rank-path { margin:.35rem 0; line-height:1.45; color:var(--fg); }
+
+.match-rotation .match-selected {
+  grid-template-columns: 4.5rem minmax(0,1fr);
+  margin-bottom:.65rem; padding:.45rem .4rem;
+}
+.match-choices { justify-self:stretch; min-width:0; }
+.match-choice { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem; margin:.18rem 0; }
+.match-odds { margin-left:auto; font-size:.84rem; color:var(--fg); }
+.match-host { display:block; font-size:.78rem; }
+.match-choice + .match-choice, .match-choice + .match-host + .match-choice { border-top:1px solid var(--line); padding-top:.3rem; }

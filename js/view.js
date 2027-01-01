@@ -106,12 +106,18 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, priorSe
       const team=league.teamById.get(id);
       return {name,score,colors:team?.colors,mark:team?teamMark(id,name,league,{year:g.season}):null};
     };
+    // Display the searched pair without promoting it to a scheduled game.
+    const pick = g.rotationPicks?.length===1 ? g.rotationPicks[0] : null;
+    const away = typeof g.away==="string" ? g.away : pick ?? g.away;
+    const home = typeof g.home==="string" ? g.home : pick ?? g.home;
+    const conditional = g.home?.finish==="same" || g.away?.finish==="same";
     const final=isDecided(g.result), projected=g.seasonStatus==="projected";
     const stage=g.round??(isDecided(g.week)?"Week "+g.week:"");
     card.append(gameScoreboard({
-      away:side(g.away,g.result?.away),home:side(g.home,g.result?.home),
-      status:[final?"Final"+(g.result.overtime?" · OT":""):projected?"Projected":"Scheduled",g.season,stage].filter(Boolean).join(" · "),
-      divider:final?"–":"VS"
+      away:side(away,g.result?.away),home:side(home,g.result?.home),
+      status:[final?"Final"+(g.result.overtime?" · OT":""):conditional?"Conditional":projected?"Projected":"Scheduled",
+        g.season,stage,conditional && typeof home==="string" && home+" hosts"].filter(Boolean).join(" · "),
+      divider:final?"–":conditional?"@":"VS"
     }));
   }else card.append(line);
   if (g.host17 && !detailed) card.append(el("strong","host17","17th game · "+g.host17+" hosts"));
