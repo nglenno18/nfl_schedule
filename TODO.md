@@ -1,5 +1,9 @@
 # Stadium Season backlog
 
+## Default search window · feat/range2045-a62c2 · 1dbaea5
+
+- [x] Default to 2026–2040 and extend projections through 2045, including scheduled rebuilds. Verified mobile startup, saved and explicit ranges, all 36 modern seasons, and 2021–26 schedule backtests.
+
 ## 17th-game host · feat/host17-a62c2 · 1e40e47
 
 - [x] Identify the 17th-game host in both stadium and opponent results and timeline headers. Verified CLE in 2027 and CHI in 2031 in Chromium at 320, 360, 390 and 1280px, including shading and conditional pairings. Host and rank tests passed.

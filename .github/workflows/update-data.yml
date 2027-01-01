@@ -59,8 +59,8 @@ jobs:
 
       - name: Rebuild seasons
         if: steps.gate.outputs.run == 'yes'
-        # Projects ten years past the current one, so a new season appears each January.
-        run: node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through $(( $(date -u +%Y) + 10 ))
+        # Use the builder’s default horizon of at least 2045 and at least ten years ahead.
+        run: node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023
 
       - name: Refresh TV and streaming listings
         # Daily or manual only; score-only rebuilds preserve unchanged networks.

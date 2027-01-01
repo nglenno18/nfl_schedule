@@ -42,7 +42,14 @@ assert.deepEqual(partial.byDivision.get("NFC-N"), {
 const history = rotationHistory(league, seasons);
 const north = league.divisionById.get("NFC-N"), east = league.divisionById.get("NFC-E");
 const returns = laterPairings(history, "conference_standings", north, east, 2030);
-assert.deepEqual(returns.map(r => [r.year, r.host.id]), [[2032,"NFC-N"], [2033,"NFC-N"], [2035,"NFC-E"], [2036,"NFC-E"]]);
+assert.deepEqual(returns.filter(r => r.year <= 2045).map(r => [r.year, r.host.id]), [
+  [2032,"NFC-N"], [2033,"NFC-N"], [2035,"NFC-E"], [2036,"NFC-E"],
+  [2038,"NFC-N"], [2039,"NFC-N"], [2041,"NFC-E"], [2042,"NFC-E"],
+  [2044,"NFC-N"], [2045,"NFC-N"]
+]);
+for (let year=2038; year<=2045; year++) assert.ok(years.has(year), "missing season "+year);
+assert.equal(model(2044).byDivision.get("NFC-N").extraSite, "home");
+assert.equal(model(2045).byDivision.get("NFC-N").extraSite, "home");
 
 for (const season of seasons) {
   const year = season.season;
