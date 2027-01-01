@@ -4202,6 +4202,11 @@
       "week": 17,
       "date": "2026-12-31",
       "kickoff": "2026-12-31T20:15:00-05:00",
+      "result": {
+        "home": 37,
+        "away": 30,
+        "overtime": true
+      },
       "network": "Prime Video"
     },
     {
