@@ -1,3 +1,4 @@
+import { addRankNotes, rankMethod } from "./rank-search.js";
 import { historicalVisits } from "./archive-visits.js";
 import { gameButton } from "./game-open.js";
 import {gameScoreboard,teamMark} from "./era.js";
@@ -113,6 +114,17 @@ function gameCard(league, g, { focus, explain, showWhen, hideChip, favs, priorSe
       divider:final?"–":"VS"
     }));
   }else card.append(line);
+  if (g.rankNotes) {
+    const info = el("div","rank-info");
+    addRankNotes(info,g);
+    const path = g.rankNotes.length === 1 && g.rankNotes[0].path;
+    if (detailed && path) {
+      info.append(el("div","rank-path",el("strong",null,"One path to #"+path.place),
+        ...path.lines.map(line => el("div",null,line))));
+    }
+    if (detailed) info.append(el("details",null,el("summary",null,"How this estimate works"),el("p",null,rankMethod)));
+    card.append(info);
+  }
 
   const meta = el("div", "meta");
   const w = !showWhen ? null : g.round && g.date

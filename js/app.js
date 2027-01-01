@@ -1,3 +1,4 @@
+import { rankSearch } from "./rank-search.js";
 import {FIRST_RANGE_YEAR, LAST_ARCHIVE_YEAR} from "./completed-seasons.js";
 import {seasonPages} from "./season-pages.js";
 import { canShowHistory } from "./history-access.js";
@@ -710,7 +711,16 @@ async function apply(next,requestedPage) {
   let shown = gamesInView(league, games, teamIds);
   if (state.at.size) shown = filterByStadium(league, shown, state.at, includePlayed);
   if (state.vs.size) shown = filterByOpponent(league, shown, teamIds, state.vs, includePlayed);
-  if (state.at.size || state.vs.size) Object.assign(stadiumPanel, { results: shown, includePlayed });
+  if (state.at.size || state.vs.size) {
+    const live = seasonIndex.find(e => e.status === "in_progress");
+    if (live && shown.some(g => g.season === live.season+1 && (g.home?.finish || g.away?.finish))) {
+      const current = await loadSeason(live).catch(() => null);
+      if (token !== renderToken) return;
+      shown = await rankSearch(league, current, shown, state.at, state.vs);
+      if (token !== renderToken) return;
+    }
+    Object.assign(stadiumPanel, { results: shown, includePlayed });
+  }
 
   renderSchedule($("#schedule"), $("#summary"), league, {
     seasons,
