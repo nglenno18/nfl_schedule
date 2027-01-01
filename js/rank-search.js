@@ -126,6 +126,7 @@ export async function rankSearch(league, season, games, at, vs) {
   if (season?.status !== "in_progress") return games;
   const pending = new Map();
   for (const g of games) {
+    if (g.matchup !== "interconference_17th") continue;
     if (g.season !== season.season+1 || g.seasonStatus !== "projected") continue;
     const homeSlot = g.home?.finish === "same";
     const slot = homeSlot ? g.home : g.away;
