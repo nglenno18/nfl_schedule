@@ -1,5 +1,9 @@
 # Stadium Season backlog
 
+## 17th-game host · feat/host17-a62c2 · 1e40e47
+
+- [x] Identify the 17th-game host in both stadium and opponent results and timeline headers. Verified CLE in 2027 and CHI in 2031 in Chromium at 320, 360, 390 and 1280px, including shading and conditional pairings. Host and rank tests passed.
+
 ## Same-place search results · feat/rank-shading-a62c2 · c3fb2c0
 
 - [x] Keep conditional results in both map searches after every team has played 12 games. Tint below 25%, deepen at 5% or less and distinguish disjoint records from simulated long shots. Only the active season informs next year. Verified in isolated Chromium at 390px light and 360px dark including CLE–CHI (21%), clinched, long-shot and eliminated pairs. Rank search and playoff tests passed. Verified locally before PR submission.

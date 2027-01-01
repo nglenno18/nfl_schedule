@@ -1885,3 +1885,12 @@ html:has(.matchup-dialog[open]), body:has(.matchup-dialog[open]) { overflow: hid
 .match-sheet .why { border-radius:8px; background:var(--chip); padding:.65rem .75rem; }
 .match-sheet .modern-venue-photo.compact { display:grid; grid-template-columns:1fr; }
 .match-sheet .modern-venue-photo.compact img { height:clamp(90px,25vw,150px); width:100%; object-fit:cover; }
+
+/* Allow the final projected column to name its host without adding a row. */
+.tl-grid.by-type.with-host17 {
+  grid-template-columns: 7.5rem repeat(calc(var(--weeks) - 1), minmax(3.1rem, 1fr)) minmax(5.5rem, 1fr);
+}
+@media (max-width: 520px) {
+  .tl-grid.by-type.with-host17 { grid-template-columns: 3.4rem repeat(calc(var(--weeks) - 1), 3rem) 5.5rem; }
+}
+.host17, .tl-week.host17 .d { color:var(--fg); font-weight:700; font-size:.76rem; }
