@@ -90,14 +90,20 @@ function markGame(cell, g, starred) {
   }
 }
 
+// Keep distant projections as division slots. The map can still identify
+// the host of the specific pairing being searched.
+function timelineHost(g) {
+  return g.seasonStatus === "projected" && !g.rankNotes ? null : g.host17;
+}
+
 function cellFor(teamId, g, starred, hasWeeks, league, sharedHost) {
   const home = g.home === teamId;
   const opp = home ? g.away : g.home;
   const cell = el("button", `cell ${home ? "home" : "away"}`);
   markGame(cell, g, starred);
   cell.dataset.team = teamId;
-  const opponent = g.searchedOpponent && typeof opp !== "string"
-    ? g.searchedOpponent + (g.rankNotes ? "" : "?") : league.teamById.get(opp)?.code ?? oppCode(opp);
+  const opponent = g.rankNotes && g.searchedOpponent && typeof opp !== "string"
+    ? g.searchedOpponent : league.teamById.get(opp)?.code ?? oppCode(opp);
   cell.append(el("span", "opp", `${home ? "" : "@"}${opponent}`));
   if (isDecided(g.result)) {
     const us = home ? g.result.home : g.result.away;
@@ -106,7 +112,7 @@ function cellFor(teamId, g, starred, hasWeeks, league, sharedHost) {
     cell.classList.add(`r-${r}`);
     cell.append(el("span", "res", hasWeeks ? `${r} ${us}–${them}` : r));
   }
-  if (typeof opp !== "string") cell.title = "Opponent depends on next season's standings";
+  if (typeof opp !== "string") cell.title = "Opponent depends on the previous season’s standings";
   if (g.rankNotes) {
     cell.title = g.rankNotes.map(note => note.text).join(" · ");
     cell.setAttribute("aria-label",cell.textContent+" · "+cell.title);
@@ -117,7 +123,7 @@ function cellFor(teamId, g, starred, hasWeeks, league, sharedHost) {
       : note.kind === "out" ? "Out" : note.kind === "long" ? "Long shot" : note.estimate;
     cell.append(el("span","res",label));
   }
-  if (g.host17) {
+  if (timelineHost(g)) {
     const host = g.host17+" hosts";
     if (!sharedHost) cell.append(el("span","res host17",host));
     cell.setAttribute("aria-label", "17th game · "+host+" · "+(cell.getAttribute("aria-label") || cell.textContent));
@@ -289,7 +295,7 @@ function renderTimelineGrid(league, season, games, opts) {
   const byId = new Map(games.map((g) => [g.id, g]));
   const cols = hasWeeks ? weekColumns(season, games, opts.nextWeek) : typeColumns();
   // A stadium filter shows only matching games: byes would just be noise.
-  const hosts = new Set(games.map(g => g.host17).filter(Boolean));
+  const hosts = new Set(games.map(timelineHost).filter(Boolean));
   const sharedHost = !hasWeeks && hosts.size === 1 ? [...hosts][0] : null;
   if (!hasWeeks && hosts.size) {
     const column = cols.find(c => c.group === "interconference_17th");

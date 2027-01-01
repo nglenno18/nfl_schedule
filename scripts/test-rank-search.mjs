@@ -8,7 +8,7 @@ league.divisionById = new Map(league.divisions.map(d=>[d.id,d]));
 // Freeze the schedule at the first completed Week 17 game, even after daily updates.
 const season = {status:"in_progress",season:2026,games:read("seasons/2026").games
   .filter(g=>g.type==="REG").map(g=>g.week<=16 || g.week===17 && g.home==="CIN" ? g : {...g,result:null})};
-const base = {season:2027,seasonStatus:"projected"};
+const base = {matchup:"interconference_17th",season:2027,seasonStatus:"projected"};
 const cle = {...base,home:"CLE",away:{division:"NFC-N",finish:"same"}};
 const chi = {...base,away:"CHI",home:{division:"AFC-N",finish:"same"}};
 const check = async (g,at=[],vs=[],s=season) =>
@@ -27,13 +27,13 @@ assert.ok(a.rankNotes[0].rate>0.05);
 assert.equal((await check(chi,["BAL"])).rankNotes[0].kind,"out");
 assert.equal((await check(chi,["BAL","CLE"])).rankNotes.length,2);
 assert.equal((await check(chi,["BAL","CLE"])).rankShade,"low");
-const south = {...chi,home:{division:"NFC-S",finish:"same"}};
-assert.equal((await check(south,[],["ATL"])).rankShade,"long");
+const greenBay = {...chi,away:"GB"};
+assert.equal((await check(greenBay,[],["CLE"])).rankShade,"long");
 assert.equal((await check(chi,[],["CIN"])).rankShade,"possible");
 assert.equal(chi.rankNotes,undefined);
 console.log(a.rankNotes[0].path);
-const cin = {...base,away:"CIN",home:{division:"AFC-E",finish:"same"}};
-assert.equal((await check(cin,["BUF"])).rankNotes[0].kind,"locked");
+const carolina = {...base,away:"CAR",home:{division:"AFC-E",finish:"same"}};
+assert.equal((await check(carolina,["BUF"])).rankNotes[0].kind,"locked");
 const path = a.rankNotes[0].path;
 assert.equal(path.place,2);
 assert.deepEqual(path,b.rankNotes[0].path);
@@ -41,3 +41,9 @@ assert.equal(path.lines.length,2);
 assert.match(path.lines.join(" "),/Browns.*Steelers/);
 assert.equal(path.lines[1],"Bears lose to the Lions, then beat the Vikings.");
 assert.equal((await check(chi,["BAL"])).rankNotes[0].path,undefined);
+const ordinary = {...base,home:"CLE",away:{division:"AFC-S",finish:"same"},matchup:"conference_standings"};
+assert.equal((await check(ordinary,[],["IND"])).rankNotes[0].estimate,"55%");
+const road = {...ordinary,home:{division:"AFC-N",finish:"same"},away:"IND"};
+assert.equal((await check(road,["CLE"])).rankNotes[0].estimate,"55%");
+const laterOrdinary = {...ordinary,season:2028};
+assert.equal(await check(laterOrdinary,[],["IND"]),laterOrdinary);

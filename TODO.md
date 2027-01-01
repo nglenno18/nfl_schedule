@@ -1,5 +1,9 @@
 # Stadium Season backlog
 
+## Projected cells · feat/conditional-cells-a62c2 · 7521b9f
+
+- [x] Restore division cells for distant 17th games. Keep percentages for ordinary standings and 17th games in the following season after every team has played 12 games. Verify the 2027 Cleveland–Chicago and Cleveland–Indianapolis estimates and 2031 division cells in both searches.
+
 ## Default search window · feat/range2045-a62c2 · 1dbaea5
 
 - [x] Default to 2026–2040 and extend projections through 2045, including scheduled rebuilds. Verified mobile startup, saved and explicit ranges, all 36 modern seasons, and 2021–26 schedule backtests.
