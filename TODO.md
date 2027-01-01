@@ -2,7 +2,7 @@
 
 ## Projected cells · feat/conditional-cells-a62c2 · 7521b9f
 
-- [x] Restore division cells for distant 17th games. Limit estimated percentages to the next 17th game after all teams have played 12 games. Mobile checks in both searches verified 2027 Cleveland–Chicago host and shading, 2031 division cells and no 55% on 2027 Cleveland–Indianapolis. Verified locally.
+- [x] Restore division cells for distant 17th games. Keep percentages for ordinary standings and 17th games in the following season after every team has played 12 games. Verify the 2027 Cleveland–Chicago and Cleveland–Indianapolis estimates and 2031 division cells in both searches.
 
 ## Default search window · feat/range2045-a62c2 · 1dbaea5
 

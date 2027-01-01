@@ -715,7 +715,7 @@ async function apply(next,requestedPage) {
   if (state.vs.size) shown = filterByOpponent(league, shown, teamIds, state.vs, includePlayed);
   if (state.at.size || state.vs.size) {
     const live = seasonIndex.find(e => e.status === "in_progress");
-    if (live && shown.some(g => g.season === live.season+1 && g.matchup === "interconference_17th" && (g.home?.finish || g.away?.finish))) {
+    if (live && shown.some(g => g.season === live.season+1 && (g.home?.finish || g.away?.finish))) {
       const current = await loadSeason(live).catch(() => null);
       if (token !== renderToken) return;
       shown = await rankSearch(league, current, shown, state.at, state.vs);
