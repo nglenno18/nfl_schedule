@@ -70,6 +70,11 @@
       "season": 2036,
       "status": "projected",
       "file": "2036.json"
+    },
+    {
+      "season": 2037,
+      "status": "projected",
+      "file": "2037.json"
     }
   ]
 }
