@@ -55,10 +55,15 @@ with sync_playwright() as pw:
         public()
         page.evaluate("window.testAccount('owner')")
         page.locator("#history-open").wait_for()
+        page.evaluate("location.hash='season=2027&teams=CLE&vs=IND'")
+        page.locator('#schedule .cell[data-game]').first.click(timeout=15000)
+        page.locator(".matchup-dialog .game-scoreboard").wait_for()
+        assert not page.locator(".matchup-dialog .tm-card-link").count()
+        page.keyboard.press("Escape")
         page.evaluate("location.hash='season=2010&teams=CHI'")
         page.locator('#schedule .cell[data-game="2011-01-23-GB-CHI"]').click()
-        page.locator('.matchup-dialog .tm-card-link[href*="entity=CHI"]').wait_for()
-        assert page.locator('.matchup-dialog .tm-card-link').count()==2
+        page.locator(".matchup-dialog .game-scoreboard").wait_for()
+        assert page.locator('.matchup-dialog .tm-card-link').count()==0
         page.keyboard.press("Escape")
         page.locator("#season").select_option("1920")
         page.locator(".past-game").first.wait_for(state="attached")

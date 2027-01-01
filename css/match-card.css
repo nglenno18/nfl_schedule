@@ -200,3 +200,29 @@ button.pl-bg { cursor:pointer; font-family:inherit; width:100%; }
 .match-odds { margin-left:auto; font-size:.84rem; color:var(--fg); }
 .match-host { display:block; font-size:.78rem; }
 .match-choice + .match-choice, .match-choice + .match-host + .match-choice { border-top:1px solid var(--line); padding-top:.3rem; }
+
+.match-rotation :is(.rotation-full,.rotation-conditional) h4 { margin:.55rem 0 .2rem; font-size:.86rem; }
+.match-rotation .rotation-conditional p { margin:.2rem 0 .4rem; line-height:1.35; font-size:.82rem; }
+.rotation-caption { display:block; font-size:.74rem; font-weight:650; margin-top:.35rem; }
+.rotation-host { display:grid; grid-template-columns:4.9rem 1fr; gap:.35rem; align-items:center; padding:.25rem 0; }
+.rotation-host + .rotation-host { border-top:1px solid var(--line); }
+.rotation-club { display:grid; justify-items:center; gap:.06rem; }
+.rotation-club .match-team { font-size:.73rem; padding:.1rem .28rem; }
+.rotation-club img { width:1rem; height:1rem; }
+.rotation-club small, .rotation-key { color:var(--muted); font-size:.7rem; }
+.rotation-years { display:flex; flex-wrap:wrap; gap:.17rem; }
+.rotation-year { display:inline-block; font-size:.76rem; padding:.1rem .23rem; font-variant-numeric:tabular-nums; border-radius:4px; }
+.rotation-year.projected { color:var(--accent); background:color-mix(in srgb,var(--accent) 9%,var(--card)); }
+.rotation-year.selected { color:#201a0b; background:#ffbf37; font-weight:750; }
+.rotation-archive summary { padding:.4rem .1rem; cursor:pointer; font-size:.79rem; color:var(--accent); font-weight:650; }
+.rotation-full { border-top:1px solid var(--line); margin-top:.35rem; }
+.rotation-missed { margin:.3rem 0 .15rem; }
+.rotation-dot-head, .rotation-dot-key, .rotation-dot-track { display:flex; align-items:center; }
+.rotation-dot-head { gap:.55rem; }
+.rotation-dot-head .rotation-caption { margin:0 auto 0 0; }
+.rotation-dot-key { font-size:.7rem; font-weight:700; gap:.2rem; }
+.rotation-dot-key::before { content:""; width:.6rem; height:.6rem; border-radius:50%; background:var(--t1); border:1px solid var(--t2); }
+.rotation-dot-track { gap:2px; overflow-x:auto; padding:.2rem 0; background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat; }
+.rotation-dot { flex:1 0 24px; max-width:34px; display:grid; place-items:center; height:30px; cursor:pointer; padding:0; border:0; background:none; font:700 .7rem system-ui; color:var(--tfg); isolation:isolate; position:relative; }
+.rotation-dot::before { content:""; position:absolute; z-index:-1; width:21px; height:21px; border-radius:50%; background:var(--t1); border:1px solid var(--t2); }
+.rotation-dot[aria-pressed=true]::before,.rotation-dot:focus-visible::before { outline:2px solid var(--fg); outline-offset:1px; }

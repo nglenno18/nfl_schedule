@@ -1,5 +1,9 @@
 # Stadium Season backlog
 
+## Compact rotation · feat/compact-rotation-a62c2 · 957b938
+
+- [x] Highlight 2027 in the standings list, explain matching finishes, group rotation years by host and replace different-opponent rows with one host-colored timeline. Tapping reveals the actual pairing. Remove team Time Machine shortcuts from standalone game cards. Verified 320px fit, 375/1280px matchup and access checks, including mock owner. Local build.
+
 ## Selected matchup first · feat/selected-host-a62c2 · 462d657
 
 - [x] Lead with the selected pairing, host and eligible odds for standings and 17th games. Keep full rotation below, including home and away assignments. Verified mobile and desktop, 2027 CLE–IND and CHI–CLE, later hosts without estimates, and a neutral site. Local checks passed.

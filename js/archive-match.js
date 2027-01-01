@@ -140,5 +140,4 @@ export async function fillEarlierCard(card,league,meeting) {
   const stage=game.round==="REG"?"Regular season":postseason(games).find(r=>r.games.includes(game))?.label??"Postseason";
   const {score,venue,why}=archiveDetails({game,league,facts,teams,games,stage,name:id=>names.get(id)??id,adjacent,rosterAt});
   card.replaceChildren(score,venue,why);
-  appendTeamHistory(card,game,id=>names.get(id)??id);
 }
