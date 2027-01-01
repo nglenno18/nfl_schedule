@@ -75,6 +75,46 @@
       "season": 2037,
       "status": "projected",
       "file": "2037.json"
+    },
+    {
+      "season": 2038,
+      "status": "projected",
+      "file": "2038.json"
+    },
+    {
+      "season": 2039,
+      "status": "projected",
+      "file": "2039.json"
+    },
+    {
+      "season": 2040,
+      "status": "projected",
+      "file": "2040.json"
+    },
+    {
+      "season": 2041,
+      "status": "projected",
+      "file": "2041.json"
+    },
+    {
+      "season": 2042,
+      "status": "projected",
+      "file": "2042.json"
+    },
+    {
+      "season": 2043,
+      "status": "projected",
+      "file": "2043.json"
+    },
+    {
+      "season": 2044,
+      "status": "projected",
+      "file": "2044.json"
+    },
+    {
+      "season": 2045,
+      "status": "projected",
+      "file": "2045.json"
     }
   ]
 }

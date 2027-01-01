@@ -5,13 +5,13 @@
 //
 //   curl -L -o /tmp/games.csv     https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
 //   curl -L -o /tmp/standings.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv
-//   node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through 2032
+//   node scripts/build-seasons.js --games /tmp/games.csv --standings /tmp/standings.csv --from 2023 --through 2045
 //
 // Options
 //   --games <csv>       nflverse games.csv. Seasons in it from --from on are imported as real seasons.
 //   --standings <csv>   nflverse standings.csv, for division finishes of completed seasons.
 //   --from <year>       first season to write (default 2023)
-//   --through <year>    last season to write; seasons after the last real one are projected (default 2032)
+//   --through <year>    last season to write; seasons after the last real one are projected (default at least 2045 or ten years ahead)
 //   --check             backtest: project every real season in the CSV from the others and compare
 //   --today <date>      date written to "updated" (default: today)
 //
@@ -408,7 +408,7 @@ function writeJson(file, obj) {
 
 function main() {
   const o = args(process.argv.slice(2));
-  const from = +(o.from || 2023), through = +(o.through || 2032);
+  const from = +(o.from || 2023), through = +(o.through || Math.max(2045, new Date().getUTCFullYear() + 10));
   const updated = o.today || new Date().toISOString().slice(0, 10);
   const rows = o.games ? parseCsv(fs.readFileSync(o.games, "utf8")) : null;
   const standRows = o.standings ? parseCsv(fs.readFileSync(o.standings, "utf8")) : [];

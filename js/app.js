@@ -222,9 +222,10 @@ function compress(teams) {
 function sanitize(s) {
   const known = new Set(selectableYears());
   let years = (s.years ?? []).filter((y) => known.has(y));
-  // No season given means the current one, and it follows the calendar like "This season".
-  let current = !!s.current || !years.length;
+  // The planning window is independent of the live NFL season.
+  if (!years.length) years = seasonIndex.map(e => e.season).filter(y => y >= 2026 && y <= 2040);
   if (!years.length) years = [defaultYear()];
+  let current = !!s.current;
   if (years.length !== 1 || years[0] !== defaultYear()) current = false;
   let teams = new Set([...(s.teams ?? [])].filter((id) => league.teamById.has(id)));
   if (teams.size === league.teams.length) teams = new Set(); // everything = all
@@ -960,7 +961,20 @@ async function main() {
   drawSharedBar();
 
   let saved = null;
-  try { saved = localStorage.getItem(STORE); } catch { /* private mode */ }
+  try {
+    saved = localStorage.getItem(STORE);
+    // Upgrade the previous automatic views once, retaining team and map picks.
+    // A URL always takes precedence, including explicit "This season" links.
+    const marker = STORE + ":planning-2040";
+    if (!tourPreview && !localStorage.getItem(marker)) {
+      const params = new URLSearchParams((saved ?? "").replace(/^#/, ""));
+      if (["current","2026-2037"].includes(params.get("season"))) {
+        params.delete("season");
+        saved = "#" + params;
+      }
+      localStorage.setItem(marker, "1");
+    }
+  } catch { /* private mode */ }
   const start = tourPreview ? `#season=current&teams=${TOUR_BASE_TEAM}` : location.hash.length > 1 ? location.hash : saved ?? "";
   // Render immediately even if Firebase is blocked. Restore an owner deep link
   // only for the initial account and only while the viewer has not navigated.
