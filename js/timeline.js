@@ -1,3 +1,4 @@
+import { rankMethod } from "./rank-search.js";
 // Timeline view: one row per team in view, one column per week of the season.
 // Each cell is that team's game that week (opponent, home/away, result) or
 // its bye. Tapping a cell opens the full game card under the grid.
@@ -104,6 +105,16 @@ function cellFor(teamId, g, starred, hasWeeks, league) {
     cell.append(el("span", "res", hasWeeks ? `${r} ${us}–${them}` : r));
   }
   if (typeof opp !== "string") cell.title = "Opponent depends on next season's standings";
+  if (g.rankNotes) {
+    cell.title = g.rankNotes.map(note => note.text).join(" · ");
+    cell.setAttribute("aria-label",cell.textContent+" · "+cell.title);
+    cell.title += "\n"+rankMethod;
+    cell.classList.add("shade-"+g.rankShade);
+    const note = g.rankNotes[0];
+    const label = g.rankNotes.length > 1 ? "Details"
+      : note.kind === "out" ? "Out" : note.kind === "long" ? "Long shot" : note.estimate;
+    cell.append(el("span","res",label));
+  }
   if (hasWeeks) addKickoff(cell, g);
   return cell;
 }

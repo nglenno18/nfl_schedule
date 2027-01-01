@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {rankSearch} from "../js/rank-search.js";
+const read = path => JSON.parse(readFileSync(new URL("../data/"+path+".json", import.meta.url)));
+const league = read("teams");
+league.teamById = new Map(league.teams.map(t=>[t.id,t]));
+league.divisionById = new Map(league.divisions.map(d=>[d.id,d]));
+// Freeze the schedule at the first completed Week 17 game, even after daily updates.
+const season = {status:"in_progress",season:2026,games:read("seasons/2026").games
+  .filter(g=>g.type==="REG").map(g=>g.week<=16 || g.week===17 && g.home==="CIN" ? g : {...g,result:null})};
+const base = {season:2027,seasonStatus:"projected"};
+const cle = {...base,home:"CLE",away:{division:"NFC-N",finish:"same"}};
+const chi = {...base,away:"CHI",home:{division:"AFC-N",finish:"same"}};
+const check = async (g,at=[],vs=[],s=season) =>
+  (await rankSearch(league,s,[g],new Set(at),new Set(vs)))[0];
+assert.equal(await check(cle,["CLE"]),cle);
+assert.equal(await check(cle,[],["CHI"],{...season,status:"final"}),cle);
+assert.equal(await check(cle,[],["CHI"],{...season,games:season.games.map(g=>g.week>10?{...g,result:null}:g)}),cle);
+const later={...chi,season:2028};
+assert.equal(await check(later,["CLE"]),later);
+const fixed={...chi,home:"CLE"};
+assert.equal(await check(fixed,["CLE"]),fixed);
+const a=await check(chi,["CLE"]), b=await check(cle,[],["CHI"]);
+assert.equal(a.rankNotes[0].rate,b.rankNotes[0].rate);
+assert.equal(a.rankNotes[0].kind,"low");
+assert.ok(a.rankNotes[0].rate>0.05);
+assert.equal((await check(chi,["BAL"])).rankNotes[0].kind,"out");
+assert.equal((await check(chi,["BAL","CLE"])).rankNotes.length,2);
+assert.equal((await check(chi,["BAL","CLE"])).rankShade,"low");
+const south = {...chi,home:{division:"NFC-S",finish:"same"}};
+assert.equal((await check(south,[],["ATL"])).rankShade,"long");
+assert.equal((await check(chi,[],["CIN"])).rankShade,"possible");
+assert.equal(chi.rankNotes,undefined);
+console.log(a.rankNotes[0].path);
+const cin = {...base,away:"CIN",home:{division:"AFC-E",finish:"same"}};
+assert.equal((await check(cin,["BUF"])).rankNotes[0].kind,"locked");
+const path = a.rankNotes[0].path;
+assert.equal(path.place,2);
+assert.deepEqual(path,b.rankNotes[0].path);
+assert.equal(path.lines.length,2);
+assert.match(path.lines.join(" "),/Browns.*Steelers/);
+assert.equal(path.lines[1],"Bears lose to the Lions, then beat the Vikings.");
+assert.equal((await check(chi,["BAL"])).rankNotes[0].path,undefined);

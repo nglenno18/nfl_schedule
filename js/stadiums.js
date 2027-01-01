@@ -1,3 +1,4 @@
+import { addRankNotes } from "./rank-search.js";
 import { gameButton } from "./game-open.js";
 import { canShowHistory } from "./history-access.js";
 // Stadium filter: pick one or more stadiums (on the map or in the list) and
@@ -248,11 +249,13 @@ export function renderStadiumPanel(league, opts) {
     const ul = el("ul", "st-results");
     for (const g of sortedResults.slice(0, 25)) {
       const m = stadiumMatch(league, g);
-      const maybe = m.maybe.filter((k) => !at.size || at.has(k));
+      const maybe = m.maybe.filter(k => (!at.size || at.has(k)) &&
+        (!g.rankNotes || g.rankNotes.some(note => homeKey(league,note.opponent) === k)));
       const where = isDecided(g.venue) ? g.venue.name : m.key ? byKey.get(m.key).name : `maybe ${maybe.map((k) => byKey.get(k).name).join(" / ")}`;
       const name = (side) => (typeof side === "string" ? g.teamNames?.[side] ?? league.teamById.get(side).name : `${league.divisionById.get(side.division).name} team`);
       const score = isDecided(g.result) ? ` ${g.result.away}–${g.result.home}` : "";
       ul.append(el("li", m.key || isDecided(g.venue) ? null : "maybe", gameButton(g, "st-result-open", el("b", null, nextText(g)), ` · ${name(g.away)} @ ${name(g.home)}${score} · `, el("span", "muted", where))));
+      addRankNotes(ul.lastElementChild,g);
     }
     if (sortedResults.length > 25) ul.append(el("li", "muted", `+ ${sortedResults.length - 25} more below`));
     const kind = includePlayed ? "" : "upcoming ";

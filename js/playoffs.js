@@ -90,7 +90,7 @@ export function standings(P, out = null) {
     sos[i] = sg ? sp / sg : 0;
   }
   return {
-    opp, sc, w, l, t, pct, sov, sos,
+    opp, sc, w, l, t, pct, sov, sos, gp, pts,
     divPct: Array.from(dPts, (p, i) => (dGp[i] ? p / dGp[i] : 0)),
     confPct: Array.from(cPts, (p, i) => (cGp[i] ? p / cGp[i] : 0)),
   };
@@ -196,7 +196,7 @@ function beatEvery(S, t, u) {
 }
 
 /** Order teams best first: repeatedly break the tie among those with the best record. */
-function order(S, teams, pick) {
+export function order(S, teams, pick) {
   const left = [...teams];
   const out = [];
   while (left.length) {

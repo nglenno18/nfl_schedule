@@ -1,5 +1,10 @@
 # Stadium Season backlog
 
+## Same-place search results · feat/rank-shading-a62c2 · c3fb2c0
+
+- [x] Keep conditional results in both map searches after every team has played 12 games. Tint below 25%, deepen at 5% or less and distinguish disjoint records from simulated long shots. Only the active season informs next year. Verified in isolated Chromium at 390px light and 360px dark including CLE–CHI (21%), clinched, long-shot and eliminated pairs. Rank search and playoff tests passed. Verified locally before PR submission.
+- [x] One short path to a shared finish inside the matchup card with one line per team and needed rival results. Verified both directions for Cleveland and Chicago. Omit the example when a short sufficient path is unavailable.
+
 ## Cheer Chart and map controls · ui/cheer-map-04d48 · 7b0022c3
 
 - [x] Isolated Chromium checks passed for 0, 1, 6 and 7 relevant games, expansion and map switching in light and dark at 320, 375, 412 and 1280 px. Deployed via #163.
