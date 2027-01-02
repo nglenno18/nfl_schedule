@@ -226,3 +226,13 @@ button.pl-bg { cursor:pointer; font-family:inherit; width:100%; }
 .rotation-dot { flex:1 0 24px; max-width:34px; display:grid; place-items:center; height:30px; cursor:pointer; padding:0; border:0; background:none; font:700 .7rem system-ui; color:var(--tfg); isolation:isolate; position:relative; }
 .rotation-dot::before { content:""; position:absolute; z-index:-1; width:21px; height:21px; border-radius:50%; background:var(--t1); border:1px solid var(--t2); }
 .rotation-dot[aria-pressed=true]::before,.rotation-dot:focus-visible::before { outline:2px solid var(--fg); outline-offset:1px; }
+
+.rotation-dot { color:var(--ink); }
+.rotation-dot::before,.rotation-dot-key::before { background:var(--dot); border-color:var(--t1); }
+.rotation-dot.ringed::before,.rotation-dot-key.ringed::before { border:3px double var(--t1); }
+.rotation-dot.ringed::before { width:18px; height:18px; }
+.rotation-dot-key.ringed::before { box-sizing:border-box; width:.75rem; height:.75rem; }
+.rotation-stats,.playoff-facts { font-size:.85rem; margin:.55rem 0; padding:.45rem .6rem; background:var(--chip); border-left:3px solid var(--accent); border-radius:.25rem; }
+.rotation-stats small,.playoff-facts small { display:block; font-size:.76rem; font-weight:400; margin-top:.12rem; }
+.playoff-facts summary { cursor:pointer; font-weight:700; }
+.playoff-score { display:grid; grid-template-columns:1fr auto auto auto; align-items:center; gap:.4rem; padding:.35rem 0; border-top:1px solid var(--line); margin-top:.3rem; font-size:.79rem; }

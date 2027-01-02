@@ -1,7 +1,7 @@
 import { rankSearch } from "./rank-search.js";
 import { rotationHistory, laterPairings, chip } from "./rotation.js";
 import { loadSeasonIndex, loadSeason, MATCHUP_LABELS } from "./data.js";
-import { paintTeam } from "./colors.js";
+import { paintTeam, luminance } from "./colors.js";
 import { divisionRow, otherMeeting } from "./match-alignment.js";
 
 const rounds = { WC: "Wild Card", DIV: "Divisional round", CON: "Conference championship", SB: "Super Bowl" };
@@ -123,21 +123,81 @@ function venue(league,g) {
   return league.teamById.get(g.stadiumKey ?? g.home)?.stadium?.name ?? "Venue unavailable";
 }
 
+// Keep the two hosts visually distinct even when their primary colors are alike.
+function hostStyles(league, ids) {
+  const [first,second] = [...ids].sort();
+  if (!second) return new Map();
+  const colors = id => league.teamById.get(id).colors;
+  // Prefer a primary and a contrasting team accent. Reserve a light
+  // outlined marker for the other club if both palettes are dark.
+  const [a,c] = colors(first), [b,d] = colors(second);
+  const fills = [[a,b],[c,b],[a,d],[c,d]].find(([x,y])=>{
+    if (!x || !y) return false;
+    const [lo,hi] = [luminance(x),luminance(y)].sort((m,n)=>m-n);
+    return lo<=.18 && hi>.18 && (hi+.05)/(lo+.05)>=3;
+  }) ?? [a,luminance(a)<=.18 ? "#ffffff" : "#111111"];
+  return new Map([first,second].map((id,i)=>[id,fills[i]]));
+}
+
+function standingsStats(played,missed,pair) {
+  const chances = [...played,...missed];
+  const years = chances.map(c=>c.season);
+  const split = id => id+" home "+played.filter(c=>c.home===id).length+"/"+chances.filter(c=>c.home===id).length;
+  const span = Math.min(...years)===Math.max(...years) ? String(years[0]) : Math.min(...years)+"–"+Math.max(...years);
+  return el("div","rotation-stats",
+    el("strong","","Matched in "+played.length+" of "+chances.length+" chance"+(chances.length===1?"":"s")+
+      (chances.length>1 ? " · "+Math.round(100*played.length/chances.length)+"%" : "")),
+    el("small","muted","Division finishes · "+span),
+    el("small","",[pair.home,pair.away].filter(id=>chances.some(c=>c.home===id)).map(split).join("  ·  ")));
+}
+
+function playoffFacts({home,away},seasons,{pairs,through}) {
+  const [start,...games] = pairs[[home,away].sort().join("-")] ?? [];
+  if (!start) return document.createDocumentFragment();
+  for (const s of seasons) {
+    if (s.season!==through+1 || s.status!=="final" || !s.playoffs?.length) continue;
+    for (const g of s.playoffs) if (samePair(g,{home,away}) && g.result)
+      games.push([s.season,g.date,g.away,g.result.away,g.home,g.result.home]);
+    through=s.season;
+  }
+  const wins = games.filter(([, ,a,x,b,y])=>(x>y?a:b)===home).length;
+  const losses = games.length-wins;
+  const record = wins===losses ? "Tied "+wins+"–"+losses :
+    (wins>losses?home:away)+" leads "+Math.max(wins,losses)+"–"+Math.min(wins,losses);
+  const title = games.length+" playoff meeting"+(games.length===1?"":"s")+" in "+(through-start+1)+" seasons";
+  const caption = start+"–"+through+(games.length?" · "+record:"");
+  if (!games.length) return el("div","playoff-facts",title,el("small","muted",caption));
+  const details = el("details","playoff-facts",el("summary","",title,el("small","muted",caption)));
+  for (const [year,date,a,x,b,y] of games) {
+    const day = date ? new Date(date+"T00:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}) : "";
+    const team = (id,n,m) => el(n>m?"strong":"span","",id+" "+n);
+    details.append(el("div","playoff-score",el("span","",year+" season",el("small","muted",day)),
+      team(a,x,y),"–",team(b,y,x)));
+  }
+  return details;
+}
+
 // Each dot is a year when the two clubs drew different opponents.
 // Look up the host’s real game so the dot never implies the pair met.
-function otherOpponents(league,seasons,missed,kind) {
+function otherOpponents(league,missed) {
   const title = el("output","rotation-caption","Different opponents");
   const head = el("div","rotation-dot-head",title);
   const track = el("div","rotation-dot-track");
   const bar = el("div","rotation-missed",head,track);
   const hosts = new Set();
-  for (const {season,home} of missed) {
+  const fills = hostStyles(league,new Set(missed.map(g=>g.home)));
+  function style(node,team) {
+    paintTeam(node,team);
+    const fill = fills.get(team.id) ?? team.colors[0];
+    node.style.setProperty("--dot",fill);
+    node.style.setProperty("--ink",luminance(fill)>.18 ? "#000" : "#fff");
+    node.classList.toggle("ringed",luminance(fill)>.18);
+  }
+  for (const {season,home,actual} of missed) {
     const team = league.teamById.get(home);
-    const actual = seasons.find(s=>s.season===season)?.games.find(g=>g.matchup===kind && g.home===home);
-    if (!actual || typeof actual.away!=="string") continue;
     if (!hosts.has(home)) {
       const key = el("span","rotation-dot-key",home);
-      paintTeam(key,team);
+      style(key,team);
       head.append(key);
       hosts.add(home);
     }
@@ -148,7 +208,7 @@ function otherOpponents(league,seasons,missed,kind) {
     dot.title = label;
     dot.setAttribute("aria-label",label);
     dot.setAttribute("aria-pressed","false");
-    paintTeam(dot,team);
+    style(dot,team);
     dot.onclick = () => {
       const active = dot.getAttribute("aria-pressed")==="true";
       for (const item of track.children) item.setAttribute("aria-pressed","false");
@@ -160,7 +220,7 @@ function otherOpponents(league,seasons,missed,kind) {
   return track.childElementCount ? bar : document.createDocumentFragment();
 }
 
-export function rotation(league,game,seasons) {
+export function rotation(league,game,seasons,facts) {
   const model = matchupModel(league,game,seasons);
   const box = el("section","match-rotation",el("h3","","Division Rotation"));
   if (!model) {
@@ -194,6 +254,7 @@ export function rotation(league,game,seasons) {
     if (!pending && game.venue?.name) choices.append(el("small","muted",game.venue.name));
     box.append(el("div","match-row current match-selected",year(game.season),choices));
   }
+  if (facts && selected.length===1) box.append(playoffFacts(selected[0],seasons,facts));
   box.append(el("div","pr-pair",chip(x),...(annual ? [] : [" ↔ ",chip(y)])));
   if (annual) {
     box.append(el("p","muted","Division rivals play twice each season, once at each team’s stadium."));
@@ -259,6 +320,15 @@ export function rotation(league,game,seasons) {
         }
       }
     }
+    const resolved = played.filter(g=>g.seasonStatus!=="projected");
+    const slot = cross ? "interconference_17th" : "conference_standings";
+    const known = missed.flatMap(m=>{
+      const actual = seasons.find(s=>s.season===m.season)?.games.find(g=>
+        g.matchup===slot && g.home===m.home && typeof g.away==="string");
+      return actual ? [{...m,actual}] : [];
+    });
+    if (selected.length===1 && resolved.length+known.length)
+      section.append(standingsStats(resolved,known,pair));
     if (future.length) {
       section.append(el("small","rotation-caption","Possible matchups by host"));
       byHost(section,future);
@@ -267,8 +337,7 @@ export function rotation(league,game,seasons) {
       section.append(el("small","rotation-caption","Confirmed matchups"));
       byHost(section,played,played.every(g=>g.result) ? "hosted" : "hosts");
     }
-    if (missed.length) section.append(otherOpponents(league,seasons,missed,
-      cross ? "interconference_17th" : "conference_standings"));
+    if (known.length) section.append(otherOpponents(league,known));
     box.append(section);
   }
   if (guaranteed.some(g=>g.seasonStatus==="projected")) full.append(el("small","rotation-key","Blue years are projected."));
@@ -393,6 +462,7 @@ export function prepareSheet(card,league,game,detailsCard) {
     try {
       // The extra historical dates must not block modern rotation when
       // the companion archive is unavailable.
+      const facts = import("./playoff-facts.js").catch(()=>null);
       const index=await loadSeasonIndex();
       const seasons=(await Promise.all(index.map(entry=>entry.archive
         ? loadSeason(entry).catch(()=>null) : loadSeason(entry)))).filter(Boolean);
@@ -407,7 +477,7 @@ export function prepareSheet(card,league,game,detailsCard) {
         const picks = game.rotationPicks ?? division(league,slot).teams;
         [preview] = await rankSearch(league,live,[game],new Set(),new Set(picks));
       }
-      extra.replaceChildren(rotation(league,preview,seasons));
+      extra.replaceChildren(rotation(league,preview,seasons,await facts));
       if ([game.home,game.away].every(t=>typeof t==="string"))
         extra.append(historySection(league,game,seasons,openDetail));
     } catch {
