@@ -1,5 +1,9 @@
 # Stadium Season backlog
 
+## Matchup facts · feat/matchup-facts-a62c2 · 1c59e8f
+
+- [x] Differentiate the host dots, summarize resolved standings opportunities and matches, and show postseason frequency with the seasons and records for each pairing. Verified 320px fit, mobile and desktop matchup interactions, all 496 pair records and schedule model tests.
+
 ## Compact rotation · feat/compact-rotation-a62c2 · 957b938
 
 - [x] Highlight 2027 in the standings list, explain matching finishes, group rotation years by host and replace different-opponent rows with one host-colored timeline. Tapping reveals the actual pairing. Remove team Time Machine shortcuts from standalone game cards. Verified 320px fit, 375/1280px matchup and access checks, including mock owner. Local build.

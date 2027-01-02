@@ -39,6 +39,13 @@ with sync_playwright() as pw:
         else:
             toggle.press("Enter")
         page.wait_for_selector(".match-history")
+        facts = dialog.locator(".playoff-facts")
+        assert "3 playoff meetings in 105 seasons" in facts.inner_text()
+        assert "1921–2025" in facts.inner_text() and "CHI leads 2–1" in facts.inner_text()
+        facts.locator("summary").click()
+        for score in ["1941", "2010", "2025", "CHI 31", "GB 27"]:
+            assert score in facts.inner_text()
+        facts.locator("summary").click()
         assert page.locator(".match-row.current").count() == 2
         assert not page.locator(".match-history").evaluate("n=>n.open")
         assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth")
@@ -109,12 +116,20 @@ with sync_playwright() as pw:
                 assert dialog.locator(".rotation-full .rotation-host").count()==2
                 assert dialog.locator(".rotation-full").bounding_box()["height"] < 215
                 assert dialog.evaluate("d=>d.scrollWidth<=d.clientWidth")
+                if "CHI" in key:
+                    stats = conditional.locator(".rotation-stats").inner_text()
+                    assert "1 of 1 chance" in stats and "2023" in stats and "%" not in stats
                 if key=="AFC-S-same-CLE":
                     assert "2027" in conditional.locator('[data-host="CLE"]').first.inner_text()
                     assert "2028" in conditional.locator('[data-host="IND"]').first.inner_text()
                     missed = conditional.locator(".rotation-missed")
                     dots = missed.locator(".rotation-dot")
+                    stats = conditional.locator(".rotation-stats").inner_text()
+                    for label in ["1 of 11 chances", "9%", "CLE home 0/5", "IND home 1/6"]:
+                        assert label in stats, stats
                     assert dots.count()==10
+                    assert dots.first.evaluate("e=>getComputedStyle(e,'::before').backgroundColor") != dots.nth(1).evaluate("e=>getComputedStyle(e,'::before').backgroundColor")
+                    assert dots.first.evaluate("e=>getComputedStyle(e,'::before').borderStyle") != dots.nth(1).evaluate("e=>getComputedStyle(e,'::before').borderStyle")
                     assert len(set(dots.evaluate_all("els=>els.map(e=>e.offsetTop)")))==1
                     assert not missed.locator('[data-year="2012"]').count()
                     first=missed.locator('[data-year="2010"]')
